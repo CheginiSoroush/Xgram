@@ -12,7 +12,7 @@ import org.json.JSONObject
 import org.telegram.messenger.ApplicationLoader
 
 object MarketCatalog {
-    const val CATALOG_URL = "https://github.com/Xgram/plugins/releases/download/plugins/catalog.json"
+    const val CATALOG_URL = "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/catalog.json"
 
     private const val TIMEOUT_MS = 12_000
     private const val MAX_BYTES = 8 * 1024 * 1024

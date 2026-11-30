@@ -29,6 +29,16 @@ on:
         required: false
         default: false
         type: boolean
+      day_state:
+        description: 'Fallback for the XG_DAY_STATE repo variable ("YYYYMMDD:N", N = builds shipped today) when the variable is not set — keeps versionCode unique across same-day builds'
+        required: false
+        default: ''
+        type: string
+      track_state:
+        description: 'Fallback for the XG_TRACK_STATE repo variable ("base beta:N release:N") when the variable is not set — keeps release tags incrementing'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: build-apk-${{ github.ref }}
@@ -169,8 +179,8 @@ jobs:
       - name: Compute build info
         id: info
         env:
-          XG_DAY_STATE: ${{ vars.XG_DAY_STATE || '' }}
-          XG_TRACK_STATE: ${{ vars.XG_TRACK_STATE || '' }}
+          XG_DAY_STATE: ${{ vars.XG_DAY_STATE || inputs.day_state || '' }}
+          XG_TRACK_STATE: ${{ vars.XG_TRACK_STATE || inputs.track_state || '' }}
           PRERELEASE: ${{ (inputs.prerelease == true || inputs.prerelease == 'true') && 'true' || 'false' }}
         run: bun run tsx assets/release/version.ts
 

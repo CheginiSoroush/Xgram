@@ -211,9 +211,9 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
 
             BUTTON_DONATE -> presentFragment(DonateActivity())
 
-            BUTTON_CHANNEL_LINK -> Browser.openUrl(context ?: return, "https://t.me/Xgram")
+            BUTTON_CHANNEL_LINK -> Browser.openUrl(context ?: return, "https://t.me/xgramapp")
 
-            BUTTON_GITHUB -> Browser.openUrl(context ?: return, "https://github.com/Xgram/android")
+            BUTTON_GITHUB -> Browser.openUrl(context ?: return, "https://github.com/CheginiSoroush/Xgram")
 
         }
     }

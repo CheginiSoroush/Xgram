@@ -267,7 +267,7 @@ object Md3OnlineLyrics {
         httpJson(
             url,
             headers = mapOf(
-                "User-Agent" to "Xgram/" + BuildVars.BUILD_VERSION_STRING + " (https://github.com/Xgram/android)",
+                "User-Agent" to "Xgram/" + BuildVars.BUILD_VERSION_STRING + " (https://github.com/CheginiSoroush/Xgram)",
                 "Accept" to "application/json",
             ),
         )
