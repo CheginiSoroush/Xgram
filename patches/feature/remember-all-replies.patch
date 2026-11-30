@@ -1,0 +1,175 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 10 Apr 2026 05:17:27 +0300
+Subject: remember all clicked replies when jumping back via the down button in chat
+
+---
+ .../java/org/telegram/ui/ChatActivity.java    | 29 +++++++++++++++++++
+ .../ChatActivityBlurredRoundButton.java       |  8 +++++
+ ...hatActivityBlurredRoundPageDownButton.java |  4 +++
+ ...ChatActivitySideControlsButtonsLayout.java | 15 +++++++++-
+ 4 files changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -357,6 +357,7 @@ import java.io.FileWriter;
+ import java.io.InputStream;
+ import java.io.InputStreamReader;
+ import java.net.URLDecoder;
++import java.util.ArrayDeque;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Calendar;
+@@ -995,6 +996,7 @@ public class ChatActivity extends BaseFragment implements
+     private boolean needSelectFromMessageId;
+     private int returnToMessageId;
+     private int returnToLoadIndex;
++    private final ArrayDeque<int[]> xg_replyStack = new ArrayDeque<>();
+     private int createUnreadMessageAfterId;
+     private boolean createUnreadMessageAfterIdLoading;
+     private boolean loadingFromOldPosition;
+@@ -11186,6 +11188,12 @@ public class ChatActivity extends BaseFragment implements
+         final Runnable inCaseLoading = () -> {
+             sideControlsButtonsLayout.setButtonLoading(ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN, true, true);
+         };
++        if (com.xgram.XgConfig.CHAT_REMEMBER_ALL_REPLIES.getValue() && !xg_replyStack.isEmpty()) {
++            int[] top = xg_replyStack.pop();
++            xg_updatePageDownIcon();
++            scrollToMessageId(top[0], 0, true, top[1], true, 0, null, inCaseLoading);
++            return;
++        }
+         if (createUnreadMessageAfterId != 0) {
+             scrollToMessageId(createUnreadMessageAfterId, 0, false, returnToLoadIndex, true, 0, null, inCaseLoading);
+         } else if (returnToMessageId > 0) {
+@@ -11200,6 +11208,12 @@ public class ChatActivity extends BaseFragment implements
+         }
+     }
+ 
++    private void xg_updatePageDownIcon() {
++        if (sideControlsButtonsLayout != null) {
++            sideControlsButtonsLayout.xg_setButtonIcon(ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN, xg_replyStack.isEmpty() ? R.drawable.pagedown : R.drawable.xg_tabler_corner_down_left);
++        }
++    }
++
+     public ActionBarMenuItem getHeaderItem() {
+         return headerItem;
+     }
+@@ -17890,6 +17904,10 @@ public class ChatActivity extends BaseFragment implements
+                 showFloatingTopicView(false);
+             }
+         }
++        if (com.xgram.XgConfig.CHAT_REMEMBER_ALL_REPLIES.getValue() && fromMessageId != 0 && (xg_replyStack.isEmpty() || xg_replyStack.peek()[0] != fromMessageId)) {
++            xg_replyStack.push(new int[]{fromMessageId, loadIndex});
++            xg_updatePageDownIcon();
++        }
+         returnToMessageId = fromMessageId;
+         returnToLoadIndex = loadIndex;
+         needSelectFromMessageId = select;
+@@ -17927,6 +17945,8 @@ public class ChatActivity extends BaseFragment implements
+         } else {
+             returnToMessageId = 0;
+             newUnreadMessageCount = 0;
++            xg_replyStack.clear();
++            xg_updatePageDownIcon();
+         }
+ 
+         // [DICTATION] hidden while dictating (the growing field scrolls the list), without dropping what it returns to
+@@ -47837,6 +47857,8 @@ public class ChatActivity extends BaseFragment implements
+     }
+ 
+     private void goToNextOrPrevSearchMessage(boolean searchUp) {
++        xg_replyStack.clear();
++        xg_updatePageDownIcon();
+         if (chatMode == MODE_SEARCH) {
+             HashtagSearchController.getInstance(currentAccount).jumpToMessage(classGuid, hashtagSearchSelectedIndex + (searchUp ? 1 : -1), searchType);
+         } else {
+@@ -47897,6 +47919,13 @@ public class ChatActivity extends BaseFragment implements
+     }
+ 
+     private boolean onSideControlButtonOnLongClick(int buttonId, View view) {
++        if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN && com.xgram.XgConfig.CHAT_REMEMBER_ALL_REPLIES.getValue()) {
++            xg_replyStack.clear();
++            xg_updatePageDownIcon();
++            returnToMessageId = 0;
++            scrollToLastMessage(true, true, null);
++            return true;
++        }
+         final Runnable onRead;
+         final int type;
+         if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_MENTION) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
+@@ -86,6 +86,14 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
+         imageView.setImageResource(resId);
+     }
+ 
++    public void xg_setIconAnimated(@DrawableRes int resId) {
++        if (imageView == null) {
++            setIcon(resId);
++        } else {
++            com.xgram.ui.CrossfadeScaleDrawable.swap(imageView, resId);
++        }
++    }
++
+     public void setIconPadding(int paddingTop) {
+         if (imageView != null) {
+             imageView.setPadding(0, paddingTop, 0, 0);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundPageDownButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundPageDownButton.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundPageDownButton.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundPageDownButton.java
+@@ -75,6 +75,10 @@ public class ChatActivityBlurredRoundPageDownButton extends FrameLayout {
+         buttonView.setEnabled(enabled, animated);
+     }
+ 
++    public void xg_setIconAnimated(@DrawableRes int resId) {
++        buttonView.xg_setIconAnimated(resId);
++    }
++
+     public void reverseIconByY() {
+         buttonView.reverseIconByY();
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivitySideControlsButtonsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivitySideControlsButtonsLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivitySideControlsButtonsLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivitySideControlsButtonsLayout.java
+@@ -127,6 +127,18 @@ public class ChatActivitySideControlsButtonsLayout extends FrameLayout implement
+         }
+     }
+ 
++    public void xg_setButtonIcon(final int buttonId, @DrawableRes int icon) {
++        final ButtonPendingState pending = getOrCreatePendingState(buttonId);
++        if ((pending.xg_icon != 0 ? pending.xg_icon : buttonIcons[buttonId]) == icon) {
++            return;
++        }
++        pending.xg_icon = icon;
++        final ButtonHolder holder = buttonHolders[buttonId];
++        if (holder != null) {
++            holder.button.xg_setIconAnimated(icon);
++        }
++    }
++
+     public void setButtonLoading(final int buttonId, boolean loading, boolean animated) {
+         getOrCreatePendingState(buttonId).loading = loading;
+         final ButtonHolder holder = buttonHolders[buttonId];
+@@ -234,7 +246,7 @@ public class ChatActivitySideControlsButtonsLayout extends FrameLayout implement
+                 resourcesProvider,
+                 blurredBackgroundDrawableViewFactory,
+                 colorProvider,
+-                buttonIcons[buttonId]
++                pendingStates[buttonId] != null && pendingStates[buttonId].xg_icon != 0 ? pendingStates[buttonId].xg_icon : buttonIcons[buttonId]
+             );
+ 
+             button.setPivotX(dp(size / 2f));
+@@ -300,5 +312,6 @@ public class ChatActivitySideControlsButtonsLayout extends FrameLayout implement
+         public int count = 0;
+         public boolean loading = false;
+         public boolean enabled = true;
++        public int xg_icon = 0;
+     }
+ }
+\ No newline at end of file

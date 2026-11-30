@@ -1,0 +1,283 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 13 May 2026 18:49:11 +0200
+Subject: Expose foreground translation and unified touch coords on swipeback popup
+
+---
+ .../ui/ActionBar/ActionBarMenuItem.java       |  5 ++
+ .../ui/ActionBar/ActionBarPopupWindow.java    |  5 +-
+ .../java/org/telegram/ui/ChatActivity.java    |  3 +
+ .../ChatScrimPopupContainerLayout.java        | 25 +++++++--
+ .../ui/Components/PopupSwipeBackLayout.java   | 55 +++++++++++++++++--
+ 5 files changed, 84 insertions(+), 9 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+@@ -2830,6 +2830,11 @@ public class ActionBarMenuItem extends FrameLayout {
+         item.swipeBackViewFactory = viewFactory;
+         return putLazyItem(item);
+     }
++    public Item xg_lazilyAddSwipeBackItem(int id, int icon, Drawable iconDrawable, String text, View viewToSwipeBack) {
++        Item item = Item.asSwipeBackItem(icon, iconDrawable, text, viewToSwipeBack);
++        item.id = id;
++        return putLazyItem(item);
++    }
+     public Item lazilyAddSubItem(int id, int icon, CharSequence text) {
+         return lazilyAddSubItem(id, icon, null, text, true, false);
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+@@ -112,6 +112,7 @@ public class ActionBarPopupWindow extends PopupWindow {
+         private OnDispatchKeyEventListener mOnDispatchKeyEventListener;
+         private float backScaleX = 1;
+         private float backScaleY = 1;
++        public float xg_backOffsetY = 0;
+         private boolean startAnimationPending = false;
+         private int backAlpha = 255;
+         private int lastStartedChild = 0;
+@@ -494,7 +495,8 @@ public class ActionBarPopupWindow extends PopupWindow {
+                         canvas.clipRect(0, bgPaddings.top, getMeasuredWidth(), getMeasuredHeight());
+                     }
+                     backgroundDrawable.setAlpha(applyAlpha ? backAlpha : 255);
+-                    if (shownFromBottom) {
++                    boolean xg_pinning = swipeBackLayout != null && swipeBackLayout.xg_isCurrentForegroundPinningScrim();
++                    if (shownFromBottom && !xg_pinning) {
+                         final int height = getMeasuredHeight();
+                         AndroidUtilities.rectTmp2.set(0, (int) (height * (1.0f - backScaleY)), (int) (getMeasuredWidth() * backScaleX), height);
+                     } else {
+@@ -534,6 +536,7 @@ public class ActionBarPopupWindow extends PopupWindow {
+                         rect.set(AndroidUtilities.rectTmp2.right, AndroidUtilities.rectTmp2.top, AndroidUtilities.rectTmp2.right, AndroidUtilities.rectTmp2.top);
+                         AndroidUtilities.lerp(rect, AndroidUtilities.rectTmp2, reactionsEnterProgress, AndroidUtilities.rectTmp2);
+                     }
++                    AndroidUtilities.rectTmp2.offset(0, (int) xg_backOffsetY);
+                     backgroundDrawable.setBounds(AndroidUtilities.rectTmp2);
+                     backgroundDrawable.draw(canvas);
+                     if (clipChildren) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -33726,6 +33726,9 @@ public class ChatActivity extends BaseFragment implements
+             } else {
+                 popupY = inBubbleMode ? 0 : AndroidUtilities.statusBarHeight;
+             }
++            if (!inBubbleMode && !AndroidUtilities.isTablet()) {
++                popupY = ChatHelper.reserveMenuRoomAbove(scrimPopupContainerLayout, popupY);
++            }
+             final int finalPopupX = scrimPopupX = popupX;
+             final int finalPopupY = scrimPopupY = popupY;
+             scrimPopupContainerLayout.setMaxHeight(maxY + height - popupY);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatScrimPopupContainerLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatScrimPopupContainerLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatScrimPopupContainerLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatScrimPopupContainerLayout.java
+@@ -13,10 +13,11 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow;
+ 
+ public class ChatScrimPopupContainerLayout extends LinearLayout {
+ 
+-    private ReactionsContainerLayout reactionsLayout;
++    public ReactionsContainerLayout reactionsLayout;
+     private ActionBarPopupWindow.ActionBarPopupWindowLayout popupWindowLayout;
+-    private View bottomView;
++    public View bottomView;
+     private int maxHeight;
++    private int xg_availableHeight;
+     private float popupLayoutLeftOffset;
+     private float progressToSwipeBack;
+     private float bottomViewYOffset;
+@@ -139,7 +140,8 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
+     }
+ 
+     private void updatePopupTranslation() {
+-        float x = (1f - progressToSwipeBack) * popupLayoutLeftOffset;
++        boolean xg_pin = popupWindowLayout != null && popupWindowLayout.getSwipeBack() != null && popupWindowLayout.getSwipeBack().xg_isCurrentForegroundPinningScrim();
++        float x = (1f - (xg_pin ? 0f : progressToSwipeBack)) * popupLayoutLeftOffset;
+         popupWindowLayout.setTranslationX(x);
+         if (bottomView != null) {
+             bottomView.setTranslationX(x);
+@@ -166,6 +168,12 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
+             }
+         });
+         if (popupWindowLayout.getSwipeBack() != null) {
++            PopupSwipeBackLayout xg_swipeBack = popupWindowLayout.getSwipeBack();
++            xg_swipeBack.xg_onVisibleBottomUpdate = () -> {
++                if (xg_isBelow() && reactionsLayout.getParent() == this) {
++                    reactionsLayout.setTranslationY(xg_swipeBack.xg_visibleBottomOffset - ((MarginLayoutParams) popupWindowLayout.getLayoutParams()).bottomMargin);
++                }
++            };
+             popupWindowLayout.getSwipeBack().addOnSwipeBackProgressListener((layout, toProgress, progress) -> {
+                 if (bottomView != null) {
+                     bottomView.setAlpha(1f - progress);
+@@ -176,7 +184,7 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
+         }
+     }
+ 
+-    private boolean xg_isBelow() {
++    public boolean xg_isBelow() {
+         return reactionsLayout != null && reactionsLayout.isTop;
+     }
+ 
+@@ -194,6 +202,15 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
+ 
+     public void setMaxHeight(int maxHeight) {
+         this.maxHeight = maxHeight;
++        xg_availableHeight = maxHeight;
++    }
++
++    public int xg_getAvailableHeight() {
++        return xg_availableHeight;
++    }
++
++    public void xg_setMaxHeight(int maxHeight) {
++        this.maxHeight = maxHeight;
+     }
+ 
+     public void setExpandSize(float expandSize) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
+@@ -54,12 +54,24 @@ public class PopupSwipeBackLayout extends FrameLayout {
+     private float overrideForegroundHeight;
+     private ValueAnimator foregroundAnimator;
+ 
++    private final SparseIntArray xg_foregroundOffsetIndex = new SparseIntArray();
++    private int xg_foregroundOffsetY = 0;
++    public int xg_pinnedScrimForegroundIndex = -1;
++    public boolean xg_pinnedForegroundAtBackgroundTop;
++
++    public boolean xg_isCurrentForegroundPinningScrim() {
++        return currentForegroundIndex >= 0 && currentForegroundIndex == xg_pinnedScrimForegroundIndex;
++    }
++
+     private int currentForegroundIndex = -1;
+     private AnimationNotificationsLocker notificationsLocker = new AnimationNotificationsLocker();
+     Theme.ResourcesProvider resourcesProvider;
+ 
+     private int lastHeightReported = -1;
+     private IntCallback onHeightUpdateListener;
++    public float xg_visibleBottomOffset = Float.NaN;
++    public Runnable xg_onVisibleBottomUpdate;
++    public Runnable xg_onForegroundClosed;
+ 
+     private Rect hitRect = new Rect();
+ 
+@@ -205,8 +217,11 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         float bSc = 0.95f + (1f - transitionProgress) * 0.05f;
+         backgroundView.setScaleX(bSc);
+         backgroundView.setScaleY(bSc);
++        float xg_curOffsetY = xg_foregroundOffsetY * transitionProgress;
++        float xg_backTopY = ((MarginLayoutParams) backgroundView.getLayoutParams()).topMargin * (1f - transitionProgress);
+         if (foregroundView != null) {
+             foregroundView.setTranslationX((1f - transitionProgress) * getWidth());
++            foregroundView.setTranslationY(xg_curOffsetY + xg_backTopY);
+         }
+         invalidateVisibility();
+ 
+@@ -231,6 +246,10 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         if (applyBackScaleY) {
+             p.setBackScaleY(Math.min(1, h / p.getMeasuredHeight()));
+         }
++        p.xg_backOffsetY = xg_curOffsetY + xg_backTopY;
++        if (foregroundView != null && xg_pinnedForegroundAtBackgroundTop && xg_isCurrentForegroundPinningScrim()) {
++            p.xg_backOffsetY += AndroidUtilities.lerp(backgroundView.getTop(), foregroundView.getTop(), transitionProgress);
++        }
+         p.updateAnimation = true;
+ 
+         for (int i = 0; i < getChildCount(); i++) {
+@@ -268,7 +287,10 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         View bv = getChildAt(0);
+         View fv = getChildAt(currentForegroundIndex);
+ 
+-        boolean b = (transitionProgress > 0.5f ? fv : bv).dispatchTouchEvent(ev);
++        View xg_target = (transitionProgress > 0.5f ? fv : bv);
++        ev.offsetLocation(-xg_target.getX(), -xg_target.getY());
++        boolean b = xg_target.dispatchTouchEvent(ev);
++        ev.offsetLocation(xg_target.getX(), xg_target.getY());
+         if (!b && act == MotionEvent.ACTION_DOWN) {
+             return true;
+         }
+@@ -338,6 +360,11 @@ public class PopupSwipeBackLayout extends FrameLayout {
+                 transitionProgress = f;
+                 if (f <= 0) {
+                     currentForegroundIndex = -1;
++                    if (xg_onForegroundClosed != null) {
++                        Runnable xg_closed = xg_onForegroundClosed;
++                        xg_onForegroundClosed = null;
++                        xg_closed.run();
++                    }
+                 }
+                 invalidateTransforms();
+                 isAnimationInProgress = false;
+@@ -372,9 +399,18 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         }
+         currentForegroundIndex = viewIndex;
+         overrideForegroundHeight = overrideHeightIndex.get(viewIndex);
++        xg_foregroundOffsetY = xg_foregroundOffsetIndex.get(viewIndex);
+         animateToState(1, 0);
+     }
+ 
++    public void xg_setForegroundOffsetY(int viewIndex, int offsetY) {
++        xg_foregroundOffsetIndex.put(viewIndex, offsetY);
++        if (viewIndex == currentForegroundIndex) {
++            xg_foregroundOffsetY = offsetY;
++            invalidateTransforms();
++        }
++    }
++
+     public void closeForeground() {
+         closeForeground(true);
+     }
+@@ -410,10 +446,14 @@ public class PopupSwipeBackLayout extends FrameLayout {
+                     ch.layout(0, bottom - top - ch.getMeasuredHeight(), ch.getMeasuredWidth(), bottom - top);
+                 }
+             } else {
++                int xg_top = ((MarginLayoutParams) ch.getLayoutParams()).topMargin;
++                if (xg_pinnedForegroundAtBackgroundTop && i == xg_pinnedScrimForegroundIndex) {
++                    xg_top = Math.max(0, Math.min(getChildAt(0).getTop(), bottom - top - ch.getMeasuredHeight()));
++                }
+                 if (stickToRight) {
+-                    ch.layout((right - left) - ch.getMeasuredWidth(), 0, right - left, ch.getMeasuredHeight());
++                    ch.layout((right - left) - ch.getMeasuredWidth(), xg_top, right - left, xg_top + ch.getMeasuredHeight());
+                 } else {
+-                    ch.layout(0, 0, ch.getMeasuredWidth(), ch.getMeasuredHeight());
++                    ch.layout(0, xg_top, ch.getMeasuredWidth(), xg_top + ch.getMeasuredHeight());
+                 }
+             }
+         }
+@@ -439,9 +479,10 @@ public class PopupSwipeBackLayout extends FrameLayout {
+             h = fH;
+         } else {
+             View foregroundView = getChildAt(currentForegroundIndex);
+-            float tY = foregroundView.getTop();
+             float tW = foregroundView.getMeasuredWidth();
+             float tH = overrideForegroundHeight != 0 ? overrideForegroundHeight : foregroundView.getMeasuredHeight();
++            boolean xg_fgBottom = foregroundView.getLayoutParams() instanceof FrameLayout.LayoutParams && ((LayoutParams) foregroundView.getLayoutParams()).gravity == Gravity.BOTTOM;
++            float tY = xg_fgBottom ? foregroundView.getBottom() - tH : foregroundView.getTop();
+             if (backgroundView.getMeasuredWidth() == 0 || backgroundView.getMeasuredHeight() == 0 || foregroundView.getMeasuredWidth() == 0 || foregroundView.getMeasuredHeight() == 0) {
+                 y = fY;
+                 w = fW;
+@@ -456,6 +497,7 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         int s = canvas.save();
+         mPath.rewind();
+         int rad = AndroidUtilities.dp(12);
++        y += xg_foregroundOffsetY * transitionProgress;
+         if (stickToRight) {
+             mRect.set(getWidth() - w, y, getWidth(), y + h);
+         } else {
+@@ -469,6 +511,11 @@ public class PopupSwipeBackLayout extends FrameLayout {
+         if (onHeightUpdateListener != null && lastHeightReported != mRect.height()) {
+             onHeightUpdateListener.run(lastHeightReported = (int) mRect.height());
+         }
++        float xg_bottomOffset = mRect.bottom - getMeasuredHeight();
++        if (xg_onVisibleBottomUpdate != null && xg_visibleBottomOffset != xg_bottomOffset) {
++            xg_visibleBottomOffset = xg_bottomOffset;
++            xg_onVisibleBottomUpdate.run();
++        }
+     }
+ 
+     public interface IntCallback {

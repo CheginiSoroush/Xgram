@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 17 Sep 2026 00:05:12 +0300
+Subject: pill stack
+
+---
+ .../main/java/org/telegram/ui/ActionBar/ActionBarMenu.java | 2 +-
+ .../org/telegram/ui/Components/FragmentSearchField.java    | 3 +++
+ .../src/main/java/org/telegram/ui/DialogsActivity.java     | 7 +++++++
+ 3 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu.java
+@@ -585,7 +585,7 @@ public class ActionBarMenu extends LinearLayout {
+         float w = 0;
+         for (int i = 0, count = getChildCount(); i < count; i++) {
+             View view = getChildAt(i);
+-            if (view instanceof ActionBarMenuItem && view.getVisibility() == View.VISIBLE) {
++            if ((view instanceof ActionBarMenuItem || view instanceof com.xgram.helpers.pillstack.PillStackController.PillRow) && view.getVisibility() == View.VISIBLE) {
+                 w += view.getMeasuredWidth() * view.getAlpha();
+             }
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+@@ -68,6 +68,7 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+     public final EditTextBoldCursor editText;
+     private BlurredBackgroundDrawable blurredBackgroundDrawable;
+     public com.xgram.ui.ClassicBarDrawable xg_classicBackground;
++    public com.xgram.helpers.pillstack.PillStackController xg_pillStackController;
+ 
+     public FragmentSearchField(Context context, Theme.ResourcesProvider resourcesProvider) {
+         super(context);
+@@ -312,6 +313,8 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+             }
+         }
+ 
++        if (xg_pillStackController != null) xg_pillStackController.updateColors();
++
+         invalidate();
+     }
+     @Override
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -3309,6 +3309,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             fragmentSearchField.updateColors();
+         }
+ 
++        if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
++            fragmentSearchField.xg_pillStackController = com.xgram.helpers.pillstack.PillStackHelper.attach(this, fragmentSearchField, fragmentSearchField.editText);
++        }
++
+         fragmentSearchField.setCloseButtonOnClickListener(() -> {
+             if (searchViewPager != null && searchViewPager.actionModeShowing()) {
+                 searchViewPager.hideActionMode();
+@@ -3329,6 +3333,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             @Override
+             public void onSearchExpand() {
+                 searching = true;
++                if (fragmentSearchField != null && fragmentSearchField.xg_pillStackController != null) fragmentSearchField.xg_pillStackController.onSearchStateChanged(true);
+                 if (switchItem != null) {
+                     switchItem.setVisibility(View.GONE);
+                 }
+@@ -3392,6 +3397,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 }
+ 
+                 searching = false;
++                if (fragmentSearchField != null && fragmentSearchField.xg_pillStackController != null) fragmentSearchField.xg_pillStackController.onSearchStateChanged(false);
+                 searchWas = false;
+                 if (viewPages[0] != null) {
+                     viewPages[0].listView.setEmptyView(folderId == 0 ? viewPages[0].progressView : null);
+@@ -5535,6 +5541,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+ 
+             @Override
+             public void openAnimationStarted(boolean open) {
++                if (fragmentSearchField != null && fragmentSearchField.xg_pillStackController != null) fragmentSearchField.xg_pillStackController.onSideFragmentChanged(open);
+                 rightFragmentTransitionInProgress = true;
+                 rightFragmentTransitionIsOpen = open;
+                 contentView.requestLayout();

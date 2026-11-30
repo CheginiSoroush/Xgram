@@ -1,0 +1,147 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 13 Sep 2026 09:51:24 +0300
+Subject: Customize the dialogs menu entries
+
+---
+ .../java/org/telegram/ui/DialogsActivity.java | 97 ++++++++++---------
+ 1 file changed, 51 insertions(+), 46 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -13897,42 +13897,44 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         } else {
+             isCurrentThemeDark = Theme.isCurrentThemeDark();
+         }
+-        io.add(isCurrentThemeDark ? R.drawable.menu_day_mode_24 : R.drawable.menu_night_mode_24,
+-                getString(isCurrentThemeDark ? R.string.SwitchThemeToDay : R.string.SwitchThemeToNight), () -> {
+-            if (switchingTheme) {
+-                return;
+-            }
+-            switchingTheme = true;
+-            SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE);
+-            String dayThemeName = preferences.getString("lastDayTheme", "Blue");
+-            if (Theme.getTheme(dayThemeName) == null || Theme.getTheme(dayThemeName).isDark()) {
+-                dayThemeName = "Blue";
+-            }
+-            String nightThemeName = preferences.getString("lastDarkTheme", "Dark Blue");
+-            if (Theme.getTheme(nightThemeName) == null || !Theme.getTheme(nightThemeName).isDark()) {
+-                nightThemeName = "Dark Blue";
+-            }
+-            Theme.ThemeInfo themeInfo = Theme.getActiveTheme();
+-            if (dayThemeName.equals(nightThemeName)) {
+-                if (themeInfo.isDark() || dayThemeName.equals("Dark Blue") || dayThemeName.equals("Night")) {
++        if (com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.THEME_TOGGLE)) {
++            io.add(isCurrentThemeDark ? R.drawable.menu_day_mode_24 : R.drawable.menu_night_mode_24,
++                    getString(isCurrentThemeDark ? R.string.SwitchThemeToDay : R.string.SwitchThemeToNight), () -> {
++                if (switchingTheme) {
++                    return;
++                }
++                switchingTheme = true;
++                SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE);
++                String dayThemeName = preferences.getString("lastDayTheme", "Blue");
++                if (Theme.getTheme(dayThemeName) == null || Theme.getTheme(dayThemeName).isDark()) {
+                     dayThemeName = "Blue";
+-                } else {
++                }
++                String nightThemeName = preferences.getString("lastDarkTheme", "Dark Blue");
++                if (Theme.getTheme(nightThemeName) == null || !Theme.getTheme(nightThemeName).isDark()) {
+                     nightThemeName = "Dark Blue";
+                 }
+-            }
++                Theme.ThemeInfo themeInfo = Theme.getActiveTheme();
++                if (dayThemeName.equals(nightThemeName)) {
++                    if (themeInfo.isDark() || dayThemeName.equals("Dark Blue") || dayThemeName.equals("Night")) {
++                        dayThemeName = "Blue";
++                    } else {
++                        nightThemeName = "Dark Blue";
++                    }
++                }
+ 
+-            boolean toDark;
+-            if (toDark = dayThemeName.equals(themeInfo.getKey())) {
+-                themeInfo = Theme.getTheme(nightThemeName);
+-            } else {
+-                themeInfo = Theme.getTheme(dayThemeName);
+-            }
+-            switchTheme(themeInfo, toDark);
+-            Theme.turnOffAutoNight(BulletinFactory.of(this), () -> {
+-                presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_NIGHT));
++                boolean toDark;
++                if (toDark = dayThemeName.equals(themeInfo.getKey())) {
++                    themeInfo = Theme.getTheme(nightThemeName);
++                } else {
++                    themeInfo = Theme.getTheme(dayThemeName);
++                }
++                switchTheme(themeInfo, toDark);
++                Theme.turnOffAutoNight(BulletinFactory.of(this), () -> {
++                    presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_NIGHT));
++                });
+             });
+-        });
+-        io.addGap();
++            io.addGap();
++        }
+         io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> {
+             presentFragment(new ContactsActivity(null));
+         });
+@@ -13941,23 +13943,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         });
+         io.addGap();
+         final boolean xg_needNewMessage = !DialogsFabHelper.hasNewMessage();
+-        io.addIf(!xg_needNewMessage, R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> {
+-            Bundle args = new Bundle();
+-            presentFragment(new GroupCreateActivity(args));
+-        });
+-        io.addIf(xg_needNewMessage, R.drawable.msg_topic_create, getString(R.string.NewMessageTitle), this::openWriteContacts);
+-        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
+-            Bundle args = new Bundle();
+-            args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
+-            presentFragment(new ChatActivity(args));
+-        });
+-        io.add(R.drawable.msg_channel, getString(R.string.XgFeed), () ->
+-            presentFragment(new com.xgram.ui.feed.FeedActivity()));
++        if (com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.COMPOSE)) {
++            io.addIf(!xg_needNewMessage, R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> {
++                Bundle args = new Bundle();
++                presentFragment(new GroupCreateActivity(args));
++            });
++            io.addIf(xg_needNewMessage, R.drawable.msg_topic_create, getString(R.string.NewMessageTitle), this::openWriteContacts);
++        }
++        if (com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.SAVED_MESSAGES)) {
++            io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
++                Bundle args = new Bundle();
++                args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
++                presentFragment(new ChatActivity(args));
++            });
++        }
+         if (ApplicationLoader.applicationLoaderInstance != null) {
+             ApplicationLoader.applicationLoaderInstance.addItemOptions(io);
+         }
+         if (getMessagesController().config.walletAvailable.get()) {
+-            io.add(R.drawable.ic_gram, LocaleController.getString(R.string.WalletAttachMoney), () -> {
++            io.addIf(com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.WALLET), R.drawable.xg_ic_gram, LocaleController.getString(R.string.WalletAttachMoney), () -> {
+                 presentFragment(new WalletActivity());
+             });
+         } else {
+@@ -13986,7 +13990,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 }
+             }
+         }
+-        if (!MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.SETTINGS.getIndex())) {
++        if (!MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.SETTINGS.getIndex())
++                && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.SETTINGS)) {
+             io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
+                 presentFragment(new SettingsActivity());
+             });
+@@ -14007,7 +14012,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
+                     || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
+ 
+-            if (proxyVisible) {
++            if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
+                 io.addGap();
+                 io.add(proxyMenuSubItem);
+             }

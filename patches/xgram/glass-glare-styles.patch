@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 5 Nov 2026 12:48:54 +0200
+Subject: [+] glass glare styles
+
+---
+ .../java/org/telegram/ui/Components/blur3/StrokeDrawable.java  | 1 +
+ .../Components/blur3/drawable/BlurredBackgroundDrawable.java   | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/StrokeDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/StrokeDrawable.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/StrokeDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/StrokeDrawable.java
+@@ -21,6 +21,7 @@ import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorPro
+ import java.util.Arrays;
+ 
+ public class StrokeDrawable extends Drawable {
++    { com.xgram.helpers.theme.GlassGlareHelper.register(this); }
+ 
+     private BlurredBackgroundColorProvider colorProvider;
+     protected int strokeColorTop, strokeColorBottom;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+@@ -82,6 +82,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
+         this.frostedSource = frostedSource;
+         this.staticSource = staticSource;
+         source = pickSource();
++        com.xgram.helpers.theme.GlassGlareHelper.register(this);
+ 
+         boundProps.strokeWidthTop = dpf2(1);
+         boundProps.strokeWidthBottom = dpf2(2 / 3f);
+@@ -389,7 +390,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
+             return rim;
+         }
+         if (rimFromColors == null) {
+-            rimFromColors = evenRim
++            rimFromColors = evenRim || com.xgram.helpers.theme.GlassGlareHelper.isSolid()
+                 ? GlassRim.evenOf(
+                     boundProps.strokeWidthTop, strokeColorTop,
+                     boundProps.strokeWidthBottom, strokeColorBottom,

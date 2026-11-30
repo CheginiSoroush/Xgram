@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 20 Oct 2026 05:16:13 +0400
+Subject: reorder media bubbles locally after they are sent to match server-side order
+
+---
+ .../java/org/telegram/ui/ChatActivity.java    | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -23831,6 +23831,29 @@ public class ChatActivity extends BaseFragment implements
+                 if (currentEncryptedChat == null && chatMode != MODE_QUICK_REPLIES) {
+                     getMediaDataController().loadReplyMessagesForMessages(messArr, dialog_id, chatMode, 0, null, classGuid, null);
+                 }
++                int xg_from = messages.indexOf(obj);
++                int xg_to = xg_from;
++                while (xg_to > 0 && obj.getGroupId() == 0 && newMsgId > 0) {
++                    MessageObject xg_newer = messages.get(xg_to - 1);
++                    if (xg_newer.isSponsored() || xg_newer.getId() <= 0 || xg_newer.getId() >= newMsgId) {
++                        break;
++                    }
++                    xg_to--;
++                }
++                if (xg_to < xg_from) {
++                    View xg_bottomChild = chatLayoutManager != null && chatLayoutManager.findFirstVisibleItemPosition() == 0 ? chatLayoutManager.findViewByPosition(0) : null;
++                    boolean xg_atBottom = xg_bottomChild != null && xg_bottomChild.getBottom() - chatListView.getMeasuredHeight() <= AndroidUtilities.dp(5);
++                    messages.remove(xg_from);
++                    messages.add(xg_to, obj);
++                    if (chatAdapter != null) {
++                        chatAdapter.notifyItemMoved(chatAdapter.messagesStartRow + xg_from, chatAdapter.messagesStartRow + xg_to);
++                        int xg_changedFrom = Math.max(xg_to - 1, 0);
++                        chatAdapter.notifyItemRangeChanged(chatAdapter.messagesStartRow + xg_changedFrom, Math.min(xg_from + 2, messages.size()) - xg_changedFrom);
++                    }
++                    if (xg_atBottom) {
++                        moveScrollToLastMessage(true);
++                    }
++                }
+                 if (chatAdapter != null) {
+                     ChatMessageCell cell = null;
+                     for (int i = 0; i < chatListView.getChildCount(); ++i) {

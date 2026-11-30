@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- These names are persisted by Android; keep them stable across app updates. -->
+    <style name="XgSplashStock" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintage" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAqua" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremium" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurbo" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNox" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetLight" parent="Theme.TMessages.Start">
+        <item name="android:windowBackground">@color/xg_splash_monet_light</item>
+        <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
+    </style>
+    <style name="XgSplashStockMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintageMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAquaMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremiumMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurboMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNoxMonetLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetDark" parent="Theme.TMessages.Start">
+        <item name="android:windowBackground">@color/xg_splash_monet_dark</item>
+        <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
+    </style>
+    <style name="XgSplashStockMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintageMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAquaMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremiumMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurboMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNoxMonetDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetAmoled" parent="Theme.TMessages.Start">
+        <item name="android:windowBackground">@android:color/system_neutral1_1000</item>
+        <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
+    </style>
+    <style name="XgSplashStockMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintageMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAquaMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremiumMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurboMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNoxMonetAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetAuto" parent="Theme.TMessages.Start">
+        <item name="android:windowBackground">@color/xg_splash_monet_auto</item>
+        <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
+    </style>
+    <style name="XgSplashStockMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintageMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAquaMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremiumMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurboMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNoxMonetAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetAutoAmoled" parent="Theme.TMessages.Start">
+        <item name="android:windowBackground">@color/xg_splash_monet_auto_amoled</item>
+        <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
+    </style>
+    <style name="XgSplashStockMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_stock</item>
+    </style>
+    <style name="XgSplashVintageMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_vintage</item>
+    </style>
+    <style name="XgSplashAquaMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_aqua</item>
+    </style>
+    <style name="XgSplashPremiumMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_premium</item>
+    </style>
+    <style name="XgSplashTurboMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_turbo</item>
+    </style>
+    <style name="XgSplashNoxMonetAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_nox</item>
+    </style>
+
+    <style name="XgSplashMonetIcon" parent="Theme.TMessages.Start.Monet" />
+    <style name="XgSplashMonetIconLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_monet</item>
+    </style>
+    <style name="XgSplashMonetIconDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_monet</item>
+    </style>
+    <style name="XgSplashMonetIconAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_monet</item>
+    </style>
+    <style name="XgSplashMonetIconAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_monet</item>
+    </style>
+    <style name="XgSplashMonetIconAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIcon" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIconLight" parent="XgSplashMonetLight">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIconDark" parent="XgSplashMonetDark">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIconAmoled" parent="XgSplashMonetAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIconAuto" parent="XgSplashMonetAuto">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+    <style name="XgSplashOldMonetIconAutoAmoled" parent="XgSplashMonetAutoAmoled">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/xg_splash_old_monet</item>
+    </style>
+</resources>

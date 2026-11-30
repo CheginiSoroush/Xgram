@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 27 Sep 2026 22:39:03 +0300
+Subject: clock format
+
+---
+ .../main/java/org/telegram/messenger/LocaleController.java    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+@@ -731,7 +731,7 @@ public class LocaleController {
+         }
+ 
+         systemDefaultLocale = Locale.getDefault();
+-        is24HourFormat = DateFormat.is24HourFormat(ApplicationLoader.applicationContext);
++        is24HourFormat = com.xgram.XgHooks.resolveClockFormat();
+         LocaleInfo currentInfo = null;
+         boolean override = false;
+ 
+@@ -2092,7 +2092,7 @@ public class LocaleController {
+         if (changingConfiguration) {
+             return;
+         }
+-        is24HourFormat = DateFormat.is24HourFormat(ApplicationLoader.applicationContext);
++        is24HourFormat = com.xgram.XgHooks.resolveClockFormat();
+         systemDefaultLocale = newConfig.locale;
+         if (languageOverride != null) {
+             if (currentLocaleInfo != null && localizationExternalSize > 0) {

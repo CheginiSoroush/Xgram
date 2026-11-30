@@ -1,0 +1,181 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 28 Oct 2026 22:35:59 +0200
+Subject: Show the message menu as an iOS-style card over a blurred chat, keep its actions reachable in short windows and fade it on close.
+
+---
+ .../ui/ActionBar/ActionBarPopupWindow.java    |  7 +--
+ .../java/org/telegram/ui/ChatActivity.java    | 54 ++++++++++++++++---
+ 2 files changed, 51 insertions(+), 10 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+@@ -476,11 +476,13 @@ public class ActionBarPopupWindow extends PopupWindow {
+                 setTranslationY(getMeasuredHeight() * (1f - backScaleY));
+             }
+             if (backgroundDrawable != null) {
++                boolean xg_pinning = swipeBackLayout != null && swipeBackLayout.xg_isCurrentForegroundPinningScrim();
++                int gapStartY = xg_pinning ? -1000000 : this.gapStartY;
+                 int start = gapStartY - (scrollView == null ? 0 : scrollView.getScrollY());
+                 int end = gapEndY - (scrollView == null ? 0 : scrollView.getScrollY());
+                 boolean hasGap = false;
+                 for (int i = 0; i < linearLayout.getChildCount(); i++) {
+-                    if (linearLayout.getChildAt(i) instanceof GapView && linearLayout.getChildAt(i).getVisibility() == View.VISIBLE) {
++                    if (!xg_pinning && linearLayout.getChildAt(i) instanceof GapView && linearLayout.getChildAt(i).getVisibility() == View.VISIBLE) {
+                         hasGap = true;
+                         break;
+                     }
+@@ -499,7 +501,6 @@ public class ActionBarPopupWindow extends PopupWindow {
+                         canvas.clipRect(0, bgPaddings.top, getMeasuredWidth(), getMeasuredHeight());
+                     }
+                     backgroundDrawable.setAlpha(applyAlpha ? backAlpha : 255);
+-                    boolean xg_pinning = swipeBackLayout != null && swipeBackLayout.xg_isCurrentForegroundPinningScrim();
+                     if (shownFromBottom && !xg_pinning) {
+                         final int height = getMeasuredHeight();
+                         AndroidUtilities.rectTmp2.set(0, (int) (height * (1.0f - backScaleY)), (int) (getMeasuredWidth() * backScaleX), height);
+@@ -1160,4 +1161,4 @@ public class ActionBarPopupWindow extends PopupWindow {
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1067,6 +1067,9 @@ public class ChatActivity extends BaseFragment implements
+ 
+     private final GlassSourceBitmap scrimBlur3SourceBitmap = new GlassSourceBitmap();
+     private BlurredBackgroundDrawableViewFactory scrimBlur3Factory = new BlurredBackgroundDrawableViewFactory(scrimBlur3SourceBitmap);
++    private float xg_menuShift;
++    private float xg_menuClipTop;
++    private boolean xg_menuColumn;
+     private Bitmap scrimBlurBitmap;
+     private BitmapShader scrimBlurBitmapShader;
+     private Paint scrimBlurBitmapPaint;
+@@ -11539,6 +11542,9 @@ public class ChatActivity extends BaseFragment implements
+                     if (cell != null) {
+                         cell.invalidate();
+                     }
++                    xg_menuShift = 0;
++                    xg_menuClipTop = 0;
++                    xg_menuColumn = false;
+                     setScrimView(null);
+                     scrimViewTask = null;
+                     scrimViewReaction = null;
+@@ -19044,6 +19050,11 @@ public class ChatActivity extends BaseFragment implements
+                     }
+                 } else {
+                     float listTop = chatListView.getY() + chatListViewPaddingTop - chatListViewPaddingVisibleOffset - AndroidUtilities.dp(4);
++                    final int xg_save = canvas.save();
++                    if (xg_menuClipTop > 0) {
++                        canvas.clipRect(0, xg_menuClipTop * Utilities.clamp(scrimViewProgress, 1f, 0f), getMeasuredWidth(), getMeasuredHeight());
++                    }
++                    canvas.translate(0, xg_menuShift * Utilities.clamp(scrimViewProgress, 1f, 0f));
+                     MessageObject.GroupedMessages scrimGroup;
+                     if (scrimView instanceof ChatMessageCell) {
+                         scrimGroup = ((ChatMessageCell) scrimView).getCurrentMessagesGroup();
+@@ -19142,6 +19153,10 @@ public class ChatActivity extends BaseFragment implements
+                         }
+                         viewClipTop += clipTop;
+                         viewClipBottom -= clipBottom;
++                        if (xg_menuColumn) {
++                            viewClipTop = -1e6f;
++                            viewClipBottom = 1e6f;
++                        }
+ 
+                         if (cell == null || !cell.getTransitionParams().animateBackgroundBoundsInner) {
+                             viewClipLeft = Math.max(viewClipLeft, chatListView.getLeft() + child.getX());
+@@ -19346,6 +19361,7 @@ public class ChatActivity extends BaseFragment implements
+                         }
+                         drawReactionsAfter.clear();
+                     }
++                    canvas.restoreToCount(xg_save);
+                 }
+ 
+                 if (scrimViewReaction == null && scrimViewAlpha < 1f) {
+@@ -32785,7 +32801,7 @@ public class ChatActivity extends BaseFragment implements
+ 
+             popupLayout.setBackground(scrimBlur3Factory.create(popupLayout, true)
+                 .setColorProvider(BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider))
+-                .setRadius(dp(12))
++                .setRadius(dp(XgConfig.IOS_MESSAGE_MENU.getValue() ? 24 : 12))
+                 .setPadding(dp(8)));
+ 
+             boolean addGap = false;
+@@ -33960,7 +33976,19 @@ public class ChatActivity extends BaseFragment implements
+             if (reactionsLayout != null) {
+                 reactionsLayout.setParentLayout(scrimPopupContainerLayout);
+             }
+-            scrimPopupWindow = new ActionBarPopupWindow(scrimPopupContainerLayout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT) {
++            final int xg_menuTop = AndroidUtilities.statusBarHeight + dp(12);
++            final int xg_menuBottom = contentView.getMeasuredHeight() - windowInsetsStateHolder.getCurrentMaxBottomInset() - dp(8);
++            final com.xgram.helpers.chat.MessageMenuPreviewHelper.Column xg_column = v instanceof ChatMessageCell && scrimViewReaction == null && scrimViewTask == null
++                    ? com.xgram.helpers.chat.MessageMenuPreviewHelper.create(contentView.getContext(), (ChatMessageCell) v, scrimPopupContainerLayout, reactionsLayout, chatListView.getWidth(), xg_menuBottom - xg_menuTop, this::closeMenu)
++                    : null;
++            if (xg_column != null) {
++                xg_column.onChanged = () -> {
++                    xg_menuShift = xg_column.shift;
++                    xg_menuClipTop = xg_column.clipTop;
++                    contentView.invalidate();
++                };
++            }
++            scrimPopupWindow = new ActionBarPopupWindow(xg_column != null ? xg_column.getView() : scrimPopupContainerLayout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT) {
+                 @Override
+                 public void dismiss() {
+                     super.dismiss();
+@@ -33987,7 +34015,8 @@ public class ChatActivity extends BaseFragment implements
+ 
+                 @Override
+                 public void dismiss(boolean animated) {
+-                    super.dismiss(animated);
++                    final boolean xg_fading = animated && xg_column != null && xg_column.close(() -> super.dismiss(false));
++                    if (!xg_fading) super.dismiss(animated);
+                     if (finalReactionsLayout1 != null) {
+                         finalReactionsLayout1.dismissParent(animated);
+                     }
+@@ -34051,7 +34080,7 @@ public class ChatActivity extends BaseFragment implements
+             } else {
+                 popupY = inBubbleMode ? 0 : AndroidUtilities.statusBarHeight;
+             }
+-            if (!inBubbleMode && !AndroidUtilities.isTablet()) {
++            if (xg_column == null && !inBubbleMode && !AndroidUtilities.isTablet()) {
+                 popupY = ChatHelper.reserveMenuRoomAbove(scrimPopupContainerLayout, popupY);
+             }
+             final int finalPopupX = scrimPopupX = popupX;
+@@ -34062,10 +34091,21 @@ public class ChatActivity extends BaseFragment implements
+                 if (scrimPopupWindow == null || fragmentView == null || scrimPopupWindow.isShowing() || !AndroidUtilities.isActivityRunning(getParentActivity())) {
+                     return;
+                 }
+-                scrimPopupWindow.showAtLocation(chatListView, Gravity.LEFT | Gravity.TOP, finalPopupX, finalPopupY);
++                if (xg_column != null) {
++                    final int menuBottom = contentView.getMeasuredHeight() - windowInsetsStateHolder.getCurrentMaxBottomInset() - dp(8);
++                    xg_column.show(scrimPopupWindow, chatListView, contentView, xg_menuTop, menuBottom);
++                    xg_menuShift = xg_column.shift;
++                    xg_menuClipTop = xg_column.clipTop;
++                    xg_menuColumn = true;
++                } else {
++                    xg_menuShift = 0;
++                    xg_menuClipTop = 0;
++                    xg_menuColumn = false;
++                }
++                scrimPopupWindow.showAtLocation(chatListView, Gravity.LEFT | Gravity.TOP, xg_column != null ? 0 : finalPopupX, xg_column != null ? 0 : finalPopupY);
+                 keepScrimPopupAboveKeyboard(scrimPopupWindow);
+                 if (isReactionsAvailableFinal && finalReactionsLayout != null) {
+-                    finalReactionsLayout.startEnterAnimation(true);
++                    finalReactionsLayout.startEnterAnimation(xg_column == null);
+                 }
+                 AndroidUtilities.runOnUIThread(() -> {
+                     if (scrimPopupWindowItems != null && scrimPopupWindowItems.length > 0 && scrimPopupWindowItems[0] != null) {
+@@ -34083,7 +34123,7 @@ public class ChatActivity extends BaseFragment implements
+             }
+             chatListView.stopScroll();
+             chatLayoutManager.setCanScrollVertically(false);
+-            dimBehindView(v, true);
++            dimBehindView(v, xg_column != null && !com.xgram.XgConfig.DISABLE_SCRIM_BLUR.getValue(), true);
+             hideHints(false);
+             if (topUndoView != null) {
+                 topUndoView.hide(true, 1);

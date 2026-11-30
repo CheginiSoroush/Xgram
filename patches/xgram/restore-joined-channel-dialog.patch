@@ -1,0 +1,77 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 26 Nov 2026 09:54:07 +0200
+Subject: Restore missing dialogs for channels the account has joined.
+
+---
+ .../org/telegram/messenger/MessagesController.java   | 12 ++++++++++++
+ .../java/org/telegram/messenger/MessagesStorage.java | 12 ++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -8038,6 +8038,8 @@ public class MessagesController extends BaseController implements NotificationCe
+                             dialog.view_forum_as_messages = res.full_chat.view_forum_as_messages;
+                             getMessagesStorage().setDialogViewThreadAsMessages(dialogId, res.full_chat.view_forum_as_messages);
+                         }
++                    } else {
++                        xg_loadMissingJoinedChannelDialog(chatId);
+                     }
+                 });
+             } else {
+@@ -13146,6 +13148,14 @@ public class MessagesController extends BaseController implements NotificationCe
+         getNotificationsController().deleteAllNotificationChannels();
+     }
+ 
++    public void xg_loadMissingJoinedChannelDialog(long channelId) {
++        TLRPC.Chat chat = getChat(channelId);
++        if (dialogs_dict.get(-channelId) == null && chat instanceof TLRPC.TL_channel &&
++                !chat.min && chat.access_hash != 0 && !ChatObject.isNotInChat(chat) && !ChatObject.isMonoForum(chat)) {
++            loadUnknownDialog(getInputPeer(-channelId), 0);
++        }
++    }
++
+     protected void loadUnknownDialog(final TLRPC.InputPeer peer, long taskId) {
+         if (peer == null) {
+             return;
+@@ -17522,6 +17532,7 @@ public class MessagesController extends BaseController implements NotificationCe
+             channelPts = channelsPts.get(channelId);
+             if (channelPts != 0) {
+                 AndroidUtilities.runOnUIThread(() -> {
++                    xg_loadMissingJoinedChannelDialog(channelId);
+                     NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onReceivedChannelDifference, channelId);
+                 });
+                 return;
+@@ -18532,6 +18543,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         pushMessages.add(obj);
+ 
+         getMessagesStorage().putMessages(messagesArr, true, true, false, 0, 0, 0);
++        getMessagesStorage().xg_listJoinedChannelDialog(-chatId);
+ 
+         AndroidUtilities.runOnUIThread(() -> {
+             updateInterfaceWithMessages(-chatId, pushMessages, 0);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+@@ -18081,6 +18081,18 @@ public class MessagesStorage extends BaseController {
+         });
+     }
+ 
++    // xgram: a channel previewed before joining is stored with folder_id -1, which the local join message never changes
++    public void xg_listJoinedChannelDialog(long dialogId) {
++        storageQueue.postRunnable(() -> {
++            try {
++                database.executeFast("UPDATE dialogs SET folder_id = 0 WHERE folder_id = -1 AND did = " + dialogId).stepThis().dispose();
++                unknownDialogsIds.remove(dialogId);
++            } catch (Exception e) {
++                checkSQLException(e);
++            }
++        });
++    }
++
+     public void updateDialogData(TLRPC.Dialog dialog) {
+         if (dialog == null) {
+             return;

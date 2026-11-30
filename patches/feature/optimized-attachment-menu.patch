@@ -1,0 +1,357 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dubzer <me@dubzer.dev>
+Date: Sat, 3 Oct 2026 02:28:07 +0300
+Subject: Optimize attachment photo and video opening
+
+Prepare photo textures before their first draw, including memory-cache
+hits. Animate the thumbnail without a hardware layer or opacity fade for
+the whole viewer. Show bottom controls immediately and reuse the stock
+selector fade and slide on every opening, including the first.
+
+On Android 14+, preallocate a GPU buffer after the attachment sheet opens,
+then capture the chat and gallery on tap. Fade this frozen backdrop to
+black during opening so the underlying windows can stop drawing sooner.
+Hide only the source thumbnail while recording, retaining the sheet
+background and overlapping toolbar. Fall back to an opaque black backdrop
+when capture is unavailable.
+
+Clip captions before their temporary alpha layers, draw edge shadows with
+direct gradients, and disable viewer blur. Keep stock button backgrounds
+and video timeline behavior, respecting the global glass-glare setting.
+---
+ .../org/telegram/messenger/ImageLoader.java   |   4 +
+ .../ChatAttachAlertPhotoLayout.java           |   5 +
+ .../java/org/telegram/ui/PhotoViewer.java     | 112 ++++++++++++++++--
+ 3 files changed, 109 insertions(+), 12 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
+@@ -2039,6 +2039,9 @@ public class ImageLoader {
+             if (image != null) {
+                 final ArrayList<ImageReceiver> finalImageReceiverArray = new ArrayList<>(imageReceiverArray);
+                 final ArrayList<Integer> finalImageReceiverGuidsArray = new ArrayList<>(imageReceiverGuidsArray);
++                for (ImageReceiver imageReceiver : finalImageReceiverArray) {
++                    com.xgram.helpers.media.AttachmentPreviewHelper.prepareAttachmentPreview(imageReceiver, image);
++                }
+                 AndroidUtilities.runOnUIThread(() -> {
+                     if (image instanceof AnimatedFileDrawable && !((AnimatedFileDrawable) image).isWebmSticker) {
+                         boolean imageSet = false;
+@@ -3469,6 +3472,7 @@ public class ImageLoader {
+             }
+             if (drawable != null) {
+                 cancelLoadingForImageReceiver(imageReceiver, true);
++                com.xgram.helpers.media.AttachmentPreviewHelper.prepareAttachmentPreview(imageReceiver, drawable);
+                 imageReceiver.setImageBitmapByKey(drawable, imageKey, ImageReceiver.TYPE_IMAGE, true, guid);
+                 imageSet = true;
+                 if (!imageReceiver.isForcePreview() && (mediaKey == null || mediaSet)) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+@@ -406,6 +406,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+             resumeCameraPreview();
+             AndroidUtilities.runOnUIThread(()-> setCurrentSpoilerVisible(-1, true), 150);
+             onSelectedItemsCountChanged(getSelectedCount());
++            com.xgram.helpers.media.AttachmentAnimationHelper.prepareAttachmentBackdrop(parentAlert);
+         }
+ 
+         @Override
+@@ -1067,6 +1068,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+                     if (parentAlert.isPollAttach) {
+                         avatarType = PhotoViewer.SELECT_TYPE_POLL_MEDIA;
+                     }
++                    com.xgram.helpers.media.AttachmentAnimationHelper.captureAttachmentBackdrop(PhotoViewer.getInstance(), parentAlert, object, avatarType, view);
+                     PhotoViewer.getInstance().openPhotoForSelect(arrayList, finalPosition, avatarType, false, photoViewerProvider, parentAlert.isPollAttach ? null : chatActivity);
+                     PhotoViewer.getInstance().setAvatarFor(parentAlert.getAvatarFor());
+                     if (parentAlert.isPhotoPicker && !parentAlert.isStickerMode) {
+@@ -3675,6 +3677,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+     public void onDestroy() {
+         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.cameraInitied);
+         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.albumsDidLoad);
++        com.xgram.helpers.media.AttachmentAnimationHelper.clearAttachmentBackdrop(parentAlert);
+     }
+ 
+     @Override
+@@ -3916,6 +3919,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+             checkCamera(true);
+         }
+         com.xgram.helpers.chat.AttachCameraHelper.onLayoutShown(this);
++        com.xgram.helpers.media.AttachmentAnimationHelper.prepareAttachmentBackdrop(parentAlert);
+     }
+ 
+     public void setCheckCameraWhenShown(boolean checkCameraWhenShown) {
+@@ -4134,6 +4138,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+     @Override
+     public void onOpenAnimationEnd() {
+         checkCamera(parentAlert != null && parentAlert.baseFragment instanceof ChatActivity && com.xgram.helpers.chat.AttachCameraHelper.isInstant());
++        com.xgram.helpers.media.AttachmentAnimationHelper.prepareAttachmentBackdrop(parentAlert);
+     }
+ 
+     @Override
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -2259,7 +2259,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                 return;
+             }
+ 
+-            if (animationInProgress != 0 && !AndroidUtilities.isTablet() && currentPlaceObject != null && currentPlaceObject.animatingImageView != null) {
++            if (com.xgram.helpers.media.AttachmentAnimationHelper.drawAttachmentBackdrop(PhotoViewer.this, canvas, getBounds())) {
++                // The frozen backdrop stays opaque while its black tint animates.
++            } else if (animationInProgress != 0 && !AndroidUtilities.isTablet() && currentPlaceObject != null && currentPlaceObject.animatingImageView != null) {
+                 animatingImageView.getClippedVisibleRect(visibleRect);
+                 if (!visibleRect.isEmpty()) {
+                     visibleRect.inset(dp(1f), dp(1f));
+@@ -6346,7 +6348,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+ 
+             @Override
+             public void invalidate() {
+-                if (SharedConfig.photoViewerBlurEnabled() && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
++                if (SharedConfig.photoViewerBlurEnabled()
++                        && !com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)
++                        && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
+                     return;
+                 }
+                 super.invalidate();
+@@ -6802,6 +6806,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         captionEdit = new CaptionPhotoViewer(containerView.getContext(), windowView, containerView, containerView, resourcesProvider, blurManager, this::applyCaption) {
+             private final Path path = new Path();
+ 
++            @Override
++            protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
++                if (child == editText && com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)) {
++                    int xg_save = canvas.save();
++                    // Stock creates a nearly viewer-sized alpha layer before clipping to the caption.
++                    // Clip first so the temporary layer only covers the visible caption, reducing
++                    // offscreen buffer size and rendering work during the opening animation.
++                    canvas.clipRect(bounds);
++                    boolean xg_result = super.drawChild(canvas, child, drawingTime);
++                    canvas.restoreToCount(xg_save);
++                    return xg_result;
++                }
++                return super.drawChild(canvas, child, drawingTime);
++            }
++
+             @Override
+             protected boolean customBlur() {
+                 return true;
+@@ -6901,7 +6920,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+ 
+             @Override
+             public void invalidate() {
+-                if (SharedConfig.photoViewerBlurEnabled() && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
++                if (SharedConfig.photoViewerBlurEnabled()
++                        && !com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)
++                        && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
+                     return;
+                 }
+                 super.invalidate();
+@@ -6967,6 +6988,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         topCaptionEdit = new CaptionPhotoViewer(activityContext, windowView, containerView, containerView, resourcesProvider, blurManager, this::applyCaption) {
+             private final Path path = new Path();
+ 
++            @Override
++            protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
++                if (child == editText && com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)) {
++                    int xg_save = canvas.save();
++                    // Stock creates a nearly viewer-sized alpha layer before clipping to the caption.
++                    // Clip first so the temporary layer only covers the visible caption, reducing
++                    // offscreen buffer size and rendering work during the opening animation.
++                    canvas.clipRect(bounds);
++                    boolean xg_result = super.drawChild(canvas, child, drawingTime);
++                    canvas.restoreToCount(xg_save);
++                    return xg_result;
++                }
++                return super.drawChild(canvas, child, drawingTime);
++            }
++
+             @Override
+             protected boolean customBlur() {
+                 return true;
+@@ -7011,7 +7047,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+ 
+             @Override
+             public void invalidate() {
+-                if (SharedConfig.photoViewerBlurEnabled() && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
++                if (SharedConfig.photoViewerBlurEnabled()
++                        && !com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)
++                        && (animationInProgress == 1 || animationInProgress == 2 || animationInProgress == 3)) {
+                     return;
+                 }
+                 super.invalidate();
+@@ -14585,6 +14623,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                 paintItem.setVisibility(View.GONE);
+                 tuneItem.setVisibility(View.GONE);
+             }
++            if (com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(this, sendPhotoType) && placeProvider.getSelectedCount() == 0) {
++                // Controls are visible immediately: do not animate an empty counter's initial "1" away.
++                photosCounterView.setScaleX(0.0f);
++                photosCounterView.setScaleY(0.0f);
++            }
+             updateSelectedCount();
+         } else {
+             setImageIndex(index);
+@@ -16974,7 +17017,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                         imageReceiver.setImage(ImageLocation.getForWebFile(webDocument), filter, placeHolder != null ? new BitmapDrawable(placeHolder.bitmap) : (isVideo && parentActivity != null ? parentActivity.getResources().getDrawable(R.drawable.nophotos) : null), null, object, cacheType);
+                     }
+                 } else {
+-                    imageReceiver.setImage(path, filter, placeHolder != null ? new BitmapDrawable(placeHolder.bitmap) : (isVideo && parentActivity != null ? parentActivity.getResources().getDrawable(R.drawable.nophotos) : null), null, imageSize);
++                    imageReceiver.setImage(ImageLocation.getForPath(path), filter, placeHolder != null ? new BitmapDrawable(placeHolder.bitmap) : (isVideo && parentActivity != null ? parentActivity.getResources().getDrawable(R.drawable.nophotos) : null), imageSize, null, com.xgram.helpers.media.AttachmentPreviewHelper.getAttachmentPreviewParentObject(this, object, sendPhotoType), 1);
+                 }
+ 
+                 if (cropTransform != null) {
+@@ -17998,8 +18041,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                     if (provider != null) {
+                         provider.onPreOpen();
+                     }
++                    final boolean xg_lightweightOpening = com.xgram.helpers.media.AttachmentAnimationHelper.prepareAttachmentOpening(PhotoViewer.this, sendPhotoType);
++                    if (xg_lightweightOpening) {
++                        // A fresh viewer starts fully shown; seed the hidden state for the existing selector entrance.
++                        checkImageView.setAlpha(0f);
++                        checkImageView.setTranslationY(-dpf2(24));
++                        photosCounterView.setAlpha(0f);
++                        photosCounterView.setTranslationY(-dpf2(24));
++                        toggleOnlyCheckImageView(true);
++                    }
+                     animationEndRunnable = () -> {
+                         animationEndRunnable = null;
++                        com.xgram.helpers.media.AttachmentAnimationHelper.finishAttachmentBackdrop(PhotoViewer.this);
+                         if (containerView == null || windowView == null) {
+                             return;
+                         }
+@@ -18057,8 +18110,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                         if (animatingImageViews.length > 1) {
+                             animators.add(ObjectAnimator.ofFloat(animatingImageView, View.ALPHA, 0f, 1f));
+                         }
++                        if (xg_lightweightOpening) {
++                            backgroundDrawable.setAlpha(255);
++                            Animator xg_backdropAnimator = com.xgram.helpers.media.AttachmentAnimationHelper.beginAttachmentBackdrop(PhotoViewer.this);
++                            if (xg_backdropAnimator != null) {
++                                animators.add(xg_backdropAnimator);
++                            }
++                        } else {
+                         animators.add(ObjectAnimator.ofInt(backgroundDrawable, AnimationProperties.COLOR_DRAWABLE_ALPHA, 0, 255));
++                        }
++                        if (!xg_lightweightOpening) {
+                         animators.add(ObjectAnimator.ofFloat(containerView, View.ALPHA, 0.0f, 1.0f));
++                        }
+                         animators.add(ObjectAnimator.ofFloat(navigationBar, View.ALPHA, 0.0f, 1.0f));
+                         if (sendPhotoType == SELECT_TYPE_AVATAR) {
+                             animators.add(ObjectAnimator.ofFloat(photoCropView, View.ALPHA, 0, 1.0f));
+@@ -18079,7 +18142,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                             }
+                         });
+ 
+-                        containerView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
++                        // The lightweight path animates the thumbnail separately; caching the whole
++                        // container in a hardware layer adds a large texture allocation during opening.
++                        if (!xg_lightweightOpening) {
++                            containerView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
++                        }
+                         setCaptionHwLayerEnabled(false);
+                         transitionAnimationStartTime = System.currentTimeMillis();
+                         AndroidUtilities.runOnUIThread(() -> {
+@@ -18894,6 +18961,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+     }
+ 
+     public void destroyPhotoViewer() {
++        com.xgram.helpers.media.AttachmentAnimationHelper.finishAttachmentBackdrop(this);
+         com.xgram.helpers.media.AttachmentPreviewHelper.clearAttachmentPreviews(this);
+         if (parentActivity == null || windowView == null) {
+             return;
+@@ -18938,6 +19006,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+     }
+ 
+     private void onPhotoClosed(PlaceProviderObject object) {
++        com.xgram.helpers.media.AttachmentAnimationHelper.finishAttachmentBackdrop(this);
+         com.xgram.helpers.media.AttachmentPreviewHelper.clearAttachmentPreviews(this);
+         if (doneButtonPressed) {
+             releasePlayer(true);
+@@ -20723,14 +20792,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         if (!fancyShadows) {
+             return;
+         }
++        int top = (int) (AndroidUtilities.statusBarHeight * 1.5f) + ActionBar.getCurrentActionBarHeight();
++        int bottom = AndroidUtilities.navigationBarHeight + pickerView.getHeight() + (captionEdit.getVisibility() == View.VISIBLE ? captionEdit.getEditTextHeightClosedKeyboard() / 2 + dp(20) : 0);
++        if (com.xgram.helpers.media.AttachmentAnimationHelper.drawAttachmentShadows(this, sendPhotoType, canvas,
++                containerView.getWidth(), containerView.getHeight() + AndroidUtilities.navigationBarHeight,
++                top, bottom, backgroundDrawable.getAlpha(), actionBar, pickerView)) {
++            return;
++        }
+         float maxAlpha = !SharedConfig.photoViewerBlurEnabled() ? 1f : blurAlpha.set(animationInProgress == 0 || animationInProgress == 2 || animationInProgress == 3);
+         if (maxAlpha <= 0) {
+             return;
+         }
+ 
+-        int top = (int) (AndroidUtilities.statusBarHeight * 1.5f) + ActionBar.getCurrentActionBarHeight();
+-        int bottom = AndroidUtilities.navigationBarHeight + pickerView.getHeight() + (captionEdit.getVisibility() == View.VISIBLE ? captionEdit.getEditTextHeightClosedKeyboard() / 2 + dp(20) : 0);
+-
+         if (clipFancyShadows == null) {
+             clipFancyShadows = new Path();
+             topFancyShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+@@ -22391,6 +22464,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+     private final LongSparseArray<RenderNode> matrixRenderNodes = new LongSparseArray<>();
+ 
+     public boolean BLUR_RENDERNODE() {
++        // Viewer blur adds separate rendering passes even when the backdrop is frozen.
++        if (com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(this, sendPhotoType)) {
++            return false;
++        }
+         return !textureViewSkipRender
+             && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+             && SharedConfig.useNewBlur
+@@ -22471,7 +22548,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+     }
+ 
+     public void drawCaptionBlur(Canvas canvas, BlurringShader.StoryBlurDrawer drawer, int bgColor, int overlayColor, boolean clip, boolean allowTransparent, boolean allowCrossfade, boolean glass) {
+-        if (!SharedConfig.photoViewerBlurEnabled()) {
++        final boolean xg_blurEnabled = SharedConfig.photoViewerBlurEnabled()
++            && !com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(this, sendPhotoType);
++        if (!xg_blurEnabled) {
+             bgColor = Theme.multAlpha(bgColor, 0.75f);
+         }
+         if (BLUR_RENDERNODE()) {
+@@ -22492,7 +22571,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             }
+             return;
+         }
+-        float maxAlpha = !SharedConfig.photoViewerBlurEnabled() ? 1f : blurAlpha.set(animationInProgress == 0 || animationInProgress == 2 || animationInProgress == 3);
++        float maxAlpha = !xg_blurEnabled ? 1f : blurAlpha.set(animationInProgress == 0 || animationInProgress == 2 || animationInProgress == 3);
+ 
+         drawer.paint.setShader(null);
+         if (bgColor != 0) {
+@@ -22501,7 +22580,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             canvas.drawPaint(drawer.paint);
+         }
+ 
+-        if (!SharedConfig.photoViewerBlurEnabled() || animationInProgress != 0) {
++        if (!xg_blurEnabled || animationInProgress != 0) {
+             blurAlpha.set(0, true);
+             if (overlayColor != 0) {
+                 drawer.paint.setColor(overlayColor);
+@@ -23059,6 +23138,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         if (stickerMakerView != null && stickerMakerView.isThanosInProgress) {
+             return;
+         }
++        if (com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(this, sendPhotoType)) {
++            return;
++        }
+         if (!BLUR_RENDERNODE() && !SharedConfig.photoViewerBlurEnabled()) {
+             return;
+         }
+@@ -24367,6 +24449,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             // setMeasuredDimension(widthSize, heightSize);
+             ViewGroup.LayoutParams layoutParams = animatingImageView.getLayoutParams();
+             animatingImageView.measure(MeasureSpec.makeMeasureSpec(layoutParams.width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(layoutParams.height, MeasureSpec.AT_MOST));
++            if (com.xgram.helpers.media.AttachmentAnimationHelper.isLightweightAttachmentPreview(PhotoViewer.this, sendPhotoType)) {
++                // Controls appear immediately; apply their final margins before the first frame, not in onLayout's posted callback.
++                int xg_statusBarHeight = isStatusBarVisible() ? AndroidUtilities.statusBarHeight : 0;
++                ((LayoutParams) checkImageView.getLayoutParams()).topMargin = (ActionBar.getCurrentActionBarHeight() - dp(34)) / 2 + xg_statusBarHeight;
++                ((LayoutParams) photosCounterView.getLayoutParams()).topMargin = (ActionBar.getCurrentActionBarHeight() - dp(40)) / 2 + xg_statusBarHeight;
++            }
+             containerView.measure(MeasureSpec.makeMeasureSpec(widthSize, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(heightSize, MeasureSpec.EXACTLY));
+             navigationBar.measure(MeasureSpec.makeMeasureSpec(widthSize, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(navigationBarHeight, MeasureSpec.EXACTLY));
+         }

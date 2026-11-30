@@ -1,0 +1,102 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 12 Aug 2026 23:17:45 +0400
+Subject: music sheet bugfixes
+
+---
+ .../ui/Components/AudioPlayerAlert.java       | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+@@ -316,8 +316,32 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
+             private int lastMeasturedHeight;
+             private int lastMeasturedWidth;
+ 
++            private float xg_downX, xg_downY;
++            private boolean xg_headerTracking, xg_headerForwarding, xg_backdropTracking;
++
++            private void xg_forwardToListView(MotionEvent e, int action) {
++                MotionEvent forwarded = MotionEvent.obtain(e);
++                if (action != -1) {
++                    forwarded.setAction(action);
++                }
++                forwarded.offsetLocation(-listView.getX(), -listView.getY());
++                listView.dispatchTouchEvent(forwarded);
++                forwarded.recycle();
++            }
++
+             @Override
+             public boolean onTouchEvent(MotionEvent e) {
++                if (xg_headerForwarding) {
++                    if (!isDismissed()) {
++                        xg_forwardToListView(e, -1);
++                    }
++                    int action = e.getActionMasked();
++                    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
++                        xg_headerForwarding = false;
++                        xg_headerTracking = false;
++                    }
++                    return true;
++                }
+                 return !isDismissed() && super.onTouchEvent(e);
+             }
+ 
+@@ -349,6 +373,9 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
+                 int contentSize = dp(179 + (!isMyList() && !noforwards ? 52 : 0));
+                 if (playlist.size() > 1) {
+                     contentSize += backgroundPaddingTop + playlist.size() * dp(56);
++                    if (isProfilePlaylist) {
++                        contentSize += ActionBar.getCurrentActionBarHeight();
++                    }
+                 }
+                 int padding;
+                 if (searching || keyboardVisible) {
+@@ -385,6 +412,45 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
+ 
+             @Override
+             public boolean onInterceptTouchEvent(MotionEvent ev) {
++                final boolean xg_profileSheet = isProfilePlaylist && !searching && !keyboardVisible;
++                final float xg_sheetTop = actionBar.getY() + AndroidUtilities.statusBarHeight;
++                switch (ev.getActionMasked()) {
++                    case MotionEvent.ACTION_DOWN:
++                        xg_headerTracking = xg_profileSheet
++                            && ev.getY() >= actionBar.getY()
++                            && ev.getY() <= actionBar.getY() + actionBar.getMeasuredHeight();
++                        xg_backdropTracking = xg_profileSheet && scrollOffsetY != 0
++                            && actionBarBackground.getAlpha() == 0.0f
++                            && ev.getY() < xg_sheetTop;
++                        xg_downX = ev.getX();
++                        xg_downY = ev.getY();
++                        break;
++                    case MotionEvent.ACTION_MOVE: {
++                        final float dx = ev.getX() - xg_downX;
++                        final float dy = ev.getY() - xg_downY;
++                        final int slop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
++                        if (xg_backdropTracking && Math.hypot(dx, dy) > slop) {
++                            xg_backdropTracking = false;
++                        }
++                        if (xg_headerTracking && !xg_headerForwarding && Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx)) {
++                            xg_headerForwarding = true;
++                            xg_forwardToListView(ev, MotionEvent.ACTION_DOWN);
++                            return true;
++                        }
++                        break;
++                    }
++                    case MotionEvent.ACTION_UP:
++                    case MotionEvent.ACTION_CANCEL:
++                        xg_headerTracking = false;
++                        if (xg_backdropTracking) {
++                            xg_backdropTracking = false;
++                            if (ev.getActionMasked() == MotionEvent.ACTION_UP && !isDismissed()) {
++                                dismiss();
++                                return true;
++                            }
++                        }
++                        break;
++                }
+                 if (ev.getAction() == MotionEvent.ACTION_DOWN && scrollOffsetY != 0 && actionBar.getAlpha() == 0.0f) {
+                     boolean dismiss;
+                     if (listAdapter.getItemCount() > 0) {

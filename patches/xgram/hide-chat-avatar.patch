@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 4 Oct 2026 09:56:37 +0300
+Subject: xgram__hide-chat-avatar: option to hide the chat header avatar
+
+---
+ .../org/telegram/ui/Components/ChatAvatarContainer.java    | 2 +-
+ .../src/main/java/org/telegram/ui/ProfileActivity.java     | 7 +------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
+@@ -251,7 +251,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+             if (parentFragment == null || (parentFragment.getChatMode() != ChatActivity.MODE_QUICK_REPLIES && parentFragment.getChatMode() != ChatActivity.MODE_WELCOME_MESSAGES && parentFragment.getChatMode() != ChatActivity.MODE_EDIT_BUSINESS_LINK) && parentFragment.getChatMode() != ChatActivity.MODE_SUGGESTIONS && !parentFragment.isInBotForumMode()) {
+                 sharedMediaPreloader = new SharedMediaLayout.SharedMediaPreloader(baseFragment);
+             }
+-            avatarImageIsHidden = parentFragment != null && (
++            avatarImageIsHidden = com.xgram.helpers.XgUtils.hideChatAvatar() || parentFragment != null && (
+                 parentFragment.isThreadChat() && !parentFragment.isReplyChatComment() ||
+                 parentFragment.getChatMode() == ChatActivity.MODE_PINNED ||
+                 parentFragment.getChatMode() == ChatActivity.MODE_QUICK_REPLIES ||
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+@@ -6695,7 +6695,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+         if (listView == null) return;
+         final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) avatarContainer.getLayoutParams();
+         avatarX = listView.getMeasuredWidth() / 2f - (params.width * avatarScale * 0.5f);
+-        if (openAnimationInProgress) {
++        if (openAnimationInProgress && !Float.isNaN(prevAvatarTranslation)) {
+             avatarX = lerp(prevAvatarTranslation, avatarX, avatarAnimationProgress);
+         }
+         avatarContainer.setTranslationX(avatarX);
+@@ -10531,9 +10531,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+ 
+             if (previousTransitionFragment != null) {
+                 ChatAvatarContainer avatarContainer = previousTransitionFragment.getAvatarContainer();
+-                if (avatarContainer != null) {
+-                    prevAvatarTranslation = computePreviousAvatarX(avatarContainer);
+-                }
+                 if (avatarContainer != null && avatarContainer.getSubtitleTextView() instanceof SimpleTextView && ((SimpleTextView) avatarContainer.getSubtitleTextView()).getLeftDrawable() != null || avatarContainer.statusMadeShorter[0] || isPreviousTopicsSubtitleDifferent(avatarContainer)) {
+                     transitionOnlineText = avatarContainer.getSubtitleTextView();
+                     transitionOnlineTextOffsetX = getTransitionOnlineTextOffsetX();
+@@ -10629,7 +10626,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+             if (previousFragment instanceof ChatActivity) {
+                 ChatAvatarContainer avatarContainer = ((ChatActivity) previousFragment).getAvatarContainer();
+                 AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
+-                    prevAvatarTranslation = ViewPositionWatcher.computeXCoordinateInParent(avatarContainer.avatarImageView, (ViewGroup) previousFragment.fragmentView);
+                     fixAvatarImageInCenter();
+                 });
+                 View subtitleTextView = avatarContainer.getSubtitleTextView();
+@@ -10643,7 +10639,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                 // topics, also in the side panel of the chat list: the avatar goes back to where the header shows it
+                 final ChatAvatarContainer avatarContainer = previousTransitionFragment.getAvatarContainer();
+                 AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
+-                    prevAvatarTranslation = computePreviousAvatarX(avatarContainer);
+                     fixAvatarImageInCenter();
+                 });
+                 if (isPreviousTopicsSubtitleDifferent(avatarContainer)) {

@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 16 Nov 2026 00:46:43 +0200
+Subject: Routes message text and caption rewrites through the regex text cleaner.
+
+---
+ .../org/telegram/messenger/MessageObject.java  | 18 ++++++++++++++++--
+ .../messenger/NotificationsController.java     |  2 +-
+ .../java/org/telegram/ui/Cells/DialogCell.java |  2 +-
+ 3 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -352,6 +352,7 @@ public class MessageObject {
+ 
+     public boolean forceUpdate;
+     public boolean xg_spoiled;
++    public TLRPC.TL_textWithEntities xg_rewrite;
+ 
+     public SendAnimationData sendAnimationData;
+ 
+@@ -3942,7 +3943,7 @@ public class MessageObject {
+             if (type == TYPE_ARTICLE) {
+                 generateLayout(null);
+             } else {
+-                applyNewText(messageOwner.message);
++                applyNewText(xg_rewrite != null ? xg_rewrite.text : messageOwner.message);
+                 generateCaption();
+             }
+             return replyUpdated || true;
+@@ -4001,7 +4002,8 @@ public class MessageObject {
+     public void applyNewText() {
+         translated = false;
+         summarized = false;
+-        applyNewText(messageOwner.message);
++        xg_rewrite = com.xgram.helpers.chat.TextCleanerHelper.getRewrite(this);
++        applyNewText(xg_rewrite != null ? xg_rewrite.text : messageOwner.message);
+     }
+ 
+     public void applyNewText(CharSequence text) {
+@@ -4870,6 +4872,7 @@ public class MessageObject {
+     }
+ 
+     private void updateMessageText(AbstractMap<Long, TLRPC.User> users, AbstractMap<Long, TLRPC.Chat> chats, LongSparseArray<TLRPC.User> sUsers, LongSparseArray<TLRPC.Chat> sChats) {
++        xg_rewrite = com.xgram.helpers.chat.TextCleanerHelper.getRewrite(this);
+         TLRPC.User fromUser = null;
+         TLRPC.Chat fromChat = null;
+         if (messageOwner.from_id instanceof TLRPC.TL_peerUser) {
+@@ -6409,6 +6412,9 @@ public class MessageObject {
+                 } else {
+                     messageText = messageOwner.message;
+                 }
++                if (xg_rewrite != null) {
++                    messageText = xg_rewrite.text;
++                }
+             }
+         }
+ 
+@@ -7961,6 +7967,11 @@ public class MessageObject {
+         captionLinksHidden = hideLinks;
+         String text = messageOwner.message;
+         ArrayList<TLRPC.MessageEntity> entities = messageOwner.entities;
++        xg_rewrite = com.xgram.helpers.chat.TextCleanerHelper.getRewrite(this);
++        if (xg_rewrite != null) {
++            text = xg_rewrite.text;
++            entities = xg_rewrite.entities;
++        }
+         boolean forceManualEntities = false;
+         if (type == TYPE_STORY) {
+             if (messageOwner.media != null && messageOwner.media.storyItem != null) {
+@@ -8344,6 +8355,9 @@ public class MessageObject {
+                 return xg_tt != null ? xg_tt.entities : null;
+             }
+         }
++        if (xg_rewrite != null) {
++            return xg_rewrite.entities;
++        }
+         return messageOwner.entities;
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -2638,7 +2638,7 @@ public class NotificationsController extends BaseController implements Notificat
+         if (messageObject == null || messageObject.messageOwner == null) {
+             return null;
+         }
+-        String text = messageObject.messageOwner.message;
++        String text = messageObject.xg_rewrite != null ? messageObject.xg_rewrite.text : messageObject.messageOwner.message;
+         if (text == null || messageObject.messageOwner.entities == null && !com.xgram.helpers.chat.BlockedMessagesHelper.shouldSpoil(messageObject)) {
+             return null;
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+@@ -6271,7 +6271,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                 }
+             }
+         } else if (message.messageOwner.message != null) {
+-            CharSequence mess = message.messageOwner.message;
++            CharSequence mess = message.xg_rewrite != null ? message.xg_rewrite.text : message.messageOwner.message;
+             if (message.hasHighlightedWords()) {
+                 if (message.messageTrimmedToHighlight != null) {
+                     mess = message.messageTrimmedToHighlight;

@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 2 Nov 2026 15:34:08 +0200
+Subject: add a sleep timer to the music player
+
+---
+ .../main/java/org/telegram/messenger/MediaController.java | 4 ++++
+ .../java/org/telegram/ui/Components/AudioPlayerAlert.java | 8 ++++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -4058,6 +4058,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+                         if (playbackState == ExoPlayer.STATE_ENDED || (playbackState == ExoPlayer.STATE_IDLE || playbackState == ExoPlayer.STATE_BUFFERING) && playWhenReady && messageObject.audioProgress >= 0.999f) {
+                             messageObject.audioProgress = 1f;
+                             NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingProgressDidChanged, messageObject.getId(), 0);
++                            if (com.xgram.helpers.media.SleepTimerHelper.onTrackEnded()) {
++                                cleanupPlayer(true, hasNoNextVoiceOrRoundVideoMessage(), messageObject.isVoice(), false);
++                                return;
++                            }
+                             final boolean restored = restoreMusicPlaylistState();
+                             if (!restored) {
+                                 if (!playlist.isEmpty() && (playlist.size() > 1 || !messageObject.isVoice())) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+@@ -129,6 +129,9 @@ import java.util.ArrayList;
+ import java.util.HashSet;
+ import java.util.List;
+ 
++import com.xgram.helpers.media.SleepTimerHelper;
++import com.xgram.ui.SleepTimerDialog;
++
+ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, DownloadController.FileDownloadProgressListener {
+ 
+     public static AudioPlayerAlert instance;
+@@ -2951,6 +2954,11 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
+             o.dismiss();
+             onSubItemClick(7);
+         });
++        final String sleepTimerText = getString(R.string.XgSleepTimer) + " · " + (SleepTimerHelper.isActive() ? SleepTimerHelper.formatRemaining() : getString(R.string.XgSleepTimerOff));
++        o.add(R.drawable.menu_feature_hourglass, sleepTimerText, () -> {
++            o.dismiss();
++            SleepTimerDialog.show(getContext(), resourcesProvider);
++        });
+         o.setTranslationY(dp(64));
+         o.show();
+     }

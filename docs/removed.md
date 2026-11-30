@@ -1,0 +1,29 @@
+# removed features
+
+what Xgram used to have and no longer ships, and why. one row per feature, rows are not rewritten.
+
+## removed
+
+| feature | what it did | why it is gone |
+| --- | --- | --- |
+| dc status page | showed the state and ping of every telegram datacenter | rarely used and hard to find. the code is deleted: `DatacenterStatusActivity`, `DatacenterPing`, `TelegramDc`, `Obfuscated2` |
+| old config migrations | imported legacy keys for ghost mode, self-destruct, regex filter, translation language and feed | old keys are no longer read. `ConfigSanitizer` resets a broken value to its default on load. only recent migrations stay: archive scope, dialogs fab, center title |
+| own icon packs | xgram's own phosphor and vkui icon sets | the bundled `.icons` packs are used instead |
+| download queue | large files downloaded one at a time in request order, with a downloads list in the chats menu and cancel | the author does not use it and some of its parts caused download problems. the file reference and download patches it touched were rolled back to the upstream versions |
+| keep downloads in background | downloads kept running when you scrolled away or left the chat, with an optional wake lock while downloading | the author does not use it and some of its parts caused problems with downloads. the wake lock option only worked under it and went with it |
+| custom edited and deleted marks | your own text for the "edited" and "deleted" labels on messages | too narrow for the core app. it lives in the custom marks plugin instead |
+| drawer material 3 sections | grouped side drawer rows into rounded cards | dropped after the merge brought in a different material 3 drawer redesign that is now the base, so the two styles do not stack |
+| raise fab buttons | a toggle that lifted the chat-list buttons a few dp | it had no effect: the code that read it was never called |
+| offset for bottom bar | a toggle for how far the chat-list buttons sit above the bottom bar | it had no effect: the code that read it was never called. `tg://xgramSettings/dialogs-fab-offset-for-bottom-bar` now opens the hide on scroll row |
+| thicken bold text | a fonts toggle that faked a bold weight for custom fonts without one | it only touched non-variable fonts lacking a bold face and needed a restart, so it did almost nothing. the fake bold stays always on. `tg://xgramSettings/thicken-bold-text` now opens the fonts page |
+| save last seen | kept showing a contact's last online time after they hid their status | it worked only some of the time and could show a wrong time, so it needs more work before it can come back. `tg://xgramSettings/save-last-seen` now opens the save read time row |
+| forward pro | a full-screen forward editor with a message preview, comment placement and extra send toggles on top of stock forwarding | it was hard to maintain, caused more trouble than it was worth and the project does not need it. local message edit and forwarding without the sender header stay. `tg://xgramSettings/forward-pro` and `tg://xgramSettings/forward-pro-replace` now open the remember all replies row |
+| mask app name on the server | replaced the xgram or Xgram name in the sessions list with the app name and cut the build hash from the version | it only changed what this device showed and hid nothing from the server or other devices. `tg://xgramSettings/mask-server-app-name` now opens the force no vibration row |
+| extra pinned chats slider | capped how many chats could be pinned beyond the telegram limit, from 5 to 500, dropping the oldest local pin when full | one more setting than the feature needs, local pins are now unlimited. `tg://xgramSettings/unlimited-pinned-chats-count` now opens the unlimited pinned chats row |
+| protected chats slider | a three-stop slider for protected chats: off, copy only, or full bypass of forwarding, copying and saving | copy only was a half step nobody needed, so it is one switch again. anyone who had copy only or full bypass gets the switch on after the update. `tg://xgramSettings/restricted-content` and `tg://xgramSettings/allow-copy-restricted` now open the protected chats switch |
+
+## how to add a row
+
+- name the feature the way the settings page did.
+- say what it did in one short phrase.
+- give the reason in a form that is fine to show publicly.

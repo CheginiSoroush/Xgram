@@ -1,0 +1,182 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 12 Nov 2026 18:05:57 +0200
+Subject: Stretch channel posts, photos and albums to the chat width.
+
+---
+ .../org/telegram/messenger/MessageObject.java | 24 +++++++++++++++++--
+ .../telegram/ui/Cells/ChatMessageCell.java    | 21 +++++++++++++++-
+ 2 files changed, 42 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -1398,6 +1398,7 @@ public class MessageObject {
+         }
+ 
+         private int maxSizeWidth = 800;
++        public int xg_wideKey;
+ 
+         public final TransitionParams transitionParams = new TransitionParams();
+ 
+@@ -1440,6 +1441,7 @@ public class MessageObject {
+ 
+             maxSizeWidth = 800;
+             int firstSpanAdditionalSize = 200;
++            xg_wideKey = com.xgram.helpers.chat.WidePostLayout.groupKey(this);
+ 
+             int count = messages.size();
+             if (count == 1) {
+@@ -1549,6 +1551,10 @@ public class MessageObject {
+                 maxSizeWidth -= 50;
+                 firstSpanAdditionalSize += 50;
+             }
++            if (xg_wideKey != 0) {
++                maxSizeWidth = com.xgram.helpers.chat.WidePostLayout.groupSpan(messages.get(0).xg_wideLeadingInset());
++                firstSpanAdditionalSize = 1000 - maxSizeWidth;
++            }
+ 
+             int minHeight = dp(120);
+             int minWidth = (int) (dp(120) / (Math.min(AndroidUtilities.displaySize.x, AndroidUtilities.displaySize.y) / (float) maxSizeWidth));
+@@ -7148,7 +7154,7 @@ public class MessageObject {
+             // A rich message fills its max width, so any change of it must regenerate the layout
+             // (e.g. a Fold's inner tablet chat pane is only ~18dp wider than its cover screen).
+             final int tolerance = type == TYPE_ARTICLE ? 0 : dp(52);
+-            if (Math.abs(generatedWithMinSize - newMinSize) > tolerance || generatedWithDensity != AndroidUtilities.density || generatedWithFontSize != newFontSize || generatedWithCompactMode != isCompactMode()) {
++            if (Math.abs(generatedWithMinSize - newMinSize) > tolerance || generatedWithDensity != AndroidUtilities.density || generatedWithFontSize != newFontSize || generatedWithCompactMode != isCompactMode() || xg_wideLayoutKey != com.xgram.helpers.chat.WidePostLayout.layoutKey(this)) {
+                 layoutCreated = false;
+             }
+         }
+@@ -8811,7 +8817,7 @@ public class MessageObject {
+         return isEmbedVideoCached = messageOwner != null && messageOwner.media != null && messageOwner.media.webpage != null && !TextUtils.isEmpty(WebPlayerView.getYouTubeVideoId(messageOwner.media.webpage.url));
+     }
+ 
+-    private int getParentWidth() {
++    public int getParentWidth() {
+         if (preview && parentWidth > 0)
+             return parentWidth;
+         if (AndroidUtilities.isTablet())
+@@ -8892,6 +8898,7 @@ public class MessageObject {
+         if (emojiOnlyCount >= 1 && totalAnimatedEmojiCount <= 100 && (emojiOnlyCount - totalAnimatedEmojiCount) < (SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_HIGH ? 100 : 50) && (hasValidReplyMessageObject() || isForwarded())) {
+             maxWidth = Math.min(maxWidth, (int) (generatedWithMinSize * .65f));
+         }
++        if (xg_isWide()) maxWidth = com.xgram.helpers.chat.WidePostLayout.textWidth(this);
+         return maxWidth;
+     }
+ 
+@@ -9065,6 +9072,7 @@ public class MessageObject {
+     }
+ 
+     public void generateLayout(TLRPC.User fromUser) {
++        xg_wideLayoutKey = com.xgram.helpers.chat.WidePostLayout.layoutKey(this);
+         if (type == TYPE_ARTICLE) {
+             final int maxWidth = getMaxMessageTextWidth();
+             if (richLayout == null || messageOwner != null && richLayout.needsUpdate(getDisplayRichMessage(), maxWidth)) {
+@@ -10481,6 +10489,18 @@ public class MessageObject {
+ 
+     // cached: checked while drawing, and a message doesn't change its dialog
+     private byte agentBotDialog; // 0 unknown, 1 no, 2 yes
++    public byte xg_wideState;
++    public int xg_wideGeneration;
++    public int xg_wideLayoutKey;
++
++    public boolean xg_isWide() {
++        return com.xgram.helpers.chat.WidePostLayout.isWide(this);
++    }
++
++    public int xg_wideLeadingInset() {
++        if (sideMenuEnabled) return dp(64);
++        return needDrawAvatarInternal() && !isOutOwner() && !messageOwner.isThreadMessage ? dp(52) : 0;
++    }
+ 
+     public boolean isCompactMode() {
+         if (SharedConfig.compactMode) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -6299,6 +6299,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+     public MultiLayoutTypingAnimator botDraftTypingAnimator;
+ 
+     public void setMessageContent(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, boolean bottomNear, boolean topNear, boolean firstInChat, boolean lastInChatList) {
++        if (groupedMessages != null && com.xgram.helpers.chat.WidePostLayout.ensureGroup(groupedMessages, this)) currentMessageObject = null;
+         if (messageObject.checkLayout() || currentPosition != null && lastHeight != AndroidUtilities.displaySize.y) {
+             currentMessageObject = null;
+         }
+@@ -6526,6 +6527,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                 }
+                 drawSummarizeButton = false;
+             }
++            if (messageObject.xg_isWide()) {
++                drawSideButton = 0;
++                drawSummarizeButton = false;
++            }
+             hasReplyQuote = false;
+             isReplyQuote = false;
+             isReplyTaskOrPollOption = false;
+@@ -6977,6 +6982,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                     // matches MessageObject#getMaxMessageTextWidth: full chat width minus 16dp on each side
+                     maxWidth = getCompactContentWidth();
+                 }
++                if (messageObject.xg_isWide()) maxWidth = com.xgram.helpers.chat.WidePostLayout.textWidth(messageObject);
+                 drawName = drawAvatar || hasCompactNameAvatar() || isPinnedChat || isSavedChat && !messageObject.isOutOwner() && (messageObject.getSavedDialogId() < 0 || messageObject.getSavedDialogId() == UserObject.ANONYMOUS) || (messageObject.messageOwner.peer_id != null && messageObject.messageOwner.peer_id.channel_id != 0 && (!messageObject.isOutOwner() || messageObject.isSupergroup())) || messageObject.isImportedForward() && messageObject.messageOwner.fwd_from.from_id == null;
+ 
+                 availableTimeWidth = maxWidth;
+@@ -9207,7 +9213,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                         documentAttach = messageObject.getDocument();
+                         documentAttachType = DOCUMENT_ATTACH_TYPE_ROUND;
+                     } else {
+-                        if (AndroidUtilities.isTablet()) {
++                        if (messageObject.xg_isWide() && com.xgram.helpers.chat.WidePostLayout.isStretchableMedia(messageObject)) {
++                            photoWidth = com.xgram.helpers.chat.WidePostLayout.photoWidth(messageObject, false);
++                            useFullWidth = true;
++                        } else if (AndroidUtilities.isTablet()) {
+                             photoWidth = (int) (AndroidUtilities.getMinTabletSide() * 0.7f);
+                         } else {
+                             if (
+@@ -9416,6 +9425,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                         h = (int) (0.61f * w);
+                     }
+ 
++                    if (currentMessagesGroup == null && w > 0 && messageObject.xg_isWide() && com.xgram.helpers.chat.WidePostLayout.isStretchableMedia(messageObject)) {
++                        int xgWidth = com.xgram.helpers.chat.WidePostLayout.photoWidth(messageObject, mediaBackground);
++                        h = Math.min(photoHeight, Math.max(dp(1), Math.round(h * (xgWidth / (float) w))));
++                        w = xgWidth;
++                    }
+                     int widthForCaption = 0;
+                     int widthCaptionMin = -1;
+                     boolean fixPhotoWidth = false;
+@@ -9992,6 +10006,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+ 
+             if ((currentPosition == null || currentMessageObject.isMusic() || currentMessageObject.type == MessageObject.TYPE_PAID_MEDIA || currentMessageObject.isDocument()) && !messageObject.isSponsored() && !messageObject.isAnyKindOfSticker() && addedCaptionHeight == 0 && !messageObject.isExpiredStory() && !messageObject.isUnsupported()) {
+                 int addCaptionLayoutWidth = 0;
++                if (messageObject.xg_isWide() && (currentPosition == null || currentMessagesGroup != null && currentMessagesGroup.isDocuments)) backgroundWidth = com.xgram.helpers.chat.WidePostLayout.stretchBubble(messageObject, backgroundWidth);
+                 int width = backgroundWidth;
+                 if ((currentMessageObject.type == MessageObject.TYPE_VOICE || isRoundVideo) && messageObject.isVoiceTranscriptionOpen() && messageObject.getFactCheck() == null) {
+                     if (AndroidUtilities.isTablet()) {
+@@ -10198,6 +10213,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             }
+ 
+             final int separatorHeight = dp(4 + 4);
++            if (messageObject.xg_isWide() && (currentPosition == null || currentMessagesGroup != null && currentMessagesGroup.isDocuments)) backgroundWidth = com.xgram.helpers.chat.WidePostLayout.stretchBubble(messageObject, backgroundWidth);
+             if (!messageObject.isRestrictedMessage && !messageObject.isRepostPreview && (currentPosition == null || currentMessagesGroup != null && currentMessagesGroup.isDocuments && currentPosition.last) && (inlineButtons != null) && !messageObject.hasExtendedMedia()) {
+                 ensureBotKeyboard().layoutButtons(messageObject, inlineButtons, separatorHeight, drawAvatar);
+             } else {
+@@ -11585,6 +11601,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             // there is no bubble: span exactly the text width so time, labels and reply end 16dp from the edge
+             backgroundWidth = maxWidth + dp(31);
+         }
++        if (currentMessageObject.xg_isWide()) backgroundWidth = com.xgram.helpers.chat.WidePostLayout.bubbleWidth(currentMessageObject);
+     }
+ 
+     public boolean setHighlightedText(String text) {
+@@ -24310,6 +24327,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+         return currentMessageObject != null ? currentMessageObject.isCompactMode() : Theme.isCompactMode(resourcesProvider);
+     }
+ 
++    public int xg_wideGroupKey;
++
+     private boolean isCompactIn() {
+         return isCompactMode() && currentMessageObject != null && !currentMessageObject.isOutOwner();
+     }

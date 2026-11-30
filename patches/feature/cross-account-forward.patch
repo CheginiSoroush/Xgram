@@ -1,0 +1,105 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 16 Nov 2026 20:41:54 +0400
+Subject: cross-account forwards: forward messages to another account's chat via the accounts' private chat
+
+---
+ .../main/java/org/telegram/ui/ChatActivity.java   | 15 ++++++++++-----
+ .../java/org/telegram/ui/DialogsActivity.java     | 15 +++++++++++++++
+ 2 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -12963,6 +12963,7 @@ public class ChatActivity extends BaseFragment implements
+         args.putInt("hasPoll", hasPoll);
+         args.putBoolean("hasInvoice", hasInvoice);
+         args.putBoolean("canSelectTopics", true);
++        args.putInt("xg_forwardSource", currentAccount);
+         DialogsActivity fragment = new DialogsActivity(args);
+         fragment.setDelegate(ChatActivity.this);
+         presentFragment(fragment);
+@@ -34745,6 +34746,7 @@ public class ChatActivity extends BaseFragment implements
+                 }
+                 args.putBoolean("hasInvoice", forwardingMessage.isInvoice());
+                 args.putBoolean("canSelectTopics", true);
++                args.putInt("xg_forwardSource", currentAccount);
+                 DialogsActivity fragment = new DialogsActivity(args);
+                 fragment.setDelegate(this);
+                 presentFragment(fragment);
+@@ -35818,8 +35820,9 @@ public class ChatActivity extends BaseFragment implements
+                 }
+             }
+         }
++        final boolean xgCrossAccount = fragment.getCurrentAccount() != currentAccount;
+         for (int j = 0; j < dids.size(); j++) {
+-            TLRPC.Chat chat = getMessagesController().getChat(-dids.get(j).dialogId);
++            TLRPC.Chat chat = MessagesController.getInstance(fragment.getCurrentAccount()).getChat(-dids.get(j).dialogId);
+             if (chat != null) {
+                 for (int i = 0; i < fmessages.size(); i++) {
+                     int sendError = SendMessagesHelper.canSendMessageToChat(chat, fmessages.get(i));
+@@ -35831,8 +35834,8 @@ public class ChatActivity extends BaseFragment implements
+             }
+         }
+ 
+-        if (!fragment.isQuote && (dids.size() > 1 || dids.get(0).dialogId == getUserConfig().getClientUserId() || message != null || scheduleDate != 0 || !notify)) {
+-            return !AlertsCreator.ensurePaidMessagesMultiConfirmationTopicKeys(currentAccount, dids, fmessages.size() + (TextUtils.isEmpty(message) ? 0 : 1), prices -> {
++        if (!fragment.isQuote && (xgCrossAccount || dids.size() > 1 || dids.get(0).dialogId == getUserConfig().getClientUserId() || message != null || scheduleDate != 0 || !notify)) {
++            return !AlertsCreator.ensurePaidMessagesMultiConfirmationTopicKeys(fragment.getCurrentAccount(), dids, fmessages.size() + (TextUtils.isEmpty(message) ? 0 : 1), prices -> {
+                 if (fragment.resetDelegate) {
+                     fragment.setDelegate(null);
+                 }
+@@ -35853,7 +35856,9 @@ public class ChatActivity extends BaseFragment implements
+ 
+                 messagePreviewParams = null;
+                 hideFieldPanel(false);
+-                for (int a = 0; a < dids.size(); a++) {
++                if (xgCrossAccount) {
++                    com.xgram.helpers.chat.CrossAccountForwardHelper.forward(currentAccount, fragment.getCurrentAccount(), fmessages, dids, prices, message, ChatHelper.pendingHideAuthor, ChatHelper.pendingHideCaption, notify, scheduleDate, scheduleRepeatPeriod);
++                } else for (int a = 0; a < dids.size(); a++) {
+                     final long did = dids.get(a).dialogId;
+                     final Long price = prices == null ? (Long) 0L : prices.get(did);
+                     if (message != null) {
+@@ -35869,7 +35874,7 @@ public class ChatActivity extends BaseFragment implements
+                 ChatHelper.clearForwardFlags();
+                 fragment.finishFragment();
+                 createUndoView();
+-                if (undoView != null) {
++                if (undoView != null && !xgCrossAccount) {
+                     if (dids.size() == 1) {
+                         if (!BulletinFactory.of(ChatActivity.this).showForwardedBulletinWithTag(dids.get(0).dialogId, fmessages.size())) {
+                             undoView.showWithAction(dids.get(0).dialogId, UndoView.ACTION_FWD_MESSAGES, fmessages.size());
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -2831,6 +2831,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             selectAlertStringGroup = arguments.getString("selectAlertStringGroup");
+             addToGroupAlertString = arguments.getString("addToGroupAlertString");
+             allowSwitchAccount = arguments.getBoolean("allowSwitchAccount");
++            if (arguments.containsKey("xg_forwardSource")) {
++                allowSwitchAccount = true;
++                currentAccount = arguments.getInt("xg_forwardAccount", currentAccount);
++                if (currentAccount != arguments.getInt("xg_forwardSource")) {
++                    forwardOriginalChannel = 0;
++                }
++            }
+             checkCanWrite = arguments.getBoolean("checkCanWrite", true);
+             afterSignup = arguments.getBoolean("afterSignup", false);
+             folderId = arguments.getInt("folderId", 0);
+@@ -14614,6 +14621,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     o.dismiss();
+ 
+                     if (getParentActivity() == null) return;
++                    if (arguments.containsKey("xg_forwardSource")) {
++                        final Bundle args = new Bundle(arguments);
++                        args.putInt("xg_forwardAccount", account);
++                        final DialogsActivity dialogsActivity = new DialogsActivity(args);
++                        dialogsActivity.setDelegate(delegate);
++                        presentFragment(dialogsActivity, true);
++                        return;
++                    }
+                     final DialogsActivityDelegate oldDelegate = delegate;
+                     final LaunchActivity launchActivity = (LaunchActivity) getParentActivity();
+                     final ArrayList<MediaController.PhotoEntry> carryEntries = sharedMediaEntries;

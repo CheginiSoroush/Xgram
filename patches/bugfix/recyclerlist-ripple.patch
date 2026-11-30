@@ -1,0 +1,247 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 5 Jul 2026 01:44:58 +0400
+Subject: improved ripple handling in RecyclerListView
+
+---
+ .../ui/Components/RecyclerListView.java       | 118 ++++++++++++++++--
+ .../java/org/telegram/ui/DialogsActivity.java |   1 +
+ 2 files changed, 112 insertions(+), 7 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+@@ -1310,10 +1310,13 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+                 if (!interceptedByChild && currentChildView != null) {
+                     float x = event.getX();
+                     float y = event.getY();
++                    xg_selectorPressed = !xg_delaysPressedState(currentChildView);
+                     selectChildRunnable = () -> {
+                         if (selectChildRunnable != null && currentChildView != null) {
+                             onChildPressed(currentChildView, x, y, true);
+                             selectChildRunnable = null;
++                            xg_selectorPressed = true;
++                            updateSelectorState();
+                         }
+                     };
+                     AndroidUtilities.runOnUIThread(selectChildRunnable, ViewConfiguration.getTapTimeout());
+@@ -1332,18 +1335,23 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+                         }
+                         updateSelectorState();
+                     } else {
+-                        selectorRect.setEmpty();
++                        xg_clearSelector();
+                     }
+                 } else {
+-                    selectorRect.setEmpty();
++                    xg_clearSelector();
+                 }
+             } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_CANCEL || !isScrollIdle) {
+                 if (currentChildView != null) {
++                    final boolean xg_prepressed = selectChildRunnable != null;
+                     if (selectChildRunnable != null) {
+                         AndroidUtilities.cancelRunOnUIThread(selectChildRunnable);
+                         selectChildRunnable = null;
+                     }
+                     View pressedChild = currentChildView;
++                    if (xg_delaysPressedState(pressedChild) && xg_prepressed && action == MotionEvent.ACTION_UP && pressedChild.isEnabled()) {
++                        xg_selectorPressed = true;
++                        updateSelectorState();
++                    }
+                     onChildPressed(currentChildView, 0, 0, false);
+                     currentChildView = null;
+                     interceptedByChild = false;
+@@ -1432,7 +1440,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+                 }
+             }
+         } else {
+-            selectorRect.setEmpty();
++            xg_clearSelector();
+         }
+         updateSelectorState();
+     }
+@@ -1450,7 +1458,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+             currentChildView = null;
+             removeSelection(child, null);
+         }
+-        selectorRect.setEmpty();
++        xg_clearSelector();
+         if (clickRunnable != null) {
+             AndroidUtilities.cancelRunOnUIThread(clickRunnable);
+             clickRunnable = null;
+@@ -1470,7 +1478,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+             if (resetSelectorOnChanged) {
+                 currentFirst = -1;
+                 if (removeHighlighSelectionRunnable == null) {
+-                    selectorRect.setEmpty();
++                    xg_clearSelector();
+                 }
+             }
+             invalidate();
+@@ -1579,6 +1587,11 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+                 } else {
+                     selectorRect.setEmpty();
+                 }
++                for (int i = 0; i < xg_fadingSelectors.size(); i++) {
++                    Drawable d = xg_fadingSelectors.get(i).drawable;
++                    Rect bounds = d.getBounds();
++                    d.setBounds(bounds.left - dx, bounds.top - dy, bounds.right - dx, bounds.bottom - dy);
++                }
+                 checkSection(false);
+                 if (dy != 0 && fastScroll != null) {
+                     fastScroll.showFloatingDate();
+@@ -2406,6 +2419,51 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+         invalidate();
+     }
+ 
++    private static class XgFadingSelector {
++        final Drawable drawable;
++        final int position;
++        final long itemId;
++
++        XgFadingSelector(Drawable drawable, int position, long itemId) {
++            this.drawable = drawable;
++            this.position = position;
++            this.itemId = itemId;
++        }
++    }
++
++    private final java.util.ArrayList<XgFadingSelector> xg_fadingSelectors = new java.util.ArrayList<>();
++    private long xg_selectorItemId = NO_ID;
++
++    private long xg_getItemIdAt(int position) {
++        Adapter adapter = getAdapter();
++        if (adapter == null || position < 0 || position >= adapter.getItemCount()) {
++            return NO_ID;
++        }
++        return adapter.getItemId(position);
++    }
++
++    private void xg_retireSelector() {
++        final Drawable prev = selectorDrawable;
++        if (prev == null || selectorRect.isEmpty()) {
++            return;
++        }
++        prev.setState(StateSet.NOTHING);
++        final XgFadingSelector fading = new XgFadingSelector(prev, selectorPosition, xg_selectorItemId);
++        xg_fadingSelectors.add(fading);
++        setSelectorDrawableColor(getThemedColor(hasSections() ? Theme.key_settings_listSelector : Theme.key_listSelector));
++        prev.setCallback(this);
++        AndroidUtilities.runOnUIThread(() -> {
++            xg_fadingSelectors.remove(fading);
++            prev.setCallback(null);
++            invalidate();
++        }, 1000);
++    }
++
++    private void xg_clearSelector() {
++        xg_retireSelector();
++        selectorRect.setEmpty();
++    }
++
+     private void positionSelector(int position, View sel) {
+         positionSelector(position, sel, false, -1, -1, false);
+     }
+@@ -2427,6 +2485,12 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+             return;
+         }
+         final boolean positionChanged = position != selectorPosition;
++        if (positionChanged) {
++            xg_retireSelector();
++            if (selectorDrawable == null) {
++                return;
++            }
++        }
+         int bottomPadding;
+         if (getAdapter() instanceof SelectionAdapter) {
+             bottomPadding = ((SelectionAdapter) getAdapter()).getSelectionBottomPadding(sel);
+@@ -2437,6 +2501,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+             selectorPosition = position;
+         }
+         selectorView = sel;
++        xg_selectorItemId = xg_getItemIdAt(selectorPosition);
+         if (selectorType == 8) {
+             Theme.setMaskDrawableRad(selectorDrawable, selectorRadius, 0);
+         } else if (selectorType == 42) {
+@@ -2490,9 +2555,16 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+         }
+     }
+ 
++    public boolean xg_delayPressedState;
++    private boolean xg_selectorPressed;
++
++    protected boolean xg_delaysPressedState(View child) {
++        return xg_delayPressedState;
++    }
++
+     private void updateSelectorState() {
+         if (selectorDrawable != null && selectorDrawable.isStateful()) {
+-            if (currentChildView != null) {
++            if (currentChildView != null && xg_selectorPressed) {
+                 if (selectorDrawable.setState(getDrawableStateForSelector())) {
+                     invalidateDrawable(selectorDrawable);
+                 }
+@@ -2533,7 +2605,15 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+ 
+     @Override
+     public boolean verifyDrawable(Drawable drawable) {
+-        return selectorDrawable == drawable || super.verifyDrawable(drawable);
++        if (selectorDrawable == drawable) {
++            return true;
++        }
++        for (int i = 0; i < xg_fadingSelectors.size(); i++) {
++            if (xg_fadingSelectors.get(i).drawable == drawable) {
++                return true;
++            }
++        }
++        return super.verifyDrawable(drawable);
+     }
+ 
+     @Override
+@@ -2682,9 +2762,33 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
+     }
+ 
+     private void drawSelectors2(Canvas canvas) {
++        for (int i = 0; i < xg_fadingSelectors.size(); i++) {
++            XgFadingSelector fading = xg_fadingSelectors.get(i);
++            if (fading.itemId != NO_ID && xg_getItemIdAt(fading.position) != fading.itemId) {
++                fading.drawable.setCallback(null);
++                xg_fadingSelectors.remove(i);
++                i--;
++                continue;
++            }
++            fading.drawable.draw(canvas);
++        }
+         if (selectorRect.isEmpty() || selectorDrawable == null) {
+             return;
+         }
++        if (xg_selectorItemId != NO_ID && xg_getItemIdAt(selectorPosition) != xg_selectorItemId) {
++            xg_selectorItemId = NO_ID;
++            selectorDrawable.setState(StateSet.NOTHING);
++            selectorDrawable.jumpToCurrentState();
++            selectorRect.setEmpty();
++            return;
++        }
++        if (selectorView != null && selectorView.getParent() == this && translateSelector != -2 && translateSelector != selectorPosition) {
++            int xg_bottomPadding = getAdapter() instanceof SelectionAdapter ? ((SelectionAdapter) getAdapter()).getSelectionBottomPadding(selectorView) : 0;
++            selectorRect.set(selectorView.getLeft(), selectorView.getTop(), selectorView.getRight(), selectorView.getBottom() - xg_bottomPadding);
++            if (selectorType == 42) {
++                com.xgram.helpers.theme.NonIslandHelper.adjustMd3TabSelectorRect(selectorRect);
++            }
++        }
+ 
+         if ((translateSelector == -2 || translateSelector == selectorPosition) && selectorView != null) {
+             int bottomPadding;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -1762,6 +1762,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             super(context);
+             parentPage = page;
+             additionalClipBottom = dp(200);
++            xg_delayPressedState = true;
+         }
+ 
+         public void prepareSelectorForAnimation() {

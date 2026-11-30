@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 7 Oct 2026 12:58:00 +0300
+Subject: Show premium badges in chat titles and dialogs
+
+---
+ .../main/java/org/telegram/messenger/MessagesController.java | 2 ++
+ .../org/telegram/ui/Components/AnimatedEmojiDrawable.java    | 5 ++++-
+ .../src/main/java/org/telegram/ui/DialogsActivity.java       | 4 ++--
+ 3 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -7081,6 +7081,7 @@ public class MessagesController extends BaseController implements NotificationCe
+             return false;
+         }
+         com.xgram.helpers.LocalPremiumHelper.applyToSelfUser(user, currentAccount);
++        com.xgram.helpers.badges.BadgeRegistry.applyTo(user);
+         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
+         TLRPC.User oldUser = users.get(user.id);
+         if (oldUser == user && !force) {
+@@ -7236,6 +7237,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         if (chat == null) {
+             return;
+         }
++        com.xgram.helpers.badges.BadgeRegistry.applyTo(chat);
+         TLRPC.Chat oldChat = chats.get(chat.id);
+         if (oldChat == chat) {
+             return;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
+@@ -1285,6 +1285,9 @@ public class AnimatedEmojiDrawable extends Drawable {
+                     if (((AnimatedEmojiDrawable) drawables[0]).imageReceiver != null) {
+                         ((AnimatedEmojiDrawable) drawables[0]).imageReceiver.setRoundRadius(dp(4));
+                     }
++                    if (cacheType == CACHE_TYPE_EMOJI_STATUS && com.xgram.helpers.badges.BadgeRegistry.isBadgeEmoji(((AnimatedEmojiDrawable) drawables[0]).getDocumentId())) {
++                        canvas.scale(1.18f, 1.18f, bounds.centerX(), bounds.centerY());
++                    }
+                     if (progress < 1) {
+                         float scale = overshootInterpolator.getInterpolation(progress);
+                         canvas.scale(scale, scale, bounds.centerX(), bounds.centerY());
+@@ -1564,4 +1567,4 @@ public class AnimatedEmojiDrawable extends Drawable {
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -3009,7 +3009,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         }
+         Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
+         statusDrawableGiftId = null;
+-        if (emojiStatusId != null) {
++        if (emojiStatusId != null && !com.xgram.XgConfig.HIDE_PREMIUM_BADGE.getValue()) {
+             final boolean isCollectible = user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible;
+             statusDrawable.set(emojiStatusId, animated);
+             statusDrawable.setParticles(isCollectible, animated);
+@@ -3024,7 +3024,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 showSelectStatusDialog();
+             });
+             SelectAnimatedEmojiDialog.preload(currentAccount);
+-        } else if (user != null && MessagesController.getInstance(currentAccount).isPremiumUser(user)) {
++        } else if (user != null && MessagesController.getInstance(currentAccount).isPremiumUser(user) && !com.xgram.XgConfig.HIDE_PREMIUM_BADGE.getValue()) {
+             if (premiumStar == null) {
+                 premiumStar = getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate();
+                 premiumStar = new AnimatedEmojiDrawable.WrapSizeDrawable(premiumStar, dp(18), dp(18)) {

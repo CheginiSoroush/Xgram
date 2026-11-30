@@ -1,0 +1,145 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 22:24:48 +0200
+Subject: send inline bot results as regular messages
+
+---
+ .../telegram/ui/Adapters/MentionsAdapter.java |  3 ++
+ .../java/org/telegram/ui/ChatActivity.java    | 46 ++++++++++++++++++-
+ .../java/org/telegram/ui/PhotoViewer.java     |  2 +
+ 3 files changed, 50 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java
+@@ -138,6 +138,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
+     private boolean isDarkTheme;
+     private int botsCount;
+     private boolean inlineMediaEnabled = true;
++    public boolean xg_viaRestricted;
+     private int channelLastReqId;
+     private int channelReqId;
+     private boolean isSearchingMentions;
+@@ -574,6 +575,8 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
+                 TLRPC.Chat chat = parentFragment.getCurrentChat();
+                 if (chat != null) {
+                     inlineMediaEnabled = ChatObject.xg_canSendInline(chat);
++                    xg_viaRestricted = !inlineMediaEnabled;
++                    inlineMediaEnabled = true;
+                     if (!inlineMediaEnabled) {
+                         notifyDataSetChanged();
+                         delegate.needChangePanelVisibility(true);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -386,6 +386,7 @@ import com.xgram.XgConfig;
+ import com.xgram.helpers.chat.ChatHelper;
+ import com.xgram.helpers.chat.ChatActionsHelper;
+ import com.xgram.helpers.search.SearchFilterHelper;
++import com.xgram.helpers.chat.InlineResultHelper;
+ import com.xgram.helpers.chat.MentionHelper;
+ 
+ @SuppressWarnings("unchecked")
+@@ -1696,7 +1697,22 @@ public class ChatActivity extends BaseFragment implements
+             if (index < 0 || index >= botContextResults.size()) {
+                 return;
+             }
+-            sendBotInlineResult((TLRPC.BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0);
++            xg_sendBotInlineResult((TLRPC.BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0, xg_sendWithoutVia);
++        }
++
++        private boolean xg_sendWithoutVia;
++
++        @Override
++        public void xg_addSendMenuItems(ItemOptions options, int index) {
++            if (index < 0 || index >= botContextResults.size()) {
++                return;
++            }
++            InlineResultHelper.addSendWithoutViaItem(options, (TLRPC.BotInlineResult) botContextResults.get(index), xg_sendWithoutVia, checked -> xg_sendWithoutVia = checked);
++        }
++
++        @Override
++        public void willHidePhotoViewer() {
++            xg_sendWithoutVia = false;
+         }
+     };
+ 
+@@ -7596,6 +7612,9 @@ public class ChatActivity extends BaseFragment implements
+                     return;
+                 }
+                 TLRPC.BotInlineResult result = (TLRPC.BotInlineResult) object;
++                if (mentionContainer.getAdapter().xg_viaRestricted && InlineResultHelper.maybeConfirmSendWithoutVia(this, result, true, () -> xg_sendBotInlineResultWithoutVia(result, view))) {
++                    return;
++                }
+                 if (currentEncryptedChat != null) {
+                     int error = 0;
+                     if (result.send_message instanceof TLRPC.TL_botInlineMessageMediaAuto && "game".equals(result.type)) {
+@@ -7680,6 +7699,10 @@ public class ChatActivity extends BaseFragment implements
+                 int len = mentionContainer.getAdapter().getResultLength();
+                 return ChatHelper.maybeHandleMentionLongTap(this, chatActivityEnterView, (TLRPC.User) object, start, len);
+             }
++            if (object instanceof TLRPC.BotInlineResult && currentEncryptedChat == null) {
++                TLRPC.BotInlineResult result = (TLRPC.BotInlineResult) object;
++                return InlineResultHelper.maybeConfirmSendWithoutVia(this, result, mentionContainer.getAdapter().xg_viaRestricted, () -> xg_sendBotInlineResultWithoutVia(result, view));
++            }
+             if (!mentionContainer.getAdapter().isLongClickEnabled()) {
+                 return false;
+             }
+@@ -13157,7 +13180,24 @@ public class ChatActivity extends BaseFragment implements
+         }
+     }
+ 
++    private void xg_sendBotInlineResultWithoutVia(TLRPC.BotInlineResult result, View view) {
++        if (chatActivityEnterView.getFieldText() == null || chatMode != MODE_SCHEDULED && checkSlowMode(view)) {
++            return;
++        }
++        AlertsCreator.ensurePaidMessageConfirmation(currentAccount, getDialogId(), 1, price -> {
++            if (chatMode == MODE_SCHEDULED) {
++                AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), dialog_id, (notify, scheduleDate, scheduleRepeatPeriod) -> xg_sendBotInlineResult(result, notify, scheduleDate, price, true), themeDelegate);
++            } else {
++                xg_sendBotInlineResult(result, true, 0, price, true);
++            }
++        });
++    }
++
+     private void sendBotInlineResult(TLRPC.BotInlineResult result, boolean notify, int scheduleDate, long stars) {
++        xg_sendBotInlineResult(result, notify, scheduleDate, stars, false);
++    }
++
++    private void xg_sendBotInlineResult(TLRPC.BotInlineResult result, boolean notify, int scheduleDate, long stars, boolean withoutVia) {
+         if (mentionContainer == null) {
+             return;
+         }
+@@ -13167,6 +13207,10 @@ public class ChatActivity extends BaseFragment implements
+         params.put("query_id", "" + result.query_id);
+         params.put("bot", "" + uid);
+         params.put("bot_name", mentionContainer.getAdapter().getContextBotName());
++        if (withoutVia) {
++            params.clear();
++            result = InlineResultHelper.copyWithoutButtons(result);
++        }
+         SendMessagesHelper.prepareSendingBotContextResult(this, getAccountInstance(), result, params, dialog_id, replyingMessageObject, getThreadMessage(), null, replyingQuote, notify, scheduleDate, 0, getMessageChatSendParams(), stars, getSendMonoForumPeerId());
+         chatActivityEnterView.setFieldText("");
+         hideFieldPanel(false);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -2948,6 +2948,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+ 
+     public interface PhotoViewerProvider {
+         default void xg_spoilerToggled() { }
++        default void xg_addSendMenuItems(ItemOptions options, int index) { }
+         PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index, boolean needPreview, boolean closing);
+         ImageReceiver.BitmapHolder getThumbForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index);
+         void willSwitchFromPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index);
+@@ -7536,6 +7537,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                     entry.hasSpoiler = !entry.hasSpoiler;
+                     if (placeProvider != null) placeProvider.xg_spoilerToggled();
+                 });
++            if (placeProvider != null) placeProvider.xg_addSendMenuItems(options, currentIndex);
+ 
+             if (options.getItemsCount() == 0) return false;
+ 

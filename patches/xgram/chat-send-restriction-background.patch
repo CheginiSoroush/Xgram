@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 9 Nov 2026 14:38:58 +0200
+Subject: Theme the send restriction background
+
+---
+ .../src/main/java/org/telegram/ui/ChatActivity.java          | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -8677,6 +8677,11 @@ public class ChatActivity extends BaseFragment implements
+         bottomOverlay.setFocusable(true);
+         bottomOverlay.setFocusableInTouchMode(true);
+         bottomOverlay.setClickable(true);
++        if (NonIslandHelper.chatElements()) {
++            ThemeBind.backgroundColor(bottomOverlay, Theme.key_chat_messagePanelBackground, getResourceProvider());
++        } else {
++            ThemeBind.fillBackground(bottomOverlay, Theme.createRoundRectDrawable(dp(ChatActivityEnterView.DEFAULT_HEIGHT / 2f), getThemedColor(Theme.key_chat_messagePanelBackground)), ThemeBind.of(Theme.key_chat_messagePanelBackground), getResourceProvider());
++        }
+         chatInputBubbleContainer.addView(bottomOverlay, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, ChatActivityEnterView.DEFAULT_HEIGHT, Gravity.BOTTOM, NonIslandHelper.chatElements() ? 0 : 7, 0, NonIslandHelper.chatElements() ? 0 : 7, NonIslandHelper.chatElements() ? -9 : 0));
+ 
+         bottomOverlayText = new TextView(context);

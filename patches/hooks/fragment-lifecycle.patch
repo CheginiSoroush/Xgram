@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 10 Nov 2026 20:24:49 +0400
+Subject: fragment resume/pause hooks
+
+---
+ .../src/main/java/org/telegram/ui/ActionBar/BaseFragment.java  | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+@@ -650,6 +650,7 @@ public abstract class BaseFragment {
+ 
+     @CallSuper
+     public void onFragmentDestroy() {
++        com.xgram.XgHooks.onFragmentPause(this);
+         getConnectionsManager().cancelRequestsForGuid(classGuid);
+         getMessagesStorage().cancelTasksForGuid(classGuid);
+         isFinished = true;
+@@ -688,6 +689,7 @@ public abstract class BaseFragment {
+ 
+     @CallSuper
+     public void onResume() {
++        com.xgram.XgHooks.onFragmentResume(this);
+         isPaused = false;
+         if (actionBar != null) {
+             actionBar.onResume();
+@@ -700,6 +702,7 @@ public abstract class BaseFragment {
+ 
+     @CallSuper
+     public void onPause() {
++        com.xgram.XgHooks.onFragmentPause(this);
+         if (actionBar != null) {
+             actionBar.onPause();
+         }

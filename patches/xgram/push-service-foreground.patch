@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 28 Sep 2026 17:50:55 +0300
+Subject: background push service
+
+---
+ TMessagesProj/src/main/AndroidManifest.xml    |  8 ++-
+ .../telegram/messenger/ApplicationLoader.java | 14 +++-
+ .../messenger/NotificationsService.java       | 64 +++++++++++++++++++
+ 3 files changed, 82 insertions(+), 4 deletions(-)
+
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -30,6 +30,7 @@
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+@@ -914,8 +915,11 @@
+             android:name=".NotificationsService"
+             android:enabled="true"
+             android:exported="true"
+-            android:foregroundServiceType="dataSync"
+-        />
++            android:foregroundServiceType="specialUse">
++            <property
++                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
++                android:value="Keeps the connection alive so notifications arrive in the background" />
++        </service>
+         <service
+             android:name=".NotificationRepeat"
+             android:exported="false"
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+@@ -419,14 +419,24 @@ public class ApplicationLoader extends Application {
+         } else {
+             enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean("keepAliveService", false);
+         }
++        enabled |= com.xgram.XgConfig.FOREGROUND_PUSH_SERVICE.getValue();
+         if (enabled) {
+             try {
+-                applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
++                if (Build.VERSION.SDK_INT >= 26 && com.xgram.helpers.NotificationsHelper.keepAliveForeground()) {
++                    NotificationsService.xg_onForegroundStartRequested();
++                    applicationContext.startForegroundService(new Intent(applicationContext, NotificationsService.class));
++                } else {
++                    applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
++                }
+             } catch (Throwable ignore) {
+ 
+             }
+         } else {
+-            applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));
++            if (NotificationsService.xg_isForegroundStartPending()) {
++                NotificationsService.xg_requestStopWhenForeground();
++            } else {
++                applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));
++            }
+         }
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsService.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsService.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsService.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsService.java
+@@ -8,21 +8,50 @@
+ 
+ package org.telegram.messenger;
+ 
++import android.app.Notification;
++import android.app.NotificationChannel;
++import android.app.NotificationManager;
+ import android.app.Service;
++import android.content.Context;
+ import android.content.Intent;
+ import android.content.SharedPreferences;
++import android.os.Build;
+ import android.os.IBinder;
+ 
++import androidx.core.app.NotificationCompat;
++
+ public class NotificationsService extends Service {
+ 
++    private static final int xg_notificationId = 9999;
++    private static final String xg_channelId = "push_service_channel";
++
++    private static volatile boolean xg_foregroundStartPending;
++    private static volatile boolean xg_stopWhenForeground;
++    private Notification xg_notification;
++
++    public static void xg_onForegroundStartRequested() {
++        xg_stopWhenForeground = false;
++        xg_foregroundStartPending = true;
++    }
++
++    public static boolean xg_isForegroundStartPending() {
++        return xg_foregroundStartPending;
++    }
++
++    public static void xg_requestStopWhenForeground() {
++        xg_stopWhenForeground = true;
++    }
++
+     @Override
+     public void onCreate() {
+         super.onCreate();
++        xg_moveToForeground();
+         ApplicationLoader.postInitApplication();
+     }
+ 
+     @Override
+     public int onStartCommand(Intent intent, int flags, int startId) {
++        xg_moveToForeground();
+         return START_STICKY;
+     }
+ 
+@@ -33,6 +62,8 @@ public class NotificationsService extends Service {
+ 
+     public void onDestroy() {
+         super.onDestroy();
++        xg_foregroundStartPending = false;
++        xg_stopWhenForeground = false;
+         SharedPreferences preferences = MessagesController.getGlobalNotificationsSettings();
+         if (preferences.getBoolean("pushService", true)) {
+             Intent intent = new Intent("org.telegram.start");
+@@ -40,4 +71,37 @@ public class NotificationsService extends Service {
+             sendBroadcast(intent);
+         }
+     }
++
++    private void xg_moveToForeground() {
++        if (!com.xgram.helpers.NotificationsHelper.keepAliveForeground()) {
++            xg_foregroundStartPending = false;
++            return;
++        }
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
++            try {
++                startForeground(xg_notificationId, xg_getNotification());
++            } catch (Throwable ignore) {
++
++            }
++        }
++        xg_foregroundStartPending = false;
++        if (xg_stopWhenForeground) {
++            stopSelf();
++        }
++    }
++
++    private Notification xg_getNotification() {
++        if (xg_notification == null) {
++            NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
++            notificationManager.createNotificationChannel(new NotificationChannel(xg_channelId, LocaleController.getString(R.string.NotificationsService), NotificationManager.IMPORTANCE_LOW));
++            xg_notification = new NotificationCompat.Builder(this, xg_channelId)
++                    .setShowWhen(false)
++                    .setOngoing(true)
++                    .setSmallIcon(com.xgram.helpers.NotificationsHelper.smallIconRes())
++                    .setContentTitle(LocaleController.getString(R.string.NotificationsService))
++                    .setContentText(LocaleController.getString(R.string.NotificationsServiceInfo))
++                    .build();
++        }
++        return xg_notification;
++    }
+ }

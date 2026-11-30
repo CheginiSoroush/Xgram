@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 26 Oct 2026 00:01:13 +0200
+Subject: Add folder tab customization: indicator stroke, bottom placement, hide archive from chat list
+
+---
+ .../org/telegram/messenger/MessagesController.java    |  3 +++
+ .../org/telegram/ui/Components/FilterTabsView.java    | 11 +++++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -10170,6 +10170,9 @@ public class MessagesController extends BaseController implements NotificationCe
+         if (dialogs == null) {
+             return new ArrayList<>();
+         }
++        if (com.xgram.XgConfig.HIDE_ARCHIVE_FROM_CHAT_LIST.getValue() && folderId != 1) {
++            removeFolder(1);
++        }
+         return dialogs;
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
+@@ -138,7 +138,7 @@ public class FilterTabsView extends FrameLayout {
+             int width = titleWidth = FolderHelper.getContentWidth(title, textPaint);
+             int c;
+             if (store) {
+-                c = delegate.getTabCounter(id);
++                c = com.xgram.XgConfig.FOLDERS_UNREAD_COUNTER_MODE.getValue() == com.xgram.XgConfig.FoldersUnreadCounterModeItem.HIDE ? 0 : delegate.getTabCounter(id);
+                 if (c < 0) {
+                     c = 0;
+                 }
+@@ -1665,6 +1665,13 @@ public class FilterTabsView extends FrameLayout {
+                 counterVisible = tabView.tabCounterVisible;
+             }
+         }
++        if (com.xgram.XgConfig.TAB_INDICATOR_STROKE.getValue()) {
++            selectorDrawable.setStroke(AndroidUtilities.dp(1), Theme.getColor(activeTextColorKey, resourcesProvider));
++            selectorDrawable.setColor(ColorUtils.setAlphaComponent(Theme.getColor(tabLineColorKey), 50));
++        } else {
++            selectorDrawable.setStroke(0, 0);
++            selectorDrawable.setColor(Theme.getColor(tabLineColorKey, resourcesProvider));
++        }
+         if (indicatorWidth != 0) {
+             canvas.save();
+             canvas.translate(listView.getTranslationX(), 0);
+@@ -1677,7 +1684,7 @@ public class FilterTabsView extends FrameLayout {
+             } else {
+                 final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
+                 selectorDrawable.setBounds((int) (indicatorX - dp(FolderHelper.getTabInternalPadding()) - add), y, (int) (indicatorX + indicatorWidth + dp(FolderHelper.getTabInternalPadding()) + add), y + dp(28));
+-                selectorDrawable.setAlpha(31);
++                if (!com.xgram.XgConfig.TAB_INDICATOR_STROKE.getValue()) selectorDrawable.setAlpha(31);
+             }
+             selectorDrawable.draw(canvas);
+             canvas.restore();

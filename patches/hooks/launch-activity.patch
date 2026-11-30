@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 2 Jul 2026 16:48:11 +0400
+Subject: hooks inside LaunchActivity
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -1551,6 +1551,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+ 
+     @SuppressLint("Range")
+     private boolean handleIntent(Intent intent, boolean isNew, boolean restore, boolean fromPassword, Browser.Progress progress, boolean rebuildFragments, boolean openedTelegram) {
++        if (com.xgram.XgHooks.handleIntent(this, intent, restore)) return true;
+         if (GiftInfoBottomSheet.handleIntent(intent, progress)) {
+             return true;
+         }
+@@ -7225,6 +7226,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+             Theme.checkAutoNightThemeConditions();
+         }
+         LocationController.onAppResumed();
++        com.xgram.XgHooks.onResume(this);
+         checkWasMutedByAdmin(true);
+         //FileLog.d("UI resume time = " + (SystemClock.elapsedRealtime() - ApplicationLoader.startTime));
+         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 4096);

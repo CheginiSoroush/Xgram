@@ -1,0 +1,71 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 23 Apr 2026 21:22:31 +0300
+Subject: hiding pinned panel from the chat
+
+---
+ .../src/main/java/org/telegram/ui/ChatActivity.java   | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -471,7 +471,7 @@ public class ChatActivity extends BaseFragment implements
+     private ComposeDrawable otherIcon;
+     private ActionBarMenu.LazyItem attachItem;
+     private ActionBarMenuItem.Item savedChatsItem, savedChatsGap;;
+-    private ActionBarMenuItem headerItem;
++    public ActionBarMenuItem headerItem;
+     protected ActionBarMenuItem searchItem;
+     protected ActionBarMenuItem topicCreateItem;
+     private ActionBarMenuItem topicsPanelItem;
+@@ -778,13 +778,13 @@ public class ChatActivity extends BaseFragment implements
+ 
+     private Runnable checkPaddingsRunnable;
+ 
+-    private boolean wasManualScroll;
++    public boolean wasManualScroll;
+     private boolean fixPaddingsInLayout;
+     private boolean globalIgnoreLayout;
+ 
+     private int topViewWasVisible;
+ 
+-    private ArrayList<Integer> pinnedMessageIds = new ArrayList<>();
++    public ArrayList<Integer> pinnedMessageIds = new ArrayList<>();
+     private int maxPinnedMessageId;
+     private HashMap<Integer, MessageObject> pinnedMessageObjects = new HashMap<>();
+     private SparseArray<Boolean> loadingPinnedMessages = new SparseArray<>();
+@@ -12154,6 +12154,7 @@ public class ChatActivity extends BaseFragment implements
+         ThemeBind.selectorBackground(pinnedListButton, Theme.createSelectorDrawable(getThemedColor(Theme.key_inappPlayerClose) & 0x19ffffff), null, ThemeBind.alpha(Theme.key_inappPlayerClose, 0x19), getResourceProvider());
+         pinnedMessageView.addView(pinnedListButton, LayoutHelper.createFrame(36, 48, Gravity.RIGHT | Gravity.TOP, 0, 0, 7, 0));
+         pinnedListButton.setOnClickListener(v -> openPinnedMessagesList(false));
++        pinnedListButton.setOnLongClickListener(v -> ChatActionsHelper.onPinnedPanelLongPressed(ChatActivity.this));
+ 
+         closePinned = new ImageView(getContext());
+         closePinned.setImageResource(R.drawable.miniplayer_close);
+@@ -12206,6 +12207,7 @@ public class ChatActivity extends BaseFragment implements
+                 updatePinnedMessageView(true);
+             }
+         });
++        closePinned.setOnLongClickListener(v -> com.xgram.helpers.chat.ChatActionsHelper.onPinnedPanelLongPressed(ChatActivity.this));
+ 
+         updatePinnedListButton(false);
+     }
+@@ -29341,7 +29343,7 @@ public class ChatActivity extends BaseFragment implements
+         return false;
+     }
+ 
+-    private void updatePinnedMessageView(boolean animated) {
++    public void updatePinnedMessageView(boolean animated) {
+         updatePinnedMessageView(animated, 0);
+     }
+ 
+@@ -29460,6 +29462,7 @@ public class ChatActivity extends BaseFragment implements
+         if (currentEncryptedChat != null || chatMode != 0) {
+             return;
+         }
++        ChatActionsHelper.updateShowPinnedMenuItem(this, !pinnedMessageIds.isEmpty());
+         int pinned_msg_id;
+         boolean changed = false;
+         MessageObject pinnedMessageObject;

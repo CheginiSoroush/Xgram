@@ -1,0 +1,128 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 12 Nov 2026 16:19:40 +0200
+Subject: Fix chat list avatar tap, pins drag, empty menu button, glass tint and blur
+
+---
+ .../telegram/ui/Adapters/DialogsAdapter.java  |  3 +-
+ .../DownscaleScrollableNoiseSuppressor.java   |  2 ++
+ .../drawable/BlurredBackgroundDrawable.java   |  2 +-
+ .../java/org/telegram/ui/DialogsActivity.java | 34 ++++++++++++++++++-
+ 4 files changed, 38 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+@@ -1266,7 +1266,8 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+         int toIndex = fixPosition(toPosition);
+         TLRPC.Dialog fromDialog = dialogs.get(fromIndex);
+         TLRPC.Dialog toDialog = dialogs.get(toIndex);
+-        if (dialogsType == 7 || dialogsType == 8) {
++        if (com.xgram.helpers.dialogs.PinHelper.swapLocalPins(currentAccount, folderId, dialogsType == 7 || dialogsType == 8 ? MessagesController.getInstance(currentAccount).selectedDialogFilter[dialogsType == 8 ? 1 : 0] : null, fromDialog.id, toDialog.id)) {
++        } else if (dialogsType == 7 || dialogsType == 8) {
+             MessagesController.DialogFilter filter = MessagesController.getInstance(currentAccount).selectedDialogFilter[dialogsType == 8 ? 1 : 0];
+             int idx1 = filter.pinnedDialogs.get(fromDialog.id);
+             int idx2 = filter.pinnedDialogs.get(toDialog.id);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/DownscaleScrollableNoiseSuppressor.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/DownscaleScrollableNoiseSuppressor.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/DownscaleScrollableNoiseSuppressor.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/DownscaleScrollableNoiseSuppressor.java
+@@ -149,6 +149,7 @@ public class DownscaleScrollableNoiseSuppressor {
+         }
+ 
+         public void setPrimaryEffectBlur(float radius) {
++            radius *= com.xgram.XgConfig.LIQUID_GLASS_BLUR.getValue() / 100f;
+             final float downsampledRadiusX = downscaleRadius(radius, scaleX);
+             final float downsampledRadiusY = downscaleRadius(radius, scaleY);
+             setPrimaryEffect(RenderEffect.createBlurEffect(
+@@ -159,6 +160,7 @@ public class DownscaleScrollableNoiseSuppressor {
+         }
+ 
+         public void setPrimaryEffectBlur(float radius, RenderEffect secondEffect) {
++            radius *= com.xgram.XgConfig.LIQUID_GLASS_BLUR.getValue() / 100f;
+             final float downsampledRadiusX = downscaleRadius(radius, scaleX);
+             final float downsampledRadiusY = downscaleRadius(radius, scaleY);
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+@@ -1288,7 +1288,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
+                     thickness,
+                     boundProps.liquidIntensity,
+                     boundProps.liquidIndex,
+-                    backgroundColor,
++                    Theme.multAlpha(backgroundColor, com.xgram.XgConfig.LIQUID_GLASS_TINT.getValue() / 100f),
+                     originX - sL, originY - sT,
+                     downsample
+                 );
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -2583,6 +2583,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             if (dialog == null || !isDialogPinned(dialog) || DialogObject.isFolderDialogId(dialogId)) {
+                 return false;
+             }
++            if (source.itemView instanceof DialogCell && !com.xgram.helpers.dialogs.PinHelper.canMove(currentAccount, folderId, viewPages[0].dialogsType == 7 || viewPages[0].dialogsType == 8 ? getMessagesController().selectedDialogFilter[viewPages[0].dialogsType == 8 ? 1 : 0] : null, ((DialogCell) source.itemView).getDialogId(), dialogId)) {
++                return false;
++            }
+             int fromIndex = source.getAdapterPosition();
+             int toIndex = target.getAdapterPosition();
+             if (parentPage.listView.getItemAnimator() == null) {
+@@ -4561,6 +4564,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                             dialogCell.avatarImage.getImageX(), dialogCell.avatarImage.getImageY(),
+                             dialogCell.avatarImage.getImageX2(), dialogCell.avatarImage.getImageY2()
+                     );
++                    long dialogId = dialogCell.getDialogId();
++                    if (com.xgram.XgConfig.DIALOG_AVATAR_OPENS_PROFILE.getValue() && dialogId != 0 && !DialogObject.isEncryptedDialog(dialogId) && AndroidUtilities.rectTmp.contains(x, y)) {
++                        Bundle args = new Bundle();
++                        if (dialogId < 0) {
++                            args.putLong("chat_id", -dialogId);
++                        } else {
++                            args.putLong("user_id", dialogId);
++                        }
++                        presentFragment(new ProfileActivity(args));
++                        return;
++                    }
+                 }
+                 onItemClick(view, position, viewPage.dialogsAdapter, x, y);
+             });
+@@ -7305,6 +7319,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     @Override
+     public void onResume() {
+         super.onResume();
++        checkUi_itemOptionsVisibility();
+         if (com.xgram.helpers.security.ArchiveLockHelper.shouldGate(this, folderId)) {
+             if (fragmentView != null) {
+                 fragmentView.setAlpha(0f);
+@@ -14547,10 +14562,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         final float factor1 = 1f - animatorSearchVisible.getFloatValue();
+         final float factor2 = 1f - getRightSlidingProgress();
+         final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();
+-        final float factor = factor1 * factor2 * factor3;
++        final float factor = factor1 * factor2 * factor3 * (xg_hasOptionsItems() ? 1f : 0f);
+         FragmentFloatingButton.setAnimatedVisibility(optionsItem, factor);
+     }
+ 
++    private boolean xg_hasOptionsItems() {
++        if (optionsItem == null || isArchive() || communityId != 0) return true;
++        final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
++        final boolean proxyVisible = proxyMenuSubItem != null && (preferences.getBoolean("proxy_enabled", false) && !TextUtils.isEmpty(preferences.getString("proxy_ip", ""))
++                || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty());
++        final boolean walletAvailable = getMessagesController().config.walletAvailable.get();
++        if (!walletAvailable) {
++            TLRPC.TL_attachMenuBots menuBots = MediaDataController.getInstance(currentAccount).getAttachMenuBots();
++            if (menuBots != null && menuBots.bots != null) {
++                for (TLRPC.TL_attachMenuBot bot : menuBots.bots) {
++                    if (bot.show_in_side_menu) return true;
++                }
++            }
++        }
++        return com.xgram.helpers.menu.DialogsMenuHelper.hasMainItems(walletAvailable, proxyVisible);
++    }
++
+     private void checkUi_itemPasscodeVisibility() {
+         final float factor0 = SharedConfig.passcodeHash.isEmpty() ? 0 : 1;
+         final float factor1 = 1f - animatorSearchVisible.getFloatValue();

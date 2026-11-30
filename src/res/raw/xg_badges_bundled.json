@@ -1,0 +1,342 @@
+{
+  "version": 1790754148,
+  "badges": [
+    {
+      "slug": "xgram-channel",
+      "title": {
+        "en": "Official Xgram channel",
+        "uk": "Офіційний канал Xgram",
+        "ru": "Официальный канал Xgram",
+        "tr": "Resmi Xgram kanalı",
+        "ja": "Xgram公式チャンネル",
+        "zh": "Xgram 官方频道",
+        "ar": "القناة الرسمية لـ Xgram",
+        "fa": "کانال رسمی Xgram"
+      },
+      "description": {
+        "en": "Official channel with Xgram news and updates",
+        "uk": "Новини та оновлення Xgram",
+        "ru": "Официальный канал с новостями и обновлениями Xgram",
+        "tr": "Xgram haberleri ve güncellemelerinin yer aldığı resmi kanal",
+        "ja": "Xgramのニュースとアップデートを届ける公式チャンネル",
+        "zh": "发布 Xgram 新闻和更新的官方频道",
+        "ar": "القناة الرسمية لأخبار Xgram وتحديثاته",
+        "fa": "کانال رسمی اخبار و به‌روزرسانی‌های Xgram"
+      },
+      "icon": "xg_badge_xgram",
+      "emojiId": "5260594734346313076"
+    },
+    {
+      "slug": "xgram-dev",
+      "title": {
+        "en": "Xgram developer",
+        "uk": "Розробник Xgram",
+        "ru": "Разработчик Xgram",
+        "tr": "Xgram geliştiricisi",
+        "ja": "Xgram開発者",
+        "zh": "Xgram 开发者",
+        "ar": "مطوّر Xgram",
+        "fa": "توسعه‌دهنده Xgram"
+      },
+      "description": {
+        "en": "This user creates and develops Xgram",
+        "uk": "Цей користувач створює та розвиває Xgram",
+        "ru": "Этот пользователь создаёт и развивает Xgram",
+        "tr": "Bu kullanıcı Xgram'ı oluşturuyor ve geliştiriyor",
+        "ja": "Xgramを制作・開発しているユーザーです",
+        "zh": "该用户负责创建和开发 Xgram",
+        "ar": "هذا المستخدم يُنشئ Xgram ويطوّره",
+        "fa": "این کاربر Xgram را می‌سازد و توسعه می‌دهد"
+      },
+      "icon": "xg_badge_xgram",
+      "emojiId": "5260594734346313076"
+    },
+    {
+      "slug": "xgram-first",
+      "title": {
+        "en": "The first person on Xgram",
+        "uk": "Перша людина Xgram",
+        "ru": "Первый человек в Xgram",
+        "tr": "Xgram'daki ilk kişi",
+        "ja": "Xgramの最初の人",
+        "zh": "Xgram 第一人",
+        "ar": "أول شخص في Xgram",
+        "fa": "اولین نفر در Xgram"
+      },
+      "description": {
+        "en": "He's the first one in both the chat and the channel. I'm shocked!",
+        "uk": "Він перший і в чаті, і на каналі. Я в шоці!",
+        "ru": "Он первый и в чате, и в канале. Я в шоке!",
+        "tr": "Hem sohbette hem de kanalda ilk o. Şok oldum!",
+        "ja": "チャンネルでもチャットでも彼が一番乗り。驚きました!",
+        "zh": "他在群组和频道里都是第一个。我很震惊!",
+        "ar": "هو الأول في الدردشة والقناة معًا. أنا مصدوم!",
+        "fa": "او هم در گفتگو و هم در کانال اولین نفر است. شوکه شدم!"
+      },
+      "icon": "xg_xgram_first",
+      "emojiId": "5264955358807369439"
+    },
+    {
+      "slug": "xgram-plugins",
+      "title": {
+        "en": "Xgram plugins channel",
+        "uk": "Канал з плагінами Xgram",
+        "ru": "Канал с плагинами Xgram",
+        "tr": "Xgram eklenti kanalı",
+        "ja": "Xgramプラグインチャンネル",
+        "zh": "Xgram 插件频道",
+        "ar": "قناة إضافات Xgram",
+        "fa": "کانال افزونه‌های Xgram"
+      },
+      "description": {
+        "en": "Channel with plugins for Xgram",
+        "uk": "Канал із плагінами для Xgram",
+        "ru": "Канал с плагинами для Xgram",
+        "tr": "Xgram için eklentilerin paylaşıldığı kanal",
+        "ja": "Xgram用プラグインを配布するチャンネル",
+        "zh": "发布 Xgram 插件的频道",
+        "ar": "قناة تحتوي على إضافات Xgram",
+        "fa": "کانالی با افزونه‌های Xgram"
+      },
+      "icon": "xg_badge_xgram",
+      "emojiId": "5325747421131612375"
+    },
+    {
+      "slug": "xgram-settings",
+      "title": {
+        "en": "Xgram settings channel",
+        "uk": "Канал з налаштуваннями Xgram",
+        "ru": "Канал с настройками Xgram",
+        "tr": "Xgram ayarlar kanalı",
+        "ja": "Xgram設定チャンネル",
+        "zh": "Xgram 设置频道",
+        "ar": "قناة إعدادات Xgram",
+        "fa": "کانال تنظیمات Xgram"
+      },
+      "description": {
+        "en": "Channel with Xgram settings and configs",
+        "uk": "Канал із налаштуваннями та конфігами Xgram",
+        "ru": "Канал с настройками и конфигами Xgram",
+        "tr": "Xgram ayarları ve yapılandırmalarının paylaşıldığı kanal",
+        "ja": "Xgramの設定と構成を共有するチャンネル",
+        "zh": "分享 Xgram 设置和配置的频道",
+        "ar": "قناة تحتوي على إعدادات Xgram وملفات التهيئة",
+        "fa": "کانالی با تنظیمات و پیکربندی‌های Xgram"
+      },
+      "icon": "xg_badge_xgram",
+      "emojiId": "5323484093625707895"
+    },
+    {
+      "slug": "xgram-tester",
+      "title": {
+        "en": "Xgram beta tester",
+        "uk": "Бета-тестер Xgram",
+        "ru": "Бета-тестер Xgram",
+        "tr": "Xgram beta test kullanıcısı",
+        "ja": "Xgramベータテスター",
+        "zh": "Xgram 测试版体验官",
+        "ar": "مختبر بيتا لـ Xgram",
+        "fa": "آزمایشگر بتای Xgram"
+      },
+      "description": {
+        "en": "Helps with and finds bugs in the app",
+        "uk": "Допомогає та знаходить баги в застосунку",
+        "ru": "Помогает и находит баги в приложении",
+        "tr": "Uygulamadaki hataları bulup yardımcı oluyor",
+        "ja": "アプリのバグを見つけて協力してくれています",
+        "zh": "协助发现应用中的漏洞",
+        "ar": "يساعد في اكتشاف الأخطاء في التطبيق وإصلاحها",
+        "fa": "در یافتن اشکالات برنامه کمک می‌کند"
+      },
+      "icon": "xg_badge_tester",
+      "emojiId": "5265209225734304965"
+    },
+    {
+      "slug": "xg-channel",
+      "title": {
+        "en": "Official xgram channel",
+        "uk": "Офіційний канал xgram",
+        "ru": "Официальный канал xgram",
+        "tr": "Resmi xgram kanalı",
+        "ja": "xgram公式チャンネル",
+        "zh": "xgram 官方频道",
+        "ar": "القناة الرسمية لـ xgram",
+        "fa": "کانال رسمی xgram"
+      },
+      "description": {
+        "en": "Original xgram fork that Xgram is based on",
+        "uk": "Оригінальний форк xgram, на якому ґрунтується Xgram",
+        "ru": "Оригинальный форк xgram, на основе которого создан Xgram",
+        "tr": "Xgram'ın temelini oluşturan orijinal xgram forku",
+        "ja": "Xgramのベースとなったオリジナルのxgramフォーク",
+        "zh": "Xgram 所基于的原始 xgram 分支",
+        "ar": "نسخة xgram الأصلية التي بُني عليها Xgram",
+        "fa": "فورک اصلی xgram که Xgram بر پایه آن ساخته شده"
+      },
+      "icon": "xg_badge_xg",
+      "emojiId": "5260551076003753813"
+    },
+    {
+      "slug": "xg-dev",
+      "title": {
+        "en": "xgram developer",
+        "uk": "Розробниця xgram",
+        "ru": "Разработчица xgram",
+        "tr": "xgram geliştiricisi",
+        "ja": "xgram開発者",
+        "zh": "xgram 开发者",
+        "ar": "مطوّر xgram",
+        "fa": "توسعه‌دهنده xgram"
+      },
+      "description": {
+        "en": "This user is the author of xgram, the fork Xgram is based on",
+        "uk": "Авторка xgram — форку, на якому ґрунтується Xgram",
+        "ru": "Эта пользовательница — автор xgram, форка, на основе которого создан Xgram",
+        "tr": "Xgram'ın temelini oluşturan xgram forkunun yazarı",
+        "ja": "Xgramのベースとなったxgramの作者です",
+        "zh": "Xgram 所基于的 xgram 分支的作者",
+        "ar": "هذا المستخدم هو مؤلف xgram، النسخة المشتقة التي بُني عليها Xgram",
+        "fa": "این کاربر سازنده xgram است، فورکی که Xgram بر پایه آن ساخته شده"
+      },
+      "icon": "xg_badge_xg",
+      "emojiId": "5260551076003753813"
+    },
+    {
+      "slug": "popmods",
+      "title": {
+        "en": "popMODS",
+        "uk": "popMODS",
+        "ru": "popMODS",
+        "tr": "popMODS",
+        "ja": "popMODS",
+        "zh": "popMODS",
+        "ar": "popMODS",
+        "fa": "popMODS"
+      },
+      "description": {
+        "en": "Official popMODS channel and its creator",
+        "uk": "Офіційний канал popMODS та його автор",
+        "ru": "Официальный канал popMODS и его автор",
+        "tr": "popMODS resmi kanalı ve yaratıcısı",
+        "ja": "popMODSの公式チャンネルとその制作者",
+        "zh": "popMODS 官方频道及其创作者",
+        "ar": "القناة الرسمية لـ popMODS ومنشئها",
+        "fa": "کانال رسمی popMODS و سازنده آن"
+      },
+      "icon": "",
+      "emojiId": "5336821234095139503"
+    }
+  ],
+  "holders": [
+    {
+      "id": "1835650",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "309315250",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "483891324",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "650849996",
+      "kind": "user",
+      "badge": "xgram-dev"
+    },
+    {
+      "id": "715704672",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "1297720534",
+      "kind": "chat",
+      "badge": "xgram-settings"
+    },
+    {
+      "id": "1297720534",
+      "kind": "user",
+      "badge": "xgram-channel"
+    },
+    {
+      "id": "1605082805",
+      "kind": "chat",
+      "badge": "xgram-plugins"
+    },
+    {
+      "id": "1787945512",
+      "kind": "user",
+      "badge": "xg-dev"
+    },
+    {
+      "id": "3705403809",
+      "kind": "chat",
+      "badge": "xg-channel"
+    },
+    {
+      "id": "3752050109",
+      "kind": "chat",
+      "badge": "xg-channel"
+    },
+    {
+      "id": "3915376475",
+      "kind": "chat",
+      "badge": "xgram-settings"
+    },
+    {
+      "id": "3968318575",
+      "kind": "chat",
+      "badge": "xg-channel"
+    },
+    {
+      "id": "4296417802",
+      "kind": "chat",
+      "badge": "xgram-channel"
+    },
+    {
+      "id": "4319600055",
+      "kind": "chat",
+      "badge": "xgram-channel"
+    },
+    {
+      "id": "4346771715",
+      "kind": "chat",
+      "badge": "xgram-channel"
+    },
+    {
+      "id": "7235581595",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "7448925421",
+      "kind": "user",
+      "badge": "xgram-tester"
+    },
+    {
+      "id": "8010834366",
+      "kind": "user",
+      "badge": "xgram-first"
+    },
+    {
+      "id": "8926481003",
+      "kind": "user",
+      "badge": "xgram-dev"
+    },
+    {
+      "id": "1573913011",
+      "kind": "chat",
+      "badge": "popmods"
+    },
+    {
+      "id": "5036582087",
+      "kind": "user",
+      "badge": "popmods"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 14 Oct 2026 21:32:04 +0300
+Subject: Local pins order, read time and hidden undeletable dialogs.
+
+---
+ .../main/java/org/telegram/messenger/MessagesController.java  | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -10631,6 +10631,9 @@ public class MessagesController extends BaseController implements NotificationCe
+                     if (newTaskId != 0) {
+                         getMessagesStorage().removePendingTask(newTaskId);
+                     }
++                    if (error != null && error.code == 400 && onlyHistory == 0) {
++                        com.xgram.helpers.dialogs.HiddenDialogsHelper.hide(currentAccount, did);
++                    }
+                     if (error == null) {
+                         TLRPC.TL_messages_affectedHistory res = (TLRPC.TL_messages_affectedHistory) response;
+                         if (res.offset > 0) {
+@@ -22749,6 +22752,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         try {
+             Collections.sort(allDialogs, dialogComparator);
+         } catch (Exception e) {}
++        com.xgram.helpers.dialogs.PinHelper.reorderLocalPins(this, currentAccount);
+     }
+ 
+     public boolean canAddToForward(TLRPC.Dialog d) {

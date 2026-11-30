@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 22 Apr 2026 08:10:29 +0300
+Subject: disable "motion photos" throughout the app, both sending and rendering
+
+---
+ .../main/java/org/telegram/messenger/MediaController.java  | 3 ++-
+ .../main/java/org/telegram/messenger/MessageObject.java    | 7 ++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -638,6 +638,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+         @Override
+         public boolean isLivePhoto() {
+             if (parsedXmp) return isLivePhoto;
++            if (com.xgram.XgConfig.DISABLE_MOTION_PHOTOS.getValue()) return false;
+             synchronized (this) {
+                 if (!parsedXmp) {
+                     if (!isVideo) {
+@@ -650,7 +651,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+         }
+ 
+         public boolean isLivePhotoLoaded() {
+-            return parsedXmp || isVideo && !loadingLivePhoto;
++            return parsedXmp || isVideo && !loadingLivePhoto || com.xgram.XgConfig.DISABLE_MOTION_PHOTOS.getValue();
+         }
+ 
+         // UI thread only: returns true if isLivePhoto() won't block, otherwise parses it once on a background queue and calls onLoaded on the UI thread
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -11020,6 +11020,9 @@ public class MessageObject {
+         if (getMedia(message) instanceof TLRPC.TL_messageMediaWebPage) {
+             return isVideoDocument(getMedia(message).webpage.document);
+         }
++        if (getMedia(message) instanceof TLRPC.TL_messageMediaPhoto && getMedia(message).live_photo && com.xgram.XgConfig.DISABLE_MOTION_PHOTOS.getValue()) {
++            return false;
++        }
+         return getMedia(message) != null && isVideoDocument(getMedia(message).document);
+     }
+ 
+@@ -11544,7 +11547,8 @@ public class MessageObject {
+     }
+ 
+     public boolean isDocument() {
+-        return getDocument() != null && !isVideo() && !isMusic() && !isVoice() && !isAnyKindOfSticker();
++        return getDocument() != null && !isVideo() && !isMusic() && !isVoice() && !isAnyKindOfSticker()
++            && !(com.xgram.XgConfig.DISABLE_MOTION_PHOTOS.getValue() && getMedia(this) != null && getMedia(this).live_photo);
+     }
+ 
+     public boolean isVoice() {
+@@ -11564,6 +11568,7 @@ public class MessageObject {
+     }
+ 
+     public boolean isLivePhoto() {
++        if (com.xgram.XgConfig.DISABLE_MOTION_PHOTOS.getValue()) return false;
+         final TLRPC.MessageMedia media = getMedia(this);
+         return media != null && media.live_photo;
+     }

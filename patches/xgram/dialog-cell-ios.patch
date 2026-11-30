@@ -1,0 +1,150 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 16 Oct 2026 11:50:54 +0300
+Subject: Dialog cell: hide message preview and iOS chat list.
+
+---
+ .../org/telegram/ui/Cells/DialogCell.java     | 48 ++++++++++++++++---
+ 1 file changed, 41 insertions(+), 7 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+@@ -273,6 +273,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+     private boolean drawForwardIcon, drawGiftIcon;
+     private boolean visibleOnScreen = true;
+     private boolean updateLayout;
++    private int xg_previewRev;
+     private boolean wasDrawnOnline;
+ 
+     public void setMoving(boolean moving) {
+@@ -1080,8 +1081,19 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+         return height;
+     }
+ 
++    public boolean xg_isIos() {
++        return parentFragment != null && com.xgram.helpers.dialogs.DialogCellIosHelper.isEnabled() && !isTopic && !isForumCell() && !isTransitionSupport;
++    }
++
++    private int xg_iosDp() {
++        return xg_isIos() ? dp(5) : 0;
++    }
++
+     private int getCollapsedHeight() {
+         int height = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? heightThreeLines : heightDefault);
++        if (xg_isIos()) {
++            height += dp(14);
++        }
+         if (useSeparator || true) {
+             height += 1;
+         }
+@@ -2797,6 +2809,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+         try {
+             buttonCreated = false;
+             if (!TextUtils.isEmpty(buttonString)) {
++                if (message != null) buttonString = com.xgram.helpers.dialogs.DialogPreviewHelper.spoil(buttonString);
+                 buttonString = Emoji.replaceEmoji(buttonString, currentMessagePaint.getFontMetricsInt(), false);
+                 CharSequence buttonStringFinal = TextUtils.ellipsize(buttonString, currentMessagePaint, messageWidth - dp(26), TextUtils.TruncateAt.END);
+                 buttonLayout = new StaticLayout(buttonStringFinal, currentMessagePaint, messageWidth - dp(20), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+@@ -2835,6 +2848,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                     }
+                 }
+             }
++            if (message != null) messageString = com.xgram.helpers.dialogs.DialogPreviewHelper.spoil(messageString);
+             if ((useForceThreeLines || SharedConfig.useThreeLinesLayout) && !hasTags() && currentDialogFolderId != 0 && currentDialogFolderDialogsCount > 1) {
+                 messageStringFinal = messageNameString;
+                 messageNameString = null;
+@@ -3042,6 +3056,22 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                 statusDrawableLeft = (int) (typingLeft + x2 + dp(3));
+             }
+         }
++        if (xg_isIos()) {
++            final int o = xg_iosDp();
++            nameLockTop += o;
++            timeTop += o;
++            checkDrawTop += o;
++            errorTop += o;
++            pinTop += o;
++            countTop += o;
++            messageNameTop += o;
++            messageTop += o;
++            buttonTop += o;
++            storyParams.originalAvatarRect.offset(0, dp(7));
++            for (ImageReceiver receiver : thumbImage) {
++                receiver.setImageY(receiver.getImageY() + o);
++            }
++        }
+         updateThumbsPosition();
+     }
+ 
+@@ -3803,6 +3833,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+         if (isForumCell() != oldIsForumCell) {
+             requestLayout = true;
+         }
++        if (xg_previewRev != com.xgram.helpers.dialogs.DialogPreviewHelper.getRev()) {
++            xg_previewRev = com.xgram.helpers.dialogs.DialogPreviewHelper.getRev();
++            rebuildLayout = true;
++        }
+         if (rebuildLayout) {
+             if (attachedToWindow) {
+                 buildLayout();
+@@ -4178,7 +4212,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                 Theme.dialogs_lockDrawable.draw(canvas);
+             }
+ 
+-            int nameTop = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 10 : 14);
++            int nameTop = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 10 : 14) + xg_iosDp();
+             if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                 nameTop -= dp(isForumCell() ? 8 : 9);
+             }
+@@ -4492,7 +4526,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+             }
+ 
+             if (drawBotVerified) {
+-                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f);
++                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f) + xg_iosDp();
+                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                     y -= dp(9);
+                 }
+@@ -4526,7 +4560,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                 }
+                 int muteAnchor = drawPremium ? nameMutedIconLeft : nameMuteLeft;
+                 float muteX = muteAnchor - dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 0 : 1);
+-                float muteY = dp(SharedConfig.useThreeLinesLayout ? 13.5f : 17.5f);
++                float muteY = dp(SharedConfig.useThreeLinesLayout ? 13.5f : 17.5f) + xg_iosDp();
+                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                     muteY -= dp(isForumCell() ? 8 : 9);
+                 }
+@@ -4565,7 +4599,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+ 
+             }
+             if (drawVerified) {
+-                float y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 13.5f : 16.5f);
++                float y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 13.5f : 16.5f) + xg_iosDp();
+                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                     y -= dp(9);
+                 }
+@@ -4574,7 +4608,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                 Theme.dialogs_verifiedDrawable.draw(canvas);
+                 Theme.dialogs_verifiedCheckDrawable.draw(canvas);
+             } else if (drawPremium) {
+-                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f);
++                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f) + xg_iosDp();
+                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                     y -= dp(9);
+                 }
+@@ -4595,11 +4629,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                     emojiStatus.setColor(Theme.getColor(Theme.key_chats_verifiedBackground, resourcesProvider));
+                 } else {
+                     Drawable premiumDrawable = PremiumGradient.getInstance().premiumStarDrawableMini;
+-                    setDrawableBounds(premiumDrawable, nameMuteLeft - dp(1), dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f));
++                    setDrawableBounds(premiumDrawable, nameMuteLeft - dp(1), dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12.5f : 15.5f) + xg_iosDp());
+                     premiumDrawable.draw(canvas);
+                 }
+             } else if (drawScam != 0) {
+-                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12 : 15);
++                int y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 12 : 15) + xg_iosDp();
+                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                     y -= dp(9);
+                 }

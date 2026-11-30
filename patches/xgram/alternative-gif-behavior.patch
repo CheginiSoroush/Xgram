@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 2 Nov 2026 15:53:02 +0200
+Subject: open GIFs fullscreen when autoplay is off
+
+---
+ .../telegram/ui/Cells/ChatMessageCell.java    | 27 +++++++++++++++++--
+ .../java/org/telegram/ui/PhotoViewer.java     | 14 +++++++---
+ 2 files changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -3415,7 +3415,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                 } else if (buttonPressed == 1) {
+                     buttonPressed = 0;
+                     playSoundEffect(SoundEffectConstants.CLICK);
+-                    if (drawVideoImageButton) {
++                    if (xg_canOpenGifViewer() && com.xgram.XgConfig.ALTERNATIVE_GIF_BEHAVIOR.getValue() && !SharedConfig.isAutoplayGifs()) {
++                        delegate.didPressImage(this, lastTouchX, lastTouchY, false);
++                    } else if (drawVideoImageButton) {
+                         didClickedImage();
+                     } else {
+                         didPressButton(true, false);
+@@ -3428,7 +3430,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                     invalidate();
+                 } else if (imagePressed) {
+                     imagePressed = false;
+-                    if (buttonState == -1 || buttonState == 1 && isRoundVideo || buttonState == 2 || buttonState == 3 || drawVideoImageButton) {
++                    if (xg_canOpenGifViewer() && com.xgram.XgConfig.ALTERNATIVE_GIF_BEHAVIOR.getValue() && !SharedConfig.isAutoplayGifs()) {
++                        playSoundEffect(SoundEffectConstants.CLICK);
++                        delegate.didPressImage(this, lastTouchX, lastTouchY, false);
++                    } else if (buttonState == -1 || buttonState == 1 && isRoundVideo || buttonState == 2 || buttonState == 3 || drawVideoImageButton) {
+                         playSoundEffect(SoundEffectConstants.CLICK);
+                         didClickedImage();
+                     } else if (buttonState == 0) {
+@@ -24575,4 +24580,22 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             blurredPhotoImage.setImageBitmap((Bitmap) null);
+         }
+     }
++
++    private void xg_stopGifAnimation() {
++        buttonState = 2;
++        currentMessageObject.gifState = 1;
++        photoImage.setAllowStartAnimation(false);
++        photoImage.stopAnimation();
++        radialProgress.setIcon(getIconForCurrentState(), false, true);
++        invalidate();
++        playSoundEffect(SoundEffectConstants.CLICK);
++    }
++
++    private boolean xg_canOpenGifViewer() {
++        if (currentMessageObject == null || !currentMessageObject.isGif() || !(currentMessageObject.mediaExists() || currentMessageObject.attachPathExists)) {
++            return false;
++        }
++        String fileName = currentMessageObject.attachPathExists && !TextUtils.isEmpty(currentMessageObject.messageOwner.attachPath) ? currentMessageObject.messageOwner.attachPath : currentMessageObject.getFileName();
++        return !FileLoader.getInstance(currentAccount).isLoadingFile(fileName);
++    }
+ }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -10949,7 +10949,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             setVideoPlayerControlVisible(!isCurrentVideo && !livePhoto, true);
+         }
+         if (!isCurrentVideo) {
+-            scheduleActionBarHide(playerAutoStarted ? 3000 : 1000);
++            scheduleActionBarHide((playerAutoStarted || com.xgram.XgConfig.ALTERNATIVE_GIF_BEHAVIOR.getValue() && com.xgram.helpers.media.PhotoViewerHelper.gifAsVideo(currentMessageObject) && !SharedConfig.isAutoplayGifs()) ? 3000 : 1000);
+         }
+         if (currentMessageObject != null) {
+             videoPlayer.setPlaybackSpeed(currentVideoSpeed);
+@@ -14699,7 +14699,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             }
+         }
+         if (currentMessageObject != null && currentMessageObject.isVideo() || com.xgram.helpers.media.PhotoViewerHelper.gifAsVideo(currentMessageObject) || currentBotInlineResult != null && (currentBotInlineResult.type.equals("video") || MessageObject.isVideoDocument(currentBotInlineResult.document)) || (pageBlocksAdapter != null && (pageBlocksAdapter.isVideo(index) || pageBlocksAdapter.isHardwarePlayer(index))) || (sendPhotoType == SELECT_TYPE_NO_SELECT && ((MediaController.PhotoEntry)imagesArrLocals.get(index)).isVideo)) {
+-            playerAutoStarted = true;
++            playerAutoStarted = !com.xgram.helpers.media.PhotoViewerHelper.gifAsVideo(currentMessageObject) || !com.xgram.XgConfig.ALTERNATIVE_GIF_BEHAVIOR.getValue() || SharedConfig.isAutoplayGifs();
+             onActionClick(false);
+         } else if (!imagesArrLocals.isEmpty()) {
+             final Object entry = imagesArrLocals.get(index);
+@@ -18554,8 +18554,14 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                         animation.seekTo(seekTo, !FileLoader.getInstance(currentAccount).isLoadingVideo(document, true), true);
+                     }
+                     if (object != null && object.imageReceiver != null) {
+-                        object.imageReceiver.setAllowStartAnimation(true);
+-                        object.imageReceiver.startAnimation();
++                        boolean xg_stopGif = currentMessageObject != null && currentMessageObject.isGif() && com.xgram.XgConfig.ALTERNATIVE_GIF_BEHAVIOR.getValue() && !SharedConfig.isAutoplayGifs();
++                        object.imageReceiver.setAllowStartAnimation(!xg_stopGif);
++                        if (xg_stopGif) {
++                            currentMessageObject.gifState = 1;
++                            object.imageReceiver.stopAnimation();
++                        } else {
++                            object.imageReceiver.startAnimation();
++                        }
+                     }
+                 };
+                 if (textureUploaded) {

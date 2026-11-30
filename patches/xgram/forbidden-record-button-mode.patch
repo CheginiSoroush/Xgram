@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 2 Nov 2026 15:11:10 +0200
+Subject: show the dimmed voice icon when voice and round video are both forbidden
+
+---
+ .../ui/Components/ChatActivityEnterView.java    | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+@@ -10287,6 +10287,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+         sendPlainEnabled = true;
+         sendRoundEnabled = true;
+         sendVoiceEnabled = true;
++        boolean currentModeVideo = isInVideoMode;
+ 
+         if (chat != null) {
+             audioVideoButtonContainerForbidden = !(ChatObject.canSendVoice(chat) || (ChatObject.canSendRoundVideo(chat) && hasRecordVideo));
+@@ -10305,6 +10306,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+         } else if (userFull != null) {
+             audioVideoButtonContainerForbidden = userFull.voice_messages_forbidden;
+             userInfo = userFull;
++            if (audioVideoButtonContainerForbidden) {
++                currentModeVideo = false;
++            }
+         }
+         // [DICT-HOLD] forbidden voice → the dictation button where a model for the keyboard's languages exists; round
+         // videos, where allowed (a group may forbid voices only), stay the button's other mode
+@@ -10328,7 +10332,6 @@ public class ChatActivityEnterView extends FrameLayout implements
+             getThemedColor(Theme.key_glass_defaultIcon) : Color.WHITE, PorterDuff.Mode.SRC_IN));
+         audioVideoSendButton.invalidate();
+         updateFieldHint(false);
+-        boolean currentModeVideo = isInVideoMode;
+         if (!sendRoundEnabled && currentModeVideo) {
+             currentModeVideo = false;
+         }
+@@ -10337,11 +10340,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+             currentModeVideo = MessagesController.getGlobalMainSettings().getBoolean("currentModeVideo", false);
+         }
+         if (!sendVoiceEnabled && !currentModeVideo && !dictHoldMode) { // [DICT-HOLD] the voice slot dictates: it stays
+-            if (hasRecordVideo) {
+-                currentModeVideo = true;
+-            } else {
+-                currentModeVideo = false;
+-            }
++            currentModeVideo = sendRoundEnabled && hasRecordVideo;
+         }
+         if (dictHoldMode && !dictVideoAllowed) currentModeVideo = false; // [DICT-VOICE] video messages are forbidden too: always the voice flow
+         setRecordVideoButtonVisible(currentModeVideo, false);
+@@ -10561,11 +10560,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+             currentModeVideo = false;
+         }
+         if (!sendVoiceEnabled && !currentModeVideo) {
+-            if (hasRecordVideo) {
+-                currentModeVideo = true;
+-            } else {
+-                currentModeVideo = false;
+-            }
++            currentModeVideo = sendRoundEnabled && hasRecordVideo;
+         }
+         setRecordVideoButtonVisible(currentModeVideo, false);
+     }

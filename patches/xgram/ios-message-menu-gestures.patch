@@ -1,0 +1,112 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 10:38:38 +0200
+Subject: Open the iOS-style message menu on long press and pick its actions by sliding.
+
+---
+ .../java/org/telegram/ui/ChatActivity.java    | 43 ++++++++++++++++++-
+ .../telegram/ui/Components/ItemOptions.java   |  2 +-
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1798,6 +1798,7 @@ public class ChatActivity extends BaseFragment implements
+                 return false;
+             }
+             wasManualScroll = true;
++            if (xg_openMenuByLongPress(view, x, y)) return true;
+             boolean result = true;
+             boolean showMenu = true;
+             if (view instanceof ChatActionCell) {
+@@ -2014,6 +2015,7 @@ public class ChatActivity extends BaseFragment implements
+                     return;
+                 }
+             }
++            if (view instanceof ChatMessageCell && !com.xgram.helpers.chat.MessageMenuGestureHelper.opensOnTap(((ChatMessageCell) view).getMessageObject())) return;
+             createMenu(view, true, false, x, y, false);
+         }
+ 
+@@ -18901,6 +18903,7 @@ public class ChatActivity extends BaseFragment implements
+             if (messageMetricsView != null) {
+                 messageMetricsView.setIsUserActive();
+             }
++            if (xg_menuGesture.dispatch(this, ev, scrimPopupWindow, cancel -> super.dispatchTouchEvent(cancel))) return true;
+ 
+             float expandY;
+             if (AndroidUtilities.isInMultiwindow || isInBubbleMode()) {
+@@ -32871,6 +32874,43 @@ public class ChatActivity extends BaseFragment implements
+         return createMenu(v, single, listView, x, y, searchGroup, longpress, false);
+     }
+ 
++    private final com.xgram.helpers.chat.MessageMenuGestureHelper.Session xg_menuGesture = new com.xgram.helpers.chat.MessageMenuGestureHelper.Session();
++    private boolean xg_selectingFromMenu;
++
++    private boolean xg_openMenuByLongPress(View view, float x, float y) {
++        if (!com.xgram.helpers.chat.MessageMenuGestureHelper.opensOnLongPress() || !(view instanceof ChatMessageCell) || actionBar.isActionModeShowed() || isReport() || inPreviewMode || isInsideContainer || hasTextSelection()) {
++            return false;
++        }
++        if (!createMenu(view, true, false, x, y, true) || scrimPopupWindow == null) {
++            return false;
++        }
++        xg_menuGesture.arm();
++        return true;
++    }
++
++    public boolean xg_canSelectMessage(MessageObject message) {
++        final int type = getMessageType(message);
++        return type >= 2 && type != 20 && !isReport() && !message.isSponsored() && !message.isEphemeral()
++            && message.type != MessageObject.TYPE_JOINED_CHANNEL
++            && (threadMessageObjects == null || !threadMessageObjects.contains(message) || isThreadChat());
++    }
++
++    public void xg_selectMessage(MessageObject message) {
++        AndroidUtilities.runOnUIThread(() -> {
++            if (chatListView == null) return;
++            for (int a = 0; a < chatListView.getChildCount(); a++) {
++                View child = chatListView.getChildAt(a);
++                if (!(child instanceof ChatMessageCell)) continue;
++                MessageObject cellMessage = ((ChatMessageCell) child).getMessageObject();
++                if (cellMessage == null || cellMessage.getId() != message.getId() || cellMessage.getDialogId() != message.getDialogId()) continue;
++                xg_selectingFromMenu = true;
++                createMenu(child, false, true, 0, 0, false);
++                xg_selectingFromMenu = false;
++                return;
++            }
++        });
++    }
++
+     private boolean xg_needExpandReactions = false;
+     public boolean xg_createMenuExpanded(View v, float x, float y) {
+         xg_needExpandReactions = true;
+@@ -33085,7 +33125,7 @@ public class ChatActivity extends BaseFragment implements
+ 
+         // an on-chain offer's card has its Decline in this menu: a long press opens it too, not the selection mode
+         final boolean onchainOfferCard = message.messageOwner != null && message.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftOnchainOffer;
+-        if (single || type < 2 || type == 20 || onchainOfferCard) {
++        if (!xg_selectingFromMenu && (single || type < 2 || type == 20 || onchainOfferCard)) {
+             if (getParentActivity() == null) {
+                 return false;
+             }
+@@ -43651,6 +43691,7 @@ public class ChatActivity extends BaseFragment implements
+ 
+         @Override
+         public void didLongPress(ChatMessageCell cell, float x, float y) {
++            if (xg_openMenuByLongPress(cell, x, y)) return;
+             createMenu(cell, false, false, x, y, false);
+             startMultiselect(chatListView.getChildAdapterPosition(cell));
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
+@@ -2166,7 +2166,7 @@ public class ItemOptions {
+         }
+     }
+ 
+-    private static View findItemAt(View root, int rawX, int rawY) {
++    public static View findItemAt(View root, int rawX, int rawY) {
+         if (root == null || root.getVisibility() != View.VISIBLE) return null;
+         int[] loc = new int[2];
+         root.getLocationOnScreen(loc);

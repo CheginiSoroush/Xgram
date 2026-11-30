@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 17 Jul 2026 20:28:48 +0400
+Subject: copy name by long-tapping it in the profile
+
+---
+ .../src/main/java/org/telegram/ui/ProfileActivity.java   | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+@@ -5606,6 +5606,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+         nameTextView.setFocusable(true);
+         nameTextView.setEllipsizeByGradient(true);
+         avatarContainer2.addView(nameTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 109, -6, 0, 0));
++        nameTextView.setOnLongClickListener(v -> {
++            CharSequence text = nameTextView.getText();
++            if (TextUtils.isEmpty(text)) {
++                return false;
++            }
++            AndroidUtilities.addToClipboard(text);
++            BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.TextCopied)).show();
++            return true;
++        });
+ 
+         onlineTextView = new AnimatedClickableSmallTextView(context) {
+             @Override

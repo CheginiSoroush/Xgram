@@ -1,0 +1,150 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 20 Aug 2026 00:00:00 +0300
+Subject: Allow folders to include more chats than Telegram's server-side
+
+---
+ .../messenger/MessagesController.java         |  3 ++
+ .../java/org/telegram/ui/DialogsActivity.java | 15 +++++++--
+ .../org/telegram/ui/FilterCreateActivity.java | 32 ++++++++++++++++++-
+ .../org/telegram/ui/UsersSelectActivity.java  |  2 +-
+ 4 files changed, 48 insertions(+), 4 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -1333,6 +1333,9 @@ public class MessagesController extends BaseController implements NotificationCe
+             if (alwaysShow.contains(dialogId)) {
+                 return true;
+             }
++            if (com.xgram.helpers.dialogs.FolderMembershipHelper.isLocallyIncluded(accountInstance.getCurrentAccount(), id, dialogId)) {
++                return true;
++            }
+             if (d.folder_id != 0 && (flags & DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED) != 0) {
+                 return false;
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -3952,7 +3952,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     FiltersListBottomSheet sheet = new FiltersListBottomSheet(DialogsActivity.this, selectedDialogs);
+                     sheet.setDelegate((filter, checked) -> {
+                         ArrayList<Long> alwaysShow = FiltersListBottomSheet.getDialogsCount(DialogsActivity.this, filter, selectedDialogs, true, false);
+-                        if (!checked) {
++                        boolean unlimitedFolderChats = filter != null && com.xgram.XgConfig.UNLIMITED_FOLDER_CHATS.getValue();
++                        int folderChatsLimit = com.xgram.helpers.dialogs.FolderMembershipHelper.serverLimit(currentAccount);
++                        if (!checked && !unlimitedFolderChats) {
+                             int currentCount;
+                             if (filter != null) {
+                                 currentCount = filter.alwaysShow.size();
+@@ -3970,6 +3972,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                                 for (int a = 0; a < selectedDialogs.size(); a++) {
+                                     filter.neverShow.add(selectedDialogs.get(a));
+                                     filter.alwaysShow.remove(selectedDialogs.get(a));
++                                    com.xgram.helpers.dialogs.FolderMembershipHelper.removeLocal(currentAccount, filter.id, selectedDialogs.get(a));
+                                 }
+                                 FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
+                                 long did;
+@@ -3987,7 +3990,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                                     for (int a = 0; a < alwaysShow.size(); a++) {
+                                         filter.neverShow.remove(alwaysShow.get(a));
+                                     }
+-                                    filter.alwaysShow.addAll(alwaysShow);
++                                    int remainingSlots = unlimitedFolderChats ? Math.max(0, folderChatsLimit - filter.alwaysShow.size()) : alwaysShow.size();
++                                    for (int a = 0; a < alwaysShow.size(); a++) {
++                                        if (a < remainingSlots) {
++                                            filter.alwaysShow.add(alwaysShow.get(a));
++                                        } else {
++                                            com.xgram.helpers.dialogs.FolderMembershipHelper.addLocal(currentAccount, filter.id, alwaysShow.get(a));
++                                        }
++                                    }
+                                     FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
+                                 }
+                                 long did;
+@@ -4027,6 +4037,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                             Long did = neverShow.get(a);
+                             filter.alwaysShow.remove(did);
+                             filter.pinnedDialogs.delete(did);
++                            com.xgram.helpers.dialogs.FolderMembershipHelper.removeLocal(currentAccount, filter.id, did);
+                         }
+                         if (filter.isChatlist()) {
+                             filter.neverShow.clear();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
+@@ -330,6 +330,11 @@ public class FilterCreateActivity extends BaseFragment {
+                 );
+             }
+         }
++        if (!creatingNew) {
++            for (long localDialogId : com.xgram.helpers.dialogs.FolderMembershipHelper.getLocal(currentAccount, filter.id)) {
++                items.add(ItemInner.asChat(true, localDialogId));
++            }
++        }
+         items.add(ItemInner.asShadow(LocaleController.getString(R.string.FilterIncludeInfo)));
+         if (!filter.isChatlist()) {
+             items.add(ItemInner.asHeader(LocaleController.getString(R.string.FilterExclude)));
+@@ -879,7 +884,13 @@ public class FilterCreateActivity extends BaseFragment {
+     }
+ 
+     private void selectChatsFor(boolean include) {
+-        ArrayList<Long> arrayList = include ? newAlwaysShow : newNeverShow;
++        ArrayList<Long> arrayList;
++        if (include && !creatingNew) {
++            arrayList = new ArrayList<>(newAlwaysShow);
++            arrayList.addAll(com.xgram.helpers.dialogs.FolderMembershipHelper.getLocal(currentAccount, filter.id));
++        } else {
++            arrayList = include ? newAlwaysShow : newNeverShow;
++        }
+         UsersSelectActivity fragment = new UsersSelectActivity(include, arrayList, newFilterFlags);
+         fragment.noChatTypes = filter.isChatlist();
+         fragment.setDelegate((ids, flags) -> {
+@@ -890,6 +901,22 @@ public class FilterCreateActivity extends BaseFragment {
+                 for (int a = 0; a < newAlwaysShow.size(); a++) {
+                     newNeverShow.remove(newAlwaysShow.get(a));
+                 }
++                if (!creatingNew) {
++                    java.util.Set<Long> previousOverlay = com.xgram.helpers.dialogs.FolderMembershipHelper.getLocal(currentAccount, filter.id);
++                    for (long localId : previousOverlay) {
++                        if (!newAlwaysShow.contains(localId)) {
++                            com.xgram.helpers.dialogs.FolderMembershipHelper.removeLocal(currentAccount, filter.id, localId);
++                        }
++                    }
++                    int limit = com.xgram.helpers.dialogs.FolderMembershipHelper.serverLimit(currentAccount);
++                    if (com.xgram.XgConfig.UNLIMITED_FOLDER_CHATS.getValue() && newAlwaysShow.size() > limit) {
++                        ArrayList<Long> overflow = new ArrayList<>(newAlwaysShow.subList(limit, newAlwaysShow.size()));
++                        newAlwaysShow = new ArrayList<>(newAlwaysShow.subList(0, limit));
++                        for (Long overflowId : overflow) {
++                            com.xgram.helpers.dialogs.FolderMembershipHelper.addLocal(currentAccount, filter.id, overflowId);
++                        }
++                    }
++                }
+                 ArrayList<Long> toRemove = new ArrayList<>();
+                 for (int a = 0, N = newPinned.size(); a < N; a++) {
+                     Long did = newPinned.keyAt(a);
+@@ -1038,6 +1065,9 @@ public class FilterCreateActivity extends BaseFragment {
+                 newFilterFlags &=~ item.flags;
+             } else {
+                 (include ? newAlwaysShow : newNeverShow).remove((Long) item.did);
++                if (include && !creatingNew) {
++                    com.xgram.helpers.dialogs.FolderMembershipHelper.removeLocal(currentAccount, filter.id, item.did);
++                }
+             }
+             fillFilterName();
+             updateRows();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/UsersSelectActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/UsersSelectActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/UsersSelectActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/UsersSelectActivity.java
+@@ -786,7 +786,7 @@ public class UsersSelectActivity extends BaseFragment implements NotificationCen
+                     GroupCreateSpan span = selectedContacts.get(id);
+                     spansContainer.removeSpan(span);
+                 } else {
+-                    if (!(object instanceof String) && (!getUserConfig().isPremium() && selectedCount >= MessagesController.getInstance(currentAccount).dialogFiltersChatsLimitDefault) || selectedCount >= MessagesController.getInstance(currentAccount).dialogFiltersChatsLimitPremium) {
++                    if (!(type == TYPE_FILTER && com.xgram.XgConfig.UNLIMITED_FOLDER_CHATS.getValue()) && (!(object instanceof String) && (!getUserConfig().isPremium() && selectedCount >= MessagesController.getInstance(currentAccount).dialogFiltersChatsLimitDefault) || selectedCount >= MessagesController.getInstance(currentAccount).dialogFiltersChatsLimitPremium)) {
+                         LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, context, LimitReachedBottomSheet.TYPE_CHATS_IN_FOLDER, currentAccount, null);
+                         limitReachedBottomSheet.setCurrentValue(selectedCount);
+                         showDialog(limitReachedBottomSheet);

@@ -1,0 +1,139 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sat, 10 Oct 2026 23:09:49 +0300
+Subject: unread counter on chat header back button
+
+---
+ .../org/telegram/ui/ActionBar/ActionBar.java  | 21 +++++++++++++++----
+ .../telegram/ui/ActionBar/BackDrawable.java   |  6 ++++--
+ .../java/org/telegram/ui/ChatActivity.java    |  4 ++++
+ 3 files changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
+@@ -213,6 +213,15 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+     public int xg_glassTitleRight;
+     public int xg_glassTop;
+     public int xg_glassBottom;
++    public com.xgram.helpers.chat.BackButtonBadge xg_backBadge;
++
++    public boolean xg_backPillMode() {
++        return glassDrawableBack != null && !xg_nonIsland;
++    }
++
++    public int xg_backPillExtra() {
++        return xg_backBadge != null && xg_backPillMode() ? xg_backBadge.pillExtra() : 0;
++    }
+ 
+     public void setGlassOnlyBack() {
+         glassOnlyBack = true;
+@@ -586,7 +595,10 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+             canvas.save();
+             canvas.clipRect(0, -getTranslationY() + (occupyStatusBar ? AndroidUtilities.statusBarHeight : 0), getMeasuredWidth(), getMeasuredHeight());
+         }
++        final boolean xg_badged = xg_backBadge != null && child == backButtonImageView;
++        if (xg_badged) xg_backBadge.beforeBack(canvas);
+         boolean result = super.drawChild(canvas, child, drawingTime);
++        if (xg_badged) xg_backBadge.afterBack(canvas, child);
+         if (supportsHolidayImage && !titleOverlayShown && !LocaleController.isRTL && (child == titleTextView[0] || child == titleTextView[1] || child == titlesContainer && useContainerForTitles)) {
+             Drawable drawable = Theme.getCurrentHolidayDrawable();
+             if (drawable != null) {
+@@ -2638,7 +2650,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+                 chatAvatarContainer == null ? 0 : chatAvatarContainer.xg_getMenuSlotAvatarReserve());
+ 
+         // xgram: back button's own slot; both the symmetric room and the placement clamp derive from it.
+-        final int baseLeft = hasBackButton ? s + p : 0;
++        final int baseLeft = hasBackButton ? s + p + xg_backPillExtra() : 0;
+         // xgram: static avatar only needs the placement clamp, not the symmetric room -- it implies the compact pill, so clamping is enough to keep clear of it.
+         final int leftLimit = Math.max(baseLeft,
+                 chatAvatarContainer == null ? 0 : chatAvatarContainer.xg_getStaticAvatarReserve());
+@@ -2687,7 +2699,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+         } else {
+             // xgram: not centered -- pill spans the full back-button-to-menu room, container stays at its own margins (left-aligned), unlike stock's shrink-then-recenter.
+             final int stockRightOffset = lerp(menuWidthWithPadding, Math.max(menuWidthWithPadding, p + s), chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
+-            final int stockLeft = lerp(hasBackButton ? s + p : 0, s + p, chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
++            final int stockLeft = lerp(hasBackButton ? s + p + xg_backPillExtra() : 0, s + p + (hasBackButton ? xg_backPillExtra() : 0), chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
+             leftDefault = stockLeft;
+             rightDefault = width - stockRightOffset;
+             if (chatAvatarContainer != null && chatAvatarContainer.getLayoutParams() instanceof MarginLayoutParams) {
+@@ -2764,7 +2776,8 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+                 || (animatorMenuItemsWidth != null && animatorMenuItemsWidth.isAnimating())
+                 || (animatorHasMenuItems != null && animatorHasMenuItems.isAnimating())
+                 || (animatorAvatarContainerWidth != null && animatorAvatarContainerWidth.isAnimating())
+-                || (animatorAvatarContainerHasAvatar != null && animatorAvatarContainerHasAvatar.isAnimating());
++                || (animatorAvatarContainerHasAvatar != null && animatorAvatarContainerHasAvatar.isAnimating())
++                || (xg_backBadge != null && xg_backBadge.isMoving());
+     }
+ 
+     public boolean xg_hideChatPill() {
+@@ -2852,7 +2865,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+             }
+         }
+         if (glassDrawableBack != null && hasBackButton && !xg_nonIsland) {
+-            glassDrawableBack.setBounds(0, t, s + p * 2, b);
++            glassDrawableBack.setBounds(0, t, s + p * 2 + xg_backPillExtra(), b);
+             glassDrawableBack.draw(canvas);
+         }
+         if (glassDrawableMenu != null && menuWidth > 0 && !glassOnlyBack && !doNotDrawGlassMenu && !isMenuPillInOverlay() && !xg_nonIsland) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BackDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BackDrawable.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BackDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BackDrawable.java
+@@ -40,6 +40,7 @@ public class BackDrawable extends Drawable {
+     private boolean rotated = true;
+     private int arrowRotation;
+     private final com.xgram.helpers.icons.BackIcon xg_packIcon;
++    public float xg_tail = 1f;
+ 
+     public float getRotation() {
+         return finalRotation;
+@@ -128,7 +129,7 @@ public class BackDrawable extends Drawable {
+         }
+ 
+         canvas.save();
+-        canvas.translate(getIntrinsicWidth() / 2f, getIntrinsicHeight() / 2f);
++        canvas.translate(getIntrinsicWidth() / 2f + AndroidUtilities.dp(3.25f) * (1f - xg_tail) * (1f - currentRotation), getIntrinsicHeight() / 2f);
+         if (arrowRotation != 0) {
+             canvas.rotate(arrowRotation);
+         }
+@@ -140,7 +141,8 @@ public class BackDrawable extends Drawable {
+             canvas.rotate(135 + currentRotation * (reverseAngle ? -180 : 180));
+             rotation = 1.0f;
+         }
+-        canvas.drawLine(AndroidUtilities.dp(AndroidUtilities.lerp(-6.75f, -8f, rotation)), 0, AndroidUtilities.dp(8) - (paint.getStrokeWidth() / 2f) * (1f - rotation), 0, paint);
++        float xg_x0 = AndroidUtilities.dp(AndroidUtilities.lerp(-6.75f, -8f, rotation));
++        canvas.drawLine(xg_x0, 0, AndroidUtilities.lerp(xg_x0, AndroidUtilities.dp(8) - (paint.getStrokeWidth() / 2f) * (1f - rotation), Math.max(xg_tail, rotation)), 0, paint);
+         float startYDiff = AndroidUtilities.dp(-0.25f);
+         float endYDiff = AndroidUtilities.dp(AndroidUtilities.lerp(7f, 8f, rotation)) - (paint.getStrokeWidth() / 4f) * (1f - rotation);
+         float startXDiff = AndroidUtilities.dp(AndroidUtilities.lerp(-7f - 0.25f, 0f, rotation));
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -2945,6 +2945,7 @@ public class ChatActivity extends BaseFragment implements
+             observersGroup.add(NotificationCenter.didLoadSponsoredMessages);
+         }
+         observersGroup
++            .add(NotificationCenter.dialogsUnreadCounterChanged)
+             .add(NotificationCenter.updatedChatRanks)
+             .add(NotificationCenter.premiumFloodWaitReceived)
+             .add(NotificationCenter.messagesDidLoad)
+@@ -3789,6 +3790,7 @@ public class ChatActivity extends BaseFragment implements
+         } else {
+             actionBar.setBackButtonDrawable(new BackDrawable(isReport()));
+         }
++        com.xgram.helpers.chat.UnreadBackBadgeHelper.refresh(actionBar, currentAccount);
+ 
+         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+             @Override
+@@ -21951,6 +21953,8 @@ public class ChatActivity extends BaseFragment implements
+     public void didReceivedNotification(int id, int account, final Object... args) {
+         if (id == NotificationCenter.messagesDidLoad) {
+             didReceivedNotification_messagesDidLoad(id, account, args);
++        } else if (id == NotificationCenter.dialogsUnreadCounterChanged) {
++            com.xgram.helpers.chat.UnreadBackBadgeHelper.refresh(actionBar, account);
+         } else {
+             didReceivedNotification2(id, account, args);
+             didReceivedNotification3(id, account, args);

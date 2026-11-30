@@ -1,0 +1,150 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 19 Nov 2026 16:58:36 +0200
+Subject: Fade the shared chat blur beneath the iOS header.
+
+---
+ .../java/org/telegram/ui/ChatActivity.java    |  4 ++
+ .../chat/layouts/ChatActivityFadeView.java    | 70 ++++++++++++++++++-
+ 2 files changed, 73 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -7292,6 +7292,10 @@ public class ChatActivity extends BaseFragment implements
+         chatActivityFadeView = new ChatActivityFadeView(context);
+         chatActivityFadeView.setResourcesProvider(themeDelegate);
+         chatActivityFadeView.setup(navbarContentDrawableFactory);
++        if (glassBackgroundSourceFrostedRenderNode != null && XgConfig.IOS_CHAT_HEADER.getValue()
++                && !NonIslandHelper.chatElements() && !isCompactMode() && !isInsideContainer && !inPreviewMode) {
++            chatActivityFadeView.xg_setupTopBlur(getGlassEngine(), glassBackgroundSourceFrostedRenderNode);
++        }
+         chatActivityFadeView.setFadeHeightTop(dp(48));
+         chatActivityFadeView.setFadeHeightBottom(dp(48));
+         contentView.addView(chatActivityFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
+@@ -7,6 +7,7 @@ import android.graphics.Canvas;
+ import android.graphics.Color;
+ import android.graphics.LinearGradient;
+ import android.graphics.Paint;
++import android.graphics.Rect;
+ import android.graphics.Shader;
+ import android.view.View;
+ 
+@@ -19,11 +20,19 @@ import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
+ import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
+ import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
+ import org.telegram.utils.glass.source.GlassSourceColor;
++import org.telegram.utils.glass.source.GlassSourceRenderNode;
++import org.telegram.utils.glass.GlassEngine;
++import org.telegram.utils.glass.GlassSettings;
++import org.telegram.utils.glass.fade.GlassFadeBlurredDrawable;
++import org.telegram.utils.glass.fade.GlassFadeRangeParams;
+ import java.util.HashSet;
+ 
+ public class ChatActivityFadeView extends View implements Theme.Colorable {
+     private BlurredBackgroundWithFadeDrawable fadeDrawableTop;
+     private BlurredBackgroundWithFadeDrawable fadeDrawableBottom;
++    private GlassFadeBlurredDrawable xg_topBlur;
++    private GlassSourceRenderNode xg_topBlurSource;
++    private boolean xg_drewTopBlur;
+     private int fadeZoneTop, fadeZoneBottom;
+ 
+     public ChatActivityFadeView(Context context) {
+@@ -70,6 +79,53 @@ public class ChatActivityFadeView extends View implements Theme.Colorable {
+         fadeDrawableBottom.setFadeHeight(height, true);
+     }
+ 
++    public void xg_setupTopBlur(GlassEngine engine, GlassSourceRenderNode source) {
++        xg_topBlurSource = source;
++        xg_topBlur = new GlassFadeBlurredDrawable(source) {
++            private boolean waitingForSource;
++
++            @Override
++            public void getBoundsWithPaddingInset(@NonNull Rect rect) {
++                if (!xg_canCaptureTopBlur()) {
++                    waitingForSource = false;
++                    rect.setEmpty();
++                } else if (waitingForSource && !source.isDownsampledSourceSupported()) {
++                    rect.setEmpty();
++                } else {
++                    super.getBoundsWithPaddingInset(rect);
++                }
++            }
++
++            @Override
++            protected void onBoundsChange(@NonNull Rect bounds) {
++                super.onBoundsChange(bounds);
++                waitingForSource = false;
++            }
++
++            @Override
++            public void buildDisplayList() {
++                if (!source.isDownsampledSourceSupported()) {
++                    waitingForSource = true;
++                    ChatActivityFadeView.this.invalidate();
++                    return;
++                }
++                waitingForSource = false;
++                super.buildDisplayList();
++                if (!xg_drewTopBlur && hasDisplayList()) ChatActivityFadeView.this.invalidate();
++            }
++        };
++        xg_topBlur.setMaskRange(new GlassFadeRangeParams(dp(44), GlassFadeRangeParams.Gravity.START, 0, 0));
++        engine.registerDrawable(this, xg_topBlur);
++        checkBounds();
++    }
++
++    private boolean xg_canCaptureTopBlur() {
++        final GlassSettings settings = GlassEngine.getCurrentGlassSettings();
++        return settings.isBlurEnabled && settings.isLiquidGlassEnabled && isHardwareAccelerated()
++                && com.xgram.XgConfig.IOS_CHAT_HEADER.getValue() && !com.xgram.helpers.theme.NonIslandHelper.chatElements()
++                && !Theme.isCompactMode(resourcesProvider) && !com.xgram.helpers.chat.ChatHelper.shouldHideFadeView();
++    }
++
+     @Override
+     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+         super.onSizeChanged(w, h, oldw, oldh);
+@@ -95,12 +151,17 @@ public class ChatActivityFadeView extends View implements Theme.Colorable {
+     public void setFadeTopAlpha(int alpha) {
+         if (fadeDrawableTop.getAlpha() != alpha) {
+             fadeDrawableTop.setAlpha(alpha);
++            if (xg_topBlur != null) xg_topBlur.setAlpha(alpha);
+             invalidate();
+         }
+     }
+     
+     private void checkBounds() {
+         fadeDrawableTop.setBounds(0, 0, getMeasuredWidth(), fadeZoneTop);
++        if (xg_topBlur != null) {
++            final int bottom = fadeZoneTop == 0 ? 0 : Math.min(getMeasuredHeight(), fadeZoneTop + dp(12));
++            xg_topBlur.setBounds(0, 0, getMeasuredWidth(), bottom);
++        }
+         fadeDrawableBottom.setBounds(0, getMeasuredHeight() - fadeZoneBottom, getMeasuredWidth(), getMeasuredHeight());
+         overlayShaderTop = overlayShaderBottom = null;
+     }
+@@ -164,12 +225,19 @@ public class ChatActivityFadeView extends View implements Theme.Colorable {
+ 
+     @Override
+     protected void onDraw(@NonNull Canvas canvas) {
++        xg_drewTopBlur = false;
+         if (com.xgram.helpers.chat.ChatHelper.shouldHideFadeView()) return;
+         super.onDraw(canvas);
+         if (Theme.isCompactMode(resourcesProvider)) {
+             drawCompactFades(canvas);
+         } else {
+-            fadeDrawableTop.draw(canvas);
++            if (xg_topBlur != null && canvas.isHardwareAccelerated() && xg_canCaptureTopBlur()
++                    && xg_topBlurSource.isDownsampledSourceSupported() && xg_topBlur.hasDisplayList()) {
++                xg_topBlur.draw(canvas);
++                xg_drewTopBlur = true;
++            } else {
++                fadeDrawableTop.draw(canvas);
++            }
+             fadeDrawableBottom.draw(canvas);
+         }
+         drawOverlay(canvas);

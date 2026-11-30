@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 2 Jul 2026 21:21:37 +0400
+Subject: correctly handle "Open in..." in ChatAttachAlert: open editor before sending + support multi-attach
+
+---
+ .../main/java/org/telegram/ui/ChatActivity.java   |  3 ++-
+ .../telegram/ui/Components/ChatAttachAlert.java   |  2 +-
+ .../ui/Components/ChatAttachAlertPhotoLayout.java | 15 ++++++++++++---
+ 3 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -13201,7 +13201,7 @@ public class ChatActivity extends BaseFragment implements
+         }
+     }
+ 
+-    private void createChatAttachView() {
++    public void createChatAttachView() {
+         if (getParentActivity() == null || getContext() == null) {
+             return;
+         }
+@@ -21452,6 +21452,7 @@ public class ChatActivity extends BaseFragment implements
+                 ((ChatAttachAlertRichLayout) chatAttachAlert.getCurrentAttachLayout()).onExternalDocumentPicked(data);
+                 return;
+             } else if (requestCode == 1) {
++                if (com.xgram.helpers.media.MediaPickerHelper.handlePickerResult(this, data)) return;
+                 if (data == null || data.getData() == null) {
+                     showAttachmentError();
+                     return;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+@@ -1148,7 +1148,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+ 
+     public boolean restrictEphemeralMessageTypes;
+ 
+-    protected int maxSelectedPhotos = -1;
++    public int maxSelectedPhotos = -1;
+     protected boolean allowOrder = true;
+     protected boolean openWithFrontFaceCamera;
+     private float captionEditTextTopOffset;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+@@ -186,8 +186,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+     private TextView tooltipTextView;
+     private ImageView switchCameraButton;
+     private boolean takingPhoto;
+-    private static boolean mediaFromExternalCamera;
+-    private static ArrayList<Object> cameraPhotos = new ArrayList<>();
++    public static boolean mediaFromExternalCamera;
++    public static ArrayList<Object> cameraPhotos = new ArrayList<>();
++    public static int xg_openIndex = -1;
+     public static HashMap<Object, Object> selectedPhotos = new HashMap<>();
+     public static ArrayList<Object> selectedPhotosOrder = new ArrayList<>();
+     public static int lastImageId = -1;
+@@ -2067,7 +2068,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+         AndroidUtilities.unlockOrientation(AndroidUtilities.findActivity(getContext()));
+     }
+ 
+-    protected void openPhotoViewer(MediaController.PhotoEntry entry, final boolean sameTakePictureOrientation, boolean external) {
++    public void openPhotoViewer(MediaController.PhotoEntry entry, final boolean sameTakePictureOrientation, boolean external) {
++        final int xgOpenIndex = xg_openIndex;
++        xg_openIndex = -1;
+         if (entry != null) {
+             cameraPhotos.add(entry);
+             selectedPhotos.put(entry.imageId, entry);
+@@ -2132,6 +2135,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+             arrayList = getAllPhotosArray();
+             index = cameraPhotos.size() - 1;
+         }
++        if (xgOpenIndex >= 0) {
++            index = xgOpenIndex;
++        }
+         if (parentAlert.getAvatarFor() != null && entry != null) {
+             parentAlert.getAvatarFor().isVideo = entry.isVideo;
+         }
+@@ -3404,6 +3410,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+                 parentAlert.getPhotoPreviewLayout().invalidateGroupsView();
+             }
+         } else if (id == open_in) {
++            if (parentAlert.avatarPicker == 0 && com.xgram.helpers.media.MediaPickerHelper.launchPicker(parentAlert)) {
++                return;
++            }
+             try {
+                 if (shouldLoadAllMedia()) {
+                     Intent videoPickerIntent = new Intent();

@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 19 Nov 2026 16:50:51 +0200
+Subject: Flash the selected iOS tab briefly when tapped.
+
+---
+ .../ui/Components/glass/GlassTabView.java     | 41 +++++++++++++++++++
+ .../org/telegram/ui/MainTabsActivity.java     |  3 ++
+ 2 files changed, 44 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+@@ -4,6 +4,7 @@ import static org.telegram.messenger.AndroidUtilities.dp;
+ import static org.telegram.messenger.AndroidUtilities.dpf2;
+ import static org.telegram.messenger.AndroidUtilities.lerp;
+ 
++import android.animation.ValueAnimator;
+ import android.content.Context;
+ import android.graphics.Canvas;
+ import android.graphics.Color;
+@@ -12,6 +13,8 @@ import android.graphics.PorterDuff;
+ import android.graphics.PorterDuffColorFilter;
+ import android.graphics.RectF;
+ import android.graphics.drawable.Drawable;
++import android.graphics.drawable.GradientDrawable;
++import android.os.Build;
+ import android.text.TextPaint;
+ import android.text.TextUtils;
+ import android.util.TypedValue;
+@@ -34,6 +37,7 @@ import org.telegram.messenger.LocaleController;
+ import org.telegram.messenger.MediaDataController;
+ import org.telegram.messenger.MessagesController;
+ import org.telegram.messenger.R;
++import org.telegram.messenger.SharedConfig;
+ import org.telegram.messenger.UserConfig;
+ import org.telegram.tgnet.TLRPC;
+ import org.telegram.ui.ActionBar.Theme;
+@@ -60,6 +64,37 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+     private BackupImageView backupImageView;
+     private Theme.ResourcesProvider resourcesProvider;
+     private final Paint paintCounterBackground = new Paint(Paint.ANTI_ALIAS_FLAG);
++    private GradientDrawable xg_selectionGlint;
++    private ValueAnimator xg_glintAnimator;
++
++    public void xg_flashSelection() {
++        if (!SharedConfig.animationsEnabled() || (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled())) {
++            return;
++        }
++        if (xg_selectionGlint == null) {
++            xg_selectionGlint = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
++                    new int[] {0x80FFFFFF, 0x18FFFFFF, Color.TRANSPARENT});
++            xg_selectionGlint.setCornerRadius(dp(32));
++            xg_glintAnimator = ValueAnimator.ofInt(140, 0);
++            xg_glintAnimator.setDuration(140);
++            xg_glintAnimator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
++            xg_glintAnimator.addUpdateListener(animation -> {
++                xg_selectionGlint.setAlpha((int) animation.getAnimatedValue());
++                invalidate();
++            });
++        }
++        xg_glintAnimator.cancel();
++        xg_glintAnimator.start();
++    }
++
++    @Override
++    protected void onDetachedFromWindow() {
++        if (xg_glintAnimator != null) {
++            xg_glintAnimator.cancel();
++            xg_selectionGlint.setAlpha(0);
++        }
++        super.onDetachedFromWindow();
++    }
+     private final AnimatedTextView.AnimatedTextDrawable counter;
+ 
+     private static final int ANIMATOR_ID_IS_SELECTED = 0;
+@@ -172,6 +207,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+             M3MainTabsHelper.drawIndicator(canvas, paintCounterBackground, viewWidth, colorSelected, selectedFactor);
+         }
+ 
++        if (xg_selectionGlint != null && xg_selectionGlint.getAlpha() > 0 && isTabSelected() && !skipDrawSelector) {
++            final int inset = dp(2);
++            xg_selectionGlint.setBounds(inset, inset, (int) viewWidth - inset, getHeight() - inset);
++            xg_selectionGlint.draw(canvas);
++        }
++
+         final float hasCounter = (usePremiumCounter ? 1f : isHasCounterAnimator.getFloatValue()) * attachScale;
+         final boolean saveLayer = hasCounter > 0;
+         if (saveLayer) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -430,6 +430,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+                     return;
+                 }
+ 
++                if (MainTabsHelper.isIos()) {
++                    view.xg_flashSelection();
++                }
+                 if (viewPager.getCurrentPosition() == position) {
+                     final BaseFragment fragment = getCurrentVisibleFragment();
+                     if (fragment instanceof MainTabsActivity.TabFragmentDelegate) {

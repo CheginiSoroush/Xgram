@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sat, 12 Sep 2026 18:03:38 +0300
+Subject: preserve and restore archived media
+
+---
+ .../src/main/java/org/telegram/messenger/FileLoader.java        | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
+@@ -1307,6 +1307,7 @@ public class FileLoader extends BaseController {
+                     File encCacheRes = new File(cacheRes.getPath() + ".enc");
+                     if (encCacheRes.exists()) return encCacheRes;
+                 }
++                if (!res.exists()) return com.xgram.helpers.archive.ArchiveMediaHelper.restoreArchived(currentAccount, message, res);
+                 return res;
+             } else if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaPhoto) {
+                 ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).photo.sizes;
+@@ -1323,6 +1324,7 @@ public class FileLoader extends BaseController {
+                             File encCacheRes = new File(cacheRes.getPath() + ".enc");
+                             if (encCacheRes.exists()) return encCacheRes;
+                         }
++                        if (!res.exists()) return com.xgram.helpers.archive.ArchiveMediaHelper.restoreArchived(currentAccount, message, res);
+                         return res;
+                     }
+                 }

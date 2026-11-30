@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- These names are persisted by Android; keep them stable across app updates. -->
+    <style name="XgSplashConceptRadar" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_radar</item>
+    </style>
+    <style name="XgSplashConceptConstellation" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_constellation</item>
+    </style>
+    <style name="XgSplashConceptOrbit" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_orbit</item>
+    </style>
+    <style name="XgSplashConceptAvatar" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_avatar</item>
+    </style>
+    <style name="XgSplashConceptNothing" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_nothing</item>
+    </style>
+    <style name="XgSplashConceptMono" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_mono</item>
+    </style>
+    <style name="XgSplashConceptSunset" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_sunset</item>
+    </style>
+    <style name="XgSplashConceptAmethyst" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_amethyst</item>
+    </style>
+    <style name="XgSplashConceptAurora" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_aurora</item>
+    </style>
+    <style name="XgSplashConceptGoogle26" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_google26</item>
+    </style>
+    <style name="XgSplashConceptLunar" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_lunar</item>
+    </style>
+    <style name="XgSplashConceptMathbook" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_mathbook</item>
+    </style>
+    <style name="XgSplashConceptJungle" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_jungle</item>
+    </style>
+    <style name="XgSplashConceptGold" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_gold</item>
+    </style>
+    <style name="XgSplashConceptDish" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_vertex</item>
+    </style>
+    <style name="XgSplashConceptBlush" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_blush</item>
+    </style>
+    <style name="XgSplashConceptNoxSky" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_noxsky</item>
+    </style>
+    <style name="XgSplashConceptInverse" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_inverse</item>
+    </style>
+    <style name="XgSplashConceptOsu" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_osu</item>
+    </style>
+    <style name="XgSplashConceptAmongUs" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_amongus</item>
+    </style>
+    <style name="XgSplashConceptCrimson" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_crimson</item>
+    </style>
+</resources>

@@ -1,0 +1,77 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 15 Sep 2026 19:11:26 +0300
+Subject: xgram(dialogs): add a Recent Chats quick-switcher
+
+---
+ .../java/org/telegram/messenger/MediaDataController.java   | 2 +-
+ .../src/main/java/org/telegram/ui/ChatActivity.java        | 5 +++++
+ .../src/main/java/org/telegram/ui/DialogsActivity.java     | 7 ++++++-
+ 3 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
+@@ -5015,7 +5015,7 @@ public class MediaDataController extends BaseController {
+             maxShortcuts = 5;
+         }
+         ArrayList<TLRPC.TL_topPeer> hintsFinal = new ArrayList<>();
+-        if (SharedConfig.passcodeHash.length() <= 0) {
++        if (SharedConfig.passcodeHash.length() <= 0 && !com.xgram.XgConfig.HIDE_RECENT_CHATS_SHORTCUTS.getValue()) {
+             for (int a = 0; a < hints.size(); a++) {
+                 hintsFinal.add(hints.get(a));
+                 if (hintsFinal.size() == maxShortcuts - 2) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -9061,6 +9061,10 @@ public class ChatActivity extends BaseFragment implements
+             FileLog.d("XgRx[" + classGuid + "] init did=" + dialog_id + " topic=" + getTopicId() + " reactions=" + reactionsMentionCount);
+         }
+ 
++        if (currentUser != null || currentChat != null) {
++            com.xgram.helpers.dialogs.RecentChatsHelper.addToRecentDialogs(currentAccount, currentUser != null ? currentUser.id : -currentChat.id);
++        }
++
+         if (getDialogId() == getUserConfig().getClientUserId() && chatMode != MODE_SAVED) {
+             savedMessagesHint = new HintView2(context, HintView2.DIRECTION_TOP);
+             savedMessagesHint.setMultilineText(true);
+@@ -9204,6 +9208,7 @@ public class ChatActivity extends BaseFragment implements
+             });
+         }
+ 
++        com.xgram.helpers.dialogs.RecentChatsSidebar.attach(this, getDialogId());
+         return fragmentView;
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -2133,12 +2133,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 additionalPadding += h;
+             }
+ 
++            final int xg_strip = com.xgram.helpers.dialogs.RecentChatsSidebar.stripTopPush(DialogsActivity.this);
++            t += xg_strip;
++            additionalPadding += xg_strip;
++
+             if (!NonIslandHelper.foldersBar()) {
+             t -= dp(5 * Math.max(filterTabsVisibility, topPanelsVisibility));
+             additionalPadding -= dp(5 * Math.max(filterTabsVisibility, topPanelsVisibility));
+             }
+ 
+-            final int b = calculateListViewPaddingBottom();
++            final int b = calculateListViewPaddingBottom() + com.xgram.helpers.dialogs.RecentChatsSidebar.stripBottomPush(DialogsActivity.this);
+             if (t != topPadding || b != getPaddingBottom()) {
+                 setTopGlowOffset(t);
+                 setPadding(0, t, 0, b);
+@@ -5740,6 +5744,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
+ 
+         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
++        if (!onlySelect && folderId == 0) com.xgram.helpers.dialogs.RecentChatsSidebar.attach(this, 0);
+         return fragmentView;
+     }
+ 

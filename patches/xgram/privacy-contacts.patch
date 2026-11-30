@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 8 Oct 2026 20:37:48 +0300
+Subject: Contact changes and user info saver.
+
+---
+ .../java/org/telegram/messenger/MessagesController.java    | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -7085,6 +7085,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         com.xgram.helpers.profile.LocalNameHelper.applyTo(user, currentAccount);
+         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
+         TLRPC.User oldUser = users.get(user.id);
++        if (!fromCache) com.xgram.helpers.profile.ContactChangesHelper.onUserChanged(currentAccount, oldUser, user);
+         if (oldUser == user && !force) {
+             return false;
+         }
+@@ -8097,6 +8098,7 @@ public class MessagesController extends BaseController implements NotificationCe
+                         }
+                     }
+                     com.xgram.helpers.profile.LocalNameHelper.applyTo(userFull, currentAccount);
++                    com.xgram.helpers.profile.ContactChangesHelper.onFullUserChanged(currentAccount, user.id, fullUsers.get(user.id), userFull);
+                     fullUsers.put(user.id, userFull);
+                     final boolean contactBlockedChanged = syncUserContactBlocked(user.id, userFull);
+                     getTranslateController().updateDialogFull(user.id);
+@@ -8370,6 +8372,7 @@ public class MessagesController extends BaseController implements NotificationCe
+             settings.business_bot_manage_url = "https://telegram.org/";
+         }
+         editor.apply();
++        com.xgram.helpers.chat.UserInfoSaverHelper.onSavePeerSettings(currentAccount, dialogId, settings);
+         userPeerSettings.put(dialogId, settings);
+         getNotificationCenter().postNotificationName(NotificationCenter.peerSettingsDidLoad, dialogId);
+     }
+@@ -8423,9 +8426,9 @@ public class MessagesController extends BaseController implements NotificationCe
+     public TLRPC.PeerSettings getPeerSettings(long dialogId) {
+         TLRPC.UserFull userFull = getUserFull(dialogId);
+         if (userFull != null && userFull.settings != null) {
+-            return userFull.settings;
++            return com.xgram.helpers.chat.UserInfoSaverHelper.onGetPeerSettings(currentAccount, dialogId, userFull.settings);
+         }
+-        return userPeerSettings.get(dialogId);
++        return com.xgram.helpers.chat.UserInfoSaverHelper.onGetPeerSettings(currentAccount, dialogId, userPeerSettings.get(dialogId));
+     }
+ 
+     public void loadPeerSettings(TLRPC.User currentUser, TLRPC.Chat currentChat) {

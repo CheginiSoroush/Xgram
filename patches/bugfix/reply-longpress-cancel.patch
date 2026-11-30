@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 2 Jul 2026 20:43:38 +0400
+Subject: cancel pending long press when reply touch is cancelled
+
+---
+ .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java    | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -4325,6 +4325,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                 }
+             }
+         } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
++            if (replyPressed) cancelCheckLongPress();
+             replyPressed = false;
+             replySelectorPressed = false;
+             if (replySelector != null) {
+@@ -4336,6 +4337,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             }
+         } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
+             if (!(x >= replyStartX && x <= replyEnd && y >= replyStartY && y <= replyStartY + replyHeight)) {
++                if (replyPressed) cancelCheckLongPress();
+                 replyPressed = false;
+                 replySelectorPressed = false;
+                 replySelectorCanBePressed = false;

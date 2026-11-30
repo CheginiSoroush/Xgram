@@ -1,0 +1,139 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 19 May 2026 19:38:54 +0400
+Subject: reduce menu motion (disable stagger in some menus, simplify chat context menu animation)
+
+---
+ .../telegram/ui/ActionBar/ActionBarMenuItem.java    |  2 +-
+ .../telegram/ui/ActionBar/ActionBarPopupWindow.java | 13 +++++++++++++
+ .../src/main/java/org/telegram/ui/ChatActivity.java |  6 +++++-
+ .../ui/Components/ReactionsContainerLayout.java     | 10 ++++++++--
+ 4 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+@@ -884,7 +884,7 @@ public class ActionBarMenuItem extends FrameLayout {
+     private boolean toggleSubMenuInOverlay() {
+         final MenuOverlayHost host = getSubMenuOverlayHost();
+         final SimpleActionBarMenuOverlay overlay = host != null ? getSubMenuOverlay() : null;
+-        if (overlay == null || popupWindow != null && popupWindow.isShowing()) {
++        if (overlay == null || com.xgram.helpers.theme.MenuMotionHelper.getEnabled() || popupWindow != null && popupWindow.isShowing()) {
+             return false;
+         }
+         layoutLazyItems();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
+@@ -382,6 +382,10 @@ public class ActionBarPopupWindow extends PopupWindow {
+ 
+         private void startChildAnimation(View child) {
+             if (animationEnabled) {
++                if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
++                    com.xgram.helpers.theme.MenuMotionHelper.applyShown(child);
++                    return;
++                }
+                 AnimatorSet animatorSet = new AnimatorSet();
+                 animatorSet.playTogether(
+                         ObjectAnimator.ofFloat(child, View.ALPHA, 0f, child.isEnabled() ? 1f : 0.5f),
+@@ -684,6 +688,7 @@ public class ActionBarPopupWindow extends PopupWindow {
+         }
+ 
+         public void setReactionsTransitionProgress(float transitionEnterProgress) {
++            if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) transitionEnterProgress = 1f;
+             this.reactionsEnterProgress = transitionEnterProgress;
+             invalidate();
+         }
+@@ -897,12 +902,16 @@ public class ActionBarPopupWindow extends PopupWindow {
+         });
+         content.updateAnimation = false;
+         content.clipChildren = true;
++        if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
++            windowAnimatorSet = com.xgram.helpers.theme.MenuMotionHelper.buildEnter(content, content, finalScaleY);
++        } else {
+         windowAnimatorSet.playTogether(
+                 ObjectAnimator.ofFloat(content, "backScaleY", 0.0f, finalScaleY),
+                 ObjectAnimator.ofInt(content, "backAlpha", 0, 255),
+                 childtranslations
+         );
+         windowAnimatorSet.setDuration(150 + 16 * visibleCount);
++        }
+         windowAnimatorSet.addListener(new AnimatorListenerAdapter() {
+             @Override
+             public void onAnimationEnd(Animator animation) {
+@@ -968,10 +977,14 @@ public class ActionBarPopupWindow extends PopupWindow {
+                 finalScaleY = content.backScaleY;
+             }
+             windowAnimatorSet = new AnimatorSet();
++            if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
++                windowAnimatorSet = com.xgram.helpers.theme.MenuMotionHelper.buildEnter(content, viewGroup, finalScaleY);
++            } else {
+             windowAnimatorSet.playTogether(
+                     ObjectAnimator.ofFloat(content, "backScaleY", 0.0f, finalScaleY),
+                     ObjectAnimator.ofInt(content, "backAlpha", 0, 255));
+             windowAnimatorSet.setDuration(150 + 16 * visibleCount);
++            }
+             windowAnimatorSet.addListener(new AnimatorListenerAdapter() {
+                 @Override
+                 public void onAnimationEnd(Animator animation) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -33561,6 +33561,10 @@ public class ChatActivity extends BaseFragment implements
+ 
+                             @Override
+                             public void onSwipeBackProgress(PopupSwipeBackLayout layout, float toProgress, float progress) {
++                                if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
++                                    finalReactionsLayout.setAlpha(1f - progress);
++                                    return;
++                                }
+                                 if (toProgress == 0 && !isEnter) {
+                                     finalReactionsLayout.startEnterAnimation(false);
+                                     isEnter = true;
+@@ -33747,7 +33751,7 @@ public class ChatActivity extends BaseFragment implements
+             scrimPopupWindow.setDismissAnimationDuration(220);
+             scrimPopupWindow.setOutsideTouchable(true);
+             scrimPopupWindow.setClippingEnabled(true);
+-            if (!isReactionsAvailable || reactionsLayout == null || !ReactionsContainerLayout.allowSmoothEnterTransition()) {
++            if (!isReactionsAvailable || reactionsLayout == null || !ReactionsContainerLayout.allowSmoothEnterTransition() || com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
+                 scrimPopupWindow.setAnimationStyle(R.style.PopupContextAnimation);
+             } else {
+                 scrimPopupWindow.setAnimationStyle(0);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java
+@@ -813,7 +813,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
+                 } else {
+                     if (child == premiumLockContainer) {
+                         if (child.getX() + child.getMeasuredWidth() / 2f > 0 && child.getX() + child.getMeasuredWidth() / 2f < recyclerListView.getWidth()) {
+-                            if (!lastVisibleViewsTmp.contains(child)) {
++                            if (!lastVisibleViewsTmp.contains(child) && !com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
+                                 if (transitionProgress != 1f) {
+                                     premiumLockIconView.resetAnimation();
+                                 }
+@@ -827,7 +827,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
+                     }
+                     if (child == customReactionsContainer) {
+                         if (child.getX() + child.getMeasuredWidth() / 2f > 0 && child.getX() + child.getMeasuredWidth() / 2f < recyclerListView.getWidth()) {
+-                            if (!lastVisibleViewsTmp.contains(child)) {
++                            if (!lastVisibleViewsTmp.contains(child) && !com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
+                                 if (transitionProgress != 1f) {
+                                     customEmojiReactionsIconView.resetAnimation();
+                                 }
+@@ -1539,6 +1539,12 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
+ 
+     public void startEnterAnimation(boolean animatePopup) {
+         this.animatePopup = animatePopup;
++        if (com.xgram.helpers.theme.MenuMotionHelper.getEnabled()) {
++            skipEnterAnimation = true;
++            setTransitionProgress(1f);
++            setAlpha(1f);
++            return;
++        }
+         setTransitionProgress(0);
+         setAlpha(1f);
+         notificationsLocker.lock();

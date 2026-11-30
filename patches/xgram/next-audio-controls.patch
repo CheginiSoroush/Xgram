@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sat, 17 Oct 2026 15:51:23 +0300
+Subject: next audio controls
+
+---
+ .../java/org/telegram/messenger/MediaController.java  | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -2696,7 +2696,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+                 hasAudioFocus = 0;
+                 int index = -1;
+                 if (voiceMessagesPlaylist != null) {
+-                    if (byVoiceEnd && (index = voiceMessagesPlaylist.indexOf(lastFile)) >= 0) {
++                    if (byVoiceEnd && !com.xgram.helpers.media.NextAudioHelper.stopAfterVoice() && (index = voiceMessagesPlaylist.indexOf(lastFile)) >= 0) {
+                         voiceMessagesPlaylist.remove(index);
+                         voiceMessagesPlaylistMap.remove(lastFile.getId());
+                         if (voiceMessagesPlaylist.isEmpty()) {
+@@ -3114,6 +3114,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+         }
+ 
+         boolean last = traversePlaylist(currentPlayList, isPlaylistOrderReversed() ? +1 : -1);
++        int xg_playlistNum = currentPlaylistNum;
++        if (byStop && SharedConfig.repeatMode == 0 && !forceLoopCurrentPlaylist && com.xgram.helpers.media.NextAudioHelper.stopAfterMusic()) {
++            last = true;
++            currentPlaylistNum = xg_playlistNum;
++        }
+         if (last && byStop && SharedConfig.repeatMode == 0 && !forceLoopCurrentPlaylist) {
+             if (audioPlayer != null || videoPlayer != null) {
+                 if (audioPlayer != null) {
+@@ -3229,7 +3234,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+     }
+ 
+     private void checkIsNextVoiceFileDownloaded(int currentAccount) {
+-        if (voiceMessagesPlaylist == null || voiceMessagesPlaylist.size() < 2) {
++        if (voiceMessagesPlaylist == null || voiceMessagesPlaylist.size() < 2 || com.xgram.helpers.media.NextAudioHelper.skipPreload()) {
+             return;
+         }
+         MessageObject nextAudio = voiceMessagesPlaylist.get(1);
+@@ -3248,7 +3253,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+     }
+ 
+     private void checkIsNextMusicFileDownloaded(int currentAccount) {
+-        if (!DownloadController.getInstance(currentAccount).canDownloadNextTrack()) {
++        if (!DownloadController.getInstance(currentAccount).canDownloadNextTrack() || com.xgram.helpers.media.NextAudioHelper.skipPreload()) {
+             return;
+         }
+         ArrayList<MessageObject> currentPlayList = SharedConfig.shuffleMusic ? shuffledPlaylist : playlist;

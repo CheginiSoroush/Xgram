@@ -1,0 +1,134 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 1 Sep 2026 11:15:02 +0300
+Subject: Show custom title text on the dialogs list, with an option for the archive
+
+---
+ .../java/org/telegram/ui/DialogsActivity.java | 53 ++++++++++++++++++-
+ .../ui/Stories/DialogStoriesCell.java         |  4 +-
+ 2 files changed, 54 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -1585,6 +1585,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                                     viewPages[0].dialogsAdapter.resume();
+                                     viewPages[1].dialogsAdapter.pause();
+                                 }
++                                // The swipe has settled -- committed to the target page, or snapped
++                                // back to the original one (backAnimation) -- so viewPages[0] is
++                                // authoritative and this is where the name is allowed to change.
++                                xg_updateSettledFolderTitle();
+                                 viewPages[1].setVisibility(View.GONE);
+                                 showScrollbars(true);
+                                 tabsAnimationInProgress = false;
+@@ -2988,6 +2992,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     private Drawable premiumStar;
+ 
+     public void updateStatus(TLRPC.User user, boolean animated) {
++        xg_applyDialogsTitle();
+         if (dialogStoriesCell != null) {
+             dialogStoriesCell.updateStatus(user, animated);
+         }
+@@ -3515,7 +3520,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 statusDrawable.center = true;
+                 if (com.xgram.helpers.security.ParanoiaHelper.isDisguised()) {
+                 } else {
+-                    actionBar.setTitle(com.xgram.helpers.chat.ChatHelper.getDialogsTitle(currentAccount), statusDrawable);
++                    xg_applyDialogsTitle();
+                 }
+                 logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo_2).mutate();
+                 logoDrawable.setBounds(0, dp(2), logoDrawable.getIntrinsicWidth(), dp(2) + logoDrawable.getIntrinsicHeight());
+@@ -3671,6 +3676,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                         checkListLoad(viewPages[0]);
+                         viewPages[0].dialogsAdapter.resume();
+                         viewPages[1].dialogsAdapter.pause();
++                        xg_updateSettledFolderTitle();
+                     }
+                 }
+ 
+@@ -6910,6 +6916,45 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         switchToCurrentSelectedMode(false);
+     }
+ 
++    public MessagesController.DialogFilter xg_getCurrentFilter() {
++        if (viewPages == null || viewPages.length == 0 || viewPages[0] == null) {
++            return null;
++        }
++        ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();
++        int index = viewPages[0].selectedType;
++        return index >= 0 && index < filters.size() ? filters.get(index) : null;
++    }
++
++    // Settled page only: the tabs animation end, the swipe progress==1 callback, and
++    // switchToCurrentSelectedMode when nothing is in flight. Never mid-swipe -- the drag-reversal
++    // reset and the touch-interrupt path both abandon a transition without notifying us, so
++    // committing a title early would leave the target folder's name on a page the user left.
++    private void xg_updateSettledFolderTitle() {
++        MessagesController.DialogFilter filter = xg_getCurrentFilter();
++        if (filter == null) {
++            return;
++        }
++        xg_applyDialogsTitle();
++        if (dialogStoriesCell != null) {
++            dialogStoriesCell.updateItems(true, false);
++        }
++    }
++
++    private void xg_applyDialogsTitle() {
++        if (actionBar == null || communityId != 0 || com.xgram.helpers.security.ParanoiaHelper.isDisguised()) {
++            return;
++        }
++        if (folderId != 0 && !com.xgram.XgConfig.DIALOGS_TITLE_TEXT_OVERRIDE_ARCHIVE.getValue()) {
++            return;
++        }
++        CharSequence title = com.xgram.helpers.chat.ChatHelper.getDialogsTitle(this, currentAccount);
++        SimpleTextView titleView = actionBar.getTitleTextView();
++        if (titleView != null && titleView.getVisibility() == View.VISIBLE && titleView.getAlpha() == 1f && !TextUtils.equals(titleView.getText(), title)) {
++            actionBar.setTitleAnimated(title, animatingForward, 220, CubicBezierInterpolator.DEFAULT);
++        }
++        actionBar.setTitle(title, statusDrawable);
++    }
++
+     public void switchToCurrentSelectedMode(boolean animated) {
+         for (int a = 0; a < viewPages.length; a++) {
+             viewPages[a].listView.stopScroll();
+@@ -6937,6 +6982,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             viewPages[1].isLocked = filter.locked;
+         }
+ 
++        if (!animated && !startedTracking && !tabsAnimationInProgress) {
++            xg_updateSettledFolderTitle();
++        }
++
+         viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);
+         viewPages[a].layoutManager.scrollToPositionWithOffset(viewPages[a].dialogsType == DIALOGS_TYPE_DEFAULT && hasHiddenArchive() && viewPages[a].archivePullViewState == ARCHIVE_ITEM_STATE_HIDDEN ? 1 : 0, (int) scrollYOffset);
+         checkListLoad(viewPages[a]);
+@@ -7028,6 +7077,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 FolderHelper.refreshSelectedTab(filterTabsView, viewPages[0].selectedType, filters.size());
+                 if (updateCurrentTab) {
+                     switchToCurrentSelectedMode(false);
++                } else {
++                    xg_applyDialogsTitle();
+                 }
+                 if (filterTabsView.isLocked(filterTabsView.getCurrentTabId())) {
+                     filterTabsView.selectFirstTab();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
+@@ -629,11 +629,11 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
+                     currentTitle = str;
+                 }
+             } else {
+-                currentTitle = menuItemsOffset < dp(50) ? (com.xgram.helpers.security.ParanoiaHelper.isDisguised() ? null : com.xgram.helpers.chat.ChatHelper.getDialogsTitle(currentAccount)) :
++                currentTitle = menuItemsOffset < dp(50) || com.xgram.helpers.chat.ChatHelper.overridesStoriesTitle() ? (com.xgram.helpers.security.ParanoiaHelper.isDisguised() ? null : com.xgram.helpers.chat.ChatHelper.getDialogsTitle(fragment, currentAccount)) :
+                     LocaleController.getString(R.string.MyStory);
+             }
+         } else {
+-            currentTitle = menuItemsOffset < dp(50) ? (com.xgram.helpers.security.ParanoiaHelper.isDisguised() ? null : com.xgram.helpers.chat.ChatHelper.getDialogsTitle(currentAccount)) :
++            currentTitle = menuItemsOffset < dp(50) || com.xgram.helpers.chat.ChatHelper.overridesStoriesTitle() ? (com.xgram.helpers.security.ParanoiaHelper.isDisguised() ? null : com.xgram.helpers.chat.ChatHelper.getDialogsTitle(fragment, currentAccount)) :
+                 LocaleController.formatPluralString("Stories", totalCount);
+         }
+ 

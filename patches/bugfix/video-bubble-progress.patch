@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 13 Aug 2026 03:11:57 +0400
+Subject: make the video bubble progress bar follow inline playback
+
+---
+ .../main/java/org/telegram/ui/Cells/ChatMessageCell.java   | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -24406,7 +24406,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+     public void drawVideoTimestamps(Canvas canvas, int color) {
+         if (currentMessageObject == null || currentMessageObject.isLivePhoto() || controlsAlpha <= 0 || !photoImage.getVisible()) return;
+         float progress;
+-        if (!currentMessageObject.openedInViewer && currentMessageObject.getVideoStartsTimestamp() != -1) {
++        AnimatedFileDrawable xg_playingAnimation = documentAttachType == DOCUMENT_ATTACH_TYPE_VIDEO && autoPlayingMedia ? photoImage.getAnimation() : null;
++        if (documentAttachType == DOCUMENT_ATTACH_TYPE_VIDEO && MediaController.getInstance().isPlayingMessage(currentMessageObject)) {
++            progress = currentMessageObject.audioProgress;
++        } else if (xg_playingAnimation != null && xg_playingAnimation.getDurationMs() > 0 && xg_playingAnimation.getCurrentProgressMs() > 0) {
++            progress = xg_playingAnimation.getCurrentProgressMs() / (float) xg_playingAnimation.getDurationMs();
++        } else if (!currentMessageObject.openedInViewer && currentMessageObject.getVideoStartsTimestamp() != -1) {
+             progress = currentMessageObject.getVideoStartsTimestamp() / (float) currentMessageObject.getDuration();
+         } else {
+             progress = currentMessageObject.getVideoSavedProgress();

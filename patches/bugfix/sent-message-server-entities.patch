@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 8 Oct 2026 06:30:13 +0300
+Subject: correctly update server-detected links in sent messages
+
+---
+ .../src/main/java/org/telegram/ui/ChatActivity.java | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -23714,7 +23714,18 @@ public class ChatActivity extends BaseFragment implements
+                 messagesDict[0].put(newMsgId, obj);
+                 obj.messageOwner.id = newMsgId;
+                 obj.messageOwner.send_state = MessageObject.MESSAGE_SEND_STATE_SENT;
+-                obj.forceUpdate = mediaUpdated || xg_fwdBecameHidden;
++                boolean xg_textUpdated = false;
++                if (newMsgObj != null && !TextUtils.isEmpty(newMsgObj.message)) {
++                    if (obj.type == MessageObject.TYPE_TEXT || obj.type == MessageObject.TYPE_EMOJIS) {
++                        obj.applyNewText();
++                        xg_textUpdated = true;
++                    } else if (obj.caption != null) {
++                        obj.caption = null;
++                        obj.generateCaption();
++                        xg_textUpdated = true;
++                    }
++                }
++                obj.forceUpdate = mediaUpdated || xg_fwdBecameHidden || xg_textUpdated;
+                 obj.onWidgetMessageSent(msgId);
+                 addReplyMessageOwner(obj, msgId);
+                 if (args.length >= 6) {

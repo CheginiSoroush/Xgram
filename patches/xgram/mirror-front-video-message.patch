@@ -1,0 +1,157 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 13 Nov 2026 00:59:23 +0200
+Subject: mirror the front round video camera
+
+---
+ .../telegram/ui/Components/InstantCameraView.java  | 12 ++++++++++--
+ .../recorder/round/RoundVideoCameraController.java |  6 +++++-
+ .../recorder/round/RoundVideoGlProcessor.java      |  7 +++++++
+ .../recorder/round/RoundVideoOverlayRenderer.java  | 14 ++++++++++++--
+ 4 files changed, 34 insertions(+), 5 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
+@@ -1935,7 +1935,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
+             GLES20.glEnableVertexAttribArray(textureHandle);
+ 
+             GLES20.glUniformMatrix4fv(textureMatrixHandle, 1, false, mSTMatrix, 0);
+-            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
++            float[] xg_vertexMatrix = mMVPMatrix;
++            if (com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
++                xg_vertexMatrix = com.xgram.helpers.chat.RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
++            }
++            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, xg_vertexMatrix, 0);
+ 
+             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
+ 
+@@ -2753,7 +2757,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
+             GLES20.glEnableVertexAttribArray(positionHandle);
+             GLES20.glVertexAttribPointer(textureHandle, 2, GLES20.GL_FLOAT, false, 8, textureBuffer);
+             GLES20.glEnableVertexAttribArray(textureHandle);
+-            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
++            float[] xg_vertexMatrix = mMVPMatrix;
++            if (com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
++                xg_vertexMatrix = com.xgram.helpers.chat.RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
++            }
++            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, xg_vertexMatrix, 0);
+ 
+             GLES20.glUniform2f(resolutionHandle, videoWidth, videoHeight);
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+@@ -769,6 +769,7 @@ final class RoundVideoCameraController {
+         });
+         appliedDisplayRotation = displayRotationDegrees();
+         glProcessor.setDisplayRotation(appliedDisplayRotation);
++        glProcessor.setMirrorOutput(com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(selectedFacing == RoundVideoSession.CameraFacing.FRONT));
+         recordingSurface = glProcessor.start();
+         if (dualActiveMode) {
+             CameraSelection secondarySelection = selectionForFacing(
+@@ -1444,7 +1445,10 @@ final class RoundVideoCameraController {
+                     try {
+                         activeFacing = selectedFacing;
+                         repeatingBuilder = createRepeatingRequestBuilder(true);
+-                        if (glProcessor != null) glProcessor.onCameraSessionConfigured();
++                        if (glProcessor != null) {
++                            glProcessor.onCameraSessionConfigured();
++                            glProcessor.setMirrorOutput(com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(activeFacing == RoundVideoSession.CameraFacing.FRONT));
++                        }
+                         boolean pendingDualSwitch = dualActiveMode
+                                 && pendingWarmSwitchFacing != null;
+                         boolean wasSwitch = notifySwitchCompletion && !pendingDualSwitch;
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
+@@ -124,6 +124,7 @@ final class RoundVideoGlProcessor {
+     /** Display rotation applied to the camera quad; see RoundVideoOverlayRenderer. */
+     private volatile int displayRotation;
+     private volatile boolean recordingStarted;
++    private volatile boolean mirrorOutput;
+     private volatile Runnable firstFrameListener;
+     private Runnable dualSwitchFrameListener;
+     private boolean firstFrameReported;
+@@ -281,6 +282,10 @@ final class RoundVideoGlProcessor {
+     }
+ 
+     @NonNull
++    public void setMirrorOutput(boolean mirror) {
++        mirrorOutput = mirror;
++    }
++
+     public Surface getSecondaryCameraSurface() {
+         if (!dualInputEnabled || secondaryCameraSurface == null) {
+             throw new IllegalStateException("Secondary GL camera surface is unavailable");
+@@ -337,6 +342,7 @@ final class RoundVideoGlProcessor {
+             cameraSwitchStartNs = switchStageStartNs = SystemClock.elapsedRealtimeNanos();
+             switchFromFacing = from;
+             switchToFacing = to;
++            mirrorOutput = com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(to == RoundVideoSession.CameraFacing.FRONT);
+             configureSwitchTiming(RoundVideoSwitchTimingStore.getAverageMs(from, to));
+             diagnostics.log("synthetic camera switch started: from=" + from
+                     + ", to=" + to
+@@ -663,6 +669,7 @@ final class RoundVideoGlProcessor {
+             int cameraTexture = secondary ? secondaryTextureId : textureId;
+             surfaceTexture.updateTexImage();
+             surfaceTexture.getTransformMatrix(matrix);
++            overlayRenderer.setMirrorOutput(mirrorOutput);
+             long timestamp = surfaceTexture.getTimestamp();
+             inputFrames++;
+             long inputCount;
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
+@@ -256,6 +256,8 @@ final class RoundVideoOverlayRenderer {
+     private final Program watermarkProgram;
+     private final FloatBuffer vertexBuffer;
+     private final FloatBuffer textureBuffer;
++    private final FloatBuffer mirroredVertexBuffer;
++    private boolean mirrorOutput;
+     private FloatBuffer cameraTextureBuffer;
+     private FloatBuffer rotatedCameraTextureBuffer;
+     /**
+@@ -313,6 +315,9 @@ final class RoundVideoOverlayRenderer {
+ 
+         float[] vertexData = new float[48];
+         setVertexCoordinates(vertexData, VERTEX_NORMAL, -1f, 1f, 1f, -1f);
++        float[] mirroredVertexData = new float[12];
++        setVertexCoordinates(mirroredVertexData, 0, 1f, 1f, -1f, -1f);
++        mirroredVertexBuffer = createBuffer(mirroredVertexData);
+         updateCameraTextureBuffers();
+ 
+         GLES20.glGenTextures(textures.length, textures, 0);
+@@ -417,6 +422,10 @@ final class RoundVideoOverlayRenderer {
+         lastHistoryFrameNs = 0;
+     }
+ 
++    void setMirrorOutput(boolean mirror) {
++        mirrorOutput = mirror;
++    }
++
+     void captureSwitchFrame(
+             int cameraTexture,
+             @NonNull float[] textureMatrix,
+@@ -789,14 +798,15 @@ final class RoundVideoOverlayRenderer {
+ 
+     private void bindCameraProgram(CameraProgram program, float[] textureMatrix) {
+         GLES20.glUseProgram(program.program);
+-        vertexBuffer.position(VERTEX_NORMAL);
++        FloatBuffer positionBuffer = mirrorOutput ? mirroredVertexBuffer : vertexBuffer;
++        positionBuffer.position(VERTEX_NORMAL);
+         GLES20.glVertexAttribPointer(
+                 program.positionHandle,
+                 3,
+                 GLES20.GL_FLOAT,
+                 false,
+                 12,
+-                vertexBuffer
++                positionBuffer
+         );
+         FloatBuffer selectedTextureBuffer = swapsTextureAxes(textureMatrix)
+                 ? rotatedCameraTextureBuffer

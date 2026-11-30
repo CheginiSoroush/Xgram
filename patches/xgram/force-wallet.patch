@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 26 Oct 2026 00:08:31 +0200
+Subject: force wallet availability
+
+---
+ .../java/org/telegram/messenger/AppGlobalConfig.java  | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+@@ -141,7 +141,7 @@ public class AppGlobalConfig {
+         public boolean get() {
+             return super.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet();
+         }
+-    };
++    }.xg_forceEnabled();
+     {
+         map.put("wallet_available", walletAvailable.handler);
+     }
+@@ -523,8 +523,15 @@ public class AppGlobalConfig {
+             this.handler = new Internal(name, defaultValue);
+         }
+ 
++        private boolean xg_forced;
++
++        public ConfigBoolean xg_forceEnabled() {
++            xg_forced = true;
++            return this;
++        }
++
+         public boolean get() {
+-            return handler.value;
++            return xg_forced || handler.value;
+         }
+ 
+         public boolean xg_getUnfiltered() {

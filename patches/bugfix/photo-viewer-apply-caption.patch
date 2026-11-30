@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 31 May 2026 19:21:46 +0400
+Subject: apply caption in sendPressed to avoid losing it
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -8022,6 +8022,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         if (isCaptionOpen()) {
+             return;
+         }
++        applyCaption();
+         if (placeProvider != null && !doneButtonPressed) {
+             if (sendPhotoType == SELECT_TYPE_AVATAR) {
+                 if (!confirmed && setAvatarFor != null) {

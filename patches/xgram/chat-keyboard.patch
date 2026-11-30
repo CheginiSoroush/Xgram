@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 7 Oct 2026 12:57:41 +0300
+Subject: Chat keyboard: scroll on typing and quote keyboard.
+
+---
+ .../src/main/java/org/telegram/ui/ChatActivity.java        | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -6966,7 +6966,7 @@ public class ChatActivity extends BaseFragment implements
+                         wasManualScroll = true;
+                         scrollingChatListView = true;
+                     } else if (newState == RecyclerView.SCROLL_STATE_DRAGGING) {
+-                        if (XgConfig.HIDE_KEYBOARD_ON_SCROLL.getValue()) {
++                        if (XgConfig.HIDE_KEYBOARD_ON_SCROLL.getValue() && !(XgConfig.KEEP_KEYBOARD_WHILE_TYPING.getValue() && chatActivityEnterView != null && chatActivityEnterView.hasText())) {
+                             if (isKeyboardVisible()) {
+                                 AndroidUtilities.hideKeyboard(getParentActivity().getCurrentFocus());
+                             } else if (chatActivityEnterView != null) {
+@@ -36183,6 +36183,11 @@ public class ChatActivity extends BaseFragment implements
+                             }
+                         };
+                         chatActivity.showFieldPanelForReplyQuote(replyingMessageObject, replyingQuote);
++                        AndroidUtilities.runOnUIThread(() -> {
++                            if (chatActivity.chatActivityEnterView != null) {
++                                chatActivity.chatActivityEnterView.openKeyboard();
++                            }
++                        }, 350);
+                     } else {
+                         chatActivity.showFieldPanelForForward(true, fmessages);
+                     }
