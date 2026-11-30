@@ -10,7 +10,7 @@ import { step, success } from './lib.js'
 // so the app and the cli refuse exactly the same manifest. its shape is `sdk/types/grants.d.ts`.
 
 const catalogFile = join(rootDir, 'sdk/types/grants.json')
-const outFile = join(rootDir, 'src/core/src/main/kotlin/com.xgram/core/plugins/GrantCatalog.kt')
+const outFile = join(rootDir, 'src/core/src/main/kotlin/com/xgram/core/plugins/GrantCatalog.kt')
 const sheetFile = join(rootDir, 'src/fork/ui/settings/GrantPresentations.kt')
 
 const SCOPE_KINDS: ScopeKind[] = ['none', 'list', 'domain', 'fsSize', 'rpcMethod', 'updateType']
