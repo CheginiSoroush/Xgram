@@ -347,7 +347,7 @@ internal object V2RayTunnel {
             }
             val mask = V2RayCrypto.random(4)
             out.write(mask)
-            for (i in 0 until length) out.write(data[offset + i].toInt() xor mask[i and 3])
+            for (i in 0 until length) out.write(data[offset + i].toInt() xor mask[i and 3].toInt())
             return out.toByteArray()
         }
     }

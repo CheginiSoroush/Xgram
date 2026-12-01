@@ -69,10 +69,9 @@ internal object V2RayCrypto {
     }
 
     fun fnv1a(data: ByteArray, offset: Int, length: Int): Int {
-        var hash = 0x811c9dc5
+        var hash = 0x811c9dc5.toInt()
         for (i in offset until offset + length) {
-            hash = hash xor (data[i].toInt() and 0xff)
-            hash *= 0x01000193
+            hash = (hash xor (data[i].toInt() and 0xff)) * 0x01000193
         }
         return hash
     }
@@ -334,7 +333,7 @@ internal object V2RayCrypto {
                 h4 = e4 and MASK
                 h0 += carry * 5
                 carry = h0 shr 26
-                h0 &= MASK
+                h0 = h0 and MASK
                 h1 += carry
 
                 at += take
@@ -342,33 +341,33 @@ internal object V2RayCrypto {
             }
 
             var carry = h1 shr 26
-            h1 &= MASK
+            h1 = h1 and MASK
             h2 += carry
             carry = h2 shr 26
-            h2 &= MASK
+            h2 = h2 and MASK
             h3 += carry
             carry = h3 shr 26
-            h3 &= MASK
+            h3 = h3 and MASK
             h4 += carry
             carry = h4 shr 26
-            h4 &= MASK
+            h4 = h4 and MASK
             h0 += carry * 5
             carry = h0 shr 26
-            h0 &= MASK
+            h0 = h0 and MASK
             h1 += carry
 
             var g0 = h0 + 5
             carry = g0 shr 26
-            g0 &= MASK
+            g0 = g0 and MASK
             var g1 = h1 + carry
             carry = g1 shr 26
-            g1 &= MASK
+            g1 = g1 and MASK
             var g2 = h2 + carry
             carry = g2 shr 26
-            g2 &= MASK
+            g2 = g2 and MASK
             var g3 = h3 + carry
             carry = g3 shr 26
-            g3 &= MASK
+            g3 = g3 and MASK
             // donna subtracts p and keeps whichever fits in 130 bits; the wrap goes through 32 bits first
             val g4u = (h4 + carry - (1L shl 26)) and 0xffffffffL
 
@@ -380,26 +379,26 @@ internal object V2RayCrypto {
             h3 = (h3 and keep) or (g3 and select)
             h4 = (h4 and keep) or (g4u and select)
 
-            // s as 26-bit limbs, aligned with h's
-            val s0 = le(key, 16) and MASK
-            val s1 = ((le(key, 16) shr 26) or (le(key, 20) shl 6)) and MASK
-            val s2 = ((le(key, 20) shr 20) or (le(key, 24) shl 12)) and MASK
-            val s3 = ((le(key, 24) shr 14) or (le(key, 28) shl 18)) and MASK
-            val s4 = (le(key, 28) shr 8) and MASK
+            // the s limbs of the key, as 26-bit values aligned with h's
+            val k0 = le(key, 16) and MASK
+            val k1 = ((le(key, 16) shr 26) or (le(key, 20) shl 6)) and MASK
+            val k2 = ((le(key, 20) shr 20) or (le(key, 24) shl 12)) and MASK
+            val k3 = ((le(key, 24) shr 14) or (le(key, 28) shl 18)) and MASK
+            val k4 = (le(key, 28) shr 8) and MASK
 
-            h0 += s0
+            h0 += k0
             var outCarry = h0 shr 26
-            h0 &= MASK
-            h1 += s1 + outCarry
+            h0 = h0 and MASK
+            h1 += k1 + outCarry
             outCarry = h1 shr 26
-            h1 &= MASK
-            h2 += s2 + outCarry
+            h1 = h1 and MASK
+            h2 += k2 + outCarry
             outCarry = h2 shr 26
-            h2 &= MASK
-            h3 += s3 + outCarry
+            h2 = h2 and MASK
+            h3 += k3 + outCarry
             outCarry = h3 shr 26
-            h3 &= MASK
-            h4 += s4 + outCarry
+            h3 = h3 and MASK
+            h4 += k4 + outCarry
 
             val out = ByteArray(16)
             pack(out, 0, h0 or (h1 shl 26))
@@ -555,13 +554,14 @@ internal object V2RayCrypto {
         companion object {
             private const val RATE = 168
 
+            // written as (sign bit) or (low 63 bits) because Kotlin rejects hex literals above Long.MAX
             private val ROUND = longArrayOf(
-                0x0000000000000001L, 0x0000000000008082L, 0x800000000000808aL, 0x8000000080008000L,
-                0x000000000000808bL, 0x0000000080000001L, 0x8000000080008081L, 0x8000000000008009L,
+                0x0000000000000001L, 0x0000000000008082L, (1L shl 63) or 0x000000000000808aL, (1L shl 63) or 0x0000000080008000L,
+                0x000000000000808bL, 0x0000000080000001L, (1L shl 63) or 0x0000000080008081L, (1L shl 63) or 0x0000000000008009L,
                 0x000000000000008aL, 0x0000000000000088L, 0x0000000080008009L, 0x000000008000000aL,
-                0x000000008000808bL, 0x800000000000008bL, 0x8000000000008089L, 0x8000000000008003L,
-                0x8000000000008002L, 0x8000000000000080L, 0x000000000000800aL, 0x800000008000000aL,
-                0x8000000080008081L, 0x8000000000008080L, 0x0000000080000001L, 0x8000000080008008L,
+                0x000000008000808bL, (1L shl 63) or 0x000000000000008bL, (1L shl 63) or 0x0000000000008089L, (1L shl 63) or 0x0000000000008003L,
+                (1L shl 63) or 0x0000000000008002L, (1L shl 63) or 0x0000000000000080L, 0x000000000000800aL, (1L shl 63) or 0x000000008000000aL,
+                (1L shl 63) or 0x0000000080008081L, (1L shl 63) or 0x0000000000008080L, 0x0000000080000001L, (1L shl 63) or 0x0000000080008008L,
             )
 
             // r[x][y], the rotation offsets Keccak's pi traversal gives
