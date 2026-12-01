@@ -1102,6 +1102,8 @@
     <string name="XgIconPacksTelegramInfo">Стандартные иконки</string>
     <string name="XgIconPacksUnsavedAlert">Есть несохранённые изменения наборов иконок. Применить их и перезапустить приложение?</string>
     <string name="XgIconReplacement">Набор иконок</string>
+    <string name="XgIgnoreMutedMentions">Игнорировать упоминания в беззвучных чатах</string>
+    <string name="XgIgnoreMutedMentionsInfo">Упоминания и ответы в беззвучных группах или каналах перестают уведомлять вас. Чаты без беззвучного режима уведомляют как раньше.</string>
     <string name="XgIgnoreTranslationsDisabled">Игнорировать «Перевод отключён»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Показывает баннер перевода, даже если канал или пользователь отключили перевод.</string>
     <string name="XgIncomingMessages">Входящие сообщения</string>

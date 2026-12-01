@@ -1114,6 +1114,8 @@ Tocca per personalizzare…</string>
     <string name="XgIconPacksTelegramInfo">Icone predefinite</string>
     <string name="XgIconPacksUnsavedAlert">Hai modifiche non salvate ai pacchetti di icone. Vuoi applicarle e riavviare l’app?</string>
     <string name="XgIconReplacement">Pacchetto di icone</string>
+    <string name="XgIgnoreMutedMentions">Ignora le menzioni nelle chat silenziate</string>
+    <string name="XgIgnoreMutedMentionsInfo">Le menzioni e le risposte in gruppi o canali silenziati smettono di notificarti. Le chat non silenziate notificano come prima.</string>
     <string name="XgIgnoreTranslationsDisabled">Ignora «Traduzioni disattivate»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Mostra il banner di traduzione anche se il canale o l\'utente ha disattivato le traduzioni.</string>
     <string name="XgIncomingMessages">Messaggi in arrivo</string>

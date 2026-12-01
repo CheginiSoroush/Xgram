@@ -1104,6 +1104,8 @@
     <string name="XgIconPacksTelegramInfo">Default icons</string>
     <string name="XgIconPacksUnsavedAlert">You have unsaved icon pack changes. Apply them and restart the app?</string>
     <string name="XgIconReplacement">Icon pack</string>
+    <string name="XgIgnoreMutedMentions">Ignore mentions in muted chats</string>
+    <string name="XgIgnoreMutedMentionsInfo">Mentions and replies in groups or channels you've muted stop notifying you. Chats you haven't muted notify as before.</string>
     <string name="XgIgnoreTranslationsDisabled">Ignore \"Translations disabled\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Show the translate banner even if the channel or user disabled translations.</string>
     <string name="XgIncomingMessages">Incoming messages</string>

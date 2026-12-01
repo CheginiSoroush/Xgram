@@ -1101,6 +1101,8 @@
     <string name="XgIconPacksTelegramInfo">Varsayılan simgeler</string>
     <string name="XgIconPacksUnsavedAlert">Kaydedilmemiş simge paketi değişiklikleriniz var. Uygulanıp uygulama yeniden başlatılsın mı?</string>
     <string name="XgIconReplacement">Simge paketi</string>
+    <string name="XgIgnoreMutedMentions">Sessiz sohbetlerde bahsetmeleri yoksay</string>
+    <string name="XgIgnoreMutedMentionsInfo">Sessize aldığınız grup veya kanallardaki bahsetmeler ve yanıtlar sizi bildirmeyi bırakır. Sessize almadığınız sohbetler eskisi gibi bildirir.</string>
     <string name="XgIgnoreTranslationsDisabled">\"Çeviriler devre dışı\" seçeneğini yoksay</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Kanal veya kullanıcı çeviriyi kapatsa bile çeviri çubuğu gösterilir.</string>
     <string name="XgIncomingMessages">Gelen mesajlar</string>

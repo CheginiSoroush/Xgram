@@ -1418,6 +1418,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val DISABLE_CALL_DEBUG_UPLOAD = BoolItem("disable_call_debug_upload", true)
 
     @JvmField
+    val IGNORE_MUTED_MENTIONS = BoolItem("ignore_muted_mentions", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

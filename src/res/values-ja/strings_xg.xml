@@ -1099,6 +1099,8 @@
     <string name="XgIconPacksTelegramInfo">デフォルトのアイコン</string>
     <string name="XgIconPacksUnsavedAlert">アイコンパックの変更が保存されていません。適用してアプリを再起動しますか？</string>
     <string name="XgIconReplacement">アイコンパック</string>
+    <string name="XgIgnoreMutedMentions">ミュート済みチャットのメンションを無視</string>
+    <string name="XgIgnoreMutedMentionsInfo">ミュートしたグループやチャンネルでのメンションと返信が通知しなくなります。ミュートしていないチャットは今まで通り通知します。</string>
     <string name="XgIgnoreTranslationsDisabled">「翻訳が無効」を無視</string>
     <string name="XgIgnoreTranslationsDisabledInfo">チャンネルやユーザーが翻訳を無効にしていても翻訳バーを表示します。</string>
     <string name="XgIncomingMessages">受信メッセージ</string>

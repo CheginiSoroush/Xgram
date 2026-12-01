@@ -1100,6 +1100,8 @@
     <string name="XgIconPacksTelegramInfo">نمادهای پیش‌فرض</string>
     <string name="XgIconPacksUnsavedAlert">تغییرات ذخیره‌نشده‌ای در بسته نمادها دارید. اعمال شوند و برنامه دوباره راه‌اندازی شود؟</string>
     <string name="XgIconReplacement">بسته نمادها</string>
+    <string name="XgIgnoreMutedMentions">نادیده گرفتن منشن‌ها در گپ‌های بی‌صدا</string>
+    <string name="XgIgnoreMutedMentionsInfo">منشن و پاسخ‌ها در گروه‌ها یا کانال‌هایی که بی‌صدا کرده‌ای دیگر اعلان نمی‌دهند. گپ‌های بی‌صدای نشده مثل قبل اعلان می‌دهند.</string>
     <string name="XgIgnoreTranslationsDisabled">نادیده گرفتن «ترجمه غیرفعال است»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">نوار ترجمه را حتی اگر کانال یا کاربر ترجمه را غیرفعال کرده باشد نشان بده.</string>
     <string name="XgIncomingMessages">پیام‌های دریافتی</string>

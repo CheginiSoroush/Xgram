@@ -1108,6 +1108,8 @@
     <string name="XgIconPacksTelegramInfo">الأيقونات الافتراضية</string>
     <string name="XgIconPacksUnsavedAlert">لديك تغييرات غير محفوظة في حزمة الأيقونات. هل تريد تطبيقها وإعادة تشغيل التطبيق؟</string>
     <string name="XgIconReplacement">حزمة الأيقونات</string>
+    <string name="XgIgnoreMutedMentions">تجاهل الإشارات في الدردشات المكتومة</string>
+    <string name="XgIgnoreMutedMentionsInfo">تتوقف الإشارات والردود في المجموعات أو القنوات التي كتمتها عن تنبيهك. الدردشات غير المكتومة تنبيهك كالسابق.</string>
     <string name="XgIgnoreTranslationsDisabled">تجاهل \"الترجمة معطّلة\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">إظهار شريط الترجمة حتى لو عطّلت القناة أو المستخدم الترجمة.</string>
     <string name="XgIncomingMessages">الرسائل الواردة</string>

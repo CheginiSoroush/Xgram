@@ -1099,6 +1099,8 @@
     <string name="XgIconPacksTelegramInfo">默认图标</string>
     <string name="XgIconPacksUnsavedAlert">图标包有未保存的更改。要应用并重启应用吗？</string>
     <string name="XgIconReplacement">图标包</string>
+    <string name="XgIgnoreMutedMentions">忽略已静音聊天中的提及</string>
+    <string name="XgIgnoreMutedMentionsInfo">你静音的群组或频道中的提及和回复不再通知你。未静音的聊天照常通知。</string>
     <string name="XgIgnoreTranslationsDisabled">忽略\"已禁用翻译\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">即使频道或用户已禁用翻译，也显示翻译横幅。</string>
     <string name="XgIncomingMessages">收到的消息</string>

@@ -1139,6 +1139,7 @@ object Schemas {
     val NETWORK = schema("network-notifications", R.string.XgNetworkAndNotifications, R.drawable.xgram_network_notifications) {
         section(R.string.XgPushHeader) {
             toggle(XgConfig.SILENCE_NON_CONTACTS, R.string.XgSilenceNonContacts, R.string.XgSilenceNonContactsInfo)
+            toggle(XgConfig.IGNORE_MUTED_MENTIONS, R.string.XgIgnoreMutedMentions, R.string.XgIgnoreMutedMentionsInfo)
             custom(
                 "additional-unified-push", R.string.XgUnifiedPush,
                 build = { page, id ->
