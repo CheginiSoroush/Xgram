@@ -676,6 +676,8 @@
     <string name="XgDisableBgParallax">禁用背景视差</string>
     <string name="XgDisableBotDraftTop">将机器人草稿保持在底部</string>
     <string name="XgDisableBrowserSwipeCollapse">禁用下滑最小化浏览器</string>
+    <string name="XgDisableCallDebugUpload">通话报告保留在本机</string>
+    <string name="XgDisableCallDebugUploadInfo">当服务器索要时，阻止手机向 Telegram 发送通话问题报告和日志文件。</string>
     <string name="XgDisableCallProximity">通话时禁用距离传感器</string>
     <string name="XgDisableCallProximityInfo">通话时将手机贴近耳朵，屏幕不会熄灭</string>
     <string name="XgDisableCallRating">禁用通话评分</string>

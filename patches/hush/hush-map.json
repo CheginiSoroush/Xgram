@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 54,
-    "pending": 16,
+    "patch": 55,
+    "pending": 15,
     "native": 6,
     "skip": 5
   },
@@ -88,7 +88,8 @@
     {
       "name": "Disable call debug upload",
       "category": "Privacy",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_CALL_DEBUG_UPLOAD (on by default) no-ops VoIPDebugToSend.push/done (xgram__disable-call-debug)"
     },
     {
       "name": "Disable chat swipe actions",

@@ -688,6 +688,8 @@ Sistema: %6$s
     <string name="XgDisableBgParallax">Disattiva il parallasse dello sfondo</string>
     <string name="XgDisableBotDraftTop">Mantieni le bozze dei bot in basso</string>
     <string name="XgDisableBrowserSwipeCollapse">Disattiva lo scorrimento in basso per ridurre il browser</string>
+    <string name="XgDisableCallDebugUpload">Mantieni le segnalazioni chiamate su questo telefono</string>
+    <string name="XgDisableCallDebugUploadInfo">Impedisce al telefono di inviare a Telegram segnalazioni di problemi delle chiamate e file di log quando il suo server li richiede.</string>
     <string name="XgDisableCallProximity">Disattiva il sensore di prossimità nelle chiamate</string>
     <string name="XgDisableCallProximityInfo">Lo schermo resta acceso quando avvicini il telefono all\'orecchio durante una chiamata</string>
     <string name="XgDisableCallRating">Disattiva la valutazione delle chiamate</string>

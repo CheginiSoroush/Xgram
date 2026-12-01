@@ -676,6 +676,8 @@
     <string name="XgDisableBgParallax">背景パララックスを無効化</string>
     <string name="XgDisableBotDraftTop">ボットの下書きを下部に留める</string>
     <string name="XgDisableBrowserSwipeCollapse">下スワイプでのブラウザ最小化を無効化</string>
+    <string name="XgDisableCallDebugUpload">通話レポートをこの端末に留める</string>
+    <string name="XgDisableCallDebugUploadInfo">サーバーが要求したときに、通話の問題レポートやログファイルをTelegramへ送信しないようにします。</string>
     <string name="XgDisableCallProximity">通話中の近接センサーを無効にする</string>
     <string name="XgDisableCallProximityInfo">通話中に端末を耳に当てても画面が消えません</string>
     <string name="XgDisableCallRating">通話の評価を無効化</string>

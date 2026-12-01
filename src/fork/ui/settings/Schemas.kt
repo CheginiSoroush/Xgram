@@ -610,6 +610,7 @@ object Schemas {
             toggle(XgConfig.SUPPRESS_SCREENSHOT_NOTIFICATION, R.string.XgSuppressScreenshotNotification, R.string.XgSuppressScreenshotNotificationInfo, visible = { XgConfig.ALLOW_SCREENSHOTS.value })
             toggle(XgConfig.BYPASS_GIF_RESTRICTIONS, R.string.XgBypassGifRestrictions, R.string.XgBypassGifRestrictionsInfo)
             toggle(XgConfig.BYPASS_INTEGRITY_CHECK, R.string.XgBypassIntegrityCheck, R.string.XgBypassIntegrityCheckInfo)
+            toggle(XgConfig.DISABLE_CALL_DEBUG_UPLOAD, R.string.XgDisableCallDebugUpload, R.string.XgDisableCallDebugUploadInfo)
         }
         section(R.string.XgStalkerSaved) {
             toggle(XgConfig.SAVE_USER_INFO, R.string.XgSaveUserInfo, R.string.XgSaveUserInfoInfo, experimental = true)

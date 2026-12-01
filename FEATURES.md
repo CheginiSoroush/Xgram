@@ -40,6 +40,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 - **device spoof** — custom device name (or a random pick from 16 phone presets per launch), system and app version, hidden time zone and install source
 - **screenshots anywhere** — disable FLAG_SECURE in protected windows, secret chats, expiring media and protected stories
+- **call reports stay local** — call problem reports and log files are never uploaded to Telegram
 - **emulator checks bypass** — the emulator detectors report a real phone, so emulator-specific behavior never kicks in
 - **protected chats** — one switch: forward, copy, select text and save media from private channels and chats where telegram forbids it, including albums, with background bulk download
 - **protected content** — save any story or auto-save viewed ones, forward without the "Forwarded from" header, re-send saved view-once media

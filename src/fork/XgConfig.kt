@@ -1415,6 +1415,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val BYPASS_INTEGRITY_CHECK = BoolItem("bypass_integrity_check", false)
 
     @JvmField
+    val DISABLE_CALL_DEBUG_UPLOAD = BoolItem("disable_call_debug_upload", true)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

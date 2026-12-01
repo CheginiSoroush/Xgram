@@ -676,6 +676,8 @@
     <string name="XgDisableBgParallax">غیرفعال کردن پارالاکس پس‌زمینه</string>
     <string name="XgDisableBotDraftTop">نگه داشتن پیش‌نویس ربات در پایین</string>
     <string name="XgDisableBrowserSwipeCollapse">غیرفعال کردن کشیدن به پایین برای کوچک کردن مرورگر</string>
+    <string name="XgDisableCallDebugUpload">نگه داشتن گزارش‌های تماس روی این گوشی</string>
+    <string name="XgDisableCallDebugUploadInfo">جلوگیری از ارسال گزارش مشکلات تماس و فایل‌های لاگ به تلگرام وقتی سرورش آن‌ها را می‌خواهد.</string>
     <string name="XgDisableCallProximity">غیرفعال کردن حسگر نزدیکی در تماس‌ها</string>
     <string name="XgDisableCallProximityInfo">هنگام نزدیک کردن گوشی به گوش در تماس، صفحه روشن می‌ماند</string>
     <string name="XgDisableCallRating">غیرفعال کردن امتیازدهی تماس</string>

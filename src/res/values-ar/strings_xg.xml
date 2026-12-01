@@ -678,6 +678,8 @@
     <string name="XgDisableBgParallax">تعطيل تأثير عمق الخلفية</string>
     <string name="XgDisableBotDraftTop">إبقاء مسودات البوت في الأسفل</string>
     <string name="XgDisableBrowserSwipeCollapse">تعطيل السحب للأسفل لتصغير المتصفح</string>
+    <string name="XgDisableCallDebugUpload">إبقاء تقارير المكالمات على هذا الهاتف</string>
+    <string name="XgDisableCallDebugUploadInfo">يمنع هاتفك من إرسال تقارير مشاكل المكالمات وملفات السجلات إلى تيليجرام عندما يطلبها خادمه.</string>
     <string name="XgDisableCallProximity">تعطيل حساس القرب أثناء المكالمات</string>
     <string name="XgDisableCallProximityInfo">تبقى الشاشة مضاءة عند تقريب الهاتف من أذنك أثناء المكالمة</string>
     <string name="XgDisableCallRating">تعطيل تقييم المكالمات</string>

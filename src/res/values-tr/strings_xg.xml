@@ -676,6 +676,8 @@
     <string name="XgDisableBgParallax">Arka plan paralaks efektini devre dışı bırak</string>
     <string name="XgDisableBotDraftTop">Bot taslaklarını en altta tut</string>
     <string name="XgDisableBrowserSwipeCollapse">Tarayıcıyı küçültmek için aşağı kaydırmayı devre dışı bırak</string>
+    <string name="XgDisableCallDebugUpload">Arama raporlarını bu telefonda tut</string>
+    <string name="XgDisableCallDebugUploadInfo">Sunucusu istediğinde telefonunuzun arama sorun raporlarını ve günlük dosyalarını Telegram'a göndermesini engeller.</string>
     <string name="XgDisableCallProximity">Aramalarda yakınlık sensörünü kapat</string>
     <string name="XgDisableCallProximityInfo">Arama sırasında telefonu kulağınıza götürdüğünüzde ekran açık kalır</string>
     <string name="XgDisableCallRating">Arama derecelendirmesini devre dışı bırak</string>

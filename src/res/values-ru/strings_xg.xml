@@ -676,6 +676,8 @@
     <string name="XgDisableBgParallax">Отключить параллакс фона</string>
     <string name="XgDisableBotDraftTop">Держать черновики ботов внизу</string>
     <string name="XgDisableBrowserSwipeCollapse">Отключить свайп для закрытия браузера</string>
+    <string name="XgDisableCallDebugUpload">Не отправлять отчёты о звонках</string>
+    <string name="XgDisableCallDebugUploadInfo">Запрещает телефону отправлять в Telegram отчёты о проблемах со звонками и файлы журналов, когда их запрашивает сервер.</string>
     <string name="XgDisableCallProximity">Отключить датчик приближения в звонках</string>
     <string name="XgDisableCallProximityInfo">Экран не гаснет, когда вы подносите телефон к уху во время звонка</string>
     <string name="XgDisableCallRating">Оценка качества звонка</string>

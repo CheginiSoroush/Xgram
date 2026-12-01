@@ -727,3 +727,4 @@ xgram/proxy-menu-row.patch
 xgram/allow-chat-blur.patch
 xgram/bypass-integrity-check.patch
 xgram/camera-rear-first.patch
+xgram/disable-call-debug.patch
