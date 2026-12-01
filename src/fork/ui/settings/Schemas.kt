@@ -728,6 +728,7 @@ object Schemas {
                 click = { page, _ -> DialogsSettingsHelper.showPullDownAction(page) },
             )
             toggle(XgConfig.DISABLE_SWIPE_TO_UNARCHIVE, R.string.XgDisableSwipeToUnarchive)
+            toggle(XgConfig.HIDE_CONTACTS_ON_TELEGRAM, R.string.XgHideContactsOnTelegram, R.string.XgHideContactsOnTelegramInfo)
             toggle(XgConfig.DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC, R.string.XgDisableSwipeToHideGeneralTopic)
             toggle(XgConfig.HIDE_BOT_WEBVIEW_DIALOGS, R.string.XgHideBotWebView, onChange = { page, _ -> page.rebuildAll() })
             toggle(XgConfig.INTERACTIVE_CHAT_PREVIEW, R.string.XgDisableChatPreviewExpand, R.string.XgDisableChatPreviewExpandInfo)

@@ -1003,6 +1003,8 @@
     <string name="XgHideChatAvatar">Скрыть аватарку</string>
     <string name="XgHideChatAvatarInfo">Убирает аватарку из шапки чата, остаётся меню с тремя точками. Профиль открывается по нажатию на название.</string>
     <string name="XgHideCollectibleStatus">Статус коллекционного эмодзи</string>
+    <string name="XgHideContactsOnTelegram">Скрыть контакты в Telegram</string>
+    <string name="XgHideContactsOnTelegramInfo">Скрывает список «Ваши контакты в Telegram», который появляется под коротким списком чатов. Чаты, папки и поиск остаются.</string>
     <string name="XgHideCustomTheme">Отключить кастомную тему</string>
     <string name="XgHideCustomWallpaper">Скрыть обои</string>
     <string name="XgHideDevBadges">Отключить бейджи Xgram</string>

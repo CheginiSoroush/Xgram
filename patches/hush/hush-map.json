@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 56,
-    "pending": 14,
+    "patch": 57,
+    "pending": 13,
     "native": 6,
     "skip": 5
   },
@@ -205,7 +205,8 @@
     {
       "name": "Hide contacts on Telegram",
       "category": "Chats",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.HIDE_CONTACTS_ON_TELEGRAM empties the onlineContacts block in DialogsAdapter (xgram__hide-contacts-on-telegram)"
     },
     {
       "name": "Hide folder tab counters",

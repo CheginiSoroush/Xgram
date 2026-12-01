@@ -1007,6 +1007,8 @@
     <string name="XgHideChatAvatar">Hide avatar</string>
     <string name="XgHideChatAvatarInfo">Removes the avatar from the chat header and keeps the three-dot menu. Tap the title to open the profile.</string>
     <string name="XgHideCollectibleStatus">Collectible status</string>
+    <string name="XgHideContactsOnTelegram">Hide contacts on Telegram</string>
+    <string name="XgHideContactsOnTelegramInfo">Hides the "Your contacts on Telegram" list that shows under a short chat list. Chats, folders and search stay.</string>
     <string name="XgHideCustomTheme">Hide custom theme</string>
     <string name="XgHideCustomWallpaper">Hide custom wallpaper</string>
     <string name="XgHideDevBadges">Disable Xgram badges</string>

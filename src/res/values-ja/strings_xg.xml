@@ -1003,6 +1003,8 @@
     <string name="XgHideChatAvatar">アバターを非表示</string>
     <string name="XgHideChatAvatarInfo">チャットヘッダーからアバターを外し、3点メニューは残ります。タイトルをタップするとプロフィールが開きます。</string>
     <string name="XgHideCollectibleStatus">コレクタブル絵文字ステータスを非表示</string>
+    <string name="XgHideContactsOnTelegram">Telegramの連絡先を非表示</string>
+    <string name="XgHideContactsOnTelegramInfo">短いチャットリストの下に表示される「Telegramの連絡先」を非表示にします。チャット、フォルダ、検索はそのままです。</string>
     <string name="XgHideCustomTheme">カスタムテーマを非表示</string>
     <string name="XgHideCustomWallpaper">カスタム壁紙を非表示</string>
     <string name="XgHideDevBadges">Xgramバッジを無効化</string>

@@ -1007,6 +1007,8 @@
     <string name="XgHideChatAvatar">إخفاء الصورة الرمزية</string>
     <string name="XgHideChatAvatarInfo">يزيل الصورة الرمزية من رأس الدردشة وتبقى قائمة النقاط الثلاث. اضغط على العنوان لفتح الملف الشخصي.</string>
     <string name="XgHideCollectibleStatus">إخفاء الحالة المقتناة</string>
+    <string name="XgHideContactsOnTelegram">إخفاء جهات اتصال تيليجرام</string>
+    <string name="XgHideContactsOnTelegramInfo">يخفي قائمة "جهات اتصالك على تيليجرام" التي تظهر أسفل قائمة دردشات قصيرة. الدردشات والمجلدات والبحث تبقى.</string>
     <string name="XgHideCustomTheme">إخفاء السمة المخصصة</string>
     <string name="XgHideCustomWallpaper">إخفاء الخلفية المخصصة</string>
     <string name="XgHideDevBadges">تعطيل شارات Xgram</string>

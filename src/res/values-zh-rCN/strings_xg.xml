@@ -1003,6 +1003,8 @@
     <string name="XgHideChatAvatar">隐藏头像</string>
     <string name="XgHideChatAvatarInfo">从聊天标题栏移除头像，保留三点菜单。点击标题即可打开资料。</string>
     <string name="XgHideCollectibleStatus">隐藏收藏品表情状态</string>
+    <string name="XgHideContactsOnTelegram">隐藏 Telegram 联系人</string>
+    <string name="XgHideContactsOnTelegramInfo">隐藏显示在较短聊天列表下方的“你在 Telegram 上的联系人”列表。聊天、文件夹和搜索保留。</string>
     <string name="XgHideCustomTheme">隐藏自定义主题</string>
     <string name="XgHideCustomWallpaper">隐藏自定义壁纸</string>
     <string name="XgHideDevBadges">禁用 Xgram 徽章</string>

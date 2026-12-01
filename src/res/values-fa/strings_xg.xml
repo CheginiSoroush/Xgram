@@ -1003,6 +1003,8 @@
     <string name="XgHideChatAvatar">پنهان کردن آواتار</string>
     <string name="XgHideChatAvatarInfo">آواتار را از سربرگ گفتگو حذف می‌کند و منوی سه‌نقطه می‌ماند. برای باز کردن پروفایل روی عنوان بزنید.</string>
     <string name="XgHideCollectibleStatus">پنهان کردن وضعیت کلکسیونی</string>
+    <string name="XgHideContactsOnTelegram">مخفی کردن مخاطبین در تلگرام</string>
+    <string name="XgHideContactsOnTelegramInfo">فهرست «مخاطبین شما در تلگرام» را که زیر فهرست کوتاه گپ‌ها نشان داده می‌شود مخفی می‌کند. گپ‌ها، پوشه‌ها و جستجو باقی می‌مانند.</string>
     <string name="XgHideCustomTheme">پنهان کردن تم سفارشی</string>
     <string name="XgHideCustomWallpaper">پنهان کردن تصویر زمینه سفارشی</string>
     <string name="XgHideDevBadges">غیرفعال کردن نشان‌های Xgram</string>

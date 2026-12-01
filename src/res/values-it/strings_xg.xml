@@ -1017,6 +1017,8 @@ Tocca per personalizzare…</string>
     <string name="XgHideChatAvatar">Nascondi l\'avatar</string>
     <string name="XgHideChatAvatarInfo">Rimuove l\'avatar dall\'intestazione della chat e mantiene il menu a tre puntini. Tocca il titolo per aprire il profilo.</string>
     <string name="XgHideCollectibleStatus">Nascondi lo stato da collezione</string>
+    <string name="XgHideContactsOnTelegram">Nascondi contatti su Telegram</string>
+    <string name="XgHideContactsOnTelegramInfo">Nasconde l'elenco "I tuoi contatti su Telegram" che appare sotto un elenco chat breve. Chat, cartelle e ricerca restano.</string>
     <string name="XgHideCustomTheme">Nascondi il tema personalizzato</string>
     <string name="XgHideCustomWallpaper">Nascondi lo sfondo personalizzato</string>
     <string name="XgHideDevBadges">Disattiva i badge di Xgram</string>
