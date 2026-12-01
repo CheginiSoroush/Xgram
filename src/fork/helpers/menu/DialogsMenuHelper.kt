@@ -19,7 +19,7 @@ object DialogsMenuHelper {
         return DialogsMenuConfig.Item.values().any { item ->
             isEnabled(item) && when (item) {
                 DialogsMenuConfig.Item.WALLET -> walletAvailable
-                DialogsMenuConfig.Item.PROXY -> proxyVisible
+                DialogsMenuConfig.Item.PROXY -> proxyVisible || XgConfig.PROXY_MENU_ROW.value
                 DialogsMenuConfig.Item.MY_PROFILE -> tabsHidden
                 DialogsMenuConfig.Item.CONTACTS -> tabsHidden || !MainTabsHelper.isEnabled(MainTabsMenuConfig.Item.CONTACTS.index)
                 DialogsMenuConfig.Item.SETTINGS -> tabsHidden || !MainTabsHelper.isEnabled(MainTabsMenuConfig.Item.SETTINGS.index)

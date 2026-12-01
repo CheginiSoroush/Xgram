@@ -1935,6 +1935,8 @@
     <string name="XgProxyListMenuInfo">Proxy listesine üç noktalı bir menü ekler: panodan içe aktar, tüm bağlantıları kopyala veya paylaş, tümüne ping at, başarısız ya da tüm proxyleri sil. Tümüne ping at ve Başarısızları sil satırlarının yerini alır</string>
     <string name="XgProxyListTools">Tümüne ping ve başarısızları sil</string>
     <string name="XgProxyListToolsInfo">Proxy listesine Tüm proxy\'lere ping at ve Kullanılamayan proxy\'leri sil satırlarını ekler</string>
+    <string name="XgProxyMenuRow">Sohbet listesi menüsünde proxy</string>
+    <string name="XgProxyMenuRowInfo">Proxy kapalıyken ve Telegram engellenmemişken bile sohbet listesi menüsünde proxy satırını tutar.</string>
     <string name="XgProxyPage">Vekil sunucu</string>
     <string name="XgProxyRelatedHeader">İlgili ayarlar</string>
     <string name="XgProxyRotationHeader">Rotasyon</string>

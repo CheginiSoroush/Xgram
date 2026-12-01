@@ -1934,6 +1934,8 @@
     <string name="XgProxyListMenuInfo">یک منوی سه‌نقطه به فهرست پروکسی اضافه می‌کند: وارد کردن از کلیپ‌بورد، کپی یا اشتراک‌گذاری همه پیوندها، پینگ همه، حذف پروکسی‌های ناموفق یا همه. جایگزین ردیف‌های پینگ همه و حذف ناموفق‌ها می‌شود</string>
     <string name="XgProxyListTools">پینگ همه و حذف ناموفق‌ها</string>
     <string name="XgProxyListToolsInfo">گزینه‌های پینگ همه پروکسی‌ها و حذف پروکسی‌های ناموفق را به فهرست پروکسی اضافه می‌کند</string>
+    <string name="XgProxyMenuRow">پروکسی در منوی لیست گفتگوها</string>
+    <string name="XgProxyMenuRowInfo">ردیف پروکسی را در منوی لیست گفتگوها نگه می‌دارد، حتی وقتی هیچ پروکسی روشن نیست و تلگرام فیلتر نشده.</string>
     <string name="XgProxyPage">پروکسی</string>
     <string name="XgProxyRelatedHeader">تنظیمات مرتبط</string>
     <string name="XgProxyRotationHeader">چرخش</string>

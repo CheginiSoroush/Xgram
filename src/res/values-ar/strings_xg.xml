@@ -1946,6 +1946,8 @@
     <string name="XgProxyListMenuInfo">يضيف قائمة بثلاث نقاط إلى قائمة البروكسي: الاستيراد من الحافظة، نسخ كل الروابط أو مشاركتها، فحص الكل، حذف البروكسيات غير المتاحة أو كلها. تحل محل صفّي فحص الكل وحذف غير المتاحة</string>
     <string name="XgProxyListTools">فحص الكل وحذف الفاشلة</string>
     <string name="XgProxyListToolsInfo">يضيف إلى قائمة البروكسي زري فحص جميع البروكسيات وحذف البروكسيات الفاشلة</string>
+    <string name="XgProxyMenuRow">البروكسي في قائمة قائمة المحادثات</string>
+    <string name="XgProxyMenuRowInfo">يُبقي صف البروكسي في قائمة المحادثات حتى دون بروكسي مفعّل ودون حظر لتيليجرام.</string>
     <string name="XgProxyPage">البروكسي</string>
     <string name="XgProxyRelatedHeader">إعدادات ذات صلة</string>
     <string name="XgProxyRotationHeader">التدوير</string>

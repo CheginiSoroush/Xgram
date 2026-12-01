@@ -1940,6 +1940,8 @@
     <string name="XgProxyListMenuInfo">Додає до списку проксі меню з трьома крапками: імпорт із буфера обміну, копіювання або надсилання всіх посилань, пінг усіх, видалення недоступних або всіх проксі. Замінює кнопки «Пінг усіх» і «Видалити недоступні»</string>
     <string name="XgProxyListTools">Пінг усіх і видалення недоступних</string>
     <string name="XgProxyListToolsInfo">Додає до списку проксі кнопки «Пінг усіх проксі» та «Видалити недоступні проксі»</string>
+    <string name="XgProxyMenuRow">Проксі в меню списку чатів</string>
+    <string name="XgProxyMenuRowInfo">Тримає рядок «Проксі» в меню списку чатів, навіть коли проксі вимкнено й Telegram не заблоковано.</string>
     <string name="XgProxyPage">Проксі</string>
     <string name="XgProxyRelatedHeader">Пов\'язані налаштування</string>
     <string name="XgProxyRotationHeader">Ротація</string>

@@ -1932,6 +1932,8 @@
     <string name="XgProxyListMenuInfo">在代理列表中添加三点菜单：从剪贴板导入、复制或分享全部链接、全部测速、删除失败的代理或全部代理。替代“全部测速”和“删除失败”两行</string>
     <string name="XgProxyListTools">全部 Ping 并删除失效代理</string>
     <string name="XgProxyListToolsInfo">在代理列表中添加“Ping 所有代理”和“删除失效代理”两项</string>
+    <string name="XgProxyMenuRow">聊天列表菜单中的代理</string>
+    <string name="XgProxyMenuRowInfo">即使没有启用代理且 Telegram 未被封禁，也在聊天列表菜单中保留代理一项。</string>
     <string name="XgProxyPage">代理</string>
     <string name="XgProxyRelatedHeader">相关设置</string>
     <string name="XgProxyRotationHeader">轮换</string>

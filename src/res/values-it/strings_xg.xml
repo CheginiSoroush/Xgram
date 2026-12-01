@@ -1955,6 +1955,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgProxyListMenuInfo">Aggiunge un menu a tre punti alla lista proxy: importa dagli appunti, copia o condividi tutti i link, ping di tutti, elimina i proxy non funzionanti o tutti. Sostituisce le righe Ping di tutti ed Elimina non funzionanti</string>
     <string name="XgProxyListTools">Ping a tutti ed elimina i non riusciti</string>
     <string name="XgProxyListToolsInfo">Aggiunge all\'elenco proxy le righe Fai il ping a tutti i proxy ed Elimina i proxy non riusciti</string>
+    <string name="XgProxyMenuRow">Proxy nel menu della lista chat</string>
+    <string name="XgProxyMenuRowInfo">Mantiene la riga Proxy nel menu della lista chat anche senza proxy attivo e senza blocco di Telegram.</string>
     <string name="XgProxyPage">Server proxy</string>
     <string name="XgProxyRelatedHeader">Impostazioni correlate</string>
     <string name="XgProxyRotationHeader">Rotazione</string>

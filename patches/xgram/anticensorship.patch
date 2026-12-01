@@ -4,7 +4,7 @@ Date: Sat, 21 Nov 2026 11:22:42 +0200
 Subject: Add the optional websocket tunnel, V2Ray-style servers and leak guard hooks in the connections manager, all behind toggles.
 
 ---
- .../main/java/org/telegram/tgnet/ConnectionsManager.java  | 13 +++++++++++++
+ .../java/org/telegram/tgnet/ConnectionsManager.java | 13 +++++++++++++
  1 file changed, 13 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java

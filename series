@@ -723,3 +723,4 @@ xgram/silence-non-contacts.patch
 xgram/test-server-signin.patch
 xgram/bot-token-signin.patch
 xgram/free-proxies.patch
+xgram/proxy-menu-row.patch

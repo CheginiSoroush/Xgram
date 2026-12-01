@@ -1236,6 +1236,7 @@ object Schemas {
                 XgConfig.FREE_PROXIES, R.string.XgFreeProxies, R.string.XgFreeProxiesInfo,
                 onChange = { _, on -> com.xgram.helpers.proxy.FreeProxiesHelper.setEnabled(on) },
             )
+            toggle(XgConfig.PROXY_MENU_ROW, R.string.XgProxyMenuRow, R.string.XgProxyMenuRowInfo)
         }
         section(R.string.XgProxyLinksHeader) {
             toggle(XgConfig.PROXY_LINK_ALERT, R.string.XgProxyLinkAlert, R.string.XgProxyLinkAlertInfo)

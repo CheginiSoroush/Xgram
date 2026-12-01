@@ -1932,6 +1932,8 @@
     <string name="XgProxyListMenuInfo">プロキシ一覧に三点メニューを追加します: クリップボードからインポート、すべてのリンクをコピーまたは共有、すべてをping、失敗したプロキシまたはすべてを削除。「すべてping」と「失敗を削除」の行の代わりになります</string>
     <string name="XgProxyListTools">一括 Ping と接続不可の削除</string>
     <string name="XgProxyListToolsInfo">プロキシ一覧に「すべてのプロキシに Ping」と「接続できないプロキシを削除」を追加します</string>
+    <string name="XgProxyMenuRow">チャットリストメニューのプロキシ</string>
+    <string name="XgProxyMenuRowInfo">プロキシが有効でなくTelegramがブロックされていない場合でも、チャットリストのメニューにプロキシの項目を表示し続けます。</string>
     <string name="XgProxyPage">プロキシ</string>
     <string name="XgProxyRelatedHeader">関連する設定</string>
     <string name="XgProxyRotationHeader">ローテーション</string>

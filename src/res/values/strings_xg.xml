@@ -1938,6 +1938,8 @@
     <string name="XgProxyListMenuInfo">Adds a three-dot menu to the proxy list: import from clipboard, copy or share all links, ping all, delete failed or all proxies. Replaces the Ping all and Delete failed rows</string>
     <string name="XgProxyListTools">Ping all and delete failed</string>
     <string name="XgProxyListToolsInfo">Adds Ping all proxies and Delete failed proxies rows to the proxy list</string>
+    <string name="XgProxyMenuRow">Proxy in the chat list menu</string>
+    <string name="XgProxyMenuRowInfo">Keep the Proxy row in the chat list menu even when no proxy is on and Telegram is not blocked.</string>
     <string name="XgProxyPage">Proxy</string>
     <string name="XgProxyRelatedHeader">Related settings</string>
     <string name="XgProxyRotationHeader">Rotation</string>

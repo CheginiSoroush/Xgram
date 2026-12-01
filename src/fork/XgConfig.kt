@@ -500,6 +500,9 @@ object XgConfig {
     val FREE_PROXIES = BoolItem("free_proxies", false)
 
     @JvmField
+    val PROXY_MENU_ROW = BoolItem("proxy_menu_row", false)
+
+    @JvmField
     val PROXY_AGGRESSIVE_ROTATION = BoolItem("proxy_aggressive_rotation", false)
 
     @JvmField
