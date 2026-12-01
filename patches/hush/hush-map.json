@@ -141,8 +141,8 @@
     {
       "name": "Free proxies",
       "category": "Chats",
-      "status": "pending",
-      "note": "auto-fetch public MTProto proxies, test, keep the fastest"
+      "status": "native",
+      "note": "src/fork/helpers/proxy/FreeProxiesHelper.kt + always-on login proxy button (xgram__free-proxies)"
     },
     {
       "name": "Gallery camera on tap",

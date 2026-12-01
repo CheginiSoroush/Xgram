@@ -907,6 +907,8 @@
     <string name="XgForwardWithoutAuthor">بدون المرسل</string>
     <string name="XgForwardWithoutCaption">بدون تعليق</string>
     <string name="XgFrameCopied">تم نسخ الإطار إلى الحافظة</string>
+    <string name="XgFreeProxies">بروكسيات مجانية</string>
+    <string name="XgFreeProxiesInfo">ينزّل قائمة عامة من بروكسيات MTProto، يقيسها ويحتفظ بأسرع 10 منها في قائمة البروكسيات، مع تحديث كل 6 ساعات. يتصل تيليجرام عبرها ما لم يكن بروكسي خاص بك قيد الاستخدام، وتُظهر شاشة الدخول زر البروكسي دائماً.</string>
     <string name="XgGhostDisabled">تم تعطيل وضع الشبح</string>
     <string name="XgGhostEnabled">تم تفعيل وضع الشبح</string>
     <string name="XgGhostFeatures">النشاط المخفي</string>

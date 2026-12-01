@@ -917,6 +917,8 @@ Toca para personalizar…</string>
     <string name="XgForwardWithoutAuthor">Sin autor</string>
     <string name="XgForwardWithoutCaption">Sin leyenda</string>
     <string name="XgFrameCopied">Fotograma copiado al portapapeles</string>
+    <string name="XgFreeProxies">Proxies gratuitos</string>
+    <string name="XgFreeProxiesInfo">Descarga una lista pública de proxies MTProto, los mide y guarda los 10 más rápidos en la lista de proxies, renovada cada 6 horas. Telegram se conecta a través de ellos salvo que haya un proxy tuyo en uso, y la pantalla de inicio siempre muestra el botón de proxy.</string>
     <string name="XgGhostDisabled">Modo Fantasma desactivado</string>
     <string name="XgGhostEnabled">Modo Fantasma activado</string>
     <string name="XgGhostFeatures">Actividad oculta</string>

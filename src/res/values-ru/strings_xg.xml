@@ -903,6 +903,8 @@
     <string name="XgForwardWithoutAuthor">Без автора</string>
     <string name="XgForwardWithoutCaption">Без подписи</string>
     <string name="XgFrameCopied">Кадр скопирован в буфер обмена</string>
+    <string name="XgFreeProxies">Бесплатные прокси</string>
+    <string name="XgFreeProxiesInfo">Скачивает публичный список MTProto-прокси, проверяет их и держит 10 самых быстрых в списке прокси, обновляя каждые 6 часов. Telegram соединяется через них, если не используется ваш собственный прокси, а на экране входа всегда есть кнопка прокси.</string>
     <string name="XgGhostDisabled">Режим призрака выключен</string>
     <string name="XgGhostEnabled">Режим призрака включен</string>
     <string name="XgGhostFeatures">Скрытая активность</string>

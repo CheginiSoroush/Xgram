@@ -497,6 +497,9 @@ object XgConfig {
     val PROXY_LINK_ALERT = BoolItem("proxy_link_alert", false)
 
     @JvmField
+    val FREE_PROXIES = BoolItem("free_proxies", false)
+
+    @JvmField
     val PROXY_AGGRESSIVE_ROTATION = BoolItem("proxy_aggressive_rotation", false)
 
     @JvmField

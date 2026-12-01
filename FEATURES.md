@@ -154,6 +154,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **silence non-contacts** — notifications from people outside your contacts come without sound or vibration; bots, service chats and login codes keep their sound - *inspired by HushTelegram*
 - **test server sign-in** — the login screen's Test Backend box accepts 999 test numbers when enabled, so an account can sign in on Telegram's test servers, kept apart from other accounts - *inspired by HushTelegram*
 - **bot token sign-in** — a Sign in with a bot token button on the login screen signs an account in as a bot made with @BotFather, without older history, contacts or stickers - *inspired by HushTelegram*
+- **free proxies** — a public MTProto proxy list is downloaded and timed every 6 hours, keeping the 10 fastest in the proxy list; Telegram connects through them unless a proxy of your own is in use, and the login screen always shows the proxy button - *inspired by HushTelegram*
 - **notification fixes** — topic settings stay scoped to their topic, in-app vibration switch takes effect, next and previous for voice messages in the media session
 - **calls** — rotate the call screen, keep the screen on by ignoring the proximity sensor
 - **audio** — fix playback stuck on pause (miui and some dsps), no preloading or auto-play of the next track or voice message, remembered playback position for short videos and audio

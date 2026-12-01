@@ -903,6 +903,8 @@
     <string name="XgForwardWithoutAuthor">投稿者なし</string>
     <string name="XgForwardWithoutCaption">キャプションなし</string>
     <string name="XgFrameCopied">フレームをクリップボードにコピーしました</string>
+    <string name="XgFreeProxies">無料プロキシ</string>
+    <string name="XgFreeProxiesInfo">公開されているMTProtoプロキシのリストを取得し、速度を測って最速の10個をプロキシリストに保持します。6時間ごとに更新されます。自分のプロキシが使われていない限りTelegramはそれらを経由し、ログイン画面には常にプロキシボタンが表示されます。</string>
     <string name="XgGhostDisabled">ゴーストモード無効</string>
     <string name="XgGhostEnabled">ゴーストモード有効</string>
     <string name="XgGhostFeatures">非表示アクティビティ</string>

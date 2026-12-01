@@ -1232,6 +1232,10 @@ object Schemas {
             toggle(XgConfig.PROXY_LIST_TOOLS, R.string.XgProxyListTools, R.string.XgProxyListToolsInfo)
             toggle(XgConfig.PROXY_LIST_MENU, R.string.XgProxyListMenu, R.string.XgProxyListMenuInfo)
             toggle(XgConfig.PROXY_CONNECT_CHOICE, R.string.XgProxyConnectChoice, R.string.XgProxyConnectChoiceInfo)
+            toggle(
+                XgConfig.FREE_PROXIES, R.string.XgFreeProxies, R.string.XgFreeProxiesInfo,
+                onChange = { _, on -> com.xgram.helpers.proxy.FreeProxiesHelper.setEnabled(on) },
+            )
         }
         section(R.string.XgProxyLinksHeader) {
             toggle(XgConfig.PROXY_LINK_ALERT, R.string.XgProxyLinkAlert, R.string.XgProxyLinkAlertInfo)
