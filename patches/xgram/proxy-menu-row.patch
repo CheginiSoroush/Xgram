@@ -17,7 +17,7 @@ index 0000000..0000000 100644
              final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
 -                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
 +                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
++                    || com.xgram.XgConfig.PROXY_MENU_ROW.getValue();
  
              if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
                  io.addGap();

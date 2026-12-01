@@ -16,7 +16,7 @@ index 0000000..0000000 100644
          final boolean connected = currentConnectionState == ConnectionsManager.ConnectionStateConnected || currentConnectionState == ConnectionsManager.ConnectionStateUpdating;
          final boolean connecting = currentConnectionState == ConnectionsManager.ConnectionStateConnecting || currentConnectionState == ConnectionsManager.ConnectionStateWaitingForNetwork || currentConnectionState == ConnectionsManager.ConnectionStateConnectingToProxy;
 -        if (proxyEnabled) {
-+        if (proxyEnabled || com.xgram.XgConfig.FREE_PROXIES.value) {
++        if (proxyEnabled || com.xgram.XgConfig.FREE_PROXIES.getValue()) {
              proxyDrawable.setConnected(true, connected, animated);
              showProxyButton(true, animated);
          } else if (getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty() || connecting) {

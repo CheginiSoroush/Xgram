@@ -15,7 +15,7 @@ index 0000000..0000000 100644
                  });
              }
  
-+            if (com.xgram.XgConfig.BOT_TOKEN_SIGNIN.value && activityMode == MODE_LOGIN) {
++            if (com.xgram.XgConfig.BOT_TOKEN_SIGNIN.getValue() && activityMode == MODE_LOGIN) {
 +                org.telegram.ui.Cells.TextCell botTokenButton = new org.telegram.ui.Cells.TextCell(context);
 +                botTokenButton.setText(com.xgram.helpers.login.BotSignInHelper.rowLabel(context), false);
 +                botTokenButton.setOnClickListener(v -> com.xgram.helpers.login.BotSignInHelper.signIn(LoginActivity.this));

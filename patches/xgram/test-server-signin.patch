@@ -16,7 +16,7 @@ index 0000000..0000000 100644
                  needHideProgress(false);
                  return;
 -            } else if (countryState == COUNTRY_STATE_INVALID && !BuildVars.DEBUG_VERSION && !(TEST_BACKEND_IN_STORE && !BuildConfig.BUNDLE)) {
-+            } else if (countryState == COUNTRY_STATE_INVALID && !BuildVars.DEBUG_VERSION && !(TEST_BACKEND_IN_STORE && !BuildConfig.BUNDLE) && !(com.xgram.XgConfig.TEST_SERVER_SIGNIN.value && testBackend)) {
++            } else if (countryState == COUNTRY_STATE_INVALID && !BuildVars.DEBUG_VERSION && !(TEST_BACKEND_IN_STORE && !BuildConfig.BUNDLE) && !(com.xgram.XgConfig.TEST_SERVER_SIGNIN.getValue() && testBackend)) {
                  needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.WrongCountry));
                  needHideProgress(false);
                  return;
