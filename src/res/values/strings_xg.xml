@@ -1398,6 +1398,8 @@
     <string name="XgMediaVoice">Voice and autoplay</string>
     <string name="XgMemoryTrim">Free memory in background</string>
     <string name="XgMemoryTrimInfo">Clears image caches and compacts memory shortly after the app goes to background</string>
+    <string name="XgMentionById">Mention by ID</string>
+    <string name="XgMentionByIdInfo">Turns @ and a user ID typed in the message box into a real mention of people the app has already seen.</string>
     <string name="XgMentionInsertTitle">Insert mention</string>
     <string name="XgMentionsAndSearch">Mentions and search</string>
     <string name="XgMentionSeparator">Separator after mention</string>
@@ -1553,6 +1555,8 @@
     <string name="XgNonIslandSharedMediaTabs">Shared media tabs</string>
     <string name="XgNonIslandUI">Classic UI</string>
     <string name="XgNoProfilePhotos">No profile photos found</string>
+    <string name="XgNormalPaste">Use normal paste</string>
+    <string name="XgNormalPasteInfo">Pastes text exactly as you copied it, without Telegram adding formatting, tables or code styling.</string>
     <string name="XgNothingToTranslate">No translatable messages selected.</string>
     <string name="XgNotificationIcon">Notification icon</string>
     <string name="XgNotificationIconOldXgram">Old</string>

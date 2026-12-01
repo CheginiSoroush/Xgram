@@ -1408,6 +1408,8 @@ Toca para personalizar…</string>
     <string name="XgMediaVoice">Voz y reproducción automática</string>
     <string name="XgMemoryTrim">Liberar memoria en segundo plano</string>
     <string name="XgMemoryTrimInfo">Limpia la caché de imágenes y compacta la memoria al pasar la app a segundo plano</string>
+    <string name="XgMentionById">Mención por ID</string>
+    <string name="XgMentionByIdInfo">Convierte @ y un ID de usuario escrito en el cuadro de mensaje en una mención real de personas que la app ya ha visto.</string>
     <string name="XgMentionInsertTitle">Insertar mención</string>
     <string name="XgMentionsAndSearch">Menciones y búsqueda</string>
     <string name="XgMentionSeparator">Separador tras mención</string>
@@ -1563,6 +1565,8 @@ Toca para personalizar…</string>
     <string name="XgNonIslandSharedMediaTabs">Pestañas de multimedia compartida</string>
     <string name="XgNonIslandUI">Interfaz clásica</string>
     <string name="XgNoProfilePhotos">No se encontraron fotos de perfil</string>
+    <string name="XgNormalPaste">Usar pegado normal</string>
+    <string name="XgNormalPasteInfo">Pega el texto exactamente como lo copiaste, sin que Telegram añada formato, tablas ni estilo de código.</string>
     <string name="XgNothingToTranslate">No hay mensajes traducibles seleccionados.</string>
     <string name="XgNotificationIcon">Icono de notificación</string>
     <string name="XgNotificationIconOldXgram">Antiguo</string>

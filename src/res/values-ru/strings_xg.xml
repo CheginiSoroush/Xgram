@@ -1396,6 +1396,8 @@
     <string name="XgMediaVoice">Голосовые и автовоспроизведение</string>
     <string name="XgMemoryTrim">Освобождать память в фоне</string>
     <string name="XgMemoryTrimInfo">Очищает кэши изображений и сжимает память вскоре после сворачивания приложения</string>
+    <string name="XgMentionById">Упоминание по ID</string>
+    <string name="XgMentionByIdInfo">Превращает @ и ID пользователя, введённые в поле сообщения, в настоящее упоминание людей, которых приложение уже видело.</string>
     <string name="XgMentionInsertTitle">Вставить упоминание</string>
     <string name="XgMentionsAndSearch">Упоминания и поиск</string>
     <string name="XgMentionSeparator">Разделитель после упоминания</string>
@@ -1551,6 +1553,8 @@
     <string name="XgNonIslandSharedMediaTabs">Вкладки медиа</string>
     <string name="XgNonIslandUI">Классический интерфейс</string>
     <string name="XgNoProfilePhotos">Фотографии профиля не найдены</string>
+    <string name="XgNormalPaste">Обычная вставка</string>
+    <string name="XgNormalPasteInfo">Вставляет текст точно так, как вы его скопировали, без добавления Telegram форматирования, таблиц или стиля кода.</string>
     <string name="XgNothingToTranslate">Нет сообщений для перевода.</string>
     <string name="XgNotificationIcon">Иконка уведомления</string>
     <string name="XgNotificationIconOldXgram">Старый</string>

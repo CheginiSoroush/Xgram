@@ -1442,6 +1442,12 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val PROFILE_SWIPE_BACK = BoolItem("profile_swipe_back", false)
 
     @JvmField
+    val NORMAL_PASTE = BoolItem("normal_paste", false)
+
+    @JvmField
+    val MENTION_BY_ID = BoolItem("mention_by_id", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

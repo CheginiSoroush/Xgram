@@ -1393,6 +1393,8 @@
     <string name="XgMediaVoice">语音与自动播放</string>
     <string name="XgMemoryTrim">后台释放内存</string>
     <string name="XgMemoryTrimInfo">应用进入后台后不久，清理图片缓存并压缩内存</string>
+    <string name="XgMentionById">按 ID 提及</string>
+    <string name="XgMentionByIdInfo">把消息框中输入的 @ 加用户 ID 转换为对应用已见过的用户的真实提及。</string>
     <string name="XgMentionInsertTitle">插入提及</string>
     <string name="XgMentionsAndSearch">提及和搜索</string>
     <string name="XgMentionSeparator">提及后的分隔符</string>
@@ -1548,6 +1550,8 @@
     <string name="XgNonIslandSharedMediaTabs">共享媒体标签</string>
     <string name="XgNonIslandUI">经典界面</string>
     <string name="XgNoProfilePhotos">未找到个人头像</string>
+    <string name="XgNormalPaste">使用普通粘贴</string>
+    <string name="XgNormalPasteInfo">粘贴文本与你复制的内容完全一致，Telegram 不会添加格式、表格或代码样式。</string>
     <string name="XgNothingToTranslate">没有可翻译的消息。</string>
     <string name="XgNotificationIcon">通知图标</string>
     <string name="XgNotificationIconOldXgram">旧版</string>

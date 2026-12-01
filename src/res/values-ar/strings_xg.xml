@@ -1402,6 +1402,8 @@
     <string name="XgMediaVoice">الصوت والتشغيل التلقائي</string>
     <string name="XgMemoryTrim">تحرير الذاكرة في الخلفية</string>
     <string name="XgMemoryTrimInfo">يمسح ذاكرة الصور المؤقتة ويضغط الذاكرة بعد قليل من انتقال التطبيق إلى الخلفية</string>
+    <string name="XgMentionById">إشارة بالمعرّف</string>
+    <string name="XgMentionByIdInfo">يحوّل @ ومعرّف مستخدم مكتوبًا في صندوق الرسالة إلى إشارة حقيقية للأشخاص الذين رأاهم التطبيق مسبقًا.</string>
     <string name="XgMentionInsertTitle">إدراج إشارة</string>
     <string name="XgMentionsAndSearch">الإشارات والبحث</string>
     <string name="XgMentionSeparator">فاصل بعد الإشارة</string>
@@ -1557,6 +1559,8 @@
     <string name="XgNonIslandSharedMediaTabs">تبويبات الوسائط المشتركة</string>
     <string name="XgNonIslandUI">الواجهة الكلاسيكية</string>
     <string name="XgNoProfilePhotos">لم يتم العثور على صور للملف الشخصي</string>
+    <string name="XgNormalPaste">استخدام اللصق العادي</string>
+    <string name="XgNormalPasteInfo">يلصق النص كما نسخته تمامًا، دون أن يضيف تيليجرام تنسيقًا أو جداول أو تنسيق شيفرة.</string>
     <string name="XgNothingToTranslate">لم تُحدد رسائل قابلة للترجمة.</string>
     <string name="XgNotificationIcon">أيقونة الإشعار</string>
     <string name="XgNotificationIconOldXgram">القديمة</string>

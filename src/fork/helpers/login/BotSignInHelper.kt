@@ -1,6 +1,7 @@
 package com.xgram.helpers.login
 
 import android.app.Activity
+import android.content.Context
 import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -31,7 +32,10 @@ object BotSignInHelper {
         input.textSize = 18f
         input.isSingleLine = true
         val wrap = FrameLayout(context)
-        wrap.addView(input, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, AndroidUtilities.dp(24), 0, AndroidUtilities.dp(24), 0))
+        val params = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
+        params.leftMargin = AndroidUtilities.dp(24)
+        params.rightMargin = AndroidUtilities.dp(24)
+        wrap.addView(input, params)
         AlertDialog.Builder(context)
             .setTitle(context.getString(R.string.XgBotTokenSignIn))
             .setView(wrap)

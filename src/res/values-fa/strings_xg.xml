@@ -1394,6 +1394,8 @@
     <string name="XgMediaVoice">صدا و پخش خودکار</string>
     <string name="XgMemoryTrim">آزادسازی حافظه در پس‌زمینه</string>
     <string name="XgMemoryTrimInfo">مدت کوتاهی پس از رفتن برنامه به پس‌زمینه، حافظهٔ پنهان تصاویر را پاک می‌کند و حافظه را فشرده می‌کند</string>
+    <string name="XgMentionById">منشن با شناسه</string>
+    <string name="XgMentionByIdInfo">@ و شناسهٔ کاربری تایپ‌شده در کادر پیام را به منشن واقعی افرادی که برنامه قبلاً دیده تبدیل می‌کند.</string>
     <string name="XgMentionInsertTitle">درج منشن</string>
     <string name="XgMentionsAndSearch">اشاره‌ها و جستجو</string>
     <string name="XgMentionSeparator">جداکننده بعد از منشن</string>
@@ -1549,6 +1551,8 @@
     <string name="XgNonIslandSharedMediaTabs">زبانه‌های رسانه مشترک</string>
     <string name="XgNonIslandUI">رابط کلاسیک</string>
     <string name="XgNoProfilePhotos">عکس نمایه‌ای پیدا نشد</string>
+    <string name="XgNormalPaste">استفاده از چسباندن عادی</string>
+    <string name="XgNormalPasteInfo">متن را دقیقاً همان‌طور که کپی کرده‌ای می‌چسباند، بدون اینکه تلگرام قالب‌بندی، جدول یا استایل کد اضافه کند.</string>
     <string name="XgNothingToTranslate">پیام قابل‌ترجمه‌ای انتخاب نشده است.</string>
     <string name="XgNotificationIcon">نماد اعلان</string>
     <string name="XgNotificationIconOldXgram">قدیمی</string>

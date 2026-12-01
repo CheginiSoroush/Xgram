@@ -1393,6 +1393,8 @@
     <string name="XgMediaVoice">音声と自動再生</string>
     <string name="XgMemoryTrim">バックグラウンドでメモリを解放</string>
     <string name="XgMemoryTrimInfo">アプリがバックグラウンドに移った直後に、画像キャッシュを消去してメモリを圧縮します</string>
+    <string name="XgMentionById">IDでメンション</string>
+    <string name="XgMentionByIdInfo">メッセージボックスに入力した@とユーザーIDを、アプリが既に知っている人への本物のメンションに変換します。</string>
     <string name="XgMentionInsertTitle">メンションを挿入</string>
     <string name="XgMentionsAndSearch">メンションと検索</string>
     <string name="XgMentionSeparator">メンション後の区切り文字</string>
@@ -1548,6 +1550,8 @@
     <string name="XgNonIslandSharedMediaTabs">共有メディアのタブ</string>
     <string name="XgNonIslandUI">クラシック UI</string>
     <string name="XgNoProfilePhotos">プロフィール写真が見つかりません</string>
+    <string name="XgNormalPaste">通常の貼り付けを使う</string>
+    <string name="XgNormalPasteInfo">コピーしたテキストをそのまま貼り付けます。Telegramが書式、表、コードスタイルを追加しません。</string>
     <string name="XgNothingToTranslate">翻訳対象のメッセージが選択されていません。</string>
     <string name="XgNotificationIcon">通知アイコン</string>
     <string name="XgNotificationIconOldXgram">旧版</string>

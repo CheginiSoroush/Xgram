@@ -1395,6 +1395,8 @@
     <string name="XgMediaVoice">Ses ve otomatik oynatma</string>
     <string name="XgMemoryTrim">Arka planda belleği boşalt</string>
     <string name="XgMemoryTrimInfo">Uygulama arka plana geçtikten kısa süre sonra görsel önbelleklerini temizler ve belleği sıkıştırır</string>
+    <string name="XgMentionById">ID ile bahsetme</string>
+    <string name="XgMentionByIdInfo">Mesaj kutusuna yazılan @ ve kullanıcı kimliğini, uygulamanın gördüğü kişilere gerçek bir bahsetmeye dönüştürür.</string>
     <string name="XgMentionInsertTitle">Bahsetme ekle</string>
     <string name="XgMentionsAndSearch">Bahsetmeler ve arama</string>
     <string name="XgMentionSeparator">Bahsetmeden sonra ayırıcı</string>
@@ -1550,6 +1552,8 @@
     <string name="XgNonIslandSharedMediaTabs">Paylaşılan medya sekmeleri</string>
     <string name="XgNonIslandUI">Klasik Arayüz</string>
     <string name="XgNoProfilePhotos">Profil fotoğrafı bulunamadı</string>
+    <string name="XgNormalPaste">Normal yapıştırmayı kullan</string>
+    <string name="XgNormalPasteInfo">Metni kopyaladığınız gibi yapıştırır; Telegram biçimlendirme, tablo veya kod stili eklemez.</string>
     <string name="XgNothingToTranslate">Çevrilebilir mesaj seçilmedi.</string>
     <string name="XgNotificationIcon">Bildirim simgesi</string>
     <string name="XgNotificationIconOldXgram">Eski</string>

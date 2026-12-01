@@ -57,7 +57,7 @@ object FreeProxiesHelper {
     @Volatile
     private var scheduled = false
 
-    private val tick = Runnable {
+    private val tick: Runnable = Runnable {
         if (!scheduled) return@Runnable
         handler.postDelayed(tick, INTERVAL_MS)
         executor.execute {
@@ -158,8 +158,8 @@ object FreeProxiesHelper {
         }
         val answered = ArrayList<Pair<ProxySettings, Long>>()
         try {
-            val futures = candidates.map { s ->
-                pool.submit(Callable {
+            val callables = candidates.map { s ->
+                Callable<Pair<ProxySettings, Long>?> {
                     val socket = Socket()
                     val start = SystemClock.uptimeMillis()
                     try {
@@ -170,9 +170,9 @@ object FreeProxiesHelper {
                     } finally {
                         try { socket.close() } catch (_: Throwable) {}
                     }
-                })
+                }
             }
-            for (future in pool.invokeAll(futures, PING_BUDGET_MS, TimeUnit.MILLISECONDS)) {
+            for (future in pool.invokeAll(callables, PING_BUDGET_MS, TimeUnit.MILLISECONDS)) {
                 if (future.isCancelled) continue
                 try {
                     future.get()?.let { answered.add(it) }

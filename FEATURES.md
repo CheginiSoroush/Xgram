@@ -49,6 +49,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **gallery camera on tap** — opening the attach gallery neither starts the camera nor asks for its permission
 - **translate bar off** — the translate panel above foreign-language chats hides; translate stays in the message menu
 - **swipe back everywhere on profiles** — photos and media tabs swipe back like the rest of the profile
+- **plain paste & mention by id** — paste text without added formatting, and turn @userid into a real mention for people the app has seen
 - **emulator checks bypass** — the emulator detectors report a real phone, so emulator-specific behavior never kicks in
 - **protected chats** — one switch: forward, copy, select text and save media from private channels and chats where telegram forbids it, including albums, with background bulk download
 - **protected content** — save any story or auto-save viewed ones, forward without the "Forwarded from" header, re-send saved view-once media

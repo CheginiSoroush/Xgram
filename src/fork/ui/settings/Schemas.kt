@@ -141,6 +141,8 @@ object Schemas {
             toggle(XgConfig.KEEP_KEYBOARD_WHILE_TYPING, R.string.XgKeepKeyboardWhileTyping, R.string.XgKeepKeyboardWhileTypingInfo)
             toggle(XgConfig.DISABLE_BOT_DRAFT_TOP, R.string.XgDisableBotDraftTop)
             toggle(XgConfig.DISABLE_LINK_PREVIEWS, R.string.XgDisableLinkPreviews, R.string.XgDisableLinkPreviewsInfo)
+            toggle(XgConfig.NORMAL_PASTE, R.string.XgNormalPaste, R.string.XgNormalPasteInfo)
+            toggle(XgConfig.MENTION_BY_ID, R.string.XgMentionById, R.string.XgMentionByIdInfo)
         }
         section(R.string.XgMenus) {
             link(R.string.XgChatMenuOrder, R.drawable.xgram_options_menu, slug = "chat-menu-order") { ChatMenuOrderActivity() }

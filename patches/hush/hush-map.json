@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 64,
-    "pending": 6,
+    "patch": 65,
+    "pending": 5,
     "native": 6,
     "skip": 5
   },
@@ -471,8 +471,8 @@
     {
       "name": "Use normal paste",
       "category": "Writing",
-      "status": "pending",
-      "note": "paste without formatting"
+      "status": "patch",
+      "note": "XgConfig.NORMAL_PASTE skips the html clipboard branch in EditTextCaption; XgConfig.MENTION_BY_ID turns @id into TL_inputMessageEntityMentionName in getEntities (xgram__normal-paste)"
     },
     {
       "name": "Use registered Maps API key",
