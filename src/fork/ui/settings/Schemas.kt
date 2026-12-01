@@ -609,6 +609,7 @@ object Schemas {
             toggle(XgConfig.ALLOW_SCREENSHOTS, R.string.XgDisableFlagSecure, R.string.XgDisableFlagSecureInfo, onChange = { page, _ -> page.rebuildSoft() })
             toggle(XgConfig.SUPPRESS_SCREENSHOT_NOTIFICATION, R.string.XgSuppressScreenshotNotification, R.string.XgSuppressScreenshotNotificationInfo, visible = { XgConfig.ALLOW_SCREENSHOTS.value })
             toggle(XgConfig.BYPASS_GIF_RESTRICTIONS, R.string.XgBypassGifRestrictions, R.string.XgBypassGifRestrictionsInfo)
+            toggle(XgConfig.BYPASS_INTEGRITY_CHECK, R.string.XgBypassIntegrityCheck, R.string.XgBypassIntegrityCheckInfo)
         }
         section(R.string.XgStalkerSaved) {
             toggle(XgConfig.SAVE_USER_INFO, R.string.XgSaveUserInfo, R.string.XgSaveUserInfoInfo, experimental = true)

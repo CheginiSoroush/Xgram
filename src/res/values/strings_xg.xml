@@ -371,6 +371,8 @@
     <string name="XgBusinessBotStopped">Business bot stopped</string>
     <string name="XgBypassGifRestrictions">Bypass GIF restrictions</string>
     <string name="XgBypassGifRestrictionsInfo">Allow saving and sending GIFs that the server marks as restricted</string>
+    <string name="XgBypassIntegrityCheck">Bypass emulator checks</string>
+    <string name="XgBypassIntegrityCheckInfo">Makes the emulator detectors report that this is a real phone, so checks that treat emulators differently never trigger.</string>
     <string name="XgCacheCalculating">Calculating…</string>
     <string name="XgCacheClearAll">Clear cache…</string>
     <string name="XgCacheClearAllDone">Selected cache cleared</string>

@@ -371,6 +371,8 @@
     <string name="XgBusinessBotStopped">تم إيقاف بوت الأعمال</string>
     <string name="XgBypassGifRestrictions">تجاوز قيود GIF</string>
     <string name="XgBypassGifRestrictionsInfo">يسمح بحفظ وإرسال ملفات GIF التي يعلّمها الخادم على أنها مقيّدة</string>
+    <string name="XgBypassIntegrityCheck">تجاوز فحوصات المحاكي</string>
+    <string name="XgBypassIntegrityCheckInfo">يجعل كاشفات المحاكي تقر بأن هذا هاتف حقيقي، فلا تُفعَّل الفحوصات التي تعامل المحاكي بشكل مختلف.</string>
     <string name="XgCacheCalculating">جارٍ الحساب…</string>
     <string name="XgCacheClearAll">مسح الذاكرة المؤقتة…</string>
     <string name="XgCacheClearAllDone">تم مسح الذاكرة المؤقتة المحددة</string>

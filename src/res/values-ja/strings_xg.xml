@@ -369,6 +369,8 @@
     <string name="XgBusinessBotStopped">ビジネスボットを停止しました</string>
     <string name="XgBypassGifRestrictions">GIF制限を回避</string>
     <string name="XgBypassGifRestrictionsInfo">サーバーが制限としてマークしたGIFの保存と送信を許可します</string>
+    <string name="XgBypassIntegrityCheck">エミュレーター検出をバイパス</string>
+    <string name="XgBypassIntegrityCheckInfo">エミュレーター検出が実機と報告するようになり、エミュレーターを特別扱いするチェックが発動しなくなります。</string>
     <string name="XgCacheCalculating">計算中…</string>
     <string name="XgCacheClearAll">キャッシュを消去…</string>
     <string name="XgCacheClearAllDone">選択したキャッシュを消去しました</string>

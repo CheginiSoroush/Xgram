@@ -369,6 +369,8 @@
     <string name="XgBusinessBotStopped">ربات کسب‌وکار متوقف شد</string>
     <string name="XgBypassGifRestrictions">دور زدن محدودیت GIF</string>
     <string name="XgBypassGifRestrictionsInfo">ذخیره و ارسال GIFهایی را که سرور محدود علامت زده مجاز می‌کند</string>
+    <string name="XgBypassIntegrityCheck">دور زدن بررسی‌های شبیه‌ساز</string>
+    <string name="XgBypassIntegrityCheckInfo">باعث می‌شود آشکارسازهای شبیه‌ساز گزارش کنند این یک گوشی واقعی است، تا بررسی‌هایی که با شبیه‌ساز متفاوت رفتار می‌کنند هرگز فعال نشوند.</string>
     <string name="XgCacheCalculating">در حال محاسبه…</string>
     <string name="XgCacheClearAll">پاک کردن حافظه نهان…</string>
     <string name="XgCacheClearAllDone">حافظه نهان انتخاب‌شده پاک شد</string>

@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 52,
-    "pending": 18,
+    "patch": 53,
+    "pending": 17,
     "native": 6,
     "skip": 5
   },
@@ -66,7 +66,8 @@
     {
       "name": "Bypass integrity check",
       "category": "Privacy",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.BYPASS_INTEGRITY_CHECK short-circuits EmuDetector.detect + EmuInputDevicesDetector.detect (xgram__bypass-integrity-check)"
     },
     {
       "name": "Change sticker size",

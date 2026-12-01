@@ -372,6 +372,8 @@ Esta acción no se puede deshacer.</string>
     <string name="XgBusinessBotStopped">Bot de empresa detenido</string>
     <string name="XgBypassGifRestrictions">Evitar restricciones de GIF</string>
     <string name="XgBypassGifRestrictionsInfo">Permite guardar y enviar GIF que el servidor marca como restringidos</string>
+    <string name="XgBypassIntegrityCheck">Omitir comprobaciones de emulador</string>
+    <string name="XgBypassIntegrityCheckInfo">Hace que los detectores de emulador informen que este es un teléfono real, para que las comprobaciones que tratan los emuladores distinto nunca se activen.</string>
     <string name="XgCacheCalculating">Calculando…</string>
     <string name="XgCacheClearAll">Limpiar caché…</string>
     <string name="XgCacheClearAllDone">Caché seleccionada limpiada</string>

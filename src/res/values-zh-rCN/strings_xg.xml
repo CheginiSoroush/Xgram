@@ -369,6 +369,8 @@
     <string name="XgBusinessBotStopped">商务机器人已停止</string>
     <string name="XgBypassGifRestrictions">绕过 GIF 限制</string>
     <string name="XgBypassGifRestrictionsInfo">允许保存和发送服务器标记为受限的 GIF</string>
+    <string name="XgBypassIntegrityCheck">绕过模拟器检测</string>
+    <string name="XgBypassIntegrityCheckInfo">让模拟器检测器报告这是真实手机，因此区别对待模拟器的检查永远不会触发。</string>
     <string name="XgCacheCalculating">正在计算…</string>
     <string name="XgCacheClearAll">清除缓存…</string>
     <string name="XgCacheClearAllDone">所选缓存已清除</string>

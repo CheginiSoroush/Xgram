@@ -369,6 +369,8 @@
     <string name="XgBusinessBotStopped">İş botu durduruldu</string>
     <string name="XgBypassGifRestrictions">GIF kısıtlamalarını aş</string>
     <string name="XgBypassGifRestrictionsInfo">Sunucunun kısıtlı işaretlediği GIF\'lerin kaydedilmesine ve gönderilmesine izin verir</string>
+    <string name="XgBypassIntegrityCheck">Emülatör kontrollerini atla</string>
+    <string name="XgBypassIntegrityCheckInfo">Emülatör algılayıcılarının bunun gerçek bir telefon olduğunu bildirmesini sağlar; böylece emülatörlere farklı davranan kontroller hiç tetiklenmez.</string>
     <string name="XgCacheCalculating">Hesaplanıyor…</string>
     <string name="XgCacheClearAll">Önbelleği temizle…</string>
     <string name="XgCacheClearAllDone">Seçili önbellek temizlendi</string>

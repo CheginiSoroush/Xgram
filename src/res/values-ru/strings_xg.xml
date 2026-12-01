@@ -369,6 +369,8 @@
     <string name="XgBusinessBotStopped">Бизнес-бот остановлен</string>
     <string name="XgBypassGifRestrictions">Обход запрета GIF</string>
     <string name="XgBypassGifRestrictionsInfo">Разрешает сохранять и отправлять GIF, которые сервер помечает как ограниченные</string>
+    <string name="XgBypassIntegrityCheck">Обход проверки эмулятора</string>
+    <string name="XgBypassIntegrityCheckInfo">Заставляет детекторы эмулятора сообщать, что это настоящий телефон, поэтому проверки, по-особому обрабатывающие эмуляторы, не срабатывают.</string>
     <string name="XgCacheCalculating">Подсчёт…</string>
     <string name="XgCacheClearAll">Очистить кэш…</string>
     <string name="XgCacheClearAllDone">Выбранный кэш очищен</string>
