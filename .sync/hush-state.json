@@ -1,0 +1,251 @@
+{
+  "upstream": "SysAdminDoc/HushTelegram",
+  "sha": "f312e720da4581b55a2195ff949cf49ce612cd86",
+  "version": "v0.0.27",
+  "syncedAt": "2026-12-01T09:04:22Z",
+  "patches": {
+    "AMOLED black": {
+      "fingerprint": "12359be2c5a1266b4418e23be5dab0dd82c210b4b941b6bd047f57de343e485e"
+    },
+    "Add Repeat to the message menu": {
+      "fingerprint": "d968e53728bcf6e137fa637347b4e73806b47bff84d96993c683841cc29ffbb9"
+    },
+    "Allow chat blur on slower phones": {
+      "fingerprint": "4abd78f2ccd2b87082b3cc5672a388b89328b2a97dca2e444adf23a55b045b8a"
+    },
+    "Ask before sending a sticker": {
+      "fingerprint": "94c09b05d5d7321433e756e97f1b8bb8e9efe256697808107978d5bb808a79d4"
+    },
+    "Auto-forwarding rules": {
+      "fingerprint": "a1218701de2db264059497695806aeaa3aced9d8edbced42cf550c11d2bf094f"
+    },
+    "Black and white launch logo": {
+      "fingerprint": "3e5dc138d635bb329654d94655d0ab30f4671c1ba01bef395ec36974303f5158"
+    },
+    "Bot token sign-in": {
+      "fingerprint": "e63566621039f3bd1255a313d34796f7f57f7aceadbeac71e0c28dce0ffc0b3d"
+    },
+    "Bypass channel restrictions": {
+      "fingerprint": "6d2c1c51ac35bd26079153c9c982ddd3d32a405dcd6927a1da4f0f6ad30bf00c"
+    },
+    "Bypass integrity check": {
+      "fingerprint": "8925f82c09978ab61c4bf4d6c9187b7ef34fa944cb24e068f39afd4584e81084"
+    },
+    "Change sticker size": {
+      "fingerprint": "89f5b0c20a037e8b0aca4d8264959baa0dd183287bb3ad40c19143881e23b8d4"
+    },
+    "Chat preview buttons": {
+      "fingerprint": "03a318c753eb1b03ff90cdc10ab77d185ef2f02ce6dd74c4f2170cc57872bcce"
+    },
+    "Disable analytics": {
+      "fingerprint": "a15732f7ce9d8700c42195f7e19273c70a1aa7a364635e889ba77e849cb35375"
+    },
+    "Disable call debug upload": {
+      "fingerprint": "373ca886d1937145bec039e101e942227d1113e3496d2f81949430b0212d860c"
+    },
+    "Disable chat swipe actions": {
+      "fingerprint": "bc47562e8bf1129dd1bb543b981652c4a33d3092b1009644865c99ce22bb559b"
+    },
+    "Disable double-tap reactions": {
+      "fingerprint": "ace6479d9ebcf55e44b7b958f23ea0aa5dca046d434146f53d5d9da8743ca7ca"
+    },
+    "Disable draft link previews": {
+      "fingerprint": "5c99fd36d8ffd567ecea7c632217193c065de47218cae3af211d6751fd70d9eb"
+    },
+    "Disable pull to archive": {
+      "fingerprint": "6454ecf0290ababd0913bb42144d0be6e29a1529db43c454dec731148f4256e3"
+    },
+    "Disable pull to next channel": {
+      "fingerprint": "460ccbc08971e51812c5729f6967c20a9739b5ed2c388286365a938df20ddc68"
+    },
+    "Disable update checks": {
+      "fingerprint": "b4481c63f6a6a7e8c9b3d202e8b6d034d7c379c89cacb31f977e884a1be5454e"
+    },
+    "Exact numbers": {
+      "fingerprint": "60788bef38a18742ea1b6ba750276a2702a471edaee8035be28271315daad6d2"
+    },
+    "Faster downloads": {
+      "fingerprint": "931d343deaac20ba6de2896b7476e8c7761220753aac08f24a0258e848e3ba80"
+    },
+    "Folders by chat type": {
+      "fingerprint": "f170f3a3e706da273bc8ae8a7bfa7ce02304a12db534bf396bf597c74e0d703f"
+    },
+    "Free proxies": {
+      "fingerprint": "624b18b05e240dd43c5b92d89d192ed8b9e18a30a2b8fb590275858763d50fd6"
+    },
+    "Gallery camera on tap": {
+      "fingerprint": "f26a452b79265bbe4b449911f01288fdfdca719e677f4cf99cf4b4235872d3d1"
+    },
+    "Hide Contacts tab": {
+      "fingerprint": "ac5f14389ada4db12b17289c7a08415ed55e2f57c75ec5cce37236a0ff27e557"
+    },
+    "Hide Premium, gifts and Stars": {
+      "fingerprint": "c0015e7a468a244a3188f1d9908d4180c598d3b797bd505fce43148098f6e1d4"
+    },
+    "Hide Send as button": {
+      "fingerprint": "a7bad24cdd185073fef919fa0881c731c38a368de341f6b1a2fd213d05cfeabf"
+    },
+    "Hide Stories": {
+      "fingerprint": "477d608ed91884ac0f1804a6e86c84e3f6ea3a9f62cf8e8f746f9ee75763373f"
+    },
+    "Hide Telegram Features and Invite Friends": {
+      "fingerprint": "b31d72cd6d2db4ba33d0b95115decb25abada26872b3b36c0155d3b4869c6631"
+    },
+    "Hide ads": {
+      "fingerprint": "e866dcc56917d94e92fa71beb611966a2f0c0321bde0bcecdc031b9aa5295bb9"
+    },
+    "Hide blocked users in groups": {
+      "fingerprint": "750c7449305abdd04be74867506d4b793378fa9d0712f8fe9386c29f6a1e37ea"
+    },
+    "Hide channel bar buttons": {
+      "fingerprint": "03b4729b67cf65abd09728ce1eda1d7f9df941deea2abf94cd7b00bb6d882d96"
+    },
+    "Hide contacts on Telegram": {
+      "fingerprint": "bfe4e76cb771b0e5704dd89f04a741620cc818d8ab6e9aab05b5f10a305e20ec"
+    },
+    "Hide folder tab counters": {
+      "fingerprint": "3eaf08de988eef4e48475c00c79b0128910e220d34d06f8b79813c3f4d40785f"
+    },
+    "Hide gallery camera tile": {
+      "fingerprint": "1d352b70422cb5ebcfbad51ce2062da142f5976191ff2b50287165a46e70afe5"
+    },
+    "Hide greeting stickers": {
+      "fingerprint": "959b3b4e7476af4a118de3cef50e9916634a2c14767dfd622606891682ca1cc0"
+    },
+    "Hide keyboard on scroll": {
+      "fingerprint": "ff9a2387f39629129b4e3aaae4b2f71117e5628b00870a4cea8e2fdd00e01efe"
+    },
+    "Hide messages by keyword": {
+      "fingerprint": "19dc749bf3352e6ae6271ffa4019a34d1a35ce066da550a004047b795a6ec141"
+    },
+    "Hide phone number": {
+      "fingerprint": "ad22decc686ffcebaa55aa372c0ff58da9094bd26e090f654c5de9b67e70387a"
+    },
+    "Hide popular apps": {
+      "fingerprint": "a871a273628944a9525575dcd4f1e083003b331cda7158186f26f3e6d303aa64"
+    },
+    "Hide promotional banners": {
+      "fingerprint": "71a896b4e9fa9285f8f048fb71c9dac321e0c413f549f1e936418c3048f06301"
+    },
+    "Hide recommendations": {
+      "fingerprint": "9e2030a49a8793f6c016f14c0c118384301403acebd9c2175112170c7e3a9733"
+    },
+    "Hide sender names when forwarding": {
+      "fingerprint": "ebe443896f21d80e2c4f374b5a52f2cc65b536c933d2a56b2c4fb199f3bcb629"
+    },
+    "Hide sponsored proxy channel": {
+      "fingerprint": "090198925ab1e038830965229b9ab6e9eb46744edde3e9a118a1316e0a61f6e8"
+    },
+    "Hide time on stickers": {
+      "fingerprint": "a688526181099f5d058494a347f536fd320cba88ff6bb6ed1c73986d9e1c4bd2"
+    },
+    "Hide translate bar": {
+      "fingerprint": "81e5959afeda7df6fb9d8fb4a4f7baeb566f749e94633a580b66d1856004bb2e"
+    },
+    "Holiday look all year": {
+      "fingerprint": "41b8a1b64036c57aad4b43ac39a282e4f2cda87702165ef6ba81a982651619a4"
+    },
+    "HushTelegram icon and name": {
+      "fingerprint": "4565a9d7a567eb32e6dbcf667cfaa9f8983bdb463ad463707327fb71edbbf980"
+    },
+    "HushTelegram settings": {
+      "fingerprint": "ccfddd30c566a2b6e362e3a072a55a04bd1933ba03524aec4bf123bd632b3d28"
+    },
+    "Ignore mentions in muted chats": {
+      "fingerprint": "e659d7ec7a0ef5c621fad44c80f24611529afe4299720989acbed278e29283ca"
+    },
+    "Keep captions with their photos": {
+      "fingerprint": "fba0af07486fe61780b44b83e50cd210f8996f43835959d57ce3ddee464877c8"
+    },
+    "Keep deleted messages": {
+      "fingerprint": "c521a37cf3f2ed6663c64c1debee684048866d0de94f627ddb1f7ea13944d513"
+    },
+    "Keep videos muted on volume keys": {
+      "fingerprint": "ea76dc678d1048cfdcaa0680c3b3ec8995258dbb3e7eb2b167edcfdbd3f7c055"
+    },
+    "Lyrics and song dates": {
+      "fingerprint": "66ab96a59f3acc65de094d5cda5849afea34c4ba9ae9f71079fba39ff41b9ffa"
+    },
+    "Message times with seconds": {
+      "fingerprint": "1c1ce83d2643d5cc904cac5cce401922830a4205d8554d40dd4517d107cc2164"
+    },
+    "My messages": {
+      "fingerprint": "af0580539afd22c09945cbbb2de3b4ef441115300e37471847c9d73f95942403"
+    },
+    "Never send an uncropped photo": {
+      "fingerprint": "1b18c028ef8a7b77daec9a887194ca8b8ee3c1ebc82b7ec0e5e784c80bf0955a"
+    },
+    "Open links externally": {
+      "fingerprint": "64e764160e2d355c0f2144473b3a9b4986e4be809f2cf3c23af84739b9d86dab"
+    },
+    "Play voice messages one at a time": {
+      "fingerprint": "8f7da4e5fc86c9f822d491c27eb73ce17fee39c6d4cccd742ce2e421c1f77d73"
+    },
+    "Proxy in the chat list menu": {
+      "fingerprint": "f10a2b19ac8cbe6b74015ccbe2629fd46ca424ddcf9b68846c48aeabcc9e7f37"
+    },
+    "Quiet contacts nag": {
+      "fingerprint": "89fdf842d5aed9b5ec562a7270b7f95d5ac97c0a18540744045f9ebea6d28150"
+    },
+    "Repair Firebase push registration": {
+      "fingerprint": "53a3709f070fef391c355a4ab51daddba97e6c4bf4af87b34caf4c0bd70e729a"
+    },
+    "Reveal spoilers": {
+      "fingerprint": "06dd7166f896ff6cd6cfd87106afa017393db70dea80742b413a3a4ade2a7257"
+    },
+    "Save downloaded files": {
+      "fingerprint": "742566a9cfb84c5ac4d9ffc048ba4d1317c5243dd734b36542bde8eab44f4952"
+    },
+    "Show user and chat IDs": {
+      "fingerprint": "88d0c7594de11c9d4fa28679dcb371de8a9aec9038cbc85f36a0191428bee989"
+    },
+    "Silence people outside your contacts": {
+      "fingerprint": "72e0728a7a778a940bedd1b591dbf7a7b9491820ce1525b7ae811e413640c3e9"
+    },
+    "Start the camera on the rear lens": {
+      "fingerprint": "a0490a3b1f87b9249499b9939ab9da1ad58ba9ded3bca76bd19ad1b097df1b57"
+    },
+    "Strip link tracking": {
+      "fingerprint": "0cec1eafa5ac7bbc5ead2fb42b0764b4f8086289ed34d6907f45aedcc414a906"
+    },
+    "Suppress screenshot notification": {
+      "fingerprint": "ab484fdcd975cbc8c27610d5da0886835058193ee2840869fb14430bc2139a3c"
+    },
+    "Swipe back on profiles": {
+      "fingerprint": "3995631982355dce79567416362182adbc034ccd8ed3fb013a653839442de956"
+    },
+    "Test server sign-in": {
+      "fingerprint": "5d68edb3567aa16e4c321547f8d181f66c90bcedf4a27c3619af2900a03496ee"
+    },
+    "Text direction": {
+      "fingerprint": "0766757767b1c801d1ad8ab40edfe7010e52865986851f42cc001326a4787f50"
+    },
+    "Translate with an outside service": {
+      "fingerprint": "552835065b641bd197ae850cfb067df37653969d89b648b723c9ce6dd873d03a"
+    },
+    "Turn off haptic feedback": {
+      "fingerprint": "5ad674980ce5411f1b719c203856ca1061191e0eb0c9b9af5913442828734534"
+    },
+    "Turn off reaction effects": {
+      "fingerprint": "6bf91a3b5e97120120b2a46830dd3ff49b6911e02cbc6a1b55a3edcf65c57351"
+    },
+    "UnifiedPush notifications": {
+      "fingerprint": "dd4c7105a4b009885ab86c951e0a2c5c793bc9e7f30c5c58288d3fd73f1a3488"
+    },
+    "Use normal paste": {
+      "fingerprint": "16e1a0ec3a572ab941d30e75511904707161497d7355392327f1d5f49dbae9f0"
+    },
+    "Use registered Maps API key": {
+      "fingerprint": "35ed93b8e72d0e241a02136dd706d2575f99ed0a284f121359d12a3bec1e29c2"
+    },
+    "Use registered Telegram API credentials": {
+      "fingerprint": "66ad022394eeb047b26ed69c7b4ba039f89b1cfe0d445ad3bad599157dcb7587"
+    },
+    "Use system font": {
+      "fingerprint": "f8b30fa9dfbf4115b8737374040bc1ed09ed6216100b6ccd0d7697867ae931d2"
+    },
+    "Voice messages in the music player": {
+      "fingerprint": "3e18a92fde61480a58b66dc805d726d2c0f0896f0e4e38f7da5947d4efd82255"
+    }
+  }
+}

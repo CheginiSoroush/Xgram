@@ -1,0 +1,478 @@
+{
+  "upstream": "SysAdminDoc/HushTelegram",
+  "upstreamVersion": "v0.0.27",
+  "license": "GPL-3.0",
+  "updatedAt": "2026-12-01",
+  "statuses": {
+    "patch": 39,
+    "pending": 35,
+    "native": 2,
+    "skip": 5
+  },
+  "legend": {
+    "native": "implemented in xgram kotlin (src/fork), deep settings integration",
+    "patch": "covered by an existing xgram patch or feature",
+    "pending": "approved for porting, not implemented yet",
+    "skip": "not applicable to xgram"
+  },
+  "patches": [
+    {
+      "name": "AMOLED black",
+      "category": "Theme",
+      "status": "patch"
+    },
+    {
+      "name": "Add Repeat to the message menu",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Allow chat blur on slower phones",
+      "category": "Theme",
+      "status": "pending"
+    },
+    {
+      "name": "Ask before sending a sticker",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "confirm before sending stickers"
+    },
+    {
+      "name": "Auto-forwarding rules",
+      "category": "Privacy",
+      "status": "native",
+      "note": "src/fork/helpers/chat/AutoForwardHelper.kt + AutoForwardRulesActivity.kt (commit 96335fc)"
+    },
+    {
+      "name": "Black and white launch logo",
+      "category": "Theme",
+      "status": "patch",
+      "note": "app-icon-splash.patch, splash follows the chosen icon"
+    },
+    {
+      "name": "Bot token sign-in",
+      "category": "Chats",
+      "status": "pending"
+    },
+    {
+      "name": "Bypass channel restrictions",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "protected chats unlock"
+    },
+    {
+      "name": "Bypass integrity check",
+      "category": "Privacy",
+      "status": "pending"
+    },
+    {
+      "name": "Change sticker size",
+      "category": "Interface",
+      "status": "pending"
+    },
+    {
+      "name": "Chat preview buttons",
+      "category": "Chats",
+      "status": "patch",
+      "note": "native feature entry"
+    },
+    {
+      "name": "Disable analytics",
+      "category": "Privacy",
+      "status": "pending"
+    },
+    {
+      "name": "Disable call debug upload",
+      "category": "Privacy",
+      "status": "pending"
+    },
+    {
+      "name": "Disable chat swipe actions",
+      "category": "Chats",
+      "status": "pending"
+    },
+    {
+      "name": "Disable double-tap reactions",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "double-tap-action.patch"
+    },
+    {
+      "name": "Disable draft link previews",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "link previews: never generate or send"
+    },
+    {
+      "name": "Disable pull to archive",
+      "category": "Chats",
+      "status": "patch",
+      "note": "open-archive-on-pull.patch"
+    },
+    {
+      "name": "Disable pull to next channel",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Disable update checks",
+      "category": "Updates",
+      "status": "pending"
+    },
+    {
+      "name": "Exact numbers",
+      "category": "Interface",
+      "status": "pending",
+      "note": "12,345 instead of 12.3K"
+    },
+    {
+      "name": "Faster downloads",
+      "category": "Playback",
+      "status": "patch",
+      "note": "faster-file-load.patch: downloadChunkSizeBig = 512KB"
+    },
+    {
+      "name": "Folders by chat type",
+      "category": "Chats",
+      "status": "patch",
+      "note": "system folders: admin, bots, unread, groups, channels"
+    },
+    {
+      "name": "Free proxies",
+      "category": "Chats",
+      "status": "pending",
+      "note": "auto-fetch public MTProto proxies, test, keep the fastest"
+    },
+    {
+      "name": "Gallery camera on tap",
+      "category": "Privacy",
+      "status": "pending"
+    },
+    {
+      "name": "Hide Contacts tab",
+      "category": "Chats",
+      "status": "patch",
+      "note": "bottom tabs editor"
+    },
+    {
+      "name": "Hide Premium, gifts and Stars",
+      "category": "Ads",
+      "status": "patch",
+      "note": "debloat: premium noise"
+    },
+    {
+      "name": "Hide Send as button",
+      "category": "Interface",
+      "status": "patch",
+      "note": "hide-send-as.patch"
+    },
+    {
+      "name": "Hide Stories",
+      "category": "Stories",
+      "status": "patch",
+      "note": "hide story buttons and avatars"
+    },
+    {
+      "name": "Hide Telegram Features and Invite Friends",
+      "category": "Interface",
+      "status": "patch",
+      "note": "settings screen reorder and hide"
+    },
+    {
+      "name": "Hide ads",
+      "category": "Ads",
+      "status": "patch",
+      "note": "adblock: sponsored messages"
+    },
+    {
+      "name": "Hide blocked users in groups",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Hide channel bar buttons",
+      "category": "Interface",
+      "status": "pending"
+    },
+    {
+      "name": "Hide contacts on Telegram",
+      "category": "Chats",
+      "status": "pending"
+    },
+    {
+      "name": "Hide folder tab counters",
+      "category": "Chats",
+      "status": "patch",
+      "note": "bottom tabs editor: badges"
+    },
+    {
+      "name": "Hide gallery camera tile",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "attach menu hiding"
+    },
+    {
+      "name": "Hide greeting stickers",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Hide keyboard on scroll",
+      "category": "Interface",
+      "status": "patch",
+      "note": "hide-keyboard-on-scroll.patch"
+    },
+    {
+      "name": "Hide messages by keyword",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "regex filters"
+    },
+    {
+      "name": "Hide phone number",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "hide-my-phone.patch"
+    },
+    {
+      "name": "Hide popular apps",
+      "category": "Search",
+      "status": "pending"
+    },
+    {
+      "name": "Hide promotional banners",
+      "category": "Ads",
+      "status": "patch",
+      "note": "debloat: banners and prompts"
+    },
+    {
+      "name": "Hide recommendations",
+      "category": "Interface",
+      "status": "patch",
+      "note": "debloat: similar channels card"
+    },
+    {
+      "name": "Hide sender names when forwarding",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "forward-options.patch"
+    },
+    {
+      "name": "Hide sponsored proxy channel",
+      "category": "Ads",
+      "status": "patch",
+      "note": "adblock: proxy sponsor chat"
+    },
+    {
+      "name": "Hide time on stickers",
+      "category": "Interface",
+      "status": "pending"
+    },
+    {
+      "name": "Hide translate bar",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Holiday look all year",
+      "category": "Theme",
+      "status": "pending"
+    },
+    {
+      "name": "HushTelegram icon and name",
+      "category": "Interface",
+      "status": "skip",
+      "note": "xgram ships its own branding"
+    },
+    {
+      "name": "HushTelegram settings",
+      "category": "Settings",
+      "status": "skip",
+      "note": "xgram has its own settings"
+    },
+    {
+      "name": "Ignore mentions in muted chats",
+      "category": "Notifications",
+      "status": "pending"
+    },
+    {
+      "name": "Keep captions with their photos",
+      "category": "Fixes",
+      "status": "pending"
+    },
+    {
+      "name": "Keep deleted messages",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "native anti-deletion and edit history"
+    },
+    {
+      "name": "Keep videos muted on volume keys",
+      "category": "Playback",
+      "status": "pending"
+    },
+    {
+      "name": "Lyrics and song dates",
+      "category": "Playback",
+      "status": "pending",
+      "note": "add lrclib.net as a synced-lyrics source plus song dates"
+    },
+    {
+      "name": "Message times with seconds",
+      "category": "Interface",
+      "status": "patch",
+      "note": "show-seconds.patch"
+    },
+    {
+      "name": "My messages",
+      "category": "Search",
+      "status": "pending",
+      "note": "search your own messages"
+    },
+    {
+      "name": "Never send an uncropped photo",
+      "category": "Fixes",
+      "status": "patch",
+      "note": "high-quality-crop.patch"
+    },
+    {
+      "name": "Open links externally",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "no-confirmation-for-links, disable-browser-collapse.patch"
+    },
+    {
+      "name": "Play voice messages one at a time",
+      "category": "Playback",
+      "status": "patch",
+      "note": "no auto-play of the next track or voice message"
+    },
+    {
+      "name": "Proxy in the chat list menu",
+      "category": "Chats",
+      "status": "pending"
+    },
+    {
+      "name": "Quiet contacts nag",
+      "category": "Interface",
+      "status": "pending"
+    },
+    {
+      "name": "Repair Firebase push registration",
+      "category": "Fixes",
+      "status": "skip",
+      "note": "xgram ships UnifiedPush instead"
+    },
+    {
+      "name": "Reveal spoilers",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "show spoilers directly"
+    },
+    {
+      "name": "Save downloaded files",
+      "category": "Playback",
+      "status": "pending",
+      "note": "keep finished downloads in system Downloads/Telegram"
+    },
+    {
+      "name": "Show user and chat IDs",
+      "category": "Interface",
+      "status": "patch",
+      "note": "developer badges, open chat by numeric id"
+    },
+    {
+      "name": "Silence people outside your contacts",
+      "category": "Notifications",
+      "status": "native",
+      "note": "src/fork/helpers/NotificationsHelper.kt (commit 485c1bb)"
+    },
+    {
+      "name": "Start the camera on the rear lens",
+      "category": "Conversations",
+      "status": "pending"
+    },
+    {
+      "name": "Strip link tracking",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "strip-tracking.patch"
+    },
+    {
+      "name": "Suppress screenshot notification",
+      "category": "Privacy",
+      "status": "pending"
+    },
+    {
+      "name": "Swipe back on profiles",
+      "category": "Interface",
+      "status": "pending"
+    },
+    {
+      "name": "Test server sign-in",
+      "category": "Chats",
+      "status": "pending",
+      "note": "checkbox on the login screen"
+    },
+    {
+      "name": "Text direction",
+      "category": "Writing",
+      "status": "pending",
+      "note": "force rtl/ltr per chat"
+    },
+    {
+      "name": "Translate with an outside service",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "6 built-in providers plus llm endpoints"
+    },
+    {
+      "name": "Turn off haptic feedback",
+      "category": "Interface",
+      "status": "patch",
+      "note": "disable vibration across the app"
+    },
+    {
+      "name": "Turn off reaction effects",
+      "category": "Interface",
+      "status": "patch",
+      "note": "reactions: hide or disable"
+    },
+    {
+      "name": "UnifiedPush notifications",
+      "category": "Notifications",
+      "status": "patch",
+      "note": "native xgram feature"
+    },
+    {
+      "name": "Use normal paste",
+      "category": "Writing",
+      "status": "pending",
+      "note": "paste without formatting"
+    },
+    {
+      "name": "Use registered Maps API key",
+      "category": "Fixes",
+      "status": "skip",
+      "note": "xgram renders maps with osmdroid"
+    },
+    {
+      "name": "Use registered Telegram API credentials",
+      "category": "Fixes",
+      "status": "skip",
+      "note": "xgram builds with its own credentials"
+    },
+    {
+      "name": "Use system font",
+      "category": "Theme",
+      "status": "patch",
+      "note": "custom-font.patch, system emoji"
+    },
+    {
+      "name": "Voice messages in the music player",
+      "category": "Playback",
+      "status": "patch",
+      "note": "next/previous for voice messages in the media session"
+    }
+  ]
+}

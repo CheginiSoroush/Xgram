@@ -1,0 +1,59 @@
+name: Sync HushTelegram upstream
+
+# Daily watch on SysAdminDoc/HushTelegram (GPL-3.0).
+# When upstream moves, this workflow updates the porting ledger
+# (patches/hush/hush-map.json + .sync state), opens or refreshes a tracking issue
+# listing what must be ported, and leaves the actual porting to the agent sessions.
+# It deliberately does NOT trigger a build: a rebuild only makes sense once the
+# new patches have actually been ported into the source tree.
+
+on:
+  schedule:
+    - cron: '30 4 * * *' # 08:00 Asia/Tehran
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-hush
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Check upstream and update the ledger
+        id: sync
+        run: bun assets/scripts/sync-hush.ts
+
+      - name: Commit ledger update
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "xgram-sync"
+          git config user.email "178885960+CheginiSoroush@users.noreply.github.com"
+          git add .sync patches/hush/hush-map.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "sync: HushTelegram upstream moved to ${{ steps.sync.outputs.sha }}" -m "bundle version: ${{ steps.sync.outputs.version }}"
+          git push
+
+      - name: Open or refresh the tracking issue
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="HushTelegram upstream ${{ steps.sync.outputs.version }} — port pending"
+          EXISTING=$(gh issue list --label upstream-sync --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file .sync/last-change.md
+          else
+            gh issue create --title "$TITLE" --label upstream-sync --body-file .sync/last-change.md
+          fi
