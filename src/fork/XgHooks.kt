@@ -59,6 +59,7 @@ object XgHooks {
         AndroidUtilities.xg_resetTabletCache()
         CrashReporter.collectNativeExit(context)
         com.xgram.helpers.proxy.CensorshipHelper.init()
+        com.xgram.helpers.proxy.V2RayHelper.init()
     }
 
     /**

@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
 Date: Sat, 21 Nov 2026 11:22:42 +0200
-Subject: Add the optional websocket tunnel and leak guard hooks in the connections manager, both behind toggles.
+Subject: Add the optional websocket tunnel, V2Ray-style servers and leak guard hooks in the connections manager, all behind toggles.
 
 ---
- .../main/java/org/telegram/tgnet/ConnectionsManager.java  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../main/java/org/telegram/tgnet/ConnectionsManager.java  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 index 0000000..0000000 100644
@@ -19,23 +19,28 @@ index 0000000..0000000 100644
          try {
              NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
              object.serializeToStream(buffer);
-@@ -739,6 +740,9 @@ public class ConnectionsManager extends BaseController {
+@@ -739,6 +740,11 @@ public class ConnectionsManager extends BaseController {
                          proxySettings.getUser(), proxySettings.getPassword(), proxySettings.getSecret());
              }
          }
 +        if (com.xgram.helpers.proxy.CensorshipHelper.isTunnelActive()) {
 +            native_setProxySettings(currentAccount, com.xgram.helpers.proxy.CensorshipHelper.tunnelHost(), com.xgram.helpers.proxy.CensorshipHelper.tunnelPort(), "", "", com.xgram.helpers.proxy.CensorshipHelper.tunnelSecret());
++        } else if (com.xgram.helpers.proxy.V2RayHelper.isActive()) {
++            native_setProxySettings(currentAccount, com.xgram.helpers.proxy.V2RayHelper.host(), com.xgram.helpers.proxy.V2RayHelper.port(), "", "", "");
 +        }
          String installer = "";
          try {
              Context context = ApplicationLoader.applicationContext;
-@@ -1041,6 +1045,10 @@ public class ConnectionsManager extends BaseController {
+@@ -1041,6 +1047,13 @@ public class ConnectionsManager extends BaseController {
      }
  
      public static void setProxySettings(boolean enabled, ProxySettings settings) {
 +        if (com.xgram.helpers.proxy.CensorshipHelper.isTunnelActive()) {
 +            enabled = true;
 +            settings = com.xgram.helpers.proxy.CensorshipHelper.tunnelSettings();
++        } else if (com.xgram.helpers.proxy.V2RayHelper.isActive()) {
++            enabled = true;
++            settings = com.xgram.helpers.proxy.V2RayHelper.settings();
 +        }
          String address = "";
          int port = 0;

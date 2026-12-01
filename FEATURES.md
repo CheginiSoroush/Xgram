@@ -160,6 +160,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 - **experimental proxy page** — ping all and delete failed proxies, proxy list menu with copy and share all links, save a proxy without connecting, custom proxy link sheet with status check, aggressive rotation, all off by default
   - **websocket tunnel** — connect through Telegram Web endpoints, no third-party servers; excluded from settings backups - *inspired by [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) (@Flowseal) and [NimarkoGram](https://github.com/Ettacent/NimarkoGram)*
+  - **V2Ray-style servers** — route Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy that runs inside the app; servers are added from vmess://, vless://, trojan:// and ss:// links, tested, switched and shared under Settings → Xgram → proxy, and the whole thing runs without a second app. off by default - *inspired by HushTelegram*
   - **block direct connections** — extra requests go only through your SOCKS5 proxy
 - **plugin market** — themed catalog with filters, version badges, authors and tags, a dedicated page and automatic sdk installation
 - **osmdroid map view** — pure-java openstreetmap renderer replacing maplibre, about 12 MB less native code

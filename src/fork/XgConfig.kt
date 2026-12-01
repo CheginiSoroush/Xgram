@@ -509,6 +509,18 @@ object XgConfig {
     val ANTICENSOR_WS_PORT = IntItem("anticensor_ws_port", 0, exportable = false)
 
     @JvmField
+    val V2RAY_ENABLED = BoolItem("v2ray_enabled", false, exportable = false)
+
+    @JvmField
+    val V2RAY_SERVERS = StringItem("v2ray_servers", "[]", exportable = false)
+
+    @JvmField
+    val V2RAY_ACTIVE = StringItem("v2ray_active_id", "", exportable = false)
+
+    @JvmField
+    val V2RAY_PORT = IntItem("v2ray_port", 0, exportable = false)
+
+    @JvmField
     val LEAK_GUARD = BoolItem("leak_guard", false)
 
     @JvmField

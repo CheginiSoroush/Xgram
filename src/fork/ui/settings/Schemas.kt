@@ -12,6 +12,7 @@ import com.xgram.ui.settings.fonts.FontsSettingsActivity
 import com.xgram.helpers.LocalPremiumHelper
 import com.xgram.helpers.ProxyVpnHelper
 import com.xgram.helpers.proxy.CensorshipHelper
+import com.xgram.helpers.proxy.V2RayHelper
 import com.xgram.helpers.proxy.ProxyRotationHelper
 import com.xgram.helpers.push.UnifiedPushHelper
 import com.xgram.helpers.UrlCleanerHelper
@@ -1241,6 +1242,11 @@ object Schemas {
                 XgConfig.ANTICENSOR_WS_TUNNEL, R.string.XgWsTunnel, R.string.XgWsTunnelInfo,
                 onChange = { _, on -> CensorshipHelper.setTunnelEnabled(on) },
             )
+            toggle(
+                XgConfig.V2RAY_ENABLED, R.string.XgV2Ray, R.string.XgV2RayInfo,
+                onChange = { _, on -> V2RayHelper.setEnabled(on) },
+            )
+            link(R.string.XgV2RayServers, R.drawable.xgram_proxy_vpn, slug = "v2ray-servers") { V2RayServersScreen() }
             toggle(
                 XgConfig.LEAK_GUARD, R.string.XgLeakGuard, R.string.XgLeakGuardInfo,
                 onChange = { _, on -> CensorshipHelper.setLeakGuardEnabled(on) },
