@@ -151,6 +151,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 - **unifiedpush** notifications without google play
 - **background service** — optional always-on connection for on-time notifications, at a battery cost
+- **silence non-contacts** — notifications from people outside your contacts come without sound or vibration; bots, service chats and login codes keep their sound - *inspired by HushTelegram*
 - **notification fixes** — topic settings stay scoped to their topic, in-app vibration switch takes effect, next and previous for voice messages in the media session
 - **calls** — rotate the call screen, keep the screen on by ignoring the proximity sensor
 - **audio** — fix playback stuck on pause (miui and some dsps), no preloading or auto-play of the next track or voice message, remembered playback position for short videos and audio

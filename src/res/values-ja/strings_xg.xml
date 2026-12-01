@@ -2182,6 +2182,8 @@
     <string name="XgSideButtonAction">共有ボタンの動作</string>
     <string name="XgSideButtonActionInfo">チャンネルの投稿や転送メッセージの横にある丸いボタンの動作です。</string>
     <string name="XgSideMenu">サイドメニュー</string>
+    <string name="XgSilenceNonContacts">連絡先以外をサイレント</string>
+    <string name="XgSilenceNonContactsInfo">連絡先にいない人からの通知は音と振動なしで届きます。ボット、サービスチャット、ログインコードは通常どおり音が鳴ります。</string>
     <string name="XgSilentBroadcast">サイレント配信</string>
     <string name="XgSimpleAttachPopupAnimation">シンプルな添付ポップアップアニメーション</string>
     <string name="XgSkipLinkConfirm">リンクを開く前に確認しない</string>

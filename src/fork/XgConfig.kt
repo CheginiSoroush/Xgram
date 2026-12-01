@@ -2037,6 +2037,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     @JvmField
     val FOREGROUND_PUSH_SERVICE = BoolItem("foreground_push_service", false)
 
+    // xgram: soundless notifications for senders outside the contact list
+    @JvmField
+    val SILENCE_NON_CONTACTS = BoolItem("silence_non_contacts", false)
+
     @JvmField
     val DEVICE_SPOOF = BoolItem("device_spoof", false)
 

@@ -719,3 +719,4 @@ xgram/cast-button-crash.patch
 xgram/attach-menu-hide.patch
 xgram/ios-message-menu-gestures.patch
 xgram/ios-profile.patch
+xgram/silence-non-contacts.patch

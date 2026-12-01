@@ -2184,6 +2184,8 @@
     <string name="XgSideButtonAction">عملکرد دکمه اشتراک‌گذاری</string>
     <string name="XgSideButtonActionInfo">کاری که دکمه گرد کنار پست‌های کانال و پیام‌های فوروارد‌شده انجام می‌دهد.</string>
     <string name="XgSideMenu">منوی کناری</string>
+    <string name="XgSilenceNonContacts">بی‌صدا کردن غیرمخاطبین</string>
+    <string name="XgSilenceNonContactsInfo">اعلان افراد خارج از فهرست مخاطبین بدون صدا و لرزش می‌آید. بات‌ها، چت‌های سرویس و کدهای ورود صدای خود را دارند.</string>
     <string name="XgSilentBroadcast">ارسال بی‌صدا</string>
     <string name="XgSimpleAttachPopupAnimation">انیمیشن ساده پنجره پیوست</string>
     <string name="XgSkipLinkConfirm">باز کردن پیوندها بدون تأیید</string>

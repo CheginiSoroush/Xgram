@@ -2182,6 +2182,8 @@
     <string name="XgSideButtonAction">分享按钮操作</string>
     <string name="XgSideButtonActionInfo">频道帖子和转发消息旁圆形按钮的作用。</string>
     <string name="XgSideMenu">侧边菜单</string>
+    <string name="XgSilenceNonContacts">非联系人静音</string>
+    <string name="XgSilenceNonContactsInfo">不在联系人列表中的人发来的通知不带声音和振动。机器人、服务聊天和登录验证码保持原有声音。</string>
     <string name="XgSilentBroadcast">静音发送</string>
     <string name="XgSimpleAttachPopupAnimation">简化附件弹出动画</string>
     <string name="XgSkipLinkConfirm">打开链接时不再确认</string>

@@ -2196,6 +2196,8 @@
     <string name="XgSideButtonAction">إجراء زر المشاركة</string>
     <string name="XgSideButtonActionInfo">ما يفعله الزر الدائري بجوار منشورات القنوات والرسائل المُعاد توجيهها.</string>
     <string name="XgSideMenu">القائمة الجانبية</string>
+    <string name="XgSilenceNonContacts">كتم غير جهات الاتصال</string>
+    <string name="XgSilenceNonContactsInfo">تصل إشعارات الأشخاص خارج قائمة جهات الاتصال بدون صوت أو اهتزاز. تحتفظ البوتات والدردشات الخدمية ورموز الدخول بصوتها.</string>
     <string name="XgSilentBroadcast">إرسال صامت</string>
     <string name="XgSimpleAttachPopupAnimation">حركة بسيطة لنافذة المرفقات</string>
     <string name="XgSkipLinkConfirm">عدم تأكيد فتح الروابط</string>

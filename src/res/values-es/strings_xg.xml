@@ -2206,6 +2206,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgSideButtonAction">Acción del botón compartir</string>
     <string name="XgSideButtonActionInfo">Qué hace el botón redondo junto a las publicaciones de canales y los mensajes reenviados.</string>
     <string name="XgSideMenu">Menú lateral</string>
+    <string name="XgSilenceNonContacts">Silenciar no contactos</string>
+    <string name="XgSilenceNonContactsInfo">Las notificaciones de personas fuera de tu lista de contactos llegan sin sonido ni vibración. Los bots, chats de servicio y códigos de inicio de sesión conservan su sonido.</string>
     <string name="XgSilentBroadcast">Envío silencioso</string>
     <string name="XgSimpleAttachPopupAnimation">Animación simple del menú de adjuntos</string>
     <string name="XgSkipLinkConfirm">No confirmar la apertura de enlaces</string>

@@ -2188,6 +2188,8 @@
     <string name="XgSideButtonAction">Share button action</string>
     <string name="XgSideButtonActionInfo">What the round button next to channel posts and forwarded messages does.</string>
     <string name="XgSideMenu">Side menu</string>
+    <string name="XgSilenceNonContacts">Silence non-contacts</string>
+    <string name="XgSilenceNonContactsInfo">People not in your contact list notify without sound or vibration. Bots, service chats and login codes keep their sound.</string>
     <string name="XgSilentBroadcast">Silent broadcast</string>
     <string name="XgSimpleAttachPopupAnimation">Simple attach popup animation</string>
     <string name="XgSkipLinkConfirm">Don\'t confirm opening links</string>

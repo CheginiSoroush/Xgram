@@ -2185,6 +2185,8 @@
     <string name="XgSideButtonAction">Paylaş düğmesi eylemi</string>
     <string name="XgSideButtonActionInfo">Kanal gönderilerinin ve iletilen mesajların yanındaki yuvarlak düğmenin ne yaptığı.</string>
     <string name="XgSideMenu">Yan menü</string>
+    <string name="XgSilenceNonContacts">Kişi olmayanları sessize al</string>
+    <string name="XgSilenceNonContactsInfo">Kişi listenizde olmayan insanların bildirimleri ses ve titreşim olmadan gelir. Botlar, servis sohbetleri ve giriş kodları sesini korur.</string>
     <string name="XgSilentBroadcast">Sessiz yayın</string>
     <string name="XgSimpleAttachPopupAnimation">Basit ek paneli animasyonu</string>
     <string name="XgSkipLinkConfirm">Bağlantıları açarken onay isteme</string>

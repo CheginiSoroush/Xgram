@@ -2207,6 +2207,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgSideButtonAction">Azione del pulsante condividi</string>
     <string name="XgSideButtonActionInfo">Cosa fa il pulsante rotondo accanto ai post dei canali e ai messaggi inoltrati.</string>
     <string name="XgSideMenu">Menu laterale</string>
+    <string name="XgSilenceNonContacts">Silenzia non contatti</string>
+    <string name="XgSilenceNonContactsInfo">Le notifiche di persone fuori dalla rubrica arrivano senza suono né vibrazione. Bot, chat di servizio e codici di accesso conservano il suono.</string>
     <string name="XgSilentBroadcast">Invio silenzioso</string>
     <string name="XgSimpleAttachPopupAnimation">Animazione semplice del popup degli allegati</string>
     <string name="XgSkipLinkConfirm">Non chiedere conferma per aprire i link</string>

@@ -48,6 +48,20 @@ object NotificationsHelper {
             || ParanoiaHelper.isHidden(messageObject.currentAccount, messageObject.dialogId)
     }
 
+    // xgram: senders outside the contact list notify without sound, bots and service chats keep theirs
+    @JvmStatic
+    fun isNonContactSilence(messageObject: MessageObject): Boolean {
+        if (!XgConfig.SILENCE_NON_CONTACTS.value) return false
+        val owner = messageObject.messageOwner ?: return false
+        if (owner.out || owner.silent) return false
+        val dialogId = owner.dialog_id
+        if (dialogId <= 0 || messageObject.isReactionPush) return false
+        if (dialogId == 777000L) return false
+        val user = org.telegram.messenger.MessagesController.getInstance(messageObject.currentAccount).getUser(dialogId) ?: return false
+        if (user.bot || user.self || user.contact) return false
+        return true
+    }
+
     /** drops a message already shown, like a push the full message or an edit now hides */
     @JvmStatic
     fun removeFromNotifications(messageObject: MessageObject) {

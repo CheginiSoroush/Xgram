@@ -2190,6 +2190,8 @@
     <string name="XgSideButtonAction">Действие кнопки «поделиться»</string>
     <string name="XgSideButtonActionInfo">Что делает круглая кнопка рядом с постами каналов и пересланными сообщениями.</string>
     <string name="XgSideMenu">Боковое меню</string>
+    <string name="XgSilenceNonContacts">Без звука для не-контактов</string>
+    <string name="XgSilenceNonContactsInfo">Уведомления от людей вне списка контактов приходят без звука и вибрации. Боты, служебные чаты и коды входа сохраняют звук.</string>
     <string name="XgSilentBroadcast">Тихая рассылка</string>
     <string name="XgSimpleAttachPopupAnimation">Простая анимация панели вложений</string>
     <string name="XgSkipLinkConfirm">Не подтверждать открытие ссылок</string>
