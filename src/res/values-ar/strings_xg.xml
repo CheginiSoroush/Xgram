@@ -2317,6 +2317,12 @@
     <string name="XgTextClassifierModeNative">الأصلي</string>
     <string name="XgTextClassifierModeOff">إيقاف</string>
     <string name="XgTextClassifierModeOffInfo">تعطيل مصنّف النص يحسّن استجابة تحديد النص</string>
+    <string name="XgTextDirection">أدوات اتجاه النص</string>
+    <string name="XgTextDirectionControl">رمز تحكم</string>
+    <string name="XgTextDirectionFailed">تعذّر تغيير النص.</string>
+    <string name="XgTextDirectionInfo">يضيف من اليمين إلى اليسار ومن اليسار إلى اليمين ورمز تحكم إلى قائمة نص صندوق الرسالة، لتحدد اتجاه قراءة السطر أو تضيف علامة يونيكود غير مرئية.</string>
+    <string name="XgTextDirectionLtr">من اليسار إلى اليمين</string>
+    <string name="XgTextDirectionRtl">من اليمين إلى اليسار</string>
     <string name="XgTextSpoilerMode">نمط إخفاء النص</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

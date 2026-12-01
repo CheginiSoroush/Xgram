@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 65,
-    "pending": 5,
+    "patch": 66,
+    "pending": 4,
     "native": 6,
     "skip": 5
   },
@@ -441,8 +441,8 @@
     {
       "name": "Text direction",
       "category": "Writing",
-      "status": "pending",
-      "note": "force rtl/ltr per chat"
+      "status": "patch",
+      "note": "XgConfig.TEXT_DIRECTION + TextDirectionHelper in the EditTextCaption text menu (xgram__text-direction)"
     },
     {
       "name": "Translate with an outside service",

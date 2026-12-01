@@ -2303,6 +2303,12 @@
     <string name="XgTextClassifierModeNative">ネイティブ</string>
     <string name="XgTextClassifierModeOff">オフ</string>
     <string name="XgTextClassifierModeOffInfo">テキスト分類を無効にするとテキスト選択の応答性が向上します</string>
+    <string name="XgTextDirection">テキスト方向ツール</string>
+    <string name="XgTextDirectionControl">制御文字</string>
+    <string name="XgTextDirectionFailed">テキストを変更できませんでした。</string>
+    <string name="XgTextDirectionInfo">メッセージボックスのテキストメニューに「右から左」「左から右」「制御文字」を追加し、行の読む方向を設定したり不可視のUnicode文字を挿入したりできます。</string>
+    <string name="XgTextDirectionLtr">左から右</string>
+    <string name="XgTextDirectionRtl">右から左</string>
     <string name="XgTextSpoilerMode">テキストスポイラーのスタイル</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

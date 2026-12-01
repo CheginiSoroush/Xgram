@@ -2311,6 +2311,12 @@
     <string name="XgTextClassifierModeNative">Системный</string>
     <string name="XgTextClassifierModeOff">Выкл.</string>
     <string name="XgTextClassifierModeOffInfo">Отключение классификатора улучшает отзывчивость выделения текста</string>
+    <string name="XgTextDirection">Направление текста</string>
+    <string name="XgTextDirectionControl">Управляющий символ</string>
+    <string name="XgTextDirectionFailed">Не удалось изменить текст.</string>
+    <string name="XgTextDirectionInfo">Добавляет «Справа налево», «Слева направо» и «Управляющий символ» в текстовое меню поля сообщения, чтобы задать направление строки или вставить невидимый символ Unicode.</string>
+    <string name="XgTextDirectionLtr">Слева направо</string>
+    <string name="XgTextDirectionRtl">Справа налево</string>
     <string name="XgTextSpoilerMode">Стиль текстового спойлера</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

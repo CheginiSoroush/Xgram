@@ -143,6 +143,7 @@ object Schemas {
             toggle(XgConfig.DISABLE_LINK_PREVIEWS, R.string.XgDisableLinkPreviews, R.string.XgDisableLinkPreviewsInfo)
             toggle(XgConfig.NORMAL_PASTE, R.string.XgNormalPaste, R.string.XgNormalPasteInfo)
             toggle(XgConfig.MENTION_BY_ID, R.string.XgMentionById, R.string.XgMentionByIdInfo)
+            toggle(XgConfig.TEXT_DIRECTION, R.string.XgTextDirection, R.string.XgTextDirectionInfo)
         }
         section(R.string.XgMenus) {
             link(R.string.XgChatMenuOrder, R.drawable.xgram_options_menu, slug = "chat-menu-order") { ChatMenuOrderActivity() }

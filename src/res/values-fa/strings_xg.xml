@@ -2305,6 +2305,12 @@
     <string name="XgTextClassifierModeNative">بومی</string>
     <string name="XgTextClassifierModeOff">خاموش</string>
     <string name="XgTextClassifierModeOffInfo">غیرفعال کردن طبقه‌بند متن، پاسخگویی انتخاب متن را بهتر می‌کند</string>
+    <string name="XgTextDirection">ابزار جهت متن</string>
+    <string name="XgTextDirectionControl">نویسهٔ کنترلی</string>
+    <string name="XgTextDirectionFailed">تغییر متن ممکن نشد.</string>
+    <string name="XgTextDirectionInfo">«راست به چپ»، «چپ به راست» و «نویسهٔ کنترلی» را به منوی متن کادر پیام اضافه می‌کند، تا جهت خواندن هر خط را تعیین کن یا یک نشانهٔ نامرئی یونیکود اضافه کنی.</string>
+    <string name="XgTextDirectionLtr">چپ به راست</string>
+    <string name="XgTextDirectionRtl">راست به چپ</string>
     <string name="XgTextSpoilerMode">سبک اسپویلر متن</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

@@ -2309,6 +2309,12 @@
     <string name="XgTextClassifierModeNative">Native</string>
     <string name="XgTextClassifierModeOff">Off</string>
     <string name="XgTextClassifierModeOffInfo">Disabling text classifier improves text selection responsiveness</string>
+    <string name="XgTextDirection">Text direction items</string>
+    <string name="XgTextDirectionControl">Control character</string>
+    <string name="XgTextDirectionFailed">Couldn't change the text.</string>
+    <string name="XgTextDirectionInfo">Adds Right to left, Left to right and Control character to the text menu of the message box, so you can set which way a line reads or add an invisible Unicode mark.</string>
+    <string name="XgTextDirectionLtr">Left to right</string>
+    <string name="XgTextDirectionRtl">Right to left</string>
     <string name="XgTextSpoilerMode">Text spoiler style</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

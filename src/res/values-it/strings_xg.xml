@@ -2328,6 +2328,12 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgTextClassifierModeNative">Nativo</string>
     <string name="XgTextClassifierModeOff">Disattivato</string>
     <string name="XgTextClassifierModeOffInfo">Disattivare il classificatore di testo migliora la reattività della selezione del testo</string>
+    <string name="XgTextDirection">Strumenti di direzione del testo</string>
+    <string name="XgTextDirectionControl">Carattere di controllo</string>
+    <string name="XgTextDirectionFailed">Impossibile modificare il testo.</string>
+    <string name="XgTextDirectionInfo">Aggiunge Da destra a sinistra, Da sinistra a destra e Carattere di controllo al menu di testo della casella messaggio, per impostare il senso di lettura di una riga o aggiungere un segno Unicode invisibile.</string>
+    <string name="XgTextDirectionLtr">Da sinistra a destra</string>
+    <string name="XgTextDirectionRtl">Da destra a sinistra</string>
     <string name="XgTextSpoilerMode">Stile spoiler del testo</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

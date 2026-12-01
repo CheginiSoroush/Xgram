@@ -2303,6 +2303,12 @@
     <string name="XgTextClassifierModeNative">原生</string>
     <string name="XgTextClassifierModeOff">关闭</string>
     <string name="XgTextClassifierModeOffInfo">禁用文本分类器可提升文本选择响应速度</string>
+    <string name="XgTextDirection">文本方向工具</string>
+    <string name="XgTextDirectionControl">控制字符</string>
+    <string name="XgTextDirectionFailed">无法更改文本。</string>
+    <string name="XgTextDirectionInfo">在消息框的文本菜单中添加“从右到左”“从左到右”和“控制字符”，以便设置行的阅读方向或插入不可见的 Unicode 标记。</string>
+    <string name="XgTextDirectionLtr">从左到右</string>
+    <string name="XgTextDirectionRtl">从右到左</string>
     <string name="XgTextSpoilerMode">文本剧透样式</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>

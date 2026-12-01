@@ -2306,6 +2306,12 @@
     <string name="XgTextClassifierModeNative">Orijinal</string>
     <string name="XgTextClassifierModeOff">Kapalı</string>
     <string name="XgTextClassifierModeOffInfo">Metin sınıflandırıcıyı kapatmak metin seçme tepkiselliğini artırır</string>
+    <string name="XgTextDirection">Metin yönü araçları</string>
+    <string name="XgTextDirectionControl">Kontrol karakteri</string>
+    <string name="XgTextDirectionFailed">Metin değiştirilemedi.</string>
+    <string name="XgTextDirectionInfo">Mesaj kutusunun metin menüsüne Sağdan sola, Soldan sağa ve Kontrol karakteri ekler; bir satırın okunuş yönünü ayarlayabilir veya görünmez bir Unicode işareti ekleyebilirsiniz.</string>
+    <string name="XgTextDirectionLtr">Soldan sağa</string>
+    <string name="XgTextDirectionRtl">Sağdan sola</string>
     <string name="XgTextSpoilerMode">Metin sürpriz (spoiler) stili</string>
     <string name="XgTextSpoilerModeDefault">Telegram</string>
     <string name="XgTextSpoilerModeEpstein">Epstein</string>
