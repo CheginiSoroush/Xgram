@@ -351,6 +351,8 @@ object Schemas {
         }
         section(R.string.XgForwardAndReplies) {
             toggle(XgConfig.CHAT_REMEMBER_ALL_REPLIES, R.string.XgChatRememberAllReplies)
+            toggle(XgConfig.AUTO_FORWARD, R.string.XgAutoForward, R.string.XgAutoForwardInfo)
+            link(R.string.XgAutoForwardRules, R.drawable.xgram_forward, slug = "auto-forward-rules") { AutoForwardRulesActivity() }
         }
         section(R.string.XgDoubleTapActions, R.string.XgDoubleTapInfo) {
             custom(

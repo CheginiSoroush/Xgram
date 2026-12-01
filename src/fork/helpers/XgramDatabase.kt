@@ -5,7 +5,7 @@ import org.telegram.messenger.MessagesStorage
 
 // xgram: bump VERSION after any change; new columns go last, nullable or with a constant default; a changed index takes a new name and the old one goes to REMOVED_INDEXES
 object XgramDatabase {
-    private const val VERSION = "32"
+    private const val VERSION = "33"
 
     private val TABLES = mapOf(
         "xg_kv" to listOf("key TEXT PRIMARY KEY", "value TEXT"),
@@ -50,6 +50,10 @@ object XgramDatabase {
         ),
         "xg_presence_watch" to listOf("user_id INTEGER PRIMARY KEY"),
         "xg_presence_logs" to listOf("user_id INTEGER NOT NULL", "status_type TEXT NOT NULL", "timestamp INTEGER NOT NULL"),
+        "xg_auto_forward_rules" to listOf(
+            "id INTEGER PRIMARY KEY AUTOINCREMENT", "source_dialog INTEGER NOT NULL", "target_dialog INTEGER NOT NULL",
+            "media_only INTEGER NOT NULL DEFAULT 0", "enabled INTEGER NOT NULL DEFAULT 1",
+        ),
     )
 
     private val INDEXES = listOf(

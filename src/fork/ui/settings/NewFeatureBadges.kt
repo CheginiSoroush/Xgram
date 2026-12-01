@@ -12,6 +12,7 @@ object NewFeatureBadges {
         "ios-profile-open",
         "ios-message-menu-trigger",
         "ios-message-menu-swipe",
+        "auto-forward-rules",
     )
 
     val active: Boolean get() = SLUGS.isNotEmpty()

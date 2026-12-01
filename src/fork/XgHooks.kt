@@ -144,6 +144,7 @@ object XgHooks {
         com.xgram.helpers.dialogs.FolderMembershipHelper.load(account)
         com.xgram.helpers.dialogs.RecentChatsHelper.load(account)
         com.xgram.helpers.chat.BookmarksHelper.load(account)
+        com.xgram.helpers.chat.AutoForwardHelper.load(account)
         com.xgram.helpers.security.PresenceHelper.load(account)
         com.xgram.helpers.security.GhostHelper.syncPresence(account)
         com.xgram.helpers.badges.BadgeRegistry.init(account)
@@ -160,7 +161,10 @@ object XgHooks {
     }
 
     fun onNewMessage(message: MessageObject, account: Int) {
-        if (message.messageOwner != null) UpdateHelper.onNewMessage(message.messageOwner)
+        if (message.messageOwner != null) {
+            UpdateHelper.onNewMessage(message.messageOwner)
+            com.xgram.helpers.chat.AutoForwardHelper.onNewMessage(account, message)
+        }
         com.xgram.helpers.dialogs.HiddenDialogsHelper.unhide(account, message.dialogId)
     }
 

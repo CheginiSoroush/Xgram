@@ -1555,6 +1555,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val FORWARD_HEADER_MODE = ForwardHeaderModeItem()
 
     @JvmField
+    val AUTO_FORWARD = BoolItem("auto_forward", false)
+
+    @JvmField
     val COMPACT_EDITED = BoolItem("compact_edited", false)
 
     class EditedMessageDateModeItem : IntItem("edited_message_date_mode", TELEGRAM) {

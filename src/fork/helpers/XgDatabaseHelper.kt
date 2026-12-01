@@ -284,4 +284,44 @@ object XgDatabaseHelper {
     fun writeKv(db: SQLiteDatabase, key: String, value: String) {
         db.exec("INSERT OR REPLACE INTO xg_kv(key, value) VALUES(?, ?)", key, value)
     }
+
+    class AutoForwardRule(
+        val id: Long,
+        val sourceDialog: Long,
+        val targetDialog: Long,
+        @JvmField var mediaOnly: Boolean,
+        @JvmField var enabled: Boolean,
+    )
+
+    fun loadAutoForwardRules(db: SQLiteDatabase): List<AutoForwardRule> {
+        val list = ArrayList<AutoForwardRule>()
+        val cursor = db.queryFinalized("SELECT id, source_dialog, target_dialog, media_only, enabled FROM xg_auto_forward_rules ORDER BY id")
+        try {
+            while (cursor.next()) {
+                list.add(AutoForwardRule(cursor.longValue(0), cursor.longValue(1), cursor.longValue(2), cursor.intValue(3) != 0, cursor.intValue(4) != 0))
+            }
+        } finally {
+            cursor.dispose()
+        }
+        return list
+    }
+
+    fun addAutoForwardRule(db: SQLiteDatabase, sourceDialog: Long, targetDialog: Long): Long {
+        db.exec("INSERT INTO xg_auto_forward_rules(source_dialog, target_dialog, media_only, enabled) VALUES(?, ?, 0, 1)", sourceDialog, targetDialog)
+        val cursor = db.queryFinalized("SELECT last_insert_rowid()")
+        return try {
+            cursor.next()
+            cursor.longValue(0)
+        } finally {
+            cursor.dispose()
+        }
+    }
+
+    fun updateAutoForwardRule(db: SQLiteDatabase, id: Long, mediaOnly: Boolean, enabled: Boolean) {
+        db.exec("UPDATE xg_auto_forward_rules SET media_only = ?, enabled = ? WHERE id = ?", if (mediaOnly) 1 else 0, if (enabled) 1 else 0, id)
+    }
+
+    fun removeAutoForwardRule(db: SQLiteDatabase, id: Long) {
+        db.exec("DELETE FROM xg_auto_forward_rules WHERE id = ?", id)
+    }
 }
