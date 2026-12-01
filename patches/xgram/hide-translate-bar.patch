@@ -1,23 +1,22 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 10:36:28 +0000
-Subject: keep the proxy row in the chat list menu behind a toggle
+Date: Tue, 1 Dec 2026 11:12:41 +0000
+Subject: hide the translate bar behind a toggle
 
 ---
- .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             final String proxyAddress = preferences.getString("proxy_ip", "");
-             final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
-             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
--                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
-+                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -31173,7 +31173,7 @@ public class ChatActivity extends BaseFragment implements
+         }
  
-             if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
-                 io.addGap();
+         boolean showRestartTopic = !isInPreviewMode() && forumTopic != null && forumTopic.closed && !forumTopic.hidden && ChatObject.canManageTopic(currentAccount, currentChat, forumTopic);
+-        boolean showTranslate = !getMessagesController().getTranslateController().isTranslateDialogHidden(getDialogId()) && (getMessagesController().getTranslateController().isDialogTranslatable(getDialogId()) || getMessagesController().getTranslateController().isTranslatingDialog(getDialogId())) || DEBUG_TOP_PANELS;
++        boolean showTranslate = !com.xgram.XgConfig.HIDE_TRANSLATE_BAR.getValue() && !getMessagesController().getTranslateController().isTranslateDialogHidden(getDialogId()) && (getMessagesController().getTranslateController().isDialogTranslatable(getDialogId()) || getMessagesController().getTranslateController().isTranslatingDialog(getDialogId())) || DEBUG_TOP_PANELS;
+         boolean showAddProfilePicture = UserObject.isBot(currentUser) && currentUser.bot_can_edit && currentUser.photo == null;
+         boolean showBizBot = !com.xgram.XgConfig.HIDE_BUSINESS_BOT_BANNER.getValue() && currentEncryptedChat == null && preferences.getLong("dialog_botid" + did, 0) != 0 || DEBUG_TOP_PANELS;
+         boolean showBotAd = currentUser != null && currentUser.bot && messages.size() >= 2 && botSponsoredMessage != null;

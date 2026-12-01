@@ -1,23 +1,23 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 10:36:28 +0000
-Subject: keep the proxy row in the chat list menu behind a toggle
+Date: Tue, 1 Dec 2026 11:09:32 +0000
+Subject: disable chat swipe actions behind a toggle
 
 ---
- .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             final String proxyAddress = preferences.getString("proxy_ip", "");
-             final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
-             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
--                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
-+                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
- 
-             if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
-                 io.addGap();
+@@ -2550,6 +2550,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             if (folderId == 1 && !actionBar.isActionModeShowed(null) && com.xgram.XgConfig.DISABLE_SWIPE_TO_UNARCHIVE.getValue()) {
+                 return 0;
+             }
++            if (!actionBar.isActionModeShowed(null) && com.xgram.XgConfig.DISABLE_CHAT_SWIPE.getValue()) {
++                return 0;
++            }
+             if (swipingFolder && swipeFolderBack) {
+                 if (viewHolder.itemView instanceof DialogCell) {
+                     ((DialogCell) viewHolder.itemView).swipeCanceled = true;

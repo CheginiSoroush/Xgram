@@ -1,23 +1,43 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 10:36:28 +0000
-Subject: keep the proxy row in the chat list menu behind a toggle
+Date: Tue, 1 Dec 2026 11:08:08 +0000
+Subject: drop mention notifications from muted chats behind a toggle
 
 ---
- .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../org/telegram/messenger/NotificationsController.java  | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             final String proxyAddress = preferences.getString("proxy_ip", "");
-             final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
-             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
--                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
-+                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
- 
-             if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
-                 io.addGap();
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -1349,6 +1349,9 @@ public class NotificationsController extends BaseController implements Notificat
+                     continue;
+                 }
+                 if (messageObject.messageOwner.mentioned) {
++                    if (com.xgram.XgConfig.IGNORE_MUTED_MENTIONS.getValue() && getMessagesController().isDialogMuted(originalDialogId, topicId)) {
++                        continue;
++                    }
+                     if (!allowPinned && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionPinMessage) {
+                         if (BuildVars.LOGS_ENABLED) {
+                             FileLog.d("skipped message because message is mention of pinned");
+@@ -1713,6 +1716,9 @@ public class NotificationsController extends BaseController implements Notificat
+                     long dialog_id = messageObject.getDialogId();
+                     long original_dialog_id = dialog_id;
+                     long topicId = MessageObject.getTopicId(currentAccount, messageObject.messageOwner, getMessagesController().isForum(messageObject));
++                    if (messageObject.messageOwner.mentioned && com.xgram.XgConfig.IGNORE_MUTED_MENTIONS.getValue() && getMessagesController().isDialogMuted(original_dialog_id, topicId)) {
++                        continue;
++                    }
+                     if (messageObject.messageOwner.mentioned) {
+                         dialog_id = messageObject.getFromChatId();
+                     }
+@@ -1788,6 +1794,9 @@ public class NotificationsController extends BaseController implements Notificat
+                     long originalDialogId = dialogId;
+                     long topicId = MessageObject.getTopicId(currentAccount, messageObject.messageOwner, getMessagesController().isForum(messageObject));
+                     long randomId = messageObject.messageOwner.random_id;
++                    if (messageObject.messageOwner.mentioned && com.xgram.XgConfig.IGNORE_MUTED_MENTIONS.getValue() && getMessagesController().isDialogMuted(originalDialogId, topicId)) {
++                        continue;
++                    }
+                     if (messageObject.messageOwner.mentioned) {
+                         dialogId = messageObject.getFromChatId();
+                     }

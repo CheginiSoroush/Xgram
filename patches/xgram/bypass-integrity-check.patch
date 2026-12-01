@@ -1,23 +1,38 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 10:36:28 +0000
-Subject: keep the proxy row in the chat list menu behind a toggle
+Date: Tue, 1 Dec 2026 11:05:36 +0000
+Subject: make the emulator detectors report a real phone behind a toggle
 
 ---
- .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../src/main/java/org/telegram/messenger/EmuDetector.java      | 3 +++
+ .../java/org/telegram/messenger/EmuInputDevicesDetector.java   | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/EmuDetector.java b/TMessagesProj/src/main/java/org/telegram/messenger/EmuDetector.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             final String proxyAddress = preferences.getString("proxy_ip", "");
-             final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
-             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
--                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
-+                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/EmuDetector.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/EmuDetector.java
+@@ -177,6 +177,9 @@ public class EmuDetector {
+     }
  
-             if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
-                 io.addGap();
+     public boolean detect() {
++        if (com.xgram.XgConfig.BYPASS_INTEGRITY_CHECK.getValue()) {
++            return false;
++        }
+         if (detected) {
+             return detectResult;
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/EmuInputDevicesDetector.java b/TMessagesProj/src/main/java/org/telegram/messenger/EmuInputDevicesDetector.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/EmuInputDevicesDetector.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/EmuInputDevicesDetector.java
+@@ -20,6 +20,9 @@ public final class EmuInputDevicesDetector {
+     }
+ 
+     public static boolean detect() {
++        if (com.xgram.XgConfig.BYPASS_INTEGRITY_CHECK.getValue()) {
++            return false;
++        }
+         final List<String> deviceNames = getInputDevicesNames();
+ 
+         if (deviceNames != null) {

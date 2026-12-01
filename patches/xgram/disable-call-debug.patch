@@ -1,23 +1,34 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 10:36:28 +0000
-Subject: keep the proxy row in the chat list menu behind a toggle
+Date: Tue, 1 Dec 2026 11:07:16 +0000
+Subject: keep call debug reports and log uploads on this phone
 
 ---
- .../src/main/java/org/telegram/ui/DialogsActivity.java         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../java/org/telegram/messenger/voip/VoIPDebugToSend.java  | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             final String proxyAddress = preferences.getString("proxy_ip", "");
-             final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
-             final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
--                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
-+                    || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty()
-+                    || com.xgram.XgConfig.PROXY_MENU_ROW.value;
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java
+@@ -34,6 +34,9 @@ public class VoIPDebugToSend {
+     private final HashMap<Long, Data> pending = new HashMap<>();
  
-             if (proxyVisible && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.PROXY)) {
-                 io.addGap();
+     public void push(long callId, long access_hash, Instance.FinalState state, String logPath) {
++        if (com.xgram.XgConfig.DISABLE_CALL_DEBUG_UPLOAD.getValue()) {
++            return;
++        }
+         if (TextUtils.isEmpty(state.debugLog)) {
+             try {
+                 state.debugLog = getStringFromFile(VoIPHelper.getLogFilePath("" + callId, true));
+@@ -50,6 +53,10 @@ public class VoIPDebugToSend {
+     }
+ 
+     public void done(long callId, boolean need_debug) {
++        if (com.xgram.XgConfig.DISABLE_CALL_DEBUG_UPLOAD.getValue()) {
++            pending.remove(callId);
++            return;
++        }
+         final Data data = pending.remove(callId);
+         if (data == null || !need_debug) return;
+ 

@@ -1,36 +1,32 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 11:17:30 +0000
-Subject: add text direction items to the message text menu
+Date: Tue, 1 Dec 2026 11:19:03 +0000
+Subject: let stickers render at a chosen size, keeping animated emoji and dice
+ stock
 
 ---
- .../java/org/telegram/ui/Components/EditTextCaption.java | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../main/java/org/telegram/messenger/MessageObject.java   | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
-@@ -859,7 +859,11 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
-             public boolean onCreateActionMode(ActionMode mode, Menu menu) {
-                 copyPasteShowed = true;
-                 onContextMenuOpen();
--                return callback.onCreateActionMode(mode, menu);
-+                boolean created = callback.onCreateActionMode(mode, menu);
-+                if (created) {
-+                    com.xgram.helpers.text.TextDirectionHelper.addToMenu(EditTextCaption.this, mode);
-+                }
-+                return created;
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -11405,12 +11405,14 @@ public class MessageObject {
+         } else if (type == TYPE_EMOJIS) {
+             return (fast ? textHeightCached() : textHeight()) + dp(30);
+         } else if (type == TYPE_STICKER || type == TYPE_ANIMATED_STICKER) {
+-            float maxHeight = AndroidUtilities.displaySize.y * 0.4f;
++            boolean xgKeepSize = isAnimatedEmoji() || messageOwner.media instanceof TLRPC.TL_messageMediaDice;
++            float xgScale = xgKeepSize ? 1f : com.xgram.XgConfig.STICKER_SIZE_SCALE.getValue() / 100f;
++            float maxHeight = AndroidUtilities.displaySize.y * 0.4f * xgScale;
+             float maxWidth;
+             if (AndroidUtilities.isTablet()) {
+-                maxWidth = AndroidUtilities.getMinTabletSide() * 0.5f;
++                maxWidth = AndroidUtilities.getMinTabletSide() * 0.5f * xgScale;
+             } else {
+-                maxWidth = AndroidUtilities.displaySize.x * 0.5f;
++                maxWidth = AndroidUtilities.displaySize.x * 0.5f * xgScale;
              }
- 
-             @Override
-@@ -925,6 +929,9 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
-     }
- 
-     public boolean performMenuAction(int itemId) {
-+        if (com.xgram.helpers.text.TextDirectionHelper.handle(this, itemId)) {
-+            return true;
-+        }
-         if (itemId == R.id.menu_regular) {
-             makeSelectedRegular();
-             return true;
+             int photoHeight = 0;
+             int photoWidth = 0;

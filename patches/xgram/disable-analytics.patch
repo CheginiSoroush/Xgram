@@ -1,36 +1,76 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Dec 2026 11:17:30 +0000
-Subject: add text direction items to the message text menu
+Date: Tue, 1 Dec 2026 11:22:26 +0000
+Subject: stop read-metric, premium-promo and camera reporting behind a toggle
 
 ---
- .../java/org/telegram/ui/Components/EditTextCaption.java | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../main/java/org/telegram/messenger/ApplicationLoader.java   | 3 +++
+ .../ui/Components/chat/ChatActivityMessageMetricsView.java    | 4 ++++
+ .../src/main/java/org/telegram/ui/PremiumPreviewFragment.java | 4 ++++
+ 3 files changed, 11 insertions(+)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
-@@ -859,7 +859,11 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
-             public boolean onCreateActionMode(ActionMode mode, Menu menu) {
-                 copyPasteShowed = true;
-                 onContextMenuOpen();
--                return callback.onCreateActionMode(mode, menu);
-+                boolean created = callback.onCreateActionMode(mode, menu);
-+                if (created) {
-+                    com.xgram.helpers.text.TextDirectionHelper.addToMenu(EditTextCaption.this, mode);
-+                }
-+                return created;
-             }
- 
-             @Override
-@@ -925,6 +929,9 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+@@ -717,6 +717,9 @@ public class ApplicationLoader extends Application {
      }
  
-     public boolean performMenuAction(int itemId) {
-+        if (com.xgram.helpers.text.TextDirectionHelper.handle(this, itemId)) {
-+            return true;
+     public static void logDualCamera(boolean success, boolean vendor) {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) {
++            return;
 +        }
-         if (itemId == R.id.menu_regular) {
-             makeSelectedRegular();
-             return true;
+         applicationLoaderInstance.logDualCameraInternal(success, vendor);
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
+@@ -100,6 +100,10 @@ public class ChatActivityMessageMetricsView extends View implements ViewTreeObse
+     private Runnable pendingFlush;
+ 
+     private void flushImpl() {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) {
++            pendingMetrics.clear();
++            return;
++        }
+         if (pendingFlush != null) {
+             AndroidUtilities.cancelRunOnUIThread(pendingFlush);
+             pendingFlush = null;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
+@@ -2304,6 +2304,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
+     }
+ 
+     public static void sentShowScreenStat(String source) {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
+         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(UserConfig.selectedAccount);
+         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
+         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+@@ -2334,6 +2335,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
+     }
+ 
+     public static void sentPremiumButtonClick() {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
+         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
+         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         event.time = ConnectionsManager.getInstance(UserConfig.selectedAccount).getCurrentTime();
+@@ -2347,6 +2349,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
+     }
+ 
+     public static void sentPremiumBuyCanceled() {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
+         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
+         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         event.time = ConnectionsManager.getInstance(UserConfig.selectedAccount).getCurrentTime();
+@@ -2360,6 +2363,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
+     }
+ 
+     public static void sentShowFeaturePreview(int currentAccount, int type) {
++        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
+         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
+         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         event.time = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
