@@ -673,6 +673,8 @@
     <string name="XgDialogsSectionsMarginNone">Немає</string>
     <string name="XgDialogsSectionsSeparatePinned">Закріплені окремо</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Показувати закріплені чати й архів окремою карткою</string>
+    <string name="XgDisableAnalytics">Вимкнути аналітику</string>
+    <string name="XgDisableAnalyticsInfo">Забороняє Telegram повідомляти, як ви користуєтесь застосунком — наприклад, як довго читаєте пости каналів і що натискаєте на екранах Premium, — і не дає камері повідомляти виробника та модель телефона.</string>
     <string name="XgDisableBgParallax">Вимкнути паралакс фону</string>
     <string name="XgDisableBotDraftTop">Тримати чернетки ботів знизу</string>
     <string name="XgDisableBrowserSwipeCollapse">Вимкнути свайп вниз для згортання браузера</string>

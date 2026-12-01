@@ -673,6 +673,8 @@
     <string name="XgDialogsSectionsMarginNone">Yok</string>
     <string name="XgDialogsSectionsSeparatePinned">Sabitlenenler ayrı</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Sabitlenmiş sohbetleri ve arşivi ayrı bir kartta göster</string>
+    <string name="XgDisableAnalytics">Analitiği kapat</string>
+    <string name="XgDisableAnalyticsInfo">Telegram'ın kanal gönderilerini ne kadar okuduğunuzu ve Premium ekranlarında neye dokunduğunuzu bildirmesini engeller; kameranın telefonunuzun markasını ve modelini bildirmesini de önler.</string>
     <string name="XgDisableBgParallax">Arka plan paralaks efektini devre dışı bırak</string>
     <string name="XgDisableBotDraftTop">Bot taslaklarını en altta tut</string>
     <string name="XgDisableBrowserSwipeCollapse">Tarayıcıyı küçültmek için aşağı kaydırmayı devre dışı bırak</string>

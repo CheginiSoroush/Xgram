@@ -740,3 +740,4 @@ xgram/normal-paste.patch
 xgram/text-direction.patch
 xgram/sticker-size.patch
 xgram/my-messages.patch
+xgram/disable-analytics.patch

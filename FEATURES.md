@@ -53,6 +53,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **text direction tools** — right-to-left, left-to-right and desktop-style unicode control characters in the message text menu
 - **sticker size** — scale chat stickers from 50% to 200%; animated emoji and dice keep stock size
 - **my messages** — a group menu item that searches the group for everything you sent
+- **no analytics** — read-metrics, premium-promo and camera model reporting never leave the phone
 - **emulator checks bypass** — the emulator detectors report a real phone, so emulator-specific behavior never kicks in
 - **protected chats** — one switch: forward, copy, select text and save media from private channels and chats where telegram forbids it, including albums, with background bulk download
 - **protected content** — save any story or auto-save viewed ones, forward without the "Forwarded from" header, re-send saved view-once media

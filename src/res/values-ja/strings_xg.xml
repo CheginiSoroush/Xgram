@@ -673,6 +673,8 @@
     <string name="XgDialogsSectionsMarginNone">なし</string>
     <string name="XgDialogsSectionsSeparatePinned">ピン留めを分離</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">ピン留めしたチャットとアーカイブを別カードで表示</string>
+    <string name="XgDisableAnalytics">アナリティクスを無効化</string>
+    <string name="XgDisableAnalyticsInfo">チャンネル投稿をどれだけ読んだか、プレミアム画面で何をタップしたかなど、アプリの使用状況をTelegramが報告しないようにし、カメラが端末のメーカーやモデルを報告するのも止めます。</string>
     <string name="XgDisableBgParallax">背景パララックスを無効化</string>
     <string name="XgDisableBotDraftTop">ボットの下書きを下部に留める</string>
     <string name="XgDisableBrowserSwipeCollapse">下スワイプでのブラウザ最小化を無効化</string>

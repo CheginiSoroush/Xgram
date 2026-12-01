@@ -685,6 +685,8 @@ Sistema: %6$s
     <string name="XgDialogsSectionsMarginNone">Nessuno</string>
     <string name="XgDialogsSectionsSeparatePinned">Fissate separatamente</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Mostra le chat fissate e l\'archivio come scheda a sé</string>
+    <string name="XgDisableAnalytics">Disattiva analisi</string>
+    <string name="XgDisableAnalyticsInfo">Impedisce a Telegram di segnalare come usi l'app, come quanto leggi i post dei canali e cosa tocchi nelle schermate Premium, e alla fotocamera di segnalare marca e modello del telefono.</string>
     <string name="XgDisableBgParallax">Disattiva il parallasse dello sfondo</string>
     <string name="XgDisableBotDraftTop">Mantieni le bozze dei bot in basso</string>
     <string name="XgDisableBrowserSwipeCollapse">Disattiva lo scorrimento in basso per ridurre il browser</string>

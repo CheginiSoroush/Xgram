@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 68,
-    "pending": 2,
+    "patch": 69,
+    "pending": 1,
     "native": 6,
     "skip": 5
   },
@@ -84,7 +84,8 @@
     {
       "name": "Disable analytics",
       "category": "Privacy",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_ANALYTICS (on by default) gates TL_messages_reportReadMetrics, premium.promo_screen_* saveAppLog events and logDualCamera (xgram__disable-analytics)"
     },
     {
       "name": "Disable call debug upload",

@@ -673,6 +673,8 @@
     <string name="XgDialogsSectionsMarginNone">هیچ</string>
     <string name="XgDialogsSectionsSeparatePinned">سنجاق‌شده‌ها جدا</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">نمایش گفتگوهای سنجاق‌شده و آرشیو در کارتی جدا</string>
+    <string name="XgDisableAnalytics">غیرفعال کردن تحلیل‌ها</string>
+    <string name="XgDisableAnalyticsInfo">جلوی گزارش دادن تلگرام دربارهٔ نحوهٔ استفاده‌ات از برنامه را می‌گیرد — مثل چقدر پست‌های کانال را می‌خوانی و روی صفحه‌های پرمیوم چه چیزی لمس می‌کنی — و جلوی گزارش سازنده و مدل گوشی‌ات توسط دوربین را هم می‌گیرد.</string>
     <string name="XgDisableBgParallax">غیرفعال کردن پارالاکس پس‌زمینه</string>
     <string name="XgDisableBotDraftTop">نگه داشتن پیش‌نویس ربات در پایین</string>
     <string name="XgDisableBrowserSwipeCollapse">غیرفعال کردن کشیدن به پایین برای کوچک کردن مرورگر</string>

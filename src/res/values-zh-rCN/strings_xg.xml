@@ -673,6 +673,8 @@
     <string name="XgDialogsSectionsMarginNone">无</string>
     <string name="XgDialogsSectionsSeparatePinned">置顶单独显示</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">将置顶聊天和归档显示为单独的卡片</string>
+    <string name="XgDisableAnalytics">禁用分析</string>
+    <string name="XgDisableAnalyticsInfo">阻止 Telegram 上报应用使用情况，比如阅读频道帖子的时长和在 Premium 页面点击的内容，并阻止相机上报手机厂商和型号。</string>
     <string name="XgDisableBgParallax">禁用背景视差</string>
     <string name="XgDisableBotDraftTop">将机器人草稿保持在底部</string>
     <string name="XgDisableBrowserSwipeCollapse">禁用下滑最小化浏览器</string>

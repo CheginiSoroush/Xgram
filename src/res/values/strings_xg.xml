@@ -676,6 +676,8 @@
     <string name="XgDialogsSectionsMarginNone">None</string>
     <string name="XgDialogsSectionsSeparatePinned">Pinned separately</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Show pinned chats and archive as their own card</string>
+    <string name="XgDisableAnalytics">Disable analytics</string>
+    <string name="XgDisableAnalyticsInfo">Stops Telegram from reporting how you use the app, like how long you read channel posts and what you tap on Premium screens, and keeps the camera from reporting your phone's maker and model.</string>
     <string name="XgDisableBgParallax">Disable background parallax</string>
     <string name="XgDisableBotDraftTop">Keep bot drafts at bottom</string>
     <string name="XgDisableBrowserSwipeCollapse">Disable swipe-down to minimize browser</string>

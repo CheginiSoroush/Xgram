@@ -675,6 +675,8 @@
     <string name="XgDialogsSectionsMarginNone">بلا</string>
     <string name="XgDialogsSectionsSeparatePinned">المثبتة بشكل منفصل</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">عرض المحادثات المثبتة والأرشيف في بطاقة مستقلة</string>
+    <string name="XgDisableAnalytics">تعطيل التحليلات</string>
+    <string name="XgDisableAnalyticsInfo">يمنع تيليجرام من الإبلاغ عن كيفية استخدامك للتطبيق، مثل مدة قراءتك منشورات القنوات وما تلمسه على شاشات بريميوم، ويمنع الكاميرا من الإبلاغ عن الشركة المصنّعة وهاتفك.</string>
     <string name="XgDisableBgParallax">تعطيل تأثير عمق الخلفية</string>
     <string name="XgDisableBotDraftTop">إبقاء مسودات البوت في الأسفل</string>
     <string name="XgDisableBrowserSwipeCollapse">تعطيل السحب للأسفل لتصغير المتصفح</string>
