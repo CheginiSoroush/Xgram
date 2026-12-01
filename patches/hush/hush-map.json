@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 63,
-    "pending": 7,
+    "patch": 64,
+    "pending": 6,
     "native": 6,
     "skip": 5
   },
@@ -429,7 +429,8 @@
     {
       "name": "Swipe back on profiles",
       "category": "Interface",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.PROFILE_SWIPE_BACK overrides ProfileActivity.isSwipeBackEnabled (xgram__profile-swipe-back)"
     },
     {
       "name": "Test server sign-in",

@@ -1959,6 +1959,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgProfileSettingsRowsOrder">Orden de pantalla de ajustes</string>
     <string name="XgProfileSettingsRowsOrderInfo">Reordena u oculta las filas de la pantalla de ajustes. Arrastra para mover, activa el interruptor para ocultar.</string>
     <string name="XgProfileSettingsRowsReset">Restablecer valores predeterminados</string>
+    <string name="XgProfileSwipeBack">Deslizar hacia atrás en perfiles</string>
+    <string name="XgProfileSwipeBackInfo">Deslizar a la derecha sobre las fotos o pestañas de medios de un perfil retrocede, como el resto del perfil.</string>
     <string name="XgProxyAggressiveRotation">Rotación agresiva</string>
     <string name="XgProxyAggressiveRotationInfo">Mientras conecta, pasa al siguiente proxy en cada tiempo de rotación, incluso antes de que terminen las comprobaciones. Requiere la rotación de proxies activada en la lista</string>
     <string name="XgProxyConnectChoice">Conectar o solo guardar</string>

@@ -1940,6 +1940,8 @@
     <string name="XgProfileSettingsRowsOrder">Ayarlar ekranı sırası</string>
     <string name="XgProfileSettingsRowsOrderInfo">Ayarlar ekranındaki satırları yeniden sıralayın veya gizleyin. Taşımak için sürükleyin, gizlemek için anahtarı kapatın.</string>
     <string name="XgProfileSettingsRowsReset">Varsayılana sıfırla</string>
+    <string name="XgProfileSwipeBack">Profillerde kaydırarak geri dön</string>
+    <string name="XgProfileSwipeBackInfo">Bir profilin fotoğrafları veya medya sekmeleri üzerinde sağa kaydırmak, profilin geri kalanı gibi geri döner.</string>
     <string name="XgProxyAggressiveRotation">Agresif rotasyon</string>
     <string name="XgProxyAggressiveRotationInfo">Bağlanırken, kontroller bitmeden bile her rotasyon zaman aşımında sonraki proxy\'ye geçer. Proxy listesinde rotasyonun açık olması gerekir</string>
     <string name="XgProxyConnectChoice">Bağlan veya sadece kaydet</string>

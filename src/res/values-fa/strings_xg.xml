@@ -1939,6 +1939,8 @@
     <string name="XgProfileSettingsRowsOrder">ترتیب صفحه تنظیمات</string>
     <string name="XgProfileSettingsRowsOrderInfo">ردیف‌های صفحه تنظیمات را مرتب یا پنهان کنید. برای جابه‌جایی بکشید، برای پنهان کردن کلید را تغییر دهید.</string>
     <string name="XgProfileSettingsRowsReset">بازنشانی به پیش‌فرض</string>
+    <string name="XgProfileSwipeBack">کشیدن برای بازگشت در پروفایل‌ها</string>
+    <string name="XgProfileSwipeBackInfo">کشیدن به راست روی عکس‌ها یا زبانه‌های رسانهٔ پروفایل برمی‌گرداند، مثل بقیهٔ پروفایل.</string>
     <string name="XgProxyAggressiveRotation">چرخش تهاجمی</string>
     <string name="XgProxyAggressiveRotationInfo">هنگام اتصال، با هر مهلت چرخش به پروکسی بعدی می‌رود، حتی پیش از پایان بررسی‌ها. نیاز به روشن بودن چرخش پروکسی در فهرست پروکسی دارد</string>
     <string name="XgProxyConnectChoice">اتصال یا فقط ذخیره</string>

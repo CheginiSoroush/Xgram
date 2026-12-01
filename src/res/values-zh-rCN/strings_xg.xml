@@ -1937,6 +1937,8 @@
     <string name="XgProfileSettingsRowsOrder">设置屏幕顺序</string>
     <string name="XgProfileSettingsRowsOrderInfo">重新排序或隐藏设置界面的行。拖动移动，开关切换隐藏。</string>
     <string name="XgProfileSettingsRowsReset">恢复默认</string>
+    <string name="XgProfileSwipeBack">资料页滑动返回</string>
+    <string name="XgProfileSwipeBackInfo">在资料页的照片或媒体标签页上向右滑动会返回，就像资料页其他部分一样。</string>
     <string name="XgProxyAggressiveRotation">激进轮换</string>
     <string name="XgProxyAggressiveRotationInfo">连接过程中，每到轮换超时就切换到下一个代理，即使检测尚未完成。需要在代理列表中开启代理轮换</string>
     <string name="XgProxyConnectChoice">连接或仅保存</string>

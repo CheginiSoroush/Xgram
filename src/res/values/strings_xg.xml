@@ -1943,6 +1943,8 @@
     <string name="XgProfileSettingsRowsOrder">Settings screen order</string>
     <string name="XgProfileSettingsRowsOrderInfo">Reorder or hide rows on the Settings screen. Drag to move, toggle to hide.</string>
     <string name="XgProfileSettingsRowsReset">Reset to default</string>
+    <string name="XgProfileSwipeBack">Swipe back on profiles</string>
+    <string name="XgProfileSwipeBackInfo">A swipe right on a profile's photos or media tabs goes back, like the rest of the profile.</string>
     <string name="XgProxyAggressiveRotation">Aggressive rotation</string>
     <string name="XgProxyAggressiveRotationInfo">While connecting, switches to the next proxy on every rotation timeout, even before checks finish. Needs proxy rotation on in the proxy list</string>
     <string name="XgProxyConnectChoice">Connect or just save</string>

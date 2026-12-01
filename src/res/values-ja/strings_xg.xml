@@ -1937,6 +1937,8 @@
     <string name="XgProfileSettingsRowsOrder">設定画面の並び順</string>
     <string name="XgProfileSettingsRowsOrderInfo">設定画面の行を並べ替え・非表示にできます。ドラッグで移動、スイッチで非表示。</string>
     <string name="XgProfileSettingsRowsReset">デフォルトに戻す</string>
+    <string name="XgProfileSwipeBack">プロフィールでスワイプで戻る</string>
+    <string name="XgProfileSwipeBackInfo">プロフィールの写真やメディアタブで右にスワイプすると、プロフィールの他の場所と同じように戻ります。</string>
     <string name="XgProxyAggressiveRotation">積極的なローテーション</string>
     <string name="XgProxyAggressiveRotationInfo">接続中はチェックの完了を待たず、ローテーションのタイムアウトごとに次のプロキシへ切り替えます。プロキシ一覧でローテーションをオンにする必要があります</string>
     <string name="XgProxyConnectChoice">接続するか保存のみか</string>

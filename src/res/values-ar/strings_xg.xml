@@ -1951,6 +1951,8 @@
     <string name="XgProfileSettingsRowsOrder">ترتيب شاشة الإعدادات</string>
     <string name="XgProfileSettingsRowsOrderInfo">أعد ترتيب صفوف شاشة الإعدادات أو أخفِها. اسحب للنقل، وبدّل للإخفاء.</string>
     <string name="XgProfileSettingsRowsReset">إعادة إلى الافتراضي</string>
+    <string name="XgProfileSwipeBack">السحب للخلف في الملفات الشخصية</string>
+    <string name="XgProfileSwipeBackInfo">السحب لليمين على صور الملف الشخصي أو تبويبات الوسائط يعود للخلف، مثل بقية الملف الشخصي.</string>
     <string name="XgProxyAggressiveRotation">تدوير قوي</string>
     <string name="XgProxyAggressiveRotationInfo">أثناء الاتصال ينتقل إلى البروكسي التالي عند كل مهلة تدوير حتى قبل انتهاء الفحص. يتطلب تفعيل تدوير البروكسي في قائمة البروكسي</string>
     <string name="XgProxyConnectChoice">الاتصال أو الحفظ فقط</string>

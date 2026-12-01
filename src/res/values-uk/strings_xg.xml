@@ -1945,6 +1945,8 @@
     <string name="XgProfileSettingsRowsOrder">Порядок екрана налаштувань</string>
     <string name="XgProfileSettingsRowsOrderInfo">Змінюйте порядок або приховуйте рядки на екрані налаштувань. Перетягніть, щоб рухати, перемикач — щоб приховати.</string>
     <string name="XgProfileSettingsRowsReset">Скинути за замовчуванням</string>
+    <string name="XgProfileSwipeBack">Свайп назад у профілях</string>
+    <string name="XgProfileSwipeBackInfo">Свайп вправо по фото або вкладках медіа профілю повертає назад, як і в решті профілю.</string>
     <string name="XgProxyAggressiveRotation">Агресивна ротація</string>
     <string name="XgProxyAggressiveRotationInfo">Поки триває підключення, перемикає на наступний проксі за кожним тайм-аутом ротації, не чекаючи перевірок. Потрібна увімкнена ротація у списку проксі</string>
     <string name="XgProxyConnectChoice">Підключатися чи просто зберігати</string>
