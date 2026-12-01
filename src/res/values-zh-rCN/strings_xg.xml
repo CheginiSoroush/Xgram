@@ -1174,6 +1174,8 @@
     <string name="XgIosStyle">iOS 风格</string>
     <string name="XgJoinDate">加入于: %s</string>
     <string name="XgJumpToBeginning">跳到开头</string>
+    <string name="XgKeepCaptionsWithPhotos">说明文字跟随照片</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">在附件菜单中删除或重新排列带说明文字的照片时，每条说明文字都留在自己的照片上，不会移到新的第一张照片。</string>
     <string name="XgKeepChatsInStack">保留之前打开的聊天</string>
     <string name="XgKeepChatsInStackInfo">打开其他聊天时不会关闭后面的聊天</string>
     <string name="XgKeepKeyboardWhileTyping">输入时保持键盘</string>

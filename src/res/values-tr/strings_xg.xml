@@ -1176,6 +1176,8 @@
     <string name="XgIosStyle">iOS stili</string>
     <string name="XgJoinDate">Katılma tarihi: %s</string>
     <string name="XgJumpToBeginning">En başa git</string>
+    <string name="XgKeepCaptionsWithPhotos">Açıklamaları fotoğraflarıyla bırak</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">Ek menüsünde açıklaması olan fotoğrafları kaldırdığınızda veya yeniden sıraladığınızda, her açıklama kendi fotoğrafında kalır, yeni ilk fotoğrafa taşınmaz.</string>
     <string name="XgKeepChatsInStack">Önceki sohbetleri açık tut</string>
     <string name="XgKeepChatsInStackInfo">Başka bir sohbet açmak arkadaki sohbetleri kapatmaz</string>
     <string name="XgKeepKeyboardWhileTyping">Yazarken klavyeyi koru</string>

@@ -1177,6 +1177,8 @@
     <string name="XgIosStyle">Стиль iOS</string>
     <string name="XgJoinDate">Присоединился: %s</string>
     <string name="XgJumpToBeginning">Перейти в начало</string>
+    <string name="XgKeepCaptionsWithPhotos">Не терять подписи фотографий</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">Когда вы удаляете или переставляете фотографии с подписями в меню вложений, каждая подпись остаётся со своей фотографией, а не переходит к новой первой.</string>
     <string name="XgKeepChatsInStack">Оставлять предыдущие чаты открытыми</string>
     <string name="XgKeepChatsInStackInfo">Открытие другого чата не закроет чаты за ним</string>
     <string name="XgKeepKeyboardWhileTyping">Не скрывать клавиатуру при наборе</string>

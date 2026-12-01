@@ -1179,6 +1179,8 @@
     <string name="XgIosStyle">iOS style</string>
     <string name="XgJoinDate">Joined: %s</string>
     <string name="XgJumpToBeginning">Jump to the beginning</string>
+    <string name="XgKeepCaptionsWithPhotos">Keep captions with their photos</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">When you remove or reorder photos that each have a caption in the attach menu, every caption stays with its own photo instead of moving to the new first photo.</string>
     <string name="XgKeepChatsInStack">Keep previous chats open</string>
     <string name="XgKeepChatsInStackInfo">Opening another chat won\'t close the chats behind it</string>
     <string name="XgKeepKeyboardWhileTyping">Keep keyboard while typing</string>

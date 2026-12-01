@@ -1189,6 +1189,8 @@ Tocca per personalizzare…</string>
     <string name="XgIosStyle">Stile iOS</string>
     <string name="XgJoinDate">Iscritto: %s</string>
     <string name="XgJumpToBeginning">Vai all\'inizio</string>
+    <string name="XgKeepCaptionsWithPhotos">Mantieni le didascalie con le loro foto</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">Quando rimuovi o riordini foto con didascalia nel menu allegati, ogni didascalia resta con la sua foto invece di passare alla nuova prima foto.</string>
     <string name="XgKeepChatsInStack">Mantieni aperte le chat precedenti</string>
     <string name="XgKeepChatsInStackInfo">Aprire un\'altra chat non chiuderà le chat dietro di essa</string>
     <string name="XgKeepKeyboardWhileTyping">Mantieni la tastiera durante la digitazione</string>

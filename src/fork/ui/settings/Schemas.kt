@@ -141,6 +141,7 @@ object Schemas {
             toggle(XgConfig.KEEP_KEYBOARD_WHILE_TYPING, R.string.XgKeepKeyboardWhileTyping, R.string.XgKeepKeyboardWhileTypingInfo)
             toggle(XgConfig.DISABLE_BOT_DRAFT_TOP, R.string.XgDisableBotDraftTop)
             toggle(XgConfig.DISABLE_LINK_PREVIEWS, R.string.XgDisableLinkPreviews, R.string.XgDisableLinkPreviewsInfo)
+            toggle(XgConfig.KEEP_CAPTIONS_WITH_PHOTOS, R.string.XgKeepCaptionsWithPhotos, R.string.XgKeepCaptionsWithPhotosInfo)
             toggle(XgConfig.NORMAL_PASTE, R.string.XgNormalPaste, R.string.XgNormalPasteInfo)
             toggle(XgConfig.MENTION_BY_ID, R.string.XgMentionById, R.string.XgMentionByIdInfo)
             toggle(XgConfig.TEXT_DIRECTION, R.string.XgTextDirection, R.string.XgTextDirectionInfo)

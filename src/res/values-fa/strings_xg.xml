@@ -1175,6 +1175,8 @@
     <string name="XgIosStyle">سبک iOS</string>
     <string name="XgJoinDate">عضویت: %s</string>
     <string name="XgJumpToBeginning">پرش به ابتدا</string>
+    <string name="XgKeepCaptionsWithPhotos">نگه داشتن کپشن با عکس خودش</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">وقتی عکس‌هایی که هرکدام کپشن دارند را از منوی پیوست حذف یا جابه‌جا می‌کنی، هر کپشن با عکس خودش می‌ماند و به عکس اول جدید منتقل نمی‌شود.</string>
     <string name="XgKeepChatsInStack">باز نگه داشتن گفتگوهای قبلی</string>
     <string name="XgKeepChatsInStackInfo">باز کردن گفتگوی دیگر، گفتگوهای پشت آن را نمی‌بندد</string>
     <string name="XgKeepKeyboardWhileTyping">حفظ صفحه‌کلید هنگام تایپ</string>

@@ -1189,6 +1189,8 @@ Toca para personalizar…</string>
     <string name="XgIosStyle">Estilo iOS</string>
     <string name="XgJoinDate">Se unió: %s</string>
     <string name="XgJumpToBeginning">Ir al principio</string>
+    <string name="XgKeepCaptionsWithPhotos">Mantener los subtítulos con sus fotos</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">Al quitar o reordenar fotos con subtítulo en el menú de adjuntos, cada subtítulo se queda con su propia foto en lugar de pasar a la nueva primera foto.</string>
     <string name="XgKeepChatsInStack">Mantener chats anteriores abiertos</string>
     <string name="XgKeepChatsInStackInfo">Abrir otro chat no cerrará los chats detrás de él</string>
     <string name="XgKeepKeyboardWhileTyping">Mantener teclado al escribir</string>

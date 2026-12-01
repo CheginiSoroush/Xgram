@@ -1457,6 +1457,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val DISABLE_ANALYTICS = BoolItem("disable_analytics", true)
 
     @JvmField
+    val KEEP_CAPTIONS_WITH_PHOTOS = BoolItem("keep_captions_with_photos", true)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

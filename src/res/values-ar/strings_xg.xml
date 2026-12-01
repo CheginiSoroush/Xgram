@@ -1183,6 +1183,8 @@
     <string name="XgIosStyle">نمط iOS</string>
     <string name="XgJoinDate">تاريخ الانضمام: %s</string>
     <string name="XgJumpToBeginning">الانتقال إلى البداية</string>
+    <string name="XgKeepCaptionsWithPhotos">إبقاء التسميات مع صورها</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">عند إزالة أو إعادة ترتيب صور لها تسميات في قائمة المرفقات، تبقى كل تسمية مع صورتها بدلاً من الانتقال إلى الصورة الأولى الجديدة.</string>
     <string name="XgKeepChatsInStack">إبقاء المحادثات السابقة مفتوحة</string>
     <string name="XgKeepChatsInStackInfo">فتح محادثة أخرى لن يغلق المحادثات التي خلفها</string>
     <string name="XgKeepKeyboardWhileTyping">إبقاء لوحة المفاتيح أثناء الكتابة</string>

@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 69,
-    "pending": 1,
+    "patch": 70,
+    "pending": 0,
     "native": 6,
     "skip": 5
   },
@@ -318,7 +318,8 @@
     {
       "name": "Keep captions with their photos",
       "category": "Fixes",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.KEEP_CAPTIONS_WITH_PHOTOS (on by default) stops the caption stamping on reorder and keeps per-photo captions on send (xgram__keep-captions-with-photos)"
     },
     {
       "name": "Keep deleted messages",

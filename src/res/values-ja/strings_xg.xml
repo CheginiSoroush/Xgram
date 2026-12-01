@@ -1174,6 +1174,8 @@
     <string name="XgIosStyle">iOS スタイル</string>
     <string name="XgJoinDate">参加日: %s</string>
     <string name="XgJumpToBeginning">最初へ移動</string>
+    <string name="XgKeepCaptionsWithPhotos">キャプションを写真に紐付け</string>
+    <string name="XgKeepCaptionsWithPhotosInfo">添付メニューでキャプション付きの写真を削除・並べ替えたとき、キャプションは新しい先頭の写真に移動せず、それぞれの写真に残ります。</string>
     <string name="XgKeepChatsInStack">前のチャットを開いたままにする</string>
     <string name="XgKeepChatsInStackInfo">別のチャットを開いても背後のチャットを閉じません</string>
     <string name="XgKeepKeyboardWhileTyping">入力中はキーボードを維持</string>
