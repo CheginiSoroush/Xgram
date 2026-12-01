@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 66,
-    "pending": 4,
+    "patch": 67,
+    "pending": 3,
     "native": 6,
     "skip": 5
   },
@@ -72,7 +72,8 @@
     {
       "name": "Change sticker size",
       "category": "Interface",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.STICKER_SIZE_SCALE scales the sticker cap in MessageObject.getPhotoHeight; animated emoji and dice keep stock size (xgram__sticker-size)"
     },
     {
       "name": "Chat preview buttons",

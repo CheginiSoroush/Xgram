@@ -205,6 +205,7 @@ object Schemas {
             toggle(XgConfig.SEND_TO_DISCUSS_WITHOUT_JOIN, R.string.XgSendToDiscussWithoutJoin, R.string.XgSendToDiscussWithoutJoinInfo)
         }
         section(R.string.XgStickers) {
+            slider(XgConfig.STICKER_SIZE_SCALE, R.string.XgStickerSizeScale, 50f, 200f, 5f, format = { "${it.toInt()}%" })
             toggle(XgConfig.SHOW_ALL_RECENT_STICKERS, R.string.XgShowAllRecentStickers)
             toggle(XgConfig.SUGGEST_CUSTOM_EMOJI_AFTER, R.string.XgSuggestCustomEmojiAfter, R.string.XgSuggestCustomEmojiAfterInfo)
             toggle(XgConfig.SORT_ALBUMS_BY_SIZE, R.string.XgSortAlbumsBySize, R.string.XgSortAlbumsBySizeInfo)

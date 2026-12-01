@@ -2275,6 +2275,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgStickerShapeMessage">Come messaggio</string>
     <string name="XgStickerShapeRounded">Arrotondata</string>
     <string name="XgStickerSize">Dimensione degli sticker</string>
+    <string name="XgStickerSizeScale">Dimensione sticker</string>
     <string name="XgStickerTimeMode">Orario sugli sticker</string>
     <string name="XgStickerTimeModeHideCompletely">Nascondi completamente</string>
     <string name="XgStickerTimeModeHideIncoming">Nascondi solo nei ricevuti</string>

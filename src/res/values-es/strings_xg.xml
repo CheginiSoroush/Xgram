@@ -2274,6 +2274,7 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgStickerShapeMessage">Como mensaje</string>
     <string name="XgStickerShapeRounded">Redondeada</string>
     <string name="XgStickerSize">Tamaño de stickers</string>
+    <string name="XgStickerSizeScale">Tamaño de stickers</string>
     <string name="XgStickerTimeMode">Hora sobre los stickers</string>
     <string name="XgStickerTimeModeHideCompletely">Ocultar por completo</string>
     <string name="XgStickerTimeModeHideIncoming">Ocultar solo en los entrantes</string>

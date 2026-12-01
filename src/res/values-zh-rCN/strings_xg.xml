@@ -2250,6 +2250,7 @@
     <string name="XgStickerShapeMessage">消息样式</string>
     <string name="XgStickerShapeRounded">圆角</string>
     <string name="XgStickerSize">贴纸尺寸</string>
+    <string name="XgStickerSizeScale">贴纸大小</string>
     <string name="XgStickerTimeMode">贴纸上的时间显示</string>
     <string name="XgStickerTimeModeHideCompletely">完全隐藏</string>
     <string name="XgStickerTimeModeHideIncoming">仅隐藏收到的</string>

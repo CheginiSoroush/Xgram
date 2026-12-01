@@ -2253,6 +2253,7 @@
     <string name="XgStickerShapeMessage">Mesaj gibi</string>
     <string name="XgStickerShapeRounded">Yuvarlak</string>
     <string name="XgStickerSize">Çıkartma boyutu</string>
+    <string name="XgStickerSizeScale">Çıkartma boyutu</string>
     <string name="XgStickerTimeMode">Çıkartma saat katmanı</string>
     <string name="XgStickerTimeModeHideCompletely">Tamamen gizle</string>
     <string name="XgStickerTimeModeHideIncoming">Sadece gelenler için gizle</string>

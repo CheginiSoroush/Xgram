@@ -2258,6 +2258,7 @@
     <string name="XgStickerShapeMessage">Как сообщение</string>
     <string name="XgStickerShapeRounded">Скруглённая</string>
     <string name="XgStickerSize">Размер стикеров</string>
+    <string name="XgStickerSizeScale">Размер стикеров</string>
     <string name="XgStickerTimeMode">Время поверх стикера</string>
     <string name="XgStickerTimeModeHideCompletely">Скрыть полностью</string>
     <string name="XgStickerTimeModeHideIncoming">Скрыть только для входящих</string>

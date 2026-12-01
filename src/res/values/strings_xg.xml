@@ -2256,6 +2256,7 @@
     <string name="XgStickerShapeMessage">Message</string>
     <string name="XgStickerShapeRounded">Rounded</string>
     <string name="XgStickerSize">Sticker size</string>
+    <string name="XgStickerSizeScale">Sticker size</string>
     <string name="XgStickerTimeMode">Sticker time overlay</string>
     <string name="XgStickerTimeModeHideCompletely">Hide completely</string>
     <string name="XgStickerTimeModeHideIncoming">Hide only for incoming</string>

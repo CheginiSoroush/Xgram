@@ -2252,6 +2252,7 @@
     <string name="XgStickerShapeMessage">مثل پیام</string>
     <string name="XgStickerShapeRounded">گرد</string>
     <string name="XgStickerSize">اندازه استیکر</string>
+    <string name="XgStickerSizeScale">اندازهٔ استیکرها</string>
     <string name="XgStickerTimeMode">نمایش ساعت روی استیکر</string>
     <string name="XgStickerTimeModeHideCompletely">پنهان کامل</string>
     <string name="XgStickerTimeModeHideIncoming">پنهان فقط برای دریافتی</string>

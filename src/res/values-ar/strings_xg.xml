@@ -2264,6 +2264,7 @@
     <string name="XgStickerShapeMessage">مثل الرسالة</string>
     <string name="XgStickerShapeRounded">مستدير</string>
     <string name="XgStickerSize">حجم الملصق</string>
+    <string name="XgStickerSizeScale">حجم الملصقات</string>
     <string name="XgStickerTimeMode">تراكب وقت الملصق</string>
     <string name="XgStickerTimeModeHideCompletely">إخفاء كلياً</string>
     <string name="XgStickerTimeModeHideIncoming">إخفاء للواردة فقط</string>

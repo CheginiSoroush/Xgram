@@ -2250,6 +2250,7 @@
     <string name="XgStickerShapeMessage">メッセージ風</string>
     <string name="XgStickerShapeRounded">角丸</string>
     <string name="XgStickerSize">スタンプのサイズ</string>
+    <string name="XgStickerSizeScale">スタンプサイズ</string>
     <string name="XgStickerTimeMode">スタンプ上の時刻表示</string>
     <string name="XgStickerTimeModeHideCompletely">完全に非表示</string>
     <string name="XgStickerTimeModeHideIncoming">受信のみ非表示</string>

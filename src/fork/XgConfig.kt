@@ -1451,6 +1451,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val TEXT_DIRECTION = BoolItem("text_direction", false)
 
     @JvmField
+    val STICKER_SIZE_SCALE = IntItem("sticker_size_scale", 100)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField
