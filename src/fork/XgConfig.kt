@@ -2054,6 +2054,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SILENCE_NON_CONTACTS = BoolItem("silence_non_contacts", false)
 
     @JvmField
+    val TEST_SERVER_SIGNIN = BoolItem("test_server_signin", false)
+
+    @JvmField
     val DEVICE_SPOOF = BoolItem("device_spoof", false)
 
     @JvmField

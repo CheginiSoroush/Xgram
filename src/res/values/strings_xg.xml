@@ -1224,6 +1224,7 @@
     <string name="XgLocalReactionsInfo">Lets you put up to 3 reactions on a message without Premium. Telegram only accepts one, so the extra ones are kept on this device and nobody else sees them.</string>
     <string name="XgLockMaxRefreshRate">Lock the highest refresh rate</string>
     <string name="XgLockMaxRefreshRateInfo">Asks the system to keep the screen at its highest refresh rate in this app, at the current resolution. Uses more battery.</string>
+    <string name="XgLoginSection">Login</string>
     <string name="XgLoginViaBotToken">Log in via bot token</string>
     <string name="XgLoginViaPasskey">Log in via Passkey</string>
     <string name="XgLoginViaQr">Log in via QR code</string>
@@ -2263,6 +2264,8 @@
     <string name="XgTabletModeInfo">Auto follows the screen size. On always uses the tablet layout, Off always the phone one.</string>
     <string name="XgTabletModeOff">Off</string>
     <string name="XgTabletModeOn">On</string>
+    <string name="XgTestServerSignIn">Test server sign-in</string>
+    <string name="XgTestServerSignInInfo">Let the Test Backend box on the login screen accept 999 test numbers, so an account can sign in on Telegram\'s test servers, kept apart from your other accounts.</string>
     <string name="XgTextClassifierMode">Text classifier mode</string>
     <string name="XgTextClassifierModeImproved">Improved</string>
     <string name="XgTextClassifierModeImprovedInfo">Only handle a subset of entities to reduce false positives</string>

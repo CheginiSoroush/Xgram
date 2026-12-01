@@ -1219,6 +1219,7 @@
     <string name="XgLocalReactionsInfo">Premiumなしでも1つのメッセージに最大3つのリアクションを付けられます。Telegramが受け付けるのは1つだけなので、残りはこの端末にのみ保存され、他の人には見えません。</string>
     <string name="XgLockMaxRefreshRate">最高リフレッシュレートに固定</string>
     <string name="XgLockMaxRefreshRateInfo">現在の解像度で、このアプリの画面を最高リフレッシュレートに保つようシステムに要求します。バッテリーを多く消費します。</string>
+    <string name="XgLoginSection">ログイン</string>
     <string name="XgLoginViaBotToken">ボットトークンでログイン</string>
     <string name="XgLoginViaPasskey">パスキーでログイン</string>
     <string name="XgLoginViaQr">QR コードでログイン</string>
@@ -2257,6 +2258,8 @@
     <string name="XgTabletModeInfo">自動は画面サイズに従います。オンは常にタブレット用、オフは常にスマートフォン用レイアウトを使います。</string>
     <string name="XgTabletModeOff">オフ</string>
     <string name="XgTabletModeOn">オン</string>
+    <string name="XgTestServerSignIn">テストサーバーにログイン</string>
+    <string name="XgTestServerSignInInfo">ログイン画面の「Test Backend」ボックスが999のテスト番号を受け付けるようにし、アカウントを他のアカウントとは別にTelegramのテストサーバーへログインできるようにします。</string>
     <string name="XgTextClassifierMode">テキスト分類モード</string>
     <string name="XgTextClassifierModeImproved">改良</string>
     <string name="XgTextClassifierModeImprovedInfo">誤検出を減らすため一部のエンティティのみを処理</string>

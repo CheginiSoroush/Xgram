@@ -1222,6 +1222,7 @@
     <string name="XgLocalReactionsInfo">Дає змогу поставити до 3 реакцій на повідомлення без Premium. Telegram приймає лише одну, тож решта зберігаються на цьому пристрої, і ніхто інший їх не бачить.</string>
     <string name="XgLockMaxRefreshRate">Тримати найвищу частоту оновлення</string>
     <string name="XgLockMaxRefreshRateInfo">Просить систему тримати екран на найвищій частоті оновлення в застосунку, з поточною роздільною здатністю. Більше витрачає батарею.</string>
+    <string name="XgLoginSection">Вхід</string>
     <string name="XgLoginViaBotToken">Увійти за токеном бота</string>
     <string name="XgLoginViaPasskey">Увійти через Passkey</string>
     <string name="XgLoginViaQr">Увійти за QR-кодом</string>
@@ -2265,6 +2266,8 @@
     <string name="XgTabletModeInfo">«Авто» підлаштовується під розмір екрана. «Увімкнено» завжди використовує планшетний макет, «Вимкнено» — телефонний.</string>
     <string name="XgTabletModeOff">Вимкнено</string>
     <string name="XgTabletModeOn">Увімкнено</string>
+    <string name="XgTestServerSignIn">Вхід на тестовий сервер</string>
+    <string name="XgTestServerSignInInfo">Дозвольте блоку Test Backend на екрані входу приймати тестові номери 999, щоб акаунт міг увійти на тестові сервери Telegram окремо від ваших інших акаунтів.</string>
     <string name="XgTextClassifierMode">Режим класифікатора тексту</string>
     <string name="XgTextClassifierModeImproved">Покращений</string>
     <string name="XgTextClassifierModeImprovedInfo">Обробляє тільки частину сутностей для уникнення хибних спрацювань</string>

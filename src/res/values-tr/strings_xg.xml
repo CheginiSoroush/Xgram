@@ -1221,6 +1221,7 @@
     <string name="XgLocalReactionsInfo">Premium olmadan bir mesaja en fazla 3 tepki koymanı sağlar. Telegram yalnızca birini kabul eder, fazlası bu cihazda kalır ve kimse görmez.</string>
     <string name="XgLockMaxRefreshRate">En yüksek yenileme hızını kilitle</string>
     <string name="XgLockMaxRefreshRateInfo">Sistemden bu uygulamada ekranı mevcut çözünürlükte en yüksek yenileme hızında tutmasını ister. Daha çok pil harcar.</string>
+    <string name="XgLoginSection">Giriş</string>
     <string name="XgLoginViaBotToken">Bot token ile giriş yap</string>
     <string name="XgLoginViaPasskey">Passkey ile giriş yap</string>
     <string name="XgLoginViaQr">QR kodu ile giriş yap</string>
@@ -2260,6 +2261,8 @@
     <string name="XgTabletModeInfo">Otomatik, ekran boyutunu izler. Açık her zaman tablet, Kapalı her zaman telefon düzenini kullanır.</string>
     <string name="XgTabletModeOff">Kapalı</string>
     <string name="XgTabletModeOn">Açık</string>
+    <string name="XgTestServerSignIn">Test sunucusu girişi</string>
+    <string name="XgTestServerSignInInfo">Giriş ekranındaki Test Backend kutusunun 999 test numaralarını kabul etmesine izin ver; böylece bir hesap, diğer hesaplarınızdan ayrı olarak Telegram\'ın test sunucularında oturum açabilir.</string>
     <string name="XgTextClassifierMode">Metin sınıflandırıcı modu</string>
     <string name="XgTextClassifierModeImproved">Geliştirilmiş</string>
     <string name="XgTextClassifierModeImprovedInfo">Yanlış pozitifleri azaltmak için yalnızca belirli öge türlerini işler</string>

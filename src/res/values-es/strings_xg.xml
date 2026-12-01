@@ -1234,6 +1234,7 @@ Toca para personalizar…</string>
     <string name="XgLocalReactionsInfo">Permite poner hasta 3 reacciones en un mensaje sin Premium. Telegram solo acepta una, así que las demás se guardan en este dispositivo y nadie más las ve.</string>
     <string name="XgLockMaxRefreshRate">Fijar la frecuencia de actualización máxima</string>
     <string name="XgLockMaxRefreshRateInfo">Pide al sistema mantener la pantalla en su frecuencia máxima en esta app, con la resolución actual. Consume más batería.</string>
+    <string name="XgLoginSection">Inicio de sesión</string>
     <string name="XgLoginViaBotToken">Iniciar sesión con token de bot</string>
     <string name="XgLoginViaPasskey">Iniciar sesión con Passkey</string>
     <string name="XgLoginViaQr">Iniciar sesión con código QR</string>
@@ -2281,6 +2282,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgTabletModeInfo">Automático sigue el tamaño de la pantalla. Activado usa siempre el diseño de tableta y desactivado el de teléfono.</string>
     <string name="XgTabletModeOff">Desactivado</string>
     <string name="XgTabletModeOn">Activado</string>
+    <string name="XgTestServerSignIn">Iniciar sesión en el servidor de pruebas</string>
+    <string name="XgTestServerSignInInfo">Permite que la casilla Test Backend de la pantalla de inicio acepte números de prueba 999, para que una cuenta inicie sesión en los servidores de pruebas de Telegram, separada de tus otras cuentas.</string>
     <string name="XgTextClassifierMode">Modo del clasificador de texto</string>
     <string name="XgTextClassifierModeImproved">Mejorado</string>
     <string name="XgTextClassifierModeImprovedInfo">Solo gestiona un subconjunto de entidades para reducir los falsos positivos</string>

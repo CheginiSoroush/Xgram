@@ -793,6 +793,10 @@ object Schemas {
             toggle(XgConfig.DIALOGS_FAB_HIDE_ON_SCROLL, R.string.XgDialogsFabHideOnScroll)
             toggle(XgConfig.DIALOGS_FAB_LEFT_SIDE, R.string.XgDialogsFabLeftSide, onChange = { page, _ -> page.rebuildAll() })
         }
+
+        section(R.string.XgLoginSection) {
+            toggle(XgConfig.TEST_SERVER_SIGNIN, R.string.XgTestServerSignIn, R.string.XgTestServerSignInInfo)
+        }
     }
 
     val BOTTOM_TABS = schema("bottom-tabs", R.string.XgBottomTabs, R.drawable.xgram_dock_bottom) {

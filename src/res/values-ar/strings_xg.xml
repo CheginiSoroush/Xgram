@@ -1228,6 +1228,7 @@
     <string name="XgLocalReactionsInfo">يتيح لك وضع حتى 3 تفاعلات على الرسالة دون Premium. يقبل Telegram تفاعلاً واحدًا فقط، لذا تُحفظ البقية على هذا الجهاز ولا يراها أحد غيرك.</string>
     <string name="XgLockMaxRefreshRate">تثبيت أعلى معدل تحديث</string>
     <string name="XgLockMaxRefreshRateInfo">يطلب من النظام إبقاء الشاشة على أعلى معدل تحديث في هذا التطبيق بالدقة الحالية. يستهلك بطارية أكثر.</string>
+    <string name="XgLoginSection">تسجيل الدخول</string>
     <string name="XgLoginViaBotToken">تسجيل الدخول برمز البوت</string>
     <string name="XgLoginViaPasskey">تسجيل الدخول بمفتاح المرور</string>
     <string name="XgLoginViaQr">تسجيل الدخول برمز QR</string>
@@ -2271,6 +2272,8 @@
     <string name="XgTabletModeInfo">يتبع الوضع التلقائي حجم الشاشة. يستخدم «تشغيل» تخطيط الجهاز اللوحي دائمًا و«إيقاف» تخطيط الهاتف دائمًا.</string>
     <string name="XgTabletModeOff">إيقاف</string>
     <string name="XgTabletModeOn">تشغيل</string>
+    <string name="XgTestServerSignIn">الدخول عبر الخادم التجريبي</string>
+    <string name="XgTestServerSignInInfo">اسمح لمربع Test Backend في شاشة الدخول بقبول أرقام الاختبار 999، بحيث يمكن للحساب الدخول إلى خوادم تلجرام التجريبية، منفصلاً عن حساباتك الأخرى.</string>
     <string name="XgTextClassifierMode">وضع مصنّف النص</string>
     <string name="XgTextClassifierModeImproved">المحسّن</string>
     <string name="XgTextClassifierModeImprovedInfo">يعالج مجموعة فرعية من الكيانات فقط لتقليل النتائج الخاطئة</string>

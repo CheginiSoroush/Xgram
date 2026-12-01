@@ -1219,6 +1219,7 @@
     <string name="XgLocalReactionsInfo">没有 Premium 也能给一条消息添加最多 3 个回应。Telegram 只接受一个，其余的只保存在本设备上，其他人看不到。</string>
     <string name="XgLockMaxRefreshRate">锁定最高刷新率</string>
     <string name="XgLockMaxRefreshRateInfo">请求系统在此应用中以当前分辨率保持屏幕最高刷新率。更耗电。</string>
+    <string name="XgLoginSection">登录</string>
     <string name="XgLoginViaBotToken">通过机器人令牌登录</string>
     <string name="XgLoginViaPasskey">通过 Passkey 登录</string>
     <string name="XgLoginViaQr">通过二维码登录</string>
@@ -2257,6 +2258,8 @@
     <string name="XgTabletModeInfo">自动模式根据屏幕大小选择布局。开启时始终使用平板布局，关闭时始终使用手机布局。</string>
     <string name="XgTabletModeOff">关闭</string>
     <string name="XgTabletModeOn">开启</string>
+    <string name="XgTestServerSignIn">测试服务器登录</string>
+    <string name="XgTestServerSignInInfo">允许登录界面的 Test Backend 选项接受 999 测试号码，让账号可以在 Telegram 的测试服务器上登录，与其余账号相互独立。</string>
     <string name="XgTextClassifierMode">文本分类器模式</string>
     <string name="XgTextClassifierModeImproved">改进</string>
     <string name="XgTextClassifierModeImprovedInfo">仅处理部分实体类型以减少误判</string>

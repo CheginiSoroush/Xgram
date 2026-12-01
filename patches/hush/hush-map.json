@@ -411,8 +411,8 @@
     {
       "name": "Test server sign-in",
       "category": "Chats",
-      "status": "pending",
-      "note": "checkbox on the login screen"
+      "status": "native",
+      "note": "XgConfig.TEST_SERVER_SIGNIN + LoginActivity country gate (xgram__test-server-signin)"
     },
     {
       "name": "Text direction",

@@ -1220,6 +1220,7 @@
     <string name="XgLocalReactionsInfo">بدون Premium تا ۳ واکنش روی یک پیام می‌گذارید. تلگرام فقط یکی را می‌پذیرد، پس بقیه روی همین دستگاه می‌مانند و کسی آن‌ها را نمی‌بیند.</string>
     <string name="XgLockMaxRefreshRate">قفل کردن بالاترین نرخ تازه‌سازی</string>
     <string name="XgLockMaxRefreshRateInfo">از سیستم می‌خواهد صفحه را در این برنامه با وضوح فعلی روی بالاترین نرخ تازه‌سازی نگه دارد. باتری بیشتری مصرف می‌کند.</string>
+    <string name="XgLoginSection">ورود</string>
     <string name="XgLoginViaBotToken">ورود با توکن ربات</string>
     <string name="XgLoginViaPasskey">ورود با Passkey</string>
     <string name="XgLoginViaQr">ورود با کد QR</string>
@@ -2259,6 +2260,8 @@
     <string name="XgTabletModeInfo">حالت خودکار از اندازه صفحه پیروی می‌کند. روشن همیشه چیدمان تبلت و خاموش همیشه چیدمان تلفن را به کار می‌برد.</string>
     <string name="XgTabletModeOff">خاموش</string>
     <string name="XgTabletModeOn">روشن</string>
+    <string name="XgTestServerSignIn">ورود با سرور تست</string>
+    <string name="XgTestServerSignInInfo">اجازه بده چک‌باکس Test Backend در صفحه ورود شماره‌های تست ۹۹۹ را بپذیرد، تا یک حساب روی سرورهای تست تلگرام، جدا از حساب‌های دیگرت، وارد شود.</string>
     <string name="XgTextClassifierMode">حالت طبقه‌بند متن</string>
     <string name="XgTextClassifierModeImproved">بهبودیافته</string>
     <string name="XgTextClassifierModeImprovedInfo">فقط زیرمجموعه‌ای از موجودیت‌ها را پردازش می‌کند تا تشخیص‌های اشتباه کمتر شود</string>
