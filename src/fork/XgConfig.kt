@@ -457,6 +457,8 @@ object XgConfig {
     @JvmField
     val ATTACH_CAMERA_MIRROR_FRONT = BoolItem("attach_camera_mirror_front", false)
 
+    val CAMERA_REAR_FIRST = BoolItem("camera_rear_first", false)
+
     @JvmField
     val ATTACH_CAMERA_RESOLUTION = IntItem("attach_camera_resolution", 0)
 

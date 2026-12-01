@@ -401,6 +401,8 @@
     <string name="XgCallRotation">تدوير شاشة المكالمة</string>
     <string name="XgCallRotationInfo">يتيح لشاشة المكالمة اتباع دوران الجهاز بدلاً من البقاء عمودية. التصميم مخصص للوضع العمودي وقد يبدو ضيقاً في الوضع الأفقي</string>
     <string name="XgCallsSection">المكالمات</string>
+    <string name="XgCameraRearFirst">البدء بالعدسة الخلفية</string>
+    <string name="XgCameraRearFirstInfo">افتح كاميرا المرفقات على العدسة الخلفية دائمًا، لا على العدسة التي استخدمتها أخيرًا</string>
     <string name="XgCameraSound">الكاميرا والصوت</string>
     <string name="XgCategoryAppearance">تصميم</string>
     <string name="XgCenterTitleChats">العنوان داخل المحادثات</string>

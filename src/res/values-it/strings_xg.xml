@@ -402,6 +402,8 @@ Questa azione non può essere annullata.</string>
     <string name="XgCallRotation">Ruota la schermata della chiamata</string>
     <string name="XgCallRotationInfo">Permette alla schermata della chiamata di seguire la rotazione del dispositivo invece di restare in verticale. Il layout è pensato per il verticale e in orizzontale può risultare stretto</string>
     <string name="XgCallsSection">Chiamate</string>
+    <string name="XgCameraRearFirst">Avvia sull'obiettivo posteriore</string>
+    <string name="XgCameraRearFirstInfo">Apri la fotocamera degli allegati sull'obiettivo posteriore ogni volta, non su quello usato l'ultima volta</string>
     <string name="XgCameraSound">Fotocamera e audio</string>
     <string name="XgCategoryAppearance">Aspetto</string>
     <string name="XgCenterTitleChats">Titolo nelle chat</string>

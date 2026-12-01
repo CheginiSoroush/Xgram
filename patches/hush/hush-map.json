@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 53,
-    "pending": 17,
+    "patch": 54,
+    "pending": 16,
     "native": 6,
     "skip": 5
   },
@@ -402,7 +402,8 @@
     {
       "name": "Start the camera on the rear lens",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.CAMERA_REAR_FIRST forces the attach CameraView onto the rear lens (xgram__camera-rear-first)"
     },
     {
       "name": "Strip link tracking",

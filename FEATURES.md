@@ -138,6 +138,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **square camera tile** — the attach gallery camera takes one cell
 - **attach menu hiding** — hide the camera preview tile, the record button or any attach tab (gallery, camera, files, poll, location and more) from the attach menu, chosen in camera and sound settings
 - **camera, player & gestures** — mirrored front camera, original-quality video playback, tap-to-fullscreen gifs, music sleep timer, halved swipe distances, no pull-down-to-stories
+- **rear lens first** — the attachment camera always opens on the rear lens
 
 ### chat list & folders
 

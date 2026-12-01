@@ -399,6 +399,8 @@
     <string name="XgCallRotation">通話画面の回転</string>
     <string name="XgCallRotationInfo">通話画面を縦向きに固定せず、端末の回転に追従させます。レイアウトは縦向き用のため、横向きでは窮屈に見える場合があります</string>
     <string name="XgCallsSection">通話</string>
+    <string name="XgCameraRearFirst">リアレンズで起動</string>
+    <string name="XgCameraRearFirstInfo">添付カメラを毎回リアレンズで開きます。前回使用したレンズでは開きません</string>
     <string name="XgCameraSound">カメラとサウンド</string>
     <string name="XgCategoryAppearance">デザイン</string>
     <string name="XgCenterTitleChats">チャット内のタイトル</string>

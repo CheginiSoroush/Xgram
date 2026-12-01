@@ -174,6 +174,14 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
         )
         items.add(
             mkTwoLineCheckItem(
+                TOGGLE_CAMERA_REAR_FIRST,
+                R.string.XgCameraRearFirst,
+                R.string.XgCameraRearFirstInfo,
+                XgConfig.CAMERA_REAR_FIRST.value,
+            )
+        )
+        items.add(
+            mkTwoLineCheckItem(
                 TOGGLE_ATTACH_CAMERA_MIRROR_FRONT,
                 R.string.XgAttachCameraMirrorFront,
                 R.string.XgAttachCameraMirrorFrontInfo,
@@ -253,6 +261,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
             TOGGLE_CHAT_VOICE_IN_ATTACH -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.CHAT_VOICE_IN_ATTACH.toggle()
             TOGGLE_CONFIRM_SEND_VOICE -> (view as? TextCheckCell)?.isChecked = XgConfig.CONFIRM_SEND_VOICE.toggle()
             TOGGLE_ATTACH_CAMERA_SQUARE -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.ATTACH_CAMERA_SQUARE.toggle()
+            TOGGLE_CAMERA_REAR_FIRST -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.CAMERA_REAR_FIRST.toggle()
             TOGGLE_ATTACH_CAMERA_MIRROR_FRONT -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.ATTACH_CAMERA_MIRROR_FRONT.toggle()
             BUTTON_ATTACH_HIDE_MENU -> presentFragment(AttachMenuHideSettingsActivity())
             BUTTON_ATTACH_CAMERA_RESOLUTION -> RadioItemOptions.show(
@@ -365,6 +374,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
         private val TOGGLE_CHAT_VOICE_IN_ATTACH = XgUtils.generateId()
         private val TOGGLE_CONFIRM_SEND_VOICE = XgUtils.generateId()
         private val TOGGLE_ATTACH_CAMERA_SQUARE = XgUtils.generateId()
+        private val TOGGLE_CAMERA_REAR_FIRST = XgUtils.generateId()
         private val TOGGLE_ATTACH_CAMERA_MIRROR_FRONT = XgUtils.generateId()
         private val BUTTON_ATTACH_CAMERA_RESOLUTION = XgUtils.generateId()
         private val BUTTON_ATTACH_HIDE_MENU = XgUtils.generateId()

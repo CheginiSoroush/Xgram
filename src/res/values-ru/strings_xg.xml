@@ -399,6 +399,8 @@
     <string name="XgCallRotation">Поворот экрана звонка</string>
     <string name="XgCallRotationInfo">Позволяет экрану звонка поворачиваться вместе с устройством вместо фиксации в портрете. Раскладка рассчитана на портрет и в ландшафте может выглядеть тесно</string>
     <string name="XgCallsSection">Звонки</string>
+    <string name="XgCameraRearFirst">Запускать на задней камере</string>
+    <string name="XgCameraRearFirstInfo">Открывать камеру вложений всегда на задней камере, а не на той, что была использована последней</string>
     <string name="XgCameraSound">Камера и звук</string>
     <string name="XgCategoryAppearance">Дизайн</string>
     <string name="XgCenterTitleChats">Заголовок в чатах</string>

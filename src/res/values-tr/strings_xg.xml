@@ -399,6 +399,8 @@
     <string name="XgCallRotation">Arama ekranını döndür</string>
     <string name="XgCallRotationInfo">Arama ekranının dikey modda sabit kalmak yerine cihazın dönüşünü takip etmesini sağlar. Düzen dikey mod için tasarlandı, yatay modda sıkışık görünebilir</string>
     <string name="XgCallsSection">Aramalar</string>
+    <string name="XgCameraRearFirst">Arka lens ile başlat</string>
+    <string name="XgCameraRearFirstInfo">Ek kamerasını her seferinde arka lensle aç, son kullandığın lensle değil</string>
     <string name="XgCameraSound">Kamera ve ses</string>
     <string name="XgCategoryAppearance">Tasarım</string>
     <string name="XgCenterTitleChats">Sohbetlerdeki başlık</string>

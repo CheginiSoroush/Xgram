@@ -399,6 +399,8 @@
     <string name="XgCallRotation">چرخش صفحه تماس</string>
     <string name="XgCallRotationInfo">به صفحه تماس اجازه می‌دهد به‌جای ماندن در حالت عمودی، از چرخش دستگاه پیروی کند. چیدمان برای حالت عمودی طراحی شده و در حالت افقی ممکن است فشرده به نظر برسد</string>
     <string name="XgCallsSection">تماس‌ها</string>
+    <string name="XgCameraRearFirst">شروع با لنز پشتی</string>
+    <string name="XgCameraRearFirstInfo">دوربین پیوست را هر بار روی لنز پشتی باز کن، نه لنزی که آخرین بار استفاده کردی</string>
     <string name="XgCameraSound">دوربین و صدا</string>
     <string name="XgCategoryAppearance">طراحی</string>
     <string name="XgCenterTitleChats">عنوان در گفتگوها</string>

@@ -402,6 +402,8 @@ Esta acción no se puede deshacer.</string>
     <string name="XgCallRotation">Rotar la pantalla de llamada</string>
     <string name="XgCallRotationInfo">Permite que la pantalla de llamada siga la rotación del dispositivo.</string>
     <string name="XgCallsSection">Llamadas</string>
+    <string name="XgCameraRearFirst">Iniciar con la lente trasera</string>
+    <string name="XgCameraRearFirstInfo">Abre la cámara de adjuntos siempre con la lente trasera, no con la última que usaste</string>
     <string name="XgCameraSound">Cámara y sonido</string>
     <string name="XgCategoryAppearance">Diseño</string>
     <string name="XgCenterTitleChats">Título en los chats</string>

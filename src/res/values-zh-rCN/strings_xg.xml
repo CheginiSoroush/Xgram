@@ -399,6 +399,8 @@
     <string name="XgCallRotation">旋转通话屏幕</string>
     <string name="XgCallRotationInfo">让通话屏幕跟随设备旋转，而不是固定为竖屏。布局针对竖屏设计，横屏下可能显得拥挤</string>
     <string name="XgCallsSection">通话</string>
+    <string name="XgCameraRearFirst">以后置镜头启动</string>
+    <string name="XgCameraRearFirstInfo">每次打开附件相机时都使用后置镜头，而不是上次使用的镜头</string>
     <string name="XgCameraSound">相机与声音</string>
     <string name="XgCategoryAppearance">设计</string>
     <string name="XgCenterTitleChats">聊天内的标题</string>

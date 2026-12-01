@@ -401,6 +401,8 @@
     <string name="XgCallRotation">Rotate the call screen</string>
     <string name="XgCallRotationInfo">Lets the call screen follow the device rotation instead of staying in portrait. The layout is designed for portrait and may look cramped in landscape</string>
     <string name="XgCallsSection">Calls</string>
+    <string name="XgCameraRearFirst">Start on the rear lens</string>
+    <string name="XgCameraRearFirstInfo">Open the attachment camera on the rear lens every time, not the lens you used last</string>
     <string name="XgCameraSound">Camera and sound</string>
     <string name="XgCategoryAppearance">Design</string>
     <string name="XgCenterTitleChats">Title in chats</string>
