@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 49,
-    "pending": 21,
+    "patch": 51,
+    "pending": 19,
     "native": 6,
     "skip": 5
   },
@@ -126,8 +126,8 @@
     {
       "name": "Exact numbers",
       "category": "Interface",
-      "status": "pending",
-      "note": "12,345 instead of 12.3K"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_ROUNDING short-circuits LocaleController.formatShortNumber to full formatted counts (debloat__disable-rounding)"
     },
     {
       "name": "Faster downloads",
@@ -271,7 +271,8 @@
     {
       "name": "Hide time on stickers",
       "category": "Interface",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.STICKER_TIME_MODE hides time/read checks on stickers and animated emoji (feature__stickers, xgram__translator)"
     },
     {
       "name": "Hide translate bar",
