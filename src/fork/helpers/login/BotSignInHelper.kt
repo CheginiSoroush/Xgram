@@ -33,8 +33,8 @@ object BotSignInHelper {
         input.isSingleLine = true
         val wrap = FrameLayout(context)
         val params = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
-        params.leftMargin = AndroidUtilities.dp(24)
-        params.rightMargin = AndroidUtilities.dp(24)
+        params.leftMargin = AndroidUtilities.dp(24f)
+        params.rightMargin = AndroidUtilities.dp(24f)
         wrap.addView(input, params)
         AlertDialog.Builder(context)
             .setTitle(context.getString(R.string.XgBotTokenSignIn))
