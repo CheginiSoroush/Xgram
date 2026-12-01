@@ -733,3 +733,4 @@ xgram/hide-contacts-on-telegram.patch
 xgram/disable-chat-swipe.patch
 xgram/hide-popular-apps.patch
 xgram/hide-channel-bar-buttons.patch
+xgram/gallery-camera-on-tap.patch

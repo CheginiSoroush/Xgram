@@ -915,6 +915,8 @@
     <string name="XgFrameCopied">فریم در کلیپ‌بورد کپی شد</string>
     <string name="XgFreeProxies">پروکسی‌های رایگان</string>
     <string name="XgFreeProxiesInfo">یک لیست عمومی از پروکسی‌های MTProto را می‌گیرد، آن‌ها را زمان‌سنجی می‌کند و ۱۰ تای سریع‌تر را در لیست پروکسی نگه می‌دارد، هر ۶ ساعت به‌روز می‌شود. تلگرام از آن‌ها عبور می‌کند مگر وقتی پروکسی خودت روشن باشد، و صفحه ورود همیشه دکمه‌ی پروکسی را نشان می‌دهد.</string>
+    <string name="XgGalleryCameraOnTap">دوربین گالری با لمس</string>
+    <string name="XgGalleryCameraOnTapInfo">جلوی گالری پیوست‌ها را می‌گیرد که موقع باز شدن دوربین را روشن کند یا دسترسی دوربین بخواهد. دوربین با لمس خانهٔ آن روشن می‌شود.</string>
     <string name="XgGhostDisabled">حالت روح غیرفعال شد</string>
     <string name="XgGhostEnabled">حالت روح فعال شد</string>
     <string name="XgGhostFeatures">فعالیت پنهان</string>

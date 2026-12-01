@@ -915,6 +915,8 @@
     <string name="XgFrameCopied">帧已复制到剪贴板</string>
     <string name="XgFreeProxies">免费代理</string>
     <string name="XgFreeProxiesInfo">下载公开的 MTProto 代理列表，测速后把最快的 10 个保留在代理列表里，每 6 小时刷新一次。只要你自己的代理没有在使用，Telegram 就会经由它们连接，登录界面也始终显示代理按钮。</string>
+    <string name="XgGalleryCameraOnTap">点按启动图库相机</string>
+    <string name="XgGalleryCameraOnTapInfo">附件图库打开时不再启动相机或请求相机权限。点按其方块时才启动。</string>
     <string name="XgGhostDisabled">幽灵模式已禁用</string>
     <string name="XgGhostEnabled">幽灵模式已启用</string>
     <string name="XgGhostFeatures">隐身活动</string>

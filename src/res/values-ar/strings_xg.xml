@@ -919,6 +919,8 @@
     <string name="XgFrameCopied">تم نسخ الإطار إلى الحافظة</string>
     <string name="XgFreeProxies">بروكسيات مجانية</string>
     <string name="XgFreeProxiesInfo">ينزّل قائمة عامة من بروكسيات MTProto، يقيسها ويحتفظ بأسرع 10 منها في قائمة البروكسيات، مع تحديث كل 6 ساعات. يتصل تيليجرام عبرها ما لم يكن بروكسي خاص بك قيد الاستخدام، وتُظهر شاشة الدخول زر البروكسي دائماً.</string>
+    <string name="XgGalleryCameraOnTap">كاميرا المعرض عند اللمس</string>
+    <string name="XgGalleryCameraOnTapInfo">يمنع معرض المرفقات من تشغيل الكاميرا أو طلب إذن الكاميرا عند الفتح. تبدأ الكاميرا عند لمس مربعها.</string>
     <string name="XgGhostDisabled">تم تعطيل وضع الشبح</string>
     <string name="XgGhostEnabled">تم تفعيل وضع الشبح</string>
     <string name="XgGhostFeatures">النشاط المخفي</string>

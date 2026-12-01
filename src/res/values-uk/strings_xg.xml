@@ -915,6 +915,8 @@
     <string name="XgFrameCopied">Кадр скопійовано в буфер обміну</string>
     <string name="XgFreeProxies">Безкоштовні проксі</string>
     <string name="XgFreeProxiesInfo">Завантажує публічний список MTProto-проксі, перевіряє їх і тримає 10 найшвидших у списку проксі, оновлюючи кожні 6 годин. Telegram з\'єднується через них, якщо не використовується ваш власний проксі, а на екрані входу завжди є кнопка проксі.</string>
+    <string name="XgGalleryCameraOnTap">Камера галереї за дотиком</string>
+    <string name="XgGalleryCameraOnTapInfo">Не дає галереї вкладень запускати камеру чи запитувати доступ до неї при відкритті. Камера стартує за дотиком її плитки.</string>
     <string name="XgGhostDisabled">Режим примари вимкнено</string>
     <string name="XgGhostEnabled">Режим примари увімкнено</string>
     <string name="XgGhostFeatures">Прихована активність</string>

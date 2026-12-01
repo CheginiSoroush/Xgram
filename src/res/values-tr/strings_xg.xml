@@ -916,6 +916,8 @@
     <string name="XgFrameCopied">Kare panoya kopyalandı</string>
     <string name="XgFreeProxies">Ücretsiz proxy\'ler</string>
     <string name="XgFreeProxiesInfo">Herkese açık bir MTProto proxy listesi indirir, onları ölçer ve en hızlı 10 tanesini proxy listesinde tutur, 6 saatte bir yeniler. Kendi proxy\'nizin kullanılmadığı durumlarda Telegram bunlar üzerinden bağlanır ve giriş ekranı her zaman proxy düğmesini gösterir.</string>
+    <string name="XgGalleryCameraOnTap">Dokununca galeri kamerası</string>
+    <string name="XgGalleryCameraOnTapInfo">Ek galerisinin açılınca kamerayı başlatmasını veya kamera izni istemesini engeller. Kamera, kutusuna dokununca başlar.</string>
     <string name="XgGhostDisabled">Hayalet Modu devre dışı</string>
     <string name="XgGhostEnabled">Hayalet Modu etkin</string>
     <string name="XgGhostFeatures">Gizli Etkinlik</string>

@@ -929,6 +929,8 @@ Tocca per personalizzare…</string>
     <string name="XgFrameCopied">Fotogramma copiato negli appunti</string>
     <string name="XgFreeProxies">Proxy gratuiti</string>
     <string name="XgFreeProxiesInfo">Scarica una lista pubblica di proxy MTProto, li misura e tiene i 10 più veloci nella lista dei proxy, rinnovata ogni 6 ore. Telegram passa attraverso di loro a meno che sia in uso un proxy tuo, e la schermata di accesso mostra sempre il pulsante proxy.</string>
+    <string name="XgGalleryCameraOnTap">Fotocamera della galleria al tocco</string>
+    <string name="XgGalleryCameraOnTapInfo">Impedisce alla galleria degli allegati di avviare la fotocamera o chiederne l'accesso all'apertura. La fotocamera parte al tocco della sua casella.</string>
     <string name="XgGhostDisabled">Modalità Fantasma disattivata</string>
     <string name="XgGhostEnabled">Modalità Fantasma attivata</string>
     <string name="XgGhostFeatures">Attività nascosta</string>

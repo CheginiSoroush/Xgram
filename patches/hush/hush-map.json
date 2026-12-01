@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 61,
-    "pending": 9,
+    "patch": 62,
+    "pending": 8,
     "native": 6,
     "skip": 5
   },
@@ -154,7 +154,8 @@
     {
       "name": "Gallery camera on tap",
       "category": "Privacy",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.GALLERY_CAMERA_ON_TAP skips the open-time initCamera pre-warm in ChatAttachAlertPhotoLayout (xgram__gallery-camera-on-tap)"
     },
     {
       "name": "Hide Contacts tab",
