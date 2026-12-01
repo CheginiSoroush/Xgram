@@ -331,9 +331,13 @@
     <string name="XgBookmarksLimit">Bookmark limit reached (%1$d per chat)</string>
     <string name="XgBotHelp">Bot Help</string>
     <string name="XgBotSettings">Bot Settings</string>
+    <string name="XgBotTokenDialogHint">Bot token from @BotFather</string>
+    <string name="XgBotTokenInvalid">That token didn\'t work. Copy the full token from @BotFather and try again.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">Log in as a bot with a token from @BotFather; limited to Bot API capabilities.</string>
     <string name="XgBotTokenLoginTitle">Bot token</string>
+    <string name="XgBotTokenSignIn">Sign in with a bot token</string>
+    <string name="XgBotTokenSignInInfo">Add a Sign in with a bot token button to the login screen, so an account can sign in as a bot made with @BotFather. The bot sees a chat once someone messages it, without older history, contacts or stickers.</string>
     <string name="XgBottomTabs">Bottom tabs</string>
     <string name="XgBottomTabsDisableProfileSwipe">Disable swipe up on Profile</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">The account menu will still open with a long press.</string>

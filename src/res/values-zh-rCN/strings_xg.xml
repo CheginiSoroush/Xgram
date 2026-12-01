@@ -330,9 +330,13 @@
     <string name="XgBookmarksLimit">已达到书签上限（每个聊天 %1$d 个）</string>
     <string name="XgBotHelp">机器人帮助</string>
     <string name="XgBotSettings">机器人设置</string>
+    <string name="XgBotTokenDialogHint">来自 @BotFather 的机器人令牌</string>
+    <string name="XgBotTokenInvalid">该令牌无效。请从 @BotFather 复制完整令牌后重试。</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">使用 @BotFather 的令牌以机器人身份登录，仅限 Bot API 能力。</string>
     <string name="XgBotTokenLoginTitle">机器人令牌</string>
+    <string name="XgBotTokenSignIn">使用机器人令牌登录</string>
+    <string name="XgBotTokenSignInInfo">在登录界面添加"使用机器人令牌登录"按钮，账号可以以 @BotFather 创建的机器人身份登录。有人给机器人发消息时它才会看到聊天，没有旧历史、联系人或贴纸。</string>
     <string name="XgBottomTabs">底部标签</string>
     <string name="XgBottomTabsDisableProfileSwipe">禁用个人资料标签的上滑手势</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">仍可通过长按打开账号菜单。</string>

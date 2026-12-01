@@ -332,9 +332,13 @@
     <string name="XgBookmarksLimit">تم بلوغ حد الإشارات المرجعية (%1$d لكل محادثة)</string>
     <string name="XgBotHelp">مساعدة البوت</string>
     <string name="XgBotSettings">إعدادات البوت</string>
+    <string name="XgBotTokenDialogHint">توكن البوت من @BotFather</string>
+    <string name="XgBotTokenInvalid">هذا التوكن لا يعمل. انسخ التوكن الكامل من @BotFather وحاول مجدداً.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">سجّل الدخول كبوت برمز من @BotFather؛ محدود بإمكانيات Bot API.</string>
     <string name="XgBotTokenLoginTitle">رمز البوت</string>
+    <string name="XgBotTokenSignIn">الدخول بتوكن بوت</string>
+    <string name="XgBotTokenSignInInfo">يضيف زر الدخول بتوكن بوت إلى شاشة الدخول، بحيث يمكن للحساب الدخول كبوت منشأ عبر @BotFather. يرى البوت محادثة بمجرد أن يرسل له أحدهم رسالة، بلا سجل قديم أو جهات اتصال أو ملصقات.</string>
     <string name="XgBottomTabs">علامات التبويب السفلية</string>
     <string name="XgBottomTabsDisableProfileSwipe">تعطيل السحب لأعلى على الملف الشخصي</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">ستظل قائمة الحسابات تفتح بالضغط المطوّل.</string>

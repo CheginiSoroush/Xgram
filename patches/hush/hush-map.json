@@ -52,7 +52,8 @@
     {
       "name": "Bot token sign-in",
       "category": "Chats",
-      "status": "pending"
+      "status": "native",
+      "note": "src/fork/helpers/login/BotSignInHelper.kt + phone screen button (xgram__bot-token-signin)"
     },
     {
       "name": "Bypass channel restrictions",

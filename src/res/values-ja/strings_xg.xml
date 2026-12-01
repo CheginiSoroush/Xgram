@@ -330,9 +330,13 @@
     <string name="XgBookmarksLimit">ブックマークの上限に達しました（チャットごとに %1$d 件）</string>
     <string name="XgBotHelp">ボットヘルプ</string>
     <string name="XgBotSettings">ボット設定</string>
+    <string name="XgBotTokenDialogHint">@BotFather のボットトークン</string>
+    <string name="XgBotTokenInvalid">そのトークンは使えませんでした。@BotFather から完全なトークンをコピーして、もう一度お試しください。</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">@BotFatherのトークンでボットとしてログインします。Bot APIの機能に限られます。</string>
     <string name="XgBotTokenLoginTitle">ボットトークン</string>
+    <string name="XgBotTokenSignIn">ボットトークンでログイン</string>
+    <string name="XgBotTokenSignInInfo">ログイン画面に「ボットトークンでログイン」ボタンを追加し、@BotFather で作ったボットとしてアカウントにログインできるようにします。ボットは誰かがメッセージを送るとチャットを表示し、古い履歴・連絡先・スタンプはありません。</string>
     <string name="XgBottomTabs">下部タブ</string>
     <string name="XgBottomTabsDisableProfileSwipe">プロフィールの上スワイプを無効にする</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">長押しでアカウントメニューを開くことは引き続きできます。</string>

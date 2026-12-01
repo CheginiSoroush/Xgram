@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 10:31:53 +0000
+Subject: add a bot token sign-in button to the phone screen behind a toggle
+
+---
+ .../src/main/java/org/telegram/ui/LoginActivity.java       | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -2420,6 +2420,13 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+                 });
+             }
+ 
++            if (com.xgram.XgConfig.BOT_TOKEN_SIGNIN.value && activityMode == MODE_LOGIN) {
++                org.telegram.ui.Cells.TextCell botTokenButton = new org.telegram.ui.Cells.TextCell(context);
++                botTokenButton.setText(com.xgram.helpers.login.BotSignInHelper.rowLabel(context), false);
++                botTokenButton.setOnClickListener(v -> com.xgram.helpers.login.BotSignInHelper.signIn(LoginActivity.this));
++                addView(botTokenButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.TOP, 16, 0, 16 + (LocaleController.isRTL && AndroidUtilities.isSmallScreen() ? 56 : 0), 0));
++            }
++
+             if (bottomMargin > 0 && !AndroidUtilities.isSmallScreen()) {
+                 Space bottomSpacer = new Space(context);
+                 bottomSpacer.setMinimumHeight(AndroidUtilities.dp(bottomMargin));

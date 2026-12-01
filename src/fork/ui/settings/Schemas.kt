@@ -795,6 +795,7 @@ object Schemas {
         }
 
         section(R.string.XgLoginSection) {
+            toggle(XgConfig.BOT_TOKEN_SIGNIN, R.string.XgBotTokenSignIn, R.string.XgBotTokenSignInInfo)
             toggle(XgConfig.TEST_SERVER_SIGNIN, R.string.XgTestServerSignIn, R.string.XgTestServerSignInInfo)
         }
     }

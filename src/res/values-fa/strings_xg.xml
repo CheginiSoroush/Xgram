@@ -330,9 +330,13 @@
     <string name="XgBookmarksLimit">به سقف نشانه‌ها رسیدید (%1$d در هر گفتگو)</string>
     <string name="XgBotHelp">راهنمای ربات</string>
     <string name="XgBotSettings">تنظیمات ربات</string>
+    <string name="XgBotTokenDialogHint">توکن ربات از @BotFather</string>
+    <string name="XgBotTokenInvalid">این توکن کار نکرد. توکن کامل را از @BotFather کپی کن و دوباره امتحان کن.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">با توکنی از @BotFather به‌عنوان ربات وارد شوید؛ محدود به امکانات Bot API.</string>
     <string name="XgBotTokenLoginTitle">توکن ربات</string>
+    <string name="XgBotTokenSignIn">ورود با توکن ربات</string>
+    <string name="XgBotTokenSignInInfo">دکمه‌ی ورود با توکن ربات را به صفحه‌ی ورود اضافه می‌کند، تا یک حساب بتواند به‌عنوان ربات ساخته‌شده با @BotFather وارد شود. ربات وقتی کسی به او پیام بدهد یک گفتگو می‌بیند، بدون تاریخچه‌ی قدیمی، مخاطب یا استیکر.</string>
     <string name="XgBottomTabs">زبانه‌های پایین</string>
     <string name="XgBottomTabsDisableProfileSwipe">غیرفعال کردن کشیدن به بالا روی نمایه</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">منوی حساب‌ها همچنان با فشار طولانی باز می‌شود.</string>

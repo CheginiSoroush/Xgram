@@ -330,9 +330,13 @@
     <string name="XgBookmarksLimit">Yer imi sınırına ulaşıldı (sohbet başına %1$d)</string>
     <string name="XgBotHelp">Bot Yardımı</string>
     <string name="XgBotSettings">Bot Ayarları</string>
+    <string name="XgBotTokenDialogHint">@BotFather\'dan bot tokenı</string>
+    <string name="XgBotTokenInvalid">Bu token çalışmadı. @BotFather\'dan tam tokenı kopyala ve tekrar dene.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">@BotFather\'dan alınan token ile bot olarak giriş yapın; yalnızca Bot API yetenekleriyle sınırlıdır.</string>
     <string name="XgBotTokenLoginTitle">Bot tokeni</string>
+    <string name="XgBotTokenSignIn">Bot tokenıyla giriş yap</string>
+    <string name="XgBotTokenSignInInfo">Giriş ekranına bot tokenıyla giriş yap düğmesi ekler; böylece bir hesap @BotFather ile oluşturulmuş bir bot olarak giriş yapabilir. Bot, biri ona mesaj gönderdiğinde bir sohbet görür; eski geçmiş, kişi veya çıkartma olmadan.</string>
     <string name="XgBottomTabs">Alt sekmeler</string>
     <string name="XgBottomTabsDisableProfileSwipe">Profilde yukarı kaydırmayı devre dışı bırak</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">Hesap menüsü uzun basıldığında açılmaya devam eder.</string>

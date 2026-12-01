@@ -330,9 +330,13 @@
     <string name="XgBookmarksLimit">Достигнут лимит закладок (%1$d на чат)</string>
     <string name="XgBotHelp">Помощь бота</string>
     <string name="XgBotSettings">Настройки бота</string>
+    <string name="XgBotTokenDialogHint">Токен бота от @BotFather</string>
+    <string name="XgBotTokenInvalid">Этот токен не сработал. Скопируйте полный токен от @BotFather и попробуйте снова.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">Вход в качестве бота по токену от @BotFather; доступно только то, что разрешает Bot API.</string>
     <string name="XgBotTokenLoginTitle">Токен бота</string>
+    <string name="XgBotTokenSignIn">Войти с токеном бота</string>
+    <string name="XgBotTokenSignInInfo">Добавляет на экран входа кнопку «Войти с токеном бота», чтобы аккаунт мог войти как бот, созданный через @BotFather. Бот увидит чат, как только кто-то напишет ему, без старой истории, контактов и стикеров.</string>
     <string name="XgBottomTabs">Нижние вкладки</string>
     <string name="XgBottomTabsDisableProfileSwipe">Отключить свайп вверх по профилю</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">Меню аккаунтов по-прежнему будет открываться долгим нажатием.</string>

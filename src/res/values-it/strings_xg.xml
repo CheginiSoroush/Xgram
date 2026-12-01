@@ -333,9 +333,13 @@ Questa azione non può essere annullata.</string>
     <string name="XgBookmarksLimit">Limite di segnalibri raggiunto (%1$d per chat)</string>
     <string name="XgBotHelp">Aiuto del bot</string>
     <string name="XgBotSettings">Impostazioni del bot</string>
+    <string name="XgBotTokenDialogHint">Token del bot da @BotFather</string>
+    <string name="XgBotTokenInvalid">Quel token non ha funzionato. Copia il token completo da @BotFather e riprova.</string>
     <string name="XgBotTokenLoginHint">123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</string>
     <string name="XgBotTokenLoginInfo">Accedi come bot con un token di @BotFather; limitato alle funzionalità della Bot API.</string>
     <string name="XgBotTokenLoginTitle">Token del bot</string>
+    <string name="XgBotTokenSignIn">Accedi con un token di bot</string>
+    <string name="XgBotTokenSignInInfo">Aggiunge alla schermata di accesso un pulsante per accedere con il token di un bot, così un account può entrare come bot creato con @BotFather. Il bot vede una chat non appena qualcuno gli scrive, senza cronologia, contatti o sticker.</string>
     <string name="XgBottomTabs">Schede in basso</string>
     <string name="XgBottomTabsDisableProfileSwipe">Disattiva lo scorrimento verso l\'alto su Profilo</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">Il menu degli account continuerà ad aprirsi con una pressione prolungata.</string>
