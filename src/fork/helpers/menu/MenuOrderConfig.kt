@@ -192,6 +192,7 @@ class ChatMenuConfig(key: String) : MenuOrderConfig<ChatMenuConfig.Item>(key, It
         CHAT_DELETE_MY_MESSAGES("chat_delete_my_messages", R.string.XgDeleteMyMessages, R.drawable.msg_delete),
         CHAT_DELETE_MY_REACTIONS("chat_delete_my_reactions", R.string.XgDeleteMyReactions, R.drawable.msg_reactions2),
         CHAT_FORWARD_ALL("chat_forward_all", R.string.XgForwardAll, R.drawable.msg_forward),
+        CHAT_MY_MESSAGES("chat_my_messages", R.string.XgMyMessages, R.drawable.msg_search),
         XGRAM_MENU("xgram_menu", R.string.XgChatMenuXgram, R.drawable.icon_settings_xg),
         ACTIONS("actions", R.string.XgActions, R.drawable.msg_settings_old);
 
@@ -204,7 +205,7 @@ class ChatMenuConfig(key: String) : MenuOrderConfig<ChatMenuConfig.Item>(key, It
         val isXgramMenuItem: Boolean
             get() = when (this) {
                 CLEAR_DELETED, TYPING_SPOOF, REGEX_CHAT_FILTERS, DELETED_MESSAGES, EDITED_MESSAGES,
-                GHOST_MODE, CHAT_LOCAL_NAME, CHAT_MARK_READ, SHOW_HIDDEN_MESSAGES -> true
+                GHOST_MODE, CHAT_LOCAL_NAME, CHAT_MARK_READ, SHOW_HIDDEN_MESSAGES, CHAT_MY_MESSAGES -> true
                 else -> false
             }
 
@@ -246,7 +247,7 @@ class ChatMenuConfig(key: String) : MenuOrderConfig<ChatMenuConfig.Item>(key, It
             Item.STATISTICS, Item.ADMINISTRATORS, Item.PERMISSIONS, Item.INVITE_LINKS,
             Item.LINKED_CHAT, Item.HIDE_TITLE, Item.CLEAR_DELETED,
             Item.CHAT_EXPORT, Item.CHAT_LOCAL_NAME, Item.CHAT_MARK_READ, Item.CHAT_DELETE_MY_MESSAGES, Item.CHAT_PROXY,
-            Item.CHAT_FORWARD_ALL, Item.CHAT_DELETE_MY_REACTIONS,
+            Item.CHAT_FORWARD_ALL, Item.CHAT_DELETE_MY_REACTIONS, Item.CHAT_MY_MESSAGES,
         )
     }
 }

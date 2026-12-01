@@ -1535,6 +1535,7 @@
     <string name="XgMutualContactIconLeft">نماد مخاطب دوطرفه پیش از عنوان</string>
     <string name="XgMutualContactIconLeftInfo">نمایش نماد مخاطب دوطرفه در سمت چپ عنوان عضو، به جای بعد از آن</string>
     <string name="XgMutualContactSection">مخاطبین متقابل</string>
+    <string name="XgMyMessages">پیام‌های من</string>
     <string name="XgNavigationDrawer">منوی کناری</string>
     <string name="XgNavigationDrawerInfo">منوی همبرگری کناریِ پیش از نسخه ۱۲٫۰ را برمی‌گرداند. نیاز به راه‌اندازی مجدد دارد.</string>
     <string name="XgNetworkAndNotifications">شبکه و اعلان‌ها</string>

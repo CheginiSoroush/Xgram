@@ -1549,6 +1549,7 @@ Toca para personalizar…</string>
     <string name="XgMutualContactIconLeft">Icono de mutuo antes del avatar</string>
     <string name="XgMutualContactIconLeftInfo">Muestra el icono de contacto mutuo a la izquierda del avatar</string>
     <string name="XgMutualContactSection">Contactos mutuos</string>
+    <string name="XgMyMessages">Mis mensajes</string>
     <string name="XgNavigationDrawer">Menú lateral de navegación</string>
     <string name="XgNavigationDrawerInfo">Restaura el menú lateral previo a la v12.0. Requiere reiniciar.</string>
     <string name="XgNetworkAndNotifications">Red y notificaciones</string>

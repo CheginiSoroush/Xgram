@@ -1539,6 +1539,7 @@
     <string name="XgMutualContactIconLeft">Before the avatar</string>
     <string name="XgMutualContactIconLeftInfo">Put the icon to the left of the avatar.</string>
     <string name="XgMutualContactSection">Mutual contacts</string>
+    <string name="XgMyMessages">My messages</string>
     <string name="XgNavigationDrawer">Navigation drawer</string>
     <string name="XgNavigationDrawerInfo">Brings back the pre-12.0 hamburger side drawer.</string>
     <string name="XgNetworkAndNotifications">Network and notifications</string>

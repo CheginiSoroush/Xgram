@@ -1534,6 +1534,7 @@
     <string name="XgMutualContactIconLeft">相互連絡先アイコンをタイトルの前に表示</string>
     <string name="XgMutualContactIconLeftInfo">相互連絡先アイコンをメンバーのタイトルの後ろではなく左側に表示します</string>
     <string name="XgMutualContactSection">相互連絡先</string>
+    <string name="XgMyMessages">自分のメッセージ</string>
     <string name="XgNavigationDrawer">ナビゲーションドロワー</string>
     <string name="XgNavigationDrawerInfo">12.0 以前のハンバーガーサイドドロワーを復活させます。</string>
     <string name="XgNetworkAndNotifications">ネットワークと通知</string>

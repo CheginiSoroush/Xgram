@@ -1543,6 +1543,7 @@
     <string name="XgMutualContactIconLeft">أيقونة الاتصال المتبادل قبل اللقب</string>
     <string name="XgMutualContactIconLeftInfo">عرض أيقونة الاتصال المتبادل على يسار لقب العضو بدلًا من بعده</string>
     <string name="XgMutualContactSection">جهات الاتصال المتبادلة</string>
+    <string name="XgMyMessages">رسائلي</string>
     <string name="XgNavigationDrawer">القائمة الجانبية</string>
     <string name="XgNavigationDrawerInfo">تعيد القائمة الجانبية القديمة (ما قبل 12.0). يتطلب إعادة التشغيل.</string>
     <string name="XgNetworkAndNotifications">الشبكة والإشعارات</string>

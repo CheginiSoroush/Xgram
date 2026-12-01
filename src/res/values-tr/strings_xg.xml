@@ -1536,6 +1536,7 @@
     <string name="XgMutualContactIconLeft">Karşılıklı kişi simgesi unvandan önce</string>
     <string name="XgMutualContactIconLeftInfo">Karşılıklı kişi simgesini üye unvanından sonra değil, solunda göster</string>
     <string name="XgMutualContactSection">Karşılıklı kişiler</string>
+    <string name="XgMyMessages">Mesajlarım</string>
     <string name="XgNavigationDrawer">Gezinme menüsü</string>
     <string name="XgNavigationDrawerInfo">v12.0 öncesi sol yan menüyü geri getirir.</string>
     <string name="XgNetworkAndNotifications">Ağ ve bildirimler</string>

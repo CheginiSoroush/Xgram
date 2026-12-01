@@ -1537,6 +1537,7 @@
     <string name="XgMutualContactIconLeft">Перед аватаркою</string>
     <string name="XgMutualContactIconLeftInfo">Ставити значок ліворуч від аватарки.</string>
     <string name="XgMutualContactSection">Взаємні контакти</string>
+    <string name="XgMyMessages">Мої повідомлення</string>
     <string name="XgNavigationDrawer">Бічна панель (Drawer)</string>
     <string name="XgNavigationDrawerInfo">Повертає бічне гамбургер-меню з версій до 12.0.</string>
     <string name="XgNetworkAndNotifications">Мережа та сповіщення</string>

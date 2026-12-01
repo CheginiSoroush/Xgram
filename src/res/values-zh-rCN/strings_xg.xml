@@ -1534,6 +1534,7 @@
     <string name="XgMutualContactIconLeft">互为联系人图标显示在头衔前</string>
     <string name="XgMutualContactIconLeftInfo">将互为联系人图标显示在成员头衔左侧，而不是右侧</string>
     <string name="XgMutualContactSection">互为联系人</string>
+    <string name="XgMyMessages">我的消息</string>
     <string name="XgNavigationDrawer">侧边抽屉</string>
     <string name="XgNavigationDrawerInfo">恢复 12.0 之前的汉堡侧边抽屉。</string>
     <string name="XgNetworkAndNotifications">网络与通知</string>

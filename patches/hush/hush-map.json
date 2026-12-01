@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 67,
-    "pending": 3,
+    "patch": 68,
+    "pending": 2,
     "native": 6,
     "skip": 5
   },
@@ -346,8 +346,8 @@
     {
       "name": "My messages",
       "category": "Search",
-      "status": "pending",
-      "note": "search your own messages"
+      "status": "patch",
+      "note": "ChatMenuConfig item CHAT_MY_MESSAGES (off by default) opens the from-you search via searchUserMessages (xgram__my-messages)"
     },
     {
       "name": "Never send an uncropped photo",

@@ -1549,6 +1549,7 @@ Tocca per personalizzare…</string>
     <string name="XgMutualContactIconLeft">Icona di reciprocità prima dell\'avatar</string>
     <string name="XgMutualContactIconLeftInfo">Mostra l\'icona del contatto reciproco a sinistra dell\'avatar</string>
     <string name="XgMutualContactSection">Contatti reciproci</string>
+    <string name="XgMyMessages">I miei messaggi</string>
     <string name="XgNavigationDrawer">Menu di navigazione laterale</string>
     <string name="XgNavigationDrawerInfo">Ripristina il menu laterale a scomparsa precedente alla 12.0. Richiede il riavvio.</string>
     <string name="XgNetworkAndNotifications">Rete e notifiche</string>

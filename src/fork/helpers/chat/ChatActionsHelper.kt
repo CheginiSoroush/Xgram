@@ -122,6 +122,8 @@ object ChatActionsHelper {
     private fun isXgramItemAvailable(item: ChatMenuConfig.Item, activity: ChatActivity): Boolean {
         val notEncrypted = activity.currentEncryptedChat == null && activity.dialogId != 0L
         return when (item) {
+            ChatMenuConfig.Item.CHAT_MY_MESSAGES ->
+                activity.currentChat != null && !ChatObject.isChannel(activity.currentChat)
             ChatMenuConfig.Item.GHOST_MODE ->
                 activity.dialogId != UserConfig.getInstance(activity.currentAccount).clientUserId &&
                     !GhostHelper.isChannelDialog(activity.dialogId)
@@ -189,6 +191,12 @@ object ChatActionsHelper {
             headerItem.lazilyAddSubItem(
                 ChatMenuConfig.Item.RECENT_ACTIONS.id, R.drawable.msg_log,
                 LocaleController.getString(R.string.EventLog),
+            )
+        }
+        if (isXgramItemAvailable(ChatMenuConfig.Item.CHAT_MY_MESSAGES, activity)) {
+            headerItem.lazilyAddSubItem(
+                ChatMenuConfig.Item.CHAT_MY_MESSAGES.id, R.drawable.msg_search,
+                LocaleController.getString(R.string.XgMyMessages),
             )
         }
         headerItem.lazilyAddSubItem(
@@ -579,6 +587,7 @@ object ChatActionsHelper {
 
             ChatMenuConfig.Item.GO_TO_BEGINNING.id -> ChatHelper.jumpToBeginning(activity)
             ChatMenuConfig.Item.GO_TO_MESSAGE.id -> showGoToMessageDialog(activity)
+            ChatMenuConfig.Item.CHAT_MY_MESSAGES.id -> searchMyMessages(activity)
             ChatMenuConfig.Item.DELETED_MESSAGES.id -> ArchiveChatHistory.open(activity, activity.dialogId, ArchiveChatHistory.KIND_DELETED)
             ChatMenuConfig.Item.EDITED_MESSAGES.id -> ArchiveChatHistory.open(activity, activity.dialogId, ArchiveChatHistory.KIND_EDITED)
             ChatMenuConfig.Item.STATISTICS.id -> {
@@ -652,6 +661,13 @@ object ChatActionsHelper {
             else -> return false
         }
         return true
+    }
+
+    private fun searchMyMessages(activity: ChatActivity) {
+        if (activity.currentChat == null || ChatObject.isChannel(activity.currentChat)) return
+        val self = MessagesController.getInstance(activity.currentAccount).getUser(UserConfig.getInstance(activity.currentAccount).clientUserId) ?: return
+        activity.openSearchWithText("")
+        activity.searchUserMessages(self, null)
     }
 
     private fun openInDiscussionGroup(activity: ChatActivity) {
