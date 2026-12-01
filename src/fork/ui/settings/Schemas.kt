@@ -157,6 +157,7 @@ object Schemas {
             toggle(XgConfig.DISABLE_INTRO_STICKER, R.string.XgDisableIntroSticker, R.string.XgDisableIntroStickerInfo)
         }
         section(R.string.XgMentionsAndSearch) {
+            toggle(XgConfig.HIDE_POPULAR_APPS, R.string.XgHidePopularApps, R.string.XgHidePopularAppsInfo)
             custom(
                 "mention-separator", R.string.XgMentionSeparator,
                 build = { _, id ->

@@ -731,3 +731,4 @@ xgram/disable-call-debug.patch
 xgram/ignore-muted-mentions.patch
 xgram/hide-contacts-on-telegram.patch
 xgram/disable-chat-swipe.patch
+xgram/hide-popular-apps.patch

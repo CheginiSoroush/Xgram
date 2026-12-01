@@ -1039,6 +1039,8 @@
     <string name="XgHidePinnedForever">Bu sohbette her zaman</string>
     <string name="XgHidePinnedTitle">Sabitlenmiş mesajları gizle</string>
     <string name="XgHidePinnedUntilNew">Yeni bir mesaj sabitlenene kadar</string>
+    <string name="XgHidePopularApps">Popüler uygulamaları gizle</string>
+    <string name="XgHidePopularAppsInfo">Aramadaki Uygulamalar sekmesindeki Popüler uygulamalar listesini gizler ve Telegram'ın onu yüklemesini engeller.</string>
     <string name="XgHidePremiumBadge">Premium rozetini gizle</string>
     <string name="XgHideProfileColorfulBackground">Renkli profil arka planını gizle</string>
     <string name="XgHideProfileGiftButton">Hediye düğmesini gizle</string>

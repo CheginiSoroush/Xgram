@@ -1042,6 +1042,8 @@
     <string name="XgHidePinnedForever">Always in this chat</string>
     <string name="XgHidePinnedTitle">Hide pinned messages</string>
     <string name="XgHidePinnedUntilNew">Until a new message is pinned</string>
+    <string name="XgHidePopularApps">Hide popular apps</string>
+    <string name="XgHidePopularAppsInfo">Hides the Popular apps list on the Apps tab of search and stops Telegram from loading it.</string>
     <string name="XgHidePremiumBadge">Premium badge</string>
     <string name="XgHideProfileColorfulBackground">Colorful background</string>
     <string name="XgHideProfileGiftButton">Gift button</string>

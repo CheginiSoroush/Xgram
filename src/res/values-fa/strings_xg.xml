@@ -1038,6 +1038,8 @@
     <string name="XgHidePinnedForever">همیشه در این گفتگو</string>
     <string name="XgHidePinnedTitle">پنهان کردن پیام‌های سنجاق‌شده</string>
     <string name="XgHidePinnedUntilNew">تا سنجاق شدن پیام جدید</string>
+    <string name="XgHidePopularApps">مخفی کردن اپ‌های محبوب</string>
+    <string name="XgHidePopularAppsInfo">فهرست «اپ‌های محبوب» را در زبانهٔ اپ‌های جستجو مخفی می‌کند و جلوی بارگیری آن توسط تلگرام را می‌گیرد.</string>
     <string name="XgHidePremiumBadge">پنهان کردن نشان پریمیوم</string>
     <string name="XgHideProfileColorfulBackground">پنهان کردن پس‌زمینه رنگی نمایه</string>
     <string name="XgHideProfileGiftButton">پنهان کردن دکمه هدیه</string>

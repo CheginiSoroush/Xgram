@@ -1038,6 +1038,8 @@
     <string name="XgHidePinnedForever">在此聊天中始终隐藏</string>
     <string name="XgHidePinnedTitle">隐藏置顶消息</string>
     <string name="XgHidePinnedUntilNew">直到有新消息被置顶</string>
+    <string name="XgHidePopularApps">隐藏热门应用</string>
+    <string name="XgHidePopularAppsInfo">隐藏搜索中“应用”标签页里的“热门应用”列表，并阻止 Telegram 加载它。</string>
     <string name="XgHidePremiumBadge">隐藏 Premium 徽章</string>
     <string name="XgHideProfileColorfulBackground">隐藏彩色的个人资料背景</string>
     <string name="XgHideProfileGiftButton">隐藏礼物按钮</string>

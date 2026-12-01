@@ -1427,6 +1427,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val DISABLE_CHAT_SWIPE = BoolItem("disable_chat_swipe", false)
 
     @JvmField
+    val HIDE_POPULAR_APPS = BoolItem("hide_popular_apps", true)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

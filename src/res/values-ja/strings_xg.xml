@@ -1038,6 +1038,8 @@
     <string name="XgHidePinnedForever">このチャットでは常に</string>
     <string name="XgHidePinnedTitle">ピン留めメッセージを非表示</string>
     <string name="XgHidePinnedUntilNew">新しいメッセージがピン留めされるまで</string>
+    <string name="XgHidePopularApps">人気アプリを非表示</string>
+    <string name="XgHidePopularAppsInfo">検索のアプリタブにある「人気のアプリ」リストを非表示にし、Telegramが読み込むのを止めます。</string>
     <string name="XgHidePremiumBadge">Premiumバッジを非表示</string>
     <string name="XgHideProfileColorfulBackground">カラフルなプロフィール背景を非表示</string>
     <string name="XgHideProfileGiftButton">ギフトボタンを非表示</string>

@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 58,
-    "pending": 12,
+    "patch": 60,
+    "pending": 10,
     "native": 6,
     "skip": 5
   },
@@ -224,7 +224,8 @@
     {
       "name": "Hide greeting stickers",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_INTRO_STICKER keeps the greeting sticker out of empty private chats (debloat__intro-sticker)"
     },
     {
       "name": "Hide keyboard on scroll",
@@ -247,7 +248,8 @@
     {
       "name": "Hide popular apps",
       "category": "Search",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.HIDE_POPULAR_APPS (on by default) short-circuits PopularBots.load (xgram__hide-popular-apps)"
     },
     {
       "name": "Hide promotional banners",

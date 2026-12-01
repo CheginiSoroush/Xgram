@@ -1052,6 +1052,8 @@ Toca para personalizar…</string>
     <string name="XgHidePinnedForever">Siempre en este chat</string>
     <string name="XgHidePinnedTitle">Ocultar mensajes fijados</string>
     <string name="XgHidePinnedUntilNew">Hasta que se fije un mensaje nuevo</string>
+    <string name="XgHidePopularApps">Ocultar aplicaciones populares</string>
+    <string name="XgHidePopularAppsInfo">Oculta la lista de aplicaciones populares en la pestaña Aplicaciones de búsqueda y evita que Telegram la cargue.</string>
     <string name="XgHidePremiumBadge">Ocultar insignia de Premium</string>
     <string name="XgHideProfileColorfulBackground">Ocultar fondo colorido de perfil</string>
     <string name="XgHideProfileGiftButton">Ocultar botón de regalo</string>

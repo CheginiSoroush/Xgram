@@ -1042,6 +1042,8 @@
     <string name="XgHidePinnedForever">دائماً في هذه المحادثة</string>
     <string name="XgHidePinnedTitle">إخفاء الرسائل المثبتة</string>
     <string name="XgHidePinnedUntilNew">حتى تثبيت رسالة جديدة</string>
+    <string name="XgHidePopularApps">إخفاء التطبيقات الشائعة</string>
+    <string name="XgHidePopularAppsInfo">يخفي قائمة التطبيقات الشائعة في تبويب التطبيقات بالبحث ويمنع تيليجرام من تحميلها.</string>
     <string name="XgHidePremiumBadge">إخفاء شارة Premium</string>
     <string name="XgHideProfileColorfulBackground">إخفاء خلفية الملف الشخصي الملونة</string>
     <string name="XgHideProfileGiftButton">إخفاء زر الهدية</string>

@@ -1038,6 +1038,8 @@
     <string name="XgHidePinnedForever">Завжди в цьому чаті</string>
     <string name="XgHidePinnedTitle">Приховати закріплені повідомлення</string>
     <string name="XgHidePinnedUntilNew">До нового закріпленого повідомлення</string>
+    <string name="XgHidePopularApps">Приховати популярні застосунки</string>
+    <string name="XgHidePopularAppsInfo">Приховує список «Популярні застосунки» на вкладці «Застосунки» пошуку та забороняє Telegram його завантажувати.</string>
     <string name="XgHidePremiumBadge">Значок Premium</string>
     <string name="XgHideProfileColorfulBackground">Кольоровий фон</string>
     <string name="XgHideProfileGiftButton">Кнопка подарунка</string>
