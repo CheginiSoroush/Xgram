@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 39,
-    "pending": 31,
+    "patch": 49,
+    "pending": 21,
     "native": 6,
     "skip": 5
   },
@@ -24,7 +24,8 @@
     {
       "name": "Add Repeat to the message menu",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "MessageMenuConfig items REPEAT / COPY_PHOTO / DETAILS / FORWARD_NO_QUOTE, off by default (xgram__ios-message-menu, feature__message-menu)"
     },
     {
       "name": "Allow chat blur on slower phones",
@@ -113,12 +114,14 @@
     {
       "name": "Disable pull to next channel",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_PULL_TO_NEXT (on by default) + XgConfig.DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC for topics (debloat__disable-pull-to-next)"
     },
     {
       "name": "Disable update checks",
       "category": "Updates",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.UPDATES_ENABLED + helpers/update; xgram ships its own updater, telegram.org checks stay off"
     },
     {
       "name": "Exact numbers",
@@ -188,7 +191,8 @@
     {
       "name": "Hide blocked users in groups",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "BlockedMessagesHelper hides/suppresses messages and notifications from blocked users (feature__hide-blocked-messages)"
     },
     {
       "name": "Hide channel bar buttons",
@@ -277,7 +281,8 @@
     {
       "name": "Holiday look all year",
       "category": "Theme",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.ACTION_BAR_SNOWFLAKES forces the holiday animation and snow year-round (xgram__chat-snowflakes, xgram__snowflakes-ignore-lite-mode)"
     },
     {
       "name": "HushTelegram icon and name",
@@ -310,13 +315,14 @@
     {
       "name": "Keep videos muted on volume keys",
       "category": "Playback",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_VOLUME_PLAY_VIDEO (on by default) gates volume-key video playback (debloat__volume-keys-videos)"
     },
     {
       "name": "Lyrics and song dates",
       "category": "Playback",
-      "status": "pending",
-      "note": "add lrclib.net as a synced-lyrics source plus song dates"
+      "status": "patch",
+      "note": "lrclib.net synced lyrics in the md3 player (src/fork/helpers/player/Md3PlayerLyrics.kt)"
     },
     {
       "name": "Message times with seconds",
@@ -357,7 +363,8 @@
     {
       "name": "Quiet contacts nag",
       "category": "Interface",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_CONTACTS_PERMISSION_NAG (on by default)"
     },
     {
       "name": "Repair Firebase push registration",
@@ -374,8 +381,8 @@
     {
       "name": "Save downloaded files",
       "category": "Playback",
-      "status": "pending",
-      "note": "keep finished downloads in system Downloads/Telegram"
+      "status": "patch",
+      "note": "uncached documents auto-save to Downloads + SaveToDownloads message menu item (bugfix__save-uncached-documents-to-downloads, xgram__kept-media)"
     },
     {
       "name": "Show user and chat IDs",
@@ -403,7 +410,8 @@
     {
       "name": "Suppress screenshot notification",
       "category": "Privacy",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.SUPPRESS_SCREENSHOT_NOTIFICATION behind ALLOW_SCREENSHOTS row (xgram__suppress-screenshot-notification, xgram__allow-screenshots)"
     },
     {
       "name": "Swipe back on profiles",
