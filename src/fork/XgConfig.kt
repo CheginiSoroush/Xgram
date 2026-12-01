@@ -1436,6 +1436,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val GALLERY_CAMERA_ON_TAP = BoolItem("gallery_camera_on_tap", false)
 
     @JvmField
+    val HIDE_TRANSLATE_BAR = BoolItem("hide_translate_bar", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

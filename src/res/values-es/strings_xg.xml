@@ -1103,6 +1103,8 @@ Toca para personalizar…</string>
     <string name="XgHideSystemAccount">Ocultar la cuenta en el sistema</string>
     <string name="XgHideSystemAccountInfo">Quita Xgram de la lista de cuentas del sistema. Mientras esté activado, los contactos no se sincronizan con la agenda del teléfono.</string>
     <string name="XgHideTitle">Ocultar título</string>
+    <string name="XgHideTranslateBar">Ocultar barra de traducción</string>
+    <string name="XgHideTranslateBarInfo">Oculta la barra de traducción en la parte superior de los chats en otro idioma. Traducir sigue en el menú del mensaje.</string>
     <string name="XgHideTrendingStickers">Ocultar stickers en tendencia</string>
     <string name="XgHideVerificationBadge">Ocultar insignia de verificación de organización</string>
     <string name="XgHideXgramSettings">Ocultar ajustes de Xgram</string>

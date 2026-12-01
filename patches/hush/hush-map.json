@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 62,
-    "pending": 8,
+    "patch": 63,
+    "pending": 7,
     "native": 6,
     "skip": 5
   },
@@ -286,7 +286,8 @@
     {
       "name": "Hide translate bar",
       "category": "Conversations",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.HIDE_TRANSLATE_BAR gates showTranslate in ChatActivity (xgram__hide-translate-bar); translate stays in the message menu"
     },
     {
       "name": "Holiday look all year",

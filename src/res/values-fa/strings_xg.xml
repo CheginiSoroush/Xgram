@@ -1089,6 +1089,8 @@
     <string name="XgHideSystemAccount">پنهان کردن حساب در سیستم</string>
     <string name="XgHideSystemAccountInfo">Xgram را از فهرست حساب‌های سیستم حذف می‌کند. تا زمانی که روشن است، مخاطبین با دفترچه تلفن همگام‌سازی نمی‌شوند.</string>
     <string name="XgHideTitle">پنهان کردن عنوان</string>
+    <string name="XgHideTranslateBar">مخفی کردن نوار ترجمه</string>
+    <string name="XgHideTranslateBarInfo">نوار ترجمهٔ بالای گپ‌هایی که به زبان دیگری هستند را مخفی می‌کند. ترجمه در منوی پیام باقی می‌ماند.</string>
     <string name="XgHideTrendingStickers">پنهان کردن استیکرهای پرطرفدار</string>
     <string name="XgHideVerificationBadge">پنهان کردن نشان تأیید سازمان</string>
     <string name="XgHideXgramSettings">پنهان کردن تنظیمات Xgram</string>

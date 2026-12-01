@@ -1090,6 +1090,8 @@
     <string name="XgHideSystemAccount">Hesabı sistemde gizle</string>
     <string name="XgHideSystemAccountInfo">Xgram\'ı sistemin hesap listesinden kaldırır. Açıkken kişiler telefon rehberiyle eşitlenmez.</string>
     <string name="XgHideTitle">Başlığı gizle</string>
+    <string name="XgHideTranslateBar">Çeviri çubuğunu gizle</string>
+    <string name="XgHideTranslateBarInfo">Başka bir dilde yazılan sohbetlerin üstündeki çeviri çubuğunu gizler. Çevir, mesaj menüsünde kalır.</string>
     <string name="XgHideTrendingStickers">Trend çıkartmaları gizle</string>
     <string name="XgHideVerificationBadge">Kuruluş doğrulama rozetini gizle</string>
     <string name="XgHideXgramSettings">Xgram ayarlarını gizle</string>

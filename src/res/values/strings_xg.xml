@@ -1093,6 +1093,8 @@
     <string name="XgHideSystemAccount">Hide account in system</string>
     <string name="XgHideSystemAccountInfo">Removes Xgram from the system Accounts list. Contacts are not synced to the phone book while this is on.</string>
     <string name="XgHideTitle">Hide title</string>
+    <string name="XgHideTranslateBar">Hide translate bar</string>
+    <string name="XgHideTranslateBarInfo">Hides the translate bar at the top of chats in another language. Translate stays in the message menu.</string>
     <string name="XgHideTrendingStickers">Trending stickers</string>
     <string name="XgHideVerificationBadge">Organization verification badge</string>
     <string name="XgHideXgramSettings">Hide Xgram settings</string>

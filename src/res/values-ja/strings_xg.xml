@@ -1089,6 +1089,8 @@
     <string name="XgHideSystemAccount">システムでアカウントを非表示</string>
     <string name="XgHideSystemAccountInfo">システムのアカウント一覧から Xgram を削除します。オンの間、連絡先は電話帳と同期されません。</string>
     <string name="XgHideTitle">タイトルを非表示</string>
+    <string name="XgHideTranslateBar">翻訳バーを非表示</string>
+    <string name="XgHideTranslateBarInfo">他の言語のチャット上部の翻訳バーを非表示にします。翻訳はメッセージメニューに残ります。</string>
     <string name="XgHideTrendingStickers">人気のスタンプを非表示</string>
     <string name="XgHideVerificationBadge">組織の認証バッジを非表示</string>
     <string name="XgHideXgramSettings">Xgram の設定を非表示</string>

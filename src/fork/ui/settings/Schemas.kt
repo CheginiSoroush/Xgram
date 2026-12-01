@@ -155,6 +155,7 @@ object Schemas {
             toggle(XgConfig.SHORTER_SWIPE_GESTURES, R.string.XgShorterSwipeGestures, R.string.XgShorterSwipeGesturesInfo)
             toggle(XgConfig.KEEP_CHATS_IN_STACK, R.string.XgKeepChatsInStack, R.string.XgKeepChatsInStackInfo)
             toggle(XgConfig.DISABLE_INTRO_STICKER, R.string.XgDisableIntroSticker, R.string.XgDisableIntroStickerInfo)
+            toggle(XgConfig.HIDE_TRANSLATE_BAR, R.string.XgHideTranslateBar, R.string.XgHideTranslateBarInfo)
         }
         section(R.string.XgMentionsAndSearch) {
             toggle(XgConfig.HIDE_POPULAR_APPS, R.string.XgHidePopularApps, R.string.XgHidePopularAppsInfo)

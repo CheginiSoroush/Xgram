@@ -1089,6 +1089,8 @@
     <string name="XgHideSystemAccount">Приховати акаунт у системі</string>
     <string name="XgHideSystemAccountInfo">Прибирає Xgram із системного списку акаунтів. Поки увімкнено, контакти не синхронізуються з телефонною книгою.</string>
     <string name="XgHideTitle">Приховати заголовок</string>
+    <string name="XgHideTranslateBar">Приховати панель перекладу</string>
+    <string name="XgHideTranslateBarInfo">Приховує панель перекладу вгорі чатів іншою мовою. «Перекласти» залишається в меню повідомлення.</string>
     <string name="XgHideTrendingStickers">Популярні наліпки</string>
     <string name="XgHideVerificationBadge">Значок верифікації організації</string>
     <string name="XgHideXgramSettings">Приховати налаштування Xgram</string>

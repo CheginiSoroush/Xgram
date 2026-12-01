@@ -1089,6 +1089,8 @@
     <string name="XgHideSystemAccount">在系统中隐藏账户</string>
     <string name="XgHideSystemAccountInfo">从系统账户列表中移除 Xgram。开启期间，联系人不会同步到手机通讯录。</string>
     <string name="XgHideTitle">隐藏标题</string>
+    <string name="XgHideTranslateBar">隐藏翻译栏</string>
+    <string name="XgHideTranslateBarInfo">隐藏其他语言聊天顶部的翻译栏。翻译保留在消息菜单中。</string>
     <string name="XgHideTrendingStickers">隐藏热门贴纸</string>
     <string name="XgHideVerificationBadge">隐藏组织认证徽章</string>
     <string name="XgHideXgramSettings">隐藏 Xgram 设置</string>

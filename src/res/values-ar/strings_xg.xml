@@ -1093,6 +1093,8 @@
     <string name="XgHideSystemAccount">إخفاء الحساب في النظام</string>
     <string name="XgHideSystemAccountInfo">يزيل Xgram من قائمة حسابات النظام. أثناء التفعيل لا تتم مزامنة جهات الاتصال مع دفتر الهاتف.</string>
     <string name="XgHideTitle">إخفاء العنوان</string>
+    <string name="XgHideTranslateBar">إخفاء شريط الترجمة</string>
+    <string name="XgHideTranslateBarInfo">يخفي شريط الترجمة أعلى الدردشات بلغة أخرى. الترجمة تبقى في قائمة الرسالة.</string>
     <string name="XgHideTrendingStickers">إخفاء الملصقات الرائجة</string>
     <string name="XgHideVerificationBadge">إخفاء شارة توثيق المؤسسة</string>
     <string name="XgHideXgramSettings">إخفاء إعدادات Xgram</string>
