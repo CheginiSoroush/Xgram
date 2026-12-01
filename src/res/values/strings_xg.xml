@@ -677,7 +677,7 @@
     <string name="XgDialogsSectionsSeparatePinned">Pinned separately</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Show pinned chats and archive as their own card</string>
     <string name="XgDisableAnalytics">Disable analytics</string>
-    <string name="XgDisableAnalyticsInfo">Stops Telegram from reporting how you use the app, like how long you read channel posts and what you tap on Premium screens, and keeps the camera from reporting your phone's maker and model.</string>
+    <string name="XgDisableAnalyticsInfo">Stops Telegram from reporting how you use the app, like how long you read channel posts and what you tap on Premium screens, and keeps the camera from reporting your phone\'s maker and model.</string>
     <string name="XgDisableBgParallax">Disable background parallax</string>
     <string name="XgDisableBotDraftTop">Keep bot drafts at bottom</string>
     <string name="XgDisableBrowserSwipeCollapse">Disable swipe-down to minimize browser</string>
@@ -1016,7 +1016,7 @@
     <string name="XgHideChatAvatarInfo">Removes the avatar from the chat header and keeps the three-dot menu. Tap the title to open the profile.</string>
     <string name="XgHideCollectibleStatus">Collectible status</string>
     <string name="XgHideContactsOnTelegram">Hide contacts on Telegram</string>
-    <string name="XgHideContactsOnTelegramInfo">Hides the "Your contacts on Telegram" list that shows under a short chat list. Chats, folders and search stay.</string>
+    <string name="XgHideContactsOnTelegramInfo">Hides the \"Your contacts on Telegram\" list that shows under a short chat list. Chats, folders and search stay.</string>
     <string name="XgHideCustomTheme">Hide custom theme</string>
     <string name="XgHideCustomWallpaper">Hide custom wallpaper</string>
     <string name="XgHideDevBadges">Disable Xgram badges</string>
@@ -1119,7 +1119,7 @@
     <string name="XgIconPacksUnsavedAlert">You have unsaved icon pack changes. Apply them and restart the app?</string>
     <string name="XgIconReplacement">Icon pack</string>
     <string name="XgIgnoreMutedMentions">Ignore mentions in muted chats</string>
-    <string name="XgIgnoreMutedMentionsInfo">Mentions and replies in groups or channels you've muted stop notifying you. Chats you haven't muted notify as before.</string>
+    <string name="XgIgnoreMutedMentionsInfo">Mentions and replies in groups or channels you\'ve muted stop notifying you. Chats you haven\'t muted notify as before.</string>
     <string name="XgIgnoreTranslationsDisabled">Ignore \"Translations disabled\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Show the translate banner even if the channel or user disabled translations.</string>
     <string name="XgIncomingMessages">Incoming messages</string>
@@ -1953,7 +1953,7 @@
     <string name="XgProfileSettingsRowsOrderInfo">Reorder or hide rows on the Settings screen. Drag to move, toggle to hide.</string>
     <string name="XgProfileSettingsRowsReset">Reset to default</string>
     <string name="XgProfileSwipeBack">Swipe back on profiles</string>
-    <string name="XgProfileSwipeBackInfo">A swipe right on a profile's photos or media tabs goes back, like the rest of the profile.</string>
+    <string name="XgProfileSwipeBackInfo">A swipe right on a profile\'s photos or media tabs goes back, like the rest of the profile.</string>
     <string name="XgProxyAggressiveRotation">Aggressive rotation</string>
     <string name="XgProxyAggressiveRotationInfo">While connecting, switches to the next proxy on every rotation timeout, even before checks finish. Needs proxy rotation on in the proxy list</string>
     <string name="XgProxyConnectChoice">Connect or just save</string>
@@ -2317,7 +2317,7 @@
     <string name="XgTextClassifierModeOffInfo">Disabling text classifier improves text selection responsiveness</string>
     <string name="XgTextDirection">Text direction items</string>
     <string name="XgTextDirectionControl">Control character</string>
-    <string name="XgTextDirectionFailed">Couldn't change the text.</string>
+    <string name="XgTextDirectionFailed">Couldn\'t change the text.</string>
     <string name="XgTextDirectionInfo">Adds Right to left, Left to right and Control character to the text menu of the message box, so you can set which way a line reads or add an invisible Unicode mark.</string>
     <string name="XgTextDirectionLtr">Left to right</string>
     <string name="XgTextDirectionRtl">Right to left</string>

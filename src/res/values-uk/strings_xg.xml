@@ -1012,7 +1012,7 @@
     <string name="XgHideChatAvatarInfo">Прибирає аватарку із шапки чату, залишається меню з трьома крапками. Профіль відкривається по тапу на назву.</string>
     <string name="XgHideCollectibleStatus">Колекційний статус</string>
     <string name="XgHideContactsOnTelegram">Приховати контакти в Telegram</string>
-    <string name="XgHideContactsOnTelegramInfo">Приховує список «Ваші контакти в Telegram», що з'являється під коротким списком чатів. Чати, папки та пошук залишаються.</string>
+    <string name="XgHideContactsOnTelegramInfo">Приховує список «Ваші контакти в Telegram», що з\'являється під коротким списком чатів. Чати, папки та пошук залишаються.</string>
     <string name="XgHideCustomTheme">Приховати власні теми</string>
     <string name="XgHideCustomWallpaper">Приховати власні шпалери</string>
     <string name="XgHideDevBadges">Вимкнути бейджі Xgram</string>

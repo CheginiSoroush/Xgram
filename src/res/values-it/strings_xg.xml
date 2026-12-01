@@ -110,7 +110,7 @@
     <string name="XgAiTranscribePrompt">Suggerimento per il riconoscimento</string>
     <string name="XgAiTranscribePromptInfo">Testo facoltativo che aiuta a riconoscere nomi e termini, ad esempio un elenco di parole. Viene inviato con ogni messaggio vocale.</string>
     <string name="XgAllowChatBlur">Consenti sfocatura su telefoni più lenti</string>
-    <string name="XgAllowChatBlurInfo">Telegram mantiene spenti l'intestazione e i pannelli sfocati sui telefoni più lenti. Attiva per consentirli comunque.</string>
+    <string name="XgAllowChatBlurInfo">Telegram mantiene spenti l\'intestazione e i pannelli sfocati sui telefoni più lenti. Attiva per consentirli comunque.</string>
     <string name="XgAllowForwardRestrictedInfo">Inoltra, copia e salva messaggi e media da canali privati e chat in cui non è consentito.</string>
     <string name="XgAllowForwardRestrictedWarning">Telegram può comunque bloccare alcuni inoltri anche con questa opzione attiva. Se vedi «Plain forwarding is not allowed.», copia il testo o salva il media.</string>
     <string name="XgAlreadyInTargetLanguage">Questo messaggio è già in %1$s.</string>
@@ -402,8 +402,8 @@ Questa azione non può essere annullata.</string>
     <string name="XgCallRotation">Ruota la schermata della chiamata</string>
     <string name="XgCallRotationInfo">Permette alla schermata della chiamata di seguire la rotazione del dispositivo invece di restare in verticale. Il layout è pensato per il verticale e in orizzontale può risultare stretto</string>
     <string name="XgCallsSection">Chiamate</string>
-    <string name="XgCameraRearFirst">Avvia sull'obiettivo posteriore</string>
-    <string name="XgCameraRearFirstInfo">Apri la fotocamera degli allegati sull'obiettivo posteriore ogni volta, non su quello usato l'ultima volta</string>
+    <string name="XgCameraRearFirst">Avvia sull\'obiettivo posteriore</string>
+    <string name="XgCameraRearFirstInfo">Apri la fotocamera degli allegati sull\'obiettivo posteriore ogni volta, non su quello usato l\'ultima volta</string>
     <string name="XgCameraSound">Fotocamera e audio</string>
     <string name="XgCategoryAppearance">Aspetto</string>
     <string name="XgCenterTitleChats">Titolo nelle chat</string>
@@ -686,7 +686,7 @@ Sistema: %6$s
     <string name="XgDialogsSectionsSeparatePinned">Fissate separatamente</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Mostra le chat fissate e l\'archivio come scheda a sé</string>
     <string name="XgDisableAnalytics">Disattiva analisi</string>
-    <string name="XgDisableAnalyticsInfo">Impedisce a Telegram di segnalare come usi l'app, come quanto leggi i post dei canali e cosa tocchi nelle schermate Premium, e alla fotocamera di segnalare marca e modello del telefono.</string>
+    <string name="XgDisableAnalyticsInfo">Impedisce a Telegram di segnalare come usi l\'app, come quanto leggi i post dei canali e cosa tocchi nelle schermate Premium, e alla fotocamera di segnalare marca e modello del telefono.</string>
     <string name="XgDisableBgParallax">Disattiva il parallasse dello sfondo</string>
     <string name="XgDisableBotDraftTop">Mantieni le bozze dei bot in basso</string>
     <string name="XgDisableBrowserSwipeCollapse">Disattiva lo scorrimento in basso per ridurre il browser</string>
@@ -932,7 +932,7 @@ Tocca per personalizzare…</string>
     <string name="XgFreeProxies">Proxy gratuiti</string>
     <string name="XgFreeProxiesInfo">Scarica una lista pubblica di proxy MTProto, li misura e tiene i 10 più veloci nella lista dei proxy, rinnovata ogni 6 ore. Telegram passa attraverso di loro a meno che sia in uso un proxy tuo, e la schermata di accesso mostra sempre il pulsante proxy.</string>
     <string name="XgGalleryCameraOnTap">Fotocamera della galleria al tocco</string>
-    <string name="XgGalleryCameraOnTapInfo">Impedisce alla galleria degli allegati di avviare la fotocamera o chiederne l'accesso all'apertura. La fotocamera parte al tocco della sua casella.</string>
+    <string name="XgGalleryCameraOnTapInfo">Impedisce alla galleria degli allegati di avviare la fotocamera o chiederne l\'accesso all\'apertura. La fotocamera parte al tocco della sua casella.</string>
     <string name="XgGhostDisabled">Modalità Fantasma disattivata</string>
     <string name="XgGhostEnabled">Modalità Fantasma attivata</string>
     <string name="XgGhostFeatures">Attività nascosta</string>
@@ -1026,7 +1026,7 @@ Tocca per personalizzare…</string>
     <string name="XgHideChatAvatarInfo">Rimuove l\'avatar dall\'intestazione della chat e mantiene il menu a tre puntini. Tocca il titolo per aprire il profilo.</string>
     <string name="XgHideCollectibleStatus">Nascondi lo stato da collezione</string>
     <string name="XgHideContactsOnTelegram">Nascondi contatti su Telegram</string>
-    <string name="XgHideContactsOnTelegramInfo">Nasconde l'elenco "I tuoi contatti su Telegram" che appare sotto un elenco chat breve. Chat, cartelle e ricerca restano.</string>
+    <string name="XgHideContactsOnTelegramInfo">Nasconde l\'elenco \"I tuoi contatti su Telegram\" che appare sotto un elenco chat breve. Chat, cartelle e ricerca restano.</string>
     <string name="XgHideCustomTheme">Nascondi il tema personalizzato</string>
     <string name="XgHideCustomWallpaper">Nascondi lo sfondo personalizzato</string>
     <string name="XgHideDevBadges">Disattiva i badge di Xgram</string>
@@ -1059,7 +1059,7 @@ Tocca per personalizzare…</string>
     <string name="XgHidePinnedTitle">Nascondi i messaggi fissati</string>
     <string name="XgHidePinnedUntilNew">Finché non viene fissato un nuovo messaggio</string>
     <string name="XgHidePopularApps">Nascondi app popolari</string>
-    <string name="XgHidePopularAppsInfo">Nasconde l'elenco App popolari nella scheda App della ricerca e impedisce a Telegram di caricarlo.</string>
+    <string name="XgHidePopularAppsInfo">Nasconde l\'elenco App popolari nella scheda App della ricerca e impedisce a Telegram di caricarlo.</string>
     <string name="XgHidePremiumBadge">Nascondi il badge Premium</string>
     <string name="XgHideProfileColorfulBackground">Nascondi lo sfondo colorato del profilo</string>
     <string name="XgHideProfileGiftButton">Nascondi il pulsante regalo</string>
@@ -1106,7 +1106,7 @@ Tocca per personalizzare…</string>
     <string name="XgHideSystemAccountInfo">Rimuove Xgram dall\'elenco degli account di sistema. Finché è attivo, i contatti non vengono sincronizzati con la rubrica del telefono.</string>
     <string name="XgHideTitle">Nascondi titolo</string>
     <string name="XgHideTranslateBar">Nascondi barra di traduzione</string>
-    <string name="XgHideTranslateBarInfo">Nasconde la barra di traduzione in cima alle chat in un'altra lingua. Traduci resta nel menu del messaggio.</string>
+    <string name="XgHideTranslateBarInfo">Nasconde la barra di traduzione in cima alle chat in un\'altra lingua. Traduci resta nel menu del messaggio.</string>
     <string name="XgHideTrendingStickers">Nascondi gli sticker di tendenza</string>
     <string name="XgHideVerificationBadge">Nascondi il badge di verifica dell\'organizzazione</string>
     <string name="XgHideXgramSettings">Nascondi le impostazioni di Xgram</string>
@@ -1413,7 +1413,7 @@ Tocca per personalizzare…</string>
     <string name="XgMemoryTrim">Libera memoria in background</string>
     <string name="XgMemoryTrimInfo">Svuota le cache delle immagini e compatta la memoria poco dopo che l\'app passa in background</string>
     <string name="XgMentionById">Menzione tramite ID</string>
-    <string name="XgMentionByIdInfo">Trasforma @ e un ID utente digitato nella casella messaggio in una vera menzione delle persone che l'app ha già visto.</string>
+    <string name="XgMentionByIdInfo">Trasforma @ e un ID utente digitato nella casella messaggio in una vera menzione delle persone che l\'app ha già visto.</string>
     <string name="XgMentionInsertTitle">Inserisci menzione</string>
     <string name="XgMentionsAndSearch">Menzioni e ricerca</string>
     <string name="XgMentionSeparator">Separatore dopo la menzione</string>
@@ -1572,7 +1572,7 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgNonIslandUI">Interfaccia classica</string>
     <string name="XgNoProfilePhotos">Nessuna foto del profilo trovata</string>
     <string name="XgNormalPaste">Usa incolla normale</string>
-    <string name="XgNormalPasteInfo">Incolla il testo esattamente come l'hai copiato, senza che Telegram aggiunga formattazione, tabelle o stile codice.</string>
+    <string name="XgNormalPasteInfo">Incolla il testo esattamente come l\'hai copiato, senza che Telegram aggiunga formattazione, tabelle o stile codice.</string>
     <string name="XgNothingToTranslate">Nessun messaggio traducibile selezionato.</string>
     <string name="XgNotificationIcon">Icona di notifica</string>
     <string name="XgNotificationIconOldXgram">Vecchio</string>

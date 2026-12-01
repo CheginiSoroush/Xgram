@@ -674,12 +674,12 @@
     <string name="XgDialogsSectionsSeparatePinned">Sabitlenenler ayrı</string>
     <string name="XgDialogsSectionsSeparatePinnedInfo">Sabitlenmiş sohbetleri ve arşivi ayrı bir kartta göster</string>
     <string name="XgDisableAnalytics">Analitiği kapat</string>
-    <string name="XgDisableAnalyticsInfo">Telegram'ın kanal gönderilerini ne kadar okuduğunuzu ve Premium ekranlarında neye dokunduğunuzu bildirmesini engeller; kameranın telefonunuzun markasını ve modelini bildirmesini de önler.</string>
+    <string name="XgDisableAnalyticsInfo">Telegram\'ın kanal gönderilerini ne kadar okuduğunuzu ve Premium ekranlarında neye dokunduğunuzu bildirmesini engeller; kameranın telefonunuzun markasını ve modelini bildirmesini de önler.</string>
     <string name="XgDisableBgParallax">Arka plan paralaks efektini devre dışı bırak</string>
     <string name="XgDisableBotDraftTop">Bot taslaklarını en altta tut</string>
     <string name="XgDisableBrowserSwipeCollapse">Tarayıcıyı küçültmek için aşağı kaydırmayı devre dışı bırak</string>
     <string name="XgDisableCallDebugUpload">Arama raporlarını bu telefonda tut</string>
-    <string name="XgDisableCallDebugUploadInfo">Sunucusu istediğinde telefonunuzun arama sorun raporlarını ve günlük dosyalarını Telegram'a göndermesini engeller.</string>
+    <string name="XgDisableCallDebugUploadInfo">Sunucusu istediğinde telefonunuzun arama sorun raporlarını ve günlük dosyalarını Telegram\'a göndermesini engeller.</string>
     <string name="XgDisableCallProximity">Aramalarda yakınlık sensörünü kapat</string>
     <string name="XgDisableCallProximityInfo">Arama sırasında telefonu kulağınıza götürdüğünüzde ekran açık kalır</string>
     <string name="XgDisableCallRating">Arama derecelendirmesini devre dışı bırak</string>
@@ -1012,8 +1012,8 @@
     <string name="XgHideChatAvatar">Avatarı gizle</string>
     <string name="XgHideChatAvatarInfo">Sohbet başlığından avatarı kaldırır, üç nokta menüsü kalır. Profili açmak için başlığa dokunun.</string>
     <string name="XgHideCollectibleStatus">Koleksiyonluk emoji durumunu gizle</string>
-    <string name="XgHideContactsOnTelegram">Telegram'daki kişileri gizle</string>
-    <string name="XgHideContactsOnTelegramInfo">Kısa sohbet listesinin altında gösterilen "Telegram'daki kişileriniz" listesini gizler. Sohbetler, klasörler ve arama kalır.</string>
+    <string name="XgHideContactsOnTelegram">Telegram\'daki kişileri gizle</string>
+    <string name="XgHideContactsOnTelegramInfo">Kısa sohbet listesinin altında gösterilen \"Telegram\'daki kişileriniz\" listesini gizler. Sohbetler, klasörler ve arama kalır.</string>
     <string name="XgHideCustomTheme">Özel temayı gizle</string>
     <string name="XgHideCustomWallpaper">Özel duvar kağıdını gizle</string>
     <string name="XgHideDevBadges">Xgram rozetlerini devre dışı bırak</string>
@@ -1046,7 +1046,7 @@
     <string name="XgHidePinnedTitle">Sabitlenmiş mesajları gizle</string>
     <string name="XgHidePinnedUntilNew">Yeni bir mesaj sabitlenene kadar</string>
     <string name="XgHidePopularApps">Popüler uygulamaları gizle</string>
-    <string name="XgHidePopularAppsInfo">Aramadaki Uygulamalar sekmesindeki Popüler uygulamalar listesini gizler ve Telegram'ın onu yüklemesini engeller.</string>
+    <string name="XgHidePopularAppsInfo">Aramadaki Uygulamalar sekmesindeki Popüler uygulamalar listesini gizler ve Telegram\'ın onu yüklemesini engeller.</string>
     <string name="XgHidePremiumBadge">Premium rozetini gizle</string>
     <string name="XgHideProfileColorfulBackground">Renkli profil arka planını gizle</string>
     <string name="XgHideProfileGiftButton">Hediye düğmesini gizle</string>

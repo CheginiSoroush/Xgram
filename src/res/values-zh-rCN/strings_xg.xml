@@ -338,7 +338,7 @@
     <string name="XgBotTokenLoginInfo">使用 @BotFather 的令牌以机器人身份登录，仅限 Bot API 能力。</string>
     <string name="XgBotTokenLoginTitle">机器人令牌</string>
     <string name="XgBotTokenSignIn">使用机器人令牌登录</string>
-    <string name="XgBotTokenSignInInfo">在登录界面添加"使用机器人令牌登录"按钮，账号可以以 @BotFather 创建的机器人身份登录。有人给机器人发消息时它才会看到聊天，没有旧历史、联系人或贴纸。</string>
+    <string name="XgBotTokenSignInInfo">在登录界面添加\"使用机器人令牌登录\"按钮，账号可以以 @BotFather 创建的机器人身份登录。有人给机器人发消息时它才会看到聊天，没有旧历史、联系人或贴纸。</string>
     <string name="XgBottomTabs">底部标签</string>
     <string name="XgBottomTabsDisableProfileSwipe">禁用个人资料标签的上滑手势</string>
     <string name="XgBottomTabsDisableProfileSwipeInfo">仍可通过长按打开账号菜单。</string>
