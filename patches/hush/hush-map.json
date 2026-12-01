@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 57,
-    "pending": 13,
+    "patch": 58,
+    "pending": 12,
     "native": 6,
     "skip": 5
   },
@@ -94,7 +94,8 @@
     {
       "name": "Disable chat swipe actions",
       "category": "Chats",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.DISABLE_CHAT_SWIPE zeroes the SwipeController movement flags (xgram__disable-chat-swipe)"
     },
     {
       "name": "Disable double-tap reactions",

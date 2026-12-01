@@ -686,6 +686,8 @@
     <string name="XgDisableChatBubbles">禁用 Android 通知气泡</string>
     <string name="XgDisableChatPreviewExpand">交互式聊天预览</string>
     <string name="XgDisableChatPreviewExpandInfo">禁用点击展开，改为让气泡可交互</string>
+    <string name="XgDisableChatSwipe">禁用聊天滑动操作</string>
+    <string name="XgDisableChatSwipeInfo">横向滑动聊天不再归档、静音、置顶、删除或标记已读。长按仍然提供所有操作。</string>
     <string name="XgDisableChatThemes">禁用自定义聊天主题</string>
     <string name="XgDisableChatTitlePhone">不在标题中显示手机号</string>
     <string name="XgDisableContactsPermissionNag">隐藏联系人权限请求</string>

@@ -698,6 +698,8 @@ Sistema: %6$s
     <string name="XgDisableChatBubbles">Desactivar burbujas de notificación de Android</string>
     <string name="XgDisableChatPreviewExpand">Vista previa de chat interactiva</string>
     <string name="XgDisableChatPreviewExpandInfo">Desactiva tocar para expandir y hace interactivas las burbujas</string>
+    <string name="XgDisableChatSwipe">Desactivar acciones de deslizar chats</string>
+    <string name="XgDisableChatSwipeInfo">Deslizar un chat lateralmente ya no lo archiva, silencia, fija, elimina ni lo marca como leído. Mantener pulsado sigue teniendo todas las acciones.</string>
     <string name="XgDisableChatThemes">Desactivar temas de chat personalizados</string>
     <string name="XgDisableChatTitlePhone">No mostrar nunca el número de teléfono en el título</string>
     <string name="XgDisableContactsPermissionNag">Ocultar solicitud de permiso de contactos</string>

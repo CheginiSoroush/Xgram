@@ -686,6 +686,8 @@
     <string name="XgDisableChatBubbles">Android bildirim balonlarını devre dışı bırak</string>
     <string name="XgDisableChatPreviewExpand">Etkileşimli sohbet önizlemesi</string>
     <string name="XgDisableChatPreviewExpandInfo">Büyütmek için dokunmayı devre dışı bırakır ve baloncukları etkileşimli hale getirir</string>
+    <string name="XgDisableChatSwipe">Sohbet kaydırma işlemlerini kapat</string>
+    <string name="XgDisableChatSwipeInfo">Bir sohbete yana kaydırmak artık arşivlemez, sessize almaz, sabitlemez, silmez veya okundu işaretlemez. Uzun basma hâlâ tüm işlemleri sunar.</string>
     <string name="XgDisableChatThemes">Özel sohbet temalarını devre dışı bırak</string>
     <string name="XgDisableChatTitlePhone">Başlıkta asla telefon numarasını gösterme</string>
     <string name="XgDisableContactsPermissionNag">Kişiler izni isteğini gizle</string>

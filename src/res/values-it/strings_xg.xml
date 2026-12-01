@@ -698,6 +698,8 @@ Sistema: %6$s
     <string name="XgDisableChatBubbles">Disattiva le bolle di notifica di Android</string>
     <string name="XgDisableChatPreviewExpand">Anteprima chat interattiva</string>
     <string name="XgDisableChatPreviewExpandInfo">Disattiva il tocco per espandere e rende interattivi i fumetti</string>
+    <string name="XgDisableChatSwipe">Disattiva le azioni di scorrimento delle chat</string>
+    <string name="XgDisableChatSwipeInfo">Scorrere una chat di lato non la archivia più, silenzia, fissa, elimina o segna come letta. La pressione prolungata offre ancora tutte le azioni.</string>
     <string name="XgDisableChatThemes">Disattiva i temi personalizzati delle chat</string>
     <string name="XgDisableChatTitlePhone">Non mostrare mai il numero di telefono nel titolo</string>
     <string name="XgDisableContactsPermissionNag">Nascondi la richiesta di permesso per i contatti</string>

@@ -686,6 +686,8 @@
     <string name="XgDisableChatBubbles">غیرفعال کردن حباب‌های اعلان Android</string>
     <string name="XgDisableChatPreviewExpand">پیش‌نمایش تعاملی گفتگو</string>
     <string name="XgDisableChatPreviewExpandInfo">ضربه برای بزرگ‌کردن غیرفعال شود و در عوض حباب‌ها تعاملی شوند</string>
+    <string name="XgDisableChatSwipe">غیرفعال کردن عمل‌های کشیدن گپ</string>
+    <string name="XgDisableChatSwipeInfo">کشیدن گپ به پهلو دیگر آن را بایگانی، بی‌صدا، سنجاق، حذف یا خوانده‌شده نمی‌کند. نگه داشتن طولانی هنوز همهٔ عمل‌ها را دارد.</string>
     <string name="XgDisableChatThemes">غیرفعال کردن تم‌های سفارشی گفتگو</string>
     <string name="XgDisableChatTitlePhone">هرگز شماره تلفن را در عنوان نشان نده</string>
     <string name="XgDisableContactsPermissionNag">پنهان کردن درخواست مجوز مخاطبان</string>

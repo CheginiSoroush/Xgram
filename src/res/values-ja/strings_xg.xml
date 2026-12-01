@@ -686,6 +686,8 @@
     <string name="XgDisableChatBubbles">Android の通知バブルを無効化</string>
     <string name="XgDisableChatPreviewExpand">インタラクティブなチャットプレビュー</string>
     <string name="XgDisableChatPreviewExpandInfo">タップで展開する動作を無効化し、代わりにバブルを操作可能にする</string>
+    <string name="XgDisableChatSwipe">チャットのスワイプ操作を無効化</string>
+    <string name="XgDisableChatSwipeInfo">チャットを横にスワイプしても、アーカイブ、ミュート、ピン留め、削除、既読にしなくなります。長押しではすべての操作ができます。</string>
     <string name="XgDisableChatThemes">カスタムチャットテーマを無効化</string>
     <string name="XgDisableChatTitlePhone">タイトルに電話番号を表示しない</string>
     <string name="XgDisableContactsPermissionNag">連絡先のアクセス許可要求を非表示</string>

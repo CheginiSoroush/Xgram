@@ -1424,6 +1424,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_CONTACTS_ON_TELEGRAM = BoolItem("hide_contacts_on_telegram", false)
 
     @JvmField
+    val DISABLE_CHAT_SWIPE = BoolItem("disable_chat_swipe", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

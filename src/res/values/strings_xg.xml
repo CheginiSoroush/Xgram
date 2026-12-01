@@ -689,6 +689,8 @@
     <string name="XgDisableChatBubbles">Disable Android notification bubbles</string>
     <string name="XgDisableChatPreviewExpand">Interactive chat preview</string>
     <string name="XgDisableChatPreviewExpandInfo">Disable tap-to-expand, and make the bubbles interactive instead</string>
+    <string name="XgDisableChatSwipe">Disable chat swipe actions</string>
+    <string name="XgDisableChatSwipeInfo">A sideways swipe on a chat no longer archives, mutes, pins, deletes or marks it read. Press and hold still has every action.</string>
     <string name="XgDisableChatThemes">Disable custom chat themes</string>
     <string name="XgDisableChatTitlePhone">Never show phone number in title</string>
     <string name="XgDisableContactsPermissionNag">Contacts permission request</string>

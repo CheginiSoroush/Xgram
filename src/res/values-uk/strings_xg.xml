@@ -686,6 +686,8 @@
     <string name="XgDisableChatBubbles">Вимкнути бульбашки сповіщень Android</string>
     <string name="XgDisableChatPreviewExpand">Інтерактивний передперегляд чату</string>
     <string name="XgDisableChatPreviewExpandInfo">Вимкнути розгортання та зробити повідомлення інтерактивними</string>
+    <string name="XgDisableChatSwipe">Вимкнути дії свайпу чатів</string>
+    <string name="XgDisableChatSwipeInfo">Боковий свайп по чату більше не архівує, не вимикає звук, не закріплює, не видаляє і не позначає прочитаним. Довге натискання як і раніше дає всі дії.</string>
     <string name="XgDisableChatThemes">Вимкнути кастомні теми чатів</string>
     <string name="XgDisableChatTitlePhone">Ніколи не показувати номер телефону у заголовку</string>
     <string name="XgDisableContactsPermissionNag">Запит доступу до контактів</string>

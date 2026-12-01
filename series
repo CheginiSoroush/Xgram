@@ -730,3 +730,4 @@ xgram/camera-rear-first.patch
 xgram/disable-call-debug.patch
 xgram/ignore-muted-mentions.patch
 xgram/hide-contacts-on-telegram.patch
+xgram/disable-chat-swipe.patch

@@ -688,6 +688,8 @@
     <string name="XgDisableChatBubbles">تعطيل فقاعات إشعارات Android</string>
     <string name="XgDisableChatPreviewExpand">معاينة محادثة تفاعلية</string>
     <string name="XgDisableChatPreviewExpandInfo">تعطيل النقر للتوسيع، وجعل الفقاعات تفاعلية بدلاً من ذلك</string>
+    <string name="XgDisableChatSwipe">تعطيل إجراءات سحب الدردشة</string>
+    <string name="XgDisableChatSwipeInfo">لم يعد السحب الجانبي على الدردشة يؤرشفها أو يكتمها أو يثبتها أو يحذفها أو يعلّمها كمقروءة. الضغط المطول ما زال يوفر كل الإجراءات.</string>
     <string name="XgDisableChatThemes">تعطيل سمات المحادثة المخصصة</string>
     <string name="XgDisableChatTitlePhone">عدم إظهار رقم الهاتف في العنوان أبداً</string>
     <string name="XgDisableContactsPermissionNag">إخفاء طلب إذن جهات الاتصال</string>
