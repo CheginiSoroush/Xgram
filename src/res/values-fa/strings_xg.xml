@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">هنوز هیچ ارائه‌دهنده هوش مصنوعی برای صدا تنظیم نشده است. یکی در تنظیمات &gt; هوش مصنوعی &gt; ارائه‌دهندگان اضافه کنید.</string>
     <string name="XgAiTranscribePrompt">راهنما برای تشخیص</string>
     <string name="XgAiTranscribePromptInfo">متن اختیاری برای کمک به تشخیص نام‌ها و اصطلاحات، مثلاً فهرستی از کلمات. با هر پیام صوتی ارسال می‌شود.</string>
+    <string name="XgAllowChatBlur">اجازهٔ محو بودن گپ روی گوشی‌های کندتر</string>
+    <string name="XgAllowChatBlurInfo">تلگرام سرصفحهٔ محو گپ و پنل‌ها را روی گوشی‌های کندتر خاموش نگه می‌دارد. برای اجازه به آن‌ها روشن کنید.</string>
     <string name="XgAllowForwardRestrictedInfo">بازارسال، کپی و ذخیره پیام‌ها و رسانه‌ها از کانال‌های خصوصی و گفتگوهایی که این کار در آن‌ها ممنوع است.</string>
     <string name="XgAllowForwardRestrictedWarning">ممکن است Telegram حتی با فعال بودن این گزینه برخی ارسال‌ها را مسدود کند. اگر پیام «Plain forwarding is not allowed.» را دیدید، به‌جای آن متن را کپی کنید یا رسانه را ذخیره کنید.</string>
     <string name="XgAlreadyInTargetLanguage">این پیام از قبل به %1$s است.</string>

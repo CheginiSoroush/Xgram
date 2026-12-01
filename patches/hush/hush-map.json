@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 51,
-    "pending": 19,
+    "patch": 52,
+    "pending": 18,
     "native": 6,
     "skip": 5
   },
@@ -30,7 +30,8 @@
     {
       "name": "Allow chat blur on slower phones",
       "category": "Theme",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.ALLOW_CHAT_BLUR + SharedConfig.canBlurChat (xgram__allow-chat-blur)"
     },
     {
       "name": "Ask before sending a sticker",

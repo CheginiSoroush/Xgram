@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">Ses için henüz bir AI sağlayıcısı ayarlanmadı. Ayarlar &gt; AI &gt; Sağlayıcılar bölümünden ekleyin.</string>
     <string name="XgAiTranscribePrompt">Tanıma ipucu</string>
     <string name="XgAiTranscribePromptInfo">İsimleri ve terimleri tanımaya yardımcı olan isteğe bağlı metin, örneğin bir kelime listesi. Her sesli mesajla birlikte gönderilir.</string>
+    <string name="XgAllowChatBlur">Yavaş telefonlarda sohbet bulanıklığına izin ver</string>
+    <string name="XgAllowChatBlurInfo">Telegram yavaş telefonlarda bulanık sohbet başlığını ve panellerini kapatır. Yine de izin vermek için açın.</string>
     <string name="XgAllowForwardRestrictedInfo">İzin verilmeyen özel kanal ve sohbetlerden mesaj ve medya ilet, kopyala ve kaydet.</string>
     <string name="XgAllowForwardRestrictedWarning">Bu açık olsa bile Telegram bazı iletmeleri yine de engelleyebilir. “Plain forwarding is not allowed.” hatasını görürseniz bunun yerine metni kopyalayın veya medyayı kaydedin.</string>
     <string name="XgAlreadyInTargetLanguage">Bu mesaj zaten %1$s dilinde.</string>

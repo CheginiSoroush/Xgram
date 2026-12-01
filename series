@@ -724,3 +724,4 @@ xgram/test-server-signin.patch
 xgram/bot-token-signin.patch
 xgram/free-proxies.patch
 xgram/proxy-menu-row.patch
+xgram/allow-chat-blur.patch

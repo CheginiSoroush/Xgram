@@ -109,6 +109,8 @@
     <string name="XgAiTranscribeNoKey">Nessun fornitore IA è ancora configurato per la voce. Aggiungine uno in Impostazioni &gt; IA &gt; Fornitori.</string>
     <string name="XgAiTranscribePrompt">Suggerimento per il riconoscimento</string>
     <string name="XgAiTranscribePromptInfo">Testo facoltativo che aiuta a riconoscere nomi e termini, ad esempio un elenco di parole. Viene inviato con ogni messaggio vocale.</string>
+    <string name="XgAllowChatBlur">Consenti sfocatura su telefoni più lenti</string>
+    <string name="XgAllowChatBlurInfo">Telegram mantiene spenti l'intestazione e i pannelli sfocati sui telefoni più lenti. Attiva per consentirli comunque.</string>
     <string name="XgAllowForwardRestrictedInfo">Inoltra, copia e salva messaggi e media da canali privati e chat in cui non è consentito.</string>
     <string name="XgAllowForwardRestrictedWarning">Telegram può comunque bloccare alcuni inoltri anche con questa opzione attiva. Se vedi «Plain forwarding is not allowed.», copia il testo o salva il media.</string>
     <string name="XgAlreadyInTargetLanguage">Questo messaggio è già in %1$s.</string>

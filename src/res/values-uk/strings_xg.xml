@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">Голосовий AI-провайдер ще не налаштований. Додайте його в Налаштуваннях &gt; AI &gt; Провайдери.</string>
     <string name="XgAiTranscribePrompt">Підказка для розпізнавання</string>
     <string name="XgAiTranscribePromptInfo">Необов\'язковий текст, що допомагає розпізнавати імена й терміни, наприклад список слів. Надсилається з кожним голосовим повідомленням.</string>
+    <string name="XgAllowChatBlur">Дозволити розмиття на слабших телефонах</string>
+    <string name="XgAllowChatBlurInfo">Telegram вимикає розмиті шапку чату та панелі на слабших телефонах. Увімкніть, щоб усе одно дозволити їх.</string>
     <string name="XgAllowForwardRestrictedInfo">Пересилання, копіювання та збереження повідомлень і медіа з приватних каналів і чатів, де це заборонено.</string>
     <string name="XgAllowForwardRestrictedWarning">Telegram усе одно може блокувати частину пересилань, навіть з увімкненою опцією. Якщо бачите "Plain forwarding is not allowed.", скопіюйте текст або збережіть медіа.</string>
     <string name="XgAlreadyInTargetLanguage">Це повідомлення вже мовою %1$s.</string>

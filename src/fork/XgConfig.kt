@@ -1407,6 +1407,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val DISABLE_SCRIM_BLUR = BoolItem("disable_scrim_blur", false)
 
     @JvmField
+    val ALLOW_CHAT_BLUR = BoolItem("allow_chat_blur", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

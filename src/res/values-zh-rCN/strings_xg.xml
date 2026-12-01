@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">尚未为语音配置 AI 服务商。请在 设置 &gt; AI &gt; 服务商 中添加。</string>
     <string name="XgAiTranscribePrompt">识别提示</string>
     <string name="XgAiTranscribePromptInfo">可选文本，帮助识别人名和术语，例如词语列表。会随每条语音消息一起发送。</string>
+    <string name="XgAllowChatBlur">在较慢手机上允许聊天模糊</string>
+    <string name="XgAllowChatBlurInfo">Telegram 在较慢手机上会关闭模糊的聊天头栏和面板。开启后仍然允许。</string>
     <string name="XgAllowForwardRestrictedInfo">从禁止此操作的私密频道和聊天中转发、复制和保存消息与媒体。</string>
     <string name="XgAllowForwardRestrictedWarning">即使开启此选项，Telegram 仍可能拦截部分转发。如果看到“Plain forwarding is not allowed.”，请改为复制文本或保存媒体。</string>
     <string name="XgAlreadyInTargetLanguage">此消息已是 %1$s。</string>

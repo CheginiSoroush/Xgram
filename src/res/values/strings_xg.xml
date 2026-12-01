@@ -109,6 +109,8 @@
     <string name="XgAiTranscribeNoKey">No AI provider is set up for voice yet. Add one in Settings &gt; AI &gt; Providers.</string>
     <string name="XgAiTranscribePrompt">Hint for recognition</string>
     <string name="XgAiTranscribePromptInfo">Optional text that helps recognize names and terms, for example a list of words. It is sent with every voice message.</string>
+    <string name="XgAllowChatBlur">Allow chat blur on slower phones</string>
+    <string name="XgAllowChatBlurInfo">Telegram keeps the blurred chat header and panels off on slower phones. Turn on to allow them anyway.</string>
     <string name="XgAllowForwardRestrictedInfo">Forward, copy and save messages and media from private channels and chats where this is not allowed.</string>
     <string name="XgAllowForwardRestrictedWarning">Telegram can still block some forwards even with this on. If you see "Plain forwarding is not allowed.", copy the text or save the media instead.</string>
     <string name="XgAlreadyInTargetLanguage">This message is already in %1$s.</string>

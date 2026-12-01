@@ -1364,6 +1364,7 @@ object Schemas {
                     page.rebuildSoft()
                 },
             )
+            toggle(XgConfig.ALLOW_CHAT_BLUR, R.string.XgAllowChatBlur, R.string.XgAllowChatBlurInfo)
         }
         section(R.string.XgLayout, R.string.XgTabletModeInfo) {
             choice(

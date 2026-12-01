@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">لم يُضبط أي مزود ذكاء اصطناعي للصوت بعد. أضف واحداً في الإعدادات &gt; الذكاء الاصطناعي &gt; المزودون.</string>
     <string name="XgAiTranscribePrompt">تلميح للتعرّف</string>
     <string name="XgAiTranscribePromptInfo">نص اختياري يساعد على التعرّف على الأسماء والمصطلحات، مثل قائمة كلمات. يُرسل مع كل رسالة صوتية.</string>
+    <string name="XgAllowChatBlur">السماح بضبابية الدردشة على الهواتف الأبطأ</string>
+    <string name="XgAllowChatBlurInfo">يُبقي تيليجرام رأس الدردشة الضبابي والألواح مغلقًا على الهواتف الأبطأ. شغّل للسماح بها على أي حال.</string>
     <string name="XgAllowForwardRestrictedInfo">أعد توجيه الرسائل والوسائط وانسخها واحفظها من القنوات الخاصة والمحادثات التي يُمنع فيها ذلك.</string>
     <string name="XgAllowForwardRestrictedWarning">قد يظل Telegram يحظر بعض عمليات إعادة التوجيه حتى مع تفعيل هذا الخيار. إذا ظهرت لك رسالة «Plain forwarding is not allowed.»، فانسخ النص أو احفظ الوسائط بدلاً من ذلك.</string>
     <string name="XgAlreadyInTargetLanguage">هذه الرسالة بلغة %1$s بالفعل.</string>

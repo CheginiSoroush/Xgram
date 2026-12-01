@@ -108,6 +108,8 @@
     <string name="XgAiTranscribeNoKey">音声用の AI プロバイダーがまだ設定されていません。設定 &gt; AI &gt; プロバイダー で追加してください。</string>
     <string name="XgAiTranscribePrompt">認識のヒント</string>
     <string name="XgAiTranscribePromptInfo">名前や用語の認識に役立つ任意のテキスト（単語リストなど）。すべてのボイスメッセージと一緒に送信されます。</string>
+    <string name="XgAllowChatBlur">低速デバイスでもチャットのぼかしを許可</string>
+    <string name="XgAllowChatBlurInfo">Telegramは低速デバイスではぼかしたチャットヘッダーとパネルをオフにします。オンにするとそれらを許可します。</string>
     <string name="XgAllowForwardRestrictedInfo">禁止されている非公開チャンネルやチャットから、メッセージやメディアを転送・コピー・保存できます。</string>
     <string name="XgAllowForwardRestrictedWarning">この設定をオンにしても、Telegram が一部の転送をブロックする場合があります。「Plain forwarding is not allowed.」と表示された場合は、代わりにテキストをコピーするかメディアを保存してください。</string>
     <string name="XgAlreadyInTargetLanguage">このメッセージはすでに %1$s です。</string>
