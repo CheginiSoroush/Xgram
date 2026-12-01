@@ -1014,6 +1014,8 @@ Toca para personalizar…</string>
     <string name="XgHideCacheHint">Ocultar tarjeta de \"liberar espacio\"</string>
     <string name="XgHideCallActionButton">Ocultar botón de llamada en el título</string>
     <string name="XgHideCaptionLimitUpsell">Ocultar límite de leyenda de Premium</string>
+    <string name="XgHideChannelBarButtons">Ocultar botones de la barra de canal</string>
+    <string name="XgHideChannelBarButtonsInfo">Elimina los botones Buscar, Mensajes directos e Información de la barra inferior del canal. Silenciar y Unirse permanecen.</string>
     <string name="XgHideChannelRecommendations">Ocultar tarjeta de canales similares en el chat</string>
     <string name="XgHideChannelShareButton">Ocultar botón de compartir canal</string>
     <string name="XgHideChatAvatar">Ocultar avatar</string>

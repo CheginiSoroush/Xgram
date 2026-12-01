@@ -1004,6 +1004,8 @@
     <string name="XgHideCacheHint">إخفاء بطاقة \"تحرير مساحة\"</string>
     <string name="XgHideCallActionButton">إخفاء زر الاتصال في العنوان</string>
     <string name="XgHideCaptionLimitUpsell">إخفاء ترويج حد التعليق</string>
+    <string name="XgHideChannelBarButtons">إخفاء أزرار شريط القناة</string>
+    <string name="XgHideChannelBarButtonsInfo">يزيل أزرار البحث والرسائل المباشرة والمعلومات من الشريط أسفل القناة. الكتم والانضمام يبقيان.</string>
     <string name="XgHideChannelRecommendations">إخفاء بطاقة القنوات المشابهة في المحادثة</string>
     <string name="XgHideChannelShareButton">إخفاء زر مشاركة القناة</string>
     <string name="XgHideChatAvatar">إخفاء الصورة الرمزية</string>

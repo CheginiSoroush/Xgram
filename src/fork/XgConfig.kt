@@ -1430,6 +1430,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_POPULAR_APPS = BoolItem("hide_popular_apps", true)
 
     @JvmField
+    val HIDE_CHANNEL_BAR_BUTTONS = BoolItem("hide_channel_bar_buttons", false)
+
+    @JvmField
     val SCRIM_BLUR_STRENGTH = IntItem("scrim_blur_strength", 100)
 
     @JvmField

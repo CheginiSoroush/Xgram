@@ -1014,6 +1014,8 @@ Tocca per personalizzare…</string>
     <string name="XgHideCacheHint">Nascondi la scheda «libera spazio»</string>
     <string name="XgHideCallActionButton">Nascondi il pulsante di chiamata nel titolo</string>
     <string name="XgHideCaptionLimitUpsell">Nascondi la promo del limite delle didascalie</string>
+    <string name="XgHideChannelBarButtons">Nascondi i pulsanti della barra del canale</string>
+    <string name="XgHideChannelBarButtonsInfo">Rimuove i pulsanti Cerca, Messaggi diretti e Info dalla barra in fondo al canale. Silenzia e Partecipa restano.</string>
     <string name="XgHideChannelRecommendations">Nascondi la scheda dei canali simili nella chat</string>
     <string name="XgHideChannelShareButton">Nascondi il pulsante di condivisione del canale</string>
     <string name="XgHideChatAvatar">Nascondi l\'avatar</string>

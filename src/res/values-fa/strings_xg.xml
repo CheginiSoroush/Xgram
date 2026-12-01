@@ -1000,6 +1000,8 @@
     <string name="XgHideCacheHint">پنهان کردن کارت «آزادسازی فضا»</string>
     <string name="XgHideCallActionButton">پنهان کردن دکمه تماس در عنوان</string>
     <string name="XgHideCaptionLimitUpsell">پنهان کردن تبلیغ محدودیت توضیح</string>
+    <string name="XgHideChannelBarButtons">مخفی کردن دکمه‌های نوار کانال</string>
+    <string name="XgHideChannelBarButtonsInfo">دکمه‌های جستجو، پیام مستقیم و اطلاعات را از نوار پایین کانال برمی‌دارد. بی‌صدا و عضویت باقی می‌مانند.</string>
     <string name="XgHideChannelRecommendations">پنهان کردن کارت کانال‌های مشابه در گفتگو</string>
     <string name="XgHideChannelShareButton">پنهان کردن دکمه اشتراک‌گذاری کانال</string>
     <string name="XgHideChatAvatar">پنهان کردن آواتار</string>

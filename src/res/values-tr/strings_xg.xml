@@ -1001,6 +1001,8 @@
     <string name="XgHideCacheHint">\"Yer açın\" kartını gizle</string>
     <string name="XgHideCallActionButton">Başlıktaki arama düğmesini gizle</string>
     <string name="XgHideCaptionLimitUpsell">Altyazı sınırı tanıtımını gizle</string>
+    <string name="XgHideChannelBarButtons">Kanal çubuğu düğmelerini gizle</string>
+    <string name="XgHideChannelBarButtonsInfo">Kanalın alt çubuğundaki Ara, Doğrudan mesajlar ve Bilgi düğmelerini kaldırır. Sessize al ve Katıl kalır.</string>
     <string name="XgHideChannelRecommendations">Sohbetteki benzer kanallar kartını gizle</string>
     <string name="XgHideChannelShareButton">Kanal paylaşım düğmesini gizle</string>
     <string name="XgHideChatAvatar">Avatarı gizle</string>

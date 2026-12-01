@@ -1371,6 +1371,7 @@ object Schemas {
                 },
             )
             toggle(XgConfig.ALLOW_CHAT_BLUR, R.string.XgAllowChatBlur, R.string.XgAllowChatBlurInfo)
+            toggle(XgConfig.HIDE_CHANNEL_BAR_BUTTONS, R.string.XgHideChannelBarButtons, R.string.XgHideChannelBarButtonsInfo)
         }
         section(R.string.XgLayout, R.string.XgTabletModeInfo) {
             choice(

@@ -1000,6 +1000,8 @@
     <string name="XgHideCacheHint">Карточка «Очистить память»</string>
     <string name="XgHideCallActionButton">Кнопка звонка в заголовке</string>
     <string name="XgHideCaptionLimitUpsell">Реклама Premium при лимите подписи</string>
+    <string name="XgHideChannelBarButtons">Скрыть кнопки панели канала</string>
+    <string name="XgHideChannelBarButtonsInfo">Убирает кнопки «Поиск», «Личные сообщения» и «Информация» с панели внизу канала. «Без звука» и «Подписаться» остаются.</string>
     <string name="XgHideChannelRecommendations">Блок похожих каналов в чате</string>
     <string name="XgHideChannelShareButton">Кнопка «Поделиться» в каналах</string>
     <string name="XgHideChatAvatar">Скрыть аватарку</string>

@@ -1000,6 +1000,8 @@
     <string name="XgHideCacheHint">Картка «Звільнити місце»</string>
     <string name="XgHideCallActionButton">Кнопка виклику у шапці</string>
     <string name="XgHideCaptionLimitUpsell">Реклама ліміту підпису</string>
+    <string name="XgHideChannelBarButtons">Приховати кнопки панелі каналу</string>
+    <string name="XgHideChannelBarButtonsInfo">Прибирає кнопки «Пошук», «Особисті повідомлення» та «Інформація» з панелі внизу каналу. «Без звуку» та «Підписатися» залишаються.</string>
     <string name="XgHideChannelRecommendations">Картка «Схожі канали» в чаті</string>
     <string name="XgHideChannelShareButton">Кнопка поширення в каналах</string>
     <string name="XgHideChatAvatar">Сховати аватарку</string>

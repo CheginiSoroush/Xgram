@@ -1004,6 +1004,8 @@
     <string name="XgHideCacheHint">\"Free up space\" card</string>
     <string name="XgHideCallActionButton">Call button in title</string>
     <string name="XgHideCaptionLimitUpsell">Caption limit upsell</string>
+    <string name="XgHideChannelBarButtons">Hide channel bar buttons</string>
+    <string name="XgHideChannelBarButtonsInfo">Removes the Search, Direct messages and Info buttons from the bar at the bottom of a channel. Mute and Join stay.</string>
     <string name="XgHideChannelRecommendations">Similar channels card in chat</string>
     <string name="XgHideChannelShareButton">Channel share button</string>
     <string name="XgHideChatAvatar">Hide avatar</string>

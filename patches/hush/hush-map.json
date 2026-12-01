@@ -4,8 +4,8 @@
   "license": "GPL-3.0",
   "updatedAt": "2026-12-01",
   "statuses": {
-    "patch": 60,
-    "pending": 10,
+    "patch": 61,
+    "pending": 9,
     "native": 6,
     "skip": 5
   },
@@ -201,7 +201,8 @@
     {
       "name": "Hide channel bar buttons",
       "category": "Interface",
-      "status": "pending"
+      "status": "patch",
+      "note": "XgConfig.HIDE_CHANNEL_BAR_BUTTONS hides Search/Direct/Info in ChatActivityChannelButtonsLayout (xgram__hide-channel-bar-buttons)"
     },
     {
       "name": "Hide contacts on Telegram",

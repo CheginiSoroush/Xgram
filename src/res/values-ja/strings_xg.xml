@@ -1000,6 +1000,8 @@
     <string name="XgHideCacheHint">「空き容量を増やす」カードを非表示</string>
     <string name="XgHideCallActionButton">タイトルの通話ボタンを非表示</string>
     <string name="XgHideCaptionLimitUpsell">キャプション文字数制限のPremiumプロモを非表示</string>
+    <string name="XgHideChannelBarButtons">チャンネルバーのボタンを非表示</string>
+    <string name="XgHideChannelBarButtonsInfo">チャンネル下部のバーから検索、ダイレクトメッセージ、情報ボタンを削除します。ミュートと参加は残ります。</string>
     <string name="XgHideChannelRecommendations">チャット内の似ているチャンネルカードを非表示</string>
     <string name="XgHideChannelShareButton">チャンネルの共有ボタンを非表示</string>
     <string name="XgHideChatAvatar">アバターを非表示</string>

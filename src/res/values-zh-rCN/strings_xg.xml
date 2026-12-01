@@ -1000,6 +1000,8 @@
     <string name="XgHideCacheHint">隐藏\"释放空间\"卡片</string>
     <string name="XgHideCallActionButton">隐藏标题中的通话按钮</string>
     <string name="XgHideCaptionLimitUpsell">隐藏字幕限制推销</string>
+    <string name="XgHideChannelBarButtons">隐藏频道底栏按钮</string>
+    <string name="XgHideChannelBarButtonsInfo">移除频道底部栏中的搜索、私信和信息公开按钮。静音和加入保留。</string>
     <string name="XgHideChannelRecommendations">隐藏聊天中的相似频道卡片</string>
     <string name="XgHideChannelShareButton">隐藏频道分享按钮</string>
     <string name="XgHideChatAvatar">隐藏头像</string>
