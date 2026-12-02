@@ -20,17 +20,17 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
 
     private val iconBg = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE
-        cornerRadius = AndroidUtilities.dp(28f).toFloat()
+        cornerRadius = AndroidUtilities.dp(20f).toFloat()
     }
 
     private val icon = ImageView(context).apply {
         setImageResource(R.drawable.icon_settings_xg)
         background = iconBg
         setPadding(
-            AndroidUtilities.dp(13f),
-            AndroidUtilities.dp(13f),
-            AndroidUtilities.dp(13f),
-            AndroidUtilities.dp(13f)
+            AndroidUtilities.dp(16f),
+            AndroidUtilities.dp(16f),
+            AndroidUtilities.dp(16f),
+            AndroidUtilities.dp(16f)
         )
     }
 
@@ -40,7 +40,7 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
         } else {
             "Xgram"
         }
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 18f)
+        setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 21f)
         setTypeface(AndroidUtilities.bold())
         setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText))
         isSingleLine = true
@@ -49,7 +49,7 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
 
     private val subtitle = TextView(context).apply {
         text = "${UpdateHelper.stockVersionName} (${BuildConfig.STOCK_VERSION_CODE})"
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13f)
+        setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14f)
         setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2))
         isSingleLine = true
         ellipsize = android.text.TextUtils.TruncateAt.END
@@ -59,12 +59,12 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER
         setPaddingRelative(
-            AndroidUtilities.dp(16f),
-            AndroidUtilities.dp(4f),
+            AndroidUtilities.dp(22f),
+            AndroidUtilities.dp(10f),
             AndroidUtilities.dp(42f),
-            AndroidUtilities.dp(10f)
+            AndroidUtilities.dp(14f)
         )
-        addView(icon, LayoutHelper.createLinear(56, 56))
+        addView(icon, LayoutHelper.createLinear(64, 64))
 
         val texts = LinearLayout(context).apply {
             orientation = VERTICAL
@@ -83,7 +83,7 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-                topMargin = AndroidUtilities.dp(2f)
+                topMargin = AndroidUtilities.dp(3f)
             }
         )
         addView(
@@ -92,7 +92,7 @@ class XgSettingsHeader(context: Context) : LinearLayout(context) {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-                marginStart = AndroidUtilities.dp(14f)
+                marginStart = AndroidUtilities.dp(16f)
                 gravity = Gravity.CENTER_VERTICAL
             }
         )

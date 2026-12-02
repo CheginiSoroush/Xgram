@@ -2,8 +2,8 @@ From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
 Date: Tue, 1 Dec 2026 11:19:03 +0000
 Subject: let stickers render at a chosen size, keeping animated emoji and dice
- stock
 
+stock
 ---
  .../main/java/org/telegram/messenger/MessageObject.java   | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
@@ -12,21 +12,11 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -11405,12 +11405,14 @@ public class MessageObject {
-         } else if (type == TYPE_EMOJIS) {
-             return (fast ? textHeightCached() : textHeight()) + dp(30);
-         } else if (type == TYPE_STICKER || type == TYPE_ANIMATED_STICKER) {
--            float maxHeight = AndroidUtilities.displaySize.y * 0.4f;
-+            boolean xgKeepSize = isAnimatedEmoji() || messageOwner.media instanceof TLRPC.TL_messageMediaDice;
-+            float xgScale = xgKeepSize ? 1f : com.xgram.XgConfig.STICKER_SIZE_SCALE.getValue() / 100f;
-+            float maxHeight = AndroidUtilities.displaySize.y * 0.4f * xgScale;
-             float maxWidth;
-             if (AndroidUtilities.isTablet()) {
--                maxWidth = AndroidUtilities.getMinTabletSide() * 0.5f;
-+                maxWidth = AndroidUtilities.getMinTabletSide() * 0.5f * xgScale;
-             } else {
--                maxWidth = AndroidUtilities.displaySize.x * 0.5f;
-+                maxWidth = AndroidUtilities.displaySize.x * 0.5f * xgScale;
-             }
-             int photoHeight = 0;
-             int photoWidth = 0;
+@@ -1907,6 +1907,7 @@ public class MessageObject {
+                 }
+                 photoHeight = Math.min(photoHeight, maxStickerHeight);
+                 photoWidth = Math.min(photoWidth, maxStickerWidth);
++                float xgStickerScale = com.xgram.XgConfig.STICKER_SIZE.value;
+                 if (xgStickerScale != 1.0f) {
+                     photoWidth *= xgStickerScale;
+                     photoHeight *= xgStickerScale;

@@ -72,28 +72,42 @@ class XgSettingsActivity : SettingsPageActivity() {
         items.add(UItem.asCustomShadow(createHeaderView()))
         items.add(UItem.asShadow(null))
 
-        val whatsNewTitle = LocaleController.getString(R.string.XgWhatsNew)
-        items.add(mkSubPageButton(BUTTON_WHATS_NEW, R.drawable.xgram_sparkles, SettingsBadge.title(whatsNewTitle, isNew = NewFeatureBadges.active)))
+        items.add(
+            XgCategoryCell.Factory.of(
+                BUTTON_WHATS_NEW, R.drawable.xgram_sparkles, PLATE_WHATS_NEW,
+                SettingsBadge.title(LocaleController.getString(R.string.XgWhatsNew), isNew = NewFeatureBadges.active),
+            )
+        )
         items.add(UItem.asShadow(null))
 
-        items.add(mkSubPageButton(CAT_APPEARANCE, R.drawable.xgram_appearance, LocaleController.getString(R.string.XgCategoryAppearance)))
-        items.add(mkSubPageButton(CAT_HOME, R.drawable.xgram_home, LocaleController.getString(R.string.XgHomeAndChatList)))
-        items.add(mkSubPageButton(CAT_CHATS, R.drawable.xgram_message_menu, LocaleController.getString(R.string.XgChatsAndMessages)))
-        items.add(mkSubPageButton(CAT_MEDIA, R.drawable.xgram_phone, LocaleController.getString(R.string.XgMediaAndCalls)))
-        items.add(mkSubPageButton(CAT_PROFILE_ACCOUNTS, R.drawable.xgram_profile_accounts, LocaleController.getString(R.string.XgProfileAndAccounts)))
-        items.add(mkSubPageButton(CAT_PRIVACY, R.drawable.xgram_privacy, LocaleController.getString(R.string.XgPrivacyAndFreedom)))
-        items.add(mkSubPageButton(CAT_RESTRICTED, R.drawable.xgram_ghost, LocaleController.getString(R.string.XgRestrictedFeatures)))
-        items.add(mkSubPageButton(CAT_ANNOYANCES, R.drawable.xgram_hide_clutter, LocaleController.getString(R.string.XgAnnoyances)))
-        items.add(mkSubPageButton(CAT_NETWORK, R.drawable.xgram_network_notifications, LocaleController.getString(R.string.XgNetworkAndNotifications)))
-        items.add(mkSubPageButton(CAT_PROXY, R.drawable.xgram_proxy, SettingsBadge.title(LocaleController.getString(R.string.XgProxyPage), experimental = true)))
-        items.add(mkSubPageButton(BUTTON_AI, R.drawable.xgram_ai_translation, LocaleController.getString(R.string.XgAiAndTranslator)))
+        items.add(XgCategoryCell.Factory.of(CAT_APPEARANCE, R.drawable.xgram_appearance, PLATE_APPEARANCE, LocaleController.getString(R.string.XgCategoryAppearance)))
+        items.add(XgCategoryCell.Factory.of(CAT_HOME, R.drawable.xgram_home, PLATE_HOME, LocaleController.getString(R.string.XgHomeAndChatList)))
+        items.add(XgCategoryCell.Factory.of(CAT_CHATS, R.drawable.xgram_message_menu, PLATE_CHATS, LocaleController.getString(R.string.XgChatsAndMessages)))
+        items.add(XgCategoryCell.Factory.of(CAT_MEDIA, R.drawable.xgram_phone, PLATE_MEDIA, LocaleController.getString(R.string.XgMediaAndCalls)))
+        items.add(XgCategoryCell.Factory.of(CAT_PROFILE_ACCOUNTS, R.drawable.xgram_profile_accounts, PLATE_PROFILE, LocaleController.getString(R.string.XgProfileAndAccounts)))
+        items.add(XgCategoryCell.Factory.of(CAT_PRIVACY, R.drawable.xgram_privacy, PLATE_PRIVACY, LocaleController.getString(R.string.XgPrivacyAndFreedom)))
+        items.add(XgCategoryCell.Factory.of(CAT_RESTRICTED, R.drawable.xgram_ghost, PLATE_RESTRICTED, LocaleController.getString(R.string.XgRestrictedFeatures)))
+        items.add(XgCategoryCell.Factory.of(CAT_ANNOYANCES, R.drawable.xgram_hide_clutter, PLATE_ANNOYANCES, LocaleController.getString(R.string.XgAnnoyances)))
+        items.add(XgCategoryCell.Factory.of(CAT_NETWORK, R.drawable.xgram_network_notifications, PLATE_NETWORK, LocaleController.getString(R.string.XgNetworkAndNotifications)))
+        items.add(
+            XgCategoryCell.Factory.of(
+                CAT_PROXY, R.drawable.xgram_proxy, PLATE_PROXY,
+                SettingsBadge.title(LocaleController.getString(R.string.XgProxyPage), experimental = true),
+            )
+        )
+        items.add(XgCategoryCell.Factory.of(BUTTON_AI, R.drawable.xgram_ai_translation, PLATE_AI, LocaleController.getString(R.string.XgAiAndTranslator)))
         items.add(UItem.asShadow(null))
 
-        items.add(mkSubPageButton(CAT_SYSTEM, R.drawable.xgram_app_controls, LocaleController.getString(R.string.XgRootSystem)))
+        items.add(XgCategoryCell.Factory.of(CAT_SYSTEM, R.drawable.xgram_app_controls, PLATE_SYSTEM, LocaleController.getString(R.string.XgRootSystem)))
         // #if PLUGINS
-        items.add(mkSubPageButton(BUTTON_PLUGINS, R.drawable.xgram_plugins, SettingsBadge.title(LocaleController.getString(R.string.XgPlugins), experimental = true)))
+        items.add(
+            XgCategoryCell.Factory.of(
+                BUTTON_PLUGINS, R.drawable.xgram_plugins, PLATE_PLUGINS,
+                SettingsBadge.title(LocaleController.getString(R.string.XgPlugins), experimental = true),
+            )
+        )
         // #endif
-        items.add(mkSubPageButton(CAT_ABOUT, R.drawable.xgram_about, LocaleController.getString(R.string.XgAbout)))
+        items.add(XgCategoryCell.Factory.of(CAT_ABOUT, R.drawable.xgram_about, PLATE_ABOUT, LocaleController.getString(R.string.XgAbout)))
         items.add(UItem.asShadow(null))
     }
 
@@ -144,6 +158,23 @@ class XgSettingsActivity : SettingsPageActivity() {
         private val BUTTON_PLUGINS = XgUtils.generateId()
         private val CAT_ABOUT = XgUtils.generateId()
         private val BUTTON_WHATS_NEW = XgUtils.generateId()
+
+        // xgram: ios settings palette, one plate hue per category
+        private val PLATE_WHATS_NEW = 0xFFFFCC00.toInt()
+        private val PLATE_APPEARANCE = 0xFF007AFF.toInt()
+        private val PLATE_HOME = 0xFF34C759.toInt()
+        private val PLATE_CHATS = 0xFF30B0C7.toInt()
+        private val PLATE_MEDIA = 0xFFAF52DE.toInt()
+        private val PLATE_PROFILE = 0xFF5856D6.toInt()
+        private val PLATE_PRIVACY = 0xFF00C7BE.toInt()
+        private val PLATE_RESTRICTED = 0xFF8E8E93.toInt()
+        private val PLATE_ANNOYANCES = 0xFFFF9500.toInt()
+        private val PLATE_NETWORK = 0xFFFF3B30.toInt()
+        private val PLATE_PROXY = 0xFFFF2D55.toInt()
+        private val PLATE_AI = 0xFF32ADE6.toInt()
+        private val PLATE_SYSTEM = 0xFFA2845E.toInt()
+        private val PLATE_PLUGINS = 0xFFBF5AF2.toInt()
+        private val PLATE_ABOUT = 0xFF636366.toInt()
 
         @JvmField
         val PAGE = SearchRegistry.Page(
