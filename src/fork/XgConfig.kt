@@ -509,6 +509,15 @@ object XgConfig {
     val PROXY_AGGRESSIVE_ROTATION = BoolItem("proxy_aggressive_rotation", false)
 
     @JvmField
+    val PROXY_SUBSCRIPTIONS = BoolItem("proxy_subscriptions", true)
+
+    @JvmField
+    val PROXY_SUB_FEEDS = StringItem("proxy_sub_feeds", "")
+
+    @JvmField
+    val PROXY_SUB_DATA = StringItem("proxy_sub_data", "", exportable = false)
+
+    @JvmField
     val ANTICENSOR_WS_TUNNEL = BoolItem("anticensor_ws_tunnel", false, exportable = false)
 
     @JvmField

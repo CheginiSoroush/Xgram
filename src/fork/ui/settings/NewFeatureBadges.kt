@@ -14,6 +14,7 @@ object NewFeatureBadges {
         "ios-message-menu-swipe",
         "auto-forward-rules",
         "v2ray-servers",
+        "proxy-subscriptions",
     )
 
     val active: Boolean get() = SLUGS.isNotEmpty()

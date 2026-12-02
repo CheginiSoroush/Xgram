@@ -61,6 +61,7 @@ object XgHooks {
         com.xgram.helpers.proxy.CensorshipHelper.init()
         com.xgram.helpers.proxy.V2RayHelper.init()
         com.xgram.helpers.proxy.FreeProxiesHelper.init()
+        com.xgram.helpers.proxy.ProxySubscriptionsHelper.init()
     }
 
     /**

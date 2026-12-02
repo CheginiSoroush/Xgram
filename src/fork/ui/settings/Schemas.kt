@@ -1252,6 +1252,13 @@ object Schemas {
             )
             toggle(XgConfig.PROXY_MENU_ROW, R.string.XgProxyMenuRow, R.string.XgProxyMenuRowInfo)
         }
+        section(R.string.XgProxySubscriptionsHeader) {
+            toggle(
+                XgConfig.PROXY_SUBSCRIPTIONS, R.string.XgProxySubscriptions, R.string.XgProxySubscriptionsInfo,
+                onChange = { _, on -> com.xgram.helpers.proxy.ProxySubscriptionsHelper.setEnabled(on) },
+            )
+            link(R.string.XgProxySubList, R.drawable.xgram_proxy_list, slug = "proxy-subscriptions") { ProxySubscriptionsScreen() }
+        }
         section(R.string.XgProxyLinksHeader) {
             toggle(XgConfig.PROXY_LINK_ALERT, R.string.XgProxyLinkAlert, R.string.XgProxyLinkAlertInfo)
         }
