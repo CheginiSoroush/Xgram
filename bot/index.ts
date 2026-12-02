@@ -4,7 +4,7 @@ import {
   WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT,
   FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
 } from './texts'
-import { fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
+import { checkReleases, fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
 
 const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
 const isadmin = (id: number) => ADMIN_ID > 0 && id === ADMIN_ID
