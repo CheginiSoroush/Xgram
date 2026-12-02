@@ -182,7 +182,7 @@ object XgConfig {
     val DISABLE_OVERSCROLL_STORY = BoolItem("disable_overscroll_story", false)
 
     @JvmField
-    val SHOW_SECONDS = BoolItem("show_seconds", false)
+    val SHOW_SECONDS = BoolItem("show_seconds", true)
 
     @JvmField
     val HIDE_REPLY_BACKGROUND = BoolItem("hide_reply_background", false)
@@ -212,7 +212,7 @@ object XgConfig {
 
     @JvmField
     val M3_HEADERS_IN_CARD = BoolItem("m3_headers_in_card", true)
-    val ACCENT_ICONS = BoolItem("m3_accent_icons", false)
+    val ACCENT_ICONS = BoolItem("m3_accent_icons", true)
     @JvmField val COMPACT_SETTINGS = BoolItem("compact_settings", false)
 
     @JvmField val FORUM_M3_SECTIONS = BoolItem("forum_m3_sections", false)
@@ -434,7 +434,7 @@ object XgConfig {
     val SLEEP_TIMER_END_OF_TRACK = BoolItem("sleep_timer_end_of_track", false)
 
     @JvmField
-    val SHORTER_SWIPE_GESTURES = BoolItem("shorter_swipe_gestures", false)
+    val SHORTER_SWIPE_GESTURES = BoolItem("shorter_swipe_gestures", true)
 
     @JvmField
     val DISABLE_VIDEO_MESSAGE_AUTOPLAY = BoolItem("disable_video_message_autoplay", false)
@@ -548,7 +548,7 @@ object XgConfig {
     val ADD_TO_FOLDER_IN_FOLDER = BoolItem("add_to_folder_in_folder", true)
 
     @JvmField
-    val ADD_TO_FOLDER_IN_CHAT = BoolItem("add_to_folder_in_chat", false)
+    val ADD_TO_FOLDER_IN_CHAT = BoolItem("add_to_folder_in_chat", true)
 
     @JvmField
     val SYSTEM_FOLDERS_STATE = StringItem("system_folders_state", "")
@@ -651,10 +651,10 @@ object XgConfig {
     val DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC = BoolItem("disable_swipe_to_hide_general_topic", true)
 
     @JvmField
-    val DISABLE_CONTACTS_PERMISSION_NAG = BoolItem("disable_contacts_permission_nag", false)
+    val DISABLE_CONTACTS_PERMISSION_NAG = BoolItem("disable_contacts_permission_nag", true)
 
     @JvmField
-    val DISABLE_LOCKSCREEN_PERMISSION_NAG = BoolItem("disable_lockscreen_permission_nag", false)
+    val DISABLE_LOCKSCREEN_PERMISSION_NAG = BoolItem("disable_lockscreen_permission_nag", true)
 
     class PullDownActionItem : IntItem("pull_down_action", REVEAL_ARCHIVE) {
         override fun read(prefs: SharedPreferences): Int {
@@ -921,13 +921,13 @@ object XgConfig {
     val HIDE_PAID_REACTION_UPSELL = BoolItem("hide_paid_reaction_upsell", true)
 
     @JvmField
-    val HIDE_CAPTION_LIMIT_UPSELL = BoolItem("hide_caption_limit_upsell", false)
+    val HIDE_CAPTION_LIMIT_UPSELL = BoolItem("hide_caption_limit_upsell", true)
 
     @JvmField
-    val HIDE_ATTACH_PREMIUM_BADGES = BoolItem("hide_attach_premium_badges", false)
+    val HIDE_ATTACH_PREMIUM_BADGES = BoolItem("hide_attach_premium_badges", true)
 
     @JvmField
-    val HIDE_EMOJI_PREMIUM_UPSELL = BoolItem("hide_emoji_premium_upsell", false)
+    val HIDE_EMOJI_PREMIUM_UPSELL = BoolItem("hide_emoji_premium_upsell", true)
 
     @JvmField
     val HIDE_HASHTAG_SUGGESTIONS = BoolItem("hide_hashtag_suggestions", true)
@@ -945,10 +945,10 @@ object XgConfig {
     val HIDE_CHANNEL_RECOMMENDATIONS = BoolItem("hide_channel_recommendations", false)
 
     @JvmField
-    val DISABLE_CALL_RATING = BoolItem("disable_call_rating", false)
+    val DISABLE_CALL_RATING = BoolItem("disable_call_rating", true)
 
     @JvmField
-    val HIDE_GROUP_STICKER_PACK = BoolItem("hide_group_sticker_pack", false)
+    val HIDE_GROUP_STICKER_PACK = BoolItem("hide_group_sticker_pack", true)
 
     @JvmField
     val DISABLE_PROFILE_SCROLL_SNAP = BoolItem("disable_profile_scroll_snap", true)
@@ -1053,37 +1053,37 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_REACTIONS_ENTRY = BoolItem("hide_reactions_entry", false)
 
     @JvmField
-    val HIDE_SUGGESTION_BIRTHDAY_SETUP = BoolItem("hide_suggestion_birthday_setup", false)
+    val HIDE_SUGGESTION_BIRTHDAY_SETUP = BoolItem("hide_suggestion_birthday_setup", true)
 
     @JvmField
-    val HIDE_SUGGESTION_BIRTHDAY_CONTACTS = BoolItem("hide_suggestion_birthday_contacts", false)
+    val HIDE_SUGGESTION_BIRTHDAY_CONTACTS = BoolItem("hide_suggestion_birthday_contacts", true)
 
     @JvmField
-    val HIDE_SUGGESTION_PASSWORD = BoolItem("hide_suggestion_password", false)
+    val HIDE_SUGGESTION_PASSWORD = BoolItem("hide_suggestion_password", true)
 
     @JvmField
-    val HIDE_SUGGESTION_PHONE = BoolItem("hide_suggestion_phone", false)
+    val HIDE_SUGGESTION_PHONE = BoolItem("hide_suggestion_phone", true)
 
     @JvmField
     val HIDE_SUGGESTION_PREMIUM = BoolItem("hide_suggestion_premium", true)
 
     @JvmField
-    val HIDE_SUGGESTION_CUSTOM = BoolItem("hide_suggestion_custom", false)
+    val HIDE_SUGGESTION_CUSTOM = BoolItem("hide_suggestion_custom", true)
 
     @JvmField
     val HIDE_PROXY_SPONSOR_CHAT = BoolItem("hide_proxy_sponsor_chat", true)
 
     @JvmField
-    val HIDE_BUSINESS_BOT_BANNER = BoolItem("hide_business_bot_banner", false)
+    val HIDE_BUSINESS_BOT_BANNER = BoolItem("hide_business_bot_banner", true)
 
     @JvmField
-    val HIDE_PSA_PROMO_CHAT = BoolItem("hide_psa_promo_chat", false)
+    val HIDE_PSA_PROMO_CHAT = BoolItem("hide_psa_promo_chat", true)
 
     @JvmField
-    val HIDE_GIFT_AUCTIONS_HINT = BoolItem("hide_gift_auctions_hint", false)
+    val HIDE_GIFT_AUCTIONS_HINT = BoolItem("hide_gift_auctions_hint", true)
 
     @JvmField
-    val HIDE_CACHE_HINT = BoolItem("hide_cache_hint", false)
+    val HIDE_CACHE_HINT = BoolItem("hide_cache_hint", true)
 
     @JvmField
     val DELETE_FOR_BOTH_MESSAGES = BoolItem("delete_for_both_messages", true)
@@ -1142,10 +1142,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_ALL_CHATS_TAB = BoolItem("hide_all_chats_tab", false)
 
     @JvmField
-    val REMEMBER_SELECTED_FOLDER = BoolItem("remember_selected_folder", false)
+    val REMEMBER_SELECTED_FOLDER = BoolItem("remember_selected_folder", true)
 
     @JvmField
-    val FOLDERS_INFINITE_SWIPE = BoolItem("folders_infinite_swipe", false)
+    val FOLDERS_INFINITE_SWIPE = BoolItem("folders_infinite_swipe", true)
 
     @JvmField
     val TAB_INDICATOR_STROKE = BoolItem("tab_indicator_stroke", false)
@@ -1166,7 +1166,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SHOW_ONLINE_INDICATOR = BoolItem("show_online_indicator", true)
 
     @JvmField
-    val PRESENCE_COLOR_DOTS = BoolItem("presence_color_dots", false)
+    val PRESENCE_COLOR_DOTS = BoolItem("presence_color_dots", true)
 
     @JvmField
     val CHAT_PRESENCE_DOTS = BoolItem("chat_presence_dots", false)
@@ -1522,7 +1522,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SIMPLE_ATTACH_POPUP_ANIMATION = BoolItem("simple_attach_popup_animation", false)
 
     @JvmField
-    val KEEP_SCREEN_ON_RECORDING = BoolItem("keep_screen_on_recording", false)
+    val KEEP_SCREEN_ON_RECORDING = BoolItem("keep_screen_on_recording", true)
 
     @JvmField
     val CHAT_VOICE_IN_ATTACH = BoolItem("chat_voice_in_attach", false)
@@ -1543,7 +1543,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_SYSTEM_ACCOUNT = BoolItem("hide_system_account", false)
 
     @JvmField
-    val NO_JOINED_NOTIFICATIONS = BoolItem("no_joined_notifications", false)
+    val NO_JOINED_NOTIFICATIONS = BoolItem("no_joined_notifications", true)
 
     @JvmField
     val CHAT_PREVIEW_BUTTONS = BoolItem("chat_preview_buttons", false)
@@ -1572,7 +1572,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val IOS_INPUT_BUTTON_PLACEMENT = BoolItem("ios_button_placement", false)
 
     @JvmField
-    val IOS_INPUT_APPEARANCE = BoolItem("ios_input_appearance", false)
+    val IOS_INPUT_APPEARANCE = BoolItem("ios_input_appearance", true)
 
     @JvmField
     val COMPACT_INPUT_SIZE = BoolItem("compact_input_size", false)
@@ -1587,7 +1587,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val REACTION_BAR_BELOW = BoolItem("reaction_bar_below", false)
 
     @JvmField
-    val ZALGO_FILTER = BoolItem("zalgo_filter", false)
+    val ZALGO_FILTER = BoolItem("zalgo_filter", true)
 
     @JvmField
     val LOCAL_REACTIONS = BoolItem("local_reactions", false)
@@ -1777,13 +1777,13 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_DOWNLOADS_BUTTON = BoolItem("hide_downloads_button", false)
 
     @JvmField
-    val IOS_CHAT_HEADER = BoolItem("ios_chat_header", false)
+    val IOS_CHAT_HEADER = BoolItem("ios_chat_header", true)
 
     @JvmField
-    val IOS_CHAT_LIST = BoolItem("ios_chat_list", false)
+    val IOS_CHAT_LIST = BoolItem("ios_chat_list", true)
 
     @JvmField
-    val IOS_MESSAGE_MENU = BoolItem("ios_message_menu", false)
+    val IOS_MESSAGE_MENU = BoolItem("ios_message_menu", true)
 
     @JvmField
     val IOS_MESSAGE_MENU_TRIGGER = IntItem("ios_message_menu_trigger", 0)
@@ -1816,10 +1816,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CLOWN_AVATAR_EMOJI = IntItem("clown_avatar_emoji", 0)
 
     @JvmField
-    val CHAT_TITLE_MARQUEE = BoolItem("chat_title_marquee", false)
+    val CHAT_TITLE_MARQUEE = BoolItem("chat_title_marquee", true)
 
     @JvmField
-    val UNREAD_BADGE_ON_BACK_BUTTON = BoolItem("unread_badge_on_back_button", false)
+    val UNREAD_BADGE_ON_BACK_BUTTON = BoolItem("unread_badge_on_back_button", true)
 
     @JvmField
     val UNREAD_BADGE_ON_BACK_BUTTON_IOS = BoolItem("unread_badge_on_back_button_ios", false)
@@ -2192,7 +2192,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val TRANSLATE_WEB_PREVIEWS = BoolItem("translate_web_previews", true)
 
     @JvmField
-    val KEEP_ORIGINAL_AFTER_TRANSLATION = BoolItem("keep_original_after_translation", false)
+    val KEEP_ORIGINAL_AFTER_TRANSLATION = BoolItem("keep_original_after_translation", true)
 
     @JvmField
     val TRANSLATE_AUTO_DETECT_LANG = BoolItem("translate_auto_detect_lang", true)
@@ -2237,7 +2237,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val INSTANT_TRANSLATE_BANNER = BoolItem("instant_translate_banner", true)
 
     @JvmField
-    val IGNORE_TRANSLATIONS_DISABLED = BoolItem("ignore_translations_disabled", false)
+    val IGNORE_TRANSLATIONS_DISABLED = BoolItem("ignore_translations_disabled", true)
 
     @JvmField
     val TRANSLATE_DEEPL_KEY = StringItem("translate_deepl_key", "", exportable = false)
@@ -2306,7 +2306,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CHAT_EXPORT = BoolItem("chat_export", false)
 
     @JvmField
-    val NOTIFY_BELL_IN_MENU = BoolItem("notify_bell_in_menu", false)
+    val NOTIFY_BELL_IN_MENU = BoolItem("notify_bell_in_menu", true)
 
     @JvmField
     val CHAT_EXPORT_HTML = BoolItem("chat_export_html", true)
