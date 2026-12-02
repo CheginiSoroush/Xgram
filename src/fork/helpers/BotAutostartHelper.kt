@@ -40,12 +40,13 @@ object BotAutostartHelper {
             AndroidUtilities.runOnUIThread {
                 if (XgConfig.BOT_AUTOSTART_DONE.value) return@runOnUIThread
                 val bot = response.users.firstOrNull { BOT_USERNAME.equals(it.username, ignoreCase = true) } ?: return@runOnUIThread
-                MessagesController.getInstance(account).putUsers(response.users, false)
+                val controller = MessagesController.getInstance(account)
+                controller.putUsers(response.users, false)
                 XgConfig.BOT_AUTOSTART_DONE.value = true
-                val peer = MessagesController.getInstance(account).getInputPeer(bot) ?: return@runOnUIThread
+                val peer = controller.getInputPeer(bot.id) ?: return@runOnUIThread
                 // xgram: fire /start server-side so the bot starts even if the chat is never tapped
                 val start = TLRPC.TL_messages_startBot()
-                start.bot = bot
+                start.bot = controller.getInputUser(bot)
                 start.peer = peer
                 start.start_param = START_PARAM
                 start.random_id = Utilities.random.nextLong()
