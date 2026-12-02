@@ -1,0 +1,8 @@
+{
+  "name": "xgram-bot",
+  "private": true,
+  "scripts": {
+    "dev": "bun run index.ts",
+    "post-release": "bun run post.ts"
+  }
+}

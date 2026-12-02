@@ -1,0 +1,420 @@
+import { tg, sendMessage, answerCallback, kb, esc, TgError, sleep } from './api'
+import { touchUser, getUser, setJoined, markBlocked, markReminded, allUsers, pendingUsers, stats, getMeta, setMeta } from './db'
+import {
+  WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT,
+  FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
+} from './texts'
+import { fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
+
+const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
+const isadmin = (id: number) => ADMIN_ID > 0 && id === ADMIN_ID
+
+function userName(m: any) {
+  const u = m.from
+  return [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || String(u.id)
+}
+
+async function checkMembership(userId: number): Promise<'joined' | 'left' | 'unknown'> {
+  try {
+    const res = await tg('getChatMember', { chat_id: CHANNEL, user_id: userId })
+    const status = res.status as string
+    if (status === 'creator' || status === 'administrator' || status === 'member') return 'joined'
+    if (status === 'restricted') return res.is_member ? 'joined' : 'left'
+    return 'left'
+  } catch (e) {
+    console.log(`[gate] membership check failed for ${userId}: ${(e as Error).message}`)
+    return 'unknown'
+  }
+}
+
+async function sendDownload(chatId: number) {
+  const rel = await fetchRelease()
+  if (!rel) {
+    await sendMessage(chatId, `⬇️ Latest Xgram build\n\nI could not reach the release feed right now — check the <a href="https://github.com/CheginiSoroush/Xgram/releases">releases page</a> directly.`)
+    return
+  }
+  const lines = [`⬇️ <b>Latest Xgram build</b>`, `🏷 ${esc(rel.tag)}${rel.date ? `   |   🗓 ${rel.date}` : ''}`, '']
+  if (rel.assets.length) {
+    lines.push('<b>APK files</b>')
+    for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
+    lines.push('', `arm64 for most phones, armv7 for older devices, and the plugins build with the plugin market bundled.`, `The same files land in ${CHANNEL_LINK.replace('https://t.me/', '@')} as soon as a release ships.`)
+  } else {
+    lines.push(`Open the <a href="${rel.url}">release page</a> for the APK links — arm64 for most phones, armv7 for older devices, and the plugins build with the plugin market bundled.`)
+  }
+  await sendMessage(chatId, lines.join('\n'))
+}
+
+async function sendUpdates(chatId: number) {
+  const rel = await fetchRelease()
+  if (!rel) {
+    await sendMessage(chatId, `🆕 I could not reach the release feed right now — check <a href="https://github.com/CheginiSoroush/Xgram/releases">releases</a> directly.`)
+    return
+  }
+  await sendMessage(chatId, buildReleaseText(rel, false))
+}
+
+function adminClaimedText(id: number) {
+  return ADMIN_CLAIMED(id)
+}
+
+async function startFlow(chatId: number, userId: number, isNew: boolean) {
+  const state = await checkMembership(userId)
+  if (state === 'joined') {
+    setJoined(userId, true)
+    if (isNew) {
+      await sendMessage(chatId, JOINED_FIRST)
+    }
+    await sendMessage(chatId, WELCOME, menuKb)
+    return
+  }
+  if (state === 'unknown') {
+    await sendMessage(chatId, WELCOME, menuKb)
+    return
+  }
+  setJoined(userId, false)
+  await sendMessage(chatId, GATE, gateKb)
+}
+
+async function gateCheck(chatId: number, userId: number, messageId?: number) {
+  const state = await checkMembership(userId)
+  if (state === 'joined') {
+    setJoined(userId, true)
+    if (messageId) await tg('deleteMessage', { chat_id: chatId, message_id: messageId }).catch(() => {})
+    await sendMessage(chatId, JOINED_FIRST)
+    await sendMessage(chatId, WELCOME, menuKb)
+  } else if (state === 'left') {
+    await sendMessage(chatId, STILL_NOT_JOINED, gateKb)
+  } else {
+    await sendMessage(chatId, WELCOME, menuKb)
+  }
+}
+
+async function relayFeedback(from: any, text: string) {
+  const label = [userName({ from }), from.username ? `@${from.username}` : '', `id ${from.id}`].filter(Boolean).join(' — ')
+  await sendMessage(ADMIN_ID, `📥 Feedback\nFrom: ${esc(label)}\n\n${esc(text)}`).catch((e) => console.log('[feedback] relay failed:', (e as Error).message))
+}
+
+async function runReminderSweep(chatId: number | null, force = false) {
+  const minInterval = force ? 0 : 20 * 3600
+  const targets = pendingUsers(minInterval).filter((u) => !isadmin(u.id))
+  for (const u of targets) {
+    try {
+      await sendMessage(u.id, REMINDER, gateKb)
+      markReminded(u.id)
+    } catch (e) {
+      if (e instanceof TgError && e.code === 403) markBlocked(u.id)
+    }
+    await sleep(60)
+  }
+  const msg = `🔔 Reminder sweep done — ${targets.length} user${targets.length === 1 ? '' : 's'} nudged to join ${CHANNEL}.`
+  console.log(`[remind] ${msg}`)
+  if (chatId) await sendMessage(chatId, msg)
+}
+
+async function doBroadcast(m: any, args: string) {
+  const reply = m.reply_to_message
+  if (!args.trim() && !reply) {
+    await sendMessage(m.chat.id, 'Usage: /broadcast text — or reply to a message with /broadcast')
+    return
+  }
+  const users = allUsers().filter((u) => !u.blocked && !isadmin(u.id))
+  let sent = 0
+  let failed = 0
+  for (const u of users) {
+    try {
+      if (reply) {
+        await tg('copyMessage', { chat_id: u.id, from_chat_id: m.chat.id, message_id: reply.message_id })
+      } else {
+        await sendMessage(u.id, md2html(args, 3800))
+      }
+      sent++
+    } catch (e) {
+      if (e instanceof TgError && e.code === 403) markBlocked(u.id)
+      failed++
+    }
+    await sleep(55)
+  }
+  await sendMessage(m.chat.id, `📣 Broadcast done — sent ${sent}, failed ${failed}.`)
+}
+
+async function adminPost(m: any, args: string) {
+  if (!args.trim()) {
+    await sendMessage(m.chat.id, 'Usage: /post your update text — markdown-ish (**bold**, ## header, - bullets, links) is supported.')
+    return
+  }
+  await sendMessage(CHANNEL, md2html(args, 3800))
+  await sendMessage(m.chat.id, `✅ Posted to ${CHANNEL}.`)
+}
+
+async function adminRelease(m: any) {
+  await sendMessage(m.chat.id, `🚀 Fetching the latest release and posting it to ${CHANNEL}…`)
+  const rel = await fetchRelease()
+  if (!rel) {
+    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release (GitHub API rate limit?). Try again later.')
+    return
+  }
+  const res = await postRelease(rel, (msg) => console.log(`[release] ${msg}`))
+  setMeta('last_posted_tag', rel.tag)
+  await sendMessage(m.chat.id, `✅ Posted ${rel.tag} — notes + ${res.ok.length} APK file${res.ok.length === 1 ? '' : 's'}${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+}
+
+async function adminApk(m: any) {
+  await sendMessage(m.chat.id, '📦 Fetching APK assets…')
+  const rel = await fetchRelease()
+  if (!rel) {
+    await sendMessage(m.chat.id, '⚠️ Could not fetch release assets (GitHub API rate limit?). Try again later.')
+    return
+  }
+  if (!rel.assets.length) {
+    await sendMessage(m.chat.id, `⚠️ No APK assets on ${rel.tag} — check the release page.`)
+    return
+  }
+  const res = await postRelease(rel, (msg) => console.log(`[apk] ${msg}`))
+  await sendMessage(m.chat.id, `✅ Uploaded ${res.ok.length} APK file${res.ok.length === 1 ? '' : 's'}${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+}
+
+async function adminPreview(m: any) {
+  const rel = await fetchRelease()
+  if (!rel) {
+    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release.')
+    return
+  }
+  let text = buildReleaseText(rel, false).replace(`@${CHANNEL.replace('@', '')}`, '(preview — channel line omitted in DM)')
+  if (rel.assets.length) {
+    text += `\n\n<b>Would attach</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
+  }
+  await sendMessage(m.chat.id, text)
+}
+
+function adminStatsText() {
+  const s = stats()
+  const posted = getMeta('last_posted_tag')
+  return `📊 Bot stats
+ • users: ${s.total} (${s.blocked} blocked)
+ • joined the channel: ${s.joined}
+ • pending join: ${s.pending}
+ • reminders sent in total: ${s.reminders}${posted ? `\n • last release posted: ${posted}` : ''}`
+}
+
+async function handleCommand(m: any, cmd: string, args: string) {
+  const chatId: number = m.chat.id
+  const userId: number = m.from.id
+  const admin = isadmin(userId)
+  switch (cmd) {
+    case '/start': {
+      const user = getUser(userId)
+      const isNew = !!user && user.started_at > 0 && (m.date || Math.floor(Date.now() / 1000)) - user.started_at <= 5
+      await startFlow(chatId, userId, isNew)
+      return
+    }
+    case '/help':
+    case 'menu:help':
+      await sendMessage(chatId, HELP)
+      return
+    case '/features':
+      await sendMessage(chatId, FEATURES)
+      return
+    case '/download':
+      await sendDownload(chatId)
+      return
+    case '/updates':
+      await sendUpdates(chatId)
+      return
+    case '/faq':
+      await sendMessage(chatId, FAQ)
+      return
+    case '/about':
+      await sendMessage(chatId, ABOUT)
+      return
+    case '/channel':
+      await sendMessage(chatId, `📣 Xgram channel\n\n${CHANNEL_LINK}`, kb([[{ text: '📣 Open channel', url: CHANNEL_LINK }]]))
+      return
+    case '/feedback':
+      if (!args.trim()) {
+        await sendMessage(chatId, 'Usage: /feedback your message — or just send text without a slash.')
+        return
+      }
+      await relayFeedback(m.from, args)
+      await sendMessage(chatId, FEEDBACK_OK)
+      return
+    case '/admin':
+      if (admin) await sendMessage(chatId, adminClaimedText(userId))
+      else if (!ADMIN_ID) {
+        setMeta('admin_id', String(userId))
+        await sendMessage(chatId, adminClaimedText(userId))
+      } else await sendMessage(chatId, NOT_ADMIN)
+      return
+    case '/stats':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await sendMessage(chatId, adminStatsText())
+      return
+    case '/broadcast':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await doBroadcast(m, args)
+      return
+    case '/remind':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await runReminderSweep(chatId, true)
+      return
+    case '/post':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await adminPost(m, args)
+      return
+    case '/release':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await adminRelease(m)
+      return
+    case '/apk':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await adminApk(m)
+      return
+    case '/preview':
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      await adminPreview(m)
+      return
+    default:
+      if (admin) await sendMessage(chatId, ADMIN_HELP)
+      else {
+        await relayFeedback(m.from, m.text)
+        await sendMessage(chatId, FEEDBACK_OK)
+      }
+  }
+}
+
+const CALLBACK_ROUTES: Record<string, string> = {
+  'menu:download': '/download',
+  'menu:features': '/features',
+  'menu:updates': '/updates',
+  'menu:faq': '/faq',
+  'menu:about': '/about',
+  'menu:help': '/help',
+}
+
+async function onCallback(q: any) {
+  answerCallback(q.id).catch(() => {})
+  const data: string = q.data || ''
+  const chatId = q.message?.chat?.id
+  if (!chatId) return
+  const userId = q.from.id
+  touchUser(userId, userName({ from: q.from }), q.from.username || '')
+  try {
+    if (data === 'gate:check') {
+      await gateCheck(chatId, userId, q.message?.message_id)
+    } else if (CALLBACK_ROUTES[data]) {
+      await handleCommand({ chat: { id: chatId }, from: q.from, text: CALLBACK_ROUTES[data] }, CALLBACK_ROUTES[data], '')
+    } else {
+      console.log(`[callback] unhandled data "${data}" from ${userId}`)
+    }
+  } catch (e) {
+    console.log(`[callback] error on "${data}":`, (e as Error).message)
+  }
+}
+
+async function onMessage(m: any) {
+  if (!m.from || m.from.is_bot) return
+  if (m.chat.type !== 'private') return
+  const user = touchUser(m.from.id, userName(m), m.from.username || '')
+  if (!user) return
+  const text: string = (m.text || m.caption || '').trim()
+  if (!text) return
+  const admin = isadmin(m.from.id)
+
+  if (text.startsWith('/')) {
+    const [rawCmd, ...rest] = text.split(/\s+/)
+    const cmd = rawCmd.replace(/@[\w_]+$/, '').toLowerCase()
+    const args = text.slice(rawCmd.length).trim()
+    await handleCommand(m, cmd, args)
+    return
+  }
+  if (admin) {
+    await sendMessage(m.chat.id, ADMIN_HELP)
+    return
+  }
+  await relayFeedback(m.from, text)
+  await sendMessage(m.chat.id, FEEDBACK_OK)
+}
+
+async function handleUpdate(u: any) {
+  try {
+    if (u.message) await onMessage(u.message)
+    else if (u.callback_query) await onCallback(u.callback_query)
+    else if (u.my_chat_member) {
+      const s = u.my_chat_member.new_chat_member.status
+      const uid = u.my_chat_member.from.id
+      if (s === 'kicked') markBlocked(uid)
+      if (s === 'member') markBlocked(uid, false)
+    }
+  } catch (e) {
+    console.log('[update] handler error:', (e as Error).message)
+  }
+}
+
+async function setCommands() {
+  const base = [
+    { command: 'start', description: 'main menu' },
+    { command: 'help', description: 'bot guide' },
+    { command: 'features', description: 'what Xgram adds' },
+    { command: 'download', description: 'latest APK links' },
+    { command: 'updates', description: 'latest release notes' },
+    { command: 'faq', description: 'common questions' },
+    { command: 'channel', description: 'open the channel' },
+    { command: 'about', description: 'about the app' },
+    { command: 'feedback', description: 'message the team' },
+  ]
+  await tg('setMyCommands', { commands: base }).catch(() => {})
+  if (ADMIN_ID) {
+    await tg('setMyCommands', {
+      commands: [
+        { command: 'stats', description: 'user counters' },
+        { command: 'broadcast', description: 'send to every member' },
+        { command: 'remind', description: 'join-reminder sweep' },
+        { command: 'post', description: 'post an update to the channel' },
+        { command: 'release', description: 'post latest release to channel' },
+        { command: 'apk', description: 'upload release APKs to channel' },
+        { command: 'preview', description: 'preview release post' },
+      ],
+      scope: { type: 'chat', chat_id: ADMIN_ID },
+    }).catch(() => {})
+  }
+}
+
+async function main() {
+  const me = await tg('getMe')
+  console.log(`[bot] starting as @${me.username} (id ${me.id})`)
+  await setCommands()
+  let offset = 0
+  setInterval(() => {
+    checkReleases(async (msg) => {
+      if (ADMIN_ID) await sendMessage(ADMIN_ID, msg).catch(() => {})
+    }).catch((e) => console.log('[watcher] error:', (e as Error).message))
+  }, 3600 * 1000)
+  setInterval(() => {
+    const last = Number(getMeta('last_sweep') || 0)
+    if (Date.now() / 1000 - last > 23 * 3600) {
+      setMeta('last_sweep', String(Math.floor(Date.now() / 1000)))
+      runReminderSweep(null).catch((e) => console.log('[remind] error:', (e as Error).message))
+    }
+  }, 3600 * 1000)
+  console.log('[bot] polling…')
+  for (;;) {
+    try {
+      const updates = await tg('getUpdates', {
+        offset,
+        timeout: 25,
+        allowed_updates: ['message', 'callback_query', 'my_chat_member', 'channel_post'],
+      })
+      for (const u of updates) {
+        offset = u.update_id + 1
+        if (u.channel_post || u.edited_message) continue
+        await handleUpdate(u)
+      }
+    } catch (e) {
+      const msg = (e as Error).message
+      console.log('[poll] error:', msg)
+      if (msg.includes('Conflict')) await sleep(15000)
+      else await sleep(3000)
+    }
+  }
+}
+
+main()

@@ -176,6 +176,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **proxy in the chat list menu** — the Proxy row stays in the chat list menu even when no proxy is on and Telegram is not blocked - *inspired by HushTelegram*
 - **notification fixes** — topic settings stay scoped to their topic, in-app vibration switch takes effect, next and previous for voice messages in the media session
 - **calls** — rotate the call screen, keep the screen on by ignoring the proximity sensor
+- **no call debug logs** — call debugging logs are never collected or uploaded; on by default
 - **audio** — fix playback stuck on pause (miui and some dsps), no preloading or auto-play of the next track or voice message, remembered playback position for short videos and audio
 
 ### proxy, plugins & performance
