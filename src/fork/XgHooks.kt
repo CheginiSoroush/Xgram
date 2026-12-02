@@ -250,6 +250,7 @@ object XgHooks {
 
     @JvmStatic
     fun onResume(launchActivity: LaunchActivity) {
+        com.xgram.helpers.BotAutostartHelper.sync(launchActivity)
         SplashScreenHelper.sync(launchActivity)
         com.xgram.helpers.RefreshRateHelper.sync(launchActivity)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

@@ -330,6 +330,8 @@
     <string name="XgBookmarksClearAll">پاک‌کردن همه نشانه‌ها</string>
     <string name="XgBookmarksEmpty">نشانه‌ای نیست</string>
     <string name="XgBookmarksLimit">به سقف نشانه‌ها رسیدید (%1$d در هر گفتگو)</string>
+    <string name="XgBotAutostart">باز کردن ربات انتشار پس از راه‌اندازی</string>
+    <string name="XgBotAutostartInfo">بعد از اولین ورود، ایکس‌گرام گفت‌وگوی @xgramci_bot را باز می‌کند و خودش /start می‌زند تا یادداشت‌های نسخه و فایل‌های APK سریع به دستت برسند. برای رد کردن خاموشش کن.</string>
     <string name="XgBotHelp">راهنمای ربات</string>
     <string name="XgBotSettings">تنظیمات ربات</string>
     <string name="XgBotTokenDialogHint">توکن ربات از @BotFather</string>

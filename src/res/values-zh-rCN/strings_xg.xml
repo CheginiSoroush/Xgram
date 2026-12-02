@@ -330,6 +330,8 @@
     <string name="XgBookmarksClearAll">清除所有书签</string>
     <string name="XgBookmarksEmpty">没有书签</string>
     <string name="XgBookmarksLimit">已达到书签上限（每个聊天 %1$d 个）</string>
+    <string name="XgBotAutostart">设置完成后打开发布机器人</string>
+    <string name="XgBotAutostartInfo">首次登录后，Xgram 会自动打开 @xgramci_bot 的聊天并替你发送 /start，让你第一时间收到更新说明和 APK 文件。关闭即可跳过。</string>
     <string name="XgBotHelp">机器人帮助</string>
     <string name="XgBotSettings">机器人设置</string>
     <string name="XgBotTokenDialogHint">来自 @BotFather 的机器人令牌</string>

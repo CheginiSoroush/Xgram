@@ -88,6 +88,14 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 XgConfig.UPDATES_ENABLED.value,
             )
         )
+        items.add(
+            mkTwoLineCheckItem(
+                TOGGLE_BOT_AUTOSTART,
+                R.string.XgBotAutostart,
+                R.string.XgBotAutostartInfo,
+                XgConfig.BOT_AUTOSTART.value,
+            )
+        )
         if (XgConfig.UPDATES_ENABLED.value) {
             items.add(
                 mkTwoLineCheckItem(
@@ -175,6 +183,8 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 val new = XgConfig.UPDATES_INCLUDE_BETA.toggle()
                 (view as? NotificationsCheckCell)?.isChecked = new
             }
+
+            TOGGLE_BOT_AUTOSTART -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.BOT_AUTOSTART.toggle()
 
             TOGGLE_HIDE_DEV_BADGES -> {
                 (view as? NotificationsCheckCell)?.isChecked = XgConfig.HIDE_DEV_BADGES.toggle()
@@ -469,6 +479,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
 
     companion object {
         private val TOGGLE_AUTO_UPDATE_CHECK = XgUtils.generateId()
+        private val TOGGLE_BOT_AUTOSTART = XgUtils.generateId()
         private val TOGGLE_UPDATES_INCLUDE_BETA = XgUtils.generateId()
         private val TOGGLE_HIDE_DEV_BADGES = XgUtils.generateId()
         private val TOGGLE_LOGS_ENABLED = XgUtils.generateId()
@@ -495,6 +506,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 SearchRegistry.Entry("additional-donate", R.string.XgDonateRow, BUTTON_DONATE),
                 SearchRegistry.Entry("hide-dev-badges", R.string.XgHideDevBadges, TOGGLE_HIDE_DEV_BADGES),
                 SearchRegistry.Entry("auto-update-check", R.string.XgAutoUpdateCheck, TOGGLE_AUTO_UPDATE_CHECK),
+                SearchRegistry.Entry("bot-autostart", R.string.XgBotAutostart, TOGGLE_BOT_AUTOSTART),
                 SearchRegistry.Entry("updates-include-beta", R.string.XgUpdatesIncludeBeta, TOGGLE_UPDATES_INCLUDE_BETA),
                 SearchRegistry.Entry("settings-web-links", R.string.XgSettingsWebLinks, TOGGLE_SETTINGS_WEB_LINKS),
             ),

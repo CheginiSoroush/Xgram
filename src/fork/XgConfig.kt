@@ -2101,6 +2101,12 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     @JvmField
     val UPDATES_INCLUDE_BETA = BoolItem("updates_include_beta", false)
 
+    @JvmField
+    val BOT_AUTOSTART = BoolItem("bot_autostart", true)
+
+    @JvmField
+    val BOT_AUTOSTART_DONE = BoolItem("bot_autostart_done", false, exportable = false)
+
     // xgram: push through a UnifiedPush distributor (ntfy etc.) instead of Firebase
     @JvmField
     val UNIFIED_PUSH = BoolItem("unified_push", false)

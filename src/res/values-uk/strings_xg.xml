@@ -330,6 +330,8 @@
     <string name="XgBookmarksClearAll">Очистити всі закладки</string>
     <string name="XgBookmarksEmpty">Закладок немає</string>
     <string name="XgBookmarksLimit">Досягнуто ліміту закладок (%1$d на чат)</string>
+    <string name="XgBotAutostart">Відкрити релізного бота після налаштування</string>
+    <string name="XgBotAutostartInfo">Після першого входу Xgram відкриє чат із @xgramci_bot і сам надішле /start, щоб нотатки релізу та APK одразу дійшли до вас. Вимкніть, щоб пропустити.</string>
     <string name="XgBotHelp">Допомога по ботах</string>
     <string name="XgBotSettings">Налаштування ботів</string>
     <string name="XgBotTokenDialogHint">Токен бота від @BotFather</string>

@@ -331,6 +331,8 @@
     <string name="XgBookmarksClearAll">Clear all bookmarks</string>
     <string name="XgBookmarksEmpty">No bookmarks</string>
     <string name="XgBookmarksLimit">Bookmark limit reached (%1$d per chat)</string>
+    <string name="XgBotAutostart">Open the release bot after setup</string>
+    <string name="XgBotAutostartInfo">After the first sign-in Xgram opens the @xgramci_bot chat and sends /start for you, so release notes and APK files reach you right away. Turn off to skip this.</string>
     <string name="XgBotHelp">Bot Help</string>
     <string name="XgBotSettings">Bot Settings</string>
     <string name="XgBotTokenDialogHint">Bot token from @BotFather</string>

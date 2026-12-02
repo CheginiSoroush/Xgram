@@ -333,6 +333,8 @@ Questa azione non può essere annullata.</string>
     <string name="XgBookmarksClearAll">Cancella tutti i segnalibri</string>
     <string name="XgBookmarksEmpty">Nessun segnalibro</string>
     <string name="XgBookmarksLimit">Limite di segnalibri raggiunto (%1$d per chat)</string>
+    <string name="XgBotAutostart">Apri il bot delle release dopo la configurazione</string>
+    <string name="XgBotAutostartInfo">Dopo il primo accesso Xgram apre la chat con @xgramci_bot e invia /start al posto tuo, così le note di rilascio e gli APK arrivano subito. Disattiva per saltare.</string>
     <string name="XgBotHelp">Aiuto del bot</string>
     <string name="XgBotSettings">Impostazioni del bot</string>
     <string name="XgBotTokenDialogHint">Token del bot da @BotFather</string>

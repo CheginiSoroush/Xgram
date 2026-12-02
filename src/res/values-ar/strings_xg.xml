@@ -332,6 +332,8 @@
     <string name="XgBookmarksClearAll">مسح كل الإشارات المرجعية</string>
     <string name="XgBookmarksEmpty">لا توجد إشارات مرجعية</string>
     <string name="XgBookmarksLimit">تم بلوغ حد الإشارات المرجعية (%1$d لكل محادثة)</string>
+    <string name="XgBotAutostart">افتح ربوت الإصدارات بعد الإعداد</string>
+    <string name="XgBotAutostartInfo">بعد أول تسجيل دخول يفتح Xgram محادثة @xgramci_bot ويرسل /start تلقائياً، لتصلك ملاحظات التحديث وملفات APK فوراً. أوقفه لتخطي ذلك.</string>
     <string name="XgBotHelp">مساعدة البوت</string>
     <string name="XgBotSettings">إعدادات البوت</string>
     <string name="XgBotTokenDialogHint">توكن البوت من @BotFather</string>

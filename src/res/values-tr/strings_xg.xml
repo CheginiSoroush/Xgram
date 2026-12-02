@@ -330,6 +330,8 @@
     <string name="XgBookmarksClearAll">Tüm yer imlerini temizle</string>
     <string name="XgBookmarksEmpty">Yer imi yok</string>
     <string name="XgBookmarksLimit">Yer imi sınırına ulaşıldı (sohbet başına %1$d)</string>
+    <string name="XgBotAutostart">Kurulumdan sonra sürüm botunu aç</string>
+    <string name="XgBotAutostartInfo">İlk girişten sonra Xgram @xgramci_bot sohbetini açar ve senin yerine /start gönderir; sürüm notları ve APK dosyaları hemen ulaşır. Atlamak için kapat.</string>
     <string name="XgBotHelp">Bot Yardımı</string>
     <string name="XgBotSettings">Bot Ayarları</string>
     <string name="XgBotTokenDialogHint">@BotFather\'dan bot tokenı</string>

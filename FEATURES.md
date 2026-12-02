@@ -186,6 +186,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
   - **V2Ray-style servers** — route Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy that runs inside the app; servers are added from vmess://, vless://, trojan:// and ss:// links, tested, switched and shared under Settings → Xgram → proxy, and the whole thing runs without a second app. off by default - *inspired by HushTelegram*
   - **block direct connections** — extra requests go only through your SOCKS5 proxy
 - **plugin market** — themed catalog with filters, version badges, authors and tags, a dedicated page and automatic sdk installation
+- **release bot autostart** — after the first sign-in the app opens the @xgramci_bot chat and sends /start on its own, so release notes and APK drops reach you without hunting for the channel; turn it off in Settings → Xgram → updates
 - **osmdroid map view** — pure-java openstreetmap renderer replacing maplibre, about 12 MB less native code
 - **faster cold start**, locale caching and a smaller apk without android auto
 - **adaptive faster uploads** — adjusts the number of parallel upload requests based on how quickly the server acknowledges file parts

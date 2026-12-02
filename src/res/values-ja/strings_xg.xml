@@ -330,6 +330,8 @@
     <string name="XgBookmarksClearAll">すべてのブックマークを消去</string>
     <string name="XgBookmarksEmpty">ブックマークはありません</string>
     <string name="XgBookmarksLimit">ブックマークの上限に達しました（チャットごとに %1$d 件）</string>
+    <string name="XgBotAutostart">セットアップ後にリリースボットを開く</string>
+    <string name="XgBotAutostartInfo">初回サインイン後、Xgram は @xgramci_bot のチャットを開いて自動で /start を送信し、リリースノートと APK をすぐ届くようにします。オフにするとスキップします。</string>
     <string name="XgBotHelp">ボットヘルプ</string>
     <string name="XgBotSettings">ボット設定</string>
     <string name="XgBotTokenDialogHint">@BotFather のボットトークン</string>
