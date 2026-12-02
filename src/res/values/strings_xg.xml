@@ -922,7 +922,7 @@
     <string name="XgForwardWithoutCaption">Without caption</string>
     <string name="XgFrameCopied">Frame copied to clipboard</string>
     <string name="XgFreeProxies">Free proxies</string>
-    <string name="XgFreeProxiesInfo">Download a public list of MTProto proxies, time them and keep the 10 fastest in the proxy list, refreshed every 6 hours. Telegram connects through them unless a proxy of your own is in use, and the login screen always shows the proxy button.</string>
+    <string name="XgFreeProxiesInfo">Download a public list of MTProto proxies, time them and keep the 10 fastest in the proxy list, refreshed every 6 hours. Nothing connects on its own — the list is only maintained; when you have the proxy turned on and are already routed through one of these, the fastest one is used automatically.</string>
     <string name="XgGalleryCameraOnTap">Gallery camera on tap</string>
     <string name="XgGalleryCameraOnTapInfo">Keeps the attachment gallery from starting the camera or asking for camera access when it opens. The camera starts when you tap its tile.</string>
     <string name="XgGhostDisabled">Ghost Mode disabled</string>

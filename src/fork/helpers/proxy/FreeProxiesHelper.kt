@@ -186,29 +186,34 @@ object FreeProxiesHelper {
         return answered.take(KEEP).map { it.first }
     }
 
-    /** Puts the fastest in Telegram's list and connects through the first one unless a proxy of the person's own is in use. */
+    /** Keeps the fastest free proxies in Telegram's list. Never turns the proxy connection on —
+     *  it only re-routes when the person is already connected to a free proxy this helper added,
+     *  so a faster one can replace it. Anything picked by the person stays untouched. */
     private fun apply(fastest: List<ProxySettings>) {
         val own = ApplicationLoader.applicationContext.getSharedPreferences(OWN_PREFS, Context.MODE_PRIVATE)
         val links = fastest.map { it.getLink() }.toSet()
+        val previous = own.getStringSet(OWN_KEY, emptySet()) ?: emptySet()
         val current = SharedConfig.currentProxy
         val currentLink = current?.settings?.getLink()
-        for (link in own.getStringSet(OWN_KEY, emptySet()) ?: emptySet()) {
+        for (link in previous) {
             if (link in links) continue
             val info = SharedConfig.proxyList.firstOrNull { it.settings.getLink() == link } ?: continue
             if (info === current) continue
             SharedConfig.deleteProxy(info)
         }
-        var target = current
         for (settings in fastest) {
-            val info = SharedConfig.addProxy(SharedConfig.ProxyInfo(settings))
-            if (target == null || (currentLink != null && currentLink == info.settings.getLink())) target = info
+            SharedConfig.addProxy(SharedConfig.ProxyInfo(settings))
         }
         own.edit().putStringSet(OWN_KEY, links).apply()
-        if (MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled", false) && current != null && current.settings.getLink() !in links) return
-        if (target == null) return
+
+        // Re-routing requires the connection to already be on AND routed through one of ours.
+        // If the person never enabled the proxy — or turned it off — nothing is connected here.
+        val enabled = MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled", false)
+        if (!enabled || currentLink == null || currentLink !in previous) return
+        val target = SharedConfig.proxyList.firstOrNull { it.settings.getLink() == links.firstOrNull() } ?: return
+        if (target === current) return
         val editor = MessagesController.getGlobalMainSettings().edit()
         target.settings.toSharedPreferences(editor)
-        editor.putBoolean("proxy_enabled", true)
         editor.commit()
         SharedConfig.currentProxy = target
         ConnectionsManager.setProxySettings(true, target.settings)

@@ -918,7 +918,7 @@
     <string name="XgForwardWithoutCaption">キャプションなし</string>
     <string name="XgFrameCopied">フレームをクリップボードにコピーしました</string>
     <string name="XgFreeProxies">無料プロキシ</string>
-    <string name="XgFreeProxiesInfo">公開されているMTProtoプロキシのリストを取得し、速度を測って最速の10個をプロキシリストに保持します。6時間ごとに更新されます。自分のプロキシが使われていない限りTelegramはそれらを経由し、ログイン画面には常にプロキシボタンが表示されます。</string>
+    <string name="XgFreeProxiesInfo">公開されているMTProtoプロキシのリストを取得し、速度を測って最速の10個をプロキシリストに保持します。6時間ごとに更新されます。自分で接続を有効にしない限り何にも接続しません — リストの維持のみを行います。すでにプロキシを有効にしていてこれらのいずれかを経由している場合、最速のものが自動的に使われます。</string>
     <string name="XgGalleryCameraOnTap">タップでギャラリーカメラを起動</string>
     <string name="XgGalleryCameraOnTapInfo">添付ギャラリーが開いたときにカメラを起動したりカメラ権限を求めたりしないようにします。カメラはそのタイルをタップすると起動します。</string>
     <string name="XgGhostDisabled">ゴーストモード無効</string>

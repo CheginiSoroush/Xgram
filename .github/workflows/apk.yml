@@ -20,12 +20,12 @@ on:
         default: false
         type: boolean
       build_arm7:
-        description: 'Also build an armeabi-v7a (32-bit) APK — rare, for old devices only. Not seen by the in-app updater.'
+        description: 'Also build a plugins armeabi-v7a (32-bit) APK — rare, for old devices only. Not seen by the in-app updater.'
         required: false
         default: false
         type: boolean
       build_plugins:
-        description: 'Also build an arm64 APK with plugins. Offered only to plugins builds by the in-app updater.'
+        description: 'Legacy no-op — the plugins arm64 APK ships in every release now. Kept so existing automation keeps working.'
         required: false
         default: false
         type: boolean
@@ -68,17 +68,13 @@ jobs:
         env:
           # Boolean input quirk: `== 'true'` never matches a real boolean, so accept both shapes.
           BUILD_ARM7: ${{ inputs.build_arm7 == true || inputs.build_arm7 == 'true' }}
-          BUILD_PLUGINS: ${{ inputs.build_plugins == true || inputs.build_plugins == 'true' }}
         run: |
-          legs=$(jq -cn '[{name:"arm64",worktree:"worktree-pluginless",abi:"arm64-v8a",apk:"apk-arm64",plugins:false}]')
+          # Two release APKs ship by default: the standard arm64 build the in-app updater
+          # follows and the plugins arm64 build with the plugin market bundled.
+          # build_plugins is a legacy no-op; build_arm7 adds the plugins armeabi-v7a build.
+          legs=$(jq -cn '[{name:"arm64",worktree:"worktree-pluginless",abi:"arm64-v8a",apk:"apk-arm64",plugins:false},{name:"plugins",worktree:"worktree",abi:"arm64-v8a",apk:"apk-plugins",plugins:true}]')
           if [ "$BUILD_ARM7" = 'true' ]; then
-            legs=$(jq -c '. + [{name:"arm7",worktree:"worktree-pluginless",abi:"armeabi-v7a",apk:"apk-arm7",plugins:false}]' <<< "$legs")
-          fi
-          if [ "$BUILD_PLUGINS" = 'true' ]; then
-            legs=$(jq -c '. + [{name:"plugins",worktree:"worktree",abi:"arm64-v8a",apk:"apk-plugins",plugins:true}]' <<< "$legs")
-            if [ "$BUILD_ARM7" = 'true' ]; then
-              legs=$(jq -c '. + [{name:"arm7-plugins",worktree:"worktree",abi:"armeabi-v7a",apk:"apk-arm7-plugins",plugins:true}]' <<< "$legs")
-            fi
+            legs=$(jq -c '. + [{name:"arm7-plugins",worktree:"worktree",abi:"armeabi-v7a",apk:"apk-arm7-plugins",plugins:true}]' <<< "$legs")
           fi
           echo "matrix={\"include\":$legs}" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$legs"
@@ -369,7 +365,7 @@ jobs:
             fi
           done
           apksigner=$ANDROID_HOME/build-tools/35.0.0/apksigner
-          # Signs whatever APKs the build jobs staged (arm64 alone, or any arm64/arm7/plugins combination).
+          # Signs whatever APKs the build jobs staged (arm64 + plugins, plus arm7-plugins when requested).
           for apk in out/*.apk; do
             "$apksigner" sign \
               --ks "$RUNNER_TEMP/release.keystore" \
@@ -445,19 +441,14 @@ jobs:
           apk='${{ steps.info.outputs.apk-arm64 }}'
           build_arm7='${{ inputs.build_arm7 == true || inputs.build_arm7 == 'true' }}'
           if [ "$build_arm7" = 'true' ]; then
-            apk_files_json=$(jq -cn --arg a "$apk" --arg b '${{ steps.info.outputs.apk-arm7 }}' '[{file:$a},{file:$b}]')
+            apk_files_json=$(jq -cn --arg a "$apk" --arg b '${{ steps.info.outputs.apk-arm7-plugins }}' '[{file:$a},{file:$b}]')
           else
             apk_files_json=$(jq -cn --arg f "$apk" '[{file:$f}]')
           fi
 
-          plugins=''
+          # plugins arm64 always ships; arm7 lives in apkFiles above, so no separate arm7-plugins field
+          plugins='${{ steps.info.outputs.apk-plugins }}'
           plugins_arm7=''
-          if [ '${{ inputs.build_plugins == true || inputs.build_plugins == 'true' }}' = 'true' ]; then
-            plugins='${{ steps.info.outputs.apk-plugins }}'
-            if [ "$build_arm7" = 'true' ]; then
-              plugins_arm7='${{ steps.info.outputs.apk-arm7-plugins }}'
-            fi
-          fi
 
           base="$LAST_UPLOADED_SHA"
           if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
@@ -556,7 +547,7 @@ jobs:
           echo "RELEASE_TAG=$tag"        >> "$GITHUB_ENV"
           echo "PREV_RELEASE_TAG=$prev_tag" >> "$GITHUB_ENV"
 
-          # out/*.apk is arm64 alone, or arm64 + arm7 when build_arm7 was on.
+          # out/*.apk holds every leg built: arm64 + plugins (plus arm7-plugins when build_arm7 was on).
           gh release create "$tag" \
             --target "$GITHUB_SHA" \
             --title  "$tag" \

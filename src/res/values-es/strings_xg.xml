@@ -932,7 +932,7 @@ Toca para personalizar…</string>
     <string name="XgForwardWithoutCaption">Sin leyenda</string>
     <string name="XgFrameCopied">Fotograma copiado al portapapeles</string>
     <string name="XgFreeProxies">Proxies gratuitos</string>
-    <string name="XgFreeProxiesInfo">Descarga una lista pública de proxies MTProto, los mide y guarda los 10 más rápidos en la lista de proxies, renovada cada 6 horas. Telegram se conecta a través de ellos salvo que haya un proxy tuyo en uso, y la pantalla de inicio siempre muestra el botón de proxy.</string>
+    <string name="XgFreeProxiesInfo">Descarga una lista pública de proxies MTProto, los mide y guarda los 10 más rápidos en la lista de proxies, renovada cada 6 horas. No conecta nada por sí solo — solo mantiene la lista; si ya tienes el proxy activado y conectado a uno de estos, se usa el más rápido automáticamente.</string>
     <string name="XgGalleryCameraOnTap">Cámara de la galería al tocar</string>
     <string name="XgGalleryCameraOnTapInfo">Evita que la galería de adjuntos inicie la cámara o pida acceso a ella al abrirse. La cámara arranca al tocar su casilla.</string>
     <string name="XgGhostDisabled">Modo Fantasma desactivado</string>

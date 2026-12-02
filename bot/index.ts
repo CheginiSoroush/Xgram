@@ -37,9 +37,9 @@ async function sendDownload(chatId: number) {
   if (rel.assets.length) {
     lines.push('<b>APK files</b>')
     for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
-    lines.push('', `arm64 for most phones, armv7 for older devices, and the plugins build with the plugin market bundled.`, `The same files land in ${CHANNEL_LINK.replace('https://t.me/', '@')} as soon as a release ships.`)
+    lines.push('', `arm64 for most phones; the plugins build has the plugin market bundled.`, `The same files land in ${CHANNEL_LINK.replace('https://t.me/', '@')} as soon as a release ships.`)
   } else {
-    lines.push(`Open the <a href="${rel.url}">release page</a> for the APK links — arm64 for most phones, armv7 for older devices, and the plugins build with the plugin market bundled.`)
+    lines.push(`Open the <a href="${rel.url}">release page</a> for the APK links — arm64 for most phones; the plugins build has the plugin market bundled.`)
   }
   await sendMessage(chatId, lines.join('\n'))
 }
