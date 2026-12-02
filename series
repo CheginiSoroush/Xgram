@@ -387,6 +387,7 @@ bugfix/notification-avatar-reload.patch
 bugfix/profile-post-button-flicker.patch
 bugfix/sticker-pack-edit.patch
 xgram/theme-m3.patch
+xgram/default-themes.patch
 xgram/dialogs-tweaks.patch
 xgram/hide-attach-emoji-premium-upsells.patch
 xgram/disable-call-rating.patch

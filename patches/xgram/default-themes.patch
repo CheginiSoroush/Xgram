@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 20:19:33 +0330
+Subject: Signature Xgram day and night themes as the defaults.
+
+---
+  .../main/java/org/telegram/ui/ActionBar/Theme.java | 30 +++++++++++++++++++---
+  1 file changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -1698,9 +1698,9 @@ public class Theme {
+             if (isDark != UNKNOWN) {
+                 return isDark == DARK;
+             }
+-            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
++            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name) || "Xgram Night".equals(name)) {
+                 isDark = DARK;
+-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
++            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name) || "Xgram Day".equals(name)) {
+                 isDark = LIGHT;
+             }
+             if (isDark == UNKNOWN) {
+@@ -4132,6 +4132,28 @@ public class Theme {
+         themes.add(themeInfo);
+         themesDict.put("Night", themeInfo);
+ 
++        themeInfo = new ThemeInfo();
++        themeInfo.name = "Xgram Day";
++        themeInfo.assetName = "xg_day.attheme";
++        themeInfo.previewBackgroundColor = 0xfff6f3fc;
++        themeInfo.previewInColor = 0xfffdfdff;
++        themeInfo.previewOutColor = 0xff7c4dff;
++        themeInfo.sortIndex = 2;
++        themes.add(themeInfo);
++        themesDict.put("Xgram Day", themeInfo);
++
++        themeInfo = new ThemeInfo();
++        themeInfo.name = "Xgram Night";
++        themeInfo.assetName = "xg_night.attheme";
++        themeInfo.previewBackgroundColor = 0xff000000;
++        themeInfo.previewInColor = 0xff1a1b25;
++        themeInfo.previewOutColor = 0xff7c4dff;
++        themeInfo.sortIndex = 9;
++        themes.add(themeInfo);
++        themesDict.put("Xgram Night", themeInfo);
++        currentDayTheme = defaultTheme = themesDict.get("Xgram Day");
++        currentNightTheme = themesDict.get("Xgram Night");
++
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+             themeInfo = new ThemeInfo();
+             themeInfo.name = "Monet Light";
+@@ -4431,7 +4453,9 @@ public class Theme {
+             throw new RuntimeException(e);
+         }
+         if (applyingTheme == null) {
+-            applyingTheme = defaultTheme;
++            int uiMode = ApplicationLoader.applicationContext.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
++            ThemeInfo xgDefault = themesDict.get(uiMode == Configuration.UI_MODE_NIGHT_YES ? "Xgram Night" : "Xgram Day");
++            applyingTheme = xgDefault != null ? xgDefault : defaultTheme;
+         } else {
+             currentDayTheme = applyingTheme;
+         }
