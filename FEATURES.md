@@ -82,7 +82,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 - **what's new** — a settings page under the header with the last 12 releases from the changelog in your language. settings added in the current release cycle get a `new` pill on the right, on their rows and on the group they sit in
 - **hide fab** — hide chat-list buttons with a separate toggle, keep your chosen actions
-- **ios-style design** — compact bottom bar, compact header pill with adjustable avatar placement, ios input bar, taller chat list rows, message menu as a card over a blurred chat, unread counter on the header back button - *inspired by iOs_pop_up (Gabiitha)*
+- **ios-style design** — compact bottom bar, compact header pill with adjustable avatar placement, ios input bar, taller chat list rows, message menu as a card over a blurred chat, unread counter on the header back button; header, chat list, input bar and message menu are on by default for new installs - *inspired by iOs_pop_up (Gabiitha)*
 - **liquid glass controls** — live preview, separate ios bottom-bar transparency, and a reset for glass settings - *inspired by LiquidGram and Easygram*
 - **ios glass details** — a brief highlight on the selected tab, denser glass behind message actions, and a soft blur under the chat header
 - **ios profile** — header colored from the avatar when no profile color is set (auto, vivid, dark, muted palettes), tinted page and cards, round action buttons with labels underneath, equalizer in the music pill and an avatar pulse to the beat, gifts in draggable floating bubbles - *inspired by iOS Profile V2 (@nufxa)*
@@ -105,7 +105,8 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **messages appearance** — hide reply background, custom reply colors, show spoilers directly, forum topics as material 3 cards, snowflakes over the chat
 - **wide channel posts** — posts and albums stretch to chat width with adjustable side padding - *inspired by [exteraless](https://github.com/exteraless/exteraless)*
 - **tablet mode** — force tablet layout on or off, or follow screen size
-- **settings screen** — accent-colored row icons, compact rows without descriptions, reorder and hide rows, hide the accounts list, custom my profile rows, downloads button mode, full-screen app icon picker with sections and a live preview, launch splash that follows the chosen icon, clock format independent of telegram language
+- **settings screen** — accent-colored row icons, ios-style root page where every category carries a tinted rounded icon plate, compact rows without descriptions, reorder and hide rows, hide the accounts list, custom my profile rows, downloads button mode, full-screen app icon picker with sections and a live preview, launch splash that follows the chosen icon, clock format independent of telegram language
+- **sensible defaults** — fresh installs start with the ios look, tinted settings icons and many quality-of-life options already on: seconds in timestamps, colored presence dots, infinite folder swipe, remembered folder, shorter swipes, hidden premium upsells and one-time hints, zalgo filter, no call rating prompts, bell and add-to-folder in the chat menu
 - **menu shortcuts** — clear cache and restart in the chats menu, restart and plugin settings in the side menu
 - **disable vibration** across the app, calls and notifications
 - **sticker shape** — crop stickers in chat to default, rounded or message-bubble corners
