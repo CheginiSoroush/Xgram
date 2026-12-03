@@ -1982,6 +1982,10 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgProxyImported_other">%1$d proxy importati</string>
     <string name="XgProxyImportFromClipboard">Importa dagli appunti</string>
     <string name="XgProxyImportNothing">Nessun nuovo link proxy trovato negli appunti</string>
+    <string name="XgProxyFallback">Ripiego diretto</string>
+    <string name="XgProxyFallbackBack">%1$s è tornato — connessione ripristinata</string>
+    <string name="XgProxyFallbackDead">%1$s non ha risposto — connessione diretta</string>
+    <string name="XgProxyFallbackInfo">Quando un proxy, un tunnel o V2Ray non risponde, connette direttamente invece di restare bloccato e torna non appena la rotta risponde</string>
     <string name="XgProxyLinkAlert">Finestra personalizzata per i link proxy</string>
     <string name="XgProxyLinkAlertInfo">Aprendo un link proxy mostra i pulsanti copia, salva e connetti e fa subito il ping del proxy, senza l\'avviso standard</string>
     <string name="XgProxyLinksHeader">Link proxy</string>

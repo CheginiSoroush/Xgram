@@ -1961,6 +1961,10 @@
     <string name="XgProxyImported_other">%1$d پروکسی درون‌ریزی شد</string>
     <string name="XgProxyImportFromClipboard">درون‌ریزی از کلیپ‌بورد</string>
     <string name="XgProxyImportNothing">پیوند پروکسی جدیدی در کلیپ‌بورد پیدا نشد</string>
+    <string name="XgProxyFallback">اتصال مستقیم جایگزین</string>
+    <string name="XgProxyFallbackBack">%1$s برگشت — اتصال برقرار شد</string>
+    <string name="XgProxyFallbackDead">%1$s پاسخ نداد — اتصال مستقیم</string>
+    <string name="XgProxyFallbackInfo">وقتی پروکسی، تانل یا V2Ray جواب ندهد، به‌جای گیر کردن روی آن مستقیم وصل می‌شود و به‌محض جواب دادن مسیر برمی‌گردد</string>
     <string name="XgProxyLinkAlert">پنجره سفارشی برای لینک پروکسی</string>
     <string name="XgProxyLinkAlertInfo">با باز کردن لینک پروکسی دکمه‌های کپی، ذخیره و اتصال نشان داده می‌شود و پروکسی بلافاصله و بدون هشدار پیش‌فرض پینگ می‌شود</string>
     <string name="XgProxyLinksHeader">لینک‌های پروکسی</string>

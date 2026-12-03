@@ -1973,6 +1973,10 @@
     <string name="XgProxyImported_other">تم استيراد %1$d وكيل</string>
     <string name="XgProxyImportFromClipboard">استيراد من الحافظة</string>
     <string name="XgProxyImportNothing">لا توجد روابط وكيل جديدة في الحافظة</string>
+    <string name="XgProxyFallback">الاتصال المباشر البديل</string>
+    <string name="XgProxyFallbackBack">%1$s عاد — تمت استعادة الاتصال</string>
+    <string name="XgProxyFallbackDead">%1$s لم يستجب — الاتصال مباشرة</string>
+    <string name="XgProxyFallbackInfo">عندما يتوقف الوسيط أو النفق أو V2Ray عن الاستجابة، يتصل مباشرة بدلاً من البقاء عالقًا ويعود إلى المسار فور استجابته</string>
     <string name="XgProxyLinkAlert">نافذة مخصصة لروابط البروكسي</string>
     <string name="XgProxyLinkAlertInfo">عند فتح رابط بروكسي تظهر أزرار النسخ والحفظ والاتصال ويُفحص البروكسي فورًا دون التحذير الافتراضي</string>
     <string name="XgProxyLinksHeader">روابط البروكسي</string>

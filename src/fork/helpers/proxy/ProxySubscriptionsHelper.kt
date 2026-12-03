@@ -448,6 +448,7 @@ object ProxySubscriptionsHelper {
         disableOtherTunnels(keepV2Ray = true)
         V2RayHelper.setActive(id)
         if (!XgConfig.V2RAY_ENABLED.value) {
+            XgConfig.V2RAY_ENABLED.value = true
             V2RayHelper.setEnabled(true)
         }
         return true

@@ -1965,6 +1965,10 @@
     <string name="XgProxyImported_other">%1$d proxies imported</string>
     <string name="XgProxyImportFromClipboard">Import from clipboard</string>
     <string name="XgProxyImportNothing">No new proxy links found in clipboard</string>
+    <string name="XgProxyFallback">Direct fallback</string>
+    <string name="XgProxyFallbackBack">%1$s is back — connection restored</string>
+    <string name="XgProxyFallbackDead">%1$s didn\'t respond — connecting directly</string>
+    <string name="XgProxyFallbackInfo">When a proxy, tunnel or V2Ray route stops responding, connect directly instead of hanging on it, and switch back once the route answers again</string>
     <string name="XgProxyLinkAlert">Custom proxy link sheet</string>
     <string name="XgProxyLinkAlertInfo">Opening a proxy link shows copy, save and connect buttons and pings the proxy right away, without the stock warning</string>
     <string name="XgProxyLinksHeader">Proxy links</string>
