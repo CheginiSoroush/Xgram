@@ -203,7 +203,7 @@ object XgConfig {
     val MATERIAL3_SLIDERS = BoolItem("material3_sliders", false)
 
     @JvmField
-    val MATERIAL3_FABS = BoolItem("material3_fabs", true)
+    val MATERIAL3_FABS = BoolItem("material3_fabs", false)
 
     @JvmField
     val M3_SECTIONS_STYLE = BoolItem("m3_sections_style", false)
@@ -215,8 +215,8 @@ object XgConfig {
     val ACCENT_ICONS = BoolItem("m3_accent_icons", true)
     @JvmField val COMPACT_SETTINGS = BoolItem("compact_settings", false)
 
-    @JvmField val FORUM_M3_SECTIONS = BoolItem("forum_m3_sections", false)
-    @JvmField val DIALOGS_M3_SECTIONS = BoolItem("dialogs_m3_sections", false)
+    @JvmField val FORUM_M3_SECTIONS = BoolItem("forum_m3_sections", true)
+    @JvmField val DIALOGS_M3_SECTIONS = BoolItem("dialogs_m3_sections", true)
     @JvmField val DIALOGS_M3_MARGIN = IntItem("dialogs_m3_margin", 1)
     @JvmField val DIALOGS_M3_SEPARATE_PINNED = BoolItem("dialogs_m3_separate_pinned", true)
 
@@ -548,10 +548,10 @@ object XgConfig {
     val UNLIMITED_FAVORITE_STICKERS = BoolItem("unlimited_favorite_stickers", false)
 
     @JvmField
-    val UNLIMITED_PINNED_CHATS = BoolItem("unlimited_pinned_chats", false)
+    val UNLIMITED_PINNED_CHATS = BoolItem("unlimited_pinned_chats", true)
 
     @JvmField
-    val UNLIMITED_FOLDER_CHATS = BoolItem("unlimited_folder_chats", false)
+    val UNLIMITED_FOLDER_CHATS = BoolItem("unlimited_folder_chats", true)
 
     @JvmField
     val ADD_TO_FOLDER_IN_FOLDER = BoolItem("add_to_folder_in_folder", true)
@@ -563,7 +563,7 @@ object XgConfig {
     val SYSTEM_FOLDERS_STATE = StringItem("system_folders_state", "")
 
     @JvmField
-    val LOCAL_FOLDERS = BoolItem("local_folders", false)
+    val LOCAL_FOLDERS = BoolItem("local_folders", true)
 
     @JvmField
     val HIDE_TRENDING_STICKERS = BoolItem("hide_trending_stickers", true)
@@ -918,10 +918,10 @@ object XgConfig {
     val HIDE_RICH_EDITOR_BUTTON = BoolItem("hide_rich_editor_button", false)
 
     @JvmField
-    val HIDE_MESSAGE_SUMMARY = BoolItem("hide_message_summary", false)
+    val HIDE_MESSAGE_SUMMARY = BoolItem("hide_message_summary", true)
 
     @JvmField
-    val HIDE_IV_SUMMARY = BoolItem("hide_iv_summary", false)
+    val HIDE_IV_SUMMARY = BoolItem("hide_iv_summary", true)
 
     @JvmField
     val HIDE_REPOST_TO_STORY = BoolItem("hide_repost_to_story", true)
@@ -1599,7 +1599,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val ZALGO_FILTER = BoolItem("zalgo_filter", true)
 
     @JvmField
-    val LOCAL_REACTIONS = BoolItem("local_reactions", false)
+    val LOCAL_REACTIONS = BoolItem("local_reactions", true)
 
     @JvmField
     val PINNED_REACTIONS_ENABLED = BoolItem("pinned_reactions_enabled", false)
@@ -1831,28 +1831,28 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val UNREAD_BADGE_ON_BACK_BUTTON = BoolItem("unread_badge_on_back_button", true)
 
     @JvmField
-    val UNREAD_BADGE_ON_BACK_BUTTON_IOS = BoolItem("unread_badge_on_back_button_ios", false)
+    val UNREAD_BADGE_ON_BACK_BUTTON_IOS = BoolItem("unread_badge_on_back_button_ios", true)
 
     @JvmField
-    val SAVE_SELF_DESTRUCT_MEDIA = BoolItem("save_self_destruct_media", false)
+    val SAVE_SELF_DESTRUCT_MEDIA = BoolItem("save_self_destruct_media", true)
 
     @JvmField
-    val SAVE_SELF_DESTRUCT_TEXT = BoolItem("save_self_destruct_text", false)
+    val SAVE_SELF_DESTRUCT_TEXT = BoolItem("save_self_destruct_text", true)
 
     @JvmField
-    val SAVE_VIEW_ONCE_MEDIA = BoolItem("save_view_once_media", false)
+    val SAVE_VIEW_ONCE_MEDIA = BoolItem("save_view_once_media", true)
 
     @JvmField
-    val VIEW_ONCE_SHOW_NORMAL = BoolItem("view_once_show_normal", false)
+    val VIEW_ONCE_SHOW_NORMAL = BoolItem("view_once_show_normal", true)
 
     @JvmField
     val ONE_TIME_PEEK = BoolItem("one_time_peek", false)
 
     @JvmField
-    val AUTO_SAVE_ONE_TIME = BoolItem("auto_save_one_time", false)
+    val AUTO_SAVE_ONE_TIME = BoolItem("auto_save_one_time", true)
 
     @JvmField
-    val SAVE_TIMED_MESSAGES = BoolItem("save_timed_messages", false)
+    val SAVE_TIMED_MESSAGES = BoolItem("save_timed_messages", true)
 
     @JvmField
     val SAVE_ANY_STORY = BoolItem("save_any_story", false)
@@ -1868,7 +1868,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val AUTO_SAVE_STORIES = BoolItem("auto_save_stories", false)
 
     @JvmField
-    val SAVE_DELETED_MESSAGES = BoolItem("save_deleted_messages", false)
+    val SAVE_DELETED_MESSAGES = BoolItem("save_deleted_messages", true)
 
     @JvmField
     val SAVE_DELETED_PRIVATE = BoolItem("save_deleted_private", false)
@@ -1886,7 +1886,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SAVE_DELETED_SECRET = BoolItem("save_deleted_secret", false)
 
     @JvmField
-    val SAVE_DELETED_OWN = BoolItem("save_deleted_own", false)
+    val SAVE_DELETED_OWN = BoolItem("save_deleted_own", true)
 
     @JvmField
     val KEEP_REMOVED_CHATS = BoolItem("keep_removed_chats", false)
@@ -1937,7 +1937,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_SPONSORED_MESSAGES = BoolItem("hide_sponsored_messages", true)
 
     @JvmField
-    val SAVE_EDITED_MESSAGES = BoolItem("save_edited_messages", false)
+    val SAVE_EDITED_MESSAGES = BoolItem("save_edited_messages", true)
 
     @JvmField
     val ARCHIVE_SCOPE_MODE = IntItem("archive_scope_mode", 0)
@@ -2429,10 +2429,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val GHOST_SCOPE_CHANNELS = BoolItem("ghost_scope_channels", true)
 
     @JvmField
-    val LOCAL_PREMIUM = BoolItem("local_premium", false)
+    val LOCAL_PREMIUM = BoolItem("local_premium", true)
 
     @JvmField
-    val LOCAL_CUSTOM_EMOJI = BoolItem("local_custom_emoji", false)
+    val LOCAL_CUSTOM_EMOJI = BoolItem("local_custom_emoji", true)
 
     @JvmField
     val HIDE_DEV_BADGES = BoolItem("hide_dev_badges", false)
@@ -2441,10 +2441,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SETTINGS_WEB_LINKS = BoolItem("settings_web_links", false)
 
     @JvmField
-    val DELETED_MESSAGES_TRANSPARENT = BoolItem("deleted_messages_transparent", false)
+    val DELETED_MESSAGES_TRANSPARENT = BoolItem("deleted_messages_transparent", true)
 
     @JvmField
-    val DELETED_MARK_COLOR = IntItem("deleted_mark_color", 0)
+    val DELETED_MARK_COLOR = IntItem("deleted_mark_color", 1)
 
     class DeletedMarkStyleItem : IntItem("deleted_mark_style", TRASH_BIN) {
         companion object {
