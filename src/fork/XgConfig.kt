@@ -755,7 +755,7 @@ object XgConfig {
     val CONFIRM_SEND_VOICE = BoolItem("confirm_send_voice", false)
 
     @JvmField
-    val VOICE_ENHANCE = BoolItem("voice_enhance", false)
+    val VOICE_ENHANCE = BoolItem("voice_enhance", true)
 
     @JvmField
     val CONFIRM_SEND_STICKER = BoolItem("confirm_send_sticker", false)
@@ -990,7 +990,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val USE_SYSTEM_EMOJI = BoolItem("use_system_emoji", false)
 
     @JvmField
-    val QUIET_VOICE_WHEN_LOCKED = BoolItem("quiet_voice_when_locked", false)
+    val QUIET_VOICE_WHEN_LOCKED = BoolItem("quiet_voice_when_locked", true)
 
     @JvmField
     val OPTIMIZED_ATTACHMENT_MENU = BoolItem("optimized_attachment_menu", true)
@@ -1771,7 +1771,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CENTER_TITLE_RIGHT_AVATAR = BoolItem("center_title_right_avatar", false)
 
     @JvmField
-    val IOS_BOTTOM_NAVIGATION_BAR = BoolItem("ios_bottom_navigation_bar", false)
+    val IOS_BOTTOM_NAVIGATION_BAR = BoolItem("ios_bottom_navigation_bar", true)
 
     @JvmField
     val IOS_CHATS_TAB_RETURNS_TO_FIRST_FOLDER = BoolItem("ios_chats_tab_returns_to_first_folder", false)
@@ -1816,13 +1816,13 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CHAT_HEADER_NO_PILL = BoolItem("chat_header_no_pill", false)
 
     @JvmField
-    val CLOWN_AVATAR_BLOCKED = BoolItem("clown_avatar_blocked", false)
+    val CLOWN_AVATAR_BLOCKED = BoolItem("clown_avatar_blocked", true)
 
     @JvmField
-    val CLOWN_AVATAR_BLOCKED_ME = BoolItem("clown_avatar_blocked_me", false)
+    val CLOWN_AVATAR_BLOCKED_ME = BoolItem("clown_avatar_blocked_me", true)
 
     @JvmField
-    val CLOWN_AVATAR_EMOJI = IntItem("clown_avatar_emoji", 0)
+    val CLOWN_AVATAR_EMOJI = IntItem("clown_avatar_emoji", 1)
 
     @JvmField
     val CHAT_TITLE_MARQUEE = BoolItem("chat_title_marquee", true)
@@ -1891,7 +1891,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     @JvmField
     val KEEP_REMOVED_CHATS = BoolItem("keep_removed_chats", false)
 
-    class RestrictedBypassItem : BoolItem("allow_forward_restricted", false) {
+    class RestrictedBypassItem : BoolItem("allow_forward_restricted", true) {
         // xgram: the slider mode and the old copy switch fold into this key once, any non-off state counts as on
         override fun read(prefs: SharedPreferences): Boolean {
             if (!prefs.contains(LEGACY_MODE) && !prefs.contains(LEGACY_COPY)) return prefs.getBoolean(key, default)
@@ -2336,10 +2336,10 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val FASTER_UPLOADS = BoolItem("faster_uploads", true)
 
     @JvmField
-    val BIOMETRIC_CONFIRM_DELETE_CHAT = BoolItem("biometric_confirm_delete_chat", false)
+    val BIOMETRIC_CONFIRM_DELETE_CHAT = BoolItem("biometric_confirm_delete_chat", true)
 
     @JvmField
-    val BIOMETRIC_CONFIRM_LOGOUT = BoolItem("biometric_confirm_logout", false)
+    val BIOMETRIC_CONFIRM_LOGOUT = BoolItem("biometric_confirm_logout", true)
 
     @JvmField
     val BIOMETRIC_REQUIRE_CONFIRMATION_PASSCODE = BoolItem("biometric_require_confirmation_passcode", true)

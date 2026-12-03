@@ -243,11 +243,10 @@ class ChatMenuConfig(key: String) : MenuOrderConfig<ChatMenuConfig.Item>(key, It
 
     companion object {
         private val OFF_BY_DEFAULT = setOf(
-            Item.RECENT_ACTIONS, Item.GO_TO_BEGINNING, Item.GO_TO_MESSAGE,
-            Item.STATISTICS, Item.ADMINISTRATORS, Item.PERMISSIONS, Item.INVITE_LINKS,
+            Item.ADMINISTRATORS, Item.PERMISSIONS, Item.INVITE_LINKS,
             Item.LINKED_CHAT, Item.HIDE_TITLE, Item.CLEAR_DELETED,
-            Item.CHAT_EXPORT, Item.CHAT_LOCAL_NAME, Item.CHAT_MARK_READ, Item.CHAT_DELETE_MY_MESSAGES, Item.CHAT_PROXY,
-            Item.CHAT_FORWARD_ALL, Item.CHAT_DELETE_MY_REACTIONS, Item.CHAT_MY_MESSAGES,
+            Item.CHAT_EXPORT, Item.CHAT_LOCAL_NAME, Item.CHAT_MARK_READ, Item.CHAT_PROXY,
+            Item.CHAT_MY_MESSAGES,
         )
     }
 }
@@ -262,9 +261,9 @@ class MainTabsMenuConfig(key: String) : MenuOrderConfig<MainTabsMenuConfig.Item>
         CHATS("chats", 0, R.string.XgChats, R.drawable.msg_viewchats),
         CONTACTS("contacts", 1, R.string.MainTabsContacts, R.drawable.msg_contacts),
         SETTINGS("settings", 2, R.string.Settings, R.drawable.msg_settings),
-        CALLS("calls", 3, R.string.MainTabsCalls, R.drawable.msg_calls),
-        PROFILE("profile", 4, R.string.MainTabsProfile, R.drawable.msg_openprofile),
         FEED("feed", 5, R.string.XgFeed, R.drawable.msg_channel),
+        PROFILE("profile", 4, R.string.MainTabsProfile, R.drawable.msg_openprofile),
+        CALLS("calls", 3, R.string.MainTabsCalls, R.drawable.msg_calls),
         SEARCH("search", 6, R.string.Search, R.drawable.msg_search),
         SAVED("saved", 7, R.string.SavedMessages, R.drawable.msg_saved),
         ARCHIVE("archive", 8, R.string.ArchivedChats, R.drawable.msg_archive),
@@ -300,7 +299,7 @@ class MainTabsMenuConfig(key: String) : MenuOrderConfig<MainTabsMenuConfig.Item>
     }
 
     companion object {
-        private val OFF_BY_DEFAULT = setOf(Item.CALLS, Item.FEED, Item.SEARCH, Item.SAVED, Item.ARCHIVE, Item.PLUGINS)
+        private val OFF_BY_DEFAULT = setOf(Item.CALLS, Item.SEARCH, Item.SAVED, Item.ARCHIVE, Item.PLUGINS)
     }
 }
 
@@ -408,11 +407,9 @@ class DialogsMenuConfig(key: String) : MenuOrderConfig<DialogsMenuConfig.Item>(k
 
     companion object {
         private val OFF_BY_DEFAULT = setOf(
-            Item.GHOST_MODE,
-            Item.PARANOIA,
+            Item.WALLET,
             Item.FEED,
             Item.RECENT_CHATS,
-            Item.CLEAR_CACHE,
             Item.RESTART_APP,
         )
     }
@@ -536,7 +533,7 @@ class MessageMenuConfig(key: String) : MenuOrderConfig<MessageMenuConfig.Item>(k
     override fun itemByKey(key: String): Item? = Item.forKey(key)
 
     companion object {
-        private val OFF_BY_DEFAULT = setOf(Item.REPLY_IN, Item.DETAILS, Item.FORWARD_NO_QUOTE, Item.SUMMARIZE, Item.REMOVE_FROM_CACHE, Item.REPEAT, Item.ADD_FILTER, Item.SET_REMINDER, Item.LOCAL_EDIT)
+        private val OFF_BY_DEFAULT = setOf(Item.REPLY_IN, Item.DETAILS, Item.REPEAT, Item.ADD_FILTER)
     }
 }
 
@@ -603,10 +600,7 @@ class DrawerMenuConfig(key: String) : MenuOrderConfig<DrawerMenuConfig.Item>(key
     companion object {
         private val OFF_BY_DEFAULT = setOf(
             Item.RECENT_CHATS,
-            Item.XGRAM_SETTINGS,
-            Item.PLUGIN_SETTINGS,
             Item.RESTART_APP,
-            Item.NEW_CHANNEL,
             Item.DIVIDER_2,
             Item.DIVIDER_3,
             Item.DIVIDER_4,
