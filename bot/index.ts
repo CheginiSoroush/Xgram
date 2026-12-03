@@ -91,6 +91,7 @@ async function gateCheck(chatId: number, userId: number, messageId?: number) {
 
 async function relayFeedback(from: any, text: string) {
   const label = [userName({ from }), from.username ? `@${from.username}` : '', `id ${from.id}`].filter(Boolean).join(' — ')
+  console.log(`[feedback] from ${label}: ${text}`)
   await sendMessage(ADMIN_ID, `📥 Feedback\nFrom: ${esc(label)}\n\n${esc(text)}`).catch((e) => console.log('[feedback] relay failed:', (e as Error).message))
 }
 
