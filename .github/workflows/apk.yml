@@ -525,13 +525,13 @@ jobs:
         run: |
           tag='${{ needs.meta.outputs.tag }}'
 
-          # English notes for GitHub, from changelogs/<buildDate>.md (full markdown).
-          notes_en=''
+          # Persian notes for GitHub (english fallback), from changelogs/<buildDate>.md (full markdown).
+          notes_fa=''
           if [ -f "out/release-notes.json" ]; then
-            notes_en=$(jq -r '.md.en // empty' out/release-notes.json)
+            notes_fa=$(jq -r '.md.fa // .md.en // empty' out/release-notes.json)
           fi
-          if [ -n "$notes_en" ]; then
-            printf '%s' "$notes_en" > release_body.md
+          if [ -n "$notes_fa" ]; then
+            printf '%s' "$notes_fa" > release_body.md
           else
             printf 'Release %s\n' "$tag" > release_body.md
           fi

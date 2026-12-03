@@ -16,7 +16,7 @@ interface BuildInfo {
   pluginsArm7Apk?: ApkFile | null
   repo: string
 }
-interface Notes { commits: string[], uk: Sections['uk'], en: Sections['en'] }
+interface Notes { commits: string[], fa: Sections['fa'], en: Sections['en'] }
 
 /**
  * Uploads the APKs to the CI channel (placeholder @xgramci) with a caption, and for a stable build
@@ -79,17 +79,17 @@ async function publishRich(post: PostInfo, files: string[]) {
     attachments[apk.id] = InputMedia.document(`file:${join(outDir, apk.file)}`, { fileName: apk.file, fileMime: APK_MIME })
   }
   const uploadCache: RichMediaUploadCache = new Map()
-  const written = info.track !== 'beta' && flat(notes.en).length > 0
+  const written = info.track !== 'beta' && flat(notes.fa).length > 0
   const sections = written
-    ? richSections(notes.en, 'en', false)
-    : [{ title: 'New', lines: notes.commits.length ? notes.commits : [`Update ${info.base}`] }]
+    ? richSections(notes.fa, 'fa', false)
+    : [{ title: 'چه چیزهایی تازه', lines: notes.commits.length ? notes.commits : [`به‌روزرسانی ${info.base}`] }]
   await tg.sendRichMessage(channelCI, { content: { type: 'markdown', content: richCiPost(post, sections, apks), attachments }, uploadCache })
 
   if (ciOnly || info.track === 'beta') {
     console.log('CI channel only: skipping the main channel post.')
     return
   }
-  const main = richMainPost(post, { uk: notes.uk, en: notes.en }, apks, process.env.RELEASE_EXTRA?.trim() ?? '')
+  const main = richMainPost(post, { fa: notes.fa, en: notes.en }, apks, process.env.RELEASE_EXTRA?.trim() ?? '')
   await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main, attachments }, uploadCache })
 }
 
@@ -110,10 +110,10 @@ try {
     await publishRich(post, files)
   } else {
     // beta shows the commit list, release the written notes
-    const ciNotes = info.track === 'beta' || !flat(notes.en).length
+    const ciNotes = info.track === 'beta' || !flat(notes.fa).length
       ? notes.commits.map(c => `– ${c}`)
-      : noteLines(notes.en, 'en', false)
-    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`Update ${info.base}`])
+      : noteLines(notes.fa, 'fa', false)
+    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`به‌روزرسانی ${info.base}`])
 
     let firstId: number
     if (files.length === 1) {
@@ -133,7 +133,7 @@ try {
     if (ciOnly || info.track === 'beta') {
       console.log('CI channel only: skipping the main channel post.')
     } else {
-      const { first, reply } = mainPost(post, { uk: notes.uk, en: notes.en }, `https://t.me/${channelCI}/${firstId}`, process.env.RELEASE_EXTRA?.trim() ?? '')
+      const { first, reply } = mainPost(post, { fa: notes.fa, en: notes.en }, `https://t.me/${channelCI}/${firstId}`, process.env.RELEASE_EXTRA?.trim() ?? '')
       const msg = await tg.sendText(channelMain, first)
       if (reply) await tg.sendText(channelMain, reply, { replyTo: msg.id })
     }

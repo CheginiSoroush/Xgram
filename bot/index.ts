@@ -30,16 +30,16 @@ async function checkMembership(userId: number): Promise<'joined' | 'left' | 'unk
 async function sendDownload(chatId: number) {
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(chatId, `⬇️ Latest Xgram build\n\nI could not reach the release feed right now — check the <a href="https://github.com/CheginiSoroush/Xgram/releases">releases page</a> directly.`)
+    await sendMessage(chatId, `⬇️ آخرین بیلد Xgram\n\nالان نمی‌توانم به فید نسخه‌ها دسترسی داشته باشم — مستقیم <a href="https://github.com/CheginiSoroush/Xgram/releases">صفحه‌ی نسخه‌ها</a> را بررسی کنید.`)
     return
   }
-  const lines = [`⬇️ <b>Latest Xgram build</b>`, `🏷 ${esc(rel.tag)}${rel.date ? `   |   🗓 ${rel.date}` : ''}`, '']
+  const lines = [`⬇️ <b>آخرین بیلد Xgram</b>`, `🏷 ${esc(rel.tag)}${rel.date ? `   |   🗓 ${rel.date}` : ''}`, '']
   if (rel.assets.length) {
-    lines.push('<b>APK files</b>')
+    lines.push('<b>فایل‌های APK</b>')
     for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
-    lines.push('', `arm64 for most phones; the plugins build has the plugin market bundled.`, `The same files land in ${CHANNEL_LINK.replace('https://t.me/', '@')} as soon as a release ships.`)
+    lines.push('', 'arm64 برای اکثر گوشی‌ها؛ بیلد پلاگین‌ها مارکت پلاگین را هم داخل خودش دارد.', `همین فایل‌ها بلافاصله بعد از انتشار هر نسخه در ${CHANNEL_LINK.replace('https://t.me/', '@')} هم قرار می‌گیرند.`)
   } else {
-    lines.push(`Open the <a href="${rel.url}">release page</a> for the APK links — arm64 for most phones; the plugins build has the plugin market bundled.`)
+    lines.push(`لینک‌های APK را از <a href="${rel.url}">صفحه‌ی نسخه</a> بگیرید — arm64 برای اکثر گوشی‌ها؛ بیلد پلاگین‌ها مارکت پلاگین را هم دارد.`)
   }
   await sendMessage(chatId, lines.join('\n'))
 }
@@ -47,7 +47,7 @@ async function sendDownload(chatId: number) {
 async function sendUpdates(chatId: number) {
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(chatId, `🆕 I could not reach the release feed right now — check <a href="https://github.com/CheginiSoroush/Xgram/releases">releases</a> directly.`)
+    await sendMessage(chatId, `🆕 الان نمی‌توانم به فید نسخه‌ها دسترسی داشته باشم — مستقیم <a href="https://github.com/CheginiSoroush/Xgram/releases">نسخه‌ها</a> را بررسی کنید.`)
     return
   }
   await sendMessage(chatId, buildReleaseText(rel, false))
@@ -92,7 +92,7 @@ async function gateCheck(chatId: number, userId: number, messageId?: number) {
 async function relayFeedback(from: any, text: string) {
   const label = [userName({ from }), from.username ? `@${from.username}` : '', `id ${from.id}`].filter(Boolean).join(' — ')
   console.log(`[feedback] from ${label}: ${text}`)
-  await sendMessage(ADMIN_ID, `📥 Feedback\nFrom: ${esc(label)}\n\n${esc(text)}`).catch((e) => console.log('[feedback] relay failed:', (e as Error).message))
+  await sendMessage(ADMIN_ID, `📥 بازخورد\nاز: ${esc(label)}\n\n${esc(text)}`).catch((e) => console.log('[feedback] relay failed:', (e as Error).message))
 }
 
 async function runReminderSweep(chatId: number | null, force = false) {
@@ -107,7 +107,7 @@ async function runReminderSweep(chatId: number | null, force = false) {
     }
     await sleep(60)
   }
-  const msg = `🔔 Reminder sweep done — ${targets.length} user${targets.length === 1 ? '' : 's'} nudged to join ${CHANNEL}.`
+  const msg = `🔔 یادآوری انجام شد — ${targets.length} کاربر برای عضویت در ${CHANNEL} یادآوری شدند.`
   console.log(`[remind] ${msg}`)
   if (chatId) await sendMessage(chatId, msg)
 }
@@ -115,7 +115,7 @@ async function runReminderSweep(chatId: number | null, force = false) {
 async function doBroadcast(m: any, args: string) {
   const reply = m.reply_to_message
   if (!args.trim() && !reply) {
-    await sendMessage(m.chat.id, 'Usage: /broadcast text — or reply to a message with /broadcast')
+    await sendMessage(m.chat.id, 'روش استفاده: /broadcast متن — یا روی یک پیام ریپلای کنید و /broadcast را بزنید')
     return
   }
   const users = allUsers().filter((u) => !u.blocked && !isadmin(u.id))
@@ -135,54 +135,54 @@ async function doBroadcast(m: any, args: string) {
     }
     await sleep(55)
   }
-  await sendMessage(m.chat.id, `📣 Broadcast done — sent ${sent}, failed ${failed}.`)
+  await sendMessage(m.chat.id, `📣 ارسال همگانی تمام شد — موفق ${sent}، ناموفق ${failed}.`)
 }
 
 async function adminPost(m: any, args: string) {
   if (!args.trim()) {
-    await sendMessage(m.chat.id, 'Usage: /post your update text — markdown-ish (**bold**, ## header, - bullets, links) is supported.')
+    await sendMessage(m.chat.id, 'روش استفاده: /post متن به‌روزرسانی — مارک‌داون (**بولد**، ## تیتر، - بولت، لینک) پشتیبانی می‌شود.')
     return
   }
   await sendMessage(CHANNEL, md2html(args, 3800))
-  await sendMessage(m.chat.id, `✅ Posted to ${CHANNEL}.`)
+  await sendMessage(m.chat.id, `✅ در ${CHANNEL} منتشر شد.`)
 }
 
 async function adminRelease(m: any) {
-  await sendMessage(m.chat.id, `🚀 Fetching the latest release and posting it to ${CHANNEL}…`)
+  await sendMessage(m.chat.id, `🚀 در حال گرفتن آخرین نسخه و انتشار آن در ${CHANNEL}…`)
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release (GitHub API rate limit?). Try again later.')
+    await sendMessage(m.chat.id, '⚠️ گرفتن آخرین نسخه ممکن نشد (محدودیت API گیت‌هاب؟). بعداً دوباره امتحان کنید.')
     return
   }
   const res = await postRelease(rel, (msg) => console.log(`[release] ${msg}`))
   setMeta('last_posted_tag', rel.tag)
-  await sendMessage(m.chat.id, `✅ Posted ${rel.tag} — notes + ${res.ok.length} APK file${res.ok.length === 1 ? '' : 's'}${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+  await sendMessage(m.chat.id, `✅ ${rel.tag} منتشر شد — توضیحات + ${res.ok.length} فایل APK${res.skipped.length ? ` (${res.skipped.length} تا رد شد)` : ''}.`)
 }
 
 async function adminApk(m: any) {
-  await sendMessage(m.chat.id, '📦 Fetching APK assets…')
+  await sendMessage(m.chat.id, '📦 در حال گرفتن فایل‌های APK…')
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch release assets (GitHub API rate limit?). Try again later.')
+    await sendMessage(m.chat.id, '⚠️ گرفتن فایل‌های نسخه ممکن نشد (محدودیت API گیت‌هاب؟). بعداً دوباره امتحان کنید.')
     return
   }
   if (!rel.assets.length) {
-    await sendMessage(m.chat.id, `⚠️ No APK assets on ${rel.tag} — check the release page.`)
+    await sendMessage(m.chat.id, `⚠️ هیچ فایل APK روی ${rel.tag} نیست — صفحه‌ی نسخه را بررسی کنید.`)
     return
   }
   const res = await postRelease(rel, (msg) => console.log(`[apk] ${msg}`))
-  await sendMessage(m.chat.id, `✅ Uploaded ${res.ok.length} APK file${res.ok.length === 1 ? '' : 's'}${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+  await sendMessage(m.chat.id, `✅ ${res.ok.length} فایل APK آپلود شد${res.skipped.length ? ` (${res.skipped.length} تا رد شد)` : ''}.`)
 }
 
 async function adminPreview(m: any) {
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release.')
+    await sendMessage(m.chat.id, '⚠️ گرفتن آخرین نسخه ممکن نشد.')
     return
   }
-  let text = buildReleaseText(rel, false).replace(`@${CHANNEL.replace('@', '')}`, '(preview — channel line omitted in DM)')
+  let text = buildReleaseText(rel, false).replace(`@${CHANNEL.replace('@', '')}`, '(پیش‌نمایش — خط کانال در پیام خصوصی حذف شد)')
   if (rel.assets.length) {
-    text += `\n\n<b>Would attach</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
+    text += `\n\n<b>فایل‌هایی که ضمیمه می‌شوند</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
   }
   await sendMessage(m.chat.id, text)
 }
@@ -190,11 +190,11 @@ async function adminPreview(m: any) {
 function adminStatsText() {
   const s = stats()
   const posted = getMeta('last_posted_tag')
-  return `📊 Bot stats
- • users: ${s.total} (${s.blocked} blocked)
- • joined the channel: ${s.joined}
- • pending join: ${s.pending}
- • reminders sent in total: ${s.reminders}${posted ? `\n • last release posted: ${posted}` : ''}`
+  return `📊 آمار ربات
+ • کاربران: ${s.total} (${s.blocked} مسدود)
+ • عضو کانال شده: ${s.joined}
+ • در انتظار عضویت: ${s.pending}
+ • مجموع یادآوری‌های ارسال‌شده: ${s.reminders}${posted ? `\n • آخرین نسخه‌ی منتشرشده: ${posted}` : ''}`
 }
 
 async function handleCommand(m: any, cmd: string, args: string) {
@@ -228,11 +228,11 @@ async function handleCommand(m: any, cmd: string, args: string) {
       await sendMessage(chatId, ABOUT)
       return
     case '/channel':
-      await sendMessage(chatId, `📣 Xgram channel\n\n${CHANNEL_LINK}`, kb([[{ text: '📣 Open channel', url: CHANNEL_LINK }]]))
+      await sendMessage(chatId, `📣 کانال Xgram\n\n${CHANNEL_LINK}`, kb([[{ text: '📣 باز کردن کانال', url: CHANNEL_LINK }]]))
       return
     case '/feedback':
       if (!args.trim()) {
-        await sendMessage(chatId, 'Usage: /feedback your message — or just send text without a slash.')
+        await sendMessage(chatId, 'روش استفاده: /feedback پیام شما — یا فقط متن را بدون اسلش بفرستید.')
         return
       }
       await relayFeedback(m.from, args)
@@ -352,27 +352,27 @@ async function handleUpdate(u: any) {
 
 async function setCommands() {
   const base = [
-    { command: 'start', description: 'main menu' },
-    { command: 'help', description: 'bot guide' },
-    { command: 'features', description: 'what Xgram adds' },
-    { command: 'download', description: 'latest APK links' },
-    { command: 'updates', description: 'latest release notes' },
-    { command: 'faq', description: 'common questions' },
-    { command: 'channel', description: 'open the channel' },
-    { command: 'about', description: 'about the app' },
-    { command: 'feedback', description: 'message the team' },
+    { command: 'start', description: 'منوی اصلی' },
+    { command: 'help', description: 'راهنمای ربات' },
+    { command: 'features', description: 'امکانات Xgram' },
+    { command: 'download', description: 'لینک‌های آخرین APK' },
+    { command: 'updates', description: 'توضیحات آخرین نسخه' },
+    { command: 'faq', description: 'سوالات پرتکرار' },
+    { command: 'channel', description: 'باز کردن کانال' },
+    { command: 'about', description: 'درباره‌ی برنامه' },
+    { command: 'feedback', description: 'پیام به تیم' },
   ]
   await tg('setMyCommands', { commands: base }).catch(() => {})
   if (ADMIN_ID) {
     await tg('setMyCommands', {
       commands: [
-        { command: 'stats', description: 'user counters' },
-        { command: 'broadcast', description: 'send to every member' },
-        { command: 'remind', description: 'join-reminder sweep' },
-        { command: 'post', description: 'post an update to the channel' },
-        { command: 'release', description: 'post latest release to channel' },
-        { command: 'apk', description: 'upload release APKs to channel' },
-        { command: 'preview', description: 'preview release post' },
+        { command: 'stats', description: 'شمارنده‌های کاربر' },
+        { command: 'broadcast', description: 'ارسال به همه‌ی اعضا' },
+        { command: 'remind', description: 'اجرای یادآوری عضویت' },
+        { command: 'post', description: 'انتشار به‌روزرسانی در کانال' },
+        { command: 'release', description: 'انتشار آخرین نسخه در کانال' },
+        { command: 'apk', description: 'آپلود APKهای آخرین نسخه در کانال' },
+        { command: 'preview', description: 'پیش‌نمایش پست نسخه' },
       ],
       scope: { type: 'chat', chat_id: ADMIN_ID },
     }).catch(() => {})

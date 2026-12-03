@@ -23,7 +23,7 @@ async function readChangelog(): Promise<Sections | null> {
     if (!name) continue
     try {
       const found = parseChangelog(await fs.readFile(join(changelogsDir, `${name}.md`), 'utf8'))
-      if (flat(found.uk).length || flat(found.en).length) {
+      if (flat(found.fa).length || flat(found.en).length) {
         console.log(`notes: using changelogs/${name}.md`)
         return found
       }
@@ -46,20 +46,20 @@ let sections = track === 'release' ? await readChangelog() : null
 if (track === 'release' && !sections) {
   console.warn('notes: no changelog with bullets for this build, falling back to the commit list')
   sections = emptySections()
-  sections.uk.new = lines
+  sections.fa.new = lines
   sections.en.new = lines
 }
 sections ??= emptySections()
-if (!flat(sections.uk).length) sections.uk = sections.en
-if (!flat(sections.en).length) sections.en = sections.uk
+if (!flat(sections.fa).length) sections.fa = sections.en
+if (!flat(sections.en).length) sections.en = sections.fa
 
 const notes = {
   track,
   commits: lines,
-  uk: sections.uk,
+  fa: sections.fa,
   en: sections.en,
-  md: { uk: markdown(sections.uk, 'uk', false), en: markdown(sections.en, 'en', false) },
-  site: { en: card(flat(sections.en)), uk: card(flat(sections.uk)) },
+  md: { fa: markdown(sections.fa, 'fa', false), en: markdown(sections.en, 'en', false) },
+  site: { en: card(flat(sections.en)), fa: card(flat(sections.fa)) },
 }
 
 await fs.mkdir(outDir, { recursive: true })

@@ -98,28 +98,28 @@ function fmtDate(iso: string) {
 function variantOf(name: string) {
   const lower = name.toLowerCase()
   const parts: string[] = []
-  if (lower.includes('arm64') || lower.includes('v8a')) parts.push('arm64-v8a (most phones)')
-  else if (lower.includes('armv7') || lower.includes('armeabi') || lower.includes('v7a')) parts.push('armeabi-v7a (older devices)')
-  if (lower.includes('plugin')) parts.push('plugins build — plugin market bundled')
+  if (lower.includes('arm64') || lower.includes('v8a')) parts.push('arm64-v8a (اکثر گوشی‌ها)')
+  else if (lower.includes('armv7') || lower.includes('armeabi') || lower.includes('v7a')) parts.push('armeabi-v7a (دستگاه‌های قدیمی‌تر)')
+  if (lower.includes('plugin')) parts.push('بیلد پلاگین‌ها — مارکت پلاگین داخل خودش است')
   return parts.join(' + ') || name
 }
 
 export function buildReleaseText(rel: Release, apkAttached: boolean) {
   const lines: string[] = []
-  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> is out!`)
+  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> منتشر شد!`)
   if (rel.name && rel.name !== rel.tag) lines.push(esc(rel.name))
   if (rel.date) lines.push(`📅 ${fmtDate(rel.date)}`)
   const body = rel.body ? md2html(rel.body) : ''
-  if (body) lines.push('', '📝 <b>What&#39;s new</b>', body)
-  lines.push('', '⬇️ <b>Downloads</b>')
+  if (body) lines.push('', '📝 <b>چه چیزهایی تازه</b>', body)
+  lines.push('', '⬇️ <b>دانلودها</b>')
   if (apkAttached && rel.assets.length) {
-    lines.push('The APK files are attached below 👇')
+    lines.push('فایل‌های APK زیر ضمیمه شده‌اند 👇')
   } else if (rel.assets.length) {
     for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
   } else {
-    lines.push(`Grab the APKs from the <a href="${rel.url || REPO_PAGE + '/releases'}">release page</a>.`)
+    lines.push(`فایل‌های APK را از <a href="${rel.url || REPO_PAGE + '/releases'}">صفحه‌ی نسخه</a> بگیرید.`)
   }
-  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')}`)
+  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">صفحه‌ی نسخه</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')}`)
   return lines.join('\n')
 }
 
@@ -160,7 +160,7 @@ export async function uploadApks(rel: Release, log: (m: string) => void) {
       ok.push(asset.name)
     } catch (e) {
       log(`upload failed for ${asset.name}: ${(e as Error).message}`)
-      skipped.push(` • ${asset.name} — upload failed, use the <a href="${asset.url}">direct link</a>`)
+      skipped.push(` • ${asset.name} — آپلود ناموفق بود، از <a href="${asset.url}">لینک مستقیم</a> استفاده کنید`)
     } finally {
       try {
         rmSync(dest, { force: true })
@@ -177,10 +177,10 @@ export async function postRelease(rel: Release, log: (m: string) => void) {
   log('posted release notes')
   const upload = await uploadApks(rel, log)
   if (upload.skipped.length) {
-    await sendMessage(CHANNEL, `⚠️ Some APK files could not be attached:\n${upload.skipped.join('\n')}`)
+    await sendMessage(CHANNEL, `⚠️ بعضی فایل‌های APK ضمیمه نشدند:\n${upload.skipped.join('\n')}`)
   }
   if (!upload.ok.length && !rel.assets.length) {
-    await sendMessage(CHANNEL, `ℹ️ No APK assets were visible on this release — check the <a href="${rel.url}">release page</a>.`)
+    await sendMessage(CHANNEL, `ℹ️ هیچ فایل APK روی این نسخه دیده نشد — <a href="${rel.url}">صفحه‌ی نسخه</a> را بررسی کنید.`)
   }
   return upload
 }
@@ -204,15 +204,15 @@ export async function checkReleases(notifyAdmin?: (m: string) => Promise<unknown
   // unless XG_NO_AUTOPOST is unset — flip it off to fall back to bot posting.
   if (process.env.XG_NO_AUTOPOST === '1') {
     console.log(`[watcher] new release ${rel.tag} — CI posts it, auto-post disabled`)
-    notifyAdmin?.(`🚀 New release ${rel.tag} published (CI posts it to ${CHANNEL}).`)
+    notifyAdmin?.(`🚀 نسخه‌ی جدید ${rel.tag} منتشر شد (CI آن را در ${CHANNEL} منتشر می‌کند).`)
     return
   }
   console.log(`[watcher] new release ${rel.tag} — posting to channel`)
   try {
     await postRelease(rel, (m) => console.log(`[watcher] ${m}`))
     setMeta('last_posted_tag', rel.tag)
-    notifyAdmin?.(`🚀 New release ${rel.tag} posted to ${CHANNEL} automatically.`)
+    notifyAdmin?.(`🚀 نسخه‌ی جدید ${rel.tag} خودکار در ${CHANNEL} منتشر شد.`)
   } catch (e) {
-    notifyAdmin?.(`⚠️ Auto-post of ${rel.tag} failed: ${esc((e as Error).message)}`)
+    notifyAdmin?.(`⚠️ انتشار خودکار ${rel.tag} ناموفق بود: ${esc((e as Error).message)}`)
   }
 }

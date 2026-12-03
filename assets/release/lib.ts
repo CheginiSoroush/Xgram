@@ -5,31 +5,31 @@ export const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const changelogsDir = join(rootDir, 'changelogs')
 
 export type Track = 'beta' | 'release'
-export type Lang = 'uk' | 'en'
+export type Lang = 'fa' | 'en'
 export type Group = 'new' | 'fixed' | 'removed'
 
 export const GROUPS: Group[] = ['new', 'fixed', 'removed']
 export const GROUP_TITLE: Record<Lang, Record<Group, string>> = {
-  uk: { new: 'Нове', fixed: 'Виправлено', removed: 'Прибрано' },
+  fa: { new: 'جدید', fixed: 'اصلاح‌شده', removed: 'حذف‌شده' },
   en: { new: 'New', fixed: 'Fixed', removed: 'Removed' },
 }
 
 export type Sections = Record<Lang, Record<Group, string[]>>
 
 export const emptySections = (): Sections => ({
-  uk: { new: [], fixed: [], removed: [] },
+  fa: { new: [], fixed: [], removed: [] },
   en: { new: [], fixed: [], removed: [] },
 })
 
 export const flat = (s: Record<Group, string[]>) => GROUPS.flatMap(g => s[g])
 
-/** `## uk` / `## en` with bullets; an optional `### new|fixed|removed` splits a language, bullets without one count as new. */
+/** `## fa` / `## en` with bullets; an optional `### new|fixed|removed` splits a language, bullets without one count as new. */
 export function parseChangelog(raw: string): Sections {
   const out = emptySections()
   let lang: Lang | null = null
   let group: Group = 'new'
   for (const line of raw.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
-    const h = line.match(/^##\s+(uk|en)\s*$/i)
+    const h = line.match(/^##\s+(fa|en)\s*$/i)
     if (h) {
       lang = h[1].toLowerCase() as Lang
       group = 'new'
@@ -52,7 +52,7 @@ export function renderChangelog(s: Sections): string {
     if (groups.length === 1 && groups[0] === 'new') return s[l].new.map(b => `- ${b}`).join('\n')
     return groups.map(g => `### ${g}\n${s[l][g].map(b => `- ${b}`).join('\n')}`).join('\n\n')
   }
-  return `## uk\n${lang('uk')}\n\n## en\n${lang('en')}\n`
+  return `## fa\n${lang('fa')}\n\n## en\n${lang('en')}\n`
 }
 
 export const stripLinks = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
