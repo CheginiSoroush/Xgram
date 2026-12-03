@@ -71,8 +71,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Violet Night";
 +        themeInfo.assetName = "xg_violet_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff000000;
-+        themeInfo.previewInColor = 0xff1a1b25;
++        themeInfo.previewBackgroundColor = 0xff1c1c29;
++        themeInfo.previewInColor = 0xff252532;
 +        themeInfo.previewOutColor = 0xff7c4dff;
 +        themeInfo.sortIndex = 21;
 +        themes.add(themeInfo);
@@ -91,8 +91,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Emerald Night";
 +        themeInfo.assetName = "xg_emerald_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff000000;
-+        themeInfo.previewInColor = 0xff161d17;
++        themeInfo.previewBackgroundColor = 0xff142016;
++        themeInfo.previewInColor = 0xff1e291f;
 +        themeInfo.previewOutColor = 0xff10b778;
 +        themeInfo.sortIndex = 23;
 +        themes.add(themeInfo);
@@ -111,8 +111,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Rose Night";
 +        themeInfo.assetName = "xg_rose_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff000000;
-+        themeInfo.previewInColor = 0xff23191c;
++        themeInfo.previewBackgroundColor = 0xff29191f;
++        themeInfo.previewInColor = 0xff312228;
 +        themeInfo.previewOutColor = 0xffef5680;
 +        themeInfo.sortIndex = 25;
 +        themes.add(themeInfo);
@@ -131,8 +131,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Gold Night";
 +        themeInfo.assetName = "xg_gold_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff000000;
-+        themeInfo.previewInColor = 0xff211b12;
++        themeInfo.previewBackgroundColor = 0xff251c0b;
++        themeInfo.previewInColor = 0xff2e2517;
 +        themeInfo.previewOutColor = 0xffd19a00;
 +        themeInfo.sortIndex = 27;
 +        themes.add(themeInfo);
@@ -151,8 +151,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Cyan Night";
 +        themeInfo.assetName = "xg_cyan_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff000000;
-+        themeInfo.previewInColor = 0xff141d1e;
++        themeInfo.previewBackgroundColor = 0xff0f2021;
++        themeInfo.previewInColor = 0xff1a2929;
 +        themeInfo.previewOutColor = 0xff00b5cb;
 +        themeInfo.sortIndex = 29;
 +        themes.add(themeInfo);

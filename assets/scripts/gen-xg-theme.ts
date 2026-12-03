@@ -99,7 +99,7 @@ const FAMILIES: Record<string, Family> = {
   },
   // signature purple from release.6, h283 n1/n2, h297 a1, h288 a2, h322 a3
   violet: {
-    n1: [283, 10],
+    n1: [283, 12],
     n2: [283, 18],
     a1: [297, 79],
     a2: [288, 52],
@@ -130,7 +130,7 @@ const FAMILIES: Record<string, Family> = {
   },
   // emerald family, deep green 0xFF10B778
   emerald: {
-    n1: [152, 8],
+    n1: [152, 11],
     n2: [152, 16],
     a1: [145, 70],
     a2: [150, 48],
@@ -161,7 +161,7 @@ const FAMILIES: Record<string, Family> = {
   },
   // rose family, 0xFFEF5680
   rose: {
-    n1: [355, 8],
+    n1: [355, 11],
     n2: [355, 14],
     a1: [350, 70],
     a2: [358, 46],
@@ -192,7 +192,7 @@ const FAMILIES: Record<string, Family> = {
   },
   // gold family, 0xFFD19A00
   gold: {
-    n1: [80, 7],
+    n1: [80, 10],
     n2: [80, 12],
     a1: [76, 60],
     a2: [86, 44],
@@ -223,7 +223,7 @@ const FAMILIES: Record<string, Family> = {
   },
   // cyan family, 0xFF00B5CB
   cyan: {
-    n1: [200, 8],
+    n1: [200, 11],
     n2: [200, 14],
     a1: [197, 60],
     a2: [205, 42],
@@ -314,6 +314,10 @@ function toneLadder(family: string, dark: boolean, pal: string): Record<string, 
     return ACCENT_TONES
   }
   if (pal === 'a1' || pal === 'a2' || pal === 'a3') return HUE_ACCENT_TONES
+  // layered night: every family resolves surfaces on the same lightness levels as the
+  // blue reference (cards ~tone 15, gaps ~tone 11, elevated pills ~tone 53) but tinted
+  // with its own hue, so chat cards, folder rows and pills read as separated pieces
+  if (dark) return pal === 'n2' ? NEUTRAL2_NIGHT : NEUTRAL1_NIGHT
   return HUE_NEUTRAL_TONES
 }
 
@@ -369,6 +373,33 @@ function fixedFor(family: string, dark: boolean): Record<string, number> {
   return values
 }
 
+// per-family night pins: blue's reference surfaces re-hued so every family keeps the
+// layered look - dark gaps behind lighter cards, elevated pills and readable white text
+// on accent badges
+function familyNightPins(f: Family): Record<string, number> {
+  const tint = (ref: number): number => {
+    const hct = Hct.fromInt(ref)
+    return Hct.from(f.n1[0], hct.chroma, hct.tone).toInt()
+  }
+  return {
+    windowBackgroundGray: tint(0xFF151E28),
+    chats_name: 0xFFFFFFFF,
+    chats_date: tint(0xFF737F8B),
+    chats_muteIcon: tint(0xFF8B97A3),
+    chats_attachMessage: f.accentTextNight,
+    chats_sentCheck: f.accentTextNight,
+    chats_unreadCounter: f.outBubble,
+    chats_unreadCounterText: 0xFFFFFFFF,
+    chats_tabUnreadActiveBackground: f.outBubble,
+    chats_tabUnreadUnactiveBackground: tint(0xFF3F5263),
+    chats_verifiedBackground: f.outBubble,
+    chats_verifiedCheck: 0xFFFFFFFF,
+    checkboxCheck: 0xFFFFFFFF,
+    actionBarDefaultSubtitle: tint(0xFF8B98A5),
+    actionBarDefaultSearch: tint(0xFF959AA0),
+  }
+}
+
 function overridesFor(family: string, dark: boolean): Record<string, number> {
   const f = FAMILIES[family]
   const o: Record<string, number> = {
@@ -399,8 +430,9 @@ function overridesFor(family: string, dark: boolean): Record<string, number> {
   } else {
     o.chats_actionBackground = f.chatsActionBackground
   }
-  if (dark && family === 'blue') {
-    Object.assign(o, FAMILIES.blue.pinsNight ?? {})
+  if (dark) {
+    if (family === 'blue') Object.assign(o, FAMILIES.blue.pinsNight ?? {})
+    else Object.assign(o, familyNightPins(f))
   }
   return o
 }
