@@ -509,9 +509,6 @@ object XgConfig {
     val PROXY_AGGRESSIVE_ROTATION = BoolItem("proxy_aggressive_rotation", false)
 
     @JvmField
-    val PROXY_AUTO_FALLBACK = BoolItem("proxy_auto_fallback", true)
-
-    @JvmField
     val PROXY_SUBSCRIPTIONS = BoolItem("proxy_subscriptions", true)
 
     @JvmField

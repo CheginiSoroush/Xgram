@@ -1967,10 +1967,6 @@
     <string name="XgProxyImported_other">Імпортовано проксі: %1$d</string>
     <string name="XgProxyImportFromClipboard">Імпорт із буфера обміну</string>
     <string name="XgProxyImportNothing">У буфері обміну немає нових посилань на проксі</string>
-    <string name="XgProxyFallback">Пряме з\'єднання при збої</string>
-    <string name="XgProxyFallbackBack">%1$s повернувся — з\'єднання відновлено</string>
-    <string name="XgProxyFallbackDead">%1$s не відповідає — пряме з\'єднання</string>
-    <string name="XgProxyFallbackInfo">Якщо проксі, тунель чи V2Ray припиняє відповідати, з\'єднання йде напряму замість зависання і повертається на маршрут, коли той знову відповідає</string>
     <string name="XgProxyLinkAlert">Власне вікно для посилань на проксі</string>
     <string name="XgProxyLinkAlertInfo">Під час відкриття посилання на проксі показує кнопки копіювання, збереження й підключення та одразу пінгує проксі, без стандартного попередження</string>
     <string name="XgProxyLinksHeader">Посилання на проксі</string>

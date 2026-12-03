@@ -19,7 +19,6 @@ object ProxyRotationHelper {
 
     @JvmStatic
     fun handle(id: Int, account: Int): Boolean {
-        ProxyFallbackHelper.handle(id, account)
         if (!XgConfig.PROXY_AGGRESSIVE_ROTATION.value) return false
         when (id) {
             NotificationCenter.proxyCheckDone -> {

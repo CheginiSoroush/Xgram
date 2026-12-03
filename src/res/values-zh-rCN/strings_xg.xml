@@ -1959,10 +1959,6 @@
     <string name="XgProxyImported_other">已导入 %1$d 个代理</string>
     <string name="XgProxyImportFromClipboard">从剪贴板导入</string>
     <string name="XgProxyImportNothing">剪贴板中没有新的代理链接</string>
-    <string name="XgProxyFallback">直连回退</string>
-    <string name="XgProxyFallbackBack">%1$s 已恢复 — 连接已切回</string>
-    <string name="XgProxyFallbackDead">%1$s 无响应 — 改为直连</string>
-    <string name="XgProxyFallbackInfo">当代理、隧道或 V2Ray 失去响应时改为直连而不是一直卡住，线路恢复响应后自动切回</string>
     <string name="XgProxyLinkAlert">自定义代理链接面板</string>
     <string name="XgProxyLinkAlertInfo">打开代理链接时显示复制、保存和连接按钮，并立即 Ping 该代理，不再显示默认警告</string>
     <string name="XgProxyLinksHeader">代理链接</string>

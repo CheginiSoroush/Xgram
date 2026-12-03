@@ -1267,9 +1267,6 @@ object Schemas {
                 XgConfig.PROXY_AGGRESSIVE_ROTATION, R.string.XgProxyAggressiveRotation, R.string.XgProxyAggressiveRotationInfo,
                 onChange = { _, _ -> ProxyRotationHelper.onToggle() },
             )
-            toggle(
-                XgConfig.PROXY_AUTO_FALLBACK, R.string.XgProxyFallback, R.string.XgProxyFallbackInfo,
-            )
         }
         section(R.string.XgProxyTunnelHeader) {
             toggle(

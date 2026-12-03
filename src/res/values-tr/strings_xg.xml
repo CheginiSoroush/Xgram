@@ -1962,10 +1962,6 @@
     <string name="XgProxyImported_other">%1$d proxy içe aktarıldı</string>
     <string name="XgProxyImportFromClipboard">Panodan içe aktar</string>
     <string name="XgProxyImportNothing">Panoda yeni proxy bağlantısı bulunamadı</string>
-    <string name="XgProxyFallback">Doğrudan bağlantı yedeği</string>
-    <string name="XgProxyFallbackBack">%1$s geri geldi — bağlantı geri getirildi</string>
-    <string name="XgProxyFallbackDead">%1$s yanıt vermedi — doğrudan bağlanıyor</string>
-    <string name="XgProxyFallbackInfo">Vekil, tünel veya V2Ray yanıt vermeyi kestiğinde takılmak yerine doğrudan bağlanır ve yol yeniden yanıt verince geri döner</string>
     <string name="XgProxyLinkAlert">Özel proxy bağlantı penceresi</string>
     <string name="XgProxyLinkAlertInfo">Bir proxy bağlantısı açıldığında kopyala, kaydet ve bağlan düğmelerini gösterir ve standart uyarı olmadan proxy\'ye hemen ping atar</string>
     <string name="XgProxyLinksHeader">Proxy bağlantıları</string>
