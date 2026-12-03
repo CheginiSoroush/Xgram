@@ -75,7 +75,7 @@ export function fitCaption(info: PostInfo, notes: string[], limit = 1000): Rich 
     const cut = captionFor(info, [...notes.slice(0, n), '...', ...notes.slice(-n)])
     if (cut.text.length <= limit) return cut
   }
-  return captionFor(info, [`Update ${info.base}`])
+  return captionFor(info, [`به‌روزرسانی ${info.base}`])
 }
 
 export interface MainPost {
