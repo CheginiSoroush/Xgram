@@ -199,7 +199,7 @@ object ProxyFallbackHelper {
         editor.commit()
         SharedConfig.currentProxy = info
         info.available = true
-        info.ping = ping.toInt()
+        info.ping = ping
         info.availableCheckTime = SystemClock.elapsedRealtime()
         ConnectionsManager.setProxySettings(true, info.settings)
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged)
