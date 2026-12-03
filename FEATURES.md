@@ -88,7 +88,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **ios profile** — header colored from the avatar when no profile color is set (auto, vivid, dark, muted palettes), tinted page and cards, round action buttons with labels underneath, equalizer in the music pill and an avatar pulse to the beat, gifts in draggable floating bubbles - *inspired by iOS Profile V2 (@nufxa)*
 - **ios message menu gestures** — open the ios-style message menu on long press, with selection moved to a Select item, and slide your finger to an action - *inspired by iOS Message Menu (@nufxa)*
 - **themes & chrome** — standalone amoled, material 3 colors for monet themes, liquid-glass refraction, tint and blur strength, avatar corner radius, action button colors, chat input text size, optional font scaling for messages
-- **signature default themes** — new installs start on the xgram day and night pair: fixed violet palettes with pure black amoled night and rich purple chat bubbles that ignore the device wallpaper, both also in the theme picker
+- **signature default themes** — new installs start on the xgram day and night pair: fixed navy palettes matching the entinygram reference look (cards 1D2733, gaps 151E28, accent 229AF0), blue chat bubbles that ignore the device wallpaper, both also in the theme picker
 - **chat blur on slower phones** — allow the blurred chat header and panels Telegram keeps off on slow devices
 - adjustable backdrop blur behind message menus - *inspired by NagramXF*
 - **glass glare** — disabled, default or solid outline
