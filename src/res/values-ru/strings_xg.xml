@@ -743,8 +743,6 @@
     <string name="XgDonateRowInfo">Купить разработчику кофе</string>
     <string name="XgDonateSheetInfo">Нажмите, чтобы открыть. Совершенно необязательно.</string>
     <string name="XgDonateSheetTitle">Поддержать Xgram</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">Каждая чашка кофе приближает новые обновления</string>
     <string name="XgDonateBotTitle">Бот поддержки</string>
     <string name="XgDonateBotInfo">Вопросы, отзывы и помощь — прямо в боте</string>
     <string name="XgDonateThanks">Спасибо, что ты здесь ❤️</string>

@@ -756,8 +756,6 @@ Sistema: %6$s
     <string name="XgDonateRowInfo">Offri un caffè allo sviluppatore</string>
     <string name="XgDonateSheetInfo">Tocca per aprire. Completamente facoltativo.</string>
     <string name="XgDonateSheetTitle">Sostieni Xgram</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">Ogni caffè avvicina i prossimi aggiornamenti</string>
     <string name="XgDonateBotTitle">Bot di supporto</string>
     <string name="XgDonateBotInfo">Domande, feedback e assistenza — direttamente nel bot</string>
     <string name="XgDonateThanks">Grazie per essere qui ❤️</string>

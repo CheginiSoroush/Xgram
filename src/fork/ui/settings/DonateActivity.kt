@@ -8,8 +8,8 @@ import org.telegram.messenger.browser.Browser
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 
-// xgram: all support flows lead to the Xgram developer's own pages — the upstream Boosty,
-// Patreon, monobank and wallet addresses belonged to the original project and were removed.
+// xgram: all support flows lead to the Xgram support bot — coffees are paid with Telegram
+// Stars inside the bot, so no external donation page is needed.
 class DonateActivity : SettingsPageActivity() {
 
     private class Row(val icon: Int, val titleRes: Int, val infoRes: Int, val url: String) {
@@ -17,7 +17,6 @@ class DonateActivity : SettingsPageActivity() {
     }
 
     private val rows = listOf(
-        Row(R.drawable.xgram_coffee, R.string.XgDonateBmcTitle, R.string.XgDonateBmcInfo, BUY_ME_A_COFFEE),
         Row(R.drawable.xgram_bot, R.string.XgDonateBotTitle, R.string.XgDonateBotInfo, SUPPORT_BOT),
     )
 
@@ -37,8 +36,6 @@ class DonateActivity : SettingsPageActivity() {
     private fun str(res: Int) = LocaleController.getString(res)
 
     companion object {
-        /** Point BUY_ME_A_COFFEE at the live page once it exists. */
-        const val BUY_ME_A_COFFEE = "https://www.buymeacoffee.com/xgram"
         const val SUPPORT_BOT = "https://t.me/xgramci_bot"
     }
 }

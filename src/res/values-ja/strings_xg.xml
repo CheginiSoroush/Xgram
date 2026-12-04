@@ -743,8 +743,6 @@
     <string name="XgDonateRowInfo">開発者にコーヒーを奢る</string>
     <string name="XgDonateSheetInfo">タップして開く。完全に任意です。</string>
     <string name="XgDonateSheetTitle">Xgram を支援</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">一杯のコーヒーが次のアップデートを育てます</string>
     <string name="XgDonateBotTitle">サポートボット</string>
     <string name="XgDonateBotInfo">質問・フィードバック・サポートはボットでどうぞ</string>
     <string name="XgDonateThanks">来てくれてありがとう ❤️</string>

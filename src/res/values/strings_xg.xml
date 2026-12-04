@@ -747,8 +747,6 @@
     <string name="XgDonateRowInfo">Buy the developer a coffee</string>
     <string name="XgDonateSheetInfo">Tap to open. Completely optional.</string>
     <string name="XgDonateSheetTitle">Support Xgram</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">Every coffee keeps the updates coming</string>
     <string name="XgDonateBotTitle">Support bot</string>
     <string name="XgDonateBotInfo">Questions, feedback and help — right in the bot</string>
     <string name="XgDonateThanks">Thank you for being here ❤️</string>

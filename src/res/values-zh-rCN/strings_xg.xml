@@ -743,8 +743,6 @@
     <string name="XgDonateRowInfo">请开发者喝杯咖啡</string>
     <string name="XgDonateSheetInfo">点按打开。完全自愿。</string>
     <string name="XgDonateSheetTitle">支持 Xgram</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">每一杯咖啡都让更新来得更快</string>
     <string name="XgDonateBotTitle">支持机器人</string>
     <string name="XgDonateBotInfo">问题、反馈和帮助——直接在机器人里</string>
     <string name="XgDonateThanks">感谢你在这里 ❤️</string>

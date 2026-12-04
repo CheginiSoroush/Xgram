@@ -745,8 +745,6 @@
     <string name="XgDonateRowInfo">قدّم فنجان قهوة للمطوّر</string>
     <string name="XgDonateSheetInfo">انقر للفتح. الأمر اختياري تماماً.</string>
     <string name="XgDonateSheetTitle">دعم Xgram</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">كل فنجان قهوة يجعل التحديثات أسرع</string>
     <string name="XgDonateBotTitle">بوت الدعم</string>
     <string name="XgDonateBotInfo">الأسئلة والملاحظات والمساعدة — مباشرة في البوت</string>
     <string name="XgDonateThanks">شكراً لوجودك هنا ❤️</string>

@@ -744,8 +744,6 @@
     <string name="XgDonateRowInfo">Geliştiriciye bir kahve ısmarlayın</string>
     <string name="XgDonateSheetInfo">Açmak için dokunun. Tamamen isteğe bağlı.</string>
     <string name="XgDonateSheetTitle">Xgram\'a destek ol</string>
-    <string name="XgDonateBmcTitle">Buy Me a Coffee</string>
-    <string name="XgDonateBmcInfo">Her kahve, güncellemeleri daha hızlı getirir</string>
     <string name="XgDonateBotTitle">Destek botu</string>
     <string name="XgDonateBotInfo">Sorular, geri bildirim ve yardım — doğrudan botta</string>
     <string name="XgDonateThanks">Burada olduğun için teşekkürler ❤️</string>
