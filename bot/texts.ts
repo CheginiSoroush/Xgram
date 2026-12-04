@@ -3,11 +3,15 @@ import { kb } from './api'
 export const CHANNEL = process.env.CHANNEL_ID || '@Xgram_hub'
 export const CHANNEL_LINK = `https://t.me/${CHANNEL.replace('@', '')}`
 export const REPO_PAGE = 'https://github.com/CheginiSoroush/Xgram'
+export const BOT_HANDLE = (process.env.BOT_HANDLE || 'xgramci_bot').replace('@', '')
+export const BOT_LINK = `https://t.me/${BOT_HANDLE}`
+/** Where supporters land — point BUYMEACOFFEE_URL at the real page when it exists. */
+export const SUPPORT_LINK = process.env.BUYMEACOFFEE_URL || 'https://www.buymeacoffee.com/xgram'
 
 const CHAT_ROW = [{ text: '⬇️ Download', callback_data: 'menu:download' }, { text: '✨ Features', callback_data: 'menu:features' }]
 const CHAT_ROW2 = [{ text: '🆕 Updates', callback_data: 'menu:updates' }, { text: '❓ FAQ', callback_data: 'menu:faq' }]
 const CHAT_ROW3 = [{ text: '📣 Channel', url: CHANNEL_LINK }, { text: 'ℹ️ About', callback_data: 'menu:about' }]
-const CHAT_ROW4 = [{ text: '🧭 Help', callback_data: 'menu:help' }]
+const CHAT_ROW4 = [{ text: '☕ Support', url: SUPPORT_LINK }, { text: '🧭 Help', callback_data: 'menu:help' }]
 
 export const menuKb = kb([CHAT_ROW, CHAT_ROW2, CHAT_ROW3, CHAT_ROW4])
 export const gateKb = kb([[{ text: `📣 Join ${CHANNEL}`, url: CHANNEL_LINK }], [{ text: '✅ I joined', callback_data: 'gate:check' }]])
@@ -51,6 +55,7 @@ export const HELP = `🧭 Xgram bot — help
  • /updates — latest release notes
  • /faq — frequently asked questions
  • /channel — open the Xgram channel
+ • /support — buy the developer a coffee
  • /feedback &lt;text&gt; — message the team
  • /about — about the app
 
@@ -131,6 +136,16 @@ Xgram is an open-source, independent Telegram client for Android.
  • Feature list: FEATURES.md in the repo
 
 No ads, no premium nags, no telemetry. Your chats stay between you and Telegram.`
+
+export const SUPPORT = `☕ Support Xgram
+
+Xgram is built and maintained by one developer — no ads, no trackers, no paid features. If the app makes your day easier, a coffee is the nicest way to say thanks.
+
+Every contribution goes straight into keeping Xgram alive: new features, faster fixes and regular updates.
+
+Tap ☕ Buy Me a Coffee below — it takes a minute and means a lot.`
+
+export const SUPPORT_THANKS = `❤️ If you supported Xgram — thank you. You keep this project alive.`
 
 export const FEEDBACK_OK = '✅ Your message reached the team. Thanks!'
 

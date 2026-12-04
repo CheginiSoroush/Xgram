@@ -55,8 +55,8 @@ index 0000000..0000000 100644
 +        themeInfo.sortIndex = 9;
 +        themes.add(themeInfo);
 +        themesDict.put("Xgram Night", themeInfo);
-+        currentDayTheme = defaultTheme = themesDict.get("Xgram Day");
-+        currentNightTheme = themesDict.get("Xgram Night");
++        currentDayTheme = defaultTheme = themesDict.get("Xgram Violet Day");
++        currentNightTheme = themesDict.get("Xgram Violet Night");
 +
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Violet Day";
@@ -161,22 +161,29 @@ index 0000000..0000000 100644
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
              themeInfo = new ThemeInfo();
              themeInfo.name = "Monet Light";
-@@ -4457,7 +4579,17 @@ public class Theme {
+@@ -4457,7 +4579,24 @@ public class Theme {
              throw new RuntimeException(e);
          }
          if (applyingTheme == null) {
 -            applyingTheme = defaultTheme;
 +            int uiMode = ApplicationLoader.applicationContext.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-+            ThemeInfo xgDefault = themesDict.get(uiMode == Configuration.UI_MODE_NIGHT_YES ? "Xgram Night" : "Xgram Day");
++            ThemeInfo xgDefault = themesDict.get(uiMode == Configuration.UI_MODE_NIGHT_YES ? "Xgram Violet Night" : "Xgram Violet Day");
 +            applyingTheme = xgDefault != null ? xgDefault : defaultTheme;
          } else {
              currentDayTheme = applyingTheme;
 +            final android.content.SharedPreferences xgPalettePrefs = ApplicationLoader.applicationContext.getSharedPreferences("xgram_palette", Context.MODE_PRIVATE);
-+            if (xgPalettePrefs.getInt("palette_version", 0) < 3 && applyingTheme.name != null && applyingTheme.name.startsWith("Xgram ")) {
-+                ThemeInfo xgUpdated = themesDict.get(applyingTheme.name);
++            int xgPaletteVersion = xgPalettePrefs.getInt("palette_version", 0);
++            if (xgPaletteVersion < 4 && applyingTheme.name != null && applyingTheme.name.startsWith("Xgram ")) {
++                String xgName = applyingTheme.name;
++                // xgram: violet is the signature default now — users still on the old blue default move with it
++                if ("Xgram Day".equals(xgName)) xgName = "Xgram Violet Day";
++                else if ("Xgram Night".equals(xgName)) xgName = "Xgram Violet Night";
++                ThemeInfo xgUpdated = themesDict.get(xgName);
 +                if (xgUpdated != null && xgUpdated.assetName != null) {
 +                    applyingTheme = xgUpdated;
 +                }
-+                xgPalettePrefs.edit().putInt("palette_version", 3).apply();
++            }
++            if (xgPaletteVersion < 4) {
++                xgPalettePrefs.edit().putInt("palette_version", 4).apply();
 +            }
          }

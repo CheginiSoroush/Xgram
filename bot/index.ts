@@ -1,8 +1,8 @@
 import { tg, sendMessage, answerCallback, kb, esc, TgError, sleep } from './api'
 import { touchUser, getUser, setJoined, markBlocked, markReminded, allUsers, pendingUsers, stats, getMeta, setMeta } from './db'
 import {
-  WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT,
-  FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
+  WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT, SUPPORT,
+  FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, menuKb, gateKb, CHANNEL, CHANNEL_LINK, SUPPORT_LINK,
 } from './texts'
 import { checkReleases, fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
 
@@ -230,6 +230,9 @@ async function handleCommand(m: any, cmd: string, args: string) {
     case '/channel':
       await sendMessage(chatId, `📣 Xgram channel\n\n${CHANNEL_LINK}`, kb([[{ text: '📣 Open channel', url: CHANNEL_LINK }]]))
       return
+    case '/support':
+      await sendMessage(chatId, SUPPORT, kb([[{ text: '☕ Buy Me a Coffee', url: SUPPORT_LINK }]]))
+      return
     case '/feedback':
       if (!args.trim()) {
         await sendMessage(chatId, 'Usage: /feedback your message — or just send the text without a slash.')
@@ -359,6 +362,7 @@ async function setCommands() {
     { command: 'updates', description: 'Latest release notes' },
     { command: 'faq', description: 'Frequently asked questions' },
     { command: 'channel', description: 'Open the channel' },
+    { command: 'support', description: 'Support the project' },
     { command: 'about', description: 'About the app' },
     { command: 'feedback', description: 'Message the team' },
   ]

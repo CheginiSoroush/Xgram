@@ -1,6 +1,6 @@
 import { sendDocumentFile, sendMessage, tg, esc, TgError, sleep } from './api'
 import { setMeta, getMeta } from './db'
-import { CHANNEL, CHANNEL_LINK, REPO_PAGE } from './texts'
+import { CHANNEL, CHANNEL_LINK, REPO_PAGE, BOT_HANDLE } from './texts'
 import { rmSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 
@@ -119,7 +119,7 @@ export function buildReleaseText(rel: Release, apkAttached: boolean) {
   } else {
     lines.push(`Grab the APK files from the <a href="${rel.url || REPO_PAGE + '/releases'}">release page</a>.`)
   }
-  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')}`)
+  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')} • 🤖 <a href="https://t.me/${BOT_HANDLE}">@${BOT_HANDLE}</a>`)
   return lines.join('\n')
 }
 
@@ -138,7 +138,7 @@ export async function uploadApks(rel: Release, log: (m: string) => void) {
   await Bun.write(`${tmpDir}/.keep`, '')
   for (const asset of rel.assets) {
     const dest = `${tmpDir}/${asset.name}`
-    const caption = `📦 <b>Xgram ${esc(rel.tag)}</b>\n🤖 ${esc(variantOf(asset.name))}\n@${CHANNEL.replace('@', '')}`
+    const caption = `📦 <b>Xgram ${esc(rel.tag)}</b>\n🤖 ${esc(variantOf(asset.name))}\n@${CHANNEL.replace('@', '')} • Support: @${BOT_HANDLE}`
     try {
       log(`downloading ${asset.name}…`)
       const buf = await downloadAsset(asset, dest)

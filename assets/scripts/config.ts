@@ -128,6 +128,8 @@ export const forkSyncFiles: ForkSyncFile[] = [
   res('drawable/*.xml', 'drawable'),
   // assets
   { source: 'src/res/assets/icon_packs', target: 'TMessagesProj/src/main/assets/icon_packs', directory: true },
+  // bundled fancy fonts the picker imports on first launch (see FontLibrary.ensureBundledFonts)
+  { source: 'src/res/assets/fonts_xg', target: 'TMessagesProj/src/main/assets/fonts_xg', directory: true },
   { source: 'src/res/assets/*', target: 'TMessagesProj/src/main/assets' },
   res('raw/*', 'raw'),
   // launcher icons, produced by `bun run generate-icons`

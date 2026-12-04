@@ -264,6 +264,7 @@ object XgHooks {
         com.xgram.helpers.LogsHelper.trimIfNeeded()
         ProxyVpnHelper.reconcile()
         DrawerHelper.refreshUpdateState()
+        com.xgram.helpers.ChannelReminderHelper.maybeShow(launchActivity)
         com.xgram.helpers.security.GhostHelper.syncPresence(org.telegram.messenger.UserConfig.selectedAccount)
         // #if PLUGINS
         PluginManager.onAppInteractive()

@@ -25,3 +25,7 @@ worktree/
 
 # local credential copies
 .sync/
+bot/data/
+bot/tmp/
+bot/bot.log
+bot/.env

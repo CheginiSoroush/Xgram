@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { InputMedia, MemoryStorage, TelegramClient, type InputRichMessageMedia, type RichMediaUploadCache } from '@mtcute/node'
 import { flat, type Sections, type Track } from './lib'
-import { fitCaption, mainPost, noteLines, richApks, richCiPost, richMainPost, richSections, type PostInfo } from './post'
+import { fitCaption, bilingualNoteLines, mainPost, richApks, richBilingualSections, richCiPost, richMainPost, type PostInfo } from './post'
 
 interface ApkFile { file: string }
 interface BuildInfo {
@@ -81,8 +81,8 @@ async function publishRich(post: PostInfo, files: string[]) {
   const uploadCache: RichMediaUploadCache = new Map()
   const written = info.track !== 'beta' && flat(notes.fa).length > 0
   const sections = written
-    ? richSections(notes.fa, 'fa', false)
-    : [{ title: 'چه چیزهایی تازه', lines: notes.commits.length ? notes.commits : [`به‌روزرسانی ${info.base}`] }]
+    ? richBilingualSections(notes, false)
+    : [{ title: 'چه چیزهایی تازه / What’s new', lines: notes.commits.length ? notes.commits : [`به‌روزرسانی ${info.base} / Update ${info.base}`] }]
   await tg.sendRichMessage(channelCI, { content: { type: 'markdown', content: richCiPost(post, sections, apks), attachments }, uploadCache })
 
   if (ciOnly || info.track === 'beta') {
@@ -109,11 +109,11 @@ try {
   if (richMode) {
     await publishRich(post, files)
   } else {
-    // beta shows the commit list, release the written notes
+    // beta shows the commit list, release the written notes (both languages)
     const ciNotes = info.track === 'beta' || !flat(notes.fa).length
       ? notes.commits.map(c => `– ${c}`)
-      : noteLines(notes.fa, 'fa', false)
-    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`به‌روزرسانی ${info.base}`])
+      : bilingualNoteLines(notes, false)
+    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`به‌روزرسانی ${info.base} / Update ${info.base}`])
 
     let firstId: number
     if (files.length === 1) {

@@ -33,6 +33,10 @@ object FontLibrary {
     private const val MANIFEST = "pack.json"
     private const val STAGING = ".staging"
 
+    // xgram: assets folder with the fonts bundled into the APK; imported once into the library on first launch
+    private const val BUNDLED_ASSETS_DIR = "fonts_xg"
+    private const val BUNDLED_MARKER = ".bundled_v1"
+
     private const val COPY_BUFFER = 256 * 1024
 
     data class Face(
@@ -271,6 +275,52 @@ object FontLibrary {
         rootDir = File(context.filesDir, DIR).apply { mkdirs() }
         migrateLegacy()
         load()
+        ensureBundledFonts(context)
+    }
+
+    // xgram: one-time import of the fancy fonts shipped in assets/fonts_xg so the picker is stocked
+    // out of the box; the marker file keeps a user-deleted family from sneaking back on every launch
+    private fun ensureBundledFonts(context: Context) {
+        val dir = rootDir ?: return
+        val marker = File(dir, BUNDLED_MARKER)
+        if (marker.isFile) return
+        importQueue.postRunnable {
+            if (marker.isFile) return@postRunnable
+            try {
+                val names = context.assets.list(BUNDLED_ASSETS_DIR)
+                    ?.filter { it.endsWith(".ttf", true) || it.endsWith(".otf", true) || it.endsWith(".ttc", true) }
+                    ?: emptyList()
+                if (names.isEmpty()) {
+                    marker.writeText("no assets")
+                    return@postRunnable
+                }
+                val tmpDir = File(context.cacheDir, "xg_font_bundle").apply { deleteRecursively(); mkdirs() }
+                val sources = names.mapNotNull { name ->
+                    val out = File(tmpDir, name)
+                    try {
+                        context.assets.open("$BUNDLED_ASSETS_DIR/$name").use { input ->
+                            FileOutputStream(out).use { output -> input.copyTo(output, COPY_BUFFER) }
+                        }
+                        out
+                    } catch (e: Throwable) {
+                        FileLog.e("$TAG: ensureBundledFonts: failed to copy $name", e)
+                        null
+                    }
+                }
+                if (sources.isNotEmpty()) {
+                    val result = importFromFiles(sources)
+                    FileLog.d("$TAG: ensureBundledFonts: bundled=${sources.size} added=${result.addedFaces} rejected=${result.rejectedBySystem}")
+                    if (result.addedFaces > 0) {
+                        AndroidUtilities.runOnUIThread { invalidateEditorRoster() }
+                    }
+                }
+                marker.writeText("imported ${sources.size}")
+            } catch (e: Throwable) {
+                FileLog.e("$TAG: ensureBundledFonts: failed", e)
+            } finally {
+                File(context.cacheDir, "xg_font_bundle").deleteRecursively()
+            }
+        }
     }
 
     private fun load() {

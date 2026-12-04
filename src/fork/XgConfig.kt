@@ -2174,6 +2174,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val UPDATE_PENDING_LABEL = StringItem("update_pending_label", "", exportable = false)
 
     @JvmField
+    val DISABLE_CHANNEL_POPUP = BoolItem("disable_channel_popup", false, exportable = false)
+
+    @JvmField
     val LAST_EXIT_REASON_MS = LongItem("last_exit_reason_ms", 0L, exportable = false)
 
     @JvmField
