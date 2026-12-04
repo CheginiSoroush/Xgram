@@ -1990,6 +1990,7 @@
     <string name="XgProxySubscriptionsHeader">Subscription lists</string>
     <string name="XgProxySubscriptionsInfo">Fetches free MTProto proxies and V2Ray configs from public GitHub lists every 4 hours, tests them and sorts them fastest first</string>
     <string name="XgProxySubTapInfo">Tap a row to connect through it. The fastest servers are at the top</string>
+    <string name="XgProxySubLastFail">last update attempt came up empty — check your connection and try again</string>
     <string name="XgProxySubUpdating">Updating…</string>
     <string name="XgProxySubV2Section">V2Ray configs</string>
     <string name="XgProxyTunnelHeader">Tunnel</string>

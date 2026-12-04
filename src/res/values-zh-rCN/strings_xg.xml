@@ -1984,6 +1984,7 @@
     <string name="XgProxySubscriptionsHeader">订阅列表</string>
     <string name="XgProxySubscriptionsInfo">每 4 小时从 GitHub 公开列表获取免费的 MTProto 代理和 V2Ray 配置，自动测速并按速度排序</string>
     <string name="XgProxySubTapInfo">点击一行即可通过它连接；最快的排在最上面</string>
+    <string name="XgProxySubLastFail">上次更新没有结果 — 请检查网络连接后重试</string>
     <string name="XgProxySubUpdating">更新中…</string>
     <string name="XgProxySubV2Section">V2Ray 配置</string>
     <string name="XgProxyTunnelHeader">隧道</string>

@@ -1992,6 +1992,7 @@
     <string name="XgProxySubscriptionsHeader">Списки подписок</string>
     <string name="XgProxySubscriptionsInfo">Каждые 4 часа получает бесплатные MTProto-прокси и конфиги V2Ray из публичных списков GitHub, проверяет их и сортирует по скорости</string>
     <string name="XgProxySubTapInfo">Коснитесь строки, чтобы подключиться через неё; самые быстрые — вверху списка</string>
+    <string name="XgProxySubLastFail">последняя попытка обновления ничего не дала — проверьте соединение и попробуйте снова</string>
     <string name="XgProxySubUpdating">Обновление…</string>
     <string name="XgProxySubV2Section">Конфиги V2Ray</string>
     <string name="XgProxyTunnelHeader">Туннель</string>

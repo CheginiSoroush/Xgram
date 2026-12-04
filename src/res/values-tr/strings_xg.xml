@@ -1987,6 +1987,7 @@
     <string name="XgProxySubscriptionsHeader">Abonelik listeleri</string>
     <string name="XgProxySubscriptionsInfo">Her 4 saatte bir GitHub\'daki genel listelerden ücretsiz MTProto proxylerini ve V2Ray yapılandırmalarını alır, test eder ve hıza göre sıralar</string>
     <string name="XgProxySubTapInfo">Bağlanmak için bir satıra dokunun; en hızlılar en üstte</string>
+    <string name="XgProxySubLastFail">son güncelleme denemesi sonuç vermedi — bağlantınızı kontrol edip tekrar deneyin</string>
     <string name="XgProxySubUpdating">Güncelleniyor…</string>
     <string name="XgProxySubV2Section">V2Ray yapılandırmaları</string>
     <string name="XgProxyTunnelHeader">Tünel</string>

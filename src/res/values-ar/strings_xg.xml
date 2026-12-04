@@ -1998,6 +1998,7 @@
     <string name="XgProxySubscriptionsHeader">قوائم الاشتراك</string>
     <string name="XgProxySubscriptionsInfo">كل ٤ ساعات يجلب وكلاء MTProto المجانيين وإعدادات V2Ray من قوائم GitHub العامة، ويختبرها ويرتبها حسب السرعة</string>
     <string name="XgProxySubTapInfo">انقر صفاً للاتصال من خلاله؛ الأسرع في الأعلى</string>
+    <string name="XgProxySubLastFail">جاءت محاولة التحديث الأخيرة فارغة — تحقق من اتصالك بالإنترنت وحاول مرة أخرى</string>
     <string name="XgProxySubUpdating">جارٍ التحديث…</string>
     <string name="XgProxySubV2Section">إعدادات V2Ray</string>
     <string name="XgProxyTunnelHeader">النفق</string>

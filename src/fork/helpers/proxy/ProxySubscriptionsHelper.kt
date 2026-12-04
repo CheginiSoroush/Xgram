@@ -37,7 +37,7 @@ object ProxySubscriptionsHelper {
     private const val FIRST_DELAY_MS = 45_000L
     private const val FETCH_MS = 10_000
     private const val FETCH_THREADS = 6
-    private const val FETCH_BUDGET_MS = 30_000L
+    private const val FETCH_BUDGET_MS = 45_000L
     private const val CYCLE_MS = 110_000L
     private const val MAX_FEED_BYTES = 3_000_000
     private const val MAX_LINK = 8192
@@ -60,39 +60,24 @@ object ProxySubscriptionsHelper {
     private const val V2_FILL_MAX = 20
     private const val V2_KEEP = 40
 
-    private class Feed(val primary: String, val mirror: String? = null)
+    private class Feed(val primary: String, val mirrors: List<String> = emptyList())
 
-    // raw.githubusercontent.com is filtered in some regions (notably Iran),
-    // so every feed carries a jsdelivr CDN mirror that serves the same file.
+    // raw.githubusercontent.com and the main jsdelivr domain are filtered in some regions
+    // (notably Iran), so every feed carries fallbacks on the other official jsdelivr CDNs
+    // (fastly, gcore) that serve the same file.
+    private fun feed(repo: String, branch: String, path: String): Feed = Feed(
+        "https://raw.githubusercontent.com/$repo/$branch/$path",
+        listOf("cdn", "fastly", "gcore").map { cdn -> "https://$cdn.jsdelivr.net/gh/$repo@$branch/$path" },
+    )
+
     private val FEEDS = listOf(
-        Feed(
-            "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
-            "https://cdn.jsdelivr.net/gh/tgmtproxy/telegram-mtproto-proxy-list@main/proxies.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
-            "https://cdn.jsdelivr.net/gh/SoliSpirit/mtproto@master/all_proxies.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
-            "https://cdn.jsdelivr.net/gh/ALIILAPRO/MTProtoProxy@main/mtproto.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
-            "https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
-            "https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/v2ray/all_sub.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/pashadolf/Eternal-Sub/main/gemini-sub.txt",
-            "https://cdn.jsdelivr.net/gh/pashadolf/Eternal-Sub@main/gemini-sub.txt",
-        ),
-        Feed(
-            "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/main/sub.txt",
-            "https://cdn.jsdelivr.net/gh/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub@main/sub.txt",
-        ),
+        feed("tgmtproxy/telegram-mtproto-proxy-list", "main", "proxies.txt"),
+        feed("SoliSpirit/mtproto", "master", "all_proxies.txt"),
+        feed("ALIILAPRO/MTProtoProxy", "main", "mtproto.txt"),
+        feed("mahdibland/V2RayAggregator", "master", "sub/sub_merge.txt"),
+        feed("MatinGhanbari/v2ray-configs", "main", "subscriptions/v2ray/all_sub.txt"),
+        feed("pashadolf/Eternal-Sub", "main", "gemini-sub.txt"),
+        feed("V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub", "main", "sub.txt"),
     )
 
     private val V2_SCHEMES = arrayOf("vmess://", "vless://", "trojan://", "ss://")
@@ -188,6 +173,26 @@ object ProxySubscriptionsHelper {
         XgConfig.PROXY_SUB_DATA.value = JSONObject().put("t", System.currentTimeMillis()).put("i", array).toString()
     }
 
+    /** Flags the last attempt as fruitless while keeping whatever was listed before. */
+    private fun markFailed() {
+        try {
+            val data = JSONObject(XgConfig.PROXY_SUB_DATA.value)
+            val array = data.optJSONArray("i") ?: return
+            XgConfig.PROXY_SUB_DATA.value = JSONObject()
+                .put("t", data.optLong("t"))
+                .put("f", 1)
+                .put("i", array)
+                .toString()
+        } catch (_: Throwable) {
+        }
+    }
+
+    fun lastFailed(): Boolean = try {
+        JSONObject(XgConfig.PROXY_SUB_DATA.value).optInt("f") == 1
+    } catch (_: Throwable) {
+        false
+    }
+
     private fun cycle(manual: Boolean) {
         if (running) return
         running = true
@@ -199,7 +204,7 @@ object ProxySubscriptionsHelper {
                 collect(text, mt, v2)
             }
             val list = rankMt(mt.values, deadline) + rankV2(v2.values, deadline)
-            if (list.isNotEmpty()) store(list)
+            if (list.isNotEmpty()) store(list) else markFailed()
         } catch (t: Throwable) {
             FileLog.e(t)
         } finally {
@@ -226,7 +231,10 @@ object ProxySubscriptionsHelper {
 
     private fun fetch(feed: Feed): String? {
         fetchOne(feed.primary)?.let { return it }
-        return feed.mirror?.let { fetchOne(it) }
+        for (mirror in feed.mirrors) {
+            fetchOne(mirror)?.let { return it }
+        }
+        return null
     }
 
     private fun fetchOne(url: String): String? = try {
@@ -488,10 +496,10 @@ object ProxySubscriptionsHelper {
         }
         disableOtherTunnels(keepV2Ray = true)
         V2RayHelper.setActive(id)
-        if (!XgConfig.V2RAY_ENABLED.value) {
-            XgConfig.V2RAY_ENABLED.value = true
-            V2RayHelper.setEnabled(true)
-        }
+        // Always: the toggle-on path starts the server when it is down and reapplies the
+        // connection routing, so a second connect never leaves a stale or dead tunnel.
+        XgConfig.V2RAY_ENABLED.value = true
+        V2RayHelper.setEnabled(true)
         return true
     }
 }

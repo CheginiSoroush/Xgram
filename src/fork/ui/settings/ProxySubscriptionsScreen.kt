@@ -126,6 +126,7 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
 
     private fun statusLine(): String? {
         if (ProxySubscriptionsHelper.isBusy()) return LocaleController.getString(R.string.XgProxySubUpdating)
+        if (ProxySubscriptionsHelper.lastFailed()) return LocaleController.getString(R.string.XgProxySubLastFail)
         val last = ProxySubscriptionsHelper.lastUpdate()
         if (last <= 0L) return null
         val time = SimpleDateFormat("d MMM, HH:mm", Locale.getDefault()).format(Date(last))

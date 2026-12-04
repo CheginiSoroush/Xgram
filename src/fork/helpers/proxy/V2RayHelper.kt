@@ -53,7 +53,7 @@ object V2RayHelper {
         if (socks?.isRunning == true) return
         socks?.stop()
         socks = null
-        val server = V2RayTunnel.SocksServer { active() }
+        val server = V2RayTunnel.SocksServer { candidates() }
         try {
             XgConfig.V2RAY_PORT.value = server.start(XgConfig.V2RAY_PORT.value)
             socks = server
@@ -133,12 +133,23 @@ object V2RayHelper {
         restartIfRunning()
     }
 
+    /** The active server first, then the rest — the tunnel dials down the list when one is down. */
+    private fun candidates(): List<V2RayServer> {
+        val list = servers()
+        val first = active()
+        if (first == null) return list
+        return listOf(first) + list.filter { it.id != first.id }
+    }
+
     @Synchronized
     private fun restartIfRunning() {
-        if (socks?.isRunning != true) return
-        socks?.stop()
-        socks = null
-        start()
+        if (socks?.isRunning == true) {
+            socks?.stop()
+            socks = null
+        }
+        // Also brings the server back up when it is enabled but down (failed bind, stale state),
+        // so an active-server change always ends with a server that matches the toggle.
+        if (XgConfig.V2RAY_ENABLED.value) start()
     }
 
     /** Times a connect through [server]; throws when it doesn't come up. */

@@ -2006,6 +2006,7 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgProxySubscriptionsHeader">Listas de suscripción</string>
     <string name="XgProxySubscriptionsInfo">Cada 4 horas descarga proxies MTProto y configuraciones V2Ray gratuitas de listas públicas de GitHub, las prueba y las ordena por velocidad</string>
     <string name="XgProxySubTapInfo">Toca una fila para conectar a través de ella; los más rápidos van arriba</string>
+    <string name="XgProxySubLastFail">el último intento de actualización no dio resultados — comprueba tu conexión e inténtalo de nuevo</string>
     <string name="XgProxySubUpdating">Actualizando…</string>
     <string name="XgProxySubV2Section">Configuraciones V2Ray</string>
     <string name="XgProxyTunnelHeader">Túnel</string>

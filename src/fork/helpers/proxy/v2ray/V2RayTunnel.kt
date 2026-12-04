@@ -39,6 +39,7 @@ internal object V2RayTunnel {
     private val CRLF = byteArrayOf('\r'.code.toByte(), '\n'.code.toByte())
     private const val CONNECT_MS = 8000
     private const val SETUP_MS = 15_000
+    private const val FAILOVER_SERVERS = 3
     private const val MAX_FRAME = 1 shl 20
     private const val WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
     private const val SS_CHUNK = 0x3FFF
@@ -742,7 +743,7 @@ internal object V2RayTunnel {
      * A SOCKS5 proxy on localhost that carries each connection through the server [provider]
      * names. Telegram's connection manager is pointed at it; nothing outside sees it.
      */
-    class SocksServer(private val provider: () -> V2RayServer?) {
+    class SocksServer(private val provider: () -> List<V2RayServer>) {
         @Volatile private var server: ServerSocket? = null
         @Volatile var isRunning = false
             private set
@@ -806,28 +807,40 @@ internal object V2RayTunnel {
                 val output = client.getOutputStream()
                 handshake(input, output)
                 val target = readTarget(input)
-                val server = provider() ?: throw IOException("no V2Ray server is active")
-                val wire = dial(server)
-                try {
-                    wire.timeout(SETUP_MS)
-                    val early = ByteArray(maxOf(0, input.available())).also { if (it.isNotEmpty()) readFully(input, it, false) }
-                    val opened = open(server, wire, target, early)
-                    tunnel = opened
-                    // Reads wait as long as it takes once the tunnel carries data.
-                    wire.timeout(0)
-                    output.write(SUCCESS)
-                    output.flush()
-                    relay(client, input, output, opened, wire)
-                } catch (failure: Throwable) {
-                    closeQuietly(wire)
-                    try {
-                        output.write(FAILURE)
-                        output.flush()
-                    } catch (_: Throwable) {
+                val candidates = provider().take(FAILOVER_SERVERS)
+                if (candidates.isEmpty()) throw IOException("no V2Ray server is active")
+                // Early bytes are read once; every failover attempt reuses the same payload.
+                val early = ByteArray(maxOf(0, input.available())).also { if (it.isNotEmpty()) readFully(input, it, false) }
+                var failure: Throwable? = null
+                for (server in candidates) {
+                    val wire = try {
+                        dial(server)
+                    } catch (t: Throwable) {
+                        failure = t
+                        continue
                     }
-                    throw failure
+                    try {
+                        wire.timeout(SETUP_MS)
+                        val opened = open(server, wire, target, early)
+                        tunnel = opened
+                        // Reads wait as long as it takes once the tunnel carries data.
+                        wire.timeout(0)
+                        output.write(SUCCESS)
+                        output.flush()
+                        relay(client, input, output, opened, wire)
+                        return
+                    } catch (t: Throwable) {
+                        failure = t
+                        closeQuietly(wire)
+                    }
                 }
+                throw failure ?: IOException("no V2Ray server worked")
             } catch (_: Throwable) {
+                try {
+                    client.getOutputStream().write(FAILURE)
+                    client.getOutputStream().flush()
+                } catch (_: Throwable) {
+                }
                 closeQuietly(client)
                 closeQuietly(tunnel)
             } finally {

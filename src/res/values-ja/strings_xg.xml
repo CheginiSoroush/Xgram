@@ -1984,6 +1984,7 @@
     <string name="XgProxySubscriptionsHeader">購読リスト</string>
     <string name="XgProxySubscriptionsInfo">4時間ごとにGitHubの公開リストから無料のMTProtoプロキシとV2Ray設定を取得し、テストして速度順に並べます</string>
     <string name="XgProxySubTapInfo">行をタップするとその経路で接続します。速いものが上に並びます</string>
+    <string name="XgProxySubLastFail">最後の更新は結果なしでした — 接続を確認してもう一度お試しください</string>
     <string name="XgProxySubUpdating">更新中…</string>
     <string name="XgProxySubV2Section">V2Ray設定</string>
     <string name="XgProxyTunnelHeader">トンネル</string>

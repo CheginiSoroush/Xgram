@@ -2007,6 +2007,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgProxySubscriptionsHeader">Liste di sottoscrizione</string>
     <string name="XgProxySubscriptionsInfo">Ogni 4 ore scarica proxy MTProto e configurazioni V2Ray gratuite da liste pubbliche su GitHub, li verifica e li ordina per velocità</string>
     <string name="XgProxySubTapInfo">Tocca una riga per connetterti attraverso di essa; i più veloci sono in alto</string>
+    <string name="XgProxySubLastFail">l\'ultimo tentativo di aggiornamento non ha dato risultati — controlla la connessione e riprova</string>
     <string name="XgProxySubUpdating">Aggiornamento…</string>
     <string name="XgProxySubV2Section">Configurazioni V2Ray</string>
     <string name="XgProxyTunnelHeader">Tunnel e protezione</string>

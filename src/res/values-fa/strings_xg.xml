@@ -1986,6 +1986,7 @@
     <string name="XgProxySubscriptionsHeader">لیست‌های اشتراکی</string>
     <string name="XgProxySubscriptionsInfo">هر ۴ ساعت پروکسی‌های رایگان MTProto و کانفیگ‌های V2Ray را از فهرست‌های عمومی گیت‌هاب می‌گیرد، تست می‌کند و بر اساس سرعت مرتب می‌کند</string>
     <string name="XgProxySubTapInfo">برای اتصال، یک سرور را لمس کنید؛ سریع‌ترین‌ها بالای فهرست هستند</string>
+    <string name="XgProxySubLastFail">آخرین تلاش به‌روزرسانی بی‌نتیجه بود — اتصال اینترنت را بررسی کنید و دوباره امتحان کنید</string>
     <string name="XgProxySubUpdating">در حال به‌روزرسانی…</string>
     <string name="XgProxySubV2Section">کانفیگ‌های V2Ray</string>
     <string name="XgProxyTunnelHeader">تونل</string>
