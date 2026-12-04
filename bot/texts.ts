@@ -4,146 +4,146 @@ export const CHANNEL = process.env.CHANNEL_ID || '@Xgram_hub'
 export const CHANNEL_LINK = `https://t.me/${CHANNEL.replace('@', '')}`
 export const REPO_PAGE = 'https://github.com/CheginiSoroush/Xgram'
 
-const CHAT_ROW = [{ text: '⬇️ دانلود', callback_data: 'menu:download' }, { text: '✨ امکانات', callback_data: 'menu:features' }]
-const CHAT_ROW2 = [{ text: '🆕 به‌روزرسانی‌ها', callback_data: 'menu:updates' }, { text: '❓ سوالات پرتکرار', callback_data: 'menu:faq' }]
-const CHAT_ROW3 = [{ text: '📣 کانال', url: CHANNEL_LINK }, { text: 'ℹ️ درباره', callback_data: 'menu:about' }]
-const CHAT_ROW4 = [{ text: '🧭 راهنما', callback_data: 'menu:help' }]
+const CHAT_ROW = [{ text: '⬇️ Download', callback_data: 'menu:download' }, { text: '✨ Features', callback_data: 'menu:features' }]
+const CHAT_ROW2 = [{ text: '🆕 Updates', callback_data: 'menu:updates' }, { text: '❓ FAQ', callback_data: 'menu:faq' }]
+const CHAT_ROW3 = [{ text: '📣 Channel', url: CHANNEL_LINK }, { text: 'ℹ️ About', callback_data: 'menu:about' }]
+const CHAT_ROW4 = [{ text: '🧭 Help', callback_data: 'menu:help' }]
 
 export const menuKb = kb([CHAT_ROW, CHAT_ROW2, CHAT_ROW3, CHAT_ROW4])
-export const gateKb = kb([[{ text: `📣 عضویت در ${CHANNEL}`, url: CHANNEL_LINK }], [{ text: '✅ عضو شدم', callback_data: 'gate:check' }]])
+export const gateKb = kb([[{ text: `📣 Join ${CHANNEL}`, url: CHANNEL_LINK }], [{ text: '✅ I joined', callback_data: 'gate:check' }]])
 
-export const WELCOME = `👋 به ربات Xgram خوش آمدید!
+export const WELCOME = `👋 Welcome to the Xgram bot!
 
-Xgram یک کلاینت مستقل و حرفه‌ای تلگرام است — بدون تبلیغ و سر و صدا، بدون پیام‌های پریمیوم، کنترل کامل روی چت‌ها، حریم خصوصی و سرعت.
+Xgram is an independent, professional Telegram client — no ads and noise, no premium nags, full control over your chats, privacy and speed.
 
-<b>این ربات چه کارهایی می‌کند</b>
- • شما را با برنامه و تنظیماتش همراهی می‌کند
- • هر نسخه‌ی جدید را با توضیحات کامل می‌آورد
- • به سوالات پرتکرار جواب می‌دهد
- • بازخورد شما را مستقیم به تیم می‌رساند
+<b>What this bot does</b>
+ • Walks you through the app and its settings
+ • Brings every new release with full release notes
+ • Answers frequently asked questions
+ • Passes your feedback straight to the team
 
-یکی از دکمه‌های زیر را بزنید یا هر وقت خواستید /help بفرستید.`
+Tap one of the buttons below or send /help anytime.`
 
-export const JOINED_FIRST = `✅ ممنون از عضویت!
+export const JOINED_FIRST = `✅ Thanks for joining!
 
-همه‌چیز آماده است. برای دیدن همه‌ی قابلیت‌های ربات /help و برای گرفتن آخرین نسخه /download را بفرستید.`
+Everything is ready. Send /help to see everything the bot can do and /download to grab the latest build.`
 
-export const GATE = `🔒 یک قدم مانده
+export const GATE = `🔒 One step left
 
-این ربات به کانال Xgram متصل است — نسخه‌های جدید، توضیحات کامل به‌روزرسانی‌ها و فایل‌های APK اول از همه آنجا قرار می‌گیرند.
+This bot is connected to the Xgram channel — new releases, full update notes and APK files land there first.
 
-اول در ${CHANNEL} عضو شوید، بعد دکمه‌ی زیر را بزنید تا راه شما را باز کنم.`
+Join ${CHANNEL} first, then hit the button below and I will let you through.`
 
-export const STILL_NOT_JOINED = `هنوز شما را در کانال نمی‌بینم 🤔
+export const STILL_NOT_JOINED = `I still cannot see you in the channel 🤔
 
-اول 📣 عضویت در ${CHANNEL} را بزنید، بعد ✅ عضو شدم را بزنید تا دوباره بررسی کنم.`
+Tap 📣 Join ${CHANNEL} first, then tap ✅ I joined and I will check again.`
 
-export const REMINDER = `👋 سلام!
+export const REMINDER = `👋 Hi there!
 
-شما ربات Xgram را استارت کرده‌اید اما هنوز عضو ${CHANNEL} نشده‌اید. نسخه‌های جدید، توضیحات کامل به‌روزرسانی‌ها و فایل‌های APK اول از همه آنجا قرار می‌گیرند — نسخه‌ی بعدی را از دست ندهید.`
+You started the Xgram bot but have not joined ${CHANNEL} yet. New releases, full update notes and APK files land there first — do not miss the next one.`
 
-export const HELP = `🧭 ربات Xgram — راهنما
+export const HELP = `🧭 Xgram bot — help
 
-<b>دستورها</b>
- • /start — منوی اصلی
- • /features — امکاناتی که Xgram اضافه می‌کند
- • /download — لینک‌های آخرین APK
- • /updates — توضیحات آخرین نسخه
- • /faq — سوالات پرتکرار
- • /channel — باز کردن کانال Xgram
- • /feedback &lt;متن&gt; — ارسال پیام به تیم
- • /about — درباره‌ی برنامه
+<b>Commands</b>
+ • /start — main menu
+ • /features — what Xgram adds to Telegram
+ • /download — latest APK links
+ • /updates — latest release notes
+ • /faq — frequently asked questions
+ • /channel — open the Xgram channel
+ • /feedback &lt;text&gt; — message the team
+ • /about — about the app
 
-<b>نکات سریع برنامه</b>
- • همه‌ی تنظیمات Xgram در تنظیمات → Xgram است
- • روی چت یا پیام لمس طولانی کنید تا اکشن‌های اضافه را ببینید
- • منوی متن پیام ابزارهای ترجمه، پاک‌سازی متن و جهت متن را دارد
- • ورود با توکن ربات، سرورهای تست و پراکسی‌های رایگان روی صفحه‌ی ورود و در تنظیمات → Xgram → پروکسی هستند
+<b>Quick app tips</b>
+ • All Xgram settings live in Settings → Xgram
+ • Long-press any chat or message to see the extra actions
+ • The message text menu has translation, text cleanup and direction tools
+ • Bot-token login, test servers and free proxies are on the login screen and in Settings → Xgram → Proxy
 
-<b>بازخورد</b>
- • هر متنی اینجا بفرستید مستقیم به تیم می‌رسد.`
+<b>Feedback</b>
+ • Anything you type here goes straight to the team.`
 
-export const FEATURES = `✨ ویژگی‌های برجسته‌ی Xgram
+export const FEATURES = `✨ Xgram highlights
 
-<b>چت‌ها</b>
- • منوی پیام، منوی چت و اکشن‌های سوایپ قابل مرتب‌سازی
- • مترجم داخلی، فیلترهای regex و پاک‌سازی متن
- • حفظ کپشن روی عکس‌ها هنگام ویرایش آلبوم
- • سایز استیکر از ۵۰٪ تا ۲۰۰٪، ابزارهای جهت متن، چسباندن ساده و منشن با آیدی
- • جستجوی فقط پیام‌های خودتان در گروه، مخفی‌کردن نوار ترجمه
+<b>Chats</b>
+ • Sortable message menu, chat menu and swipe actions
+ • Built-in translator, regex filters and text cleanup
+ • Captions survive album photo edits
+ • Sticker size from 50% to 200%, text direction tools, easy paste and mention-by-ID
+ • Search only your own messages in a group, hideable translate bar
 
-<b>لیست چت‌ها</b>
- • پوشه‌های محلی بدون لیمیت سرور، افزودن به پوشه از هر جا
- • چت‌های نخوانده اول، سکشن‌های لیست چت، باز شدن پروفایل با تپ روی آواتار
- • بدون سوایپ‌های تصادفی، بدون بلاک مخاطبین-روی-تلگرام
+<b>Chat list</b>
+ • Local folders with no server limit, add to folder from anywhere
+ • Unread-first chats, chat list sections, profile opens on avatar tap
+ • No accidental swipes, no contacts-on-Telegram block
 
-<b>حریم خصوصی</b>
- • اجازه‌ی اسکرین‌شات همه‌جا، ضدحذف پیام‌های حذف‌شده
- • حالت گوست، نوتیفیکیشن بی‌صدا برای غیرمخاطبین، بدون آنالیتیکس و بدون لاگ دیباگ تماس
- • دور زدن بررسی شبیه‌ساز
+<b>Privacy</b>
+ • Screenshots allowed everywhere, anti-delete for removed messages
+ • Ghost mode, silent notifications for non-contacts, no analytics, no call debug logs
+ • Emulator integrity check bypass
 
-<b>پروکسی و شبکه</b>
- • لیست پراکسی رایگان که ۱۰ پراکسی سریع را نگه می‌دارد
- • تونل وب‌سوکت و سرورهای VMess/VLESS/Trojan/SS به سبک V2Ray داخل برنامه
- • صفحه‌ی آزمایشی پروکسی با پینگ همه و چرخش
+<b>Proxy and network</b>
+ • Free proxy list that keeps 10 fast proxies
+ • WebSocket tunnel and V2Ray-style VMess/VLESS/Trojan/SS servers in-app
+ • Proxy test page with ping-all and rotation
 
-<b>سبک‌سازی</b>
- • مخفی‌کردن شلوغی پریمیوم، بنرها، دکمه‌های نوار کانال، اپ‌های محبوب و قابلیت‌های AI
- • استیکرهای خوش‌آمدگویی و اینترو خاموش، گردگوشه خاموش
+<b>Declutter</b>
+ • Hide premium clutter, banners, channel bar buttons, popular apps and AI features
+ • Welcome stickers and intros off, corners off
 
-<b>مدیا</b>
- • عکس‌های HD، کاشی دوربین مربعی، شخصی‌سازی منوی پیوست، لنز عقب اول
- • نقشه‌های osmdroid به‌جای maplibre، APK کوچک‌تر، استارت سریع‌تر
+<b>Media</b>
+ • HD photos, square camera tile, customizable attach menu, rear lens first
+ • osmdroid maps instead of maplibre, smaller APK, faster start
 
-<b>حساب‌ها</b>
- • ورود با توکن ربات، ورود روی سرورهای تست تلگرام
- • پوشه‌های محلی و چت‌های سنجاق‌شده‌ی نامحدود
+<b>Accounts</b>
+ • Bot-token login, login on Telegram test servers
+ • Unlimited local folders and pinned chats
 
-لیست کامل: ${REPO_PAGE} → FEATURES.md`
+Full list: ${REPO_PAGE} → FEATURES.md`
 
-export const FAQ = `❓ سوالات پرتکرار
+export const FAQ = `❓ Frequently asked questions
 
-<b>Xgram چیست؟</b>
-یک کلاینت مستقل تلگرام برای اندروید با امکانات اضافه‌ی حریم خصوصی، چت و سرعت روی پایه‌ی رسمی.
+<b>What is Xgram?</b>
+An independent Telegram client for Android with extra privacy, chat and speed features on top of the official app.
 
-<b>استفاده از اکانتم امن است؟</b>
-برنامه مستقیم با سرورهای تلگرام حرف می‌زند — بدون سرور واسط، بدون آنالیتیکس، بدون آپلود لاگ تماس. سورس باز است: ${REPO_PAGE}
+<b>Is my account safe?</b>
+The app talks straight to Telegram servers — no middle servers, no analytics, no call log uploads. Source is open: ${REPO_PAGE}
 
-<b>چطور به‌روزرسانی کنم؟</b>
-وقتی نسخه‌ی جدید منتشر شود، ربات آن را همراه APK در ${CHANNEL} منتشر می‌کند. /download هر زمان کار می‌کند. داخل برنامه: تنظیمات → Xgram → بررسی به‌روزرسانی.
+<b>How do I update?</b>
+When a new release ships, the bot posts it with the APK in ${CHANNEL}. /download works anytime. In-app: Settings → Xgram → Check updates.
 
-<b>عضویت در کانال الزامی است؟</b>
-ربات برای اعضای کانال بهترین کار را دارد — نسخه‌ها، توضیحات و فایل‌های APK اول از همه آنجا می‌آیند. عضو نشدن فقط یعنی از اعلان‌ها جا می‌مانید.
+<b>Is joining the channel required?</b>
+The bot works best for channel members — releases, notes and APK files land there first. Not joining just means you miss the announcements.
 
-<b>یک امکان نیست یا خراب است؟</b>
-بازخورد را همین‌جا بفرستید (متن ساده کافی است) یا از /feedback &lt;متن&gt; استفاده کنید. مستقیم به تیم می‌رسد.
+<b>A feature is missing or broken?</b>
+Send feedback right here (plain text is fine) or use /feedback &lt;text&gt;. It goes straight to the team.
 
-<b>همه‌ی تنظیمات کجاست؟</b>
-تنظیمات → Xgram. لیست کامل در FEATURES.md روی گیت‌هاب مستند شده است.`
+<b>Where are all the settings?</b>
+Settings → Xgram. The full list is documented in FEATURES.md on GitHub.`
 
-export const ABOUT = `ℹ️ درباره‌ی Xgram
+export const ABOUT = `ℹ️ About Xgram
 
-Xgram یک کلاینت متن‌باز و مستقل تلگرام برای اندروید است.
+Xgram is an open-source, independent Telegram client for Android.
 
- • سورس: ${REPO_PAGE}
- • نسخه‌ها و اخبار: ${CHANNEL}
- • تنظیمات داخل برنامه: تنظیمات → Xgram
- • لیست امکانات: FEATURES.md در مخزن
+ • Source: ${REPO_PAGE}
+ • Releases and news: ${CHANNEL}
+ • In-app settings: Settings → Xgram
+ • Feature list: FEATURES.md in the repo
 
-بدون تبلیغ، بدون پیام‌های پریمیوم، بدون تلمتری. چت‌های شما فقط بین شما و تلگرام می‌مانند.`
+No ads, no premium nags, no telemetry. Your chats stay between you and Telegram.`
 
-export const FEEDBACK_OK = '✅ پیام شما به تیم رسید. ممنون!'
+export const FEEDBACK_OK = '✅ Your message reached the team. Thanks!'
 
-export const ADMIN_HELP = `🛠 دستورهای ادمین
- • /stats — شمارنده‌های کاربر
- • /broadcast &lt;متن&gt; — ارسال به همه‌ی اعضا
- • /remind — اجرای یادآوری عضویت همین حالا
- • /post &lt;متن&gt; — انتشار یک به‌روزرسانی در کانال
- • /release — انتشار آخرین ریلیز گیت‌هاب در کانال
- • /apk — آپلود فایل‌های APK آخرین ریلیز در کانال
- • /preview — همان پست، ولی فقط برای شما
+export const ADMIN_HELP = `🛠 Admin commands
+ • /stats — user counters
+ • /broadcast &lt;text&gt; — send to all members
+ • /remind — run the membership reminder sweep now
+ • /post &lt;text&gt; — publish an update post to the channel
+ • /release — publish the latest GitHub release to the channel
+ • /apk — upload the latest release APK files to the channel
+ • /preview — same post, but only to you
 
-متنی که اینجا بفرستید بازخورد حساب می‌شود — برای اجرای دستور با / شروع کنید.`
+Anything you type here counts as feedback — start with / to run a command.`
 
-export const NOT_ADMIN = '🚫 این دستور فقط مخصوص ادمین‌های ربات است.'
-export const ADMIN_CLAIMED = (id: number) => `🛠 شما حالا ادمین ربات هستید (آیدی ${id}).\n\n${ADMIN_HELP}`
+export const NOT_ADMIN = '🚫 This command is for bot admins only.'
+export const ADMIN_CLAIMED = (id: number) => `🛠 You are now a bot admin (id ${id}).\n\n${ADMIN_HELP}`

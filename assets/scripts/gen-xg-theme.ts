@@ -78,7 +78,7 @@ const FAMILIES: Record<string, Family> = {
     avatarPink: 0xFFEC6F8F,
     avatarGreen: 0xFF6AC452,
     pinsNight: {
-      windowBackgroundGray: 0xFF151E28,
+      windowBackgroundGray: 0xFF0D1420,
       chats_name: 0xFFFFFFFF,
       chats_date: 0xFF737F8B,
       chats_muteIcon: 0xFF8B97A3,
@@ -254,6 +254,19 @@ const FAMILIES: Record<string, Family> = {
   },
 }
 
+// embedded chat wallpapers: deep family gradient with the X lettermark field, appended
+// after the WPS marker so the stock loader treats it as the theme wallpaper bitmap
+const WALLPAPER_DIR = join(import.meta.dir, '..', 'theme-wallpapers')
+const WALLPAPER_KEYS = new Set([
+  'chat_wallpaper',
+  'chat_wallpaper_gradient',
+  'chat_wallpaper_gradient_to1',
+  'chat_wallpaper_gradient_to2',
+  'chat_wallpaper_gradient_to3',
+  'chat_wallpaper_gradient_rotation',
+  'chat_wallpaper_motion',
+])
+
 const THEMES = [
   { name: 'xg_night', family: 'blue', source: 'monet_amoled', dark: true },
   { name: 'xg_day', family: 'blue', source: 'monet_light', dark: false },
@@ -280,13 +293,15 @@ const NEUTRAL2_DAY: Record<string, number> = {
   '0': 100, '10': 99, '50': 95, '100': 90, '200': 80, '300': 70, '400': 60,
   '500': 50, '600': 40, '700': 30, '800': 20, '900': 10, '1000': 0,
 }
+// darker night ladders: surfaces sit 3-4 tones deeper than the layered look so the
+// whole palette reads blacker and classier while the lightness ladder stays intact
 const NEUTRAL1_NIGHT: Record<string, number> = {
-  '0': 100, '10': 99, '50': 95, '100': 88, '200': 78, '300': 68, '400': 58,
-  '500': 48, '600': 40, '700': 30, '800': 21.9, '900': 19.4, '1000': 15.2,
+  '0': 100, '10': 99, '50': 95, '100': 84, '200': 72, '300': 58, '400': 48,
+  '500': 40, '600': 34, '700': 26, '800': 18.5, '900': 15.5, '1000': 11.5,
 }
 const NEUTRAL2_NIGHT: Record<string, number> = {
-  '0': 100, '10': 99, '50': 95, '100': 88, '200': 78, '300': 56, '400': 34,
-  '500': 38, '600': 44, '700': 48, '800': 52.6, '900': 60, '1000': 66,
+  '0': 100, '10': 99, '50': 95, '100': 84, '200': 70, '300': 50, '400': 30,
+  '500': 34, '600': 40, '700': 44, '800': 47, '900': 54, '1000': 60,
 }
 // accents sit one step deeper so the blue reads rich instead of washed out
 const ACCENT_TONES: Record<string, number> = {
@@ -382,7 +397,7 @@ function familyNightPins(f: Family): Record<string, number> {
     return Hct.from(f.n1[0], hct.chroma, hct.tone).toInt()
   }
   return {
-    windowBackgroundGray: tint(0xFF151E28),
+    windowBackgroundGray: tint(0xFF0D1420),
     chats_name: 0xFFFFFFFF,
     chats_date: tint(0xFF737F8B),
     chats_muteIcon: tint(0xFF8B97A3),
@@ -478,6 +493,7 @@ function toSigned(value: number): string {
 
 async function generate(theme: (typeof THEMES)[number]) {
   const source = await fs.readFile(join(ASSETS_DIR, `${theme.source}.attheme`), 'utf8')
+  const wallpaper = await fs.readFile(join(WALLPAPER_DIR, `xg_${theme.family}_${theme.dark ? 'night' : 'day'}.png`))
   const family = FAMILIES[theme.family]
   const pals: Record<string, TonalPalette> = {
     n1: TonalPalette.fromHueAndChroma(family.n1[0], family.n1[1]),
@@ -496,6 +512,7 @@ async function generate(theme: (typeof THEMES)[number]) {
     if (eq <= 0) throw new Error(`malformed line: ${line}`)
     const key = line.slice(0, eq)
     const param = line.slice(eq + 1).trim()
+    if (WALLPAPER_KEYS.has(key)) continue
     let value: number
     const modifierMatch = param.match(/^([^-0-9][^(]*)\(([^)]+)\)?$/)
     if (modifierMatch) {
@@ -514,8 +531,9 @@ async function generate(theme: (typeof THEMES)[number]) {
     const final = overrides[key] ?? value
     lines.push(`${key}=${toSigned(final)}`)
   }
-  await fs.writeFile(join(ASSETS_DIR, `${theme.name}.attheme`), lines.join('\n') + '\n')
-  console.log(`${theme.name}: ${lines.length} colors`)
+  const text = Buffer.from(lines.join('\n') + '\n' + 'WPS\n')
+  await fs.writeFile(join(ASSETS_DIR, `${theme.name}.attheme`), Buffer.concat([text, wallpaper]))
+  console.log(`${theme.name}: ${lines.length} colors + ${wallpaper.length} wallpaper bytes`)
 }
 
 for (const theme of THEMES) await generate(theme)

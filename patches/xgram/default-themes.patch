@@ -27,7 +27,7 @@ index 0000000..0000000 100644
          themeInfo.setAccentColorOptions(
                  new int[]    { 0xFF5890C5,                     0xFF239853,                    0xFFCE5E82,                    0xFF7F63C3,                    0xFF2491AD,                    0xFF299C2F,                    0xFF8854B4,                    0xFF328ACF,                    0xFF43ACC7,                    0xFF52AC44,                    0xFFCD5F93,                    0xFFD28036,                    0xFF8366CC,                    0xFFCE4E57,                    0xFFD3AE40,                    0xFF7B88AB },
                  new int[]    { 0xFFB8E18D,                     0xFFFAFBCC,                    0xFFFFF9DC,                    0xFFC14F6E,                    0xFFD1BD1B,                    0xFFFFFAC9,                    0xFFFCF6D8,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000 },
--                new int[]    { 0x00000000,                     0xFFF2FBC9,                    0xFFFBF4DF, 	                         0,	                             0,                    0xFFFDEDB4,                    0xFFFCF7B6,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000 },
+-                new int[]    { 0x00000000,                     0xFFF2FBC9,                    0xFFFBF4DF,                               0,                                  0,                    0xFFFDEDB4,                    0xFFFCF7B6,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000 },
 +                new int[]    { 0x00000000,                     0xFFF2FBC9,                    0xFFFBF4DF,                                0,                                  0,                    0xFFFDEDB4,                    0xFFFCF7B6,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000,                    0x00000000 },
                  new int[]    { 0x00000000,                     0xFFdfe2a0,                    0xFFf1b290,                    0xFFd7c1e9,                    0xFFd7b89e,                    0xFFec9e73,                    0xFFcbb0e4,                    0xff9bbce7,                    0xff91c5ec,                    0xff9bc982,                    0xffe4a1c1,                    0xffe3ae7d,                    0xffb8aaea,                    0xffeb9c79,                    0xffd3bc74,                    0xffa0aace },
                  new int[]    { 0x00000000,                     0xFFbad89d,                    0xFFeccf94,                    0xFFe8bdd6,                    0xFFe6dec2,                    0xFFe8d085,                    0xFFebc8e9,                    0xffc0d9f3,                    0xffbfdfec,                    0xffe0dd93,                    0xffe9bed6,                    0xffecd5a2,                    0xffc5c9ee,                    0xfff0bd99,                    0xffe9df9e,                    0xffcacedd },
@@ -49,8 +49,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Night";
 +        themeInfo.assetName = "xg_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff151e28;
-+        themeInfo.previewInColor = 0xff1d2733;
++        themeInfo.previewBackgroundColor = 0xff0d1420;
++        themeInfo.previewInColor = 0xff151f2b;
 +        themeInfo.previewOutColor = 0xff229af0;
 +        themeInfo.sortIndex = 9;
 +        themes.add(themeInfo);
@@ -71,8 +71,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Violet Night";
 +        themeInfo.assetName = "xg_violet_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff1c1c29;
-+        themeInfo.previewInColor = 0xff252532;
++        themeInfo.previewBackgroundColor = 0xff121320;
++        themeInfo.previewInColor = 0xff1d1e2a;
 +        themeInfo.previewOutColor = 0xff7c4dff;
 +        themeInfo.sortIndex = 21;
 +        themes.add(themeInfo);
@@ -91,8 +91,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Emerald Night";
 +        themeInfo.assetName = "xg_emerald_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff142016;
-+        themeInfo.previewInColor = 0xff1e291f;
++        themeInfo.previewBackgroundColor = 0xff0a170c;
++        themeInfo.previewInColor = 0xff172118;
 +        themeInfo.previewOutColor = 0xff10b778;
 +        themeInfo.sortIndex = 23;
 +        themes.add(themeInfo);
@@ -111,8 +111,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Rose Night";
 +        themeInfo.assetName = "xg_rose_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff29191f;
-+        themeInfo.previewInColor = 0xff312228;
++        themeInfo.previewBackgroundColor = 0xff1f0f16;
++        themeInfo.previewInColor = 0xff291a20;
 +        themeInfo.previewOutColor = 0xffef5680;
 +        themeInfo.sortIndex = 25;
 +        themes.add(themeInfo);
@@ -131,8 +131,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Gold Night";
 +        themeInfo.assetName = "xg_gold_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff251c0b;
-+        themeInfo.previewInColor = 0xff2e2517;
++        themeInfo.previewBackgroundColor = 0xff1c1203;
++        themeInfo.previewInColor = 0xff261d10;
 +        themeInfo.previewOutColor = 0xffd19a00;
 +        themeInfo.sortIndex = 27;
 +        themes.add(themeInfo);
@@ -151,8 +151,8 @@ index 0000000..0000000 100644
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Cyan Night";
 +        themeInfo.assetName = "xg_cyan_night.attheme";
-+        themeInfo.previewBackgroundColor = 0xff0f2021;
-+        themeInfo.previewInColor = 0xff1a2929;
++        themeInfo.previewBackgroundColor = 0xff041717;
++        themeInfo.previewInColor = 0xff122122;
 +        themeInfo.previewOutColor = 0xff00b5cb;
 +        themeInfo.sortIndex = 29;
 +        themes.add(themeInfo);
@@ -172,11 +172,11 @@ index 0000000..0000000 100644
          } else {
              currentDayTheme = applyingTheme;
 +            final android.content.SharedPreferences xgPalettePrefs = ApplicationLoader.applicationContext.getSharedPreferences("xgram_palette", Context.MODE_PRIVATE);
-+            if (xgPalettePrefs.getInt("palette_version", 0) < 2 && ("Xgram Night".equals(applyingTheme.name) || "Xgram Day".equals(applyingTheme.name))) {
-+                ThemeInfo xgUpdated = themesDict.get("Xgram Night".equals(applyingTheme.name) ? "Xgram Night" : "Xgram Day");
-+                if (xgUpdated != null) {
++            if (xgPalettePrefs.getInt("palette_version", 0) < 3 && applyingTheme.name != null && applyingTheme.name.startsWith("Xgram ")) {
++                ThemeInfo xgUpdated = themesDict.get(applyingTheme.name);
++                if (xgUpdated != null && xgUpdated.assetName != null) {
 +                    applyingTheme = xgUpdated;
 +                }
-+                xgPalettePrefs.edit().putInt("palette_version", 2).apply();
++                xgPalettePrefs.edit().putInt("palette_version", 3).apply();
 +            }
          }
