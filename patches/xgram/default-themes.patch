@@ -161,7 +161,7 @@ index 0000000..0000000 100644
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
              themeInfo = new ThemeInfo();
              themeInfo.name = "Monet Light";
-@@ -4457,7 +4579,18 @@ public class Theme {
+@@ -4457,7 +4579,17 @@ public class Theme {
              throw new RuntimeException(e);
          }
          if (applyingTheme == null) {
