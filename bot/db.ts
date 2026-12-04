@@ -20,6 +20,13 @@ CREATE TABLE IF NOT EXISTS users(
   blocked INTEGER DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS payments(
+  charge_id TEXT PRIMARY KEY,
+  user_id INTEGER DEFAULT 0,
+  name TEXT DEFAULT '',
+  stars INTEGER DEFAULT 0,
+  ts INTEGER DEFAULT 0
+);
 `)
 
 interface User {
@@ -71,3 +78,29 @@ export function getMeta(key: string) {
 }
 export const setMeta = (key: string, value: string) =>
   db.query<[string, string]>('INSERT INTO meta(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(key, value)
+
+interface Payment {
+  charge_id: string
+  user_id: number
+  name: string
+  stars: number
+  ts: number
+}
+
+export function recordPayment(chargeId: string, userId: number, name: string, stars: number) {
+  db.query<[string, number, string, number, number]>('INSERT OR IGNORE INTO payments(charge_id, user_id, name, stars, ts) VALUES (?, ?, ?, ?, ?)').run(
+    chargeId,
+    userId,
+    name,
+    stars,
+    Math.floor(Date.now() / 1000),
+  )
+}
+export const getPayment = (chargeId: string) =>
+  db.query<[string], Payment>('SELECT * FROM payments WHERE charge_id = ?').get(chargeId)
+export const deletePayment = (chargeId: string) => db.query<[string]>('DELETE FROM payments WHERE charge_id = ?').run(chargeId)
+export const recentPayments = (limit = 10) => db.query<[number], Payment>('SELECT * FROM payments ORDER BY ts DESC LIMIT ?').all(limit)
+export const paymentStats = () => {
+  const c = db.query<[], { count: number; stars: number }>('SELECT COUNT(*) count, SUM(stars) stars FROM payments').get()
+  return { count: c?.count || 0, stars: c?.stars || 0 }
+}

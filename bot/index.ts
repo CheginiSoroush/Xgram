@@ -1,8 +1,8 @@
 import { tg, sendMessage, answerCallback, kb, esc, TgError, sleep } from './api'
-import { touchUser, getUser, setJoined, markBlocked, markReminded, allUsers, pendingUsers, stats, getMeta, setMeta } from './db'
+import { touchUser, getUser, setJoined, markBlocked, markReminded, allUsers, pendingUsers, stats, getMeta, setMeta, recordPayment, getPayment, deletePayment, recentPayments, paymentStats } from './db'
 import {
-  WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT, SUPPORT,
-  FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, menuKb, gateKb, CHANNEL, CHANNEL_LINK, SUPPORT_LINK,
+  WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT, supportText, PAYMENT_THANKS, FEEDBACK_HINT,
+  FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, COFFEE_TIERS, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
 } from './texts'
 import { checkReleases, fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
 
@@ -51,6 +51,41 @@ async function sendUpdates(chatId: number) {
     return
   }
   await sendMessage(chatId, buildReleaseText(rel, false))
+}
+
+function supportCard() {
+  const card = getMeta('support_card')
+  return card && card.trim() ? card.trim() : undefined
+}
+
+function supportKb() {
+  const rows = COFFEE_TIERS.map((t) => [{ text: `${t.title} — ${t.stars} ⭐`, callback_data: `pay:${t.stars}` }])
+  rows.push([{ text: '📣 Channel', url: CHANNEL_LINK }, { text: '💬 Contact the team', callback_data: 'menu:feedback' }])
+  return kb(rows)
+}
+
+async function sendSupport(chatId: number) {
+  await sendMessage(chatId, supportText(supportCard()), supportKb())
+}
+
+async function sendCoffeeInvoice(chatId: number, stars: number) {
+  const tier = COFFEE_TIERS.find((t) => t.stars === stars)
+  await tg('sendInvoice', {
+    chat_id: chatId,
+    title: tier?.title || '☕ Xgram coffee',
+    description: 'Support Xgram development with Telegram Stars — right inside this chat.',
+    payload: `coffee:${stars}`,
+    currency: 'XTR',
+    provider_token: '',
+    prices: [{ label: tier?.label || '☕ Xgram coffee', amount: stars }],
+  })
+}
+
+function formatCard(raw: string) {
+  const s = raw.replace(/[\s-]/g, '').toUpperCase()
+  if (/^IR\d{24}$/.test(s)) return s.replace(/(IR|\d{4})(?=\d)/g, '$1-')
+  if (/^\d{16}$/.test(s) || /^\d{24}$/.test(s)) return s.replace(/(\d{4})(?=\d)/g, '$1-')
+  return s
 }
 
 function adminClaimedText(id: number) {
@@ -190,11 +225,13 @@ async function adminPreview(m: any) {
 function adminStatsText() {
   const s = stats()
   const posted = getMeta('last_posted_tag')
+  const p = paymentStats()
   return `📊 Bot stats
  • Users: ${s.total} (${s.blocked} blocked)
  • Joined the channel: ${s.joined}
  • Pending membership: ${s.pending}
- • Total reminders sent: ${s.reminders}${posted ? `\n • Last posted release: ${posted}` : ''}`
+ • Total reminders sent: ${s.reminders}
+ • Coffees bought: ${p.count} (${p.stars} ⭐)${posted ? `\n • Last posted release: ${posted}` : ''}`
 }
 
 async function handleCommand(m: any, cmd: string, args: string) {
@@ -231,8 +268,55 @@ async function handleCommand(m: any, cmd: string, args: string) {
       await sendMessage(chatId, `📣 Xgram channel\n\n${CHANNEL_LINK}`, kb([[{ text: '📣 Open channel', url: CHANNEL_LINK }]]))
       return
     case '/support':
-      await sendMessage(chatId, SUPPORT, kb([[{ text: '☕ Buy Me a Coffee', url: SUPPORT_LINK }]]))
+      await sendSupport(chatId)
       return
+    case '/setcard': {
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      const raw = args.trim()
+      if (!raw || raw.toLowerCase() === 'off') {
+        setMeta('support_card', '')
+        await sendMessage(chatId, '💳 Card number removed — /support now shows only the Stars options.')
+        return
+      }
+      const card = formatCard(raw)
+      if (!/^IR(?:\d{4}-){6}\d{4}$/.test(card) && !/^(?:\d{4}-){3}\d{4}$/.test(card) && !/^(?:\d{4}-){5}\d{4}$/.test(card)) {
+        await sendMessage(chatId, 'Usage: /setcard &lt;16-digit card or IR sheba&gt; — or /setcard off to remove it.')
+        return
+      }
+      setMeta('support_card', card)
+      await sendSupport(chatId)
+      return
+    }
+    case '/payments': {
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      const rows = recentPayments(10)
+      if (!rows.length) {
+        await sendMessage(chatId, '☕ No payments yet.')
+        return
+      }
+      const list = rows
+        .map((r) => ` • ${r.stars} ⭐ — ${r.name} (id ${r.user_id}) — ${new Date(r.ts * 1000).toISOString().slice(0, 10)} — <code>${esc(r.charge_id)}</code>`)
+        .join('\n')
+      await sendMessage(chatId, `☕ Recent payments\n\n${list}`)
+      return
+    }
+    case '/refund': {
+      if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
+      const charge = args.trim()
+      const rec = charge ? getPayment(charge) : undefined
+      if (!rec) {
+        await sendMessage(chatId, 'Usage: /refund <charge id> — copy the id from /payments or from the payment notification.')
+        return
+      }
+      try {
+        await tg('refundStarPayment', { user_id: rec.user_id, telegram_payment_charge_id: rec.charge_id })
+        deletePayment(rec.charge_id)
+        await sendMessage(chatId, `↩️ Refunded ${rec.stars} ⭐ to ${rec.name} (id ${rec.user_id}).`)
+      } catch (e) {
+        await sendMessage(chatId, `⚠️ Refund failed: ${esc((e as Error).message)}`)
+      }
+      return
+    }
     case '/feedback':
       if (!args.trim()) {
         await sendMessage(chatId, 'Usage: /feedback your message — or just send the text without a slash.')
@@ -292,6 +376,7 @@ const CALLBACK_ROUTES: Record<string, string> = {
   'menu:faq': '/faq',
   'menu:about': '/about',
   'menu:help': '/help',
+  'menu:support': '/support',
 }
 
 async function onCallback(q: any) {
@@ -304,6 +389,10 @@ async function onCallback(q: any) {
   try {
     if (data === 'gate:check') {
       await gateCheck(chatId, userId, q.message?.message_id)
+    } else if (data.startsWith('pay:')) {
+      await sendCoffeeInvoice(chatId, Number(data.slice(4)))
+    } else if (data === 'menu:feedback') {
+      await sendMessage(chatId, FEEDBACK_HINT)
     } else if (CALLBACK_ROUTES[data]) {
       await handleCommand({ chat: { id: chatId }, from: q.from, text: CALLBACK_ROUTES[data] }, CALLBACK_ROUTES[data], '')
     } else {
@@ -338,9 +427,27 @@ async function onMessage(m: any) {
   await sendMessage(m.chat.id, FEEDBACK_OK)
 }
 
+async function onSuccessfulPayment(m: any) {
+  const sp = m.successful_payment
+  const stars = Number(sp.total_amount) || 0
+  recordPayment(sp.telegram_payment_charge_id, m.from.id, userName(m), stars)
+  await sendMessage(m.chat.id, PAYMENT_THANKS(stars))
+  if (ADMIN_ID) {
+    const label = [userName(m), m.from.username ? `@${m.from.username}` : '', `id ${m.from.id}`].filter(Boolean).join(' — ')
+    await sendMessage(ADMIN_ID, `☕ New support — ${stars} ⭐ from ${esc(label)}\ncharge: <code>${esc(sp.telegram_payment_charge_id)}</code>`).catch(() => {})
+  }
+}
+
 async function handleUpdate(u: any) {
   try {
-    if (u.message) await onMessage(u.message)
+    if (u.pre_checkout_query) {
+      await tg('answerPreCheckoutQuery', { pre_checkout_query_id: u.pre_checkout_query.id, ok: true })
+      return
+    }
+    if (u.message) {
+      if (u.message.successful_payment) await onSuccessfulPayment(u.message)
+      await onMessage(u.message)
+    }
     else if (u.callback_query) await onCallback(u.callback_query)
     else if (u.my_chat_member) {
       const s = u.my_chat_member.new_chat_member.status
@@ -362,7 +469,7 @@ async function setCommands() {
     { command: 'updates', description: 'Latest release notes' },
     { command: 'faq', description: 'Frequently asked questions' },
     { command: 'channel', description: 'Open the channel' },
-    { command: 'support', description: 'Support the project' },
+    { command: 'support', description: 'Support the project (Stars)' },
     { command: 'about', description: 'About the app' },
     { command: 'feedback', description: 'Message the team' },
   ]
@@ -377,6 +484,9 @@ async function setCommands() {
         { command: 'release', description: 'Post the latest release to the channel' },
         { command: 'apk', description: 'Upload the latest release APKs' },
         { command: 'preview', description: 'Preview the release post' },
+        { command: 'setcard', description: 'Set or remove the transfer card' },
+        { command: 'payments', description: 'Recent Stars payments' },
+        { command: 'refund', description: 'Refund a payment' },
       ],
       scope: { type: 'chat', chat_id: ADMIN_ID },
     }).catch(() => {})
@@ -409,7 +519,7 @@ async function main() {
       const updates = await tg('getUpdates', {
         offset,
         timeout: 25,
-        allowed_updates: ['message', 'callback_query', 'my_chat_member', 'channel_post'],
+        allowed_updates: ['message', 'callback_query', 'my_chat_member', 'channel_post', 'pre_checkout_query'],
       })
       for (const u of updates) {
         offset = u.update_id + 1

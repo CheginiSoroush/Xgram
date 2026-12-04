@@ -1,17 +1,21 @@
-import { kb } from './api'
+import { kb, esc } from './api'
 
 export const CHANNEL = process.env.CHANNEL_ID || '@Xgram_hub'
 export const CHANNEL_LINK = `https://t.me/${CHANNEL.replace('@', '')}`
 export const REPO_PAGE = 'https://github.com/CheginiSoroush/Xgram'
 export const BOT_HANDLE = (process.env.BOT_HANDLE || 'xgramci_bot').replace('@', '')
 export const BOT_LINK = `https://t.me/${BOT_HANDLE}`
-/** Where supporters land — point BUYMEACOFFEE_URL at the real page when it exists. */
-export const SUPPORT_LINK = process.env.BUYMEACOFFEE_URL || 'https://www.buymeacoffee.com/xgram'
+/** Coffee tiers — paid with Telegram Stars, no external website needed. */
+export const COFFEE_TIERS = [
+  { stars: 100, title: '☕ 1 Coffee', label: '☕ 1 coffee' },
+  { stars: 250, title: '☕☕ 2 Coffees', label: '☕☕ 2 coffees' },
+  { stars: 500, title: '☕☕☕ 5 Coffees', label: '☕☕☕ 5 coffees' },
+]
 
 const CHAT_ROW = [{ text: '⬇️ Download', callback_data: 'menu:download' }, { text: '✨ Features', callback_data: 'menu:features' }]
 const CHAT_ROW2 = [{ text: '🆕 Updates', callback_data: 'menu:updates' }, { text: '❓ FAQ', callback_data: 'menu:faq' }]
 const CHAT_ROW3 = [{ text: '📣 Channel', url: CHANNEL_LINK }, { text: 'ℹ️ About', callback_data: 'menu:about' }]
-const CHAT_ROW4 = [{ text: '☕ Support', url: SUPPORT_LINK }, { text: '🧭 Help', callback_data: 'menu:help' }]
+const CHAT_ROW4 = [{ text: '☕ Support', callback_data: 'menu:support' }, { text: '🧭 Help', callback_data: 'menu:help' }]
 
 export const menuKb = kb([CHAT_ROW, CHAT_ROW2, CHAT_ROW3, CHAT_ROW4])
 export const gateKb = kb([[{ text: `📣 Join ${CHANNEL}`, url: CHANNEL_LINK }], [{ text: '✅ I joined', callback_data: 'gate:check' }]])
@@ -55,7 +59,7 @@ export const HELP = `🧭 Xgram bot — help
  • /updates — latest release notes
  • /faq — frequently asked questions
  • /channel — open the Xgram channel
- • /support — buy the developer a coffee
+ • /support — support the project (Telegram Stars)
  • /feedback &lt;text&gt; — message the team
  • /about — about the app
 
@@ -137,15 +141,31 @@ Xgram is an open-source, independent Telegram client for Android.
 
 No ads, no premium nags, no telemetry. Your chats stay between you and Telegram.`
 
-export const SUPPORT = `☕ Support Xgram
+export function supportText(card?: string) {
+  return `☕ Support Xgram
 
-Xgram is built and maintained by one developer — no ads, no trackers, no paid features. If the app makes your day easier, a coffee is the nicest way to say thanks.
+Xgram is free, open-source and built by one developer — no ads, no trackers, no paid features.
 
-Every contribution goes straight into keeping Xgram alive: new features, faster fixes and regular updates.
+You can support it right here in Telegram with <b>Stars</b> — no website, no account, no middleman:
+ • Tap a ☕ button below
+ • Confirm the payment in this chat
+ • Done — the whole amount goes into development
 
-Tap ☕ Buy Me a Coffee below — it takes a minute and means a lot.`
+Every coffee becomes faster fixes, new features and regular updates.
 
-export const SUPPORT_THANKS = `❤️ If you supported Xgram — thank you. You keep this project alive.`
+${card ? `💳 Prefer a direct transfer?
+Card number: <code>${esc(card)}</code>
+
+` : ''}Even a single coffee means a lot. ❤️`
+}
+
+export const PAYMENT_THANKS = (stars: number) => `❤️ Thank you for the coffee!
+
+Your ${stars} ⭐ went straight into Xgram development. New features, fixes and updates are on the way.`
+
+export const FEEDBACK_HINT = `💬 Just type your message right here — plain text is fine.
+
+It goes straight to the team, and you will get a reply as soon as possible.`
 
 export const FEEDBACK_OK = '✅ Your message reached the team. Thanks!'
 
@@ -157,6 +177,9 @@ export const ADMIN_HELP = `🛠 Admin commands
  • /release — publish the latest GitHub release to the channel
  • /apk — upload the latest release APK files to the channel
  • /preview — same post, but only to you
+ • /setcard &lt;number|off&gt; — set or remove the card shown in /support
+ • /payments — recent Stars payments
+ • /refund &lt;charge id&gt; — refund a payment
 
 Anything you type here counts as feedback — start with / to run a command.`
 
