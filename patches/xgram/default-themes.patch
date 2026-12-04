@@ -4,11 +4,10 @@ Date: Wed, 2 Dec 2026 21:00:14 +0330
 Subject: Signature Xgram day and night themes as the defaults.
 
 ---
-  .../main/java/org/telegram/ui/ActionBar/Theme.java | 32 +++++++++++++++++++---
-  1 file changed, 28 insertions(+), 4 deletions(-)
-
+  .../main/java/org/telegram/ui/ActionBar/Theme.java | 147 ++++++++++++++++++++-
+  1 file changed, 143 insertions(+), 4 deletions(-)
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-index 0000000..0000000 100644
+index cf344fb..88d81c5 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 @@ -1698,9 +1698,9 @@ public class Theme {
@@ -55,8 +54,6 @@ index 0000000..0000000 100644
 +        themeInfo.sortIndex = 9;
 +        themes.add(themeInfo);
 +        themesDict.put("Xgram Night", themeInfo);
-+        currentDayTheme = defaultTheme = themesDict.get("Xgram Violet Day");
-+        currentNightTheme = themesDict.get("Xgram Violet Night");
 +
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Violet Day";
@@ -77,6 +74,8 @@ index 0000000..0000000 100644
 +        themeInfo.sortIndex = 21;
 +        themes.add(themeInfo);
 +        themesDict.put("Xgram Violet Night", themeInfo);
++        currentDayTheme = defaultTheme = themesDict.get("Xgram Violet Day");
++        currentNightTheme = themesDict.get("Xgram Violet Night");
 +
 +        themeInfo = new ThemeInfo();
 +        themeInfo.name = "Xgram Emerald Day";
@@ -161,7 +160,7 @@ index 0000000..0000000 100644
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
              themeInfo = new ThemeInfo();
              themeInfo.name = "Monet Light";
-@@ -4457,7 +4579,24 @@ public class Theme {
+@@ -4457,9 +4579,26 @@ public class Theme {
              throw new RuntimeException(e);
          }
          if (applyingTheme == null) {
@@ -187,3 +186,5 @@ index 0000000..0000000 100644
 +                xgPalettePrefs.edit().putInt("palette_version", 4).apply();
 +            }
          }
+ 
+         if (preferences.contains("overrideThemeWallpaper") || preferences.contains("selectedBackground2")) {
