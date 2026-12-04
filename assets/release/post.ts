@@ -16,9 +16,7 @@ export interface PostInfo {
 /** The updater (UpdateHelper.kt) searches for these exact tags and clips its dialog to the first blockquote. */
 export const TAG = { beta: '#prerelease', release: '#release' } as const
 
-const DONATE = html`حمایت: <a href="https://boosty.to/xgram/donate">Boosty</a> · <a href="https://t.me/sendgrams?to=xgram&amp;amount=0.1&amp;text=thx+for+xgram">تلگرام</a> · <a href="https://send.monobank.ua/jar/RGYa8zo8y">monobank</a> · <a href="https://www.patreon.com/c/Xgram">Patreon</a> · <a href="https://xgram.app/donate">سایت</a>`
 const BETA_WARNING = html`<i>نسخه‌ی پیش‌انتشار برای تست است؛ ناپایدار است و ممکن است کرش کند یا درست کار نکند.</i>`
-const SITE_URL = process.env.SITE_CHANGELOG_URL ?? 'https://xgram.app/xgram/changelog'
 const MAIN_HANDLE = (process.env.TELEGRAM_MAIN_CHANNEL || '@xgramapp').replace('@', '')
 
 const join = (parts: (Rich | null)[], sep: string) => joinTextWithEntities(parts.filter((p): p is Rich => p !== null), sep)
@@ -50,10 +48,7 @@ export function noteLines(s: Sections[Lang], lang: Lang, links: boolean): string
 const title = (info: PostInfo) => html`<b>Xgram ${info.base} · ${info.label}</b>`
 
 function footer(info: PostInfo): Rich {
-  const diff = info.tag && info.prevTag && info.tag !== info.prevTag
-    ? html`<a href="https://github.com/${info.repo}/compare/${info.prevTag}...${info.tag}">Full diff on GitHub</a>`
-    : null
-  return join([diff, html`${TAG[info.track]} · @${MAIN_HANDLE}`, DONATE], '\n')
+  return join([html`${TAG[info.track]} · @${MAIN_HANDLE}`], '\n')
 }
 
 /** Caption under the APK. The notes sit in the first blockquote, which is what the updater shows. */
@@ -87,23 +82,20 @@ export interface MainPost {
 export function mainPost(info: PostInfo, notes: Sections, downloadUrl: string, extra: string, maxChars = 3800): MainPost {
   const lang: Lang = flat(notes.fa).length ? 'fa' : 'en'
   const head = html`<b>Xgram ${info.base} · ${info.label}</b> — <a href="${downloadUrl}">دانلود</a>`
-  const site = html`<a href="${SITE_URL}">همه‌ی امکانات جدید در سایت</a>`
   const tags = html`${TAG.release} · @${MAIN_HANDLE}`
   const main = rich(noteLines(notes[lang], lang, true).join('\n'))
   const note = extra ? html`${esc(extra)}` : null
 
-  const whole = join([head, note, main, site, tags, DONATE], '\n\n')
+  const whole = join([head, note, main, tags], '\n\n')
   if (whole.text.length <= maxChars) return { first: whole, reply: null }
   return {
-    first: join([head, note, main], '\n\n'),
-    reply: join([site, tags, DONATE], '\n\n'),
+    first: whole,
+    reply: null,
   }
 }
 
 export const RICH_LIMIT = 32000
 
-const MD_LINKS = '[Boosty](https://boosty.to/xgram/donate) · [تلگرام](https://t.me/sendgrams?to=xgram&amount=0.1&text=thx+for+xgram) · [monobank](https://send.monobank.ua/jar/RGYa8zo8y) · [Patreon](https://www.patreon.com/c/Xgram) · [سایت](https://xgram.app/donate)'
-const MD_DONATE = { fa: `حمایت: ${MD_LINKS}`, en: `Donate: ${MD_LINKS}` }
 const MD_BETA_WARNING = '*نسخه‌ی پیش‌انتشار برای تست است؛ ناپایدار است و ممکن است کرش کند یا درست کار نکند.*'
 
 export interface RichSection { title: string, lines: string[] }
@@ -147,16 +139,13 @@ function fitRich(render: (cut: (s: RichSection[]) => RichSection[]) => string, l
 const richTitle = (info: PostInfo) => `##### Xgram ${info.base} · ${info.label}`
 const richTags = (tag: string) => `<footer>${tag} · @${MAIN_HANDLE}</footer>`
 const richFiles = (apks: RichApk[]) => apks.map(a => `![](tg://document?id=${a.id} "${a.variant}")`).join('\n')
-const richDiff = (info: PostInfo, lang: Lang) => info.tag && info.prevTag && info.tag !== info.prevTag
-  ? `[${lang === 'fa' ? 'مقایسه‌ی کامل در گیت‌هاب' : 'Full diff on GitHub'}](https://github.com/${info.repo}/compare/${info.prevTag}...${info.tag})`
-  : null
 const richHead = (...items: (string | null)[]) => items.filter(Boolean).map(i => `- ${i}`).join('\n')
 const longestOf = (...groups: RichSection[][]) => Math.max(0, ...groups.flat().map(s => s.lines.length))
 
 export function richCiPost(info: PostInfo, sections: RichSection[], apks: RichApk[], limit = RICH_LIMIT): string {
   return fitRich(cut => [
     richTitle(info),
-    richHead(MD_DONATE.fa, richDiff(info, 'fa'), info.track === 'beta' ? MD_BETA_WARNING : null),
+    richHead(info.track === 'beta' ? MD_BETA_WARNING : null),
     richFiles(apks),
     changelog('چه چیزهایی تازه', cut(sections), true),
     richTags(TAG[info.track]),
@@ -168,7 +157,7 @@ export function richMainPost(info: PostInfo, notes: Sections, apks: RichApk[], e
   const main = richSections(notes[lang], lang, true)
   return fitRich(cut => [
     richTitle(info),
-    richHead(MD_DONATE.fa, richDiff(info, lang), `[همه‌ی امکانات جدید در سایت](${SITE_URL})`),
+    richHead(info.track === 'beta' ? MD_BETA_WARNING : null),
     extra ? mdEsc(extra) : null,
     richFiles(apks),
     changelog('چه چیزهایی تازه', cut(main), true),
