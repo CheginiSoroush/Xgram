@@ -1,0 +1,7 @@
+{
+  "extends": "@xgram/plugin-types/tsconfig.json",
+  "compilerOptions": {
+    "types": ["@xgram/plugin-types", "@xgram/cli/manifest.d.ts"]
+  },
+  "include": ["src"]
+}

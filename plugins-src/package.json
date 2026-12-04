@@ -1,0 +1,9 @@
+{
+  "name": "xgram-plugins-src",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "xg build",
+    "check": "xg check"
+  }
+}

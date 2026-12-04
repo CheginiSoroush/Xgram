@@ -1,308 +1,522 @@
 {
-  "plugins": [
-    {
-      "id": "xgram.2gis",
-      "slug": "2gis",
-      "name": "2GIS",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "integrations"
-      ],
-      "icon": null,
-      "description": {
-        "en": "2GIS map and location previews"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-2GIS-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-2GIS-1.2.0.xg.js",
-        "size": 10480,
-        "sha256": "a12fcc546fb65fe0a8edbd28b11d15fe8062fe9373a4b394aa4519dcbb94818e"
-      }
-    },
-    {
-      "id": "xgram.calendar-systems",
-      "slug": "calendar-systems",
-      "name": "Calendar systems",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "ui"
-      ],
-      "icon": "xg://calendar",
-      "description": {
-        "en": "Show dates in the Hijri, Persian, Indian and other calendars"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
-      },
-      "file": {
-        "name": "xgram-Calendar-systems-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Calendar-systems-1.2.0.xg.js",
-        "size": 17442,
-        "sha256": "6963c0eda47769ae9c0a9a12e753acb4ce7273a2f5b7d4116e46a92eb21d1fac"
-      }
-    },
-    {
-      "id": "xgram.call-avatar",
-      "slug": "call-avatar",
-      "name": "Call avatar",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "calls",
-        "ui"
-      ],
-      "icon": "xg://photo",
-      "description": {
-        "en": "Full-screen caller photo instead of the circular avatar in voice calls"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
-      },
-      "file": {
-        "name": "xgram-Call-avatar-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Call-avatar-1.2.0.xg.js",
-        "size": 12948,
-        "sha256": "02539cb4471aca62935ddfbb85dee7d0a47d3202560705e51572aaabe6e5aa09"
-      }
-    },
-    {
-      "id": "xgram.custom-marks",
-      "slug": "custom-marks",
-      "name": "Custom marks",
-      "author": "Xgram",
-      "version": "1.0.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "ui",
-        "chat"
-      ],
-      "icon": "xg://edit",
-      "description": {
-        "en": "Your own text for the \"edited\" and \"deleted\" marks on messages",
-        "uk": "Власний текст для міток «змінено» і «видалено» на повідомленнях",
-        "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
-      },
-      "changelog": {
-        "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks"
-      },
-      "file": {
-        "name": "xgram-Custom-marks-1.0.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Custom-marks-1.0.0.xg.js",
-        "size": 5329,
-        "sha256": "bb9ca9d6117e887f429816abbab31cc8c7134abdb7b64a4e36a5107648a4b7f4"
-      }
-    },
-    {
-      "id": "xgram.doc-viewer",
-      "slug": "doc-viewer",
-      "name": "Doc Viewer",
-      "author": "Daxo-Developer && @Daxo_OS (original), Xgram port",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed",
-        "clipboard.write"
-      ],
-      "requires": [],
-      "tags": [
-        "media",
-        "tools"
-      ],
-      "icon": "xg://document",
-      "description": {
-        "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-Doc-Viewer-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Doc-Viewer-1.2.0.xg.js",
-        "size": 144817,
-        "sha256": "aa6540d6ae405286959e50dd2a83cda75e7e6da03da24be04b2d5bdfcb815cc3"
-      }
-    },
-    {
-      "id": "xgram.no-vibration",
-      "slug": "no-vibration",
-      "name": "No Vibration",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "tools"
-      ],
-      "icon": "xg://settings",
-      "description": {
-        "en": "Deprecated. Turns off haptics, vibration and notification vibration, each on its own switch",
-        "uk": "Застарілий. Вимикає тактильний відгук, вібрацію та вібрацію сповіщень, кожне окремим перемикачем",
-        "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-No-Vibration-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-No-Vibration-1.2.0.xg.js",
-        "size": 4757,
-        "sha256": "95fd78ecabc2bdb59f9dc14e935a1272a9ae3f6745bc42142a3126db688c485d"
-      }
-    },
-    {
-      "id": "xgram.reg-date",
-      "slug": "reg-date",
-      "name": "Registration Date",
-      "author": "Xgram",
-      "version": "1.0.0",
-      "api": 1,
-      "grants": [],
-      "requires": [],
-      "tags": [
-        "chat",
-        "tools"
-      ],
-      "icon": "xg://settings",
-      "description": {
-        "en": "Deprecated. Estimated account registration date in the profile menu",
-        "uk": "Застарілий. Орієнтовна дата реєстрації акаунта в меню профілю",
-        "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0"
-      },
-      "file": {
-        "name": "xgram-Registration-Date-1.0.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Registration-Date-1.0.0.xg.js",
-        "size": 6191,
-        "sha256": "e0140b812558132182959400860a4e98f04e693048886a254f1eb442924b9bf9"
-      }
-    },
-    {
-      "id": "xgram.text-animation",
-      "slug": "text-animation",
-      "name": "Text animation",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "ui",
-        "chat"
-      ],
-      "icon": "xg://edit",
-      "description": {
-        "en": "Deprecated. Animated typing and deleting in the message input"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-Text-animation-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
-        "size": 42572,
-        "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
-      }
-    },
-    {
-      "id": "xgram.voice-changer",
-      "slug": "voice-changer",
-      "name": "Voice Changer",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "media",
-        "calls"
-      ],
-      "icon": "xg://mute",
-      "description": {
-        "en": "Changes your voice in voice messages, video messages and calls",
-        "uk": "Змінює ваш голос у голосових, відеоповідомленнях і дзвінках",
-        "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-Voice-Changer-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Voice-Changer-1.2.0.xg.js",
-        "size": 12545,
-        "sha256": "1063631267253dad97db319a44e38597932fe3d98cb22ac83da03a48184f58c6"
-      }
-    },
-    {
-      "id": "xgram.yandex",
-      "slug": "yandex",
-      "name": "Yandex",
-      "author": "Xgram",
-      "version": "1.2.0",
-      "api": 1,
-      "grants": [
-        "fetch(translate.api.cloud.yandex.net)",
-        "unsafe.jvm",
-        "unsafe.xposed"
-      ],
-      "requires": [],
-      "tags": [
-        "ai",
-        "integrations"
-      ],
-      "icon": null,
-      "description": {
-        "en": "Yandex Cloud Translate and Yandex static maps"
-      },
-      "changelog": {
-        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-      },
-      "file": {
-        "name": "xgram-Yandex-1.2.0.xg.js",
-        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Yandex-1.2.0.xg.js",
-        "size": 9924,
-        "sha256": "11bca12d04fcad4a2ea6b59d37f16ba18e1bb4895a78d9bcc6d9cd2ffbfc42e3"
-      }
-    }
-  ]
+ "plugins": [
+  {
+   "id": "xgram.2gis",
+   "slug": "2gis",
+   "name": "2GIS",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "integrations"
+   ],
+   "icon": null,
+   "description": {
+    "en": "2GIS map and location previews"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-2GIS-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-2GIS-1.2.0.xg.js",
+    "size": 10480,
+    "sha256": "a12fcc546fb65fe0a8edbd28b11d15fe8062fe9373a4b394aa4519dcbb94818e"
+   }
+  },
+  {
+   "id": "xgram.anti-revoke",
+   "slug": "anti-revoke",
+   "name": "Anti Revoke",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "onUpdate(new_message, delete_message)",
+    "account.read(peers, dialogs, messages)",
+    "account.write(send)",
+    "sqlite",
+    "clipboard.write"
+   ],
+   "requires": [],
+   "tags": [
+    "chat"
+   ],
+   "icon": "xg://eyeOff",
+   "description": {
+    "en": "Keeps a local copy of messages so deleted ones stay readable, with a history on the plugin page",
+    "fa": "از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین"
+   },
+   "changelog": {
+    "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever"
+   },
+   "file": {
+    "name": "xgram-Anti-Revoke-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.0.xg.js",
+    "size": 11965,
+    "sha256": "2fca2fabbcd9707d0db84cb8c59bf1e266635c574703c05b1c957883db7ae0e5"
+   }
+  },
+  {
+   "id": "xgram.auto-responder",
+   "slug": "auto-responder",
+   "name": "Auto Responder",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "onUpdate(new_message)",
+    "account.read(peers, dialogs)",
+    "account.write(send)"
+   ],
+   "requires": [],
+   "tags": [
+    "chat"
+   ],
+   "icon": "xg://reply",
+   "description": {
+    "en": "Replies to incoming messages automatically, with keywords, per-chat cooldown and custom rules",
+    "fa": "به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی"
+   },
+   "changelog": {
+    "en": "- multiple rules with names, keywords, reply text and scope\n- scopes: all chats, private, groups, channels\n- per-chat cooldown so a chat never gets spammed\n- never replies to bots, Telegram service or your own messages"
+   },
+   "file": {
+    "name": "xgram-Auto-Responder-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Responder-1.0.0.xg.js",
+    "size": 10678,
+    "sha256": "f9ebd1cade1a149054364769d540eac348151ce77e4c464b7683916d5d4892dc"
+   }
+  },
+  {
+   "id": "xgram.calendar-systems",
+   "slug": "calendar-systems",
+   "name": "Calendar systems",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "ui"
+   ],
+   "icon": "xg://calendar",
+   "description": {
+    "en": "Show dates in the Hijri, Persian, Indian and other calendars"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
+   },
+   "file": {
+    "name": "xgram-Calendar-systems-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Calendar-systems-1.2.0.xg.js",
+    "size": 17442,
+    "sha256": "6963c0eda47769ae9c0a9a12e753acb4ce7273a2f5b7d4116e46a92eb21d1fac"
+   }
+  },
+  {
+   "id": "xgram.call-avatar",
+   "slug": "call-avatar",
+   "name": "Call avatar",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "calls",
+    "ui"
+   ],
+   "icon": "xg://photo",
+   "description": {
+    "en": "Full-screen caller photo instead of the circular avatar in voice calls"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
+   },
+   "file": {
+    "name": "xgram-Call-avatar-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Call-avatar-1.2.0.xg.js",
+    "size": 12948,
+    "sha256": "02539cb4471aca62935ddfbb85dee7d0a47d3202560705e51572aaabe6e5aa09"
+   }
+  },
+  {
+   "id": "xgram.chat-analytics",
+   "slug": "chat-analytics",
+   "name": "Chat Analytics",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "onUpdate(new_message)",
+    "account.read(history, dialogs, peers, messages)",
+    "sqlite"
+   ],
+   "requires": [],
+   "tags": [
+    "chat"
+   ],
+   "icon": "xg://star",
+   "description": {
+    "en": "Per-chat message statistics: totals, top senders, activity by hour and day, with optional history backfill",
+    "fa": "آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه"
+   },
+   "changelog": {
+    "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase"
+   },
+   "file": {
+    "name": "xgram-Chat-Analytics-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.0.xg.js",
+    "size": 10763,
+    "sha256": "4d9b3c81c4844e8131e7953fd759c90e524abb052a63586350f94b61823cd945"
+   }
+  },
+  {
+   "id": "xgram.custom-marks",
+   "slug": "custom-marks",
+   "name": "Custom marks",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "ui",
+    "chat"
+   ],
+   "icon": "xg://edit",
+   "description": {
+    "en": "Your own text for the \"edited\" and \"deleted\" marks on messages",
+    "uk": "Власний текст для міток «змінено» і «видалено» на повідомленнях",
+    "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
+   },
+   "changelog": {
+    "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks"
+   },
+   "file": {
+    "name": "xgram-Custom-marks-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Custom-marks-1.0.0.xg.js",
+    "size": 5329,
+    "sha256": "bb9ca9d6117e887f429816abbab31cc8c7134abdb7b64a4e36a5107648a4b7f4"
+   }
+  },
+  {
+   "id": "xgram.doc-viewer",
+   "slug": "doc-viewer",
+   "name": "Doc Viewer",
+   "author": "Daxo-Developer && @Daxo_OS (original), Xgram port",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed",
+    "clipboard.write"
+   ],
+   "requires": [],
+   "tags": [
+    "media",
+    "tools"
+   ],
+   "icon": "xg://document",
+   "description": {
+    "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-Doc-Viewer-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Doc-Viewer-1.2.0.xg.js",
+    "size": 144817,
+    "sha256": "aa6540d6ae405286959e50dd2a83cda75e7e6da03da24be04b2d5bdfcb815cc3"
+   }
+  },
+  {
+   "id": "xgram.media-saver",
+   "slug": "media-saver",
+   "name": "Media Saver",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "account.read(history, dialogs, peers, messages)",
+    "account.write(forward)"
+   ],
+   "requires": [],
+   "tags": [
+    "media"
+   ],
+   "icon": "xg://download",
+   "description": {
+    "en": "Collects photos, videos, voice notes and documents from a chat to your Saved Messages in batches",
+    "fa": "عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد"
+   },
+   "changelog": {
+    "en": "- pick media kind: photos, videos, voice and music, documents or everything\n- pick how many: 50, 200 or 500 items\n- forwards everything to Saved Messages in silent batches with progress toasts"
+   },
+   "file": {
+    "name": "xgram-Media-Saver-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Media-Saver-1.0.0.xg.js",
+    "size": 6414,
+    "sha256": "3adb347c9375e57041627f35b0142c65128ded9f2c8703657e5b88d9611526dc"
+   }
+  },
+  {
+   "id": "xgram.message-cleaner",
+   "slug": "message-cleaner",
+   "name": "Message Cleaner",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "account.read(history, dialogs, peers)",
+    "account.write(delete, read)"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://delete",
+   "description": {
+    "en": "Bulk delete your own messages in any chat by amount or age, from the chat menu",
+    "fa": "حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت"
+   },
+   "changelog": {
+    "en": "- pick a scope: last 100/500 of your messages, the last 24 hours, 7 or 30 days, or everything\n- safety cap of 1000/3000/5000 messages per run\n- deletes in batches of 100 with progress and a final count"
+   },
+   "file": {
+    "name": "xgram-Message-Cleaner-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Message-Cleaner-1.0.0.xg.js",
+    "size": 6920,
+    "sha256": "92add312b156ae5d089bfb9dc3a44898d5c22f69921d48daf170b0a8716fad27"
+   }
+  },
+  {
+   "id": "xgram.no-vibration",
+   "slug": "no-vibration",
+   "name": "No Vibration",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://settings",
+   "description": {
+    "en": "Deprecated. Turns off haptics, vibration and notification vibration, each on its own switch",
+    "uk": "Застарілий. Вимикає тактильний відгук, вібрацію та вібрацію сповіщень, кожне окремим перемикачем",
+    "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-No-Vibration-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-No-Vibration-1.2.0.xg.js",
+    "size": 4757,
+    "sha256": "95fd78ecabc2bdb59f9dc14e935a1272a9ae3f6745bc42142a3126db688c485d"
+   }
+  },
+  {
+   "id": "xgram.persian-typography",
+   "slug": "persian-typography",
+   "name": "Persian Typography",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://edit",
+   "description": {
+    "en": "Fixes outgoing Persian text: half-spaces, Arabic to Persian letters, punctuation spacing and optional Persian digits",
+    "fa": "متن فارسی خروجی را اصلاح می‌کند: نیم‌فاصله، حروف عربی به فارسی، فاصله علائم نگارشی و ارقام فارسی اختیاری"
+   },
+   "changelog": {
+    "en": "- half-space fixes: میروم to می‌روم, کتاب ها to کتاب‌ها\n- Arabic ي/ك to Persian ی/ک\n- removes a stray space before punctuation\n- optional Latin to Persian digits, links and ids left alone\n- message formatting entities are remapped safely; live preview in the settings"
+   },
+   "file": {
+    "name": "xgram-Persian-Typography-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Persian-Typography-1.0.0.xg.js",
+    "size": 14826,
+    "sha256": "1679fb4480572e3a41f75d29a7d89b2048362be5269c7b0b198694853c7f06f4"
+   }
+  },
+  {
+   "id": "xgram.reg-date",
+   "slug": "reg-date",
+   "name": "Registration Date",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [],
+   "requires": [],
+   "tags": [
+    "chat",
+    "tools"
+   ],
+   "icon": "xg://settings",
+   "description": {
+    "en": "Deprecated. Estimated account registration date in the profile menu",
+    "uk": "Застарілий. Орієнтовна дата реєстрації акаунта в меню профілю",
+    "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0"
+   },
+   "file": {
+    "name": "xgram-Registration-Date-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Registration-Date-1.0.0.xg.js",
+    "size": 6191,
+    "sha256": "e0140b812558132182959400860a4e98f04e693048886a254f1eb442924b9bf9"
+   }
+  },
+  {
+   "id": "xgram.sticker-maker",
+   "slug": "sticker-maker",
+   "name": "Sticker Maker",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "account.read(messages, peers)",
+    "account.write(send)"
+   ],
+   "requires": [],
+   "tags": [
+    "media"
+   ],
+   "icon": "xg://share",
+   "description": {
+    "en": "Turns any photo into a ready-to-send 512px sticker file from the message menu",
+    "fa": "هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند"
+   },
+   "changelog": {
+    "en": "- padded square with transparent edges or full square center crop\n- sends the png as a document to the chat or Saved Messages\n- forward it to @Stickers to build a pack"
+   },
+   "file": {
+    "name": "xgram-Sticker-Maker-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Sticker-Maker-1.0.0.xg.js",
+    "size": 5766,
+    "sha256": "4535a5de37daaa08d847efb8e7ac2977791bf9d7284c7a347eb2dad0a77031a4"
+   }
+  },
+  {
+   "id": "xgram.text-animation",
+   "slug": "text-animation",
+   "name": "Text animation",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "ui",
+    "chat"
+   ],
+   "icon": "xg://edit",
+   "description": {
+    "en": "Deprecated. Animated typing and deleting in the message input"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-Text-animation-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
+    "size": 42572,
+    "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
+   }
+  },
+  {
+   "id": "xgram.voice-changer",
+   "slug": "voice-changer",
+   "name": "Voice Changer",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "media",
+    "calls"
+   ],
+   "icon": "xg://mute",
+   "description": {
+    "en": "Changes your voice in voice messages, video messages and calls",
+    "uk": "Змінює ваш голос у голосових, відеоповідомленнях і дзвінках",
+    "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-Voice-Changer-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Voice-Changer-1.2.0.xg.js",
+    "size": 12545,
+    "sha256": "1063631267253dad97db319a44e38597932fe3d98cb22ac83da03a48184f58c6"
+   }
+  },
+  {
+   "id": "xgram.yandex",
+   "slug": "yandex",
+   "name": "Yandex",
+   "author": "Xgram",
+   "version": "1.2.0",
+   "api": 1,
+   "grants": [
+    "fetch(translate.api.cloud.yandex.net)",
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "ai",
+    "integrations"
+   ],
+   "icon": null,
+   "description": {
+    "en": "Yandex Cloud Translate and Yandex static maps"
+   },
+   "changelog": {
+    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+   },
+   "file": {
+    "name": "xgram-Yandex-1.2.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Yandex-1.2.0.xg.js",
+    "size": 9924,
+    "sha256": "11bca12d04fcad4a2ea6b59d37f16ba18e1bb4895a78d9bcc6d9cd2ffbfc42e3"
+   }
+  }
+ ]
 }
