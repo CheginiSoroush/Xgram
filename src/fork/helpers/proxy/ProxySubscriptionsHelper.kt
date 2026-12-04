@@ -35,38 +35,64 @@ object ProxySubscriptionsHelper {
 
     private const val INTERVAL_MS = 4 * 60 * 60 * 1000L
     private const val FIRST_DELAY_MS = 45_000L
-    private const val FETCH_MS = 20_000
+    private const val FETCH_MS = 10_000
+    private const val FETCH_THREADS = 6
+    private const val FETCH_BUDGET_MS = 30_000L
+    private const val CYCLE_MS = 110_000L
     private const val MAX_FEED_BYTES = 3_000_000
     private const val MAX_LINK = 8192
     private const val V2_PARSE_CAP = 900
-    private const val MT_CANDIDATES = 300
-    private const val V2_CANDIDATES = 300
-    private const val TCP_MS = 3500
+    private const val MT_CANDIDATES = 200
+    private const val V2_CANDIDATES = 200
+    private const val TCP_MS = 2500
     private const val TCP_THREADS = 12
-    private const val TCP_BUDGET_MS = 30_000L
+    private const val TCP_BUDGET_MS = 12_000L
     private const val MT_TCP_KEEP = 80
-    private const val MT_CHECK_BUDGET_MS = 45_000L
+    private const val MT_CHECK_BUDGET_MS = 20_000L
     private const val MT_KEEP = 40
     private const val MT_FALLBACK_MIN = 5
-    private const val V2_TCP_KEEP = 60
-    private const val V2_PROBE_WAVE = 24
+    private const val V2_TCP_KEEP = 40
+    private const val V2_PROBE_WAVE = 20
     private const val V2_PROBE_THREADS = 6
-    private const val V2_PROBE_BUDGET_MS = 75_000L
+    private const val V2_PROBE_BUDGET_MS = 25_000L
     private const val V2_PROBE_OK_MIN = 8
     private const val V2_FILL_MIN = 10
     private const val V2_FILL_MAX = 20
     private const val V2_KEEP = 40
 
+    private class Feed(val primary: String, val mirror: String? = null)
+
+    // raw.githubusercontent.com is filtered in some regions (notably Iran),
+    // so every feed carries a jsdelivr CDN mirror that serves the same file.
     private val FEEDS = listOf(
-        "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
-        "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
-        "https://cdn.jsdelivr.net/gh/SoliSpirit/mtproto@master/all_proxies.txt",
-        "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
-        "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
-        "https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge.txt",
-        "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
-        "https://raw.githubusercontent.com/pashadolf/Eternal-Sub/main/gemini-sub.txt",
-        "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/main/sub.txt",
+        Feed(
+            "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
+            "https://cdn.jsdelivr.net/gh/tgmtproxy/telegram-mtproto-proxy-list@main/proxies.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
+            "https://cdn.jsdelivr.net/gh/SoliSpirit/mtproto@master/all_proxies.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
+            "https://cdn.jsdelivr.net/gh/ALIILAPRO/MTProtoProxy@main/mtproto.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
+            "https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
+            "https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/v2ray/all_sub.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/pashadolf/Eternal-Sub/main/gemini-sub.txt",
+            "https://cdn.jsdelivr.net/gh/pashadolf/Eternal-Sub@main/gemini-sub.txt",
+        ),
+        Feed(
+            "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/main/sub.txt",
+            "https://cdn.jsdelivr.net/gh/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub@main/sub.txt",
+        ),
     )
 
     private val V2_SCHEMES = arrayOf("vmess://", "vless://", "trojan://", "ss://")
@@ -166,14 +192,14 @@ object ProxySubscriptionsHelper {
         if (running) return
         running = true
         try {
+            val deadline = SystemClock.elapsedRealtime() + CYCLE_MS
             val mt = LinkedHashMap<String, ProxySettings>(512)
             val v2 = LinkedHashMap<String, V2RayServer>(512)
-            for (feed in feeds()) {
-                val text = fetch(feed) ?: continue
+            for (text in fetchAll(feeds())) {
                 collect(text, mt, v2)
             }
-            val list = rankMt(mt.values) + rankV2(v2.values)
-            store(list)
+            val list = rankMt(mt.values, deadline) + rankV2(v2.values, deadline)
+            if (list.isNotEmpty()) store(list)
         } catch (t: Throwable) {
             FileLog.e(t)
         } finally {
@@ -182,17 +208,29 @@ object ProxySubscriptionsHelper {
         }
     }
 
-    private fun feeds(): List<String> {
+    private fun feeds(): List<Feed> {
         val custom = XgConfig.PROXY_SUB_FEEDS.value
             .lineSequence()
             .map { it.trim() }
             .filter { it.startsWith("http://", true) || it.startsWith("https://", true) }
+            .map { Feed(it) }
             .toList()
-        return (FEEDS + custom).distinct()
+        return (FEEDS + custom).distinctBy { it.primary }
     }
 
-    private fun fetch(feed: String): String? = try {
-        val response = Http.request(url = feed, connectTimeout = FETCH_MS, readTimeout = FETCH_MS)
+    // All feeds download in parallel; each one falls back to its CDN mirror
+    // when the primary host is unreachable, so a filtered host no longer
+    // serializes the whole fetch phase behind long timeouts.
+    private fun fetchAll(list: List<Feed>): List<String> =
+        mapParallel(list, FETCH_THREADS, FETCH_BUDGET_MS) { feed -> fetch(feed) }.filterNotNull()
+
+    private fun fetch(feed: Feed): String? {
+        fetchOne(feed.primary)?.let { return it }
+        return feed.mirror?.let { fetchOne(it) }
+    }
+
+    private fun fetchOne(url: String): String? = try {
+        val response = Http.request(url = url, connectTimeout = FETCH_MS, readTimeout = FETCH_MS)
         if (response.code == 200 && response.body.isNotEmpty() && response.body.length <= MAX_FEED_BYTES) response.body else null
     } catch (t: Throwable) {
         FileLog.e(t)
@@ -272,23 +310,20 @@ object ProxySubscriptionsHelper {
         return shuffled.subList(0, max).toList()
     }
 
-    private fun <T> testBatch(items: List<T>, threads: Int, budgetMs: Long, test: (T) -> Long?): List<Pair<T, Long>> {
+    private fun <T, R> mapParallel(items: List<T>, threads: Int, budgetMs: Long, work: (T) -> R?): List<R> {
         if (items.isEmpty()) return emptyList()
         val pool = Executors.newFixedThreadPool(minOf(threads, items.size)) { r ->
             Thread(r, "xgram-sub-ping").apply { isDaemon = true }
         }
-        val answered = ArrayList<Pair<T, Long>>()
+        val out = ArrayList<R>()
         try {
             val callables = items.map { item ->
-                Callable<Pair<T, Long>?> {
-                    val ms = test(item)
-                    if (ms == null) null else item to ms
-                }
+                Callable<R?> { work(item) }
             }
             for (future in pool.invokeAll(callables, budgetMs, TimeUnit.MILLISECONDS)) {
                 if (future.isCancelled) continue
                 try {
-                    future.get()?.let { answered.add(it) }
+                    future.get()?.let { out.add(it) }
                 } catch (_: Throwable) {
                 }
             }
@@ -296,8 +331,11 @@ object ProxySubscriptionsHelper {
         } finally {
             pool.shutdownNow()
         }
-        return answered
+        return out
     }
+
+    private fun <T> testBatch(items: List<T>, threads: Int, budgetMs: Long, test: (T) -> Long?): List<Pair<T, Long>> =
+        mapParallel(items, threads, budgetMs) { item -> test(item)?.let { item to it } }
 
     private fun tcpTime(host: String, port: Int): Long? {
         val socket = Socket()
@@ -315,7 +353,7 @@ object ProxySubscriptionsHelper {
         }
     }
 
-    private fun rankMt(candidates: Collection<ProxySettings>): List<Entry> {
+    private fun rankMt(candidates: Collection<ProxySettings>, deadline: Long): List<Entry> {
         val reachable = testBatch(
             sample(candidates, MT_CANDIDATES).filter { !it.address.isNullOrEmpty() },
             TCP_THREADS,
@@ -324,6 +362,9 @@ object ProxySubscriptionsHelper {
             .sortedBy { it.second }
             .take(MT_TCP_KEEP)
         if (reachable.isEmpty()) return emptyList()
+        if (SystemClock.elapsedRealtime() >= deadline) {
+            return reachable.take(MT_KEEP).map { (settings, ms) -> Entry(true, settings.getLink(), name(settings), ms.toInt()) }
+        }
         val latch = CountDownLatch(reachable.size)
         val checked = Collections.synchronizedList(ArrayList<Pair<ProxySettings, Long>>())
         for ((settings, _) in reachable) {
@@ -347,7 +388,7 @@ object ProxySubscriptionsHelper {
 
     private fun name(settings: ProxySettings): String = "${settings.address.orEmpty()}:${settings.port}"
 
-    private fun rankV2(candidates: Collection<V2RayServer>): List<Entry> {
+    private fun rankV2(candidates: Collection<V2RayServer>, deadline: Long): List<Entry> {
         val tcp = testBatch(sample(candidates, V2_CANDIDATES), TCP_THREADS, TCP_BUDGET_MS) {
             tcpTime(it.host, it.port)
         }.sortedBy { it.second }
@@ -355,7 +396,7 @@ object ProxySubscriptionsHelper {
         val probed = ArrayList<Pair<V2RayServer, Long>>()
         val probedIndices = HashSet<Int>()
         var index = 0
-        while (index < tcp.size && index < V2_TCP_KEEP && probed.size < V2_PROBE_OK_MIN) {
+        while (index < tcp.size && index < V2_TCP_KEEP && probed.size < V2_PROBE_OK_MIN && SystemClock.elapsedRealtime() < deadline) {
             val end = minOf(index + V2_PROBE_WAVE, tcp.size, V2_TCP_KEEP)
             val wave = tcp.subList(index, end)
             if (wave.isEmpty()) break
