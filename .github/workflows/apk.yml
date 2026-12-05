@@ -525,17 +525,25 @@ jobs:
         run: |
           tag='${{ needs.meta.outputs.tag }}'
 
-          # English notes for GitHub (persian fallback), from changelogs/<buildDate>.md (full markdown).
-          # The support bot (/updates, /release) mirrors this body, so it must be english.
+          # Bilingual notes for GitHub: english first (the support bot /updates and /release
+          # mirrors this body and foreign users read english), then the persian section,
+          # both from changelogs/<buildDate>.md (full markdown).
           notes_en=''
+          notes_fa=''
           if [ -f "out/release-notes.json" ]; then
             notes_en=$(jq -r '.md.en // .md.fa // empty' out/release-notes.json)
+            notes_fa=$(jq -r '.md.fa // empty' out/release-notes.json)
           fi
-          if [ -n "$notes_en" ]; then
-            printf '%s' "$notes_en" > release_body.md
-          else
-            printf 'Release %s\n' "$tag" > release_body.md
-          fi
+          {
+            if [ -n "$notes_en" ]; then
+              printf '%s' "$notes_en"
+            else
+              printf 'Release %s' "$tag"
+            fi
+            if [ -n "$notes_fa" ] && [ "$notes_fa" != "$notes_en" ]; then
+              printf '\n\n**یادداشت‌های فارسی**\n\n%s' "$notes_fa"
+            fi
+          } > release_body.md
 
           # Pre-releases skip this step (see `if:` above).
           prev_tag=$(gh release list --exclude-pre-releases --limit 1 --json tagName -q '.[0].tagName' 2>/dev/null || echo "")
