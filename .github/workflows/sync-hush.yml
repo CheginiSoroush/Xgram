@@ -35,7 +35,7 @@ jobs:
       - name: Commit ledger update
         if: steps.sync.outputs.changed == 'true'
         run: |
-          git config user.name "xgram-sync"
+          git config user.name "CheginiSoroush"
           git config user.email "178885960+CheginiSoroush@users.noreply.github.com"
           git add .sync patches/hush/hush-map.json
           if git diff --cached --quiet; then
