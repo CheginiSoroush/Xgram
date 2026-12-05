@@ -3,7 +3,7 @@ name: Sync HushTelegram upstream
 # Daily watch on SysAdminDoc/HushTelegram (GPL-3.0).
 # When upstream moves, this workflow updates the porting ledger
 # (patches/hush/hush-map.json + .sync state), opens or refreshes a tracking issue
-# listing what must be ported, and leaves the actual porting to the agent sessions.
+# listing what must be ported, and leaves the actual porting to follow-up work sessions.
 # It deliberately does NOT trigger a build: a rebuild only makes sense once the
 # new patches have actually been ported into the source tree.
 
