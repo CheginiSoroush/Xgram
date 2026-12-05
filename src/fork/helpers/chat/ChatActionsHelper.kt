@@ -37,11 +37,11 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.ChatObject
 import org.telegram.messenger.LocaleController
-import org.telegram.messenger.MediaController
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
+import com.xgram.helpers.download.BatchDownloadQueue
 import org.telegram.messenger.UserObject
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLRPC
@@ -1243,15 +1243,13 @@ object ChatActionsHelper {
         val fragment = menu.fragment
         val parent = fragment.parentActivity ?: return
         if (requestStoragePermissionIfNeeded(parent)) return
-        val files = collectSelected(menu).filter { it.isDocument || it.isMusic }
-        if (files.isEmpty()) return
-        val type = if (files.all { it.isMusic }) BulletinFactory.FileType.AUDIOS else BulletinFactory.FileType.UNKNOWNS
-        MediaController.saveFilesFromMessages(parent, fragment.accountInstance, ArrayList(files)) { count ->
-            if (count > 0 && fragment.parentActivity != null) {
-                BulletinFactory.of(fragment).createDownloadBulletin(type, count, fragment.resourceProvider).show()
-            }
+        if (BatchDownloadQueue.enqueue(fragment, collectSelected(menu))) {
+            menu.clearSelection.run()
+        } else {
+            BulletinFactory.of(fragment)
+                .createErrorBulletin(LocaleController.getString(R.string.XgBatchQueueNothing))
+                .show()
         }
-        menu.clearSelection.run()
     }
 
     private fun saveSelectionToGallery(menu: SelectionMenu) {

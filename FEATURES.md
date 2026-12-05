@@ -150,7 +150,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 ### media, camera & player
 
-- **save what you see** — background downloads with progress and cancel, download button for selected files in profile media and search, "save to downloads" for voice messages, file-size badge on photos, date in saved file names
+- **save what you see** — background downloads with progress and cancel, download button for selected files in chats, profile media and search: the selection goes into a queue that downloads and saves one file at a time under a progress notification with pause, resume and cancel; the queue survives closing the app, a locked screen and process death and picks up where it stopped, "save to downloads" for voice messages, file-size badge on photos, date in saved file names
 - outgoing media shows conversion percentage while processing and byte progress during upload - *inspired by NagramXTurbo (@temporaryna)*
 - **photos, gifs & stickers** — hd photos at q87 without double compression, small gifs in bubbles, whole sticker or emoji pack as zip
 - **square camera tile** — the attach gallery camera takes one cell

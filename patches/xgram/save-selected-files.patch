@@ -1,15 +1,35 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
 Date: Sat, 3 Oct 2026 13:15:27 +0300
-Subject: Save selected files from profile media and search
+Subject: Save selected files from profile media and search with a resumable batch download queue
 
 ---
+ TMessagesProj/src/main/AndroidManifest.xml               | 8 ++++++++
  .../java/org/telegram/messenger/MediaController.java     | 2 +-
  .../java/org/telegram/ui/Components/SearchViewPager.java | 9 +++++++++
  .../org/telegram/ui/Components/SharedMediaLayout.java    | 9 +++++++++
  .../src/main/java/org/telegram/ui/DialogsActivity.java   | 2 +-
- 4 files changed, 20 insertions(+), 2 deletions(-)
+ 5 files changed, 28 insertions(+), 2 deletions(-)
 
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -909,6 +909,14 @@
+             android:permission="android.permission.BIND_JOB_SERVICE"
+             android:foregroundServiceType="dataSync"
+         />
++        <service
++            android:name="com.xgram.helpers.download.BatchDownloadService"
++            android:exported="false"
++            android:foregroundServiceType="specialUse">
++            <property
++                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
++                android:value="Downloads media the user queued for saving" />
++        </service>
+         <service
+             android:name=".BringAppForegroundService"
+             android:enabled="true"
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
@@ -50,7 +70,7 @@ index 0000000..0000000 100644
  
      public void onActionBarItemClick(int id) {
 +        if (id == xgSaveItemId) {
-+            com.xgram.helpers.chat.SaveSelectedFilesHelper.save(parent, selectedFiles.values());
++            com.xgram.helpers.download.BatchDownloadQueue.save(parent, selectedFiles.values());
 +            hideActionMode();
 +            return;
 +        }
@@ -84,7 +104,7 @@ index 0000000..0000000 100644
  
      public void onActionBarItemClick(View v, int id) {
 +        if (id == xg_saveFiles) {
-+            com.xgram.helpers.chat.SaveSelectedFilesHelper.save(profileActivity, selectedFiles);
++            com.xgram.helpers.download.BatchDownloadQueue.save(profileActivity, selectedFiles);
 +            closeActionMode(false);
 +            return;
 +        }

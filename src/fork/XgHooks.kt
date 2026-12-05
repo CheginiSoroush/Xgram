@@ -92,6 +92,7 @@ object XgHooks {
             ProxyVpnHelper.init(context)
             UrlCleanerHelper.preload()
         }
+        com.xgram.helpers.download.BatchDownloadQueue.resumeIfNeeded()
         if (BuildConfig.XG_BUILD_TYPE == "debug") SearchRegistry.verifySlugs()
         // #if PLUGINS
         PluginManager.init(context)
