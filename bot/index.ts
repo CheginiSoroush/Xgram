@@ -9,6 +9,12 @@ import { checkReleases, fetchRelease, postRelease, buildReleaseText, fmtSize, md
 const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
 const isadmin = (id: number) => ADMIN_ID > 0 && id === ADMIN_ID
 
+// never let a stray rejection or exception kill the whole bot — log and keep polling
+process.on('uncaughtException', (e) => console.log('[crash-guard] uncaughtException:', e?.stack || e))
+process.on('unhandledRejection', (e: any) => console.log('[crash-guard] unhandledRejection:', e?.stack || e?.message || e))
+process.on('SIGTERM', () => { console.log('[bot] SIGTERM'); process.exit(0) })
+process.on('SIGINT', () => { console.log('[bot] SIGINT'); process.exit(0) })
+
 function userName(m: any) {
   const u = m.from
   return [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || String(u.id)
@@ -524,7 +530,9 @@ async function main() {
       for (const u of updates) {
         offset = u.update_id + 1
         if (u.channel_post || u.edited_message) continue
-        await handleUpdate(u)
+        // fire-and-forget: slow handlers (broadcast, /apk upload, /release post)
+        // must never block the getUpdates loop or the bot looks dead
+        handleUpdate(u).catch((e) => console.log('[update] handler error:', (e as Error).message))
       }
     } catch (e) {
       const msg = (e as Error).message

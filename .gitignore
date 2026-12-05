@@ -22,7 +22,6 @@ worktree/
 /src/native/vendor/
 # private extera overlay
 /extera-plugins/
-
 # local credential copies
 .sync/
 bot/data/
