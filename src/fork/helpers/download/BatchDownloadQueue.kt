@@ -499,7 +499,9 @@ object BatchDownloadQueue {
     }
 
     // ---- notification ----
-    internal fun buildNotification(context: Context): Notification {
+    internal fun buildNotification(context: Context): Notification = buildBuilder(context).build()
+
+    private fun buildBuilder(context: Context): Notification.Builder {
         ensureChannel(context)
         val total = items.size
         val processed = items.count { it.state == STATE_DONE || it.state == STATE_FAILED }
@@ -529,7 +531,7 @@ object BatchDownloadQueue {
         if (total > 0) {
             builder.setProgress(total, shown, false)
         }
-        return builder.build()
+        return builder
     }
 
     internal fun updateNotification() {
@@ -540,13 +542,13 @@ object BatchDownloadQueue {
     private fun updateNotification(loaded: Long, total: Long) {
         if (!serviceRunning) return
         val context = ApplicationLoader.applicationContext
-        val notification = buildNotification(context)
+        val builder = buildBuilder(context)
         val item = current
         if (item != null && total > 0) {
-            notification.setContentText("${item.name} · ${AndroidUtilities.formatFileSize(loaded)} / ${AndroidUtilities.formatFileSize(total)}")
-            notification.setProgress(100, ((loaded * 100) / total).toInt().coerceIn(0, 100), false)
+            builder.setContentText("${item.name} · ${AndroidUtilities.formatFileSize(loaded)} / ${AndroidUtilities.formatFileSize(total)}")
+            builder.setProgress(100, ((loaded * 100) / total).toInt().coerceIn(0, 100), false)
         }
-        post(context, notification)
+        post(context, builder.build())
     }
 
     private fun postSummary(title: String, text: String) {
