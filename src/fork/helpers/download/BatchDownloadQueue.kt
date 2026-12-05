@@ -34,6 +34,8 @@ object BatchDownloadQueue {
     const val ACTION_RESUME = "com.xgram.batch.RESUME"
     const val ACTION_CANCEL = "com.xgram.batch.CANCEL"
     const val NOTIFICATION_ID = 985120
+    // xgram: the summary lives on its own id so stopping the foreground service cannot wipe it
+    private const val SUMMARY_NOTIFICATION_ID = 985121
 
     private const val CHANNEL_ID = "xg_batch_download"
     private const val STATE_PENDING = 0
@@ -160,8 +162,8 @@ object BatchDownloadQueue {
             cancelCurrentLoad(item)
             item.state = STATE_PENDING
             current = null
-            persist()
         }
+        persist()
         updateNotification()
     }
 
@@ -191,6 +193,7 @@ object BatchDownloadQueue {
     private val watchdogRunnable = Runnable { watchdogTick() }
 
     private fun scheduleWatchdog() {
+        if (watchdogScheduled) return
         watchdogScheduled = true
         AndroidUtilities.runOnUIThread(watchdogRunnable, STALL_CHECK_MS)
     }
@@ -369,13 +372,16 @@ object BatchDownloadQueue {
     }
 
     private fun finishQueue() {
-        val summary = LocaleController.formatString(R.string.XgBatchQueueDoneText, doneCount, failedCount)
+        // xgram: count from the items themselves so the numbers survive a process restart mid-queue
+        val done = items.count { it.state == STATE_DONE }
+        val failed = items.count { it.state == STATE_FAILED }
+        val summary = LocaleController.formatString(R.string.XgBatchQueueDoneText, done, failed)
         items.clear()
         doneCount = 0
         failedCount = 0
         persist()
-        postSummary(LocaleController.getString(R.string.XgBatchQueueDoneTitle), summary)
         stopService()
+        postSummary(LocaleController.getString(R.string.XgBatchQueueDoneTitle), summary)
     }
 
     // ---- events ----
@@ -464,6 +470,8 @@ object BatchDownloadQueue {
             for (i in 0 until array.length()) {
                 val o = array.getJSONObject(i)
                 val state = o.optInt("t", STATE_PENDING)
+                // xgram: only work that is still pending resumes, finished or failed entries drop
+                if (state == STATE_DONE || state == STATE_FAILED) continue
                 items.add(
                     Item(
                         o.optInt("a"),
@@ -475,6 +483,7 @@ object BatchDownloadQueue {
                     )
                 )
             }
+            if (items.isNotEmpty()) paused = array.getJSONObject(0).optBoolean("p", false)
         } catch (_: Throwable) {
             items.clear()
         }
@@ -491,6 +500,7 @@ object BatchDownloadQueue {
                 o.put("n", item.name)
                 o.put("s", item.size)
                 o.put("t", item.state)
+                o.put("p", paused)
                 array.put(o)
             }
             XgConfig.BATCH_QUEUE_DATA.value = array.toString()
@@ -561,12 +571,12 @@ object BatchDownloadQueue {
             .setAutoCancel(true)
             .setContentIntent(contentIntent(context))
             .build()
-        post(context, notification)
+        post(context, notification, SUMMARY_NOTIFICATION_ID)
     }
 
-    private fun post(context: Context, notification: Notification) {
+    private fun post(context: Context, notification: Notification, id: Int = NOTIFICATION_ID) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.notify(NOTIFICATION_ID, notification)
+        manager.notify(id, notification)
     }
 
     private fun builder(context: Context): Notification.Builder =
