@@ -70,7 +70,7 @@ index 0000000..0000000 100644
  
      public void onActionBarItemClick(int id) {
 +        if (id == xgSaveItemId) {
-+            com.xgram.helpers.download.BatchDownloadQueue.save(parent, selectedFiles.values());
++            com.xgram.helpers.download.BatchDownloadQueue.enqueue(parent, selectedFiles.values());
 +            hideActionMode();
 +            return;
 +        }
