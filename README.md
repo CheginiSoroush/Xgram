@@ -2,37 +2,59 @@
   <img src="assets/banner.svg" width="100%" alt="Xgram" />
 </p>
 
-# Xgram
+<p align="center">
+  <a href="https://github.com/CheginiSoroush/Xgram/releases/latest"><img src="https://img.shields.io/github/v/release/CheginiSoroush/Xgram?style=flat-square&color=8B5CF6&label=release" alt="release"/></a>
+  <img src="https://img.shields.io/badge/platform-Android%20arm64-170B2E?style=flat-square" alt="platform"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=flat-square" alt="license"/></a>
+  <a href="https://t.me/Xgram_hub"><img src="https://img.shields.io/badge/telegram-%40Xgram__hub-8B5CF6?style=flat-square" alt="channel"/></a>
+  <a href="https://github.com/CheginiSoroush/Xgram/stargazers"><img src="https://img.shields.io/github/stars/CheginiSoroush/Xgram?style=flat-square&color=8B5CF6" alt="stars"/></a>
+</p>
 
-an independent telegram client for android, built as an stgit patchset on top of the official [telegram for android](https://github.com/DrKLO/Telegram) source.
+<p align="center"><b>English</b> · <a href="#فارسی">فارسی</a></p>
 
-[download](https://github.com/CheginiSoroush/Xgram/releases) · [website](https://xgram.app) · [channel](https://t.me/xgramapp)
+**Xgram** is an independent Telegram client for Android, privacy-first and deeply customizable — built as a patchset on top of the official [Telegram for Android](https://github.com/DrKLO/Telegram) source. Everything it adds lives under **Settings → Xgram**.
+
+- **[website](https://cheginisoroush.github.io/Xgram/)** · **[download](https://github.com/CheginiSoroush/Xgram/releases/latest)** · **[channel](https://t.me/Xgram_hub)** · **[release bot](https://t.me/xgramci_bot)**
+
+---
 
 ## highlights
 
-everything Xgram adds lives in **Settings → Xgram**, grouped into pages. the full list is in [FEATURES.md](FEATURES.md).
-
-- [ghost mode](FEATURES.md#privacy--protection): hide read receipts, story views, online status and typing.
-- [kept deleted messages](FEATURES.md#privacy--protection): keep deleted messages and browse the edit history.
-- [protected content](FEATURES.md#unlocks--restrictions): copy, save and forward from protected chats.
-- [translation & ai](FEATURES.md#translation--ai): translate chats, transcribe voice, use your own ai providers.
-- [local chat folders](FEATURES.md#chat-list--folders): create more folders after reaching telegram's limit.
-- [custom interface](FEATURES.md#appearance--customization): themes, tabs, chat layout and message menus.
-- [plugin system](FEATURES.md#proxy-plugins--performance): plugins from the catalog or your own with the sdk.
-
-## docs
-
-| guide | contents |
+| area | what you get |
 | --- | --- |
-| [all features](FEATURES.md) | every Xgram feature |
-| [removed features](docs/removed.md) | what was removed and why |
-| [build guide](https://xgram.app/build) | prerequisites, setup and signing |
-| [plugin sdk](sdk/docs/README.md) | plugin api and authoring |
-| [docs index](docs/README.md) | contributor guides and skills |
+| [privacy & protection](FEATURES.md#privacy--protection) | ghost mode, deleted messages and edit history kept locally, presence logger, read time, no analytics |
+| [unlocks & restrictions](FEATURES.md#unlocks--restrictions) | copy, save and forward from protected chats, screenshots anywhere, device spoof, local premium ui |
+| [translation & ai](FEATURES.md#translation--ai) | whole-chat translation via google, deepl or your own llm, free voice transcription, ai per task |
+| [appearance & customization](FEATURES.md#appearance--customization) | ios-style design, liquid glass, signature themes, bottom tab editor, channel feed, material 3 player |
+| [messages & sending](FEATURES.md#messages--sending) | forward all messages, auto-forward rules, bookmarks, export chat, 720p round videos |
+| [media & downloads](FEATURES.md#media-camera--player) | batch download queue that survives app close, lock screen and process death, hd photos |
+| [chat list & folders](FEATURES.md#chat-list--folders) | local folders beyond the server limit, unread chats first |
+| [notifications & calls](FEATURES.md#notifications--calls) | unifiedpush without google play, background service, silence non-contacts |
+| [proxy, plugins & performance](FEATURES.md#proxy-plugins--performance) | built-in v2ray (vmess, vless, trojan, ss), websocket tunnel, proxy subscriptions, plugin market |
+| [debloat & premium noise](FEATURES.md#debloat--premium-noise) | hide gifts, premium badges, upsells, banners and prompts |
 
-## quick start
+the complete list — 100+ features — is in [FEATURES.md](FEATURES.md).
 
-signed apks are on the [releases](https://github.com/CheginiSoroush/Xgram/releases) page.
+## download
+
+signed apks are on the [releases](https://github.com/CheginiSoroush/Xgram/releases/latest) page:
+
+| file | what it is |
+| --- | --- |
+| `xgram-arm64-*.apk` | the app |
+| `xgram-plugins-arm64-*.apk` | the app with the plugin market bundled |
+
+the app checks for new releases in-app and the [@xgramci_bot](https://t.me/xgramci_bot) posts every build to the [channel](https://t.me/Xgram_hub) with changelog and apks.
+
+## plugins
+
+plugins are javascript files running in a sandboxed quickjs runtime with explicit permission grants. install from the in-app **plugin market** or write your own:
+
+- [plugin sdk & docs](sdk/docs/README.md) — api, grants and authoring
+- [bundled catalog](plugins/catalog.json) — what ships with the market
+- typings: `@xgram/plugin-types` · cli: `@xgram/cli`
+
+## build
 
 ```sh
 git clone https://github.com/CheginiSoroush/Xgram.git xgram
@@ -41,10 +63,60 @@ bun install
 bun run setup
 ```
 
-## credits
+the build guide lives on the [website](https://cheginisoroush.github.io/Xgram/).
 
-Xgram is built on the open-source [telegram for android](https://github.com/DrKLO/Telegram) client, released under GPL-2.0-or-later. thanks to the forks credited next to each feature in [FEATURES.md](FEATURES.md).
+## credits & license
 
-## license
+built on the open-source [telegram for android](https://github.com/DrKLO/Telegram) client (GPL-2.0-or-later); thanks to the forks credited next to each feature in [FEATURES.md](FEATURES.md). the patchset and fork code are released under the [MIT license](LICENSE); the telegram name and branding belong to their owners. **xgram is not affiliated with telegram.**
 
-the patchset and fork code are released under the [MIT license](LICENSE). the built app contains telegram for android (GPL-2.0-or-later) and other third-party components under their own licenses.
+---
+
+<a id="فارسی"></a>
+
+<div dir="rtl">
+
+<p align="center"><a href="#readme">English</a> · <b>فارسی</b></p>
+
+# اکس‌گرام
+
+کلاینت مستقل تلگرام برای اندروید — با تمرکز روی حریم خصوصی و شخصی‌سازی عمیق. ساخته‌شده روی سورس رسمی [تلگرام اندروید](https://github.com/DrKLO/Telegram) و همه‌ی امکاناتش زیر **تنظیمات ← Xgram** قرار داره.
+
+**[دانلود آخرین نسخه](https://github.com/CheginiSoroush/Xgram/releases/latest)** · **[کانال تلگرام](https://t.me/Xgram_hub)** · **[بات اطلاع‌رسانی](https://t.me/xgramci_bot)** · **[وب‌سایت](https://cheginisoroush.github.io/Xgram/)**
+
+## امکانات برجسته
+
+| بخش | چیزی که می‌گیری |
+| --- | --- |
+| [حریم خصوصی](FEATURES.md#privacy--protection) | حالت شبح، پیام‌های حذف‌شده و تاریخچه‌ی ویرایش‌ها حفظ می‌شن، لاگر آنلاین، بدون آنالیتیکس |
+| [شکستن محدودیت‌ها](FEATURES.md#unlocks--restrictions) | کپی و ذخیره از چت‌های محافظت‌شده، اسکرین‌شات همه‌جا، جعل دستگاه، قابلیت‌های پرمیوم محلی |
+| [ترجمه و هوش مصنوعی](FEATURES.md#translation--ai) | ترجمه کل چت با گوگل، دیپل یا LLM خودت، تبدیل رایگان صدا به متن |
+| [ظاهر و شخصی‌سازی](FEATURES.md#appearance--customization) | طراحی iOS، افکت شیشه‌ای، تم‌های اختصاصی، ادیتور تب پایین، فید کانال‌ها |
+| [پیام‌ها](FEATURES.md#messages--sending) | فوروارد همه‌ی پیام‌ها، قوانین فوروارد خودکار، بوکمارک، خروجی چت، ویدیوی دایره‌ای 720p |
+| [رسانه و دانلود](FEATURES.md#media-camera--player) | صف دانلود گروهی که با بستن اپ و قفل صفحه زنده می‌مونه، عکس‌های HD |
+| [لیست چت و پوشه‌ها](FEATURES.md#chat-list--folders) | پوشه‌های محلی بدون محدودیت سرور، چت‌های خوانده‌نشده اول |
+| [نوتیفیکیشن و تماس](FEATURES.md#notifications--calls) | UnifiedPush بدون گوگل پلی، سرویس پس‌زمینه، بی‌صدا کردن غریبه‌ها |
+| [پروکسی و پلاگین](FEATURES.md#proxy-plugins--performance) | V2Ray داخلی (VMess، VLESS، Trojan، SS)، تانل وب‌سوکت، اشتراک پروکسی، بازار پلاگین |
+| [حذف مزاحمت‌ها](FEATURES.md#debloat--premium-noise) | مخفی‌کردن هدیه‌ها، نشان‌های پرمیوم، تبلیغات و بنرها |
+
+لیست کامل — بیش از ۱۰۰ قابلیت — در [FEATURES.md](FEATURES.md).
+
+## دانلود
+
+فایل‌های امضاشده در صفحه‌ی [ریلیزها](https://github.com/CheginiSoroush/Xgram/releases/latest):
+
+| فایل | توضیح |
+| --- | --- |
+| `xgram-arm64-*.apk` | خود برنامه |
+| `xgram-plugins-arm64-*.apk` | برنامه همراه با بازار پلاگین |
+
+برنامه خودش داخل اپ نسخه‌ی جدید را چک می‌کند و [@xgramci_bot](https://t.me/xgramci_bot) هر بیلد را با توگل تغییرات به [کانال](https://t.me/Xgram_hub) می‌فرستد.
+
+## پلاگین‌ها
+
+پلاگین‌ها فایل‌های جاوااسکریپت هستند که در محیط ایزوله‌ی QuickJS با مجوزهای صریح اجرا می‌شوند. از **بازار پلاگین** داخل برنامه نصب کن یا خودت بنویس: [مستندات SDK](sdk/docs/README.md).
+
+## مجوز
+
+ساخته‌شده روی [تلگرام اندروید](https://github.com/DrKLO/Telegram) متن‌باز (GPL-2.0+)؛ کد فورک تحت [مجوز MIT](LICENSE) منتشر می‌شود. **اکس‌گرام وابستگی‌ای به تلگرام ندارد** و نام و برند تلگرام متعلق به صاحبان آن است.
+
+</div>
