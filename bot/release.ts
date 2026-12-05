@@ -15,6 +15,7 @@ export interface Asset {
   name: string
   size: number
   url: string
+  apiUrl: string
 }
 export interface Release {
   tag: string
@@ -46,7 +47,7 @@ export async function fetchRelease(): Promise<Release | null> {
         url: r.html_url,
         assets: (r.assets || [])
           .filter((a: any) => a.name.toLowerCase().endsWith('.apk'))
-          .map((a: any) => ({ name: a.name, size: a.size, url: a.browser_download_url })),
+          .map((a: any) => ({ name: a.name, size: a.size, url: a.browser_download_url, apiUrl: a.url })),
       }
     }
   } catch (e) {
@@ -124,7 +125,11 @@ export function buildReleaseText(rel: Release, apkAttached: boolean) {
 }
 
 async function downloadAsset(asset: Asset, dest: string) {
-  const res = await fetch(asset.url, { redirect: 'follow' })
+  // private repos: the html download link rejects api tokens, so pull the asset
+  // through the releases/assets api endpoint with an octet-stream accept header
+  const headers: Record<string, string> = { 'user-agent': 'xgram-release-bot', accept: 'application/octet-stream' }
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const res = await fetch(asset.apiUrl || asset.url, { headers, redirect: 'follow' })
   if (!res.ok) throw new Error(`download HTTP ${res.status}`)
   const buf = await res.arrayBuffer()
   await Bun.write(dest, buf)
