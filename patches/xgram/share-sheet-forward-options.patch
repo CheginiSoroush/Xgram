@@ -1,0 +1,561 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 04:15:27 +0000
+Subject: [PATCH] share sheet: folder chips, forward as text, quote, edit
+
+---
+ .../telegram/ui/Components/ShareAlert.java    | 387 +++++++++++++++++-
+ .../src/main/res/values-fa/strings.xml        |   8 +
+ TMessagesProj/src/main/res/values/strings.xml |   5 +
+ 3 files changed, 391 insertions(+), 9 deletions(-)
+ create mode 100644 TMessagesProj/src/main/res/values-fa/strings.xml
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+@@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
+ import android.view.animation.DecelerateInterpolator;
+ import android.widget.Button;
+ import android.widget.FrameLayout;
++import android.widget.HorizontalScrollView;
+ import android.widget.ImageView;
+ import android.widget.LinearLayout;
+ import android.widget.TextView;
+@@ -111,6 +112,7 @@ import org.telegram.ui.Cells.ProfileSearchCell;
+ import org.telegram.ui.Cells.ShareDialogCell;
+ import org.telegram.ui.Cells.ShareTopicCell;
+ import org.telegram.ui.ChatActivity;
++import org.telegram.ui.Components.EditTextBoldCursor;
+ import org.telegram.ui.Components.Forum.ForumUtilities;
+ import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
+ import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
+@@ -121,6 +123,7 @@ import org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundPro
+ import org.telegram.utils.glass.source.GlassSourceColor;
+ import org.telegram.utils.glass.source.GlassSourceRenderNode;
+ import org.telegram.ui.Components.blur3.utils.Blur3Utils;
++import org.telegram.ui.Components.Switch;
+ import org.telegram.ui.DialogsActivity;
+ import org.telegram.ui.LaunchActivity;
+ import org.telegram.ui.MessageStatisticActivity;
+@@ -179,6 +182,23 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+     protected LongSparseArray<TLRPC.Dialog> selectedDialogs = new LongSparseArray<>();
+     protected Map<TLRPC.Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
+     private SwitchView switchView;
++
++    // xgram: share sheet forward options + filter chips
++    private static final int SHARE_FILTER_ALL = -1;
++    private static final int SHARE_FILTER_USERS = -2;
++    private static final int SHARE_FILTER_GROUPS = -3;
++    private static final int SHARE_FILTER_CHANNELS = -4;
++    private static final int SHARE_FILTER_BOTS = -5;
++    private boolean fwdAsText;
++    private boolean fwdWithQuote;
++    private boolean fwdEditBeforeSend;
++    private CharSequence fwdEditedText;
++    private int shareFilterType = SHARE_FILTER_ALL;
++    private HorizontalScrollView filterChipsScroll;
++    private LinearLayout filterChipsRow;
++    private LinearLayout shareOptionsRow;
++    private final ArrayList<TextView> shareFilterChipViews = new ArrayList<>();
++    private final ArrayList<Integer> shareFilterChipTypes = new ArrayList<>();
+     private int containerViewTop = -1;
+     private boolean fullyShown = false;
+     private boolean includeStory;
+@@ -695,9 +715,10 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 int availableHeight = totalHeight - getPaddingTop();
+ 
+                 int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
+-                int contentSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil(size / 4.0f)) * dp(103) + backgroundPaddingTop;
++                int shareHeaderExtra = getHeaderExtraHeight();
++                int contentSize = dp(103) + dp(48) + shareHeaderExtra + Math.max(2, (int) Math.ceil(size / 4.0f)) * dp(103) + backgroundPaddingTop;
+                 if (topicsGridView.getVisibility() != View.GONE) {
+-                    int topicsSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil((shareTopicsAdapter.getItemCount() - 1) / 4.0f)) * dp(103) + backgroundPaddingTop;
++                    int topicsSize = dp(103) + dp(48) + shareHeaderExtra + Math.max(2, (int) Math.ceil((shareTopicsAdapter.getItemCount() - 1) / 4.0f)) * dp(103) + backgroundPaddingTop;
+                     if (topicsSize > contentSize) {
+                         contentSize = AndroidUtilities.lerp(contentSize, topicsSize, topicsGridView.getAlpha());
+                     }
+@@ -1105,6 +1126,27 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         });
+ 
+         frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.BOTTOM | Gravity.LEFT, 11, 7, 11, 11));
++
++        if (sendingMessageObjects != null && !sendingMessageObjects.isEmpty()) {
++            shareOptionsRow = new LinearLayout(context);
++            shareOptionsRow.setOrientation(LinearLayout.HORIZONTAL);
++            shareOptionsRow.setGravity(Gravity.CENTER_VERTICAL);
++            shareOptionsRow.setPadding(dp(11), 0, dp(11), 0);
++            shareOptionsRow.addView(makeShareOptionToggle(LocaleController.getString(R.string.ShareForwardQuote), false, checked -> fwdWithQuote = checked));
++            shareOptionsRow.addView(makeShareOptionToggle(LocaleController.getString(R.string.ShareForwardText), false, checked -> fwdAsText = checked));
++            shareOptionsRow.addView(makeShareOptionToggle(LocaleController.getString(R.string.ShareForwardEdit), false, checked -> fwdEditBeforeSend = checked));
++            frameLayout.addView(shareOptionsRow, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 28, Gravity.BOTTOM | Gravity.LEFT, 0, 0, 0, 83));
++        }
++
++        filterChipsScroll = new HorizontalScrollView(context);
++        filterChipsScroll.setHorizontalScrollBarEnabled(false);
++        filterChipsRow = new LinearLayout(context);
++        filterChipsRow.setOrientation(LinearLayout.HORIZONTAL);
++        filterChipsRow.setGravity(Gravity.CENTER_VERTICAL);
++        filterChipsRow.setPadding(dp(11), 0, dp(11), 0);
++        filterChipsScroll.addView(filterChipsRow, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
++        frameLayout.addView(filterChipsScroll, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 30, Gravity.BOTTOM | Gravity.LEFT, 0, 0, 0, 51));
++        buildShareFilterChips();
+         topicsBackActionBar = new ActionBar(context);
+         topicsBackActionBar.setOccupyStatusBar(false);
+         topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+@@ -1362,14 +1404,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
+ 
+         FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
+-        frameLayoutParams.topMargin = dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++        frameLayoutParams.topMargin = getHeaderBaseHeight() + getHeaderExtraHeight();
+         shadow[0] = new View(context);
+         ThemeBind.backgroundColor(shadow[0], Theme.key_dialogShadowLine, resourcesProvider);
+         shadow[0].setAlpha(0.0f);
+         shadow[0].setTag(1);
+         containerView.addView(shadow[0], frameLayoutParams);
+ 
+-        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, darkTheme && linkToCopy[1] != null ? 111 : 58, Gravity.LEFT | Gravity.TOP));
++        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, getHeaderBaseHeight() + getHeaderExtraHeight(), Gravity.LEFT | Gravity.TOP));
+ 
+         frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
+         frameLayoutParams.bottomMargin = dp(48);
+@@ -1777,7 +1819,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         writeButton.setCirclePadding(dp(1), dp(6));
+         writeButton.newCounterPos = true;
+         writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
+-        writeButton.setOnClickListener(v -> sendInternal(true));
++        writeButton.setOnClickListener(v -> onSendClicked(true));
+         writeButton.setOnLongClickListener(v -> {
+             return onSendLongClick(writeButton);
+         });
+@@ -2042,6 +2084,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
+             if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
+                 selectedTopicDialog = dialog;
++                updateShareHeaderRows();
+                 topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
+                 AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
+                 NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
+@@ -2173,6 +2216,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         }
+         TLRPC.Dialog dialog = selectedTopicDialog;
+         selectedTopicDialog = null;
++        updateShareHeaderRows();
+ 
+         View cell = null;
+         for (int i = 0; i < getMainGridView().getChildCount(); i++) {
+@@ -2385,7 +2429,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+                 sendPopupWindow.dismiss();
+             }
+-            sendInternal(false);
++            onSendClicked(false);
+         });
+         ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
+         if (darkTheme) {
+@@ -2399,7 +2443,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+                 sendPopupWindow.dismiss();
+             }
+-            sendInternal(true);
++            onSendClicked(true);
+         });
+         setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
+ 
+@@ -2533,14 +2577,22 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                     if (replyTopMsg != null) {
+                         replyTopMsg.isTopicMainMessage = true;
+                     }
+-                    int result;
++                    int result = 0;
+                     if (frameLayout2.getTag() != null && commentTextView.length() > 0) {
+                         SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(text[0] == null ? null : text[0].toString(), key, replyTopMsg, replyTopMsg, null, true, entities, null, null, withSound, 0, 0, null, false);
+                         params.payStars = price == null ? 0 : price;
+                         params.monoForumPeer = monoForumPeerId;
+                         SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
+                     }
+-                    result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName,false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
++                    CharSequence fwdText = getForwardAsTextMessage();
++                    if (fwdText != null) {
++                        SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(fwdText.toString(), key, replyTopMsg, replyTopMsg, null, true, null, null, null, withSound, 0, 0, null, false);
++                        params.payStars = price == null ? 0 : price;
++                        params.monoForumPeer = monoForumPeerId;
++                        SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
++                    } else {
++                        result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName,false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
++                    }
+                     if (result != 0) {
+                         removeKeys.add(key);
+                     }
+@@ -2699,6 +2751,311 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+     int lastOffset = Integer.MAX_VALUE;
+ 
++    // ── xgram: share sheet forward options & filter chips ─────────────────────
++
++    private int getHeaderBaseHeight() {
++        return dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++    }
++
++    private int getHeaderExtraHeight() {
++        int extra = 0;
++        if (filterChipsRow != null && filterChipsRow.getVisibility() == View.VISIBLE) {
++            extra += dp(32);
++        }
++        if (shareOptionsRow != null && shareOptionsRow.getVisibility() == View.VISIBLE) {
++            extra += dp(30);
++        }
++        return extra;
++    }
++
++    private void updateShareHeaderHeight() {
++        if (frameLayout == null || shadow[0] == null) {
++            return;
++        }
++        int newHeight = getHeaderBaseHeight() + getHeaderExtraHeight();
++        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
++        if (lp.height != newHeight) {
++            lp.height = newHeight;
++            frameLayout.setLayoutParams(lp);
++        }
++        FrameLayout.LayoutParams slp = (FrameLayout.LayoutParams) shadow[0].getLayoutParams();
++        if (slp.topMargin != newHeight) {
++            slp.topMargin = newHeight;
++            shadow[0].setLayoutParams(slp);
++        }
++    }
++
++    private void updateShareHeaderRows() {
++        boolean listMode = selectedTopicDialog == null && !searchIsVisible;
++        if (filterChipsScroll != null) {
++            int vis = listMode ? View.VISIBLE : View.GONE;
++            if (filterChipsScroll.getVisibility() != vis) {
++                filterChipsScroll.setVisibility(vis);
++                updateShareHeaderHeight();
++                if (containerView != null) {
++                    containerView.requestLayout();
++                }
++            }
++        }
++        if (shareOptionsRow != null) {
++            int vis = listMode && sendingMessageObjects != null ? View.VISIBLE : View.GONE;
++            if (shareOptionsRow.getVisibility() != vis) {
++                shareOptionsRow.setVisibility(vis);
++                updateShareHeaderHeight();
++                if (containerView != null) {
++                    containerView.requestLayout();
++                }
++            }
++        }
++    }
++
++    private View makeShareOptionToggle(String title, boolean initial, Utilities.Callback<Boolean> onChange) {
++        LinearLayout wrap = new LinearLayout(getContext());
++        wrap.setOrientation(LinearLayout.HORIZONTAL);
++        wrap.setGravity(Gravity.CENTER_VERTICAL);
++        TextView titleView = new TextView(getContext());
++        titleView.setText(title);
++        titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
++        titleView.setTextColor(getThemedColor(Theme.key_dialogTextGray2));
++        titleView.setPadding(0, 0, dp(7), 0);
++        Switch sw = new Switch(getContext(), resourcesProvider);
++        sw.setChecked(initial, false);
++        sw.setOnCheckedChangeListener((view, checked) -> onChange.run(checked));
++        wrap.addView(titleView);
++        wrap.addView(sw);
++        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
++        lp.rightMargin = dp(16);
++        wrap.setLayoutParams(lp);
++        return wrap;
++    }
++
++    private void buildShareFilterChips() {
++        if (filterChipsRow == null) {
++            return;
++        }
++        shareFilterChipViews.clear();
++        shareFilterChipTypes.clear();
++        filterChipsRow.removeAllViews();
++        addShareFilterChip(SHARE_FILTER_ALL, LocaleController.getString(R.string.AllChats));
++        addShareFilterChip(SHARE_FILTER_USERS, LocaleController.getString(R.string.FilterContacts));
++        addShareFilterChip(SHARE_FILTER_GROUPS, LocaleController.getString(R.string.FilterGroups));
++        addShareFilterChip(SHARE_FILTER_CHANNELS, LocaleController.getString(R.string.FilterChannels));
++        addShareFilterChip(SHARE_FILTER_BOTS, LocaleController.getString(R.string.FilterBots));
++        ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(currentAccount).getDialogFilters();
++        for (int a = 0; a < filters.size(); a++) {
++            MessagesController.DialogFilter filter = filters.get(a);
++            if (filter == null || TextUtils.isEmpty(filter.name)) {
++                continue;
++            }
++            addShareFilterChip(filter.id, filter.name);
++        }
++        updateShareFilterChips();
++    }
++
++    private void addShareFilterChip(int type, String title) {
++        TextView chip = new TextView(getContext());
++        chip.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
++        chip.setGravity(Gravity.CENTER);
++        chip.setPadding(dp(13), 0, dp(13), 0);
++        chip.setTypeface(AndroidUtilities.bold());
++        chip.setText(title);
++        chip.setOnClickListener(v -> {
++            if (shareFilterType == type) {
++                return;
++            }
++            shareFilterType = type;
++            updateShareFilterChips();
++            if (listAdapter != null) {
++                listAdapter.fetchDialogs();
++            }
++            layoutManager.scrollToPositionWithOffset(0, 0);
++            lastOffset = Integer.MAX_VALUE;
++        });
++        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(26));
++        if (!shareFilterChipViews.isEmpty()) {
++            lp.rightMargin = dp(6);
++        }
++        chip.setLayoutParams(lp);
++        filterChipsRow.addView(chip);
++        shareFilterChipViews.add(chip);
++        shareFilterChipTypes.add(type);
++    }
++
++    private void updateShareFilterChips() {
++        for (int a = 0; a < shareFilterChipViews.size(); a++) {
++            TextView chip = shareFilterChipViews.get(a);
++            int type = shareFilterChipTypes.get(a);
++            if (type == shareFilterType) {
++                chip.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(13), getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton)));
++                chip.setTextColor(Color.WHITE);
++            } else {
++                chip.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(13), getThemedColor(Theme.key_graySection), getThemedColor(Theme.key_graySection)));
++                chip.setTextColor(getThemedColor(Theme.key_dialogTextGray2));
++            }
++        }
++    }
++
++    private boolean matchesShareFilter(TLRPC.Dialog dialog) {
++        if (shareFilterType == SHARE_FILTER_USERS) {
++            if (!DialogObject.isUserDialog(dialog.id)) {
++                return false;
++            }
++            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            return user != null && !user.bot && !user.self;
++        } else if (shareFilterType == SHARE_FILTER_BOTS) {
++            if (!DialogObject.isUserDialog(dialog.id)) {
++                return false;
++            }
++            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            return user != null && user.bot;
++        }
++        if (DialogObject.isUserDialog(dialog.id)) {
++            return false;
++        }
++        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
++        if (chat == null) {
++            return false;
++        }
++        if (shareFilterType == SHARE_FILTER_GROUPS) {
++            return chat.megagroup || !ChatObject.isChannel(chat);
++        } else if (shareFilterType == SHARE_FILTER_CHANNELS) {
++            return ChatObject.isChannel(chat) && !chat.megagroup;
++        }
++        MessagesController.DialogFilter filter = MessagesController.getInstance(currentAccount).dialogFiltersById.get(shareFilterType);
++        if (filter == null) {
++            return true;
++        }
++        return filter.includesDialog(AccountInstance.getInstance(currentAccount), dialog.id, dialog);
++    }
++
++    private String buildForwardText(boolean withQuote) {
++        if (sendingMessageObjects == null || sendingMessageObjects.isEmpty()) {
++            return "";
++        }
++        StringBuilder sb = new StringBuilder();
++        for (int a = 0; a < sendingMessageObjects.size(); a++) {
++            MessageObject messageObject = sendingMessageObjects.get(a);
++            String raw = "";
++            if (!TextUtils.isEmpty(messageObject.caption)) {
++                raw = messageObject.caption.toString();
++            } else if (messageObject.messageText != null) {
++                raw = messageObject.messageText.toString();
++            }
++            if (TextUtils.isEmpty(raw.trim())) {
++                continue;
++            }
++            if (sb.length() > 0) {
++                sb.append("\n\n");
++            }
++            sb.append(raw);
++        }
++        if (withQuote && sb.length() > 0) {
++            String quote = buildSourceQuote();
++            if (quote != null) {
++                sb.append(quote);
++            }
++        }
++        return sb.toString();
++    }
++
++    private String buildSourceQuote() {
++        if (sendingMessageObjects == null || sendingMessageObjects.isEmpty()) {
++            return null;
++        }
++        MessageObject messageObject = sendingMessageObjects.get(0);
++        long sourceId = messageObject.getFromChatId();
++        MessagesController messagesController = MessagesController.getInstance(currentAccount);
++        String name = null;
++        String link = null;
++        if (sourceId < 0) {
++            TLRPC.Chat chat = messagesController.getChat(-sourceId);
++            if (chat != null) {
++                name = chat.title;
++                String username = ChatObject.getPublicUsername(chat);
++                if (!TextUtils.isEmpty(username)) {
++                    link = "https://t.me/" + username + "/" + messageObject.getRealId();
++                } else {
++                    link = "https://t.me/c/" + chat.id + "/" + messageObject.getRealId();
++                }
++            }
++        } else {
++            TLRPC.User user = messagesController.getUser(sourceId);
++            if (user != null) {
++                name = ContactsController.formatName(user.first_name, user.last_name);
++                if (!TextUtils.isEmpty(user.username)) {
++                    link = "https://t.me/" + user.username + "/" + messageObject.getRealId();
++                }
++            }
++        }
++        if (TextUtils.isEmpty(name) && TextUtils.isEmpty(link)) {
++            return null;
++        }
++        StringBuilder sb = new StringBuilder("\n\n— ");
++        if (!TextUtils.isEmpty(name) && !TextUtils.isEmpty(link)) {
++            sb.append(name).append(": ").append(link);
++        } else if (!TextUtils.isEmpty(name)) {
++            sb.append(name);
++        } else {
++            sb.append(link);
++        }
++        return sb.toString();
++    }
++
++    private CharSequence getForwardAsTextMessage() {
++        if (sendingMessageObjects == null || sendingMessageObjects.isEmpty()) {
++            return null;
++        }
++        String text;
++        if (fwdEditedText != null) {
++            text = fwdEditedText.toString();
++            fwdEditedText = null;
++        } else {
++            text = buildForwardText(fwdWithQuote);
++        }
++        return TextUtils.isEmpty(text.trim()) ? null : text;
++    }
++
++    private void onSendClicked(boolean withSound) {
++        if (sendingMessageObjects != null && (fwdAsText || fwdWithQuote || fwdEditBeforeSend)) {
++            onForwardSendPressed(withSound);
++        } else {
++            sendInternal(withSound);
++        }
++    }
++
++    private void onForwardSendPressed(boolean withSound) {
++        if (!fwdEditBeforeSend) {
++            sendInternal(withSound);
++            return;
++        }
++        String prefill = buildForwardText(fwdWithQuote);
++        if (TextUtils.isEmpty(prefill.trim())) {
++            sendInternal(true);
++            return;
++        }
++        AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), resourcesProvider);
++        builder.setTitle(LocaleController.getString(R.string.ShareForwardEditTitle));
++        LinearLayout container = new LinearLayout(getContext());
++        container.setOrientation(LinearLayout.VERTICAL);
++        EditTextBoldCursor editText = new EditTextBoldCursor(getContext());
++        editText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
++        editText.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
++        editText.setHintTextColor(getThemedColor(Theme.key_dialogTextGray3));
++        editText.setPadding(dp(20), dp(12), dp(20), dp(12));
++        editText.setMinHeight(dp(64));
++        editText.setGravity(Gravity.TOP | Gravity.START);
++        editText.setText(prefill);
++        editText.setSelection(editText.length());
++        container.addView(editText, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 8, 0, 8, 12));
++        builder.setView(container);
++        builder.setPositiveButton(LocaleController.getString(R.string.ShareForwardEditSend), (dialog, which) -> {
++            fwdEditedText = editText.getText().toString();
++            sendInternal(withSound);
++        });
++        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
++        builder.show();
++    }
++
+     @SuppressLint("NewApi")
+     private void updateLayout() {
+         if (panTranslationMoveLayout) {
+@@ -3000,6 +3357,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 }
+             }
+             dialogs.addAll(archivedDialogs);
++            if (shareFilterType != SHARE_FILTER_ALL) {
++                for (int a = dialogs.size() - 1; a >= 0; a--) {
++                    TLRPC.Dialog dialog = dialogs.get(a);
++                    if (dialog.id == Long.MAX_VALUE) {
++                        continue;
++                    }
++                    if (!matchesShareFilter(dialog)) {
++                        dialogs.remove(a);
++                    }
++                }
++            }
+             if (parentFragment != null) {
+                 switch (parentFragment.shareAlertDebugMode) {
+                     case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
+@@ -3854,6 +4222,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+         if (searchIsVisible != searchVisibleLocal || force) {
+             searchIsVisible = searchVisibleLocal;
++            updateShareHeaderRows();
+             searchAdapter.notifyDataSetChanged();
+             listAdapter.notifyDataSetChanged();
+             if (searchIsVisible) {
+diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/res/values-fa/strings.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ShareForwardEdit">ویرایش</string>
++    <string name="ShareForwardEditSend">ارسال</string>
++    <string name="ShareForwardEditTitle">ویرایش قبل از ارسال</string>
++    <string name="ShareForwardQuote">نقل قول</string>
++    <string name="ShareForwardText">متن</string>
++</resources>
+diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/res/values/strings.xml
++++ b/TMessagesProj/src/main/res/values/strings.xml
+@@ -1368,6 +1368,11 @@
+     <string name="NobodyLikesSpam2">Sorry, you can only add mutual contacts to groups at the moment.</string>
+     <string name="NobodyLikesSpam3">Sorry, you are currently restricted from posting to public groups.</string>
+     <string name="MoreInfo">More info</string>
++    <string name="ShareForwardEdit">Edit</string>
++    <string name="ShareForwardEditSend">Send</string>
++    <string name="ShareForwardEditTitle">Edit before sending</string>
++    <string name="ShareForwardQuote">Quote</string>
++    <string name="ShareForwardText">Text</string>
+     <string name="ShareSendTo">Send to...</string>
+     <string name="ShareSendToNewTopic">Send to new topic</string>
+     <string name="ShareSendToOffTopic">Send to off topic</string>
+-- 
+2.47.3
+

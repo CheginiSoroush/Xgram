@@ -743,3 +743,4 @@ xgram/sticker-size.patch
 xgram/my-messages.patch
 xgram/disable-analytics.patch
 xgram/keep-captions-with-photos.patch
+xgram/share-sheet-forward-options.patch
