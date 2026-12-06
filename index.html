@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0d0716"/>
 <title>Xgram — an independent Telegram client for Android</title>
 <meta name="description" content="Xgram is a privacy-first, deeply customizable Telegram client for Android: ghost mode, deleted message history, built-in proxy and VPN tunnels, plugins, AI translation and more."/>
 <meta property="og:title" content="Xgram — an independent Telegram client for Android"/>
@@ -24,6 +25,16 @@
       <a href="https://github.com/CheginiSoroush/Xgram" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="lang"><a href="index.html" class="on">EN</a><a href="fa/">فارسی</a></div>
+    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#features">Features</a>
+    <a href="#plugins">Plugins</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/CheginiSoroush/Xgram" target="_blank" rel="noopener">GitHub</a>
   </div>
 </nav>
 
@@ -47,10 +58,10 @@
     </a>
   </div>
   <div class="chips">
-    <span class="chip"><span class="dot"></span>latest: <b data-rel="tag">v13.3.1-release.23</b></span>
+    <span class="chip"><span class="dot"></span>latest: <b data-rel="tag">v13.3.1-release.26</b></span>
     <span class="chip">platform: <b>android · arm64</b></span>
     <span class="chip">license: <b>MIT</b></span>
-    <span class="chip">updated: <b data-rel="date">2026-12-05</b></span>
+    <span class="chip">updated: <b data-rel="date">2026-12-06</b></span>
   </div>
 </header>
 
@@ -161,23 +172,23 @@
   <div class="sec-head">
     <span class="kicker">download</span>
     <h2>Get the latest build</h2>
-    <p class="sec-sub">signed apks from <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">github releases</a> — release <b data-rel="tag">v13.3.1-release.23</b>, built <b data-rel="date">2026-12-05</b>.</p>
+    <p class="sec-sub">signed apks from <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">github releases</a> — release <b data-rel="tag">v13.3.1-release.26</b>, built <b data-rel="date">2026-12-06</b>.</p>
   </div>
   <div class="dl-grid">
     <div class="dl-card" data-asset="plain">
-      <div class="file" data-f="name">xgram-arm64-13.3.1-2026120510.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-arm64-13.3.1-2026120620.apk</div>
       <div class="meta"><span data-f="size">57.6 MB</span> · the app</div>
-      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.3.1-release.23/xgram-arm64-13.3.1-2026120510.apk" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.3.1-release.26/xgram-arm64-13.3.1-2026120620.apk" target="_blank" rel="noopener">Download</a>
     </div>
     <div class="dl-card" data-asset="plugins">
-      <div class="file" data-f="name">xgram-plugins-arm64-13.3.1-2026120510.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-plugins-arm64-13.3.1-2026120620.apk</div>
       <div class="meta"><span data-f="size">60.3 MB</span> · the app with the plugin market bundled</div>
-      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.3.1-release.23/xgram-plugins-arm64-13.3.1-2026120510.apk" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.3.1-release.26/xgram-plugins-arm64-13.3.1-2026120620.apk" target="_blank" rel="noopener">Download</a>
     </div>
   </div>
   <div class="notes">
-    <h4>Latest changes — v13.3.1-release.23</h4>
-    <ul data-rel="notes"><li><b>batch download queue</b> — select many videos or files in any channel or group and send them all to a download queue with one button; files download one by one under a persistent notification that survives closing the app, a locked screen and process death</li><li><b>pause &amp; resume</b> — the queue can be paused from the notification and picks up exactly where it stopped, even after a restart mid-queue</li><li><b>finished summary</b> — a final notification counts done and failed files when the queue completes</li></ul>
+    <h4>Latest changes — v13.3.1-release.26</h4>
+    <ul data-rel="notes"><li><b>fix the "Send to..." sheet layout</b> — the quote / as-text / edit toggles and the folder filter chips are now part of the list itself instead of a floating overlay: they can no longer land on top of the recipient cells, sit exactly under the search field, move in sync with the list, and hide automatically while searching or picking a topic; scrolling the list tucks them under the search bar like every other cell</li></ul>
   </div>
 </section>
 

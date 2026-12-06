@@ -45,3 +45,37 @@
     })
     .catch(function () { /* keep static fallbacks */ });
 })();
+
+/* mobile nav — burger toggles the panel, clicks inside/outside close it */
+(function () {
+  var burger = document.querySelector('.nav-burger');
+  var menu = document.getElementById('mobile-menu');
+  if (!burger || !menu) return;
+
+  function setOpen(open) {
+    if (open) {
+      menu.removeAttribute('hidden');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('menu-open');
+    } else {
+      menu.setAttribute('hidden', '');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('menu-open');
+    }
+  }
+  burger.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(menu.hasAttribute('hidden'));
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false); // close after tapping any entry
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hasAttribute('hidden') && !e.target.closest('.nav')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOpen(false);
+  });
+})();
