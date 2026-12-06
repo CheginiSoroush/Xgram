@@ -1,0 +1,14 @@
+# fly.toml — Xgram support bot (long polling, outbound only, no public IP needed)
+app = "xgram-bot"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "bun run index.ts"
+
+# persistent volume so data/ (users, payments, folders store) survives restarts
+[mounts]
+  source = "xgram_data"
+  destination = "/app/data"

@@ -1,0 +1,9 @@
+.env
+.env.*
+data/
+tmp/
+*.log
+run.sh
+supervise.sh
+apk_upload.py
+.git
