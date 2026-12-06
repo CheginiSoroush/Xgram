@@ -65,18 +65,55 @@ object CloudStorageHelper {
     ) {
         val acc = AccountInstance.getInstance(account)
         val bot = acc.messagesController.getUser(WebAppHelper.HELPER_BOT_ID)
-        if (bot == null) {
-            if (allowResolve) {
-                acc.messagesController.userNameResolver.resolve(WebAppHelper.HELPER_BOT_USERNAME) {
-                    invoke(account, method, data, callback, false)
+        if (bot != null && bot.access_hash != 0L) {
+            sendCustomMethod(acc, bot, method, data, callback)
+            return
+        }
+        if (!allowResolve) {
+            callback?.run(null, "USER_NOT_FOUND")
+            return
+        }
+        // xgram: resolve the helper bot on the account the storage belongs to and pass the
+        // resolved user straight through, so a stale cached entry or a recreated bot id can
+        // never turn into a blind USER_NOT_FOUND again; real RPC errors are surfaced instead
+        val req = TLRPC.TL_contacts_resolveUsername()
+        req.username = WebAppHelper.HELPER_BOT_USERNAME
+        acc.connectionsManager.sendRequest(req) { res, error ->
+            AndroidUtilities.runOnUIThread {
+                if (callback == null) return@runOnUIThread
+                val resolved = when (res) {
+                    is TLRPC.TL_contacts_resolvedPeer -> {
+                        acc.messagesController.putUsers(res.users, false)
+                        acc.messagesController.putChats(res.chats, false)
+                        res.users.firstOrNull {
+                            it.id == WebAppHelper.HELPER_BOT_ID || it.username == WebAppHelper.HELPER_BOT_USERNAME
+                        } ?: res.users.firstOrNull()
+                    }
+                    else -> null
                 }
-            } else {
-                callback?.run(null, "USER_NOT_FOUND")
+                if (resolved == null) {
+                    callback.run(null, error?.text ?: "USER_NOT_FOUND")
+                    return@runOnUIThread
+                }
+                sendCustomMethod(acc, resolved, method, data, callback)
             }
+        }
+    }
+
+    private fun sendCustomMethod(
+        acc: AccountInstance,
+        bot: TLRPC.User,
+        method: String,
+        data: String,
+        callback: Utilities.Callback2<String, String>?,
+    ) {
+        val input = acc.messagesController.getInputUser(bot)
+        if (input == null) {
+            callback?.run(null, "USER_NOT_FOUND")
             return
         }
         val req = TL_bots.invokeWebViewCustomMethod()
-        req.bot = acc.messagesController.getInputUser(bot)
+        req.bot = input
         req.custom_method = method
         req.params = TLRPC.TL_dataJSON()
         req.params.data = data

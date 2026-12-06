@@ -16,7 +16,7 @@ import org.telegram.ui.bots.WebViewRequestProps
 
 object WebAppHelper {
     const val HELPER_BOT_USERNAME = "xg_helper_bot"
-    const val HELPER_BOT_ID = 8589894659L
+    const val HELPER_BOT_ID = 6012362020L
 
     @JvmStatic
     fun openTlViewer(fragment: BaseFragment, arr: List<TLObject>) {
