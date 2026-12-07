@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 07 Dec 2026 20:07:08 +0000
+Date: Mon, 07 Dec 2026 20:18:13 +0000
 Subject: [PATCH] share sheet: forward hub v10 - compact pill toolbar, animated hint, editor counter
 
 v9 docked the whole hub in the sheet header (search field - folder chips - a
@@ -51,7 +51,7 @@ Patch verified to apply on top of the full series base (patches 1-745).
 ---
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..c8265b8 100644
+index 2734d53..65a63d6 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -320,7 +320,7 @@ index 2734d53..c8265b8 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2815,382 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2697,6 +2815,380 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -624,10 +624,8 @@ index 2734d53..c8265b8 100644
 +
 +    private void showForwardEditor(boolean withSound) {
 +        String prefill = joinForwardTexts(fwdWithCaption);
-+        int captionLimit = MessagesController.getInstance(currentAccount).getCaptionMaxLengthLimit();
-+        if (captionLimit <= 0) {
-+            captionLimit = 1024;
-+        }
++        int fetchedLimit = MessagesController.getInstance(currentAccount).getCaptionMaxLengthLimit();
++        final int captionLimit = fetchedLimit > 0 ? fetchedLimit : 1024;
 +        AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), resourcesProvider);
 +        builder.setTitle(LocaleController.getString(R.string.ShareForwardEditTitle));
 +        LinearLayout container = new LinearLayout(getContext());
@@ -703,7 +701,7 @@ index 2734d53..c8265b8 100644
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -3000,6 +3494,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3000,6 +3492,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
@@ -721,7 +719,7 @@ index 2734d53..c8265b8 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3062,7 +3567,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3062,7 +3565,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -730,7 +728,7 @@ index 2734d53..c8265b8 100644
                      break;
                  }
              }
-@@ -3609,7 +4114,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3609,7 +4112,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -739,7 +737,7 @@ index 2734d53..c8265b8 100644
                      break;
                  }
                  case 2: {
-@@ -3854,6 +4359,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3854,6 +4357,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;
