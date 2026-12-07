@@ -33,7 +33,7 @@ series base.
 ---
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..a8ea840 100644
+index 2734d53..bf9bef4 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -236,8 +236,8 @@ index 2734d53..a8ea840 100644
 +                    ArrayList<MessageObject> fwdList = sendingMessageObjects;
 +                    if (fwdPendingText != null) {
 +                        fwdList = new ArrayList<>();
-+                        for (int a = 0; a < sendingMessageObjects.size(); a++) {
-+                            MessageObject fwdMessage = sendingMessageObjects.get(a);
++                        for (int fwdIndex = 0; fwdIndex < sendingMessageObjects.size(); fwdIndex++) {
++                            MessageObject fwdMessage = sendingMessageObjects.get(fwdIndex);
 +                            if (fwdMessage != null && !fwdMessage.isMediaEmpty()) {
 +                                fwdList.add(fwdMessage);
 +                            }
