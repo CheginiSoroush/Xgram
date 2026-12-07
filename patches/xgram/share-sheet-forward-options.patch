@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 07 Dec 2026 19:55:52 +0000
+Date: Mon, 07 Dec 2026 20:07:08 +0000
 Subject: [PATCH] share sheet: forward hub v10 - compact pill toolbar, animated hint, editor counter
 
 v9 docked the whole hub in the sheet header (search field - folder chips - a
@@ -51,7 +51,7 @@ Patch verified to apply on top of the full series base (patches 1-745).
 ---
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..aacb329 100644
+index 2734d53..c8265b8 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -674,7 +674,7 @@ index 2734d53..aacb329 100644
 +        });
 +        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
 +        AlertDialog alert = builder.show();
-+        Button positiveButton = alert.getButton(AlertDialog.BUTTON_POSITIVE);
++        View positiveButton = alert.getButton(AlertDialog.BUTTON_POSITIVE);
 +        Runnable updateCounter = () -> {
 +            int length = editText.getText() == null ? 0 : editText.getText().length();
 +            counterView.setText(length + " / " + captionLimit);
@@ -916,5 +916,6 @@ index a70d3aa..0bbd99c 100644
      <string name="ShareSendTo">Send to...</string>
      <string name="ShareSendToNewTopic">Send to new topic</string>
      <string name="ShareSendToOffTopic">Send to off topic</string>
+
 -- 
 2.47.3
