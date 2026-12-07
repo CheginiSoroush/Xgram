@@ -1,50 +1,36 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 7 Dec 2026 12:00:00 +0000
-Subject: [PATCH] share sheet: rebuild the header as one self-consistent block
+Date: Mon, 7 Dec 2026 14:30:00 +0000
+Subject: [PATCH] share sheet: pin the strip and the grid to the sheet top
 
-release.27 still shipped a broken sheet, with five separate defects:
+The v5 header was geometrically consistent but the sheet still opened with a
+huge dead band between the sheet's top edge and the quote/text/edit strip.
+Two stock behaviours stacked up to look like a half-empty sheet:
 
-1. the search field read getHeaderExtraHeight() for its bottom margin BEFORE
-   xgramShareBarHeight was assigned (it is computed further down in createUI),
-   so the pill kept the stock margin and rendered under the toggles/chips rows;
-2. the grids' clip rects and touch dead zones still used the stock header
-   heights (dp(111)/dp(58)), so with the grown header the list was clipped and
-   made untouchable in the middle of the strip band;
-3. the search-grid spacer was never grown, so search results tucked under the
-   header;
-4. onMeasure inflated contentSize by the strip height, which flipped the
-   sheet's floating/full-height decision and made the grid apply its huge
-   40%-of-screen top padding - the whole sheet rendered half empty;
-5. updateShareHeaderRows resized the header at runtime AND hid the entire
-   strip while searching - taking the search field itself off screen while
-   typing (search was effectively unusable), and the topic-picker resize left
-   spacers mismatched afterwards.
+1. in full-height mode (more dialogs than fit the screen) stock pushes the
+   whole content down with a grid top padding of 40% of the screen and rides
+   the header just above the first grid row - the "floating panel inside a
+   full-height container" presentation. With the strip in the header this
+   reads as ~40% of empty sheet above the toggles;
+2. the header kept the stock 58dp (or 111dp in link mode) base zone even
+   though the search pill moved into the xgram block, leaving another dead
+   strip inside the header itself.
 
-v5 makes the layout correct by construction:
+v6 pins everything to the sheet top:
 
-- ONE bottom-anchored block inside the header holds the forward toggles, the
-  folder filter chips AND the search field (search topMargin 3dp, block bottom
-  margin 11dp, rows gravity BOTTOM). The strip height is computed up front, so
-  every view reads the same numbers;
-- a single getHeaderTotalHeight() helper feeds the header frame, the top
-  shadow, both grid spacers (stock -2dp tuck), the clip rects, the touch dead
-  zones and the "No results" top margin - the exact relation the stock 111/58
-  header variants already use, so the choreography (topOffset, scroll
-  translation, keyboard pan) keeps working untouched;
-- contentSize is back to stock: it never accounted for the header variant in
-  the first place;
-- the header height never changes at runtime. updateShareHeaderRows only
-  toggles visibility: searching keeps the block (search stays usable) and
-  hides the option rows; the topic picker hides the whole block so the stock
-  topics action bar shows.
+- the grid's floating top padding is gone: the grid always hugs the header,
+  so full-height mode opens as one tidy full-height sheet (handle, tab
+  switcher in link mode, quote/text/edit strip, folder chips, search pill,
+  then the dialog grid) with no dead band in any state;
+- getHeaderBaseHeight() only covers the rows stock still owns (the link-mode
+  tab switcher, 11dp margin + 36dp row); every other mode lets the block own
+  the header, so the toggles start right under the sheet's drag handle;
+- the search empty view follows getHeaderTotalHeight() like everything else.
 
-Send flow is unchanged: quote / as-text / edit-before-send, the edit dialog,
-folder filters and long-press options keep working as before.
----
-
+Floating mode (few dialogs) keeps stock behaviour untouched: there the
+padding was already zero, and the sheet simply shrinks to its content.
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..6e92ca6 100644
+index 2734d53..ae9c060 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -97,7 +83,20 @@ index 2734d53..6e92ca6 100644
      private int containerViewTop = -1;
      private boolean fullyShown = false;
      private boolean includeStory;
-@@ -1048,6 +1070,8 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -702,7 +724,11 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                         contentSize = AndroidUtilities.lerp(contentSize, topicsSize, topicsGridView.getAlpha());
+                     }
+                 }
+-                int padding = (contentSize < availableHeight ? 0 : availableHeight - (availableHeight / 5 * 3));
++                // xgram: the grid always hugs the header. Stock inflates a huge (40% of
++                // screen) top padding in full-height mode to present the sheet as a small
++                // floating panel inside a full-height container - with the xgram strip that
++                // reads as a half-empty sheet, so pin the content to the sheet top instead.
++                int padding = 0;
+                 int bottomPadding = dp(100 + (timestampFrameLayout != null ? 48 : 0)) + systemInsets.bottom;
+                 if (NonIslandHelper.chatElements() && pickerBottom != null && timestampFrameLayout == null) {
+                     final LayoutParams lp = (LayoutParams) pickerBottom.getLayoutParams();
+@@ -1048,6 +1074,8 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              frameLayout.addView(switchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 36, Gravity.TOP | Gravity.LEFT, 0, 11, 0, 0));
          }
  
@@ -106,7 +105,7 @@ index 2734d53..6e92ca6 100644
          searchView = new FragmentSearchField(context, resourcesProvider);
          searchView.editText.addTextChangedListener(new TextWatcher() {
              @Override
-@@ -1104,7 +1128,6 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1104,7 +1132,6 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              AndroidUtilities.showKeyboard(searchView.editText);
          });
  
@@ -114,7 +113,7 @@ index 2734d53..6e92ca6 100644
          topicsBackActionBar = new ActionBar(context);
          topicsBackActionBar.setOccupyStatusBar(false);
          topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-@@ -1181,14 +1204,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1181,14 +1208,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -131,7 +130,7 @@ index 2734d53..6e92ca6 100644
                  }
                  super.draw(canvas);
                  if (topicsGridView.getVisibility() != View.GONE) {
-@@ -1261,14 +1284,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1261,14 +1288,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -148,16 +147,16 @@ index 2734d53..6e92ca6 100644
                  }
                  super.draw(canvas);
                  if (topicsGridView.getVisibility() != View.GONE) {
-@@ -1346,7 +1369,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1346,7 +1373,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          searchGridView.setEmptyView(searchEmptyView);
          searchGridView.setHideIfEmpty(false);
          searchGridView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA);
 -        containerView.addView(searchEmptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 52, 0, 0));
-+        containerView.addView(searchEmptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 52 + getHeaderExtraHeight(), 0, 0));
++        containerView.addView(searchEmptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, getHeaderTotalHeight() - dp(6), 0, 0));
          containerView.addView(searchGridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
  
          bottomFadeView = new View(context) {
-@@ -1362,14 +1385,44 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1362,14 +1389,44 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
  
          FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
@@ -204,7 +203,7 @@ index 2734d53..6e92ca6 100644
  
          frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
          frameLayoutParams.bottomMargin = dp(48);
-@@ -1777,7 +1830,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1777,7 +1834,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          writeButton.setCirclePadding(dp(1), dp(6));
          writeButton.newCounterPos = true;
          writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
@@ -213,7 +212,7 @@ index 2734d53..6e92ca6 100644
          writeButton.setOnLongClickListener(v -> {
              return onSendLongClick(writeButton);
          });
-@@ -2042,6 +2095,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2042,6 +2099,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
              if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
                  selectedTopicDialog = dialog;
@@ -221,7 +220,7 @@ index 2734d53..6e92ca6 100644
                  topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
                  AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
                  NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
-@@ -2173,6 +2227,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2173,6 +2231,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          }
          TLRPC.Dialog dialog = selectedTopicDialog;
          selectedTopicDialog = null;
@@ -229,7 +228,7 @@ index 2734d53..6e92ca6 100644
  
          View cell = null;
          for (int i = 0; i < getMainGridView().getChildCount(); i++) {
-@@ -2385,7 +2440,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2385,7 +2444,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -238,7 +237,7 @@ index 2734d53..6e92ca6 100644
          });
          ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
          if (darkTheme) {
-@@ -2399,7 +2454,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2399,7 +2458,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -247,7 +246,7 @@ index 2734d53..6e92ca6 100644
          });
          setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
  
-@@ -2533,14 +2588,22 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2533,14 +2592,22 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                      if (replyTopMsg != null) {
                          replyTopMsg.isTopicMainMessage = true;
                      }
@@ -272,14 +271,19 @@ index 2734d53..6e92ca6 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2760,294 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2697,6 +2764,299 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
 +    // ── xgram: share sheet forward options & filter chips ─────────────────────
 +
 +    private int getHeaderBaseHeight() {
-+        return dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++        // xgram: the search pill lives inside the xgram block now, so the stock 58/111dp
++        // header zone is dead space. The block is bottom-anchored with an 11dp bottom
++        // margin, so it starts at base - 11dp: keep 11dp in plain mode (block flush under
++        // the drag handle) and 64dp in link mode (11dp margin + 36dp tab switcher + 6dp
++        // gap + the block's own 11dp bottom margin) so the strip never overlaps it.
++        return darkTheme && linkToCopy[1] != null ? dp(64) : dp(11);
 +    }
 +
 +    private int getHeaderExtraHeight() {
@@ -567,7 +571,7 @@ index 2734d53..6e92ca6 100644
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -3000,6 +3351,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3000,6 +3360,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
@@ -585,7 +589,7 @@ index 2734d53..6e92ca6 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3061,8 +3423,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3061,8 +3432,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
                  case 1:
                  default: {
@@ -596,7 +600,7 @@ index 2734d53..6e92ca6 100644
                      break;
                  }
              }
-@@ -3136,7 +3499,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3136,7 +3508,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -607,7 +611,7 @@ index 2734d53..6e92ca6 100644
                      break;
                  }
              }
-@@ -3609,7 +3974,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3609,7 +3983,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -616,7 +620,7 @@ index 2734d53..6e92ca6 100644
                      break;
                  }
                  case 2: {
-@@ -3854,6 +4219,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3854,6 +4228,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;
@@ -624,6 +628,7 @@ index 2734d53..6e92ca6 100644
              searchAdapter.notifyDataSetChanged();
              listAdapter.notifyDataSetChanged();
              if (searchIsVisible) {
+
 diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
 new file mode 100644
 index 0000000..668d882
@@ -654,5 +659,7 @@ index a70d3aa..ab31150 100644
      <string name="ShareSendTo">Send to...</string>
      <string name="ShareSendToNewTopic">Send to new topic</string>
      <string name="ShareSendToOffTopic">Send to off topic</string>
+-- 
+2.47.3
 -- 
 2.47.3
