@@ -1,94 +1,32 @@
-From efd7fa66ff2d9ebebec63bbfa5c8a99d15c3101b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 8 Dec 2026 11:16:04 +0000
-Subject: [PATCH] share sheet: forward hub v14 - rebuilt from scratch, docked
- under the search
+Date: Tue, 8 Dec 2026 23:59:00 +0000
+Subject: [PATCH] share sheet: forward hub v15 - one vertical stack header and a
+ self-identifying build badge
 
-The previous forward hub (v10-v13) shipped a scattered layout: pixel
-measurements of the user's screenshot (density 3.0) showed the folder
-chips 180dp below the search field, the option pills another 93dp lower
-and the hint floating 73dp under them, while the inactive chips and the
-inactive "Edit" pill were invisible - graySection sits only 13/255 per
-channel above the sheet background on the Xgram dark theme. The whole
-forward section was removed and rebuilt from scratch as one docked block.
+v14 docked the hub under the search with absolute offsets (hub topMargin
+52dp) and a separate search addView. The user's device screenshots still
+showed a scattered sheet, and pixel forensics could not tell which build
+produced them - the "which build is this" debate burned a whole day.
 
-Layout (forward sheets only; plain share and link-copy sheets keep the
-stock bottom-anchored search and stock 58/111dp header):
+v15 rebuilds the forward header so the layout is correct by construction
+and every screenshot is self-identifying:
 
-- the search field moves to the top of the header (7dp top margin) and
-  the hub docks directly under it at 52dp: folder chips row (34dp), a
-  6dp gap, the quote / text / edit pill row (38dp), a 4dp gap and an
-  18dp animated state hint with a 6dp bottom pad - header 162dp total,
-  no dead bands; the hub pins inside the header frame, so it scrolls in
-  lockstep with the search field and never lands on the dialog cells;
-- the header frame, its shadow and the adapters' top spacer all derive
-  from one xgHeaderHeight() constant; updateFwdHubVisibility() re-asserts
-  the height after every mode change (topic pick, search focus, comment
-  popup), so a stale measure pass can never detach the hub again;
-- the stock measure path keeps padding=0 only in forward mode; plain
-  share sheets fall back to the stock compact-open formula;
-
-Visibility fix: inactive chips and pills fill with windowBackgroundWhite
-at ~9% alpha (a measured 19/255 lift over the sheet background instead
-of graySection's 13), so every control reads as a button on any theme;
-the active state keeps the theme accent.
-
-Link-copy fix: bottomPadding gains 16dp when a link bar is present, so
-the last grid row clears the COPY LINK bar.
-
-Behavior - same send semantics as before, mapped onto the native forward
-flags (verified against SendMessagesHelper in this tree): quote off ->
-drop_author (forward without the sender name), text off ->
-drop_media_captions (media only), edit on -> the pre-send editor
-(captions-only prefill, live character counter over the caption limit
-disables send, reset) and its confirmed text goes out as its own message
-while the forwarded media lose their original captions; media-less
-originals are skipped when an edited text exists. The stock "hide
-senders name" popup still combines with the quote toggle; toggling
-quote or text resets the pending edit; the hub hides on topic pick,
-search and the comment popup.
-
-Folder chips: all chats / contacts / groups / channels / bots plus user
-folders (leading with the picked folder emoji), filtering fetchDialogs;
-the selected chip scrolls into view, RTL-safe. Chips and pills use
-start/end margins only.
-
-Strings: 11 new ShareForward* strings in values (inserted next to
-MoreInfo, untouched) and a new values-fa/strings.xml with natural
-Persian text; the English hints use sentence case so they never read
-like debug output.
-
-Fallbacks: the five filter icons and the three option icons ship as new
-24x24 vectors (xg_fwd_chip_* / xg_fwd_quote / xg_fwd_text /
-xg_fwd_edit) following the existing fork pattern.
-
-Patch verified to apply on top of the full series base (patches 1-745)
-with the CI method (git apply --index).
----
- .../telegram/ui/Components/ShareAlert.java    | 559 +++++++++++++++++-
- .../src/main/res/drawable/xg_fwd_chip_all.xml |   9 +
- .../main/res/drawable/xg_fwd_chip_bots.xml    |   9 +
- .../res/drawable/xg_fwd_chip_channels.xml     |   9 +
- .../res/drawable/xg_fwd_chip_contacts.xml     |   9 +
- .../main/res/drawable/xg_fwd_chip_groups.xml  |   9 +
- .../src/main/res/drawable/xg_fwd_edit.xml     |   9 +
- .../src/main/res/drawable/xg_fwd_quote.xml    |   9 +
- .../src/main/res/drawable/xg_fwd_text.xml     |   9 +
- .../src/main/res/values-fa/strings.xml        |  14 +
- TMessagesProj/src/main/res/values/strings.xml |  11 +
- 11 files changed, 640 insertions(+), 16 deletions(-)
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
- create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
- create mode 100644 TMessagesProj/src/main/res/values-fa/strings.xml
+- the search field, folder chips, quote/text/edit pills, animated hint and
+  a new build badge are now children of ONE vertical LinearLayout, built
+  in that order; nothing is positioned with absolute topMargin anymore, so
+  no measure pass can ever scatter the rows;
+- a quiet 10dp "xgram build <versionCode>" badge row under the hint shows
+  the installed versionCode right in the forward sheet, so any user
+  screenshot says which build rendered it;
+- xgHeaderHeight() = 171dp in forward mode (7+40 search, 4+34 chips,
+  6+38 pills, 4+18 hint, 2+14+4 badge); the shadow, hit-tests and the
+  adapters' top spacer all derive from it as before;
+- non-forward sheets are untouched: stock search position, stock 58/111dp
+  header.
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..393e728 100644
+index 2734d531..fdfe4f72 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -107,7 +45,7 @@ index 2734d53..393e728 100644
  import org.telegram.ui.Components.Forum.ForumUtilities;
  import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
  import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
-@@ -179,6 +181,26 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -179,6 +181,27 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
      protected LongSparseArray<TLRPC.Dialog> selectedDialogs = new LongSparseArray<>();
      protected Map<TLRPC.Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
      private SwitchView switchView;
@@ -126,6 +64,7 @@ index 2734d53..393e728 100644
 +    private LinearLayout fwdTopPanel;           // the whole hub, docked under the search field
 +    private LinearLayout fwdOptionsRow;         // quote / text / edit pill row (forward mode only)
 +    private AnimatedTextView fwdHintView;
++    private TextView fwdBuildBadge;             // v15: quiet version badge under the hint
 +    private HorizontalScrollView fwdChipsScroll;
 +    private LinearLayout fwdChipsRow;
 +    private final ArrayList<LinearLayout> fwdChipViews = new ArrayList<>();
@@ -134,7 +73,7 @@ index 2734d53..393e728 100644
      private int containerViewTop = -1;
      private boolean fullyShown = false;
      private boolean includeStory;
-@@ -695,15 +717,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -695,15 +718,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  int availableHeight = totalHeight - getPaddingTop();
  
                  int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
@@ -158,23 +97,29 @@ index 2734d53..393e728 100644
                  if (NonIslandHelper.chatElements() && pickerBottom != null && timestampFrameLayout == null) {
                      final LayoutParams lp = (LayoutParams) pickerBottom.getLayoutParams();
                      lp.height = dp(48) + systemInsets.bottom;
-@@ -1104,7 +1130,66 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1104,7 +1131,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              AndroidUtilities.showKeyboard(searchView.editText);
          });
  
 -        frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.BOTTOM | Gravity.LEFT, 11, 7, 11, 11));
 +        boolean xgLinkHeader = darkTheme && linkToCopy[1] != null;
-+        frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.TOP | Gravity.LEFT, 11, xgForwardMode() ? 7 : xgLinkHeader ? 52 : 7, 11, xgForwardMode() ? 0 : 11));
++        if (!xgForwardMode()) {
++            frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.TOP | Gravity.LEFT, 11, xgLinkHeader ? 52 : 7, 11, 11));
++        }
 +
-+        // ── xgram: forward hub — one column docked right under the search field ──
-+        // Row 1: folder chips (all chats / contacts / groups / channels / bots + user
-+        // folders). Row 2: three state pills (quote / text / edit) + animated hint,
-+        // forward mode only. The hub pins to the header and scrolls with it, the
-+        // dialog grid below stays completely clean.
++        // ── xgram v15: forward hub — the header itself is one vertical stack:
++        // search field, then folder chips, then the quote/text/edit pills, then
++        // the animated hint. No absolute topMargin anywhere: every row is a child
++        // of the same LinearLayout, so the layout cannot drift apart.
 +        if (xgForwardMode()) {
++            // xgram v15: the whole header is ONE vertical stack built in order —
++            // search field, folder chips, option pills, hint. Docking is by
++            // construction (each row is a child of the same stack), not by
++            // absolute margins that can drift.
 +            fwdTopPanel = new LinearLayout(context);
 +            fwdTopPanel.setOrientation(LinearLayout.VERTICAL);
 +            fwdTopPanel.setClipChildren(false);
++            fwdTopPanel.addView(searchView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 0, dp(7), 0, 0));
 +
 +            fwdChipsScroll = new HorizontalScrollView(context);
 +            fwdChipsScroll.setHorizontalScrollBarEnabled(false);
@@ -219,14 +164,30 @@ index 2734d53..393e728 100644
 +            fwdHintView.setGravity(Gravity.CENTER);
 +            fwdHintView.setAnimationProperties(dp(8), 0, 220L, new DecelerateInterpolator());
 +            fwdTopPanel.addView(fwdHintView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(18), 0, dp(4), 0, dp(6)));
++
++            // v15: self-identifying sheet — a quiet build badge under the hint.
++            // Every user screenshot then says which version produced it, ending
++            // the "which build is this" debate for good.
++            try {
++                android.content.pm.PackageInfo xgPi = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
++                fwdBuildBadge = new TextView(context);
++                fwdBuildBadge.setText(String.format(java.util.Locale.US, "xgram build %d", xgPi.versionCode));
++                fwdBuildBadge.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10);
++                fwdBuildBadge.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
++                fwdBuildBadge.setGravity(Gravity.CENTER);
++                fwdBuildBadge.setAlpha(0.55f);
++                fwdTopPanel.addView(fwdBuildBadge, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(14), 0, dp(2), 0, dp(4)));
++            } catch (Exception e) {
++                FileLog.e(e);
++            }
 +            updateFwdToggles();
 +
-+            frameLayout.addView(fwdTopPanel, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 0, dp(52), 0, 0));
++            frameLayout.addView(fwdTopPanel, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
 +        }
          topicsBackActionBar = new ActionBar(context);
          topicsBackActionBar.setOccupyStatusBar(false);
          topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-@@ -1181,7 +1266,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1181,7 +1289,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -235,7 +196,7 @@ index 2734d53..393e728 100644
              }
  
              @Override
-@@ -1261,7 +1346,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1261,7 +1369,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -244,7 +205,7 @@ index 2734d53..393e728 100644
              }
  
              @Override
-@@ -1362,14 +1447,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1362,14 +1470,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
  
          FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
@@ -261,7 +222,7 @@ index 2734d53..393e728 100644
  
          frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
          frameLayoutParams.bottomMargin = dp(48);
-@@ -1777,7 +1862,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1777,7 +1885,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          writeButton.setCirclePadding(dp(1), dp(6));
          writeButton.newCounterPos = true;
          writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
@@ -270,7 +231,7 @@ index 2734d53..393e728 100644
          writeButton.setOnLongClickListener(v -> {
              return onSendLongClick(writeButton);
          });
-@@ -2042,6 +2127,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2042,6 +2150,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
              if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
                  selectedTopicDialog = dialog;
@@ -278,7 +239,7 @@ index 2734d53..393e728 100644
                  topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
                  AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
                  NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
-@@ -2173,6 +2259,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2173,6 +2282,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          }
          TLRPC.Dialog dialog = selectedTopicDialog;
          selectedTopicDialog = null;
@@ -286,7 +247,7 @@ index 2734d53..393e728 100644
  
          View cell = null;
          for (int i = 0; i < getMainGridView().getChildCount(); i++) {
-@@ -2385,7 +2472,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2385,7 +2495,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -295,7 +256,7 @@ index 2734d53..393e728 100644
          });
          ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
          if (darkTheme) {
-@@ -2399,7 +2486,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2399,7 +2509,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -304,7 +265,7 @@ index 2734d53..393e728 100644
          });
          setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
  
-@@ -2533,14 +2620,41 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2533,14 +2643,41 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                      if (replyTopMsg != null) {
                          replyTopMsg.isTopicMainMessage = true;
                      }
@@ -348,7 +309,7 @@ index 2734d53..393e728 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2811,407 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2697,6 +2834,409 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -366,7 +327,9 @@ index 2734d53..393e728 100644
 +        if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
 +            return base;
 +        }
-+        return dp(52) + dp(34 + 4) + dp(6 + 38 + 4 + 18 + 6);
++        // v15: the search row (7 top pad + 40) is inside the stack, and so is
++        // the build badge: 7+40 + 4+34 + 6+38 + 4+18 + 2+14+4 = 171dp.
++        return dp(7 + 40 + 4 + 34 + 6 + 38 + 4 + 18 + 2 + 14 + 4);
 +    }
 +
 +    // Extra height for the adapters' top spacer so the first dialog row starts
@@ -756,7 +719,7 @@ index 2734d53..393e728 100644
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -3000,6 +3515,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3000,6 +3540,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
@@ -774,7 +737,7 @@ index 2734d53..393e728 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3062,7 +3588,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3062,7 +3613,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -783,7 +746,7 @@ index 2734d53..393e728 100644
                      break;
                  }
              }
-@@ -3609,7 +4135,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3609,7 +4160,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -792,7 +755,7 @@ index 2734d53..393e728 100644
                      break;
                  }
                  case 2: {
-@@ -3854,6 +4380,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3854,6 +4405,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;
