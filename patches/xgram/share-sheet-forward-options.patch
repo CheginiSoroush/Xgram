@@ -1,29 +1,31 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 8 Dec 2026 23:59:00 +0000
-Subject: [PATCH] share sheet: forward hub v15 - one vertical stack header and a
- self-identifying build badge
+Date: Wed, 9 Dec 2026 01:20:00 +0000
+Subject: [PATCH] share sheet: forward hub v16 - fix the 3x scale bug in every
+ hub dimension (v8-v15)
 
-v14 docked the hub under the search with absolute offsets (hub topMargin
-52dp) and a separate search addView. The user's device screenshots still
-showed a scattered sheet, and pixel forensics could not tell which build
-produced them - the "which build is this" debate burned a whole day.
+The 00:35 screenshot shows the build badge ("xgram build 2026120840"),
+so v15 shipped - yet the sheet was still scattered: chips 50dp under the
+search target, pills 55dp, hint 112dp, badge 63dp lower than designed.
 
-v15 rebuilds the forward header so the layout is correct by construction
-and every screenshot is self-identifying:
+Root cause, present since v8: every LayoutHelper call in the hub passed
+dp()-wrapped values, but LayoutHelper already applies AndroidUtilities.dp()
+inside (getSize + setMargins). On the user's 3x-density device every hub
+row height and gap rendered at triple size: the chips row at 102dp instead
+of 34, the pill row at 114dp instead of 38, every gap 3x. The header frame
+height had the same bug via createFrame(xgHeaderHeight()) - dp(dp(x)).
 
-- the search field, folder chips, quote/text/edit pills, animated hint and
-  a new build badge are now children of ONE vertical LinearLayout, built
-  in that order; nothing is positioned with absolute topMargin anymore, so
-  no measure pass can ever scatter the rows;
-- a quiet 10dp "xgram build <versionCode>" badge row under the hint shows
-  the installed versionCode right in the forward sheet, so any user
-  screenshot says which build rendered it;
-- xgHeaderHeight() = 171dp in forward mode (7+40 search, 4+34 chips,
-  6+38 pills, 4+18 hint, 2+14+4 badge); the shadow, hit-tests and the
-  adapters' top spacer all derive from it as before;
-- non-forward sheets are untouched: stock search position, stock 58/111dp
-  header.
+v16 fixes:
+
+- all createLinear/createFrame calls now pass RAW dp values (7/40/4/34/
+  6/38/4/18/2/14/4); no dp() wrapper inside any LayoutHelper call;
+- xgHeaderHeight() split: xgHeaderHeightRaw() returns dp units and feeds
+  ONLY createFrame; xgHeaderHeight() returns px for topMargin, shadow,
+  hit-tests and xgApplyHeaderHeight;
+- xgHeaderSpacerExtra() returns px (dp(...) wrapped), as its consumers
+  (contentSize, RecyclerView spacer) are px-space;
+- everything else (structure, badge, strings) unchanged from v15.
+
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 index 2734d531..fdfe4f72 100644
@@ -119,7 +121,7 @@ index 2734d531..fdfe4f72 100644
 +            fwdTopPanel = new LinearLayout(context);
 +            fwdTopPanel.setOrientation(LinearLayout.VERTICAL);
 +            fwdTopPanel.setClipChildren(false);
-+            fwdTopPanel.addView(searchView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 0, dp(7), 0, 0));
++            fwdTopPanel.addView(searchView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 0, 7, 0, 0));
 +
 +            fwdChipsScroll = new HorizontalScrollView(context);
 +            fwdChipsScroll.setHorizontalScrollBarEnabled(false);
@@ -132,7 +134,7 @@ index 2734d531..fdfe4f72 100644
 +            fwdChipsRow.setPadding(0, dp(3), 0, dp(3));
 +            fwdChipsScroll.addView(fwdChipsRow, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
 +            buildFwdChips();
-+            fwdTopPanel.addView(fwdChipsScroll, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(34), 0, dp(4), 0, 0));
++            fwdTopPanel.addView(fwdChipsScroll, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 34, 0, 4, 0, 0));
 +
 +            fwdOptionsRow = new LinearLayout(context);
 +            fwdOptionsRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -157,13 +159,13 @@ index 2734d531..fdfe4f72 100644
 +                }
 +                updateFwdToggles();
 +            });
-+            fwdTopPanel.addView(fwdOptionsRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(38), 0, dp(6), 0, 0));
++            fwdTopPanel.addView(fwdOptionsRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 38, 0, 6, 0, 0));
 +
 +            fwdHintView = new AnimatedTextView(context);
 +            fwdHintView.setTextSize(dp(12));
 +            fwdHintView.setGravity(Gravity.CENTER);
 +            fwdHintView.setAnimationProperties(dp(8), 0, 220L, new DecelerateInterpolator());
-+            fwdTopPanel.addView(fwdHintView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(18), 0, dp(4), 0, dp(6)));
++            fwdTopPanel.addView(fwdHintView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 18, 0, 4, 0, 6));
 +
 +            // v15: self-identifying sheet — a quiet build badge under the hint.
 +            // Every user screenshot then says which version produced it, ending
@@ -176,7 +178,7 @@ index 2734d531..fdfe4f72 100644
 +                fwdBuildBadge.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
 +                fwdBuildBadge.setGravity(Gravity.CENTER);
 +                fwdBuildBadge.setAlpha(0.55f);
-+                fwdTopPanel.addView(fwdBuildBadge, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, dp(14), 0, dp(2), 0, dp(4)));
++                fwdTopPanel.addView(fwdBuildBadge, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 14, 0, 2, 0, 4));
 +            } catch (Exception e) {
 +                FileLog.e(e);
 +            }
@@ -218,7 +220,7 @@ index 2734d531..fdfe4f72 100644
          containerView.addView(shadow[0], frameLayoutParams);
  
 -        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, darkTheme && linkToCopy[1] != null ? 111 : 58, Gravity.LEFT | Gravity.TOP));
-+        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, xgHeaderHeight(), Gravity.LEFT | Gravity.TOP));
++        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, xgHeaderHeightRaw(), Gravity.LEFT | Gravity.TOP));
  
          frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
          frameLayoutParams.bottomMargin = dp(48);
@@ -309,7 +311,7 @@ index 2734d531..fdfe4f72 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2834,409 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2697,6 +2834,417 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -322,14 +324,22 @@ index 2734d531..fdfe4f72 100644
 +
 +    // Full header height: stock search header (58dp, 111dp with the link tab)
 +    // plus the docked hub in forward mode (chips + pills + hint).
-+    private int xgHeaderHeight() {
-+        int base = darkTheme && linkToCopy[1] != null ? dp(111) : dp(58);
++    // Raw height in dp units - the ONLY form LayoutHelper.createFrame accepts,
++    // because getSize() multiplies by dp() again (v16 fix: the v8-v15 hub passed
++    // dp() values into the helpers, so every height and gap rendered at 3x on
++    // 3x-density screens - the scattered sheet the screenshots showed).
++    private int xgHeaderHeightRaw() {
++        int base = darkTheme && linkToCopy[1] != null ? 111 : 58;
 +        if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
 +            return base;
 +        }
-+        // v15: the search row (7 top pad + 40) is inside the stack, and so is
-+        // the build badge: 7+40 + 4+34 + 6+38 + 4+18 + 2+14+4 = 171dp.
-+        return dp(7 + 40 + 4 + 34 + 6 + 38 + 4 + 18 + 2 + 14 + 4);
++        // v16: search row (7+40) + chips (4+34) + pills (6+38) + hint (4+18)
++        // + badge (2+14+4) = 171dp, now at true scale.
++        return 7 + 40 + 4 + 34 + 6 + 38 + 4 + 18 + 2 + 14 + 4;
++    }
++
++    private int xgHeaderHeight() {
++        return dp(xgHeaderHeightRaw());
 +    }
 +
 +    // Extra height for the adapters' top spacer so the first dialog row starts
@@ -338,7 +348,7 @@ index 2734d531..fdfe4f72 100644
 +        if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
 +            return 0;
 +        }
-+        return xgHeaderHeight() - dp(darkTheme && linkToCopy[1] != null ? 111 : 58) + dp(4);
++        return dp(xgHeaderHeightRaw() - (darkTheme && linkToCopy[1] != null ? 111 : 58) + 4);
 +    }
 +
 +    // Keeps the header frame, its shadow and the hub in sync with the current
@@ -394,7 +404,7 @@ index 2734d531..fdfe4f72 100644
 +        card.setFocusable(true);
 +        ImageView imageView = new ImageView(getContext());
 +        imageView.setImageResource(iconRes);
-+        card.addView(imageView, LayoutHelper.createLinear(dp(16), dp(16)));
++        card.addView(imageView, LayoutHelper.createLinear(16, 16));
 +        TextView textView = new TextView(getContext());
 +        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
 +        textView.setTypeface(AndroidUtilities.bold());
@@ -667,7 +677,7 @@ index 2734d531..fdfe4f72 100644
 +        counterView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11);
 +        counterView.setGravity(Gravity.END);
 +        counterView.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
-+        fieldContainer.addView(counterView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, dp(4), 0, 0));
++        fieldContainer.addView(counterView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
 +        container.addView(fieldContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 8, 0, 8, 0));
 +        TextView resetView = new TextView(getContext());
 +        resetView.setText(LocaleController.getString(R.string.ShareForwardReset).toUpperCase());
@@ -763,6 +773,7 @@ index 2734d531..fdfe4f72 100644
              searchAdapter.notifyDataSetChanged();
              listAdapter.notifyDataSetChanged();
              if (searchIsVisible) {
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
 new file mode 100644
 index 0000000..ec2beba
@@ -778,6 +789,7 @@ index 0000000..ec2beba
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M20,2L4,2c-1.1,0 -2,0.9 -2,2v18l4,-4h14c1.1,0 2,-0.9 2,-2L22,4c0,-1.1 -0.9,-2 -2,-2zM20,16L6,16l-2,2L4,4h16v12z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
 new file mode 100644
 index 0000000..e46d3c3
@@ -793,6 +805,7 @@ index 0000000..e46d3c3
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M12,2c1.1,0 2,0.9 2,2s-0.9,2 -2,2 -2,-0.9 -2,-2 0.9,-2 2,-2zM9,7h6c1.1,0 2,0.9 2,2v5h-2v7h-2v-7h-2v7L9,14L9,7zM4.5,10L5.5,10v4h-1zM18.5,10h1v4h-1z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
 new file mode 100644
 index 0000000..58fd500
@@ -808,6 +821,7 @@ index 0000000..58fd500
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M18,3v2L6,5L6,3L4,3v18h16L20,3h-2zM9,17L7,17v-2h2v2zM9,13L7,13v-2h2v2zM13,17h-2v-2h2v2zM13,13h-2v-2h2v2zM17,17h-2v-2h2v2zM17,13h-2v-2h2v2z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
 new file mode 100644
 index 0000000..2a5d2be
@@ -823,6 +837,7 @@ index 0000000..2a5d2be
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
 new file mode 100644
 index 0000000..c3aa599
@@ -838,6 +853,7 @@ index 0000000..c3aa599
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M16,11c1.66,0 2.99,-1.34 2.99,-3S17.66,5 16,5c-1.66,0 -3,1.34 -3,3s1.34,3 3,3zM8,11c1.66,0 2.99,-1.34 2.99,-3S9.66,5 8,5C6.34,5 5,6.34 5,8s1.34,3 3,3zM8,13c-2.33,0 -7,1.17 -7,3.5L1,19h14v-2.5c0,-2.33 -4.67,-3.5 -7,-3.5zM16,13c-0.29,0 -0.62,0.02 -0.97,0.05 1.16,0.84 1.97,1.97 1.97,3.45L17,19h6v-2.5c0,-2.33 -4.67,-3.5 -7,-3.5z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
 new file mode 100644
 index 0000000..1eb7c97
@@ -853,6 +869,7 @@ index 0000000..1eb7c97
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M3,17.25L3,21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
 new file mode 100644
 index 0000000..aad4b30
@@ -868,6 +885,7 @@ index 0000000..aad4b30
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M6,17h3l2,-4L11,7L5,7v6h3zM14,17h3l2,-4L19,7h-6v6h3z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
 new file mode 100644
 index 0000000..e6d9639
@@ -883,6 +901,7 @@ index 0000000..e6d9639
 +        android:fillColor="#FFFFFFFF"
 +        android:pathData="M3,17h18v-2L3,15v2zM3,11h18L21,9L3,9v2zM3,5h18L21,3L3,3v2z" />
 +</vector>
+
 diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
 new file mode 100644
 index 0000000..3770fed
@@ -903,6 +922,7 @@ index 0000000..3770fed
 +    <string name="ShareForwardReset">بازنشانی</string>
 +    <string name="ShareForwardText">متن</string>
 +</resources>
+
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
 index a70d3aa..dceb22c 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
