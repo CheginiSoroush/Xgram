@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 9 Dec 2026 11:30:00 +0000
+Date: Wed, 9 Dec 2026 12:30:00 +0000
 Subject: [PATCH] share sheet: forward hub v17 - in-sheet caption editor that
  sends the text as the media's own caption
 
@@ -30,83 +30,309 @@ v17 changes:
 - multi-message forwards: first media gets the edited caption, the rest
   keep theirs subject to the text toggle;
 - hit-tests and clips now use xgHeaderHeight() (px) like the rest;
-- the v16 geometry fix is untouched.
+- the v16 geometry fix (true-scale hub dimensions) is carried over.
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index c453eeb..6753b19 100644
+index 2734d531..f3f667a2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-@@ -191,6 +191,12 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-     private boolean fwdWithCaption = true;      // text = keep the original caption
-     private boolean fwdEditBeforeSend;          // edit = review the text before sending
-     private CharSequence fwdPendingText;        // confirmed editor text, null = no edit
+@@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
+ import android.view.animation.DecelerateInterpolator;
+ import android.widget.Button;
+ import android.widget.FrameLayout;
++import android.widget.HorizontalScrollView;
+ import android.widget.ImageView;
+ import android.widget.LinearLayout;
+ import android.widget.TextView;
+@@ -111,6 +112,7 @@ import org.telegram.ui.Cells.ProfileSearchCell;
+ import org.telegram.ui.Cells.ShareDialogCell;
+ import org.telegram.ui.Cells.ShareTopicCell;
+ import org.telegram.ui.ChatActivity;
++import org.telegram.ui.Components.EditTextBoldCursor;
+ import org.telegram.ui.Components.Forum.ForumUtilities;
+ import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
+ import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
+@@ -179,6 +181,33 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+     protected LongSparseArray<TLRPC.Dialog> selectedDialogs = new LongSparseArray<>();
+     protected Map<TLRPC.Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
+     private SwitchView switchView;
++
++    // ── xgram: forward hub — folder filters + forward options, docked in the header ──
++    private static final int SHARE_FILTER_ALL = -1;
++    private static final int SHARE_FILTER_USERS = -2;
++    private static final int SHARE_FILTER_GROUPS = -3;
++    private static final int SHARE_FILTER_CHANNELS = -4;
++    private static final int SHARE_FILTER_BOTS = -5;
++    private boolean fwdWithQuote = true;        // quote = keep the forward attribution
++    private boolean fwdWithCaption = true;      // text = keep the original caption
++    private boolean fwdEditBeforeSend;          // edit = review the text before sending
++    private CharSequence fwdPendingText;        // confirmed editor text, null = no edit
 +    // v17: the caption editor lives INSIDE the sheet (under the pill row),
 +    // not in a dialog on top of it.
 +    private LinearLayout fwdEditorRow;
 +    private EditTextBoldCursor fwdEditorField;
 +    private TextView fwdEditorCounter;
 +    private String fwdEditorPrefill = "";
-     private int shareFilterType = SHARE_FILTER_ALL;
-     private LinearLayout fwdTopPanel;           // the whole hub, docked under the search field
-     private LinearLayout fwdOptionsRow;         // quote / text / edit pill row (forward mode only)
-@@ -1159,9 +1165,8 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-             addFwdToggle(LocaleController.getString(R.string.ShareForwardEdit), R.drawable.xg_fwd_edit, fwdEditBeforeSend, v -> {
-                 v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                 fwdEditBeforeSend = !fwdEditBeforeSend;
--                if (!fwdEditBeforeSend) {
--                    fwdPendingText = null;
--                }
++    private int shareFilterType = SHARE_FILTER_ALL;
++    private LinearLayout fwdTopPanel;           // the whole hub, docked under the search field
++    private LinearLayout fwdOptionsRow;         // quote / text / edit pill row (forward mode only)
++    private AnimatedTextView fwdHintView;
++    private TextView fwdBuildBadge;             // v15: quiet version badge under the hint
++    private HorizontalScrollView fwdChipsScroll;
++    private LinearLayout fwdChipsRow;
++    private final ArrayList<LinearLayout> fwdChipViews = new ArrayList<>();
++    private final ArrayList<Integer> fwdChipTypes = new ArrayList<>();
++    private final ArrayList<View> fwdToggleViews = new ArrayList<>();
+     private int containerViewTop = -1;
+     private boolean fullyShown = false;
+     private boolean includeStory;
+@@ -695,15 +724,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 int availableHeight = totalHeight - getPaddingTop();
+ 
+                 int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
+-                int contentSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil(size / 4.0f)) * dp(103) + backgroundPaddingTop;
++                int contentSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil(size / 4.0f)) * dp(103) + backgroundPaddingTop + xgHeaderSpacerExtra();
+                 if (topicsGridView.getVisibility() != View.GONE) {
+-                    int topicsSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil((shareTopicsAdapter.getItemCount() - 1) / 4.0f)) * dp(103) + backgroundPaddingTop;
++                    int topicsSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil((shareTopicsAdapter.getItemCount() - 1) / 4.0f)) * dp(103) + backgroundPaddingTop + xgHeaderSpacerExtra();
+                     if (topicsSize > contentSize) {
+                         contentSize = AndroidUtilities.lerp(contentSize, topicsSize, topicsGridView.getAlpha());
+                     }
+                 }
+-                int padding = (contentSize < availableHeight ? 0 : availableHeight - (availableHeight / 5 * 3));
+-                int bottomPadding = dp(100 + (timestampFrameLayout != null ? 48 : 0)) + systemInsets.bottom;
++                // xgram: forward sheets open as one tidy panel - no stock 40%-of-screen
++                // dead band above the floating header, the grid hugs the hub.
++                int padding = xgForwardMode() ? 0 : (contentSize < availableHeight ? 0 : availableHeight - (availableHeight / 5 * 3));
++                // xgram: the copy-link bar is taller than the comment stack - give the
++                // grid extra clearance so the last row clears it (D3 fix)
++                int bottomPadding = dp(100 + (linkToCopy[0] != null || linkToCopy[1] != null ? 16 : 0) + (timestampFrameLayout != null ? 48 : 0)) + systemInsets.bottom;
+                 if (NonIslandHelper.chatElements() && pickerBottom != null && timestampFrameLayout == null) {
+                     final LayoutParams lp = (LayoutParams) pickerBottom.getLayoutParams();
+                     lp.height = dp(48) + systemInsets.bottom;
+@@ -1104,7 +1137,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             AndroidUtilities.showKeyboard(searchView.editText);
+         });
+ 
+-        frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.BOTTOM | Gravity.LEFT, 11, 7, 11, 11));
++        boolean xgLinkHeader = darkTheme && linkToCopy[1] != null;
++        if (!xgForwardMode()) {
++            frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.TOP | Gravity.LEFT, 11, xgLinkHeader ? 52 : 7, 11, 11));
++        }
++
++        // ── xgram v15: forward hub — the header itself is one vertical stack:
++        // search field, then folder chips, then the quote/text/edit pills, then
++        // the animated hint. No absolute topMargin anywhere: every row is a child
++        // of the same LinearLayout, so the layout cannot drift apart.
++        if (xgForwardMode()) {
++            // xgram v15: the whole header is ONE vertical stack built in order —
++            // search field, folder chips, option pills, hint. Docking is by
++            // construction (each row is a child of the same stack), not by
++            // absolute margins that can drift.
++            fwdTopPanel = new LinearLayout(context);
++            fwdTopPanel.setOrientation(LinearLayout.VERTICAL);
++            fwdTopPanel.setClipChildren(false);
++            fwdTopPanel.addView(searchView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 0, 7, 0, 0));
++
++            fwdChipsScroll = new HorizontalScrollView(context);
++            fwdChipsScroll.setHorizontalScrollBarEnabled(false);
++            fwdChipsScroll.setVerticalScrollBarEnabled(false);
++            fwdChipsScroll.setClipToPadding(false);
++            fwdChipsScroll.setPadding(dp(11), 0, dp(11), 0);
++            fwdChipsRow = new LinearLayout(context);
++            fwdChipsRow.setOrientation(LinearLayout.HORIZONTAL);
++            fwdChipsRow.setGravity(Gravity.CENTER_VERTICAL);
++            fwdChipsRow.setPadding(0, dp(3), 0, dp(3));
++            fwdChipsScroll.addView(fwdChipsRow, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
++            buildFwdChips();
++            fwdTopPanel.addView(fwdChipsScroll, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 34, 0, 4, 0, 0));
++
++            fwdOptionsRow = new LinearLayout(context);
++            fwdOptionsRow.setOrientation(LinearLayout.HORIZONTAL);
++            fwdOptionsRow.setPadding(dp(11), 0, dp(11), 0);
++            addFwdToggle(LocaleController.getString(R.string.ShareForwardQuote), R.drawable.xg_fwd_quote, fwdWithQuote, v -> {
++                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
++                fwdWithQuote = !fwdWithQuote;
++                fwdPendingText = null;
++                updateFwdToggles();
++            });
++            addFwdToggle(LocaleController.getString(R.string.ShareForwardText), R.drawable.xg_fwd_text, fwdWithCaption, v -> {
++                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
++                fwdWithCaption = !fwdWithCaption;
++                fwdPendingText = null;
++                updateFwdToggles();
++            });
++            addFwdToggle(LocaleController.getString(R.string.ShareForwardEdit), R.drawable.xg_fwd_edit, fwdEditBeforeSend, v -> {
++                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
++                fwdEditBeforeSend = !fwdEditBeforeSend;
 +                fwdPendingText = null;
 +                setFwdEditorVisible(fwdEditBeforeSend);
-                 updateFwdToggles();
-             });
-             fwdTopPanel.addView(fwdOptionsRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 38, 0, 6, 0, 0));
-@@ -1184,6 +1189,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-                 fwdBuildBadge.setGravity(Gravity.CENTER);
-                 fwdBuildBadge.setAlpha(0.55f);
-                 fwdTopPanel.addView(fwdBuildBadge, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 14, 0, 2, 0, 4));
++                updateFwdToggles();
++            });
++            fwdTopPanel.addView(fwdOptionsRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 38, 0, 6, 0, 0));
++
++            fwdHintView = new AnimatedTextView(context);
++            fwdHintView.setTextSize(dp(12));
++            fwdHintView.setGravity(Gravity.CENTER);
++            fwdHintView.setAnimationProperties(dp(8), 0, 220L, new DecelerateInterpolator());
++            fwdTopPanel.addView(fwdHintView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 18, 0, 4, 0, 6));
++
++            // v15: self-identifying sheet — a quiet build badge under the hint.
++            // Every user screenshot then says which version produced it, ending
++            // the "which build is this" debate for good.
++            try {
++                android.content.pm.PackageInfo xgPi = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
++                fwdBuildBadge = new TextView(context);
++                fwdBuildBadge.setText(String.format(java.util.Locale.US, "xgram build %d", xgPi.versionCode));
++                fwdBuildBadge.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10);
++                fwdBuildBadge.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
++                fwdBuildBadge.setGravity(Gravity.CENTER);
++                fwdBuildBadge.setAlpha(0.55f);
++                fwdTopPanel.addView(fwdBuildBadge, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 14, 0, 2, 0, 4));
 +                buildFwdEditorRow(context);
-             } catch (Exception e) {
-                 FileLog.e(e);
++            } catch (Exception e) {
++                FileLog.e(e);
++            }
++            updateFwdToggles();
++
++            frameLayout.addView(fwdTopPanel, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
++        }
+         topicsBackActionBar = new ActionBar(context);
+         topicsBackActionBar.setOccupyStatusBar(false);
+         topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+@@ -1181,7 +1295,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+             @Override
+             protected boolean allowSelectChildAtPosition(float x, float y) {
+-                return y >= scrollOffsetY + dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++                return y >= scrollOffsetY + xgHeaderHeight();
              }
-@@ -2621,25 +2627,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+             @Override
+@@ -1261,7 +1375,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+             @Override
+             protected boolean allowSelectChildAtPosition(float x, float y) {
+-                return y >= scrollOffsetY + dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++                return y >= scrollOffsetY + xgHeaderHeight();
+             }
+ 
+             @Override
+@@ -1362,14 +1476,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
+ 
+         FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
+-        frameLayoutParams.topMargin = dp(darkTheme && linkToCopy[1] != null ? 111 : 58);
++        frameLayoutParams.topMargin = xgHeaderHeight();
+         shadow[0] = new View(context);
+         ThemeBind.backgroundColor(shadow[0], Theme.key_dialogShadowLine, resourcesProvider);
+         shadow[0].setAlpha(0.0f);
+         shadow[0].setTag(1);
+         containerView.addView(shadow[0], frameLayoutParams);
+ 
+-        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, darkTheme && linkToCopy[1] != null ? 111 : 58, Gravity.LEFT | Gravity.TOP));
++        containerView.addView(frameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, xgHeaderHeightRaw(), Gravity.LEFT | Gravity.TOP));
+ 
+         frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
+         frameLayoutParams.bottomMargin = dp(48);
+@@ -1777,7 +1891,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         writeButton.setCirclePadding(dp(1), dp(6));
+         writeButton.newCounterPos = true;
+         writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
+-        writeButton.setOnClickListener(v -> sendInternal(true));
++        writeButton.setOnClickListener(v -> onSendClicked(true));
+         writeButton.setOnLongClickListener(v -> {
+             return onSendLongClick(writeButton);
+         });
+@@ -2042,6 +2156,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
+             if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
+                 selectedTopicDialog = dialog;
++                updateFwdHubVisibility();
+                 topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
+                 AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
+                 NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
+@@ -2173,6 +2288,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         }
+         TLRPC.Dialog dialog = selectedTopicDialog;
+         selectedTopicDialog = null;
++        updateFwdHubVisibility();
+ 
+         View cell = null;
+         for (int i = 0; i < getMainGridView().getChildCount(); i++) {
+@@ -2385,7 +2501,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+                 sendPopupWindow.dismiss();
+             }
+-            sendInternal(false);
++            onSendClicked(false);
+         });
+         ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
+         if (darkTheme) {
+@@ -2399,7 +2515,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
+                 sendPopupWindow.dismiss();
+             }
+-            sendInternal(true);
++            onSendClicked(true);
+         });
+         setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
+ 
+@@ -2533,14 +2649,30 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                     if (replyTopMsg != null) {
+                         replyTopMsg.isTopicMainMessage = true;
+                     }
+-                    int result;
++                    // xgram: forward hub maps its toggles onto the native forward flags -
++                    // quote off drops the attribution (drop_author), text off drops the
++                    // captions (drop_media_captions). A confirmed editor text goes out as
++                    // its own message and the forwarded media loses its original captions
++                    // so the edited text replaces them. Media-less messages are skipped
++                    // from the forward when an edited text exists, otherwise they would
++                    // be duplicated next to the edited copy.
++                    int result = 0;
+                     if (frameLayout2.getTag() != null && commentTextView.length() > 0) {
+                         SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(text[0] == null ? null : text[0].toString(), key, replyTopMsg, replyTopMsg, null, true, entities, null, null, withSound, 0, 0, null, false);
+                         params.payStars = price == null ? 0 : price;
+                         params.monoForumPeer = monoForumPeerId;
                          SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
                      }
-                     boolean fwdDropName = !showSendersName || !fwdWithQuote;
+-                    result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName,false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
++                    boolean fwdDropName = !showSendersName || !fwdWithQuote;
 +                    // v17: with an edited text the caption is rewritten onto the
 +                    // media itself, so the original captions must not also ride
 +                    // along (only the first media carries the edited text).
-                     boolean fwdHideCaption = !fwdWithCaption || fwdPendingText != null;
--                    ArrayList<MessageObject> fwdList = sendingMessageObjects;
-                     if (fwdPendingText != null) {
--                        fwdList = new ArrayList<>();
--                        for (int fwdIndex = 0; fwdIndex < sendingMessageObjects.size(); fwdIndex++) {
--                            MessageObject fwdMessage = sendingMessageObjects.get(fwdIndex);
--                            if (fwdMessage != null && !fwdMessage.isMediaEmpty()) {
--                                fwdList.add(fwdMessage);
--                            }
--                        }
--                        if (!TextUtils.isEmpty(fwdPendingText.toString().trim())) {
--                            SendMessagesHelper.SendMessageParams fwdParams = SendMessagesHelper.SendMessageParams.of(fwdPendingText.toString(), key, replyTopMsg, replyTopMsg, null, true, null, null, null, withSound, 0, 0, null, false);
--                            fwdParams.payStars = price == null ? 0 : price;
--                            fwdParams.monoForumPeer = monoForumPeerId;
--                            SendMessagesHelper.getInstance(currentAccount).sendMessage(fwdParams);
--                        }
--                    }
--                    if (!fwdList.isEmpty()) {
--                        result = SendMessagesHelper.getInstance(currentAccount).sendMessage(fwdList, key, fwdDropName, fwdHideCaption, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
++                    boolean fwdHideCaption = !fwdWithCaption || fwdPendingText != null;
++                    if (fwdPendingText != null) {
 +                        result = sendForwardWithEditedCaption(sendingMessageObjects, key, fwdDropName, fwdHideCaption, withSound, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId);
 +                    } else {
 +                        result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, fwdDropName, fwdHideCaption, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
-                     }
++                    }
                      if (result != 0) {
                          removeKeys.add(key);
-@@ -2810,8 +2805,13 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-         if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
-             return base;
-         }
--        // v16: search row (7+40) + chips (4+34) + pills (6+38) + hint (4+18)
--        // + badge (2+14+4) = 171dp, now at true scale.
+                     }
+@@ -2697,6 +2829,481 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+         return false;
+     }
+ 
++    // ── xgram: forward hub implementation ────────────────────────────────────────
++
++    // True when this sheet forwards message objects (the hub is built for it).
++    private boolean xgForwardMode() {
++        return sendingMessageObjects != null && !sendingMessageObjects.isEmpty();
++    }
++
++    // Full header height: stock search header (58dp, 111dp with the link tab)
++    // plus the docked hub in forward mode (chips + pills + hint).
++    // Raw height in dp units - the ONLY form LayoutHelper.createFrame accepts,
++    // because getSize() multiplies by dp() again (v16 fix: the v8-v15 hub passed
++    // dp() values into the helpers, so every height and gap rendered at 3x on
++    // 3x-density screens - the scattered sheet the screenshots showed).
++    private int xgHeaderHeightRaw() {
++        int base = darkTheme && linkToCopy[1] != null ? 111 : 58;
++        if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
++            return base;
++        }
 +        // v16/v17: search row (7+40) + chips (4+34) + pills (6+38). While the
 +        // editor is open it replaces the hint (4+18) and badge (2+14+4) rows
 +        // with the editor row (6+96+6); closed, the hint+badge rows return.
@@ -114,30 +340,324 @@ index c453eeb..6753b19 100644
 +        if (editorOpen) {
 +            return 7 + 40 + 4 + 34 + 6 + 38 + 6 + 96 + 6;
 +        }
-         return 7 + 40 + 4 + 34 + 6 + 38 + 4 + 18 + 2 + 14 + 4;
-     }
- 
-@@ -3119,75 +3119,95 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-             sendInternal(withSound);
-             return;
-         }
--        if (fwdEditBeforeSend) {
--            showForwardEditor(withSound);
++        return 7 + 40 + 4 + 34 + 6 + 38 + 4 + 18 + 2 + 14 + 4;
++    }
++
++    private int xgHeaderHeight() {
++        return dp(xgHeaderHeightRaw());
++    }
++
++    // Extra height for the adapters' top spacer so the first dialog row starts
++    // below the grown header, with a small gap.
++    private int xgHeaderSpacerExtra() {
++        if (fwdTopPanel == null || fwdTopPanel.getVisibility() != View.VISIBLE) {
++            return 0;
++        }
++        return dp(xgHeaderHeightRaw() - (darkTheme && linkToCopy[1] != null ? 111 : 58) + 4);
++    }
++
++    // Keeps the header frame, its shadow and the hub in sync with the current
++    // mode; re-asserts the height after every change so a stale layout pass can
++    // never leave the hub detached from the search field (D1 hardening).
++    private void updateFwdHubVisibility() {
++        if (fwdTopPanel == null) {
++            return;
++        }
++        boolean show = selectedTopicDialog == null && !searchIsVisible && (commentTextView == null || !commentTextView.isPopupShowing());
++        int vis = show ? View.VISIBLE : View.GONE;
++        if (fwdTopPanel.getVisibility() != vis) {
++            fwdTopPanel.setVisibility(vis);
++            xgApplyHeaderHeight();
++            if (listAdapter != null) {
++                listAdapter.notifyDataSetChanged();
++            }
++            if (searchAdapter != null) {
++                searchAdapter.notifyDataSetChanged();
++            }
++            updateLayout();
++        }
++    }
++
++    private void xgApplyHeaderHeight() {
++        int height = xgHeaderHeight();
++        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
++        if (lp != null && lp.height != height) {
++            lp.height = height;
++            frameLayout.setLayoutParams(lp);
++        }
++        FrameLayout.LayoutParams shadowLp = (FrameLayout.LayoutParams) shadow[0].getLayoutParams();
++        if (shadowLp != null && shadowLp.topMargin != height) {
++            shadowLp.topMargin = height;
++            shadow[0].setLayoutParams(shadowLp);
++        }
++    }
++
++    // A faint fill that reads as a button on any theme: the window background
++    // color at ~9% alpha over the sheet, clearly separated from graySection
++    // which is nearly identical to the sheet background on Xgram dark (D2 fix).
++    private int xgHubInactiveFill() {
++        int base = getThemedColor(Theme.key_windowBackgroundWhite);
++        return Color.argb(24, Color.red(base), Color.green(base), Color.blue(base));
++    }
++
++    // One compact icon+label state pill for the options row.
++    private void addFwdToggle(String title, int iconRes, boolean active, View.OnClickListener listener) {
++        LinearLayout card = new LinearLayout(getContext());
++        card.setOrientation(LinearLayout.HORIZONTAL);
++        card.setGravity(Gravity.CENTER);
++        card.setClickable(true);
++        card.setFocusable(true);
++        ImageView imageView = new ImageView(getContext());
++        imageView.setImageResource(iconRes);
++        card.addView(imageView, LayoutHelper.createLinear(16, 16));
++        TextView textView = new TextView(getContext());
++        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
++        textView.setTypeface(AndroidUtilities.bold());
++        textView.setText(title);
++        textView.setSingleLine(true);
++        textView.setEllipsize(TextUtils.TruncateAt.END);
++        textView.setGravity(Gravity.CENTER);
++        card.addView(textView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 5, 0, 0, 0));
++        card.setOnClickListener(listener);
++        ScaleStateListAnimator.apply(card, 0.04f, 1.6f);
++        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(38), 1f);
++        if (!fwdToggleViews.isEmpty()) {
++            lp.setMarginStart(dp(6));
++        }
++        card.setLayoutParams(lp);
++        fwdOptionsRow.addView(card);
++        fwdToggleViews.add(card);
++    }
++
++    private void updateFwdToggles() {
++        int accent = getThemedColor(Theme.key_featuredStickers_addButton);
++        int inactiveFill = xgHubInactiveFill();
++        int grayText = getThemedColor(Theme.key_dialogTextGray2);
++        for (int a = 0; a < fwdToggleViews.size(); a++) {
++            View card = fwdToggleViews.get(a);
++            boolean active = a == 0 ? fwdWithQuote : a == 1 ? fwdWithCaption : fwdEditBeforeSend;
++            ImageView icon = (ImageView) ((ViewGroup) card).getChildAt(0);
++            TextView label = (TextView) ((ViewGroup) card).getChildAt(1);
++            card.setSelected(active);
++            if (active) {
++                card.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(19), accent, accent));
++                icon.setColorFilter(Color.WHITE);
++                label.setTextColor(Color.WHITE);
++            } else {
++                card.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(19), inactiveFill, inactiveFill));
++                icon.setColorFilter(grayText);
++                label.setTextColor(grayText);
++            }
++        }
++        if (fwdHintView != null) {
++            StringBuilder hint = new StringBuilder();
++            if (!fwdWithQuote) {
++                hint.append(LocaleController.getString(R.string.ShareForwardHintQuote));
++            }
++            if (!fwdWithCaption) {
++                if (hint.length() > 0) {
++                    hint.append("  •  ");
++                }
++                hint.append(LocaleController.getString(R.string.ShareForwardHintText));
++            }
++            if (fwdEditBeforeSend) {
++                if (hint.length() > 0) {
++                    hint.append("  •  ");
++                }
++                hint.append(LocaleController.getString(R.string.ShareForwardHintEdit));
++            }
++            if (hint.length() == 0) {
++                hint.append(LocaleController.getString(R.string.ShareForwardHintNormal));
++            }
++            fwdHintView.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
++            fwdHintView.setText(hint, true);
++        }
++    }
++
++    // A folder chip: an optional leading icon + a bold label in a pill.
++    private LinearLayout makeFwdChip(String title, int iconRes) {
++        LinearLayout chip = new LinearLayout(getContext());
++        chip.setOrientation(LinearLayout.HORIZONTAL);
++        chip.setGravity(Gravity.CENTER_VERTICAL);
++        chip.setPadding(dp(12), 0, dp(12), 0);
++        chip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
++        ScaleStateListAnimator.apply(chip, 0.02f, 1.5f);
++        if (iconRes != 0) {
++            ImageView iconView = new ImageView(getContext());
++            iconView.setImageResource(iconRes);
++            LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(14), dp(14));
++            iconLp.setMarginEnd(dp(4));
++            iconView.setLayoutParams(iconLp);
++            chip.addView(iconView);
++        }
++        TextView textView = new TextView(getContext());
++        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
++        textView.setTypeface(AndroidUtilities.bold());
++        textView.setText(title);
++        textView.setSingleLine(true);
++        textView.setEllipsize(TextUtils.TruncateAt.END);
++        textView.setMaxWidth(dp(140));
++        chip.addView(textView);
++        return chip;
++    }
++
++    private void styleFwdChip(LinearLayout chip, boolean active) {
++        int accent = getThemedColor(Theme.key_featuredStickers_addButton);
++        if (active) {
++            chip.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(14), accent, accent));
++        } else {
++            chip.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(14), xgHubInactiveFill(), xgHubInactiveFill()));
++        }
++        chip.setSelected(active);
++        TextView label = (TextView) chip.getChildAt(chip.getChildCount() - 1);
++        label.setTextColor(active ? Color.WHITE : getThemedColor(Theme.key_dialogTextGray2));
++        if (chip.getChildCount() > 1) {
++            ImageView iconView = (ImageView) chip.getChildAt(0);
++            iconView.setColorFilter(active ? Color.WHITE : getThemedColor(Theme.key_dialogTextGray2));
++        }
++    }
++
++    private void buildFwdChips() {
++        if (fwdChipsRow == null) {
++            return;
++        }
++        fwdChipViews.clear();
++        fwdChipTypes.clear();
++        fwdChipsRow.removeAllViews();
++        addFwdChip(SHARE_FILTER_ALL, LocaleController.getString(R.string.AllChats), R.drawable.xg_fwd_chip_all);
++        addFwdChip(SHARE_FILTER_USERS, LocaleController.getString(R.string.FilterContacts), R.drawable.xg_fwd_chip_contacts);
++        addFwdChip(SHARE_FILTER_GROUPS, LocaleController.getString(R.string.FilterGroups), R.drawable.xg_fwd_chip_groups);
++        addFwdChip(SHARE_FILTER_CHANNELS, LocaleController.getString(R.string.FilterChannels), R.drawable.xg_fwd_chip_channels);
++        addFwdChip(SHARE_FILTER_BOTS, LocaleController.getString(R.string.FilterBots), R.drawable.xg_fwd_chip_bots);
++        ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(currentAccount).getDialogFilters();
++        for (int a = 0; a < filters.size(); a++) {
++            MessagesController.DialogFilter filter = filters.get(a);
++            if (filter == null || TextUtils.isEmpty(filter.name)) {
++                continue;
++            }
++            // user folders lead with their picked folder emoji, when one is set
++            addFwdChip(filter.id, TextUtils.isEmpty(filter.xg_emoticon) ? filter.name : filter.xg_emoticon + " " + filter.name, 0);
++        }
++        updateFwdChips();
++    }
++
++    private void addFwdChip(int type, String title, int iconRes) {
++        LinearLayout chip = makeFwdChip(title, iconRes);
++        chip.setOnClickListener(v -> {
++            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
++            if (shareFilterType == type) {
++                return;
++            }
++            shareFilterType = type;
++            updateFwdChips();
++            if (listAdapter != null) {
++                listAdapter.fetchDialogs();
++            }
++            layoutManager.scrollToPositionWithOffset(0, 0);
++            lastOffset = Integer.MAX_VALUE;
++            // keep the freshly selected chip visible (scroll-into-view, RTL-safe)
++            fwdChipsScroll.post(() -> {
++                if (chip.getLeft() < fwdChipsScroll.getScrollX() + fwdChipsScroll.getPaddingLeft()) {
++                    fwdChipsScroll.smoothScrollTo(Math.max(0, chip.getLeft() - fwdChipsScroll.getPaddingLeft()), 0);
++                } else if (chip.getRight() > fwdChipsScroll.getScrollX() + fwdChipsScroll.getWidth() - fwdChipsScroll.getPaddingRight()) {
++                    fwdChipsScroll.smoothScrollTo(chip.getRight() - fwdChipsScroll.getWidth() + fwdChipsScroll.getPaddingRight(), 0);
++                }
++            });
++        });
++        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(28));
++        if (!fwdChipViews.isEmpty()) {
++            lp.setMarginEnd(dp(6));
++        }
++        chip.setLayoutParams(lp);
++        fwdChipsRow.addView(chip);
++        fwdChipViews.add(chip);
++        fwdChipTypes.add(type);
++    }
++
++    private void updateFwdChips() {
++        for (int a = 0; a < fwdChipViews.size(); a++) {
++            styleFwdChip(fwdChipViews.get(a), fwdChipTypes.get(a) == shareFilterType);
++        }
++    }
++
++    private boolean matchesShareFilter(TLRPC.Dialog dialog) {
++        if (shareFilterType == SHARE_FILTER_USERS) {
++            if (!DialogObject.isUserDialog(dialog.id)) {
++                return false;
++            }
++            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            return user != null && !user.bot && !user.self;
++        } else if (shareFilterType == SHARE_FILTER_BOTS) {
++            if (!DialogObject.isUserDialog(dialog.id)) {
++                return false;
++            }
++            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            return user != null && user.bot;
++        }
++        if (DialogObject.isUserDialog(dialog.id)) {
++            return false;
++        }
++        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
++        if (chat == null) {
++            return false;
++        }
++        if (shareFilterType == SHARE_FILTER_GROUPS) {
++            return chat.megagroup || !ChatObject.isChannel(chat);
++        } else if (shareFilterType == SHARE_FILTER_CHANNELS) {
++            return ChatObject.isChannel(chat) && !chat.megagroup;
++        }
++        MessagesController.DialogFilter filter = MessagesController.getInstance(currentAccount).dialogFiltersById.get(shareFilterType);
++        if (filter == null) {
++            return true;
++        }
++        return filter.includesDialog(AccountInstance.getInstance(currentAccount), dialog.id, dialog);
++    }
++
++    // The text the editor is prefilled with: captions of the selected media (empty
++    // when the text toggle is off, they are being dropped) or the text of the
++    // selected messages themselves.
++    private String joinForwardTexts(boolean withCaptions) {
++        if (sendingMessageObjects == null || sendingMessageObjects.isEmpty()) {
++            return "";
++        }
++        StringBuilder sb = new StringBuilder();
++        for (int a = 0; a < sendingMessageObjects.size(); a++) {
++            MessageObject messageObject = sendingMessageObjects.get(a);
++            String raw = null;
++            if (!messageObject.isMediaEmpty()) {
++                if (withCaptions && !TextUtils.isEmpty(messageObject.caption)) {
++                    raw = messageObject.caption.toString();
++                }
++            } else if (messageObject.messageText != null) {
++                raw = messageObject.messageText.toString();
++            }
++            if (TextUtils.isEmpty(raw) || TextUtils.isEmpty(raw.trim())) {
++                continue;
++            }
++            if (sb.length() > 0) {
++                sb.append("\n\n");
++            }
++            sb.append(raw);
++        }
++        return sb.toString();
++    }
++
++    private void onSendClicked(boolean withSound) {
++        if (!xgForwardMode()) {
++            sendInternal(withSound);
++            return;
++        }
 +        // quote / text map onto the native forward flags inside sendInternal;
 +        // edit is applied at send time by sendForwardWithEditedCaption()
 +        if (fwdEditorField != null && fwdEditorField.getText() != null) {
 +            String now = fwdEditorField.getText().toString();
 +            fwdPendingText = now.trim().equals(fwdEditorPrefill.trim()) ? null : now;
-         } else {
--            // quote / text map onto the native forward flags inside sendInternal
--            sendInternal(withSound);
++        } else {
 +            fwdPendingText = null;
-         }
++        }
 +        sendInternal(withSound);
-     }
- 
--    private void showForwardEditor(boolean withSound) {
--        String prefill = joinForwardTexts(fwdWithCaption);
++    }
++
 +    // v17: slides the caption editor open inside the sheet, under the pill row.
 +    // While open it replaces the hint+badge rows, so the header stays one
 +    // compact stack; closing it restores the hint + badge.
@@ -169,14 +689,7 @@ index c453eeb..6753b19 100644
 +        if (fwdEditorCounter == null || fwdEditorField == null) {
 +            return;
 +        }
-         int fetchedLimit = MessagesController.getInstance(currentAccount).getCaptionMaxLengthLimit();
--        final int captionLimit = fetchedLimit > 0 ? fetchedLimit : 1024;
--        AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), resourcesProvider);
--        builder.setTitle(LocaleController.getString(R.string.ShareForwardEditTitle));
--        LinearLayout container = new LinearLayout(getContext());
--        container.setOrientation(LinearLayout.VERTICAL);
--        // a rounded input field with a live character counter under the text
--        LinearLayout fieldContainer = new LinearLayout(getContext());
++        int fetchedLimit = MessagesController.getInstance(currentAccount).getCaptionMaxLengthLimit();
 +        int captionLimit = fetchedLimit > 0 ? fetchedLimit : 1024;
 +        int length = fwdEditorField.getText() == null ? 0 : fwdEditorField.getText().length();
 +        fwdEditorCounter.setText(length + " / " + captionLimit);
@@ -191,26 +704,9 @@ index c453eeb..6753b19 100644
 +        fwdEditorRow.setOrientation(LinearLayout.VERTICAL);
 +        fwdEditorRow.setVisibility(View.GONE);
 +        LinearLayout fieldContainer = new LinearLayout(context);
-         fieldContainer.setOrientation(LinearLayout.VERTICAL);
-         fieldContainer.setBackground(Theme.createRoundRectDrawable(dp(10), getThemedColor(Theme.key_graySection)));
-         fieldContainer.setPadding(dp(14), dp(12), dp(14), dp(12));
--        EditTextBoldCursor editText = new EditTextBoldCursor(getContext());
--        editText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
--        editText.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
--        editText.setHintTextColor(getThemedColor(Theme.key_dialogTextGray3));
--        editText.setHint(LocaleController.getString(R.string.ShareForwardCaptionHint));
--        editText.setMinHeight(dp(128));
--        editText.setGravity(Gravity.TOP | Gravity.START);
--        editText.setText(prefill);
--        editText.setSelection(editText.length());
--        fieldContainer.addView(editText, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
--        TextView counterView = new TextView(getContext());
--        counterView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11);
--        counterView.setGravity(Gravity.END);
--        counterView.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
--        fieldContainer.addView(counterView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
--        container.addView(fieldContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 8, 0, 8, 0));
--        TextView resetView = new TextView(getContext());
++        fieldContainer.setOrientation(LinearLayout.VERTICAL);
++        fieldContainer.setBackground(Theme.createRoundRectDrawable(dp(10), getThemedColor(Theme.key_graySection)));
++        fieldContainer.setPadding(dp(14), dp(12), dp(14), dp(12));
 +        fwdEditorField = new EditTextBoldCursor(context);
 +        fwdEditorField.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
 +        fwdEditorField.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
@@ -226,56 +722,33 @@ index c453eeb..6753b19 100644
 +        fieldContainer.addView(fwdEditorCounter, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
 +        fwdEditorRow.addView(fieldContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 0));
 +        TextView resetView = new TextView(context);
-         resetView.setText(LocaleController.getString(R.string.ShareForwardReset).toUpperCase());
-         resetView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-         resetView.setTypeface(AndroidUtilities.bold());
-         resetView.setTextColor(getThemedColor(Theme.key_featuredStickers_addButton));
--        resetView.setPadding(dp(4), dp(10), dp(4), dp(10));
++        resetView.setText(LocaleController.getString(R.string.ShareForwardReset).toUpperCase());
++        resetView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
++        resetView.setTypeface(AndroidUtilities.bold());
++        resetView.setTextColor(getThemedColor(Theme.key_featuredStickers_addButton));
 +        resetView.setPadding(dp(4), dp(10), dp(4), dp(2));
-         resetView.setOnClickListener(v -> {
--            editText.setText(prefill);
--            editText.setSelection(editText.length());
--        });
--        container.addView(resetView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 8));
--        builder.setView(container);
--        builder.setPositiveButton(LocaleController.getString(R.string.ShareForwardEditSend), (dialog, which) -> {
--            String now = editText.getText() == null ? "" : editText.getText().toString();
--            // keeping the text identical to the prefill means "no edit" - the forward
--            // keeps its normal structure (captions stay inline when the toggle allows)
--            fwdPendingText = now.trim().equals(prefill.trim()) ? null : now;
--            sendInternal(withSound);
++        resetView.setOnClickListener(v -> {
 +            if (fwdEditorField != null) {
 +                fwdEditorField.setText(fwdEditorPrefill);
 +                fwdEditorField.setSelection(fwdEditorField.length());
 +                updateFwdEditorCounter();
 +            }
-         });
--        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
--        AlertDialog alert = builder.show();
--        View positiveButton = alert.getButton(AlertDialog.BUTTON_POSITIVE);
--        Runnable updateCounter = () -> {
--            int length = editText.getText() == null ? 0 : editText.getText().length();
--            counterView.setText(length + " / " + captionLimit);
--            boolean over = length > captionLimit;
--            counterView.setTextColor(getThemedColor(over ? Theme.key_text_RedRegular : Theme.key_dialogTextGray3));
--            positiveButton.setEnabled(!over);
--            positiveButton.setAlpha(over ? 0.5f : 1.0f);
--        };
--        updateCounter.run();
--        editText.addTextChangedListener(new TextWatcher() {
++        });
 +        fwdEditorRow.addView(resetView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 6));
 +        fwdEditorField.addTextChangedListener(new TextWatcher() {
-             @Override
-             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-             }
-@@ -3198,9 +3218,48 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
- 
-             @Override
-             public void afterTextChanged(Editable s) {
--                updateCounter.run();
++            @Override
++            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
++            }
++
++            @Override
++            public void onTextChanged(CharSequence s, int start, int before, int count) {
++            }
++
++            @Override
++            public void afterTextChanged(Editable s) {
 +                updateFwdEditorCounter();
-             }
-         });
++            }
++        });
 +        fwdTopPanel.addView(fwdEditorRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 6));
 +    }
 +
@@ -315,6 +788,214 @@ index c453eeb..6753b19 100644
 +            owner.message = originalMessage;
 +        }
 +        return result;
-     }
- 
++    }
++
      int lastOffset = Integer.MAX_VALUE;
+ 
+     @SuppressLint("NewApi")
+@@ -3000,6 +3607,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 }
+             }
+             dialogs.addAll(archivedDialogs);
++            if (shareFilterType != SHARE_FILTER_ALL) {
++                for (int a = dialogs.size() - 1; a >= 0; a--) {
++                    TLRPC.Dialog dialog = dialogs.get(a);
++                    if (dialog.id == Long.MAX_VALUE) {
++                        continue;
++                    }
++                    if (!matchesShareFilter(dialog)) {
++                        dialogs.remove(a);
++                    }
++                }
++            }
+             if (parentFragment != null) {
+                 switch (parentFragment.shareAlertDebugMode) {
+                     case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
+@@ -3062,7 +3680,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 case 1:
+                 default: {
+                     view = new View(context);
+-                    view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, dp(darkTheme && linkToCopy[1] != null ? 109 : 56)));
++                    view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, dp(darkTheme && linkToCopy[1] != null ? 109 : 56) + xgHeaderSpacerExtra()));
+                     break;
+                 }
+             }
+@@ -3609,7 +4227,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                 default:
+                 case 1: {
+                     view = new View(context);
+-                    view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, dp(darkTheme && linkToCopy[1] != null ? 109 : 56)));
++                    view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, dp(darkTheme && linkToCopy[1] != null ? 109 : 56) + xgHeaderSpacerExtra()));
+                     break;
+                 }
+                 case 2: {
+@@ -3854,6 +4472,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+ 
+         if (searchIsVisible != searchVisibleLocal || force) {
+             searchIsVisible = searchVisibleLocal;
++            updateFwdHubVisibility();
+             searchAdapter.notifyDataSetChanged();
+             listAdapter.notifyDataSetChanged();
+             if (searchIsVisible) {
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
+new file mode 100644
+index 00000000..ec2beba8
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M20,2L4,2c-1.1,0 -2,0.9 -2,2v18l4,-4h14c1.1,0 2,-0.9 2,-2L22,4c0,-1.1 -0.9,-2 -2,-2zM20,16L6,16l-2,2L4,4h16v12z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
+new file mode 100644
+index 00000000..e46d3c37
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M12,2c1.1,0 2,0.9 2,2s-0.9,2 -2,2 -2,-0.9 -2,-2 0.9,-2 2,-2zM9,7h6c1.1,0 2,0.9 2,2v5h-2v7h-2v-7h-2v7L9,14L9,7zM4.5,10L5.5,10v4h-1zM18.5,10h1v4h-1z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
+new file mode 100644
+index 00000000..58fd500f
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M18,3v2L6,5L6,3L4,3v18h16L20,3h-2zM9,17L7,17v-2h2v2zM9,13L7,13v-2h2v2zM13,17h-2v-2h2v2zM13,13h-2v-2h2v2zM17,17h-2v-2h2v2zM17,13h-2v-2h2v2z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
+new file mode 100644
+index 00000000..2a5d2beb
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
+new file mode 100644
+index 00000000..c3aa5997
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M16,11c1.66,0 2.99,-1.34 2.99,-3S17.66,5 16,5c-1.66,0 -3,1.34 -3,3s1.34,3 3,3zM8,11c1.66,0 2.99,-1.34 2.99,-3S9.66,5 8,5C6.34,5 5,6.34 5,8s1.34,3 3,3zM8,13c-2.33,0 -7,1.17 -7,3.5L1,19h14v-2.5c0,-2.33 -4.67,-3.5 -7,-3.5zM16,13c-0.29,0 -0.62,0.02 -0.97,0.05 1.16,0.84 1.97,1.97 1.97,3.45L17,19h6v-2.5c0,-2.33 -4.67,-3.5 -7,-3.5z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
+new file mode 100644
+index 00000000..1eb7c970
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M3,17.25L3,21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
+new file mode 100644
+index 00000000..aad4b303
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M6,17h3l2,-4L11,7L5,7v6h3zM14,17h3l2,-4L19,7h-6v6h3z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
+new file mode 100644
+index 00000000..e6d9639a
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
+@@ -0,0 +1,9 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M3,17h18v-2L3,15v2zM3,11h18L21,9L3,9v2zM3,5h18L21,3L3,3v2z" />
++</vector>
+diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
+new file mode 100644
+index 00000000..3770fed2
+--- /dev/null
++++ b/TMessagesProj/src/main/res/values-fa/strings.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ShareForwardCaptionHint">کپشن بنویسید...</string>
++    <string name="ShareForwardEdit">ویرایش</string>
++    <string name="ShareForwardEditSend">ارسال</string>
++    <string name="ShareForwardEditTitle">ویرایش قبل از ارسال</string>
++    <string name="ShareForwardHintEdit">متن قبل از ارسال ویرایش می‌شود</string>
++    <string name="ShareForwardHintNormal">فوروارد معمولی</string>
++    <string name="ShareForwardHintQuote">بدون نام فرستنده</string>
++    <string name="ShareForwardHintText">بدون کپشن</string>
++    <string name="ShareForwardQuote">نقل قول</string>
++    <string name="ShareForwardReset">بازنشانی</string>
++    <string name="ShareForwardText">متن</string>
++</resources>
+diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
+index a70d3aad..dceb22c0 100644
+--- a/TMessagesProj/src/main/res/values/strings.xml
++++ b/TMessagesProj/src/main/res/values/strings.xml
+@@ -1368,6 +1368,17 @@
+     <string name="NobodyLikesSpam2">Sorry, you can only add mutual contacts to groups at the moment.</string>
+     <string name="NobodyLikesSpam3">Sorry, you are currently restricted from posting to public groups.</string>
+     <string name="MoreInfo">More info</string>
++    <string name="ShareForwardCaptionHint">Add a caption...</string>
++    <string name="ShareForwardEdit">Edit</string>
++    <string name="ShareForwardEditSend">Send</string>
++    <string name="ShareForwardEditTitle">Edit before sending</string>
++    <string name="ShareForwardHintEdit">Text is edited before sending</string>
++    <string name="ShareForwardHintNormal">Forward as usual</string>
++    <string name="ShareForwardHintQuote">Without the sender name</string>
++    <string name="ShareForwardHintText">Without the caption</string>
++    <string name="ShareForwardQuote">Quote</string>
++    <string name="ShareForwardReset">Reset</string>
++    <string name="ShareForwardText">Text</string>
+     <string name="ShareSendTo">Send to...</string>
+     <string name="ShareSendToNewTopic">Send to new topic</string>
+     <string name="ShareSendToOffTopic">Send to off topic</string>
