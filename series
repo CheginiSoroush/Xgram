@@ -744,3 +744,4 @@ xgram/my-messages.patch
 xgram/disable-analytics.patch
 xgram/keep-captions-with-photos.patch
 xgram/share-sheet-forward-options.patch
+xgram/ghost-read-mentions.patch

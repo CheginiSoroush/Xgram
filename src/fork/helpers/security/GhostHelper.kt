@@ -459,6 +459,7 @@ object GhostHelper {
             is TLRPC.TL_messages_readEncryptedHistory,
             is TLRPC.TL_messages_readDiscussion,
             is TLRPC.TL_messages_readSavedHistory,
+            is TLRPC.TL_messages_readMentions,
             is TLRPC.TL_messages_markDialogUnread -> {
                 shouldSuppress(dialogId, SuppressKind.READ)
             }
@@ -564,6 +565,7 @@ object GhostHelper {
             is TLRPC.TL_messages_setEncryptedTyping -> request.peer?.chat_id?.toLong() ?: 0L
             is TLRPC.TL_messages_readHistory -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
             is TLRPC.TL_messages_readDiscussion -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLRPC.TL_messages_readMentions -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
             is TLRPC.TL_messages_getMessagesViews -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
             is TLRPC.TL_channels_readHistory -> {
                 val channelId = request.channel?.channel_id ?: 0L
@@ -607,6 +609,7 @@ object GhostHelper {
     @JvmStatic
     fun onLocalRead(account: Int, dialog: TLRPC.Dialog) {
         if (dialog.unread_mentions_count > 0 && effectiveMentions(dialog) == 0) {
+            if (shouldSuppressRead(dialog.id)) dialog.unread_mentions_count = 0
             NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.updateMentionsCount, dialog.id, 0L, 0)
         }
     }
