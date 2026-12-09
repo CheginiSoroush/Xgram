@@ -1,39 +1,127 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 9 Dec 2026 12:30:00 +0000
-Subject: [PATCH] share sheet: forward hub v17 - in-sheet caption editor that
- sends the text as the media's own caption
+Date: Wed, 10 Dec 2026 00:00:00 +0000
+Subject: [PATCH] share sheet: forward hub v18 - real caption edit after the
+ forward lands, edited posts never carry attribution
 
-The user's report on the Edit flow (reference: Telegram Plus): tapping
-Edit on a post with a caption should open the editor with the text
-visible at the bottom of the sheet, and the sent result must carry that
-text as the post's description - caption under the media, one post.
+v17 wrote the editor text onto the source message's messageOwner.message
+before the forward call - but with hideCaption forced true the local-copy
+builder skips the only read of that string, and TL_messages_forwardMessages
+has no caption field anyway: the edited text went nowhere while the server
+stripped every caption. The Edit option was a no-op that only destroyed
+captions.
 
-v16 instead opened an AlertDialog on top of the sheet and, on confirm,
-sent the edited text as a SEPARATE text message while forwarding the
-media with drop_media_captions - two messages, the caption never landed
-on the media.
+v18 changes:
 
-v17 changes:
+- forward-then-edit: the forward goes out untouched (stock caption flags),
+  and when its send response lands, SendMessagesHelper applies the pending
+  text to the first forwarded media both locally (the response copy feeds
+  storage/UI) and on the server via a real TL_messages_editMessage with
+  parsed entities - so every recipient sees the edited caption, permanently;
+- an edited post NEVER carries attribution: the rewritten words must not
+  ride under the original author's name, so drop_author is forced (hint
+  says so as soon as Edit is on);
+- the pending edit rides per-call through SendMessagesHelper (captured and
+  cleared at the top of sendMessage, restored across the ghost-schedule and
+  paid-message re-dispatches), so no stale text can leak into other sends;
+- onSendClicked only reads the editor while Edit is ON - toggling Edit off
+  now really cancels a typed edit at send time;
+- text-only selections skip the edit (no media to carry a caption).
 
-- Edit now slides the editor open INSIDE the sheet, under the pill row:
-  rounded multi-line field prefilled with the captions, live character
-  counter, RESET; while open it replaces the hint+badge rows and the
-  header height derives from the same stack (6+96+6 instead of
-  4+18+2+14+4);
-- on send, the edited text is written onto the first forwarded media
-  messageOwner.message (entities cleared) around the sendMessage call:
-  SendMessagesHelper builds the local forward copy synchronously from
-  that string, so the forwarded post carries the edited text as its own
-  caption; the original string is restored right after;
-- an empty edit strips the caption entirely (media goes out bare);
-- multi-message forwards: first media gets the edited caption, the rest
-  keep theirs subject to the text toggle;
-- hit-tests and clips now use xgHeaderHeight() (px) like the rest;
-- the v16 geometry fix (true-scale hub dimensions) is carried over.
-
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+index ef661a9..b2c7c17 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+@@ -2238,6 +2238,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+         return sendMessage(messages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, 0, replyToTopMsg, video_timestamp, payStars, 0, null);
+     }
+ 
++    // ── xgram: forward hub — pending forward caption edit (v18) ─────────────────
++    // Set by ShareAlert.sendForwardWithEditedCaption right before each forward
++    // call. The forward request itself cannot carry a caption, so the confirmed
++    // editor text is applied as a real TL_messages_editMessage on the first
++    // forwarded media the moment the send response lands. Captured and cleared at
++    // the top of sendMessage so a later forward can never inherit stale text.
++    public String pendingForwardCaptionEdit;
++    public int pendingForwardCaptionEditSourceId;
++
+     public int sendMessage(
+         ArrayList<MessageObject> messages,
+         final long peer,
+@@ -2255,6 +2264,13 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+         if (messages == null || messages.isEmpty()) {
+             return 0;
+         }
++        // xgram: consume the pending forward caption edit up front. Restored before
++        // the two self re-dispatches below (ghost schedule / paid messages) so the
++        // retried call still sees it.
++        final String fwdCaptionEditText = pendingForwardCaptionEdit;
++        final int fwdCaptionEditSourceId = pendingForwardCaptionEditSourceId;
++        pendingForwardCaptionEdit = null;
++        pendingForwardCaptionEditSourceId = 0;
+         if (com.xgram.helpers.plugins.telegram.PluginCompose.interceptForward(this, currentAccount, messages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, payStars, monoForumPeerId, suggestionParams)) {
+             return 0;
+         }
+@@ -2262,6 +2278,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+         if (scheduleDate == 0) {
+             final int xg_date = com.xgram.helpers.security.GhostScheduleHelper.forwardDate(currentAccount, peer, scheduleDate, scheduleRepeatPeriod, payStars, monoForumPeerId, suggestionParams);
+             if (xg_date != 0) {
++                pendingForwardCaptionEdit = fwdCaptionEditText;
++                pendingForwardCaptionEditSourceId = fwdCaptionEditSourceId;
+                 return sendMessage(messages, peer, forwardFromMyName, hideCaption, notify, xg_date, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, payStars, monoForumPeerId, suggestionParams);
+             }
+         }
+@@ -2289,6 +2307,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+             if (currentPayStars != payStars) {
+                 final ArrayList<MessageObject> xg_forwardMessages = messages;
+                 AlertsCreator.ensurePaidMessageConfirmation(currentAccount, peer, Math.max(1, messages.size()), newPayStars -> {
++                    pendingForwardCaptionEdit = fwdCaptionEditText;
++                    pendingForwardCaptionEditSourceId = fwdCaptionEditSourceId;
+                     sendMessage(xg_forwardMessages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, newPayStars, monoForumPeerId, suggestionParams);
+                 });
+                 return 0;
+@@ -2891,6 +2911,39 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+                                                 continue;
+                                             }
+                                             MessageObject msgObj1 = newMsgArr.get(index);
++                                            // xgram: forward hub — the confirmed editor text becomes the
++                                            // caption of this media message: written onto the response
++                                            // copy right here (the storage/UI puts below read it) and
++                                            // pushed to the server via a real edit, because the forward
++                                            // request itself cannot carry a caption (v18).
++                                            if (fwdCaptionEditText != null && fwdCaptionEditSourceId != 0 && newMsgObj1.fwd_msg_id == fwdCaptionEditSourceId) {
++                                                message.message = fwdCaptionEditText;
++                                                CharSequence[] fwdEditSource = new CharSequence[]{fwdCaptionEditText};
++                                                ArrayList<TLRPC.MessageEntity> fwdEditEntities = getMediaDataController().getEntities(fwdEditSource, true);
++                                                if (fwdEditEntities != null && !fwdEditEntities.isEmpty()) {
++                                                    message.message = fwdEditSource[0].toString();
++                                                    message.entities = fwdEditEntities;
++                                                } else {
++                                                    message.entities = null;
++                                                }
++                                                TLRPC.TL_messages_editMessage fwdEditReq = new TLRPC.TL_messages_editMessage();
++                                                fwdEditReq.id = message.id;
++                                                fwdEditReq.peer = getMessagesController().getInputPeer(peer);
++                                                fwdEditReq.message = message.message;
++                                                fwdEditReq.flags |= 2048;
++                                                fwdEditReq.no_webpage = true;
++                                                if (fwdEditEntities != null && !fwdEditEntities.isEmpty()) {
++                                                    fwdEditReq.entities = fwdEditEntities;
++                                                    fwdEditReq.flags |= 8;
++                                                }
++                                                getConnectionsManager().sendRequest(fwdEditReq, (fwdEditResponse, fwdEditError) -> {
++                                                    if (fwdEditError != null) {
++                                                        FileLog.e("xgram: forward caption edit failed: " + fwdEditError.text);
++                                                    } else {
++                                                        getMessagesController().processUpdates((TLRPC.Updates) fwdEditResponse, false);
++                                                    }
++                                                });
++                                            }
+                                             newMsgObjArr.remove(index);
+                                             newMsgArr.remove(index);
+                                             final int oldId = newMsgObj1.id;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d531..f3f667a2 100644
+index 2734d53..09eb300 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -278,18 +366,17 @@ index 2734d531..f3f667a2 100644
          });
          setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
  
-@@ -2533,14 +2649,30 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2533,14 +2649,29 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                      if (replyTopMsg != null) {
                          replyTopMsg.isTopicMainMessage = true;
                      }
 -                    int result;
 +                    // xgram: forward hub maps its toggles onto the native forward flags -
 +                    // quote off drops the attribution (drop_author), text off drops the
-+                    // captions (drop_media_captions). A confirmed editor text goes out as
-+                    // its own message and the forwarded media loses its original captions
-+                    // so the edited text replaces them. Media-less messages are skipped
-+                    // from the forward when an edited text exists, otherwise they would
-+                    // be duplicated next to the edited copy.
++                    // captions (drop_media_captions). A confirmed editor text is applied
++                    // as a real caption edit right after the forward lands, and it always
++                    // drops the attribution too: the post now carries rewritten words, so
++                    // keeping the original author's name would misattribute them.
 +                    int result = 0;
                      if (frameLayout2.getTag() != null && commentTextView.length() > 0) {
                          SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(text[0] == null ? null : text[0].toString(), key, replyTopMsg, replyTopMsg, null, true, entities, null, null, withSound, 0, 0, null, false);
@@ -298,11 +385,11 @@ index 2734d531..f3f667a2 100644
                          SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
                      }
 -                    result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName,false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
-+                    boolean fwdDropName = !showSendersName || !fwdWithQuote;
-+                    // v17: with an edited text the caption is rewritten onto the
-+                    // media itself, so the original captions must not also ride
-+                    // along (only the first media carries the edited text).
-+                    boolean fwdHideCaption = !fwdWithCaption || fwdPendingText != null;
++                    boolean fwdDropName = !showSendersName || !fwdWithQuote || fwdPendingText != null;
++                    // v18: an edited text no longer strips the captions at forward time -
++                    // the edit lands as a real caption edit once the send response arrives,
++                    // so the stock caption flags apply unchanged.
++                    boolean fwdHideCaption = !fwdWithCaption;
 +                    if (fwdPendingText != null) {
 +                        result = sendForwardWithEditedCaption(sendingMessageObjects, key, fwdDropName, fwdHideCaption, withSound, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId);
 +                    } else {
@@ -311,7 +398,7 @@ index 2734d531..f3f667a2 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2829,481 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2697,6 +2828,474 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -451,7 +538,9 @@ index 2734d531..f3f667a2 100644
 +        }
 +        if (fwdHintView != null) {
 +            StringBuilder hint = new StringBuilder();
-+            if (!fwdWithQuote) {
++            // an edited text always drops the attribution (rewritten words must not
++            // ride under the original author's name), so say it as soon as Edit is on
++            if (!fwdWithQuote || fwdEditBeforeSend) {
 +                hint.append(LocaleController.getString(R.string.ShareForwardHintQuote));
 +            }
 +            if (!fwdWithCaption) {
@@ -647,9 +736,11 @@ index 2734d531..f3f667a2 100644
 +            sendInternal(withSound);
 +            return;
 +        }
-+        // quote / text map onto the native forward flags inside sendInternal;
-+        // edit is applied at send time by sendForwardWithEditedCaption()
-+        if (fwdEditorField != null && fwdEditorField.getText() != null) {
++        // quote / text map onto the native forward flags inside sendInternal; the
++        // confirmed editor text is applied by a real caption edit after the forward
++        // lands (v18). Only read the editor while Edit is ON - a stale text left in
++        // a toggled-off editor must never resurrect at send time.
++        if (fwdEditBeforeSend && fwdEditorField != null && fwdEditorField.getText() != null) {
 +            String now = fwdEditorField.getText().toString();
 +            fwdPendingText = now.trim().equals(fwdEditorPrefill.trim()) ? null : now;
 +        } else {
@@ -752,15 +843,15 @@ index 2734d531..f3f667a2 100644
 +        fwdTopPanel.addView(fwdEditorRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 6));
 +    }
 +
-+    // v17 send path: the edited text becomes the CAPTION of the first forwarded
-+    // media message. SendMessagesHelper reads the caption for a forwarded media
-+    // from messageOwner.message while building the local copy (synchronously
-+    // inside sendMessage), so we swap the string in, call, and restore. The
-+    // forwarded post then carries the text as its description - one post,
-+    // caption under the media - instead of v16's separate-text-message split.
++    // v18 send path: the forward API cannot carry a caption, so the confirmed
++    // editor text is delivered as a REAL caption edit of the first forwarded
++    // media: the forward goes out untouched, and the moment its send response
++    // lands, SendMessagesHelper applies the pending text locally and issues
++    // TL_messages_editMessage so every recipient sees the new caption.
 +    private int sendForwardWithEditedCaption(ArrayList<MessageObject> list, long key, boolean dropName, boolean hideCaption, boolean withSound, MessageObject replyTopMsg, int videoTimestamp, long payStars, long monoForumPeerId) {
++        SendMessagesHelper sendMessagesHelper = SendMessagesHelper.getInstance(currentAccount);
 +        if (fwdPendingText == null || list.isEmpty()) {
-+            return SendMessagesHelper.getInstance(currentAccount).sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
++            return sendMessagesHelper.sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
 +        }
 +        MessageObject first = null;
 +        for (int a = 0; a < list.size(); a++) {
@@ -771,29 +862,18 @@ index 2734d531..f3f667a2 100644
 +            }
 +        }
 +        if (first == null) {
-+            return SendMessagesHelper.getInstance(currentAccount).sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
++            // text-only selection: no media to carry a caption, the edit has no target
++            return sendMessagesHelper.sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
 +        }
-+        String edited = fwdPendingText.toString();
-+        if (edited.trim().isEmpty()) {
-+            edited = "";
-+        }
-+        String originalMessage = first.messageOwner.message;
-+        TLRPC.Message owner = first.messageOwner;
-+        owner.message = edited;
-+        owner.entities = null;
-+        int result;
-+        try {
-+            result = SendMessagesHelper.getInstance(currentAccount).sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
-+        } finally {
-+            owner.message = originalMessage;
-+        }
-+        return result;
++        sendMessagesHelper.pendingForwardCaptionEditSourceId = first.getId();
++        sendMessagesHelper.pendingForwardCaptionEdit = fwdPendingText.toString();
++        return sendMessagesHelper.sendMessage(list, key, dropName, hideCaption, withSound, 0, 0, replyTopMsg, videoTimestamp, payStars, monoForumPeerId, null);
 +    }
 +
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -3000,6 +3607,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3000,6 +3599,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
@@ -811,7 +891,7 @@ index 2734d531..f3f667a2 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3062,7 +3680,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3062,7 +3672,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -820,7 +900,7 @@ index 2734d531..f3f667a2 100644
                      break;
                  }
              }
-@@ -3609,7 +4227,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3609,7 +4219,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -829,7 +909,7 @@ index 2734d531..f3f667a2 100644
                      break;
                  }
                  case 2: {
-@@ -3854,6 +4472,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3854,6 +4464,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;
@@ -839,7 +919,7 @@ index 2734d531..f3f667a2 100644
              if (searchIsVisible) {
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
 new file mode 100644
-index 00000000..ec2beba8
+index 0000000..ec2beba
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
 @@ -0,0 +1,9 @@
@@ -854,7 +934,7 @@ index 00000000..ec2beba8
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
 new file mode 100644
-index 00000000..e46d3c37
+index 0000000..e46d3c3
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
 @@ -0,0 +1,9 @@
@@ -869,7 +949,7 @@ index 00000000..e46d3c37
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
 new file mode 100644
-index 00000000..58fd500f
+index 0000000..58fd500
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
 @@ -0,0 +1,9 @@
@@ -884,7 +964,7 @@ index 00000000..58fd500f
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
 new file mode 100644
-index 00000000..2a5d2beb
+index 0000000..2a5d2be
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
 @@ -0,0 +1,9 @@
@@ -899,7 +979,7 @@ index 00000000..2a5d2beb
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
 new file mode 100644
-index 00000000..c3aa5997
+index 0000000..c3aa599
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
 @@ -0,0 +1,9 @@
@@ -914,7 +994,7 @@ index 00000000..c3aa5997
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
 new file mode 100644
-index 00000000..1eb7c970
+index 0000000..1eb7c97
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
 @@ -0,0 +1,9 @@
@@ -929,7 +1009,7 @@ index 00000000..1eb7c970
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
 new file mode 100644
-index 00000000..aad4b303
+index 0000000..aad4b30
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
 @@ -0,0 +1,9 @@
@@ -944,7 +1024,7 @@ index 00000000..aad4b303
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
 new file mode 100644
-index 00000000..e6d9639a
+index 0000000..e6d9639
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
 @@ -0,0 +1,9 @@
@@ -959,7 +1039,7 @@ index 00000000..e6d9639a
 +</vector>
 diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
 new file mode 100644
-index 00000000..3770fed2
+index 0000000..3770fed
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/values-fa/strings.xml
 @@ -0,0 +1,14 @@
@@ -978,7 +1058,7 @@ index 00000000..3770fed2
 +    <string name="ShareForwardText">متن</string>
 +</resources>
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
-index a70d3aad..dceb22c0 100644
+index a70d3aa..dceb22c 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
 +++ b/TMessagesProj/src/main/res/values/strings.xml
 @@ -1368,6 +1368,17 @@
