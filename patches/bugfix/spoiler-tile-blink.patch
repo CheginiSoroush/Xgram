@@ -49,9 +49,9 @@ index 0000000..0000000 100644
 +                    // made any spoiler that didn't refresh its region this frame sample transparent
 +                    // pixels -> blink while scrolling (worst for cells entering at the screen edges,
 +                    // whose invalidation is deferred by Choreographer60FpsContent).
-+                    backgroundCanvas.drawRect(clipRegionDump, clearPaint);
++                    backgroundCanvas.drawRect(new Rect(0, 0, size, size), clearPaint);
 +                    backgroundCanvas.save();
-+                    backgroundCanvas.clipRect(clipRegionDump);
++                    backgroundCanvas.clipRect(0, 0, size, size);
 +                    doDraw(backgroundCanvas);
 +                    backgroundCanvas.restore();
                  }

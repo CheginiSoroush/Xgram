@@ -12,12 +12,12 @@ index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 @@ -208,7 +208,8 @@ public class AppGlobalConfig {
-         @NonNull
+         @androidx.annotation.NonNull
          public String key() { return walletAvailableServer.key(); }
          @Override
 -        public boolean get() { return walletAvailableServer.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
 +        // xg: force-wallet — available regardless of the server flag, unless paranoia hides it
 +        public boolean get() { return !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
          @Override
-         public void addListener(@NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
+         public void addListener(@androidx.annotation.NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
          @Override

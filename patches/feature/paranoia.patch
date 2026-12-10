@@ -42,14 +42,14 @@ index 0000000..0000000 100644
 +    // xg: paranoia hides the wallet for locked profiles
 +    public final ConfigBoolean walletAvailable = new ConfigBoolean() {
 +        @Override
-+        @NonNull
++        @androidx.annotation.NonNull
 +        public String key() { return walletAvailableServer.key(); }
 +        @Override
 +        public boolean get() { return walletAvailableServer.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
 +        @Override
-+        public void addListener(@NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
++        public void addListener(@androidx.annotation.NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
 +        @Override
-+        public void removeListener(@NonNull Runnable listener) { walletAvailableServer.removeListener(listener); }
++        public void removeListener(@androidx.annotation.NonNull Runnable listener) { walletAvailableServer.removeListener(listener); }
 +    };
      public final ConfigBoolean walletPaidMessageRecipientMessageAmountCheck = ConfigBoolean.builder().name("wallet_paid_message_recipient_message_amount_check").defaultValue(true).build(registry);
      public final ConfigLong walletTransferMinNanos = ConfigLong.builder().name("wallet_transfer_min_nanos").defaultValue(100_000_000).range(0, Long.MAX_VALUE).build(registry);
