@@ -179,6 +179,14 @@ index 0000000..0000000 100644
 +import android.media.AudioDeviceInfo;
  import android.media.AudioFormat;
  import android.media.AudioManager;
+@@ -27,6 +28,7 @@
+ import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackErrorCallback;
+ import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStartErrorCode;
+ import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStateCallback;
+ 
++public
+ class WebRtcAudioTrack {
+   private static final String TAG = "WebRtcAudioTrackExternal";
 @@ -274,6 +275,7 @@
      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
        initialBufferSizeInFrames = audioTrack.getBufferSizeInFrames();

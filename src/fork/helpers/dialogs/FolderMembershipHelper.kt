@@ -28,7 +28,7 @@ object FolderMembershipHelper {
     fun serverLimit(account: Int): Int {
         val controller = MessagesController.getInstance(account)
         val premium = org.telegram.messenger.UserConfig.getInstance(account).isPremium && !(XgConfig.LOCAL_PREMIUM.value && XgConfig.UNLIMITED_FOLDER_CHATS.value)
-        return if (premium) controller.dialogFiltersChatsLimitPremium else controller.dialogFiltersChatsLimitDefault
+        return if (premium) controller.config.dialogFiltersChatsLimitPremium.get() else controller.config.dialogFiltersChatsLimitDefault.get()
     }
 
     @JvmStatic
