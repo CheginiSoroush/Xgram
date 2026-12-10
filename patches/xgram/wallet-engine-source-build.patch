@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -203,6 +203,36 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
+@@ -203,6 +203,43 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
      }
  }
  
@@ -27,8 +27,15 @@ index 0000000..0000000 100644
 +        'jni/prebuild/build_rust_bundle.sh', 'jni/prebuild/build_wallet_engine.sh', 'jni/prebuild/common.sh').withPathSensitivity(PathSensitivity.RELATIVE)
 +    inputs.property('abis', abis)
 +    inputs.property('ndk', android.ndkVersion)
-+    outputs.files(android.defaultConfig.ndk.abiFilters.collect { file("jni/prebuild/lib/$it/libtgrust.a") })
++    // declare the outputs outside jni/: the whole jni/ tree is a jniLibs scan root in both
++    // modules, and Gradle 9's implicit-dependency validation rejects any task consuming it
++    // without a dependency here, even ones that already declare one via a different edge
++    outputs.file(new File(buildDir, 'xgRustBundle/bundle.stamp'))
 +    outputs.cacheIf { true }
++    doLast {
++        file("$buildDir/xgRustBundle").mkdirs()
++        new File(buildDir, 'xgRustBundle/bundle.stamp').text = 'built'
++    }
 +    def userHome = System.getProperty('user.home')
 +    environment 'PATH', [System.getenv('CARGO_HOME') ? "${System.getenv('CARGO_HOME')}/bin" : null, "$userHome/.cargo/bin", System.getenv('PATH')].findAll { it }.join(File.pathSeparator)
 +    environment 'ANDROID_NDK_HOME', androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
