@@ -1074,8 +1074,10 @@ index 0000000..0000000 100644
                  String quote = null;
                  int quoteOffset = -1;
                  Integer task_id = null;
-@@ -46326,7 +46437,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46326,9 +46437,9 @@ public class ChatActivity extends BaseFragment implements
          return span instanceof URLSpanUserMention ? "@" : span instanceof URLSpan && !(span instanceof FormattedDateSpan) ? ((URLSpan) span).getURL() : null;
+     }
+ 
      private boolean scrimOptionsShown;
  
 -    private void showScrimOptions(ScrimOptions dialog) {

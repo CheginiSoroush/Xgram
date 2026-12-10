@@ -70,15 +70,13 @@ index 0000000..0000000 100644
              if (simple < 1f) {
                  photoDownsampled().drawDownsampled(canvas, boundsRelativeRoot, targetDownsample, targetOriginX, targetOriginY);
                  final float fill = 1f - photoProgress;
-@@ -427,12 +430,18 @@ public final class ProfileButtonsGlass {
+@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
                      canvas.restore();
                  }
              } else if (hasColorById) {
 +            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
 +            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
 +            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
-+            if (hasColorById) {
-+
                  final float width = right - left;
                  final float radius = Math.max(1f, width * 0.65f);
 -                if (gradient == null || gradientColor != buttonColor || gradientRadius != radius) {

@@ -170,3 +170,66 @@ index 0000000..0000000 100644
              selectedSpeaker = 0;
              bottomButton.setType(VoIpSwitchLayout.Type.SPEAKER, true);
          } else {
+diff --git a/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java b/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java
+index 0000000..0000000 100644
+--- a/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java
++++ b/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java
+@@ -15,3 +15,4 @@ package org.webrtc.audio;
+ import android.media.AudioAttributes;
++import android.media.AudioDeviceInfo;
+ import android.media.AudioFormat;
+ import android.media.AudioManager;
+@@ -274,6 +275,7 @@
+     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+       initialBufferSizeInFrames = audioTrack.getBufferSizeInFrames();
+     } else {
+       initialBufferSizeInFrames = -1;
+     }
++    xg_onAudioTrackCreated(audioTrack);
+     logMainParameters();
+@@ -553,15 +555,45 @@ public class WebRtcAudioTrack {
+   // Sets all samples to be played out to zero if `mute` is true, i.e.,
+   // ensures that the speaker is muted.
+   public void setSpeakerMute(boolean mute) {
+     Logging.w(TAG, "setSpeakerMute(" + mute + ")");
+     speakerMute = mute;
+   }
+ 
++  private static @Nullable AudioDeviceInfo xg_preferredDevice;
++  private static @Nullable AudioTrack xg_currentTrack;
++
++  public static synchronized void xg_setPreferredDevice(@Nullable AudioDeviceInfo device) {
++    xg_preferredDevice = device;
++    if (Build.VERSION.SDK_INT >= 23 && xg_currentTrack != null) {
++      try {
++        xg_currentTrack.setPreferredDevice(device);
++      } catch (Throwable e) {
++        Logging.e(TAG, "xg_setPreferredDevice failed", e);
++      }
++    }
++  }
++
++  private static synchronized void xg_onAudioTrackCreated(AudioTrack track) {
++    xg_currentTrack = track;
++    if (Build.VERSION.SDK_INT >= 23 && xg_preferredDevice != null) {
++      try {
++        track.setPreferredDevice(xg_preferredDevice);
++      } catch (Throwable e) {
++        Logging.e(TAG, "xg_setPreferredDevice failed", e);
++      }
++    }
++  }
++
++  private static synchronized void xg_onAudioTrackReleased() {
++    xg_currentTrack = null;
++  }
++
+   // Releases the native AudioTrack resources.
+   private void releaseAudioResources() {
+     Logging.d(TAG, "releaseAudioResources");
++    xg_onAudioTrackReleased();
+     if (audioTrack != null) {
+       audioTrack.release();
+       audioTrack = null;
+     }
+   }

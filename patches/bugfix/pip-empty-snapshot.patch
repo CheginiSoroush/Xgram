@@ -17,14 +17,14 @@ index 0000000..0000000 100644
  
      @RequiresApi(api = Build.VERSION_CODES.N)
 -    public static void getBitmapFromSurface(SurfaceView surfaceView, Bitmap surfaceBitmap, Runnable done) {
-+    public static void getBitmapFromSurface(SurfaceView surfaceView, Bitmap surfaceBitmap, Utilities.Callback<Boolean> done) {
++   public static void getBitmapFromSurface(SurfaceView surfaceView, Bitmap surfaceBitmap, Utilities.Callback<Boolean> done) {
          if (surfaceView == null || ApplicationLoader.applicationHandler == null || !surfaceView.getHolder().getSurface().isValid()) {
-+            done.run(false);
++           done.run(false);
              return;
          }
          PixelCopy.request(surfaceView, surfaceBitmap, copyResult -> {
 -            done.run();
-+            done.run(copyResult == PixelCopy.SUCCESS);
++           done.run(copyResult == PixelCopy.SUCCESS);
          }, ApplicationLoader.applicationHandler);
      }
  
@@ -38,12 +38,12 @@ index 0000000..0000000 100644
                      Bitmap toBitmap = Bitmap.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
 -                    AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, () -> {
 -                        onFrame.run(toBitmap);
-+                    AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, success -> {
-+                        if (success) {
-+                            onFrame.run(toBitmap);
-+                        } else {
-+                            onFrame.run(SendMessagesHelper.createVideoThumbnailAtTime(entry.path, time, null, true));
-+                        }
++                   AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, success -> {
++                       if (success) {
++                           onFrame.run(toBitmap);
++                       } else {
++                           onFrame.run(SendMessagesHelper.createVideoThumbnailAtTime(entry.path, time, null, true));
++                       }
                      });
                  } else {
                      Bitmap src = videoTextureView.getBitmap(videoTextureView.getWidth(), videoTextureView.getHeight());
@@ -53,50 +53,56 @@ index 0000000..0000000 100644
                              Bitmap toBitmap = Bitmap.createBitmap(bitmap);
 -                            AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, () -> {
 -                                if (animation == null) return;
-+                            AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, success -> {
-+                                if (!success || animation == null) return;
++                           AndroidUtilities.getBitmapFromSurface(videoSurfaceView, toBitmap, success -> {
++                               if (!success || animation == null) return;
                                  animation.replaceAnimatedBitmap(toBitmap);
                                  animation.invalidateInternal();
                              });
-@@ -9234,19 +9238,29 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
-             animatorSet.start();
-         };
- 
--        if (videoSurfaceView != null) {
--            videoPlayer.player.pause();
--            if (usedSurfaceView) {
--                Bitmap bitmap = Bitmaps.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
--                awaitBeforeAnimation = true;
--                final boolean[] started = new boolean[1];
+@@ -9237,30 +9241,26 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+         if (videoSurfaceView != null) {
+             videoPlayer.player.pause();
+             if (usedSurfaceView) {
+                 Bitmap bitmap = Bitmaps.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
+                 awaitBeforeAnimation = true;
+                 final boolean[] started = new boolean[1];
 -                AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, () -> {
++                AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, success -> {
 -                    if (textureImageView != null) {
 -                        textureImageView.setImageBitmap(bitmap);
 -                        textureImageView.setVisibility(View.VISIBLE);
 -                        if (videoSurfaceView != null) {
 -                            videoSurfaceView.setVisibility(View.INVISIBLE);
-+            if (videoSurfaceView != null) {
-+                videoPlayer.player.pause();
-+                if (usedSurfaceView) {
-+                    Bitmap bitmap = Bitmaps.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
-+                    awaitBeforeAnimation = true;
-+                    final boolean[] started = new boolean[1];
-+                    AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, success -> {
-+                        if (started[0]) {
-+                            return;
-                         }
-+                        // on failed capture keep the live surface and let it animate instead of flashing an empty (red) snapshot
-+                        if (success && textureImageView != null) {
-+                            textureImageView.setImageBitmap(bitmap);
-+                            textureImageView.setVisibility(View.VISIBLE);
-+                            if (videoSurfaceView != null) {
-+                                videoSurfaceView.setVisibility(View.INVISIBLE);
-+                            }
+-                        }
+-                        if (!started[0]) {
+-                            started[0] = true;
+-                            start.run();
+-                        }
+-                    }
++                    if (started[0]) {
++                        return;
++                    }
++                    // on failed capture keep the live surface and let it animate instead of flashing an empty (red) snapshot
++                    if (success && textureImageView != null) {
++                        textureImageView.setImageBitmap(bitmap);
++                        textureImageView.setVisibility(View.VISIBLE);
++                        if (videoSurfaceView != null) {
++                            videoSurfaceView.setVisibility(View.INVISIBLE);
 +                        }
++                    }
++                    started[0] = true;
++                    start.run();
+                 });
+                 AndroidUtilities.runOnUIThread(() -> {
+-                    if (!started[0]) {
+-                        if (textureImageView != null) {
+-                            textureImageView.setVisibility(View.VISIBLE);
+-                        }
+-                        if (videoSurfaceView != null) {
+-                            videoSurfaceView.setVisibility(View.INVISIBLE);
+-                        }
+-                        started[0] = true;
+-                        start.run();
++                    if (!started[0]) {
 +                        started[0] = true;
 +                        start.run();
-+                    });
-+                    AndroidUtilities.runOnUIThread(() -> {
-+
-                         if (!started[0]) {
-                             started[0] = true;
-                             start.run();
+                     }

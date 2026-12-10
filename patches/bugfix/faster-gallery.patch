@@ -112,10 +112,16 @@ index 0000000..0000000 100644
      /** UI thread, when the app comes back from background. */
      public static void checkGallery() {
          final GalleryStore store = GalleryStore.peek();
-@@ -6666,6 +6738,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -6666,6 +6738,31 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
  
      /** While true, gallery updates reach the attach grid even with the photo viewer open (the paint view picks from it). */
      public static boolean forceBroadcastNewPhotos;
++    public static ArrayList<AlbumEntry> allMediaAlbums = new ArrayList<>();
++    public static ArrayList<AlbumEntry> allPhotoAlbums = new ArrayList<>();
++    public static AlbumEntry allPhotosAlbumEntry;
++    public static AlbumEntry allMediaAlbumEntry;
++    public static AlbumEntry allVideosAlbumEntry;
++    private static Runnable broadcastPhotosRunnable;
 +    private static void broadcastNewPhotos(final int guid, final ArrayList<AlbumEntry> mediaAlbumsSorted, final ArrayList<AlbumEntry> photoAlbumsSorted, final Integer cameraAlbumIdFinal, final AlbumEntry allMediaAlbumFinal, final AlbumEntry allPhotosAlbumFinal, final AlbumEntry allVideosAlbumFinal, int delay) {
 +        if (broadcastPhotosRunnable != null) {
 +            AndroidUtilities.cancelRunOnUIThread(broadcastPhotosRunnable);

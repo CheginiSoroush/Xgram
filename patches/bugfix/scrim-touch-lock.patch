@@ -49,10 +49,12 @@ index 0000000..0000000 100644
              && (quickShareSelectorOverlay == null || !quickShareSelectorOverlay.isActive());
      }
  
-@@ -46313,6 +46319,21 @@ public class ChatActivity extends BaseFragment implements
+@@ -46313,6 +46319,23 @@ public class ChatActivity extends BaseFragment implements
      /** The link a tap on `span` opens, as News's rule reads it (FeedTelemetry.linkKind); null: none. */
      private static String feedUrl(CharacterStyle span) {
          return span instanceof URLSpanUserMention ? "@" : span instanceof URLSpan && !(span instanceof FormattedDateSpan) ? ((URLSpan) span).getURL() : null;
+     }
+ 
 +    private boolean scrimOptionsShown;
 +
 +    private void showScrimOptions(ScrimOptions dialog) {
@@ -68,8 +70,8 @@ index 0000000..0000000 100644
 +        if (showDialog(dialog, d -> scrimOptionsShown = false) == null) {
 +            scrimOptionsShown = false;
 +        }
-     }
- 
++    }
++
      public void didLongPressLink(ChatMessageCell cell, MessageObject messageObject, CharacterStyle span, String str) {
 @@ -46475,7 +46496,7 @@ public class ChatActivity extends BaseFragment implements
          } else {
