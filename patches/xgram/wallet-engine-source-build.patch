@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -203,6 +203,43 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
+@@ -203,6 +203,46 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
      }
  }
  
