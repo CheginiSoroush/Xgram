@@ -81,10 +81,7 @@ object GalleryHelper {
     private val pendingLock = Any()
     @Volatile
     private var forceFullRescan = false
-    @Volatile
-    private var incrementalEligible = false
     private var incrementalRetryScheduled = false
-    private var missingRowRetryAttempts = 0
     private val invalidatedThumbIds = HashSet<Int>()
     @Volatile
     private var cachedCameraAlbumId: Int? = null
@@ -117,7 +114,7 @@ object GalleryHelper {
         val photos = viewer.imagesArrLocals
         if (index !in photos.indices) return
         val previous = photos[index] as? MediaController.PhotoEntry ?: return
-        val current = album.photosByIds[previous.imageId] ?: return
+        val current = album.photos.firstOrNull { it.imageId == previous.imageId } ?: return
         if (previous === current) return
         android.util.Log.d("xg-gallery", "refreshPhotoViewer id=${previous.imageId} changed=${hasMediaChanged(previous, current)} editing=${viewer.xg_isInEditMode()}")
         viewer.xg_reloadCurrentPhoto(current, hasMediaChanged(previous, current))
@@ -160,339 +157,23 @@ object GalleryHelper {
 
     @JvmStatic
     fun recordEvent(uri: Uri?, flags: Int) {
-        android.util.Log.d("xg-gallery", "recordEvent uri=$uri flags=$flags")
-        if (uri == null) {
-            forceFullRescan = true; return
-        }
-        val str = uri.toString()
-        val imageMatch = IMAGE_URI_RE.matchEntire(str)
-        val videoMatch = if (imageMatch == null) VIDEO_URI_RE.matchEntire(str) else null
-        val id = (imageMatch ?: videoMatch)?.groupValues?.get(1)?.toLongOrNull()
-        if (id == null) {
-            forceFullRescan = true
-            return
-        }
-        val isImage = imageMatch != null
-        when {
-            (flags and ContentResolver.NOTIFY_DELETE) != 0 -> forceFullRescan = true
-            (flags and ContentResolver.NOTIFY_INSERT) != 0 -> {
-                if (isImage) {
-                    synchronized(pendingLock) { pendingInserts.add(id) }
-                } else {
-                    forceFullRescan = true
-                }
-            }
-
-            (flags and ContentResolver.NOTIFY_UPDATE) != 0 -> {
-                if (!isImage) {
-                    forceFullRescan = true
-                } else {
-                    // xgram: MediaStore fires UPDATE when IS_PENDING flips to 0, so treat unknown ids as inserts
-                    val existingPhoto = MediaController.allPhotosAlbumEntry?.photosByIds?.get(id.toInt())
-                    if (existingPhoto == null) {
-                        synchronized(pendingLock) { pendingInserts.add(id) }
-                    } else {
-                        synchronized(pendingLock) { pendingUpdates.add(id) }
-                    }
-                }
-            }
-
-            else -> forceFullRescan = true
-        }
-    }
-
-    private fun isPhotoViewerBlockingGalleryUpdate(): Boolean {
-        if (!PhotoViewer.hasInstance()) return false
-        return PhotoViewer.getInstance().isVisible
+        // xgram: the fork-side MediaStore diffing targeted the 13.3.1 gallery scan; 13.4.6 moved
+        // to GalleryStore/GalleryUpdater which watches MediaStore and updates incrementally on
+        // its own, so this observer hook is kept only for the patched call sites.
+        android.util.Log.d("xg-gallery", "recordEvent uri=$uri flags=$flags (handled by GalleryStore)")
     }
 
     @JvmStatic
     fun markFullScanComplete(cameraAlbumId: Int?) {
         cachedCameraAlbumId = cameraAlbumId
-        incrementalEligible = true
         invalidatedThumbIds.clear()
-        missingRowRetryAttempts = 0
         android.util.Log.d("xg-gallery", "markFullScanComplete")
-    }
-
-    private fun scheduleIncrementalRetry(guid: Int, delay: Int) {
-        AndroidUtilities.runOnUIThread {
-            if (incrementalRetryScheduled) return@runOnUIThread
-            incrementalRetryScheduled = true
-            AndroidUtilities.runOnUIThread({
-                incrementalRetryScheduled = false
-                if (!tryConsumeIncremental(guid)) {
-                    MediaController.loadGalleryPhotosAlbums(guid)
-                }
-            }, delay.toLong())
-        }
     }
 
     @JvmStatic
     fun tryConsumeIncremental(guid: Int): Boolean {
-        if (Build.VERSION.SDK_INT < 30) return false
-        if (!incrementalEligible || forceFullRescan) {
-            android.util.Log.d("xg-gallery", "tryConsumeIncremental: full rescan (eligible=$incrementalEligible force=$forceFullRescan)")
-            synchronized(pendingLock) {
-                pendingInserts.clear()
-                pendingUpdates.clear()
-            }
-            forceFullRescan = false
-            return false
-        }
-        // xgram: defer inserts while PhotoViewer is open so placeProvider index mapping does not shift
-        val blocked = isPhotoViewerBlockingGalleryUpdate()
-        val inserts: LongArray
-        val updates: LongArray
-        synchronized(pendingLock) {
-            inserts = if (blocked) LongArray(0) else pendingInserts.toLongArray().also { pendingInserts.clear() }
-            updates = pendingUpdates.toLongArray().also { pendingUpdates.clear() }
-        }
-        if (blocked && synchronized(pendingLock) { pendingInserts.isNotEmpty() }) {
-            android.util.Log.d("xg-gallery", "tryConsumeIncremental: inserts deferred, viewer visible")
-            scheduleIncrementalRetry(guid, 200)
-        }
-        if (inserts.isEmpty() && updates.isEmpty()) return true
-        if (MediaController.allMediaAlbumEntry == null || MediaController.allPhotosAlbumEntry == null) return false
-
-        Thread {
-            try {
-                val rows = queryRowsByIds(inserts + updates)
-                AndroidUtilities.runOnUIThread { applyIncrementalRows(guid, inserts, updates, rows) }
-            } catch (e: Throwable) {
-                FileLog.e(e)
-                AndroidUtilities.runOnUIThread { MediaController.loadGalleryPhotosAlbums(guid) }
-            }
-        }.apply {
-            priority = Thread.MIN_PRIORITY
-            start()
-        }
-        return true
-    }
-
-    private fun applyIncrementalRows(guid: Int, inserts: LongArray, updates: LongArray, rows: List<MediaController.PhotoEntry>) {
-        val allMediaEntry = MediaController.allMediaAlbumEntry
-        val allPhotosEntry = MediaController.allPhotosAlbumEntry
-        if (allMediaEntry == null || allPhotosEntry == null) {
-            MediaController.loadGalleryPhotosAlbums(guid)
-            return
-        }
-
-        val foundIds = rows.mapTo(HashSet()) { it.imageId.toLong() }
-        val missing = (inserts + updates).filter { it !in foundIds }
-        if (missing.isEmpty()) {
-            missingRowRetryAttempts = 0
-        } else if (missingRowRetryAttempts < 5) {
-            // xgram: requeue missing rows because MediaStore events can arrive before row is visible to queries
-            missingRowRetryAttempts++
-            android.util.Log.d("xg-gallery", "applyIncrementalRows: ${missing.size} rows not visible yet, retrying (attempt $missingRowRetryAttempts)")
-            val updateIds = updates.toHashSet()
-            synchronized(pendingLock) {
-                for (id in missing) {
-                    if (id in updateIds) pendingUpdates.add(id) else pendingInserts.add(id)
-                }
-            }
-            scheduleIncrementalRetry(guid, 1000)
-        } else {
-            android.util.Log.d("xg-gallery", "applyIncrementalRows: giving up on ${missing.size} missing rows")
-            missingRowRetryAttempts = 0
-        }
-        if (rows.isEmpty()) return
-
-        val toInsert = ArrayList<MediaController.PhotoEntry>()
-        var changed = false
-        for (row in rows) {
-            val existing = allPhotosEntry.photosByIds[row.imageId] ?: allMediaEntry.photosByIds[row.imageId]
-            if (existing == null) {
-                toInsert.add(row)
-            } else if (row.bucketId != existing.bucketId) {
-                android.util.Log.d("xg-gallery", "applyIncrementalRows: id=${row.imageId} moved buckets, full rescan")
-                MediaController.loadGalleryPhotosAlbums(guid)
-                return
-            } else if (hasMediaChanged(existing, row)) {
-                android.util.Log.d("xg-gallery", "applyIncrementalRows: updating id=${row.imageId} in place")
-                applyUpdateInPlace(existing, row)
-                changed = true
-            }
-        }
-
-        if (toInsert.isNotEmpty()) {
-            if (isPhotoViewerBlockingGalleryUpdate()) {
-                synchronized(pendingLock) { toInsert.forEach { pendingInserts.add(it.imageId.toLong()) } }
-                scheduleIncrementalRetry(guid, 200)
-            } else {
-                val knownBuckets = HashSet<Int>()
-                for (a in MediaController.allMediaAlbums) knownBuckets.add(a.bucketId)
-                if (toInsert.any { it.bucketId !in knownBuckets }) {
-                    MediaController.loadGalleryPhotosAlbums(guid)
-                    return
-                }
-                android.util.Log.d("xg-gallery", "applyIncrementalRows: inserting ${toInsert.size} rows")
-                mergeIntoAlbums(toInsert)
-                changed = true
-            }
-        }
-
-        if (changed) {
-            NotificationCenter.getGlobalInstance().postNotificationName(
-                NotificationCenter.albumsDidLoad,
-                guid,
-                MediaController.allMediaAlbums,
-                MediaController.allPhotoAlbums,
-                cachedCameraAlbumId,
-            )
-        }
-    }
-
-    private fun applyUpdateInPlace(existing: MediaController.PhotoEntry, fresh: MediaController.PhotoEntry) {
-        cache.remove(existing.imageId)
-        ImageLoader.getInstance().removeImage(Utilities.MD5("thumb://${existing.imageId}:${existing.path}"))
-        existing.path = fresh.path
-        existing.dateTaken = fresh.dateTaken
-        existing.size = fresh.size
-        existing.width = fresh.width
-        existing.height = fresh.height
-        existing.orientation = fresh.orientation
-        existing.invert = fresh.invert
-        existing.thumb = null
-        if (existing.isLivePhoto != fresh.isLivePhoto) {
-            existing.discardLivePhoto = fresh.discardLivePhoto
-        }
-        existing.isVideo = fresh.isVideo
-        existing.isLivePhoto = fresh.isLivePhoto
-        existing.livePhotoVideoOffset = fresh.livePhotoVideoOffset
-        existing.livePhotoTimestampUs = fresh.livePhotoTimestampUs
-        invalidatedThumbIds.add(existing.imageId)
-        refreshViewerIfShowing(existing)
-    }
-
-    private fun refreshViewerIfShowing(entry: MediaController.PhotoEntry) {
-        if (!PhotoViewer.hasInstance()) return
-        val viewer = PhotoViewer.getInstance()
-        if (!viewer.isVisible || viewer.xg_isInEditMode()) return
-        val index = viewer.currentIndex
-        val photos = viewer.imagesArrLocals
-        if (index in photos.indices && photos[index] === entry) {
-            viewer.xg_reloadCurrentPhoto(entry, true)
-        }
-    }
-
-    private fun queryRowsByIds(ids: LongArray): List<MediaController.PhotoEntry> {
-        val context = ApplicationLoader.applicationContext
-        val selection = MediaStore.Images.Media._ID + " IN (" + ids.joinToString(",") + ")"
-        val sortColumn = if (Build.VERSION.SDK_INT > 28) MediaStore.Images.Media.DATE_MODIFIED else MediaStore.Images.Media.DATE_TAKEN
-        val projection = arrayOf(
-            MediaStore.Images.Media._ID,
-            MediaStore.Images.Media.BUCKET_ID,
-            MediaStore.Images.Media.BUCKET_DISPLAY_NAME,
-            MediaStore.Images.Media.DATA,
-            sortColumn,
-            MediaStore.Images.Media.ORIENTATION,
-            MediaStore.Images.Media.WIDTH,
-            MediaStore.Images.Media.HEIGHT,
-            MediaStore.Images.Media.SIZE,
-            MediaStore.Images.ImageColumns.XMP,
-        )
-        val cursor: Cursor = MediaStore.Images.Media.query(
-            context.contentResolver,
-            MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            projection,
-            selection,
-            null,
-            "$sortColumn DESC",
-        ) ?: return emptyList()
-
-        val result = ArrayList<MediaController.PhotoEntry>(ids.size)
-        cursor.use { c ->
-            val idCol = c.getColumnIndex(MediaStore.Images.Media._ID)
-            val bucketIdCol = c.getColumnIndex(MediaStore.Images.Media.BUCKET_ID)
-            val dataCol = c.getColumnIndex(MediaStore.Images.Media.DATA)
-            val dateCol = c.getColumnIndex(sortColumn)
-            val orientationCol = c.getColumnIndex(MediaStore.Images.Media.ORIENTATION)
-            val widthCol = c.getColumnIndex(MediaStore.Images.Media.WIDTH)
-            val heightCol = c.getColumnIndex(MediaStore.Images.Media.HEIGHT)
-            val sizeCol = c.getColumnIndex(MediaStore.Images.Media.SIZE)
-            val xmpCol = try {
-                c.getColumnIndex(MediaStore.Images.Media.XMP)
-            } catch (_: Exception) {
-                -1
-            }
-
-            while (c.moveToNext()) {
-                val path = c.getString(dataCol)
-                if (TextUtils.isEmpty(path)) continue
-                val imageId = c.getInt(idCol)
-                val bucketId = c.getInt(bucketIdCol)
-                val dateTaken = c.getLong(dateCol)
-                val orientation = c.getInt(orientationCol)
-                val width = c.getInt(widthCol)
-                val height = c.getInt(heightCol)
-                val size = c.getLong(sizeCol)
-
-                var motionPhoto: MotionPhotoDescription? = null
-                if (xmpCol >= 0 && !XgConfig.DISABLE_MOTION_PHOTOS.value) {
-                    try {
-                        val blob = c.getBlob(xmpCol)
-                        if (blob != null && blob.isNotEmpty()) {
-                            motionPhoto = lookupXmp(imageId, dateTaken, blob)
-                        }
-                    } catch (e: Exception) {
-                        FileLog.e(e)
-                    }
-                }
-
-                val entry = MediaController.PhotoEntry(bucketId, imageId, dateTaken, path, orientation, 0, false, width, height, size)
-                if (motionPhoto != null) {
-                    var photoItem: MotionPhotoDescription.ContainerItem? = null
-                    var videoItem: MotionPhotoDescription.ContainerItem? = null
-                    for (i in motionPhoto.items.indices) {
-                        val item = motionPhoto.items[i]
-                        if ("Primary".equals(item.semantic, ignoreCase = true)) photoItem = item
-                        else if ("MotionPhoto".equals(item.semantic, ignoreCase = true)) videoItem = item
-                    }
-                    if (photoItem != null && videoItem != null && videoItem.length > 0) {
-                        try {
-                            val wholeFile = File(path)
-                            val videoStart = wholeFile.length() - videoItem.length
-                            entry.isVideo = true
-                            entry.isLivePhoto = true
-                            entry.discardLivePhoto = true
-                            entry.livePhotoVideoOffset = videoStart
-                            entry.livePhotoTimestampUs = motionPhoto.photoPresentationTimestampUs
-                        } catch (e: Exception) {
-                            FileLog.e(e)
-                        }
-                    }
-                }
-                result.add(entry)
-            }
-        }
-        return result
-    }
-
-    private fun mergeIntoAlbums(newPhotos: List<MediaController.PhotoEntry>) {
-        val allMediaEntry = MediaController.allMediaAlbumEntry ?: return
-        val allPhotosEntry = MediaController.allPhotosAlbumEntry ?: return
-        val bucketMap = HashMap<Int, MediaController.AlbumEntry>()
-        for (a in MediaController.allMediaAlbums) if (a.bucketId != 0) bucketMap[a.bucketId] = a
-        val photoBucketMap = HashMap<Int, MediaController.AlbumEntry>()
-        for (a in MediaController.allPhotoAlbums) if (a.bucketId != 0) photoBucketMap[a.bucketId] = a
-
-        for (entry in newPhotos) {
-            if (allPhotosEntry.photosByIds.indexOfKey(entry.imageId) >= 0) continue
-            insertSortedByDate(allMediaEntry, entry)
-            insertSortedByDate(allPhotosEntry, entry)
-            bucketMap[entry.bucketId]?.let { insertSortedByDate(it, entry) }
-            photoBucketMap[entry.bucketId]?.let { insertSortedByDate(it, entry) }
-        }
-    }
-
-    private fun insertSortedByDate(album: MediaController.AlbumEntry, entry: MediaController.PhotoEntry) {
-        val photos = album.photos
-        var idx = 0
-        while (idx < photos.size && photos[idx].dateTaken > entry.dateTaken) idx++
-        photos.add(idx, entry)
-        album.photosByIds.put(entry.imageId, entry)
-        if (idx == 0) album.coverPhoto = entry
+        // xgram: 13.4.6 owns incremental gallery updates through GalleryStore, so every change
+        // falls through to a (now cheap) GalleryStore reload instead of the fork-side diff.
+        return false
     }
 }

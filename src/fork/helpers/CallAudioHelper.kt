@@ -6,7 +6,7 @@ import android.media.AudioManager
 import android.os.Build
 import com.xgram.XgConfig
 import org.telegram.messenger.voip.VoIPService
-import org.webrtc.voiceengine.WebRtcAudioTrack
+import org.webrtc.audio.WebRtcAudioTrack
 
 object CallAudioHelper {
     @JvmStatic

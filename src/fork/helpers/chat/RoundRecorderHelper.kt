@@ -1,6 +1,5 @@
 package com.xgram.helpers.chat
 
-import android.graphics.SurfaceTexture
 import android.hardware.camera2.CameraCharacteristics
 import android.media.MediaCodecList
 import android.media.MediaFormat
@@ -19,13 +18,9 @@ import com.xgram.core.camera.ExposureEv
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.messenger.Utilities
-import org.telegram.messenger.camera.Camera2Session
-import org.telegram.messenger.camera.CameraSession
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.ZoomControlView
 import org.telegram.ui.Stories.recorder.FlashViews
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 object RoundRecorderHelper {
     // xgram: 3x finger ratio comfortably reaches container edge-to-edge
@@ -87,27 +82,6 @@ object RoundRecorderHelper {
     @JvmStatic
     fun zoomProgressToT(progress: Float, maxRatio: Float): Float =
         tFromZoom(1f + progress * (maxRatio - 1f), 1f, maxRatio)
-
-    // c2 and c1 are mutually exclusive (depends on useCamera2); pass both, only the live one matters
-    @JvmStatic
-    fun currentZoomT(c2: Camera2Session?, c1: CameraSession?): Float = when {
-        c2 != null -> tFromZoom(c2.zoom, c2.minZoom, c2.maxZoom)
-        c1 != null -> c1.currentZoom
-        else -> 0f
-    }
-
-    @JvmStatic
-    fun applyZoomT(slider: ZoomControlView?, c2: Camera2Session?, c1: CameraSession?, t: Float) {
-        val clamped = t.coerceIn(0f, 1f)
-        c2?.setZoom(mapZoomT(clamped, c2.minZoom, c2.maxZoom))
-        c1?.setZoom(clamped)
-        slider?.setZoom(clamped, false)
-    }
-
-    @JvmStatic
-    fun syncSlider(slider: ZoomControlView?, c2: Camera2Session?, c1: CameraSession?) {
-        slider?.setZoom(currentZoomT(c2, c1), false)
-    }
 
     @JvmStatic
     fun attachZoomSlider(parent: FrameLayout, onZoom: Utilities.Callback<Float>): ZoomControlView? {
@@ -175,80 +149,6 @@ object RoundRecorderHelper {
     }
 
     @JvmStatic
-    fun syncZoomButtons(buttons: ZoomLevelButtonsView?, c2: Camera2Session?, c1: CameraSession?) {
-        if (buttons == null) return
-        if (c2 == null) {
-            buttons.setLevels(emptyList())
-            return
-        }
-        buttons.setLevels(zoomLevelsFor(c2.maxZoom))
-        buttons.setActiveLevel(nearestLevel(c2.zoom, c2.maxZoom))
-    }
-
-    @JvmStatic
-    fun refreshActiveFromZoom(buttons: ZoomLevelButtonsView?, c2: Camera2Session?, c1: CameraSession?) {
-        if (buttons == null || c2 == null) return
-        buttons.setActiveLevel(nearestLevel(c2.zoom, c2.maxZoom))
-    }
-
-    private fun nearestLevel(currentZoom: Float, maxZoom: Float): Float? {
-        val levels = zoomLevelsFor(maxZoom)
-        val closest = levels.minByOrNull { kotlin.math.abs(it - currentZoom) } ?: return null
-        return if (kotlin.math.abs(closest - currentZoom) <= 0.05f * closest) closest else null
-    }
-
-    @Volatile
-    private var pendingDualCleanup: CountDownLatch? = null
-
-    @JvmStatic
-    fun awaitPendingDualCleanup() {
-        val latch = pendingDualCleanup ?: return
-        if (latch.count == 0L) return
-        try {
-            latch.await(1, TimeUnit.SECONDS)
-        } catch (_: InterruptedException) {
-        }
-    }
-
-    // xgram: close cameras in parallel background threads to avoid UI stalls and HAL reopen races
-    @JvmStatic
-    fun destroyDualAsync(sessions: Array<Camera2Session?>) {
-        val toClose = sessions.copyOf()
-        for (i in sessions.indices) sessions[i] = null
-        val latch = CountDownLatch(1)
-        pendingDualCleanup = latch
-        Thread({
-            val inner = CountDownLatch(toClose.size)
-            for (s in toClose) {
-                if (s == null) { inner.countDown(); continue }
-                Thread({
-                    try { s.destroy(false) } finally { inner.countDown() }
-                }, "xg-camera2-close").start()
-            }
-            try { inner.await() } catch (_: InterruptedException) {}
-            latch.countDown()
-        }, "xg-camera2-cleanup").start()
-    }
-
-    // xgram: serialize capture session config primary-first to avoid HAL race on secondary stream
-    @JvmStatic
-    fun openDualSerialized(
-        sessions: Array<Camera2Session?>,
-        index: Int,
-        primary: Int,
-        surface: SurfaceTexture,
-    ) {
-        val self = sessions[index] ?: return
-        if (index == primary) {
-            self.open(surface)
-        } else {
-            sessions[primary]?.whenDone {
-                sessions[index]?.open(surface)
-            }
-        }
-    }
-
-    @JvmStatic
     fun selectFpsRange(characteristics: CameraCharacteristics?, request60Fps: Boolean): Range<Int> {
         if (!request60Fps || characteristics == null) return Range(30, 30)
         val availableRanges = characteristics.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)
@@ -261,16 +161,7 @@ object RoundRecorderHelper {
         return Range(30, 30)
     }
 
-    // xgram: only report 60 FPS when HAL actually negotiated it to prevent timestamp corruption
-    @JvmStatic
-    fun getTargetFps(session: Camera2Session?): Int = session?.negotiatedFps ?: 30
-
-    // xgram: общая настройка битрейта кружочков — единый источник для обоих рекордеров, читается из Java без импорта SharedSettings
-    @JvmStatic
-    fun sharedVideoBitrate(): Int = SharedSettings.roundVideoVideoBitrate.get().let { if (it == RoundBitrateBudget.AUTO) 1_200_000 else it }
-
-    // xgram: InstantCameraView2 (base-патч инуграма) передаёт дефолт аргументом — оверрайд или дефолт
-    @JvmStatic
+@JvmStatic
     fun videoBitrate(defaultBps: Int): Int = SharedSettings.roundVideoVideoBitrate.get().let { if (it == RoundBitrateBudget.AUTO) RoundBitrateBudget.START_BPS else it.takeIf { v -> v > 0 } ?: defaultBps }
 
     @JvmStatic
@@ -315,43 +206,6 @@ object RoundRecorderHelper {
         3 -> android.media.MediaRecorder.AudioSource.CAMCORDER
         4 -> if (android.os.Build.VERSION.SDK_INT >= 24) android.media.MediaRecorder.AudioSource.UNPROCESSED else android.media.MediaRecorder.AudioSource.MIC
         else -> defaultSource
-    }
-
-    fun interface SessionProvider {
-        fun get(): Camera2Session?
-    }
-
-    @JvmStatic
-    fun isAeLocked(session: Camera2Session?): Boolean {
-        return session?.isAeLocked() ?: XgConfig.ROUND_RECORDER_LOCK_EXPOSURE.value
-    }
-
-    @JvmStatic
-    fun attachAeLockButton(
-        parent: LinearLayout,
-        provider: SessionProvider,
-    ): FlashViews.ImageViewInvertable? {
-        if (!XgConfig.ROUND_RECORDER_EXPOSURE_BUTTON.value) return null
-        val context = parent.context
-        val button = FlashViews.ImageViewInvertable(context)
-        button.scaleType = ImageView.ScaleType.CENTER
-        button.contentDescription = LocaleController.getString(R.string.XgRoundRecorderLockExposure)
-        updateAeButtonIcon(button, isAeLocked(provider.get()))
-        button.setOnClickListener { v ->
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-            val session = provider.get() ?: return@setOnClickListener
-            val newLocked = !session.isAeLocked()
-            session.setAeLocked(newLocked)
-            updateAeButtonIcon(button, isAeLocked(session))
-        }
-        parent.addView(button, LayoutHelper.createLinear(44, 44))
-        return button
-    }
-
-    @JvmStatic
-    fun syncAeButton(button: FlashViews.ImageViewInvertable?, session: Camera2Session?) {
-        if (button == null) return
-        updateAeButtonIcon(button, isAeLocked(session))
     }
 
     private fun updateAeButtonIcon(button: FlashViews.ImageViewInvertable, locked: Boolean) {
@@ -403,27 +257,6 @@ object RoundRecorderHelper {
                 .withEndAction { buttons.visibility = View.GONE }
                 .start()
         }
-    }
-
-    private fun exposureItem(session: Camera2Session) =
-        if (session.isFrontCamera) XgConfig.ATTACH_CAMERA_EXPOSURE_FRONT else XgConfig.ATTACH_CAMERA_EXPOSURE_BACK
-
-    @JvmStatic
-    fun rememberExposure(session: Camera2Session?, ev: Float) {
-        if (session == null) return
-        exposureItem(session).value = ev
-    }
-
-    @JvmStatic
-    fun syncExposureButtons(buttons: ExposureLevelButtonsView?, session: Camera2Session?) {
-        if (buttons == null) return
-        session?.setExposureCompensationEv(exposureItem(session).value)
-        if (session == null) {
-            buttons.setLevels(emptyList())
-            return
-        }
-        buttons.setLevels(exposureLevelsFor(session.exposureCompensationRange, session.exposureCompensationStep))
-        buttons.setActiveLevel(session.exposureCompensationEv)
     }
 
     fun interface RoundSessionProvider {

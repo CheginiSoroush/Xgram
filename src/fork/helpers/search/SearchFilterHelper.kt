@@ -205,7 +205,7 @@ class SearchFilterHelper(
     }
 
     private fun findMiddleVisibleMessageId(): Int {
-        val list = fragment.chatListView ?: return 0
+        val list = fragment.getChatListView() ?: return 0
         val center = list.measuredHeight / 2
         var best = Int.MAX_VALUE
         var id = 0

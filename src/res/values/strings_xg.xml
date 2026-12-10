@@ -2134,6 +2134,7 @@
     <string name="XgRoundRecorderLockExposure">Lock exposure</string>
     <string name="XgRoundRecorderLockExposureInfo">Lock auto-exposure during recording to prevent flickering and brightness jumps.</string>
     <string name="XgRoundRecorderMirrorFront">Mirror front camera</string>
+    <string name="XgRoundVideoUseNewRecorder">Use new recorder</string>
     <string name="XgRoundRecorderMirrorFrontInfo">Horizontally flip the front camera preview and the recorded video message</string>
     <string name="XgRoundRecorderZoomButtons">Zoom level buttons</string>
     <string name="XgRoundRecorderZoomButtonsInfo">Fixed 1×/2×/3×/5×/10× zoom buttons over the round camera, capped to what the lens supports.</string>

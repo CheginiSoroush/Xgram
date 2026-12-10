@@ -45,7 +45,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
         items.add(
             UItem.asCheck(
                 TOGGLE_ROUND_NEW_RECORDER,
-                LocaleController.getString(R.string.RoundVideoUseNewRecorder),
+                LocaleController.getString(R.string.XgRoundVideoUseNewRecorder),
             ).setChecked(newRecorder)
         )
         // xgram: FPS и битрейт — общая настройка кружочков (SharedSettings), действует на оба рекордера
@@ -289,7 +289,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
             TOGGLE_ROUND_NEW_RECORDER -> {
                 val newRecorder = SharedSettings.roundVideoCamera2Enabled.toggle()
                 if (newRecorder) {
-                    SharedConfig.useCamera2Force = null
+                    MessagesController.getGlobalMainSettings().edit().remove("useCamera2Force").apply()
                     MessagesController.getGlobalMainSettings().edit().remove("useCamera2Force_2").apply()
                 }
                 listView.adapter.update(true)
@@ -460,7 +460,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
                 SearchRegistry.Entry("round-recorder-mirror-front", R.string.XgRoundRecorderMirrorFront, TOGGLE_ROUND_RECORDER_MIRROR_FRONT),
                 SearchRegistry.Entry("round-recorder-exponential-zoom", R.string.XgRoundRecorderExponentialZoom, TOGGLE_ROUND_RECORDER_EXPONENTIAL_ZOOM),
                 SearchRegistry.Entry("round-recorder-dual-camera", R.string.XgRoundRecorderDualCamera, TOGGLE_ROUND_RECORDER_DUAL_CAMERA),
-                SearchRegistry.Entry("round-new-recorder", R.string.RoundVideoUseNewRecorder, TOGGLE_ROUND_NEW_RECORDER),
+                SearchRegistry.Entry("round-new-recorder", R.string.XgRoundVideoUseNewRecorder, TOGGLE_ROUND_NEW_RECORDER),
                 SearchRegistry.Entry("round-output-resolution", R.string.RoundVideoOutputResolution, BUTTON_ROUND_VIDEO_RESOLUTION),
                 SearchRegistry.Entry("round-camera-resolution", R.string.RoundVideoCameraResolution, BUTTON_ROUND_CAMERA_RESOLUTION),
                 SearchRegistry.Entry("round-frame-rate", R.string.RoundVideoFrameRate, BUTTON_ROUND_FRAME_RATE),
