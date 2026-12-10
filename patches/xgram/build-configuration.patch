@@ -431,7 +431,7 @@ index 0000000..0000000 100644
      }
  
      lint {
-@@ -80,11 +93,10 @@ android {
+@@ -78,11 +91,10 @@ android {
              debuggable true
              jniDebuggable true
              signingConfig signingConfigs.release
@@ -444,7 +444,7 @@ index 0000000..0000000 100644
              ndk.debugSymbolLevel = 'FULL'
          }
  
-@@ -92,11 +104,14 @@ android {
+@@ -90,11 +102,14 @@ android {
              debuggable false
              jniDebuggable false
              signingConfig signingConfigs.release
@@ -462,7 +462,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -108,49 +123,22 @@ android {
+@@ -106,49 +121,22 @@ android {
          manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
      }
  
@@ -520,7 +520,7 @@ index 0000000..0000000 100644
          }
  
          if (!rootProject.ext.xgPluginless) externalNativeBuild {
-@@ -182,6 +170,12 @@ android {
+@@ -180,6 +168,12 @@ android {
  
  }
  
@@ -533,7 +533,7 @@ index 0000000..0000000 100644
  // Version code digit by flavor and the variant filter are in TelegramBuildAppPlugin.
  telegramApp {
      apkName = "app.apk"
-@@ -231,11 +225,22 @@ def xgNativeProfiles = [debug: 'profiling', release: 'release']
+@@ -229,11 +223,22 @@ def xgNativeProfiles = [debug: 'profiling', release: 'release']
  xgNativeProfiles.each { buildType, cargoProfile ->
      def taskName = "buildXgNative${buildType.capitalize()}"
      def outputDir = new File(rustJniLibsDir, buildType)
@@ -558,7 +558,7 @@ index 0000000..0000000 100644
          def ndkHost = prebuilt.listFiles()?.find { it.isDirectory() }
          def libclangCandidates = [
              project.findProperty('libclang.path'),
-@@ -245,13 +250,24 @@ xgNativeProfiles.each { buildType, cargoProfile ->
+@@ -243,13 +248,24 @@ xgNativeProfiles.each { buildType, cargoProfile ->
              '/opt/homebrew/opt/llvm/lib', '/usr/local/opt/llvm/lib',
              '/run/current-system/sw/lib', "${System.getProperty('user.home')}/.nix-profile/lib",
              '/usr/lib/llvm/lib', '/usr/lib',
