@@ -4,17 +4,17 @@ Date: Tue, 3 Nov 2026 18:33:11 +0400
 Subject: build patched wallet-engine from source
 
 ---
- TMessagesProj/build.gradle                    | 23 +++++++++++++++++++
+ TMessagesProj/build.gradle                    | 26 +++++++++++++++++++
  TMessagesProj/jni/CMakeLists.txt              |  1 -
  .../jni/prebuild/build_wallet_engine.sh       |  1 +
- TMessagesProj/jni/prebuild/common.sh          | 16 +++++++++----
- 4 files changed, 36 insertions(+), 5 deletions(-)
+ TMessagesProj/jni/prebuild/common.sh          | 16 +++++++++---
+ 4 files changed, 39 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -203,6 +203,29 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
+@@ -203,6 +203,32 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
      }
  }
  
@@ -32,6 +32,9 @@ index 0000000..0000000 100644
 +    def userHome = System.getProperty('user.home')
 +    environment 'PATH', [System.getenv('CARGO_HOME') ? "${System.getenv('CARGO_HOME')}/bin" : null, "$userHome/.cargo/bin", System.getenv('PATH')].findAll { it }.join(File.pathSeparator)
 +    environment 'ANDROID_NDK_HOME', androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
++    // keep cargo's target dir out of jni/: the whole jni/ tree is a jniLibs scan root, and the
++    // merge task racing the bundle build picks up transient rust intermediates there
++    environment 'CARGO_TARGET_DIR', new File(buildDir, 'xgRustBundle/cargo').absolutePath
 +    environment 'ABIS', abis
 +    environment 'LIB_DIR', file('jni/prebuild/lib').absolutePath
 +    environment 'INCLUDE_DIR', file('jni/prebuild/include').absolutePath
