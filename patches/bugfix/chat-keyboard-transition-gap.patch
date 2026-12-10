@@ -11,11 +11,10 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -18797,6 +18797,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -18797,6 +18797,10 @@ public class ChatActivity extends BaseFragment implements
          Paint backgroundPaint;
          int backgroundColor;
  
-+        @Override
 +        protected boolean invalidateOptimized() {
 +            return true;
 +        }

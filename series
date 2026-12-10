@@ -612,6 +612,7 @@ bugfix/glass-lite-mode-blur.patch
 feature/dont-autoplay-widgets.patch
 feature/compact-mode-per-chat-type.patch
 feature/folder-tabs-bottom.patch
+xgram/tab-visibility-call-fix.patch
 feature/bottom-tabs-hide-on-scroll.patch
 bugfix/profile-media-undock-rows-hidden.patch
 bugfix/widget-resize-at-chat-bottom.patch

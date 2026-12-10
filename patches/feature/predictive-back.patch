@@ -262,11 +262,10 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -8828,6 +8828,13 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8828,6 +8828,12 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          }
      }
  
-+    @Override
 +    public boolean xg_canPredictiveBack() {
 +        return Build.VERSION.SDK_INT >= 34 && passcodeView.getVisibility() != View.VISIBLE && !actionBar.isSearchFieldVisible()
 +            && (currentAttachLayout == photoLayout || currentAttachLayout == contactsLayout || currentAttachLayout == audioLayout || currentAttachLayout == locationLayout || currentAttachLayout == colorsLayout || currentAttachLayout == quickRepliesLayout)

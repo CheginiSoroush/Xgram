@@ -41,7 +41,7 @@ index 0000000..0000000 100644
                  if (backgroundBitmap == null) {
                      backgroundBitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ALPHA_8);
                      backgroundCanvas = new Canvas(backgroundBitmap);
-+                    doDraw(backgroundCanvas, new Rect(0, 0, size, size));
++                    doDraw(backgroundCanvas);
                  } else {
 -                    backgroundBitmap.eraseColor(Color.TRANSPARENT);
 +                    // Refresh only the area covered by visible spoilers this frame; keep the rest of
@@ -52,7 +52,7 @@ index 0000000..0000000 100644
 +                    backgroundCanvas.drawRect(clipRegionDump, clearPaint);
 +                    backgroundCanvas.save();
 +                    backgroundCanvas.clipRect(clipRegionDump);
-+                    doDraw(backgroundCanvas, clipRegionDump);
++                    doDraw(backgroundCanvas);
 +                    backgroundCanvas.restore();
                  }
 -                doDraw(backgroundCanvas);

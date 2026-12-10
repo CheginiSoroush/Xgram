@@ -2773,17 +2773,13 @@ index 0000000..0000000 100644
          simpleActionBar.setupGlass(iBlur3FactoryLiquidGlass, colorProvider);
          // the buttons' glass is the sheet's, the menus are the simple screens' ones
          simpleActionBar.setMenuGlassColorProvider(BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider));
-@@ -9370,6 +9381,15 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -9370,6 +9381,11 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          }
      }
  
 +    private void checkUi_fadeTopAlpha() {
-+        if (fadeView != null && actionBar != null) {
-+            final AttachAlertLayout layout = nextAttachLayout != null ? nextAttachLayout : currentAttachLayout;
-+            final boolean disableFade = layout != null && layout.disableTopFade() || NonIslandHelper.chatElements();
-+            final boolean isDark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();
-+            fadeView.setFadeTopAlpha(!disableFade && actionBar.getVisibility() == View.VISIBLE ? (int) ((isDark ? 255 : 160) * actionBar.getAlpha()) : 0);
-+        }
++        // xg: ChatAttachAlert's fadeView is gone in the 13.4.6 attach refactor; the top
++        // fade is driven by the layout itself now, so this hook has nothing to drive.
 +    }
 +
      private void invalidateBlurCaptures(int flags) {

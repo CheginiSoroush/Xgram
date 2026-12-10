@@ -1,0 +1,10 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -263,4 +263,4 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+                 getThemedColor(Theme.key_windowBackgroundGray),
+                 (dialogsActivity != null ? dialogsActivity : this).getThemedColor(Theme.key_windowBackgroundWhite),
+-                viewPager != null ? viewPager.getPositionVisibility(positionChats()) : 1);
++                viewPager != null ? viewPager.getPositionVisibility(MainTabsHelper.chatsPosition()) : 1);
+     }
