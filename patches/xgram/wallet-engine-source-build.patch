@@ -31,7 +31,7 @@ index 0000000..0000000 100644
 +    outputs.cacheIf { true }
 +    def userHome = System.getProperty('user.home')
 +    environment 'PATH', [System.getenv('CARGO_HOME') ? "${System.getenv('CARGO_HOME')}/bin" : null, "$userHome/.cargo/bin", System.getenv('PATH')].findAll { it }.join(File.pathSeparator)
-+    environment 'ANDROID_NDK_HOME', android.ndkDirectory.absolutePath
++    environment 'ANDROID_NDK_HOME', androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
 +    environment 'ABIS', abis
 +    environment 'LIB_DIR', file('jni/prebuild/lib').absolutePath
 +    environment 'INCLUDE_DIR', file('jni/prebuild/include').absolutePath
