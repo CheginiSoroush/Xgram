@@ -31,7 +31,10 @@ index 0000000..0000000 100644
 +    // modules, and Gradle 9's implicit-dependency validation rejects any task consuming it
 +    // without a dependency here, even ones that already declare one via a different edge
 +    outputs.file(new File(buildDir, 'xgRustBundle/bundle.stamp'))
-+    outputs.cacheIf { true }
++    // never serve this from the build cache: the task's real artifacts (the regenerated
++    // wallet bindings and libtgrust.a) land in jni/, which only this run writes — restoring
++    // a cached entry would skip the regeneration and leave stale committed bindings behind
++    outputs.cacheIf { false }
 +    doLast {
 +        file("$buildDir/xgRustBundle").mkdirs()
 +        new File(buildDir, 'xgRustBundle/bundle.stamp').text = 'built'

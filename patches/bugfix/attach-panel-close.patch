@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -6471,37 +6471,42 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -6471,37 +6471,41 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          currentSheetAnimation.setInterpolator(openInterpolator);
          AnimationNotificationsLocker locker = new AnimationNotificationsLocker();
          BottomSheet.BottomSheetDelegateInterface delegate = super.delegate;
@@ -32,7 +32,7 @@ index 0000000..0000000 100644
 -            currentSheetAnimationType = 0;
 -            if (delegate != null) {
 -                delegate.onOpenAnimationEnd();
-             }
+-            }
              NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
 +            if (!wasCancelled[0]) {
 +                currentSheetAnimation = null;
