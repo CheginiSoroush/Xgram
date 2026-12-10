@@ -112,3 +112,16 @@ index 0000000..0000000 100755
      done
  
      return 1
+diff --git a/TMessagesProj/jni/prebuild/build_rust_bundle.sh b/TMessagesProj/jni/prebuild/build_rust_bundle.sh
+index 0000000..0000000 100644
+--- a/TMessagesProj/jni/prebuild/build_rust_bundle.sh
++++ b/TMessagesProj/jni/prebuild/build_rust_bundle.sh
+@@ -224,3 +224,8 @@
+ echo "Wrote $INCLUDE_DIR/tinyasr/tinyasr.h, $INCLUDE_DIR/mtproto_engine/mtproto_engine.h"
+ 
++# the wallet-engine submodule patch adds exported API, so the committed C++ bindings are
++# stale after a rebase: regenerate them from the freshly patched sources before CMake reads
++# them (build_wallet_engine.sh builds a host copy of the engine to drive the pinned bindgen)
++"$SCRIPT_DIR/build_wallet_engine.sh"
++
+ echo "All Rust bundle Android archives are ready."
