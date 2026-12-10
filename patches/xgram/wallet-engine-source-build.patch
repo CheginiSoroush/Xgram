@@ -4,54 +4,46 @@ Date: Tue, 3 Nov 2026 18:33:11 +0400
 Subject: build patched wallet-engine from source
 
 ---
- TMessagesProj/build.gradle                    | 24 +++++++++
+ TMessagesProj/build.gradle                    | 23 +++++++++++++++++++
  TMessagesProj/jni/CMakeLists.txt              |  1 -
- .../jni/prebuild/build_wallet_engine.sh       | 51 +++++++++++++++++++
- TMessagesProj/jni/prebuild/common.sh          | 16 ++++--
- 4 files changed, 87 insertions(+), 5 deletions(-)
+ .../jni/prebuild/build_wallet_engine.sh       |  1 +
+ TMessagesProj/jni/prebuild/common.sh          | 16 +++++++++----
+ 4 files changed, 36 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -208,6 +208,29 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
+@@ -204,6 +204,29 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
      }
  }
  
-+// wallet-engine carries patches-native, so its committed prebuilt archive and bindings are stale
-+def xgWalletEngineDir = layout.buildDirectory.dir('xgWalletEngine').get().asFile
-+def buildXgWalletEngine = tasks.register('buildXgWalletEngine', Exec) {
++// patches-native touch the wallet engine, so upstream's committed prebuilt libtgrust.a is stale:
++// rebuild the whole Rust bundle (wallet engine included) from source into prebuild/lib
++def buildXgRustBundle = tasks.register('buildXgRustBundle', Exec) {
 +    def abis = android.defaultConfig.ndk.abiFilters.join(' ')
 +    inputs.files(fileTree('jni/wallet-engine') { exclude '**/target/**', '.git' }, fileTree('jni/gram-wallet') { exclude 'target/**' },
-+        'jni/prebuild/build_wallet_engine.sh', 'jni/prebuild/common.sh').withPathSensitivity(PathSensitivity.RELATIVE)
++        fileTree('jni/rust-bundle') { include 'rust-toolchain.toml' },
++        'jni/prebuild/build_rust_bundle.sh', 'jni/prebuild/build_wallet_engine.sh', 'jni/prebuild/common.sh').withPathSensitivity(PathSensitivity.RELATIVE)
 +    inputs.property('abis', abis)
 +    inputs.property('ndk', android.ndkVersion)
-+    outputs.dirs(new File(xgWalletEngineDir, 'lib'), new File(xgWalletEngineDir, 'include'))
++    outputs.files(android.defaultConfig.ndk.abiFilters.collect { file("jni/prebuild/lib/$it/libtgrust.a") })
 +    outputs.cacheIf { true }
 +    def userHome = System.getProperty('user.home')
 +    environment 'PATH', [System.getenv('CARGO_HOME') ? "${System.getenv('CARGO_HOME')}/bin" : null, "$userHome/.cargo/bin", System.getenv('PATH')].findAll { it }.join(File.pathSeparator)
 +    environment 'ANDROID_NDK_HOME', android.ndkDirectory.absolutePath
 +    environment 'ABIS', abis
-+    environment 'LIB_DIR', new File(xgWalletEngineDir, 'lib').absolutePath
-+    environment 'INCLUDE_DIR', new File(xgWalletEngineDir, 'include').absolutePath
-+    environment 'WALLET_ENGINE_BUILD_DIR', new File(xgWalletEngineDir, 'cargo').absolutePath
-+    commandLine 'bash', file('jni/prebuild/build_wallet_engine.sh').absolutePath
++    environment 'LIB_DIR', file('jni/prebuild/lib').absolutePath
++    environment 'INCLUDE_DIR', file('jni/prebuild/include').absolutePath
++    commandLine 'bash', file('jni/prebuild/build_rust_bundle.sh').absolutePath
 +}
 +tasks.matching { it.name.startsWith('configureCMake') || it.name.startsWith('buildCMake') }.configureEach {
-+    dependsOn buildXgWalletEngine
++    dependsOn buildXgRustBundle
 +}
 +
  android {
      compileSdk 36
      buildToolsVersion '36.0.0'
-@@ -281,6 +304,7 @@ android {
-             cmake {
-                 version '3.22.1'
-                 arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
-+                arguments += ["-DXG_WALLET_ENGINE_DIR=${xgWalletEngineDir.absolutePath.replace(File.separator, '/')}"]
-                 targets 'tmessages.49', 'twidget'
-                 if (!rootProject.ext.xgPluginless) {
-                     arguments += ['-DXG_EXPORT_SQLITE=ON']
 diff --git a/TMessagesProj/jni/CMakeLists.txt b/TMessagesProj/jni/CMakeLists.txt
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/CMakeLists.txt
@@ -76,61 +68,6 @@ index 0000000..0000000 100755
  esac
  echo "Generating Wallet Engine C++ bindings with $(rustc --version)"
  cargo rustc --manifest-path "$ADAPTER_DIR/Cargo.toml" \
-@@ -67,4 +68,54 @@ for generated in wallet_engine.hpp wallet_engine.cpp wallet_engine_scaffolding.h
-     chmod 0644 "$INCLUDE_DIR/wallet-engine/$generated"
- done
- 
-+=======
-+for abi in $ABIS; do
-+    target="$(rust_target_for_abi "$abi")"
-+    # NDK names its ARMv7 compiler armv7a, while Rust uses armv7.
-+    case "$abi" in
-+        armeabi-v7a) clang_prefix=armv7a-linux-androideabi ;;
-+        *) clang_prefix="$target" ;;
-+    esac
-+    clang="$NDK_TOOLCHAIN/bin/${clang_prefix}${API}-clang"
-+    cxx="$NDK_TOOLCHAIN/bin/${clang_prefix}${API}-clang++"
-+    linker="$clang"
-+    ar="$NDK_TOOLCHAIN/bin/llvm-ar"
-+    if [[ "$host_os" == Windows ]]; then
-+        linker="$clang.cmd"
-+        clang="$clang.cmd"
-+        cxx="$cxx.cmd"
-+        ar="$ar.exe"
-+    fi
-+    if [[ ! -f "$linker" ]]; then
-+        echo "ERROR: Android compiler not found: $linker" >&2
-+        exit 1
-+    fi
-+    target_key="$(echo "$target" | tr '[:lower:]-' '[:upper:]_')"
-+    cc_key="${target//-/_}"
-+
-+    echo "Building Wallet Engine: $abi (API $API)"
-+    env "CARGO_TARGET_${target_key}_LINKER=$linker" \
-+        "CC_${cc_key}=$clang" \
-+        "CXX_${cc_key}=$cxx" \
-+        "AR_${cc_key}=$ar" \
-+        cargo rustc --manifest-path "$ADAPTER_DIR/Cargo.toml" \
-+        --target-dir "$BUILD_DIR/android" --locked --release --lib \
-+        --target "$target" --crate-type staticlib
-+
-+    destination="$(abi_output_dir "$abi")/libwallet_engine.a"
-+    copy_archive "$BUILD_DIR/android/$target/release/libgram_wallet.a" "$destination"
-+    # tlottie's no_std runtime defines its own rust_eh_personality. Namespace
-+    # this archive's definition AND references (including the DWARF anchor)
-+    # so both Rust libraries can be linked into the same JNI shared library.
-+    require_llvm_objcopy
-+    "$LLVM_OBJCOPY_BIN" \
-+        --redefine-sym rust_eh_personality=wallet_engine_rust_eh_personality \
-+        --redefine-sym DW.ref.rust_eh_personality=DW.ref.wallet_engine_rust_eh_personality \
-+        "$destination"
-+    finalize_archive "$destination"
-+    echo "Wrote $destination"
-+done
-+
-+echo "Wallet Engine archives: $LIB_DIR/<abi>/libwallet_engine.a"
-+>>>>>>> patched
- echo "Wallet Engine C++ bindings: $INCLUDE_DIR/wallet-engine"
 diff --git a/TMessagesProj/jni/prebuild/common.sh b/TMessagesProj/jni/prebuild/common.sh
 index 0000000..0000000 100755
 --- a/TMessagesProj/jni/prebuild/common.sh

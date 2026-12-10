@@ -10,8 +10,7 @@ Subject: allow saving self-destructing media
  .../messenger/MessagesController.java         |  4 +-
  .../telegram/messenger/MessagesStorage.java   |  2 +
  .../java/org/telegram/ui/ChatActivity.java    | 41 ++++++++++++++++---
- build.gradle                                  | 21 ----------
- 7 files changed, 74 insertions(+), 31 deletions(-)
+ 6 files changed, 74 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 index 0000000..0000000 100644
@@ -272,35 +271,3 @@ index 0000000..0000000 100644
          boolean noforwardsOrPaidMedia = noforwards || message.type == MessageObject.TYPE_PAID_MEDIA;
          boolean allowUnpin = !isEphemeral && message.getDialogId() != mergeDialogId && allowPin && (pinnedMessageObjects.containsKey(message.getId()) || groupedMessages != null && !groupedMessages.messages.isEmpty() && pinnedMessageObjects.containsKey(groupedMessages.messages.get(0).getId())) && !message.isExpiredStory();
          boolean allowEdit = !isEphemeral && message.canEditMessage(currentChat) && !chatActivityEnterView.hasAudioToSend() && message.getDialogId() != mergeDialogId && message.type != MessageObject.TYPE_STORY && message.type != MessageObject.TYPE_POLL;
-diff --git a/build.gradle b/build.gradle
-index 0000000..0000000 100644
---- a/build.gradle
-+++ b/build.gradle
-@@ -40,27 +40,6 @@ subprojects {
-             }
-         }
-     }
--=======
--
--    if (project.projectDir.absolutePath.contains('/TMessagesProj_Modules/media/')) {
--        project.plugins.withId('com.android.library') {
--            project.android {
--                if (namespace == null) {
--                    def manifestFile = file("${project.projectDir}/src/main/AndroidManifest.xml")
--
--                    if (manifestFile.exists()) {
--                        def manifest = new groovy.xml.XmlSlurper().parse(manifestFile)
--                        def manifestPackage = manifest.@package.text()
--
--                        if (manifestPackage) {
--                            namespace manifestPackage
--                        }
--                    }
--                }
--            }
--        }
--    }
-->>>>>>> patched
- }
- 
- def xgBuildProperties = new Properties()

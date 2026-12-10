@@ -5,7 +5,7 @@ Subject: Xgram build configuration
 
 ---
  .gitignore                                    |   3 +
- TMessagesProj/build.gradle                    |  70 +++++++++---
+ TMessagesProj/build.gradle                    |  57 +++++++---
  TMessagesProj/jni/CMakeLists.txt              |   3 +
  TMessagesProj/jni/exports.map                 |   1 +
  TMessagesProj/proguard-rules.pro              |  13 ++-
@@ -13,10 +13,10 @@ Subject: Xgram build configuration
  .../java/org/telegram/ui/LaunchActivity.java  |  21 ----
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++---
  TMessagesProj_App/build.gradle                | 105 ++++++++++--------
- build.gradle                                  |  77 ++++++++++++-
+ build.gradle                                  |  56 +++++++++-
  gradle.properties                             |   2 +-
  settings.gradle                               |   3 +-
- 12 files changed, 223 insertions(+), 109 deletions(-)
+ 12 files changed, 188 insertions(+), 110 deletions(-)
 
 diff --git a/.gitignore b/.gitignore
 index 0000000..0000000 100644
@@ -39,21 +39,16 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -50,9 +50,13 @@ dependencies {
-     implementation project(':XgCore')
-     testImplementation 'junit:junit:4.13.2'
+@@ -52,7 +52,7 @@ dependencies {
      implementation 'androidx.core:core:1.16.0'
-+<<<<<<< current
      // Used directly (MutableIntList etc.). Since AGP 9 the compile classpath is no longer aligned
      // with the runtime one, so the version that ships in the APK has to be declared here.
-     implementation 'androidx.collection:collection:1.4.2'
-+=======
+-    implementation 'androidx.collection:collection:1.4.2'
 +    implementation 'androidx.collection:collection:1.5.0'
-+>>>>>>> patched
      implementation 'androidx.palette:palette:1.0.0'
      implementation 'androidx.exifinterface:exifinterface:1.3.6'
      implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
-@@ -67,12 +71,11 @@ dependencies {
+@@ -67,12 +67,11 @@ dependencies {
      implementation 'com.google.zxing:core:3.5.4'
      implementation 'com.neovisionaries:nv-websocket-client:2.14'
  
@@ -67,7 +62,7 @@ index 0000000..0000000 100644
  
      implementation 'com.google.android.gms:play-services-maps:18.1.0'
      implementation 'com.google.android.gms:play-services-auth:20.4.0'
-@@ -81,11 +84,23 @@ dependencies {
+@@ -81,11 +80,23 @@ dependencies {
      implementation 'com.google.android.gms:play-services-location:21.0.1'
      implementation 'com.google.android.gms:play-services-wallet:19.1.0'
      implementation 'com.googlecode.mp4parser:isoparser:1.0.6'
@@ -93,7 +88,7 @@ index 0000000..0000000 100644
  
      implementation 'com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1'
      implementation 'com.google.android.gms:play-services-mlkit-image-labeling:16.0.8'
-@@ -97,7 +112,6 @@ dependencies {
+@@ -97,7 +108,6 @@ dependencies {
      // 34.19.0 is the last BoM for minSdk 23: BoM 35.x requires minSdk 24 (33.16.0 was the last for Android 5).
      api platform('com.google.firebase:firebase-bom:34.19.0')
      implementation 'com.google.firebase:firebase-messaging'
@@ -101,7 +96,7 @@ index 0000000..0000000 100644
  
      implementation "io.noties.markwon:core:4.6.2"
      implementation "io.noties.markwon:ext-strikethrough:4.6.2"
-@@ -119,9 +133,8 @@ dependencies {
+@@ -119,9 +129,8 @@ dependencies {
      api project(':TMessagesProj_Modules:webrtc')
  
      // xg
@@ -113,7 +108,7 @@ index 0000000..0000000 100644
      implementation 'com.caverock:androidsvg-aar:1.4'
      implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
      androidTestImplementation 'androidx.test:runner:1.6.2'
-@@ -210,9 +223,7 @@ android {
+@@ -210,9 +219,7 @@ android {
      }
  
      // xg
@@ -124,27 +119,7 @@ index 0000000..0000000 100644
      // end xg
  
      externalNativeBuild {
-@@ -228,8 +239,19 @@ android {
-         buildConfig true
-     }
- 
-+<<<<<<< current
-     lint {
-         disable += ['MissingTranslation', 'ExtraTranslation', 'BlockedPrivateApi']
-+=======
-+    kotlinOptions {
-+        jvmTarget = "1.8"
-+    }
-+
-+    lintOptions {
-+        disable 'MissingTranslation'
-+        disable 'ExtraTranslation'
-+        disable 'BlockedPrivateApi'
-+>>>>>>> patched
-     }
- 
-     compileOptions {
-@@ -237,9 +259,6 @@ android {
+@@ -237,9 +244,6 @@ android {
          targetCompatibility JavaVersion.VERSION_17
      }
  
@@ -154,7 +129,7 @@ index 0000000..0000000 100644
  
      defaultConfig {
          buildConfigField "boolean", "XG_PLUGINLESS", rootProject.ext.xgPluginless.toString()
-@@ -249,7 +268,12 @@ android {
+@@ -249,7 +253,12 @@ android {
          targetSdkVersion 36
  
          ndk {
@@ -168,7 +143,7 @@ index 0000000..0000000 100644
          }
  
          externalNativeBuild {
-@@ -257,6 +281,9 @@ android {
+@@ -257,6 +266,9 @@ android {
                  version '3.22.1'
                  arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                  targets 'tmessages.49', 'twidget'
@@ -178,7 +153,7 @@ index 0000000..0000000 100644
                  if (rootProject.ext.ccachePath) {
                      arguments += ["-DCMAKE_C_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}", "-DCMAKE_CXX_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}"]
                  }
-@@ -269,6 +296,7 @@ android {
+@@ -269,6 +281,7 @@ android {
              jniDebuggable true
              shrinkResources false
              multiDexEnabled true
@@ -186,7 +161,7 @@ index 0000000..0000000 100644
              ndk.debugSymbolLevel = 'FULL'
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
-@@ -281,9 +309,15 @@ android {
+@@ -281,9 +294,15 @@ android {
  
          release {
              jniDebuggable false
@@ -203,7 +178,7 @@ index 0000000..0000000 100644
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
              buildConfigField "String", "XG_BUILD_TYPE", "\"" + (System.getenv('XG_BUILD_TYPE') ?: 'debug') + "\""
-@@ -294,6 +328,10 @@ android {
+@@ -294,6 +313,10 @@ android {
          }
      }
  
@@ -638,34 +613,7 @@ index 0000000..0000000 100644
  // Strip JLatexMath fonts we don't ship (transitive AAR assets from
  // io.noties.markwon:ext-latex -> ru.noties:jlatexmath-android, ~764 KB total under
  // assets/org/scilab/forge/jlatexmath/fonts/). Has to live in the APK modules — a
-@@ -33,19 +40,81 @@ subprojects {
-             }
-         }
-     }
-+=======
-+
-+    if (project.projectDir.absolutePath.contains('/TMessagesProj_Modules/media/')) {
-+        project.plugins.withId('com.android.library') {
-+            project.android {
-+                if (namespace == null) {
-+                    def manifestFile = file("${project.projectDir}/src/main/AndroidManifest.xml")
-+
-+                    if (manifestFile.exists()) {
-+                        def manifest = new groovy.xml.XmlSlurper().parse(manifestFile)
-+                        def manifestPackage = manifest.@package.text()
-+
-+                        if (manifestPackage) {
-+                            namespace manifestPackage
-+                        }
-+                    }
-+                }
-+            }
-+        }
-+    }
-+>>>>>>> patched
- }
- 
- def xgBuildProperties = new Properties()
+@@ -39,13 +46,54 @@ def xgBuildProperties = new Properties()
  def xgBuildFile = file('xg-build.properties')
  if (xgBuildFile.exists()) xgBuildFile.withInputStream { xgBuildProperties.load(it) }
  

@@ -4,75 +4,923 @@ Date: Sat, 22 Aug 2026 01:30:15 +0300
 Subject: Add customizable bottom tabs: independent Contacts/Settings/Calls/Profile reorder and show/hide
 
 ---
- .../java/org/telegram/ui/CallLogActivity.java |  18 +-
- .../java/org/telegram/ui/DialogsActivity.java |   4 +
- .../org/telegram/ui/MainTabsActivity.java     | 230 +++---------------
- 3 files changed, 56 insertions(+), 196 deletions(-)
+ .../java/org/telegram/ui/CallLogActivity.java | 873 +++++++++---------
+ .../java/org/telegram/ui/DialogsActivity.java |   2 +-
+ .../org/telegram/ui/MainTabsActivity.java     | 230 +----
+ 3 files changed, 471 insertions(+), 634 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
-@@ -898,7 +898,11 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -681,402 +681,402 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+             }
+ }
  
- 		if (hasActiveCalls || hasCalls) {
- 			items.add(UItem.asButton(ID_CREATE_CALL, R.drawable.menu_call_create, getString(R.string.GroupCallCreate2)).accent());
-+<<<<<<< current
- 			if (!MainTabsHelper.isHidden() && !getUserConfig().showCallsTab && !getMessagesController().newsFeedAllowed()) { // xg: no toggle when bottom tabs hidden; with News there is no Calls tab to show
-+=======
-+			if (!MainTabsHelper.isHidden() && !MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex())) {
-+>>>>>>> patched
- 				items.add(UItem.asButton(ID_SHOW_IN_MAIN_TABS, R.drawable.menu_add_tab_24, getString(R.string.GroupCallShowInMainTabs)).accent());
- 			}
- 			items.add(UItem.asShadow(null));
-@@ -1058,7 +1062,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
- 	public void onBecomeFullyVisible() {
- 		super.onBecomeFullyVisible();
- 
+-	private NotificationCenter.ObserversGroup observersGroup;
+-
+-	@Override
+-	public boolean onFragmentCreate() {
+-		super.onFragmentCreate();
+-		getCalls(0, 50);
+-		activeGroupCalls = getMessagesController().getActiveGroupCalls();
+-
+-		if (observersGroup != null) {
+-			observersGroup.removeAllObservers();
+-			observersGroup = null;
+-		}
+-
+-		observersGroup = getNotificationCenter()
+-			.createObserversGroup(this)
+-			.add(NotificationCenter.didReceiveNewMessages)
+-			.add(NotificationCenter.messagesDeleted)
+-			.add(NotificationCenter.activeGroupCallsUpdated)
+-			.add(NotificationCenter.chatInfoDidLoad)
+-			.add(NotificationCenter.groupCallUpdated);
+-
+-		if (arguments != null) {
+-			needFinishFragment = arguments.getBoolean("needFinishFragment", true);
+-			hasMainTabs = arguments.getBoolean("hasMainTabs", false);
+-		}
+-
+-		additionNavigationBarHeight = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeightWithMargins()) : 0;
+-		additionFloatingButtonOffset = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()) : 0;
+-
+-		return true;
+-	}
+-
+-	@Override
+-	public void onFragmentDestroy() {
+-		if (observersGroup != null) {
+-			observersGroup.removeAllObservers();
+-			observersGroup = null;
+-		}
+-		super.onFragmentDestroy();
+-	}
+-
+-	@Override
+-	protected boolean useSimpleActionBar() {
+-		return true;
+-	}
+-
+-	@Override
+-	public View createView(Context context) {
+-		setHasOwnBackground(true);
+-		if (!hasMainTabs) {
+-			simpleActionBar.setBackButtonDrawable(new BackDrawable(false));
+-		}
+-		simpleActionBar.setTitle(getString(R.string.Calls));
+-		simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+-			@Override
+-			public void onItemClick(int id) {
+-				if (id == -1) {
+-					if (simpleActionBar.isActionModeShowed()) {
+-						hideActionMode(true);
+-					} else {
+-						finishFragment();
+-					}
+-				} else if (id == delete) {
+-					showDeleteAlert(false);
+-				} else if (id == delete_all) {
+-					showDeleteAlert(true);
+-				} else if (id == hide_calls_tab) {
+-					setCallsTabVisible(false);
+-					final BulletinFactory factory = hasMainTabs ? BulletinFactory.global() : BulletinFactory.of(CallLogActivity.this);
+-					factory.createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(getString(R.string.GroupCallTabWasHiddenTitle)), getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, true, () -> setCallsTabVisible(true))
+-						.setDuration(Bulletin.DURATION_PROLONG)
+-						.show();
+-				}
+-			}
+-		});
+-
+-		SimpleActionBarMenu menu = simpleActionBar.createMenu();
+-		otherItem = menu.addItem(10, R.drawable.ic_ab_other);
+-		otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+-		otherItem.addSubItem(hide_calls_tab, R.drawable.msg_archive_hide, getString(R.string.HideCallTab));
+-		otherItem.setSubItemShown(hide_calls_tab, getMessagesController().callsTabShown());
+-		otherItem.addSubItem(delete_all, R.drawable.msg_delete, getString(R.string.DeleteAllCalls))
+-			.setColors(getThemedColor(Theme.key_text_RedRegular), getThemedColor(Theme.key_text_RedRegular));
+-
+-		listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
+-		listView.setCaptureSectionsDecoratorAllowed(true);
+-		listView.setSections();
+-		listView.setSectionsDrawBackground(true);
+-		listView.adapter.setApplyBackground(false);
+-		contentView = new SizeNotifierFrameLayout(context) {
+-			@Override
+-			protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+-				checkUi_listViewPadding();
+-				super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+-			}
+-
+-			@Override
+-			protected void onLayout(boolean changed, int l, int t, int r, int b) {
+-				super.onLayout(changed, l, t, r, b);
+-				checkUi_floatingButton();
+-			}
+-		};
+-
+-		fragmentView = contentView;
+-
+-		flickerLoadingView = new FlickerLoadingView(context);
+-		flickerLoadingView.setViewType(FlickerLoadingView.CALL_LOG_TYPE);
+-		ThemeBind.backgroundColor(flickerLoadingView, Theme.key_windowBackgroundGray);
+-		flickerLoadingView.showDate(false);
+-		emptyView = new EmptyTextProgressView(context, flickerLoadingView);
+-
+-		listView.setClipToPadding(false);
+-		listView.setEmptyView(emptyView);
+-		listView.setLayoutManager(layoutManager = new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+-		listView.setVerticalScrollbarPosition(LocaleController.isRTL ? RecyclerListView.SCROLLBAR_POSITION_LEFT : RecyclerListView.SCROLLBAR_POSITION_RIGHT);
+-		scrollHelper = new RecyclerAnimationScrollHelper(listView, layoutManager);
+-		scrollHelper.setScrollListener(glassEngine::invalidate);
+-		contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT));
+-		contentView.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+-
+-		actionBarBackground = new View(context);
+-		if (!com.xgram.helpers.theme.NonIslandHelper.applyClassicHeaderBackground(actionBarBackground, listView, resourceProvider, getBaseSimpleGlass())) {
+-			actionBarBackground.setBackground(getBaseSimpleGlass().createActionBarFadeDrawable(actionBarBackground));
+-		}
+-		contentView.addView(actionBarBackground, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.TOP));
+-
+-		listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
+-			private boolean scrollUpdated;
+-
+-			@Override
+-			public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+-				int firstVisibleItem = layoutManager.findFirstVisibleItemPosition();
+-				int visibleItemCount = firstVisibleItem == RecyclerView.NO_POSITION ? 0 : Math.abs(layoutManager.findLastVisibleItemPosition() - firstVisibleItem) + 1;
+-				if (visibleItemCount > 0) {
+-					int totalItemCount = listView.adapter.getItemCount();
+-					if (!endReached && !loading && !calls.isEmpty() && firstVisibleItem + visibleItemCount >= totalItemCount - 5) {
+-						final CallLogRow row = calls.get(calls.size() - 1);
+-						AndroidUtilities.runOnUIThread(() -> getCalls(row.calls.get(row.calls.size() - 1).id, 100));
+-					}
+-				}
+-
+-				if (dy != 0 && scrollUpdated) {
+-					floatingButton.setButtonVisible(dy < 0, true);
+-				}
+-				scrollUpdated = true;
+-			}
+-		});
+-
+-		if (loading) {
+-			emptyView.showProgress();
+-		} else {
+-			emptyView.showTextView();
+-		}
+-
+-		floatingButton = new FragmentFloatingButton(context, resourceProvider);
+-		floatingButton.imageView.setImageResource(R.drawable.filled_calls_plus);
+-		floatingButton.setContentDescription(getString(R.string.Call));
+-		floatingButton.setOnClickListener(v -> openCreateCall());
+-		contentView.addView(floatingButton, FragmentFloatingButton.createDefaultLayoutParams());
+-
+-		topPanelLayout = new DialogsActivityTopPanelLayout(context);
+-		// the content exactly in the glass: the layout's background starts 14dp in and is inset by 7dp
+-		topPanelLayout.setPadding(dp(11), dp(14) + dp(7), dp(11), dp(14) + dp(7));
+-		topPanelLayout.setOnAnimatedHeightChangedListener(this::checkUi_listViewPadding);
+-
+-		if (com.xgram.helpers.theme.NonIslandHelper.headers()) {
+-			topPanelLayout.xg_classicBackground = new com.xgram.ui.ClassicBarDrawable(getBaseSimpleGlass().frostedFactory, topPanelLayout, resourceProvider);
+-			topPanelLayout.setPadding(0, 0, 0, 0);
+-		} else {
+-		topPanelLayout.setBlurredBackground(getBaseSimpleGlass().factory.create(topPanelLayout)
+-			.setColorProvider(BlurredBackgroundProviderImpl.topPanel(resourceProvider))
+-			.setRadius(dp(24))
+-			.setPadding(dp(7)));
+-		}
+-
+-		fragmentContextViewWrapper = new FrameLayout(context);
+-		topPanelLayout.addView(fragmentContextViewWrapper);
+-		topPanelLayout.setViewVisible(fragmentContextViewWrapper, true, false);
+-		fragmentContextView = new FragmentContextView(context, this, contentView, false, resourceProvider) {
+-			@Override
+-			public void setVisibility(int visibility) {
+-				topPanelLayout.setViewVisible(fragmentContextViewWrapper, visibility == VISIBLE);
+-			}
+-		};
+-		fragmentContextViewWrapper.addView(fragmentContextView);
+-		topPanelLayout.setCallFragmentContextView(fragmentContextView);
+-		// its glass 6dp from the sides of the screen (the layout's background is 4dp from its sides, inset by 7dp)
+-		contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, topPanelLayout.xg_classicBackground != null ? 0 : -5, -14, topPanelLayout.xg_classicBackground != null ? 0 : -5, 0));
+-		contentView.addView(simpleActionBar);
+-
+-		Bulletin.addDelegate(this, new Bulletin.Delegate() {
+-			@Override
+-			public void onBottomOffsetChange(float offset) {
+-				additionalFloatingTranslation = Math.max(0, offset - navigationBarHeight - additionFloatingButtonOffset);
+-				checkUi_floatingButton();
+-			}
+-
+-			@Override
+-			public int getBottomOffset(int tag) {
+-				return navigationBarHeight + additionFloatingButtonOffset;
+-			}
+-		});
+-		if (hasMainTabs) {
+-			ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onInsetsInternal);
+-		}
+-		return fragmentView;
+-	}
+-
+-	private final int ID_CREATE_CALL = 1;
+-	private final int ID_SHOW_IN_MAIN_TABS = 2;
+-
+-	private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+-		final boolean hasActiveCalls = !activeGroupCalls.isEmpty();
+-		final boolean hasCalls = !calls.isEmpty();
+-
+-		if (hasActiveCalls || hasCalls) {
+-			items.add(UItem.asButton(ID_CREATE_CALL, R.drawable.menu_call_create, getString(R.string.GroupCallCreate2)).accent());
+-			if (!MainTabsHelper.isHidden() && !getUserConfig().showCallsTab && !getMessagesController().newsFeedAllowed()) { // xg: no toggle when bottom tabs hidden; with News there is no Calls tab to show
+-				items.add(UItem.asButton(ID_SHOW_IN_MAIN_TABS, R.drawable.menu_add_tab_24, getString(R.string.GroupCallShowInMainTabs)).accent());
+-			}
+-			items.add(UItem.asShadow(null));
+-		}
+-
+-		if (hasActiveCalls) {
+-			for (Long chatId : activeGroupCalls) {
+-				if (chatId == null) continue;
+-				final TLRPC.Chat chat = getMessagesController().getChat(chatId);
+-				if (chat == null) continue;
+-				items.add(GroupCallCell.Factory.of(chat, this::onGroupCallClick));
+-			}
+-			items.add(UItem.asShadow(null));
+-		}
+-		if (hasCalls) {
+-			for (CallLogRow row : calls) {
+-				items.add(CallCell.Factory.of(row, onCallClick(row)).setChecked(isSelected(row.calls)));
+-			}
+-			if (!endReached) {
+-				items.add(UItem.asFlicker(-1, FlickerLoadingView.CALL_LOG_TYPE));
+-				items.add(UItem.asFlicker(-2, FlickerLoadingView.CALL_LOG_TYPE));
+-				items.add(UItem.asFlicker(-3, FlickerLoadingView.CALL_LOG_TYPE));
+-			}
+-		}
+-	}
+-
+-	private View.OnClickListener onCallClick(CallLogRow row) {
+-		return view -> {
+-			if (row.users.size() == 1) {
+-				final TLRPC.User user = row.users.get(0);
+-				final TLRPC.UserFull userFull = getMessagesController().getUserFull(user.id);
+-				VoIPHelper.startCall(lastCallUser = user, row.video, row.video || userFull != null && userFull.video_calls_available, getParentActivity(), null, getAccountInstance());
+-			} else {
+-				final boolean video = row.video;
+-				final HashSet<Long> participants = new HashSet<>();
+-				for (TLRPC.User user : row.users) {
+-					participants.add(user.id);
+-				}
+-
+-				final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
+-				inputGroupCall.msg_id = row.calls.get(0).id;
+-
+-				final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
+-
+-				final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
+-				req.call = inputGroupCall;
+-				req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
+-				final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+-					progressDialog.dismiss();
+-					if (res instanceof TL_phone.groupCall) {
+-						final TL_phone.groupCall r = (TL_phone.groupCall) res;
+-						getMessagesController().putUsers(r.users, false);
+-						getMessagesController().putChats(r.chats, false);
+-						if (r.participants.isEmpty()) {
+-							showDialog(new CreateGroupCallSheet(getContext(), participants));
+-						} else {
+-							VoIPHelper.joinConference(getParentActivity(), currentAccount, inputGroupCall, video, r.call);
+-						}
+-					} else if (err != null && "GROUPCALL_INVALID".equalsIgnoreCase(err.text)) {
+-						showDialog(new CreateGroupCallSheet(getContext(), participants));
+-					} else if (err != null) {
+-						BulletinFactory.of(CallLogActivity.this).showForError(err);
+-					}
+-				}));
+-				progressDialog.setOnCancelListener(di -> getConnectionsManager().cancelRequest(reqId, true));
+-				progressDialog.showDelayed(600);
+-			}
+-		};
+-	}
+-
+-	private void onGroupCallClick(View view) {
+-		Long tag = (Long) view.getTag();
+-		ChatObject.Call call = getMessagesController().getGroupCall(tag, false);
+-		lastCallChat = getMessagesController().getChat(tag);
+-		if (call != null) {
+-			VoIPHelper.startCall(lastCallChat, null, null, false, getParentActivity(), CallLogActivity.this, getAccountInstance());
+-		} else {
+-			waitingForCallChatId = tag;
+-			getMessagesController().loadFullChat(tag, 0, true);
+-		};
+-	}
+-
+-	private void onClick(UItem item, View view, int position, float x, float y) {
+-		if (item.id == ID_SHOW_IN_MAIN_TABS) {
+-			setCallsTabVisible(true);
+-			BulletinFactory.of(CallLogActivity.this)
+-				.createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(getString(R.string.GroupCallTabWasShownTitle)), getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, true, () -> setCallsTabVisible(false))
+-				.setDuration(Bulletin.DURATION_PROLONG)
+-				.show();
+-		} else if (item.id == ID_CREATE_CALL) {
+-			openCreateCall();
+-		} else if (item.object instanceof CallLogRow) {
+-			CallLogRow row = (CallLogRow) item.object;
+-			if (simpleActionBar.isActionModeShowed()) {
+-				addOrRemoveSelectedDialog(row.calls, (CallCell) view);
+-			} else if (row.call_id != 0 && !row.calls.isEmpty()) {
+-				final boolean video = row.video;
+-				final HashSet<Long> participants = new HashSet<>();
+-				for (TLRPC.User user : row.users) {
+-					participants.add(user.id);
+-				}
+-
+-				final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
+-				inputGroupCall.msg_id = row.calls.get(0).id;
+-
+-				final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
+-
+-				final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
+-				req.call = inputGroupCall;
+-				req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
+-				final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+-					progressDialog.dismiss();
+-					if (res instanceof TL_phone.groupCall) {
+-						final TL_phone.groupCall r = (TL_phone.groupCall) res;
+-						getMessagesController().putUsers(r.users, false);
+-						getMessagesController().putChats(r.chats, false);
+-						if (r.participants.isEmpty()) {
+-							showDialog(new CreateGroupCallSheet(getContext(), participants));
+-						} else {
+-							VoIPHelper.joinConference(getParentActivity(), currentAccount, inputGroupCall, video, r.call);
+-						}
+-					} else if (err != null && "GROUPCALL_INVALID".equalsIgnoreCase(err.text)) {
+-						showDialog(new CreateGroupCallSheet(getContext(), participants));
+-					} else if (err != null) {
+-						BulletinFactory.of(CallLogActivity.this).showForError(err);
+-					}
+-				}));
+-				progressDialog.setOnCancelListener(di -> getConnectionsManager().cancelRequest(reqId, true));
+-				progressDialog.showDelayed(600);
+-			} else {
+-				Bundle args = new Bundle();
+-				args.putLong("user_id", MessageObject.getDialogId(row.calls.get(0)));
+-				args.putInt("message_id", row.calls.get(0).id);
+-				getNotificationCenter().postNotificationName(NotificationCenter.closeChats);
+-				presentFragment(new ChatActivity(args), needFinishFragment);
+-			}
+-		} else if (view instanceof GroupCallCell) {
+-			GroupCallCell cell = (GroupCallCell) view;
+-			Bundle args = new Bundle();
+-			args.putLong("chat_id", cell.currentChat.id);
+-			getNotificationCenter().postNotificationName(NotificationCenter.closeChats);
+-			presentFragment(new ChatActivity(args), needFinishFragment);
+-		}
+-	}
+-
+-	private boolean onLongClick(UItem item, View view, int position, float x, float y) {
+-		if (item.object instanceof CallLogRow) {
+-			addOrRemoveSelectedDialog(((CallLogRow) item.object).calls, (CallCell) view);
+-			return true;
+-		}
+-		return false;
+-	}
+-
+-	private boolean hideCallTabsHintWasShown = false;
+-
+-	@Override
+-	public void onBecomeFullyVisible() {
+-		super.onBecomeFullyVisible();
+-
 -		if (false && !hideCallTabsHintWasShown && getUserConfig().showCallsTab && !MainTabsHelper.isHidden() && MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) < 2) {
-+		if (false && !hideCallTabsHintWasShown && MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex()) && !MainTabsHelper.isHidden() && MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) < 2) {
- 			hideCallTabsHintView = new HintView2(getContext(), HintView2.DIRECTION_TOP);
- 			hideCallTabsHintView.setDuration(3000);
- 			hideCallTabsHintView.setJoint(1, -(12 + 13));
-@@ -1866,6 +1870,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
-                 }));
-         }
- 
-+<<<<<<< current
-         private void setCallsTabVisible(boolean visible) {
-                 if (visible == getUserConfig().showCallsTab) {
-                         return;
-@@ -1878,6 +1883,17 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
-                 }
-                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
-         }
-+=======
-+	private void setCallsTabVisible(boolean visible) {
-+		final int index = com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex();
-+		if (visible == MainTabsHelper.isEnabled(index)) {
-+			return;
-+		}
+-			hideCallTabsHintView = new HintView2(getContext(), HintView2.DIRECTION_TOP);
+-			hideCallTabsHintView.setDuration(3000);
+-			hideCallTabsHintView.setJoint(1, -(12 + 13));
+-			hideCallTabsHintView.setPadding(0, dp(4), 0, 0);
+-			hideCallTabsHintView.setGlass(getBaseSimpleGlass().factory);
+-			hideCallTabsHintView.setText(AndroidUtilities.replaceTags(getString(R.string.TapToHideCallsTab)));
+-			// hideCallTabsHintView.setRounding(dp(12));
+-			contentView.addView(hideCallTabsHintView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 80, Gravity.TOP));
+-			hideCallTabsHintView.setTranslationY(AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight() - dp(16));
+-			hideCallTabsHintView.show();
+-			hideCallTabsHintWasShown = true;
+-
+-			MessagesController.getGlobalMainSettings().edit().putInt("hidecallshint", MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) + 1).apply();
+-		}
+-	}
+-
+-
+-	@SuppressLint("NotifyDataSetChanged")
++        private NotificationCenter.ObserversGroup observersGroup;
 +
-+		MainTabsHelper.setEnabled(index, visible);
-+		listView.adapter.update(true);
-+	}
-+>>>>>>> patched
++        @Override
++        public boolean onFragmentCreate() {
++                super.onFragmentCreate();
++                getCalls(0, 50);
++                activeGroupCalls = getMessagesController().getActiveGroupCalls();
++
++                if (observersGroup != null) {
++                        observersGroup.removeAllObservers();
++                        observersGroup = null;
++                }
++
++                observersGroup = getNotificationCenter()
++                        .createObserversGroup(this)
++                        .add(NotificationCenter.didReceiveNewMessages)
++                        .add(NotificationCenter.messagesDeleted)
++                        .add(NotificationCenter.activeGroupCallsUpdated)
++                        .add(NotificationCenter.chatInfoDidLoad)
++                        .add(NotificationCenter.groupCallUpdated);
++
++                if (arguments != null) {
++                        needFinishFragment = arguments.getBoolean("needFinishFragment", true);
++                        hasMainTabs = arguments.getBoolean("hasMainTabs", false);
++                }
++
++                additionNavigationBarHeight = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeightWithMargins()) : 0;
++                additionFloatingButtonOffset = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()) : 0;
++
++                return true;
++        }
++
++        @Override
++        public void onFragmentDestroy() {
++                if (observersGroup != null) {
++                        observersGroup.removeAllObservers();
++                        observersGroup = null;
++                }
++                super.onFragmentDestroy();
++        }
++
++        @Override
++        protected boolean useSimpleActionBar() {
++                return true;
++        }
++
++        @Override
++        public View createView(Context context) {
++                setHasOwnBackground(true);
++                if (!hasMainTabs) {
++                        simpleActionBar.setBackButtonDrawable(new BackDrawable(false));
++                }
++                simpleActionBar.setTitle(getString(R.string.Calls));
++                simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
++                        @Override
++                        public void onItemClick(int id) {
++                                if (id == -1) {
++                                        if (simpleActionBar.isActionModeShowed()) {
++                                                hideActionMode(true);
++                                        } else {
++                                                finishFragment();
++                                        }
++                                } else if (id == delete) {
++                                        showDeleteAlert(false);
++                                } else if (id == delete_all) {
++                                        showDeleteAlert(true);
++                                } else if (id == hide_calls_tab) {
++                                        setCallsTabVisible(false);
++                                        final BulletinFactory factory = hasMainTabs ? BulletinFactory.global() : BulletinFactory.of(CallLogActivity.this);
++                                        factory.createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(getString(R.string.GroupCallTabWasHiddenTitle)), getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, true, () -> setCallsTabVisible(true))
++                                                .setDuration(Bulletin.DURATION_PROLONG)
++                                                .show();
++                                }
++                        }
++                });
++
++                SimpleActionBarMenu menu = simpleActionBar.createMenu();
++                otherItem = menu.addItem(10, R.drawable.ic_ab_other);
++                otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
++                otherItem.addSubItem(hide_calls_tab, R.drawable.msg_archive_hide, getString(R.string.HideCallTab));
++                otherItem.setSubItemShown(hide_calls_tab, getMessagesController().callsTabShown());
++                otherItem.addSubItem(delete_all, R.drawable.msg_delete, getString(R.string.DeleteAllCalls))
++                        .setColors(getThemedColor(Theme.key_text_RedRegular), getThemedColor(Theme.key_text_RedRegular));
++
++                listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
++                listView.setCaptureSectionsDecoratorAllowed(true);
++                listView.setSections();
++                listView.setSectionsDrawBackground(true);
++                listView.adapter.setApplyBackground(false);
++                contentView = new SizeNotifierFrameLayout(context) {
++                        @Override
++                        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
++                                checkUi_listViewPadding();
++                                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
++                        }
++
++                        @Override
++                        protected void onLayout(boolean changed, int l, int t, int r, int b) {
++                                super.onLayout(changed, l, t, r, b);
++                                checkUi_floatingButton();
++                        }
++                };
++
++                fragmentView = contentView;
++
++                flickerLoadingView = new FlickerLoadingView(context);
++                flickerLoadingView.setViewType(FlickerLoadingView.CALL_LOG_TYPE);
++                ThemeBind.backgroundColor(flickerLoadingView, Theme.key_windowBackgroundGray);
++                flickerLoadingView.showDate(false);
++                emptyView = new EmptyTextProgressView(context, flickerLoadingView);
++
++                listView.setClipToPadding(false);
++                listView.setEmptyView(emptyView);
++                listView.setLayoutManager(layoutManager = new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
++                listView.setVerticalScrollbarPosition(LocaleController.isRTL ? RecyclerListView.SCROLLBAR_POSITION_LEFT : RecyclerListView.SCROLLBAR_POSITION_RIGHT);
++                scrollHelper = new RecyclerAnimationScrollHelper(listView, layoutManager);
++                scrollHelper.setScrollListener(glassEngine::invalidate);
++                contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT));
++                contentView.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
++
++                actionBarBackground = new View(context);
++                if (!com.xgram.helpers.theme.NonIslandHelper.applyClassicHeaderBackground(actionBarBackground, listView, resourceProvider, getBaseSimpleGlass())) {
++                        actionBarBackground.setBackground(getBaseSimpleGlass().createActionBarFadeDrawable(actionBarBackground));
++                }
++                contentView.addView(actionBarBackground, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.TOP));
++
++                listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
++                        private boolean scrollUpdated;
++
++                        @Override
++                        public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
++                                int firstVisibleItem = layoutManager.findFirstVisibleItemPosition();
++                                int visibleItemCount = firstVisibleItem == RecyclerView.NO_POSITION ? 0 : Math.abs(layoutManager.findLastVisibleItemPosition() - firstVisibleItem) + 1;
++                                if (visibleItemCount > 0) {
++                                        int totalItemCount = listView.adapter.getItemCount();
++                                        if (!endReached && !loading && !calls.isEmpty() && firstVisibleItem + visibleItemCount >= totalItemCount - 5) {
++                                                final CallLogRow row = calls.get(calls.size() - 1);
++                                                AndroidUtilities.runOnUIThread(() -> getCalls(row.calls.get(row.calls.size() - 1).id, 100));
++                                        }
++                                }
++
++                                if (dy != 0 && scrollUpdated) {
++                                        floatingButton.setButtonVisible(dy < 0, true);
++                                }
++                                scrollUpdated = true;
++                        }
++                });
++
++                if (loading) {
++                        emptyView.showProgress();
++                } else {
++                        emptyView.showTextView();
++                }
++
++                floatingButton = new FragmentFloatingButton(context, resourceProvider);
++                floatingButton.imageView.setImageResource(R.drawable.filled_calls_plus);
++                floatingButton.setContentDescription(getString(R.string.Call));
++                floatingButton.setOnClickListener(v -> openCreateCall());
++                contentView.addView(floatingButton, FragmentFloatingButton.createDefaultLayoutParams());
++
++                topPanelLayout = new DialogsActivityTopPanelLayout(context);
++                // the content exactly in the glass: the layout's background starts 14dp in and is inset by 7dp
++                topPanelLayout.setPadding(dp(11), dp(14) + dp(7), dp(11), dp(14) + dp(7));
++                topPanelLayout.setOnAnimatedHeightChangedListener(this::checkUi_listViewPadding);
++
++                if (com.xgram.helpers.theme.NonIslandHelper.headers()) {
++                        topPanelLayout.xg_classicBackground = new com.xgram.ui.ClassicBarDrawable(getBaseSimpleGlass().frostedFactory, topPanelLayout, resourceProvider);
++                        topPanelLayout.setPadding(0, 0, 0, 0);
++                } else {
++                topPanelLayout.setBlurredBackground(getBaseSimpleGlass().factory.create(topPanelLayout)
++                        .setColorProvider(BlurredBackgroundProviderImpl.topPanel(resourceProvider))
++                        .setRadius(dp(24))
++                        .setPadding(dp(7)));
++                }
++
++                fragmentContextViewWrapper = new FrameLayout(context);
++                topPanelLayout.addView(fragmentContextViewWrapper);
++                topPanelLayout.setViewVisible(fragmentContextViewWrapper, true, false);
++                fragmentContextView = new FragmentContextView(context, this, contentView, false, resourceProvider) {
++                        @Override
++                        public void setVisibility(int visibility) {
++                                topPanelLayout.setViewVisible(fragmentContextViewWrapper, visibility == VISIBLE);
++                        }
++                };
++                fragmentContextViewWrapper.addView(fragmentContextView);
++                topPanelLayout.setCallFragmentContextView(fragmentContextView);
++                // its glass 6dp from the sides of the screen (the layout's background is 4dp from its sides, inset by 7dp)
++                contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, topPanelLayout.xg_classicBackground != null ? 0 : -5, -14, topPanelLayout.xg_classicBackground != null ? 0 : -5, 0));
++                contentView.addView(simpleActionBar);
++
++                Bulletin.addDelegate(this, new Bulletin.Delegate() {
++                        @Override
++                        public void onBottomOffsetChange(float offset) {
++                                additionalFloatingTranslation = Math.max(0, offset - navigationBarHeight - additionFloatingButtonOffset);
++                                checkUi_floatingButton();
++                        }
++
++                        @Override
++                        public int getBottomOffset(int tag) {
++                                return navigationBarHeight + additionFloatingButtonOffset;
++                        }
++                });
++                if (hasMainTabs) {
++                        ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onInsetsInternal);
++                }
++                return fragmentView;
++        }
++
++        private final int ID_CREATE_CALL = 1;
++        private final int ID_SHOW_IN_MAIN_TABS = 2;
++
++        private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
++                final boolean hasActiveCalls = !activeGroupCalls.isEmpty();
++                final boolean hasCalls = !calls.isEmpty();
++
++                if (hasActiveCalls || hasCalls) {
++                        items.add(UItem.asButton(ID_CREATE_CALL, R.drawable.menu_call_create, getString(R.string.GroupCallCreate2)).accent());
++                        if (!MainTabsHelper.isHidden() && !MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex())) {
++                                items.add(UItem.asButton(ID_SHOW_IN_MAIN_TABS, R.drawable.menu_add_tab_24, getString(R.string.GroupCallShowInMainTabs)).accent());
++                        }
++                        items.add(UItem.asShadow(null));
++                }
++
++                if (hasActiveCalls) {
++                        for (Long chatId : activeGroupCalls) {
++                                if (chatId == null) continue;
++                                final TLRPC.Chat chat = getMessagesController().getChat(chatId);
++                                if (chat == null) continue;
++                                items.add(GroupCallCell.Factory.of(chat, this::onGroupCallClick));
++                        }
++                        items.add(UItem.asShadow(null));
++                }
++                if (hasCalls) {
++                        for (CallLogRow row : calls) {
++                                items.add(CallCell.Factory.of(row, onCallClick(row)).setChecked(isSelected(row.calls)));
++                        }
++                        if (!endReached) {
++                                items.add(UItem.asFlicker(-1, FlickerLoadingView.CALL_LOG_TYPE));
++                                items.add(UItem.asFlicker(-2, FlickerLoadingView.CALL_LOG_TYPE));
++                                items.add(UItem.asFlicker(-3, FlickerLoadingView.CALL_LOG_TYPE));
++                        }
++                }
++        }
++
++        private View.OnClickListener onCallClick(CallLogRow row) {
++                return view -> {
++                        if (row.users.size() == 1) {
++                                final TLRPC.User user = row.users.get(0);
++                                final TLRPC.UserFull userFull = getMessagesController().getUserFull(user.id);
++                                VoIPHelper.startCall(lastCallUser = user, row.video, row.video || userFull != null && userFull.video_calls_available, getParentActivity(), null, getAccountInstance());
++                        } else {
++                                final boolean video = row.video;
++                                final HashSet<Long> participants = new HashSet<>();
++                                for (TLRPC.User user : row.users) {
++                                        participants.add(user.id);
++                                }
++
++                                final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
++                                inputGroupCall.msg_id = row.calls.get(0).id;
++
++                                final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
++
++                                final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
++                                req.call = inputGroupCall;
++                                req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
++                                final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
++                                        progressDialog.dismiss();
++                                        if (res instanceof TL_phone.groupCall) {
++                                                final TL_phone.groupCall r = (TL_phone.groupCall) res;
++                                                getMessagesController().putUsers(r.users, false);
++                                                getMessagesController().putChats(r.chats, false);
++                                                if (r.participants.isEmpty()) {
++                                                        showDialog(new CreateGroupCallSheet(getContext(), participants));
++                                                } else {
++                                                        VoIPHelper.joinConference(getParentActivity(), currentAccount, inputGroupCall, video, r.call);
++                                                }
++                                        } else if (err != null && "GROUPCALL_INVALID".equalsIgnoreCase(err.text)) {
++                                                showDialog(new CreateGroupCallSheet(getContext(), participants));
++                                        } else if (err != null) {
++                                                BulletinFactory.of(CallLogActivity.this).showForError(err);
++                                        }
++                                }));
++                                progressDialog.setOnCancelListener(di -> getConnectionsManager().cancelRequest(reqId, true));
++                                progressDialog.showDelayed(600);
++                        }
++                };
++        }
++
++        private void onGroupCallClick(View view) {
++                Long tag = (Long) view.getTag();
++                ChatObject.Call call = getMessagesController().getGroupCall(tag, false);
++                lastCallChat = getMessagesController().getChat(tag);
++                if (call != null) {
++                        VoIPHelper.startCall(lastCallChat, null, null, false, getParentActivity(), CallLogActivity.this, getAccountInstance());
++                } else {
++                        waitingForCallChatId = tag;
++                        getMessagesController().loadFullChat(tag, 0, true);
++                };
++        }
++
++        private void onClick(UItem item, View view, int position, float x, float y) {
++                if (item.id == ID_SHOW_IN_MAIN_TABS) {
++                        setCallsTabVisible(true);
++                        BulletinFactory.of(CallLogActivity.this)
++                                .createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(getString(R.string.GroupCallTabWasShownTitle)), getString(R.string.UndoNoCaps), Bulletin.DURATION_PROLONG, true, () -> setCallsTabVisible(false))
++                                .setDuration(Bulletin.DURATION_PROLONG)
++                                .show();
++                } else if (item.id == ID_CREATE_CALL) {
++                        openCreateCall();
++                } else if (item.object instanceof CallLogRow) {
++                        CallLogRow row = (CallLogRow) item.object;
++                        if (simpleActionBar.isActionModeShowed()) {
++                                addOrRemoveSelectedDialog(row.calls, (CallCell) view);
++                        } else if (row.call_id != 0 && !row.calls.isEmpty()) {
++                                final boolean video = row.video;
++                                final HashSet<Long> participants = new HashSet<>();
++                                for (TLRPC.User user : row.users) {
++                                        participants.add(user.id);
++                                }
++
++                                final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
++                                inputGroupCall.msg_id = row.calls.get(0).id;
++
++                                final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
++
++                                final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
++                                req.call = inputGroupCall;
++                                req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
++                                final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
++                                        progressDialog.dismiss();
++                                        if (res instanceof TL_phone.groupCall) {
++                                                final TL_phone.groupCall r = (TL_phone.groupCall) res;
++                                                getMessagesController().putUsers(r.users, false);
++                                                getMessagesController().putChats(r.chats, false);
++                                                if (r.participants.isEmpty()) {
++                                                        showDialog(new CreateGroupCallSheet(getContext(), participants));
++                                                } else {
++                                                        VoIPHelper.joinConference(getParentActivity(), currentAccount, inputGroupCall, video, r.call);
++                                                }
++                                        } else if (err != null && "GROUPCALL_INVALID".equalsIgnoreCase(err.text)) {
++                                                showDialog(new CreateGroupCallSheet(getContext(), participants));
++                                        } else if (err != null) {
++                                                BulletinFactory.of(CallLogActivity.this).showForError(err);
++                                        }
++                                }));
++                                progressDialog.setOnCancelListener(di -> getConnectionsManager().cancelRequest(reqId, true));
++                                progressDialog.showDelayed(600);
++                        } else {
++                                Bundle args = new Bundle();
++                                args.putLong("user_id", MessageObject.getDialogId(row.calls.get(0)));
++                                args.putInt("message_id", row.calls.get(0).id);
++                                getNotificationCenter().postNotificationName(NotificationCenter.closeChats);
++                                presentFragment(new ChatActivity(args), needFinishFragment);
++                        }
++                } else if (view instanceof GroupCallCell) {
++                        GroupCallCell cell = (GroupCallCell) view;
++                        Bundle args = new Bundle();
++                        args.putLong("chat_id", cell.currentChat.id);
++                        getNotificationCenter().postNotificationName(NotificationCenter.closeChats);
++                        presentFragment(new ChatActivity(args), needFinishFragment);
++                }
++        }
++
++        private boolean onLongClick(UItem item, View view, int position, float x, float y) {
++                if (item.object instanceof CallLogRow) {
++                        addOrRemoveSelectedDialog(((CallLogRow) item.object).calls, (CallCell) view);
++                        return true;
++                }
++                return false;
++        }
++
++        private boolean hideCallTabsHintWasShown = false;
++
++        @Override
++        public void onBecomeFullyVisible() {
++                super.onBecomeFullyVisible();
++
++                if (false && !hideCallTabsHintWasShown && MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex()) && !MainTabsHelper.isHidden() && MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) < 2) {
++                        hideCallTabsHintView = new HintView2(getContext(), HintView2.DIRECTION_TOP);
++                        hideCallTabsHintView.setDuration(3000);
++                        hideCallTabsHintView.setJoint(1, -(12 + 13));
++                        hideCallTabsHintView.setPadding(0, dp(4), 0, 0);
++                        hideCallTabsHintView.setGlass(getBaseSimpleGlass().factory);
++                        hideCallTabsHintView.setText(AndroidUtilities.replaceTags(getString(R.string.TapToHideCallsTab)));
++                        // hideCallTabsHintView.setRounding(dp(12));
++                        contentView.addView(hideCallTabsHintView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 80, Gravity.TOP));
++                        hideCallTabsHintView.setTranslationY(AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight() - dp(16));
++                        hideCallTabsHintView.show();
++                        hideCallTabsHintWasShown = true;
++
++                        MessagesController.getGlobalMainSettings().edit().putInt("hidecallshint", MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) + 1).apply();
++                }
++        }
++
++
++        @SuppressLint("NotifyDataSetChanged")
+     private void showDeleteAlert(boolean all) {
+                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
  
+@@ -1429,42 +1429,42 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+ 
+         private void checkUi_floatingButton() {
+         floatingButton.setTranslationY(-navigationBarHeight - additionFloatingButtonOffset - additionalFloatingTranslation);
+-	}
+-
+-	private void checkUi_listViewPadding() {
+-		final boolean xg_classicPanel = topPanelLayout.xg_classicBackground != null;
+-		BaseFragmentSimpleGlass.setListViewParams(listView, mSystemInsets.top, mSystemInsets.bottom,
+-			ActionBar.getCurrentActionBarHeight() + (int) topPanelLayout.getAnimatedHeightWithPadding(xg_classicPanel ? 0 : dp(7)), additionNavigationBarHeight);
+-
+-		actionBarBackground.getLayoutParams().height = mSystemInsets.top
+-			+ ActionBar.getCurrentActionBarHeight() + simpleActionBar.getExtraHeight()
+-			+ (int) topPanelLayout.getAnimatedHeightWithPadding(xg_classicPanel ? 0 : dp(7));
+-
+-		// its glass 7dp under the header's buttons
+-		((ViewGroup.MarginLayoutParams) topPanelLayout.getLayoutParams()).topMargin = xg_classicPanel
+-			? mSystemInsets.top + ActionBar.getCurrentActionBarHeight() + simpleActionBar.getExtraHeight()
+-			: BaseFragmentSimpleGlass.getPillGlassTop(mSystemInsets.top) - dp(14) - dp(7);
+-		((ViewGroup.MarginLayoutParams) emptyView.getLayoutParams()).topMargin = mSystemInsets.top + ActionBar.getCurrentActionBarHeight();
+-
+-		emptyView.setPadding(0, 0, 0, navigationBarHeight + additionNavigationBarHeight);
+-	}
+-
+-	@Override
+-	public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
+-		return true;
+-	}
+-
+-	@Override
+-	public boolean onBackPressed(boolean invoked) {
+-		if (simpleActionBar.isActionModeShowed()) {
+-			if (invoked) hideActionMode(true);
+-			return false;
+-		}
+-		return super.onBackPressed(invoked);
+-	}
+-
+-	@Override
+-	public ArrayList<ThemeDescription> getThemeDescriptions() {
++        }
++
++        private void checkUi_listViewPadding() {
++                final boolean xg_classicPanel = topPanelLayout.xg_classicBackground != null;
++                BaseFragmentSimpleGlass.setListViewParams(listView, mSystemInsets.top, mSystemInsets.bottom,
++                        ActionBar.getCurrentActionBarHeight() + (int) topPanelLayout.getAnimatedHeightWithPadding(xg_classicPanel ? 0 : dp(7)), additionNavigationBarHeight);
++
++                actionBarBackground.getLayoutParams().height = mSystemInsets.top
++                        + ActionBar.getCurrentActionBarHeight() + simpleActionBar.getExtraHeight()
++                        + (int) topPanelLayout.getAnimatedHeightWithPadding(xg_classicPanel ? 0 : dp(7));
++
++                // its glass 7dp under the header's buttons
++                ((ViewGroup.MarginLayoutParams) topPanelLayout.getLayoutParams()).topMargin = xg_classicPanel
++                        ? mSystemInsets.top + ActionBar.getCurrentActionBarHeight() + simpleActionBar.getExtraHeight()
++                        : BaseFragmentSimpleGlass.getPillGlassTop(mSystemInsets.top) - dp(14) - dp(7);
++                ((ViewGroup.MarginLayoutParams) emptyView.getLayoutParams()).topMargin = mSystemInsets.top + ActionBar.getCurrentActionBarHeight();
++
++                emptyView.setPadding(0, 0, 0, navigationBarHeight + additionNavigationBarHeight);
++        }
++
++        @Override
++        public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
++                return true;
++        }
++
++        @Override
++        public boolean onBackPressed(boolean invoked) {
++                if (simpleActionBar.isActionModeShowed()) {
++                        if (invoked) hideActionMode(true);
++                        return false;
++                }
++                return super.onBackPressed(invoked);
++        }
++
++        @Override
++        public ArrayList<ThemeDescription> getThemeDescriptions() {
+         ArrayList<ThemeDescription> themeDescriptions = new ArrayList<>();
+ 
+         ThemeDescription.ThemeDescriptionDelegate cellDelegate = this::cellDelegateThemeColors;
+@@ -1867,16 +1867,13 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+         }
+ 
+         private void setCallsTabVisible(boolean visible) {
+-                if (visible == getUserConfig().showCallsTab) {
++                final int index = com.xgram.helpers.menu.MainTabsMenuConfig.Item.CALLS.getIndex();
++                if (visible == MainTabsHelper.isEnabled(index)) {
+                         return;
+                 }
+ 
+-                getUserConfig().setShowCallsTab(visible);
++                MainTabsHelper.setEnabled(index, visible);
+                 listView.adapter.update(true);
+-                if (otherItem != null) {
+-                        otherItem.setSubItemShown(hide_calls_tab, getMessagesController().callsTabShown());
+-                }
+-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
+         }
  
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13960,7 +13960,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13960,7 +13960,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
          }
-+<<<<<<< current
-         if (getMessagesController().callsTabShown()) {
-+=======
+-        if (getMessagesController().callsTabShown()) {
 +        if (!MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.SETTINGS.getIndex())) {
-+>>>>>>> patched
              io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
                  presentFragment(new SettingsActivity());
              });
