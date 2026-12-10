@@ -733,9 +733,9 @@ index 0000000..0000000 100644
  android.useAndroidX=true
 -android.enableJetifier=false
 +android.enableJetifier=true
- android.defaults.buildfeatures.buildconfig=true
  android.enableR8.fullMode=true
  android.r8.optimizedResourceShrinking=true
+ android.enableResourceOptimizations=true
 diff --git a/settings.gradle b/settings.gradle
 index 0000000..0000000 100644
 --- a/settings.gradle

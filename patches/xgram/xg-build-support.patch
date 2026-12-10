@@ -17,9 +17,9 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   5 +-
  build.gradle                                  |  17 +-
- gradle.properties                             |   3 +-
+ gradle.properties                             |   2 +-
  settings.gradle                               |  47 ++++-
- 15 files changed, 430 insertions(+), 223 deletions(-)
+ 15 files changed, 429 insertions(+), 223 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 
@@ -1011,13 +1011,12 @@ diff --git a/gradle.properties b/gradle.properties
 index 0000000..0000000 100644
 --- a/gradle.properties
 +++ b/gradle.properties
-@@ -25,7 +25,8 @@ org.gradle.daemon=true
+@@ -25,7 +25,7 @@ org.gradle.daemon=true
  org.gradle.parallel=true
  org.gradle.configureondemand=false
  android.useAndroidX=true
 -android.enableJetifier=true
 +android.enableJetifier=false
-+android.defaults.buildfeatures.buildconfig=true
  android.enableR8.fullMode=true
  android.r8.optimizedResourceShrinking=true
  android.enableResourceOptimizations=true
