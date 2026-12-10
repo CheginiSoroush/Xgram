@@ -835,7 +835,7 @@ index 0000000..0000000 100644
  }
  
  // Version code digit by flavor and the variant filter are in TelegramBuildAppPlugin.
-@@ -178,3 +186,91 @@ telegramApp {
+@@ -178,3 +186,98 @@ telegramApp {
  }
  
  apply plugin: 'com.google.gms.google-services'
@@ -915,6 +915,13 @@ index 0000000..0000000 100644
 +    onVariants(selector().withBuildType('debug')) { variant ->
 +        variant.packaging.jniLibs.keepDebugSymbols.add('**/libxg_native.so')
 +    }
++}
++
++// TMessagesProj/jni is a jniLibs scan root for both modules and the wallet bundle task writes
++// libtgrust.a into jni/prebuild/lib, so the merges must wait for the bundle (Gradle 9
++// flags the missing edge as an implicit-dependency validation error)
++tasks.matching { it.name ==~ /merge.*JniLibFolders/ }.configureEach {
++    dependsOn ':TMessagesProj:buildXgRustBundle'
 +}
 +
 +def xgTestJniLibsDir = file("$buildDir/xgTestJniLibs")
