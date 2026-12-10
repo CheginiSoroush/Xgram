@@ -4,22 +4,22 @@ Date: Mon, 26 Oct 2026 00:43:40 +0200
 Subject: build support stuff for fork-specific code: - added kotlin - bumped min sdk to 26, removed desugaring - versioning
 
 ---
- .gitmodules                                   | 119 +++++------
- TMessagesProj/build.gradle                    | 177 ++++++++++-------
+ .gitmodules                                   | 119 ++++++------
+ TMessagesProj/build.gradle                    | 176 ++++++++++-------
  TMessagesProj/proguard-rules.pro              |  15 ++
  TMessagesProj/src/main/AndroidManifest.xml    |   7 +
  .../org/telegram/messenger/BuildVars.java     |  12 +-
  .../telegram/tgnet/ConnectionsManager.java    |   2 +-
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++-
  .../org/telegram/ui/SettingsActivity.java     |  24 +--
- TMessagesProj_App/build.gradle                | 186 ++++++++++++++----
+ TMessagesProj_App/build.gradle                | 182 ++++++++++++++----
  TMessagesProj_App/jni/CMakeLists.txt          |  10 +
  TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   5 +-
  build.gradle                                  |  17 +-
  gradle.properties                             |   2 +-
  settings.gradle                               |  47 ++++-
- 15 files changed, 429 insertions(+), 223 deletions(-)
+ 15 files changed, 424 insertions(+), 223 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 
@@ -179,15 +179,7 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -30,6 +30,7 @@ idea {
-         ]
-     }
- }
-+apply plugin: 'kotlin-android'
- 
- repositories {
-     mavenCentral()
-@@ -46,6 +47,7 @@ configurations.all {
+@@ -46,6 +46,7 @@ configurations.all {
  }
  
  dependencies {
@@ -195,7 +187,7 @@ index 0000000..0000000 100644
      testImplementation 'junit:junit:4.13.2'
      implementation 'androidx.core:core:1.16.0'
      // Used directly (MutableIntList etc.). Since AGP 9 the compile classpath is no longer aligned
-@@ -79,7 +81,7 @@ dependencies {
+@@ -79,7 +80,7 @@ dependencies {
      implementation 'com.google.android.gms:play-services-location:21.0.1'
      implementation 'com.google.android.gms:play-services-wallet:19.1.0'
      implementation 'com.googlecode.mp4parser:isoparser:1.0.6'
@@ -204,7 +196,7 @@ index 0000000..0000000 100644
      implementation 'com.google.mlkit:language-id:17.0.6'
      implementation 'com.android.billingclient:billing:8.0.0'
      implementation 'com.google.code.gson:gson:2.11.0'
-@@ -119,11 +121,78 @@ dependencies {
+@@ -119,11 +120,78 @@ dependencies {
      api project(':TMessagesProj_Modules:jlatexmath')
      api project(':TMessagesProj_Modules:webrtc')
  
@@ -284,7 +276,7 @@ index 0000000..0000000 100644
  }
  
  android {
-@@ -131,10 +200,20 @@ android {
+@@ -131,10 +199,20 @@ android {
      buildToolsVersion '36.0.0'
      ndkVersion "27.2.12479018"
  
@@ -305,7 +297,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -151,22 +230,31 @@ android {
+@@ -151,22 +229,31 @@ android {
      compileOptions {
          sourceCompatibility JavaVersion.VERSION_17
          targetCompatibility JavaVersion.VERSION_17
@@ -342,7 +334,7 @@ index 0000000..0000000 100644
              }
          }
      }
-@@ -177,64 +265,13 @@ android {
+@@ -177,64 +264,13 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
@@ -411,7 +403,7 @@ index 0000000..0000000 100644
          }
  
          release {
-@@ -242,12 +279,13 @@ android {
+@@ -242,12 +278,13 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
@@ -428,7 +420,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -265,7 +303,6 @@ def getProps(String propName) {
+@@ -265,7 +302,6 @@ def getProps(String propName) {
          return "";
      }
  }
@@ -436,7 +428,7 @@ index 0000000..0000000 100644
  
  task checkVisibility {
      doFirst {
-@@ -287,4 +324,10 @@ task checkVisibility {
+@@ -287,4 +323,10 @@ task checkVisibility {
      }
  }
  
@@ -666,14 +658,7 @@ diff --git a/TMessagesProj_App/build.gradle b/TMessagesProj_App/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj_App/build.gradle
 +++ b/TMessagesProj_App/build.gradle
-@@ -1,5 +1,6 @@
- apply plugin: 'com.android.application'
- apply plugin: 'org.telegram.build-app-plugin'
-+apply plugin: 'kotlin-android'
- 
- repositories {
-     mavenCentral()
-@@ -15,19 +16,33 @@ configurations.all {
+@@ -15,19 +15,33 @@ configurations.all {
      exclude group: 'androidx.recyclerview', module: 'recyclerview'
  }
  
@@ -709,7 +694,7 @@ index 0000000..0000000 100644
      lint {
          disable += ['MissingTranslation', 'ExtraTranslation', 'BlockedPrivateApi']
      }
-@@ -41,19 +56,14 @@ android {
+@@ -41,19 +55,14 @@ android {
  
      androidResources {
          noCompress += "pack"
@@ -733,7 +718,7 @@ index 0000000..0000000 100644
              storePassword RELEASE_STORE_PASSWORD
              keyAlias RELEASE_KEY_ALIAS
              keyPassword RELEASE_KEY_PASSWORD
-@@ -70,7 +80,7 @@ android {
+@@ -70,7 +79,7 @@ android {
          debug {
              debuggable true
              jniDebuggable true
@@ -742,7 +727,7 @@ index 0000000..0000000 100644
              applicationIdSuffix ".beta"
              minifyEnabled false
              shrinkResources false
-@@ -79,18 +89,6 @@ android {
+@@ -79,18 +88,6 @@ android {
              ndk.debugSymbolLevel = 'FULL'
          }
  
@@ -761,7 +746,7 @@ index 0000000..0000000 100644
          release {
              debuggable false
              jniDebuggable false
-@@ -104,15 +102,11 @@ android {
+@@ -104,15 +101,11 @@ android {
      }
  
      sourceSets.debug {
@@ -779,7 +764,7 @@ index 0000000..0000000 100644
      }
  
      flavorDimensions = ["minApi"]
-@@ -141,27 +135,43 @@ android {
+@@ -141,27 +134,43 @@ android {
          }
      }
  
@@ -835,18 +820,15 @@ index 0000000..0000000 100644
      buildFeatures {
          buildConfig = true
      }
-@@ -170,6 +180,10 @@ android {
+@@ -170,6 +179,7 @@ android {
      lint {
          checkReleaseBuilds = false
      }
 +
-+    kotlinOptions {
-+        jvmTarget = "1.8"
-+    }
  }
  
  // Version code digit by flavor and the variant filter are in TelegramBuildAppPlugin.
-@@ -178,3 +192,91 @@ telegramApp {
+@@ -178,3 +188,91 @@ telegramApp {
  }
  
  apply plugin: 'com.google.gms.google-services'

@@ -12,11 +12,11 @@ Subject: Xgram build configuration
  TMessagesProj/src/main/AndroidManifest.xml    |   6 -
  .../java/org/telegram/ui/LaunchActivity.java  |  21 ----
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++---
- TMessagesProj_App/build.gradle                | 105 ++++++++++--------
+ TMessagesProj_App/build.gradle                | 104 ++++++++++--------
  build.gradle                                  |  56 +++++++++-
  gradle.properties                             |   2 +-
  settings.gradle                               |   3 +-
- 12 files changed, 188 insertions(+), 110 deletions(-)
+ 12 files changed, 187 insertions(+), 110 deletions(-)
 
 diff --git a/.gitignore b/.gitignore
 index 0000000..0000000 100644
@@ -39,7 +39,7 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -52,7 +52,7 @@ dependencies {
+@@ -51,7 +51,7 @@ dependencies {
      implementation 'androidx.core:core:1.16.0'
      // Used directly (MutableIntList etc.). Since AGP 9 the compile classpath is no longer aligned
      // with the runtime one, so the version that ships in the APK has to be declared here.
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
      implementation 'androidx.palette:palette:1.0.0'
      implementation 'androidx.exifinterface:exifinterface:1.3.6'
      implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
-@@ -67,12 +67,11 @@ dependencies {
+@@ -66,12 +66,11 @@ dependencies {
      implementation 'com.google.zxing:core:3.5.4'
      implementation 'com.neovisionaries:nv-websocket-client:2.14'
  
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
  
      implementation 'com.google.android.gms:play-services-maps:18.1.0'
      implementation 'com.google.android.gms:play-services-auth:20.4.0'
-@@ -81,11 +80,23 @@ dependencies {
+@@ -80,11 +79,23 @@ dependencies {
      implementation 'com.google.android.gms:play-services-location:21.0.1'
      implementation 'com.google.android.gms:play-services-wallet:19.1.0'
      implementation 'com.googlecode.mp4parser:isoparser:1.0.6'
@@ -88,7 +88,7 @@ index 0000000..0000000 100644
  
      implementation 'com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1'
      implementation 'com.google.android.gms:play-services-mlkit-image-labeling:16.0.8'
-@@ -97,7 +108,6 @@ dependencies {
+@@ -96,7 +107,6 @@ dependencies {
      // 34.19.0 is the last BoM for minSdk 23: BoM 35.x requires minSdk 24 (33.16.0 was the last for Android 5).
      api platform('com.google.firebase:firebase-bom:34.19.0')
      implementation 'com.google.firebase:firebase-messaging'
@@ -96,7 +96,7 @@ index 0000000..0000000 100644
  
      implementation "io.noties.markwon:core:4.6.2"
      implementation "io.noties.markwon:ext-strikethrough:4.6.2"
-@@ -119,9 +129,8 @@ dependencies {
+@@ -118,9 +128,8 @@ dependencies {
      api project(':TMessagesProj_Modules:webrtc')
  
      // xg
@@ -108,7 +108,7 @@ index 0000000..0000000 100644
      implementation 'com.caverock:androidsvg-aar:1.4'
      implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
      androidTestImplementation 'androidx.test:runner:1.6.2'
-@@ -210,9 +219,7 @@ android {
+@@ -209,9 +218,7 @@ android {
      }
  
      // xg
@@ -119,7 +119,7 @@ index 0000000..0000000 100644
      // end xg
  
      externalNativeBuild {
-@@ -237,9 +244,6 @@ android {
+@@ -236,9 +243,6 @@ android {
          targetCompatibility JavaVersion.VERSION_17
      }
  
@@ -129,7 +129,7 @@ index 0000000..0000000 100644
  
      defaultConfig {
          buildConfigField "boolean", "XG_PLUGINLESS", rootProject.ext.xgPluginless.toString()
-@@ -249,7 +253,12 @@ android {
+@@ -248,7 +252,12 @@ android {
          targetSdkVersion 36
  
          ndk {
@@ -143,7 +143,7 @@ index 0000000..0000000 100644
          }
  
          externalNativeBuild {
-@@ -257,6 +266,9 @@ android {
+@@ -256,6 +265,9 @@ android {
                  version '3.22.1'
                  arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                  targets 'tmessages.49', 'twidget'
@@ -153,7 +153,7 @@ index 0000000..0000000 100644
                  if (rootProject.ext.ccachePath) {
                      arguments += ["-DCMAKE_C_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}", "-DCMAKE_CXX_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}"]
                  }
-@@ -269,6 +281,7 @@ android {
+@@ -268,6 +280,7 @@ android {
              jniDebuggable true
              shrinkResources false
              multiDexEnabled true
@@ -161,7 +161,7 @@ index 0000000..0000000 100644
              ndk.debugSymbolLevel = 'FULL'
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
-@@ -281,9 +294,15 @@ android {
+@@ -280,9 +293,15 @@ android {
  
          release {
              jniDebuggable false
@@ -178,7 +178,7 @@ index 0000000..0000000 100644
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
              buildConfigField "String", "XG_BUILD_TYPE", "\"" + (System.getenv('XG_BUILD_TYPE') ?: 'debug') + "\""
-@@ -294,6 +313,10 @@ android {
+@@ -293,6 +312,10 @@ android {
          }
      }
  
@@ -403,7 +403,7 @@ diff --git a/TMessagesProj_App/build.gradle b/TMessagesProj_App/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj_App/build.gradle
 +++ b/TMessagesProj_App/build.gradle
-@@ -33,14 +33,27 @@ dependencies {
+@@ -32,14 +32,27 @@ dependencies {
  android {
      compileSdk 36
      buildToolsVersion '36.0.0'
@@ -431,7 +431,7 @@ index 0000000..0000000 100644
      }
  
      lint {
-@@ -81,11 +94,10 @@ android {
+@@ -80,11 +93,10 @@ android {
              debuggable true
              jniDebuggable true
              signingConfig signingConfigs.release
@@ -444,7 +444,7 @@ index 0000000..0000000 100644
              ndk.debugSymbolLevel = 'FULL'
          }
  
-@@ -93,11 +105,14 @@ android {
+@@ -92,11 +104,14 @@ android {
              debuggable false
              jniDebuggable false
              signingConfig signingConfigs.release
@@ -462,7 +462,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -109,49 +124,22 @@ android {
+@@ -108,49 +123,22 @@ android {
          manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
      }
  
@@ -520,21 +520,20 @@ index 0000000..0000000 100644
          }
  
          if (!rootProject.ext.xgPluginless) externalNativeBuild {
-@@ -184,6 +172,13 @@ android {
-     kotlinOptions {
-         jvmTarget = "1.8"
-     }
-+
-+}
-+
+@@ -182,6 +170,12 @@ android {
+ 
+ }
+ 
 +androidComponents {
 +    onVariants(selector().all()) { variant ->
 +        variant.outputs.each { it.outputFileName.set("app.apk") }
 +    }
- }
- 
++}
++
  // Version code digit by flavor and the variant filter are in TelegramBuildAppPlugin.
-@@ -235,11 +230,22 @@ def xgNativeProfiles = [debug: 'profiling', release: 'release']
+ telegramApp {
+     apkName = "app.apk"
+@@ -231,11 +225,22 @@ def xgNativeProfiles = [debug: 'profiling', release: 'release']
  xgNativeProfiles.each { buildType, cargoProfile ->
      def taskName = "buildXgNative${buildType.capitalize()}"
      def outputDir = new File(rustJniLibsDir, buildType)
@@ -559,7 +558,7 @@ index 0000000..0000000 100644
          def ndkHost = prebuilt.listFiles()?.find { it.isDirectory() }
          def libclangCandidates = [
              project.findProperty('libclang.path'),
-@@ -249,13 +255,24 @@ xgNativeProfiles.each { buildType, cargoProfile ->
+@@ -245,13 +250,24 @@ xgNativeProfiles.each { buildType, cargoProfile ->
              '/opt/homebrew/opt/llvm/lib', '/usr/local/opt/llvm/lib',
              '/run/current-system/sw/lib', "${System.getProperty('user.home')}/.nix-profile/lib",
              '/usr/lib/llvm/lib', '/usr/lib',

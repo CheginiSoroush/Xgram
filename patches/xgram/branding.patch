@@ -49,7 +49,7 @@ diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -122,7 +122,9 @@ dependencies {
+@@ -121,7 +121,9 @@ dependencies {
      api project(':TMessagesProj_Modules:webrtc')
  
      // xg
@@ -60,7 +60,7 @@ index 0000000..0000000 100644
      implementation 'com.caverock:androidsvg-aar:1.4'
      androidTestImplementation 'androidx.test:runner:1.6.2'
      androidTestImplementation 'junit:junit:4.13.2'
-@@ -210,6 +212,12 @@ android {
+@@ -209,6 +211,12 @@ android {
          sourceSets.androidTest.jniLibs.srcDirs += ["$rootDir/TMessagesProj_App/build/xgTestJniLibs"]
      }
  
@@ -991,7 +991,7 @@ diff --git a/TMessagesProj_App/build.gradle b/TMessagesProj_App/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj_App/build.gradle
 +++ b/TMessagesProj_App/build.gradle
-@@ -34,7 +34,7 @@ android {
+@@ -33,7 +33,7 @@ android {
      compileSdk 36
      buildToolsVersion '36.0.0'
  
