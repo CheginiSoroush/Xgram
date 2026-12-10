@@ -18,8 +18,8 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  TMessagesProj_AppTests/build.gradle           |   5 +-
  build.gradle                                  |  17 +-
  gradle.properties                             |   2 +-
- settings.gradle                               |  47 ++++-
- 15 files changed, 424 insertions(+), 223 deletions(-)
+ settings.gradle                               |  43 ++++-
+ 15 files changed, 422 insertions(+), 221 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 
@@ -1006,7 +1006,7 @@ diff --git a/settings.gradle b/settings.gradle
 index 0000000..0000000 100644
 --- a/settings.gradle
 +++ b/settings.gradle
-@@ -5,18 +5,51 @@ pluginManagement {
+@@ -5,15 +5,48 @@ pluginManagement {
  
  plugins {
      id 'gradlebuild.media3-settings-logic'
@@ -1058,10 +1058,5 @@ index 0000000..0000000 100644
 +include ':XgCore'
 +// upstream 13.4.x moved webrtc's java side into a gradle module TMessagesProj depends on
  include ':TMessagesProj_Modules:webrtc'
--include ':TMessagesProj_Modules:jlatexmath'
--project(':TMessagesProj_Modules:jlatexmath').projectDir = file('TMessagesProj_Modules/jlatexmath/jlatexmath')
-+include ':jlatexmath'
-+project(':jlatexmath').projectDir = file('TMessagesProj_Modules/jlatexmath/jlatexmath')
- 
- dependencyResolutionManagement {
-     repositories {
+ include ':TMessagesProj_Modules:jlatexmath'
+ project(':TMessagesProj_Modules:jlatexmath').projectDir = file('TMessagesProj_Modules/jlatexmath/jlatexmath')
