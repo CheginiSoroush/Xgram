@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -10631,6 +10631,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8463,6 +8463,9 @@ public class MessagesController extends BaseController implements NotificationCe
                      if (newTaskId != 0) {
                          getMessagesStorage().removePendingTask(newTaskId);
                      }
@@ -21,11 +21,11 @@ index 0000000..0000000 100644
                      if (error == null) {
                          TLRPC.TL_messages_affectedHistory res = (TLRPC.TL_messages_affectedHistory) response;
                          if (res.offset > 0) {
-@@ -22749,6 +22752,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20673,6 +20676,7 @@ public class MessagesController extends BaseController implements NotificationCe
          try {
              Collections.sort(allDialogs, dialogComparator);
          } catch (Exception e) {}
 +        com.xgram.helpers.dialogs.PinHelper.reorderLocalPins(this, currentAccount);
      }
  
-     public boolean canAddToForward(TLRPC.Dialog d) {
+     private void maybeSaveFilterCache(DialogFilter filter, ArrayList<TLRPC.Dialog> dialogs) {

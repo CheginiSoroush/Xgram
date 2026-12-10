@@ -31,7 +31,7 @@ index 0000000..0000000 100644
              final float cy = xg_v2 ? MainTabsV2Helper.badgeCenterY(getHeight()) : dpf2(xg_materialTabs ? M3MainTabsHelper.getBadgeCenterY() : 10);
              final float height = dpf2(16);
              final float width = Math.max(height, counter.getCurrentWidth() + dp(8));
-@@ -514,6 +514,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -568,6 +568,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      }
  
      public void updateUserAvatar(int currentAccount) {
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
          TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(UserConfig.getInstance(currentAccount).getClientUserId());
          AvatarDrawable avatarDrawable = new AvatarDrawable(user);
          backupImageView.setForUserOrChat(user, avatarDrawable);
-@@ -587,6 +588,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -642,6 +643,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
  
      @Override
      protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
          if (selfMeasure) {
              final int width = (int) (measureAttachTabWidth()) + additionalWidth;
              super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec);
-@@ -595,6 +600,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -650,6 +655,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          }
      }
  
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
      @Override
      public float measureTextWidth() {
          if (textView.getVisibility() != VISIBLE) {
-@@ -656,6 +665,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -712,6 +721,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          XG_CAMERA(TabAnimationType.STATIC, R.drawable.outline_attach_camera_24),
          XG_FEED(TabAnimationType.STATIC, R.drawable.msg_channel),
          XG_SEARCH(TabAnimationType.STATIC, R.drawable.msg_search),
@@ -72,7 +72,7 @@ index 0000000..0000000 100644
          ARTICLE(R.raw.tab_article, R.raw.tab_article_reverse),
          GRAM(R.raw.gram, R.raw.gram_reverse),
  
-@@ -809,7 +822,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -866,7 +879,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          icon.setLayoutParams(LayoutHelper.createFrame(iconSize, iconSize, Gravity.LEFT | Gravity.CENTER_VERTICAL));
          textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, MainTabsV2Helper.LABEL_TEXT_SIZE);
          defaultTextPaint.setTextSize(dp(MainTabsV2Helper.LABEL_TEXT_SIZE));
@@ -101,7 +101,7 @@ index 0000000..0000000 100644
  
      private static int indexToPosition(int index) {
          return MainTabsHelper.indexToPosition(index);
-@@ -350,7 +352,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -358,7 +360,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabletLayout = false;
          searchTabContainer = null;
  
@@ -109,11 +109,11 @@ index 0000000..0000000 100644
          final boolean separateSearchTab = MainTabsHelper.isSearchTabSeparate();
          final int mainTabsMargin = MainTabsHelper.getMainTabsMargin();
          final int tabsViewWidth = MainTabsHelper.getTabsViewWidth();
-@@ -365,14 +366,12 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -373,14 +374,12 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          MainTabsHelper.applyIosTabsLayout(tabsView);
          com.xgram.helpers.theme.MainTabsV2Helper.applyTabsLayout(tabsView);
  
--        tabs = new GlassTabView[7];
+-        tabs = new GlassTabView[INDEX_PROFILE + 1];
 -        tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
 -        tabs[INDEX_CONTACTS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CONTACTS, R.string.MainTabsContacts);
 -        tabs[INDEX_SETTINGS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.SETTINGS, R.string.Settings);
@@ -130,10 +130,10 @@ index 0000000..0000000 100644
          final boolean[] searchLongPressHandled = {false};
          tabs[INDEX_SEARCH].setOnTouchListener((v, event) -> {
              if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-@@ -396,11 +395,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -404,11 +403,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsView.addTabToIgnoreClick(tabs[INDEX_CONTACTS]);
-         tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
          tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
+         tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
 -        for (GlassTabView tab : tabs) {
 -            if (MainTabsHelper.isMaterial()) tab.xg_setMaterialTabs();
 -            if (MainTabsHelper.isV2()) tab.xg_setV2();
@@ -142,7 +142,7 @@ index 0000000..0000000 100644
  
          final int[] xg_visualOrder = MainTabsHelper.visualOrder();
          for (int xg_oi = 0; xg_oi < xg_visualOrder.length; xg_oi++) {
-@@ -417,6 +411,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -425,6 +419,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                      return;
                  }
  
@@ -151,7 +151,7 @@ index 0000000..0000000 100644
                  if (tabIndex == INDEX_SEARCH) {
                      if (searchLongPressHandled[0]) {
                          searchLongPressHandled[0] = false;
-@@ -509,7 +505,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -517,7 +513,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsViewWrapper = new FrameLayout(context) {
              @Override
              public boolean onTouchEvent(android.view.MotionEvent event) {
@@ -160,7 +160,7 @@ index 0000000..0000000 100644
                  return super.onTouchEvent(event);
              }
          };
-@@ -521,7 +517,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -529,7 +525,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsBarContainer.setClipToPadding(false);
          tabsBarContainer.setPadding(dp(2), 0, dp(2), 0);
          M3MainTabsHelper.applyTabsBar(tabsBarContainer);
@@ -169,7 +169,7 @@ index 0000000..0000000 100644
          if (searchTabContainer != null) {
              LinearLayout.LayoutParams searchParams = new LinearLayout.LayoutParams(dp(52), dp(52));
              searchParams.setMarginStart(-dp(Math.max(0, mainTabsMargin - 4)));
-@@ -555,13 +551,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -563,13 +559,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
  
          com.xgram.helpers.feed.FeedHelper.updateUnreadCounter(currentAccount, tabs[xg_INDEX_FEED], animated);
@@ -184,7 +184,7 @@ index 0000000..0000000 100644
      }
  
      public boolean openContactsSelector(View anchor) {
-@@ -961,6 +951,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -983,6 +973,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              return dialogsActivity;
          } else if (index == xg_INDEX_FEED) {
              return prepareTabFragment(new com.xgram.ui.feed.FeedActivity(com.xgram.helpers.feed.FeedScope.Global.INSTANCE, true));
@@ -193,7 +193,7 @@ index 0000000..0000000 100644
          } else if (index == INDEX_PROFILE) {
              Bundle args = new Bundle();
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
-@@ -976,6 +968,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1003,6 +995,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          return dialogsActivity;
      }
  
@@ -209,7 +209,7 @@ index 0000000..0000000 100644
      /* */
  
      public GlassTabView[] tabs;
-@@ -1272,7 +1273,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1307,7 +1308,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          if (viewPager == null || fadeView == null || MainTabsHelper.isHidden()) {
              return;
          }
@@ -218,7 +218,7 @@ index 0000000..0000000 100644
              fadeView.setVisibility(View.GONE);
              return;
          }
-@@ -1337,7 +1338,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1372,7 +1373,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          final int containerPadding = tabsBarContainer.getPaddingLeft() + tabsBarContainer.getPaddingRight();
          final int outerInset = dp(Math.min(DialogsActivity.MAIN_TABS_MARGIN, 6));
          final int availableWidth = Math.max(0, wrapperWidth - containerPadding - searchWidth - searchStartMargin - searchEndMargin - outerInset * 2);

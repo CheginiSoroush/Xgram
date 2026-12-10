@@ -89,7 +89,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
-@@ -2086,7 +2086,6 @@ public class ItemOptions {
+@@ -2349,7 +2349,6 @@ public class ItemOptions {
  
      private View.OnTouchListener hoverReleaseListener;
      private View hoveredItem;
@@ -97,7 +97,7 @@ index 0000000..0000000 100644
  
      private void installHoverReleaseListener() {
          if (scrimView == null) return;
-@@ -2131,17 +2130,13 @@ public class ItemOptions {
+@@ -2394,17 +2393,13 @@ public class ItemOptions {
          View hit = findItemAt(layout, rawX, rawY);
          if (hit != hoveredItem) {
              if (hoveredItem != null) {
@@ -117,7 +117,7 @@ index 0000000..0000000 100644
      }
  
      private void releaseHover(int rawX, int rawY) {
-@@ -2149,14 +2144,14 @@ public class ItemOptions {
+@@ -2412,14 +2407,14 @@ public class ItemOptions {
          if (hoveredItem != null) {
              View target = hoveredItem;
              hoveredItem = null;
@@ -138,16 +138,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -367,7 +367,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
-         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
+@@ -410,7 +410,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabs[INDEX_NEWS].setOnLongClickListener(this::openNewsSettings);
          tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
          tabs[INDEX_CALLS].setOnLongClickListener(this::openCallsSelector);
 -        tabs[INDEX_PROFILE].setOnLongClickListener(this::openAccountSelector);
 +        com.xgram.helpers.LongPressDragMenuHelper.attach(tabs[INDEX_PROFILE], this::openAccountSelector);
  
          tabsView.addTabToIgnoreClick(tabs[INDEX_CHATS]);
-         tabsView.addTabToIgnoreClick(tabs[INDEX_CONTACTS]);
-@@ -662,7 +662,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView.addTabToIgnoreClick(tabs[INDEX_NEWS]);
+@@ -713,7 +713,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
      }
  
@@ -156,7 +156,7 @@ index 0000000..0000000 100644
          final ArrayList<Integer> accountNumbers = new ArrayList<>();
  
          accountNumbers.clear();
-@@ -732,11 +732,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -783,11 +783,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          final ShapeDrawable bg = Theme.createRoundRectDrawable(dp(28), getThemedColor(Theme.key_windowBackgroundWhite));
          bg.getPaint().setShadowLayer(dp(6), 0, dp(1), Theme.multAlpha(0xFF000000, 0.15f));
          o.setScrimViewBackground(bg);

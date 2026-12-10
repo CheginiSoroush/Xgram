@@ -16,20 +16,20 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -886,7 +886,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -720,7 +720,7 @@ public class MessagesController extends BaseController implements NotificationCe
  
      public void lockFiltersInternal() {
          boolean changed = false;
--        if (!getUserConfig().isPremium() && dialogFilters.size() - 1 > dialogFiltersLimitDefault) {
-+        if (!com.xgram.XgConfig.LOCAL_FOLDERS.getValue() && !com.xgram.helpers.dialogs.LocalFoldersHelper.hasLocalFolders() && !getUserConfig().isPremium() && dialogFilters.size() - 1 > dialogFiltersLimitDefault) {
-             int n = dialogFilters.size() - 1 - dialogFiltersLimitDefault;
+-        if (!getUserConfig().isPremium() && dialogFilters.size() - 1 > config.dialogFiltersLimitDefault.get()) {
++        if (!com.xgram.XgConfig.LOCAL_FOLDERS.getValue() && !com.xgram.helpers.dialogs.LocalFoldersHelper.hasLocalFolders() && !getUserConfig().isPremium() && dialogFilters.size() - 1 > config.dialogFiltersLimitDefault.get()) {
+             int n = dialogFilters.size() - 1 - config.dialogFiltersLimitDefault.get();
              ArrayList<DialogFilter> filtersSortedById = new ArrayList<>(dialogFilters);
              Collections.reverse(filtersSortedById);
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -3468,6 +3468,9 @@ public class MessagesStorage extends BaseController {
+@@ -4082,6 +4082,9 @@ public class MessagesStorage extends BaseController {
                  SparseArray<MessagesController.DialogFilter> filtersToDelete = new SparseArray<>();
                  for (int a = 0, N = dialogFilters.size(); a < N; a++) {
                      MessagesController.DialogFilter filter = dialogFilters.get(a);
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
                      filtersToDelete.put(filter.id, filter);
                  }
                  ArrayList<Integer> filtersOrder = new ArrayList<>();
-@@ -3812,6 +3815,9 @@ public class MessagesStorage extends BaseController {
+@@ -4426,6 +4429,9 @@ public class MessagesStorage extends BaseController {
          boolean orderChanged = false;
          for (int a = 0, N = dialogFilters.size(); a < N; a++) {
              MessagesController.DialogFilter filter = dialogFilters.get(a);
@@ -53,7 +53,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsVi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
-@@ -1887,6 +1887,9 @@ public class FilterTabsView extends FrameLayout {
+@@ -1907,6 +1907,9 @@ public class FilterTabsView extends FrameLayout {
              ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(UserConfig.selectedAccount).getDialogFilters();
              for (int a = 0, N = filters.size(); a < N; a++) {
                  MessagesController.DialogFilter filter = filters.get(a);
@@ -197,8 +197,8 @@ index 0000000..0000000 100644
          final int count = getMessagesController().getDialogFilters().size();
          if (
 +            !com.xgram.XgConfig.LOCAL_FOLDERS.getValue() && (
-             count - 1 >= getMessagesController().dialogFiltersLimitDefault && !getUserConfig().isPremium() ||
-             count >= getMessagesController().dialogFiltersLimitPremium
+             count - 1 >= getMessagesController().config.dialogFiltersLimitDefault.get() && !getUserConfig().isPremium() ||
+             count >= getMessagesController().config.dialogFiltersLimitPremium.get()
 +            )
          ) {
              showDialog(new LimitReachedBottomSheet(this, getContext(), LimitReachedBottomSheet.TYPE_FOLDERS, currentAccount, null));

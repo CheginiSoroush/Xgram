@@ -4,19 +4,23 @@ Date: Wed, 28 Oct 2026 17:33:08 +0400
 Subject: actions from other apps in message text selection menu
 
 ---
- TMessagesProj/src/main/AndroidManifest.xml                    | 4 ++++
- .../main/java/org/telegram/ui/ActionBar/FloatingToolbar.java  | 3 +++
- .../main/java/org/telegram/ui/Cells/TextSelectionHelper.java  | 3 +++
- 3 files changed, 10 insertions(+)
+ TMessagesProj/src/main/AndroidManifest.xml                | 8 ++++++++
+ .../java/org/telegram/ui/ActionBar/FloatingToolbar.java   | 3 +++
+ .../java/org/telegram/ui/Cells/TextSelectionHelper.java   | 3 +++
+ 3 files changed, 14 insertions(+)
 
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -97,6 +97,10 @@
-         <intent>
-             <action android:name="android.speech.RecognitionService"/>
+@@ -93,6 +93,14 @@
+             <action android:name="android.intent.action.VIEW"/>
+             <data android:scheme="ton"/>
          </intent>
++        <!-- [DICTATION] SpeechRecognizer needs to see the system recognition service on API 30+ -->
++        <intent>
++            <action android:name="android.speech.RecognitionService"/>
++        </intent>
 +        <intent>
 +            <action android:name="android.intent.action.PROCESS_TEXT"/>
 +            <data android:mimeType="text/plain"/>

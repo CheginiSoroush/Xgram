@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -273,6 +273,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -274,6 +274,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
      private boolean drawForwardIcon, drawGiftIcon;
      private boolean visibleOnScreen = true;
      private boolean updateLayout;
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
      private boolean wasDrawnOnline;
  
      public void setMoving(boolean moving) {
-@@ -1080,8 +1081,19 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -1093,8 +1094,19 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
          return height;
      }
  
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
          if (useSeparator || true) {
              height += 1;
          }
-@@ -2797,6 +2809,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -2815,6 +2827,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
          try {
              buttonCreated = false;
              if (!TextUtils.isEmpty(buttonString)) {
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
                  buttonString = Emoji.replaceEmoji(buttonString, currentMessagePaint.getFontMetricsInt(), false);
                  CharSequence buttonStringFinal = TextUtils.ellipsize(buttonString, currentMessagePaint, messageWidth - dp(26), TextUtils.TruncateAt.END);
                  buttonLayout = new StaticLayout(buttonStringFinal, currentMessagePaint, messageWidth - dp(20), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-@@ -2835,6 +2848,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -2853,6 +2866,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                      }
                  }
              }
@@ -55,7 +55,7 @@ index 0000000..0000000 100644
              if ((useForceThreeLines || SharedConfig.useThreeLinesLayout) && !hasTags() && currentDialogFolderId != 0 && currentDialogFolderDialogsCount > 1) {
                  messageStringFinal = messageNameString;
                  messageNameString = null;
-@@ -3042,6 +3056,22 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -3065,6 +3079,22 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  statusDrawableLeft = (int) (typingLeft + x2 + dp(3));
              }
          }
@@ -78,7 +78,7 @@ index 0000000..0000000 100644
          updateThumbsPosition();
      }
  
-@@ -3803,6 +3833,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -3826,6 +3856,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
          if (isForumCell() != oldIsForumCell) {
              requestLayout = true;
          }
@@ -89,7 +89,7 @@ index 0000000..0000000 100644
          if (rebuildLayout) {
              if (attachedToWindow) {
                  buildLayout();
-@@ -4178,7 +4212,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4201,7 +4235,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  Theme.dialogs_lockDrawable.draw(canvas);
              }
  
@@ -98,7 +98,7 @@ index 0000000..0000000 100644
              if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                  nameTop -= dp(isForumCell() ? 8 : 9);
              }
-@@ -4492,7 +4526,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4517,7 +4551,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
              }
  
              if (drawBotVerified) {
@@ -107,16 +107,16 @@ index 0000000..0000000 100644
                  if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                      y -= dp(9);
                  }
-@@ -4526,7 +4560,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4551,7 +4585,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  }
-                 int muteAnchor = drawPremium ? nameMutedIconLeft : nameMuteLeft;
+                 int muteAnchor = drawPremium || drawScam == DRAW_SCAM_SPAM ? nameMutedIconLeft : nameMuteLeft;
                  float muteX = muteAnchor - dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 0 : 1);
 -                float muteY = dp(SharedConfig.useThreeLinesLayout ? 13.5f : 17.5f);
 +                float muteY = dp(SharedConfig.useThreeLinesLayout ? 13.5f : 17.5f) + xg_iosDp();
                  if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                      muteY -= dp(isForumCell() ? 8 : 9);
                  }
-@@ -4565,7 +4599,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4590,7 +4624,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
  
              }
              if (drawVerified) {
@@ -125,7 +125,7 @@ index 0000000..0000000 100644
                  if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                      y -= dp(9);
                  }
-@@ -4574,7 +4608,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4599,7 +4633,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  Theme.dialogs_verifiedDrawable.draw(canvas);
                  Theme.dialogs_verifiedCheckDrawable.draw(canvas);
              } else if (drawPremium) {
@@ -134,7 +134,7 @@ index 0000000..0000000 100644
                  if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                      y -= dp(9);
                  }
-@@ -4595,11 +4629,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4620,11 +4654,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                      emojiStatus.setColor(Theme.getColor(Theme.key_chats_verifiedBackground, resourcesProvider));
                  } else {
                      Drawable premiumDrawable = PremiumGradient.getInstance().premiumStarDrawableMini;

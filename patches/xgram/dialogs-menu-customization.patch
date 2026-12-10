@@ -4,14 +4,14 @@ Date: Sun, 13 Sep 2026 09:51:24 +0300
 Subject: Customize the dialogs menu entries
 
 ---
- .../java/org/telegram/ui/DialogsActivity.java | 97 ++++++++++---------
- 1 file changed, 51 insertions(+), 46 deletions(-)
+ .../java/org/telegram/ui/DialogsActivity.java | 101 +++++++++---------
+ 1 file changed, 51 insertions(+), 50 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13897,42 +13897,44 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13938,42 +13938,44 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          } else {
              isCurrentThemeDark = Theme.isCurrentThemeDark();
          }
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
          io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> {
              presentFragment(new ContactsActivity(null));
          });
-@@ -13941,23 +13943,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13982,23 +13984,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          });
          io.addGap();
          final boolean xg_needNewMessage = !DialogsFabHelper.hasNewMessage();
@@ -126,17 +126,21 @@ index 0000000..0000000 100644
                  presentFragment(new WalletActivity());
              });
          } else {
-@@ -13986,7 +13990,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14027,11 +14031,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
          }
+-<<<<<<< current
+-        if (getMessagesController().callsTabShown()) {
+-=======
 -        if (!MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.SETTINGS.getIndex())) {
+->>>>>>> patched
 +        if (!MainTabsHelper.isEnabled(com.xgram.helpers.menu.MainTabsMenuConfig.Item.SETTINGS.getIndex())
 +                && com.xgram.helpers.menu.DialogsMenuHelper.isEnabled(com.xgram.helpers.menu.DialogsMenuConfig.Item.SETTINGS)) {
              io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
                  presentFragment(new SettingsActivity());
              });
-@@ -14007,7 +14012,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14052,7 +14053,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
                      || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
  

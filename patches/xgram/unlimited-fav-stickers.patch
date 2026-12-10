@@ -24,8 +24,8 @@ index 0000000..0000000 100644
          if (!found) {
              recentGifs.add(0, document);
          }
--        if ((recentGifs.size() > getMessagesController().savedGifsLimitDefault && !UserConfig.getInstance(currentAccount).isPremium()) || recentGifs.size() > getMessagesController().savedGifsLimitPremium) {
-+        if (!com.xgram.XgConfig.UNLIMITED_FAVORITE_STICKERS.getValue() && ((recentGifs.size() > getMessagesController().savedGifsLimitDefault && !UserConfig.getInstance(currentAccount).isPremium()) || recentGifs.size() > getMessagesController().savedGifsLimitPremium)) {
+-        if ((recentGifs.size() > getMessagesController().config.savedGifsLimitDefault.get() && !UserConfig.getInstance(currentAccount).isPremium()) || recentGifs.size() > getMessagesController().config.savedGifsLimitPremium.get()) {
++        if (!com.xgram.XgConfig.UNLIMITED_FAVORITE_STICKERS.getValue() && ((recentGifs.size() > getMessagesController().config.savedGifsLimitDefault.get() && !UserConfig.getInstance(currentAccount).isPremium()) || recentGifs.size() > getMessagesController().config.savedGifsLimitPremium.get())) {
              TLRPC.Document old = recentGifs.remove(recentGifs.size() - 1);
              getMessagesStorage().getStorageQueue().postRunnable(() -> {
                  try {

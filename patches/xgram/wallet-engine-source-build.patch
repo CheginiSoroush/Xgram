@@ -4,17 +4,17 @@ Date: Tue, 3 Nov 2026 18:33:11 +0400
 Subject: build patched wallet-engine from source
 
 ---
- TMessagesProj/build.gradle                    | 24 +++++++++++++++++++
- TMessagesProj/jni/CMakeLists.txt              |  4 ++--
- .../jni/prebuild/build_wallet_engine.sh       | 20 ++++++++++++----
- TMessagesProj/jni/prebuild/common.sh          | 16 +++++++++----
- 4 files changed, 53 insertions(+), 11 deletions(-)
+ TMessagesProj/build.gradle                    | 24 +++++++++
+ TMessagesProj/jni/CMakeLists.txt              |  1 -
+ .../jni/prebuild/build_wallet_engine.sh       | 51 +++++++++++++++++++
+ TMessagesProj/jni/prebuild/common.sh          | 16 ++++--
+ 4 files changed, 87 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
-@@ -193,6 +193,29 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
+@@ -208,6 +208,29 @@ def preprocessXgSources = tasks.register('preprocessXgSources') {
      }
  }
  
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
  android {
      compileSdk 36
      buildToolsVersion '36.0.0'
-@@ -260,6 +283,7 @@ android {
+@@ -281,6 +304,7 @@ android {
              cmake {
                  version '3.22.1'
                  arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
@@ -56,24 +56,19 @@ diff --git a/TMessagesProj/jni/CMakeLists.txt b/TMessagesProj/jni/CMakeLists.txt
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/CMakeLists.txt
 +++ b/TMessagesProj/jni/CMakeLists.txt
-@@ -154,10 +154,10 @@ set_target_properties(tlottie PROPERTIES
-         IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}/prebuild/lib/${ANDROID_ABI}/libtlottie.a)
+@@ -160,7 +160,6 @@ target_link_libraries(tgnet
  
- # Wallet Engine: matching Rust archive and generated UniFFI C++20 wrapper.
--set(WALLET_ENGINE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/prebuild/include/wallet-engine)
-+set(WALLET_ENGINE_INCLUDE_DIR ${XG_WALLET_ENGINE_DIR}/include/wallet-engine)
- add_library(wallet_engine STATIC IMPORTED)
- set_target_properties(wallet_engine PROPERTIES
--        IMPORTED_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/prebuild/lib/${ANDROID_ABI}/libwallet_engine.a)
-+        IMPORTED_LOCATION ${XG_WALLET_ENGINE_DIR}/lib/${ANDROID_ABI}/libwallet_engine.a)
- 
+ # Wallet Engine: the generated UniFFI C++20 wrapper over its scaffolding in tgrust.
+ set(WALLET_ENGINE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/prebuild/include/wallet-engine)
+-
  add_library(wallet_engine_cpp STATIC
          ${WALLET_ENGINE_INCLUDE_DIR}/wallet_engine.cpp
+         ${WALLET_ENGINE_INCLUDE_DIR}/gram_wallet.cpp)
 diff --git a/TMessagesProj/jni/prebuild/build_wallet_engine.sh b/TMessagesProj/jni/prebuild/build_wallet_engine.sh
 index 0000000..0000000 100755
 --- a/TMessagesProj/jni/prebuild/build_wallet_engine.sh
 +++ b/TMessagesProj/jni/prebuild/build_wallet_engine.sh
-@@ -80,6 +80,7 @@ export CARGO_ENCODED_RUSTFLAGS
+@@ -52,6 +52,7 @@ export CARGO_ENCODED_RUSTFLAGS
  case "$host_os" in
      Darwin) host_library=libgram_wallet.dylib ;;
      Linux) host_library=libgram_wallet.so ;;
@@ -81,12 +76,18 @@ index 0000000..0000000 100755
  esac
  echo "Generating Wallet Engine C++ bindings with $(rustc --version)"
  cargo rustc --manifest-path "$ADAPTER_DIR/Cargo.toml" \
-@@ -102,8 +103,17 @@ for abi in $ABIS; do
-         armeabi-v7a) clang_prefix=armv7a-linux-androideabi ;;
-         *) clang_prefix="$target" ;;
-     esac
--    linker="$NDK_TOOLCHAIN/bin/${clang_prefix}${API}-clang"
--    if [[ ! -x "$linker" ]]; then
+@@ -67,4 +68,54 @@ for generated in wallet_engine.hpp wallet_engine.cpp wallet_engine_scaffolding.h
+     chmod 0644 "$INCLUDE_DIR/wallet-engine/$generated"
+ done
+ 
++=======
++for abi in $ABIS; do
++    target="$(rust_target_for_abi "$abi")"
++    # NDK names its ARMv7 compiler armv7a, while Rust uses armv7.
++    case "$abi" in
++        armeabi-v7a) clang_prefix=armv7a-linux-androideabi ;;
++        *) clang_prefix="$target" ;;
++    esac
 +    clang="$NDK_TOOLCHAIN/bin/${clang_prefix}${API}-clang"
 +    cxx="$NDK_TOOLCHAIN/bin/${clang_prefix}${API}-clang++"
 +    linker="$clang"
@@ -98,22 +99,38 @@ index 0000000..0000000 100755
 +        ar="$ar.exe"
 +    fi
 +    if [[ ! -f "$linker" ]]; then
-         echo "ERROR: Android compiler not found: $linker" >&2
-         exit 1
-     fi
-@@ -112,9 +122,9 @@ for abi in $ABIS; do
- 
-     echo "Building Wallet Engine: $abi (API $API)"
-     env "CARGO_TARGET_${target_key}_LINKER=$linker" \
--        "CC_${cc_key}=$linker" \
--        "CXX_${cc_key}=${linker}++" \
--        "AR_${cc_key}=$NDK_TOOLCHAIN/bin/llvm-ar" \
++        echo "ERROR: Android compiler not found: $linker" >&2
++        exit 1
++    fi
++    target_key="$(echo "$target" | tr '[:lower:]-' '[:upper:]_')"
++    cc_key="${target//-/_}"
++
++    echo "Building Wallet Engine: $abi (API $API)"
++    env "CARGO_TARGET_${target_key}_LINKER=$linker" \
 +        "CC_${cc_key}=$clang" \
 +        "CXX_${cc_key}=$cxx" \
 +        "AR_${cc_key}=$ar" \
-         cargo rustc --manifest-path "$ADAPTER_DIR/Cargo.toml" \
-         --target-dir "$BUILD_DIR/android" --locked --release --lib \
-         --target "$target" --crate-type staticlib
++        cargo rustc --manifest-path "$ADAPTER_DIR/Cargo.toml" \
++        --target-dir "$BUILD_DIR/android" --locked --release --lib \
++        --target "$target" --crate-type staticlib
++
++    destination="$(abi_output_dir "$abi")/libwallet_engine.a"
++    copy_archive "$BUILD_DIR/android/$target/release/libgram_wallet.a" "$destination"
++    # tlottie's no_std runtime defines its own rust_eh_personality. Namespace
++    # this archive's definition AND references (including the DWARF anchor)
++    # so both Rust libraries can be linked into the same JNI shared library.
++    require_llvm_objcopy
++    "$LLVM_OBJCOPY_BIN" \
++        --redefine-sym rust_eh_personality=wallet_engine_rust_eh_personality \
++        --redefine-sym DW.ref.rust_eh_personality=DW.ref.wallet_engine_rust_eh_personality \
++        "$destination"
++    finalize_archive "$destination"
++    echo "Wrote $destination"
++done
++
++echo "Wallet Engine archives: $LIB_DIR/<abi>/libwallet_engine.a"
++>>>>>>> patched
+ echo "Wallet Engine C++ bindings: $INCLUDE_DIR/wallet-engine"
 diff --git a/TMessagesProj/jni/prebuild/common.sh b/TMessagesProj/jni/prebuild/common.sh
 index 0000000..0000000 100755
 --- a/TMessagesProj/jni/prebuild/common.sh

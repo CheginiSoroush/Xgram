@@ -4,15 +4,15 @@ Date: Sat, 12 Sep 2026 13:37:57 +0300
 Subject: Parallelize secondary-account init on cold start
 
 ---
- .../telegram/messenger/ApplicationLoader.java | 39 +++++++++++++------
+ .../telegram/messenger/ApplicationLoader.java | 41 +++++++++++++------
  .../telegram/tgnet/ConnectionsManager.java    |  8 +++-
- 2 files changed, 34 insertions(+), 13 deletions(-)
+ 2 files changed, 35 insertions(+), 14 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -253,18 +253,18 @@ public class ApplicationLoader extends Application {
+@@ -254,19 +254,18 @@ public class ApplicationLoader extends Application {
  
          SharedConfig.loadConfig();
          SharedPrefsHelper.init(applicationContext);
@@ -28,6 +28,7 @@ index 0000000..0000000 100644
 -            if (user != null) {
 -                MessagesController.getInstance(a).putUser(user, true);
 -                SendMessagesHelper.getInstance(a).checkUnsentMessages();
+-                FeedReports.resume(a);
 +        initAccount(0); //TODO improve account
 +        Thread[] accountInitThreads = new Thread[UserConfig.MAX_ACCOUNT_COUNT - 1];
 +        for (int a = 1; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -43,7 +44,7 @@ index 0000000..0000000 100644
              }
          }
  
-@@ -292,6 +292,21 @@ public class ApplicationLoader extends Application {
+@@ -296,6 +295,22 @@ public class ApplicationLoader extends Application {
          }
      }
  
@@ -60,6 +61,7 @@ index 0000000..0000000 100644
 +            MessagesController.getInstance(a).putUser(user, true);
 +            SendMessagesHelper.getInstance(a).checkUnsentMessages();
 +        }
++        FeedReports.resume(a);
 +    }
 +
      public ApplicationLoader() {
@@ -69,7 +71,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -217,10 +217,16 @@ public class ConnectionsManager extends BaseController {
+@@ -218,10 +218,16 @@ public class ConnectionsManager extends BaseController {
      private static int lastClassGuid = 1;
      
      private static final ConnectionsManager[] Instance = new ConnectionsManager[UserConfig.MAX_ACCOUNT_COUNT];

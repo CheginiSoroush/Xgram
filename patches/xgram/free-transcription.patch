@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -11214,6 +11214,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -11265,6 +11265,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              (
                  UserConfig.getInstance(currentAccount).isPremium()
                  ||
@@ -86,7 +86,7 @@ index 0000000..0000000 100644
  //        if (disabled) {
  //            color = ColorUtils.blendARGB(color, grayColor, isOut ? .6f : .8f);
  //            color = ColorUtils.setAlphaComponent(color, (int) (Color.alpha(color) * .6f));
-@@ -660,6 +671,9 @@ public class TranscribeButton {
+@@ -665,6 +676,9 @@ public class TranscribeButton {
      }
  
      public static boolean isTranscribing(MessageObject messageObject) {
@@ -96,7 +96,7 @@ index 0000000..0000000 100644
          return (
              (transcribeOperationsByDialogPosition != null && (transcribeOperationsByDialogPosition.containsValue(messageObject) || transcribeOperationsByDialogPosition.containsKey((Integer) reqInfoHash(messageObject)))) ||
              (transcribeOperationsById != null && messageObject != null && messageObject.messageOwner != null && transcribeOperationsById.containsKey(messageObject.messageOwner.voiceTranscriptionId))
-@@ -683,7 +697,7 @@ public class TranscribeButton {
+@@ -688,7 +702,7 @@ public class TranscribeButton {
                  AndroidUtilities.runOnUIThread(() -> {
                      NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.voiceTranscriptionUpdate, messageObject, null, null, (Boolean) true, (Boolean) true);
                  });
@@ -105,9 +105,9 @@ index 0000000..0000000 100644
                  // [DICTATION] the model isn't here and won't download by itself (auto-download off for this network):
                  // nothing would transcribe — the speech settings instead, where it's downloaded by hand
                  final org.telegram.ui.Dictation.DictationAsr.Route route = org.telegram.ui.Dictation.DictationAsr.route(
-@@ -694,6 +708,10 @@ public class TranscribeButton {
-                     transcribeLocally(messageObject);
-                 }
+@@ -701,6 +715,10 @@ public class TranscribeButton {
+             } else if (isSecret(messageObject)) {
+                 localFailed(messageObject); // nothing to ask the server about: it has no such message
              } else {
 +                if (com.xgram.helpers.chat.TranscribeHelper.shouldUseCustomTranscribe(account)) {
 +                    com.xgram.helpers.chat.TranscribeHelper.transcribe(account, messageObject, delegate);
@@ -116,7 +116,7 @@ index 0000000..0000000 100644
                  if (BuildVars.LOGS_ENABLED) {
                      FileLog.d("sending Transcription request, msg_id=" + messageId + " dialog_id=" + dialogId);
                  }
-@@ -1054,6 +1072,9 @@ public class TranscribeButton {
+@@ -1211,6 +1229,9 @@ public class TranscribeButton {
      }
  
      public static boolean showTranscribeLock(MessageObject messageObject) {

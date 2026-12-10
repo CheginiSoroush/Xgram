@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -868,6 +868,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -881,6 +881,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
      }
  
      private boolean isOnline() {
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.java
-@@ -411,7 +411,7 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
+@@ -432,7 +432,7 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
                      canvas.restore();
                  }
  

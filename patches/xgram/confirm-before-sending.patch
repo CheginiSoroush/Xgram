@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -4272,14 +4272,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4511,14 +4511,12 @@ public class ChatActivityEnterView extends FrameLayout implements
                          if (!hasRecordVideo || calledRecordRunnable) {
                              startedDraggingX = -1;
                              if (hasRecordVideo && isInVideoMode()) {
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
                                      return true;
                                  }
                                  delegate.needStartRecordVideo(1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
-@@ -4288,7 +4286,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4527,7 +4525,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                  if (recordingAudioVideo && isInScheduleMode()) {
                                      AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> MediaController.getInstance().stopRecording(1, notify, scheduleDate, false, 0), () -> MediaController.getInstance().stopRecording(0, false, 0, false, 0), resourcesProvider);
                                  }
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
                                      if (isInVideoMode()) {
                                          if (slideText != null) {
                                              slideText.setEnabled(false);
-@@ -4304,9 +4302,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4543,9 +4541,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                              slideText.setEnabled(false);
                                          }
                                      }
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
                                      return true;
                                  }
                                  MediaController.getInstance().stopRecording(isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
-@@ -4421,14 +4417,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4658,14 +4654,12 @@ public class ChatActivityEnterView extends FrameLayout implements
                          } else if (!hasRecordVideo || calledRecordRunnable) {
                              startedDraggingX = -1;
                              if (hasRecordVideo && isInVideoMode()) {
@@ -66,8 +66,8 @@ index 0000000..0000000 100644
 +                                    com.xgram.helpers.chat.ConfirmSendHelper.confirmRecorded(getContext(), resourcesProvider, currentAccount, dialog_id, payStars -> sendMessageInternal(true, 0, 0, payStars, false));
                                      return true;
                                  }
-                                 CameraController.getInstance().cancelOnInitRunnable(onFinishInitCameraRunnable);
-@@ -4441,7 +4435,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+                                 delegate.needStartRecordVideo(1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
+@@ -4677,7 +4671,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                              } else if (!sendVoiceEnabled) {
                                  delegate.needShowMediaBanHint();
                              } else {
@@ -76,7 +76,7 @@ index 0000000..0000000 100644
                                      if (sendButtonVisible) {
                                          calledRecordRunnable = true;
                                      }
-@@ -4450,9 +4444,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4686,9 +4680,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                      if (slideText != null) {
                                          slideText.setEnabled(false);
                                      }
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
                                      return true;
                                  }
                                  if (recordingAudioVideo && isInScheduleMode()) {
-@@ -16357,7 +16349,10 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17286,7 +17278,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                              }
                          };
                          if (!showConfirmAlert(runnable)) {
@@ -99,7 +99,7 @@ index 0000000..0000000 100644
                          }
                      });
                  }
-@@ -16631,7 +16626,10 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17560,7 +17555,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                      MediaDataController.getInstance(currentAccount).addRecentSticker(MediaDataController.TYPE_IMAGE, parent, sticker, (int) (System.currentTimeMillis() / 1000), false);
                  };
                  if (!showConfirmAlert(runnable)) {

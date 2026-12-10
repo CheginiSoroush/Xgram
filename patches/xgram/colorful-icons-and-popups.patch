@@ -135,7 +135,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
-@@ -219,7 +219,7 @@ public class ItemOptions {
+@@ -297,7 +297,7 @@ public class ItemOptions {
          this.resourcesProvider = fragment.getResourceProvider();
          this.context = fragment.getContext();
          this.scrimView = scrimView;
@@ -144,8 +144,8 @@ index 0000000..0000000 100644
          this.swipeback = swipeback;
          this.useScrollView = useScrollView;
          this.shownFromBottom = shownFromBottom;
-@@ -240,7 +240,7 @@ public class ItemOptions {
-         this.resourcesProvider = resourcesProvider;
+@@ -321,7 +321,7 @@ public class ItemOptions {
+         this.resourcesProvider = Theme.getWindowsProvider(resourcesProvider);
          this.context = container.getContext();
          this.scrimView = scrimView;
 -        this.dimAlpha = AndroidUtilities.computePerceivedBrightness(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)) > .705 ? 0x66 : 0x33;
@@ -157,7 +157,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -792,7 +792,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -791,7 +791,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          }
  
          if (!com.xgram.helpers.security.ParanoiaHelper.shouldHideSettings()) {

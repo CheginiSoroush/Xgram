@@ -178,7 +178,6 @@ bugfix/photo-crop-not-applied-on-send.patch
 bugfix/media-cancel-race.patch
 debloat/keep-bot-drafts-at-bottom.patch
 bugfix/channel-history-stuck-forward.patch
-bugfix/instant-camera-cancel-race.patch
 bugfix/zoom-reset-on-edit.patch
 bugfix/pip-empty-snapshot.patch
 bugfix/search-list-background-blur.patch
@@ -555,7 +554,6 @@ xgram/translate-on-send.patch
 xgram/photoviewer-stickermaker-npe.patch
 xgram/wallet-delete-npe.patch
 xgram/tab-counter-default.patch
-bugfix/round-recorder-ae-lock-toggle.patch
 xgram/plugin-dev-provider.patch
 xgram/animated-cache-retry-loop.patch
 xgram/rtl-gradient-ellipsize.patch
@@ -615,7 +613,6 @@ feature/dont-autoplay-widgets.patch
 feature/compact-mode-per-chat-type.patch
 feature/folder-tabs-bottom.patch
 feature/bottom-tabs-hide-on-scroll.patch
-bugfix/bitmaps-cache-recycled-shared-bitmaps.patch
 bugfix/profile-media-undock-rows-hidden.patch
 bugfix/widget-resize-at-chat-bottom.patch
 xgram/hide-gift-elements.patch

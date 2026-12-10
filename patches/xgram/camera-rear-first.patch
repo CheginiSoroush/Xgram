@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraVie
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraView.java
-@@ -405,7 +405,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
+@@ -403,7 +403,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
  
          CameraController.getInstance().addOnErrorListener(this);
  

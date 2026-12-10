@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -4374,6 +4374,9 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+@@ -4315,6 +4315,9 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
      }
  
      private void showCaptionLimitBulletin(BaseFragment parentFragment) {
@@ -22,15 +22,15 @@ index 0000000..0000000 100644
          if (!(parentFragment instanceof ChatActivity) || !ChatObject.isChannelAndNotMegaGroup(((ChatActivity) parentFragment).getCurrentChat())) {
              return;
          }
-@@ -6799,7 +6802,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
-                         needPremium = !MessagesController.getInstance(currentAccount).storyEntitiesAllowed();
-                     }
+@@ -8557,7 +8560,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                     naturalWidths.put(position, (int) attachButton.glassTabView.measureAttachTabWidth());
+                     attachButton.glassTabView.setAdditionalWidth(getAdditionalWidth(position));
                      attachButton.glassTabView.setCounter(err ? "!" : null, err, false);
 -                    attachButton.glassTabView.setPremiumBadge(needPremium && !UserConfig.getInstance(currentAccount).isPremium());
 +                    attachButton.glassTabView.setPremiumBadge(needPremium && !UserConfig.getInstance(currentAccount).isPremium() && !com.xgram.XgConfig.HIDE_ATTACH_PREMIUM_BADGES.getValue());
+                     // a recycled button (a rebind of all, e.g. after a permission prompt) takes this tab's selection
+                     attachButton.updateCheckedState(false);
                      break;
-                 case VIEW_TYPE_BOT_BUTTON:
-                     AttachBotButton child = (AttachBotButton) holder.itemView;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java

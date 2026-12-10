@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  import android.util.Log;
  import android.view.View;
  
-@@ -214,8 +215,19 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
+@@ -218,8 +219,19 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
  
      @UiThread
      public void invalidateInternal() {

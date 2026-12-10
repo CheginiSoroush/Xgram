@@ -20,7 +20,7 @@ index 0000000..0000000 100644
  import org.telegram.ui.community.CommunityUtils;
  import org.telegram.ui.web.BotWebViewContainer;
  import org.telegram.utils.code.highlight.CodeHighlighting;
-@@ -6718,6 +6719,15 @@ public class MessageObject {
+@@ -6722,6 +6723,15 @@ public class MessageObject {
                      return out;
                  }
              }
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -1681,7 +1681,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -1697,7 +1697,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                      } else {
                          CharSequence mess;
                          if (draftMessage != null && draftMessage.rich_message != null) {
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
                          } else if (draftVoice) {
                              mess = getString(R.string.AttachAudio);
                          } else if (draftMessage != null) {
-@@ -6093,7 +6093,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -6119,7 +6119,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  final TL_iv.PageBlock block = message.messageOwner.rich_message.blocks.get(0);
                  accentColor = MessageObject.isBlueBlock(block);
              }

@@ -57,5 +57,5 @@ index 0000000..0000000 100644
 +            xg_startedAnimations = Math.max(0, xg_startedAnimations - 1);
 +        }
          xg_untrackAnimation(animation);
-     }
- 
+         if (activeAnimationsCounter == 0) {
+             // forgotten by resetActiveAnimations()

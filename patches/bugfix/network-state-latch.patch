@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoade
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -234,6 +234,25 @@ public class ApplicationLoader extends Application {
+@@ -235,6 +235,25 @@ public class ApplicationLoader extends Application {
              };
              IntentFilter filter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
              ApplicationLoader.applicationContext.registerReceiver(networkStateReceiver, filter);

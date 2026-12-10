@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  import androidx.media3.exoplayer.DefaultLoadControl;
  import androidx.media3.exoplayer.DefaultRenderersFactory;
  import androidx.media3.exoplayer.ExoPlayer;
-@@ -621,22 +622,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
      public int getCurrentQualityIndex() {
          if (selectedQualityIndex == QUALITY_AUTO) {
              try {
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
                      }
                  }
  
-@@ -2046,6 +2043,13 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -2069,6 +2066,13 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
          isStory = true;
      }
  

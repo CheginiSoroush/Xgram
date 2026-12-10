@@ -21,7 +21,7 @@ index 0000000..0000000 100644
  
      public SendAnimationData sendAnimationData;
  
-@@ -3942,7 +3943,7 @@ public class MessageObject {
+@@ -3945,7 +3946,7 @@ public class MessageObject {
              if (type == TYPE_ARTICLE) {
                  generateLayout(null);
              } else {
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
                  generateCaption();
              }
              return replyUpdated || true;
-@@ -4001,7 +4002,8 @@ public class MessageObject {
+@@ -4004,7 +4005,8 @@ public class MessageObject {
      public void applyNewText() {
          translated = false;
          summarized = false;
@@ -40,7 +40,7 @@ index 0000000..0000000 100644
      }
  
      public void applyNewText(CharSequence text) {
-@@ -4870,6 +4872,7 @@ public class MessageObject {
+@@ -4873,6 +4875,7 @@ public class MessageObject {
      }
  
      private void updateMessageText(AbstractMap<Long, TLRPC.User> users, AbstractMap<Long, TLRPC.Chat> chats, LongSparseArray<TLRPC.User> sUsers, LongSparseArray<TLRPC.Chat> sChats) {
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
          TLRPC.User fromUser = null;
          TLRPC.Chat fromChat = null;
          if (messageOwner.from_id instanceof TLRPC.TL_peerUser) {
-@@ -6409,6 +6412,9 @@ public class MessageObject {
+@@ -6412,6 +6415,9 @@ public class MessageObject {
                  } else {
                      messageText = messageOwner.message;
                  }
@@ -58,7 +58,7 @@ index 0000000..0000000 100644
              }
          }
  
-@@ -7961,6 +7967,11 @@ public class MessageObject {
+@@ -7965,6 +7971,11 @@ public class MessageObject {
          captionLinksHidden = hideLinks;
          String text = messageOwner.message;
          ArrayList<TLRPC.MessageEntity> entities = messageOwner.entities;
@@ -70,7 +70,7 @@ index 0000000..0000000 100644
          boolean forceManualEntities = false;
          if (type == TYPE_STORY) {
              if (messageOwner.media != null && messageOwner.media.storyItem != null) {
-@@ -8344,6 +8355,9 @@ public class MessageObject {
+@@ -8348,6 +8359,9 @@ public class MessageObject {
                  return xg_tt != null ? xg_tt.entities : null;
              }
          }
@@ -97,7 +97,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -6271,7 +6271,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -6297,7 +6297,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                  }
              }
          } else if (message.messageOwner.message != null) {

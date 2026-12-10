@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TM
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-@@ -2965,7 +2965,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+@@ -2967,7 +2967,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                  needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ChooseCountry", R.string.ChooseCountry));
                  needHideProgress(false);
                  return;

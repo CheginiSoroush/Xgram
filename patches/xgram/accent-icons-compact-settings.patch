@@ -41,7 +41,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -1379,6 +1379,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1377,6 +1377,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              iconBackground.setColor(iconColorTop, iconColorBottom);
              iconView.setImageResource(icon);
              titleView.setText(title);
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
              subtitleView.setVisibility((twoLines = !TextUtils.isEmpty(subtitle)) ? View.VISIBLE : View.GONE);
              subtitleView.setText(subtitle);
              setValue(value);
-@@ -1418,6 +1419,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1416,6 +1417,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              }
  
              public void setColor(int topColor, int bottomColor) {

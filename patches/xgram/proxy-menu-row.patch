@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14269,7 +14269,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14310,7 +14310,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              final String proxyAddress = preferences.getString("proxy_ip", "");
              final boolean proxyEnabled = preferences.getBoolean("proxy_enabled", false);
              final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)

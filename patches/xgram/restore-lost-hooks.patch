@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -19834,6 +19834,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -17729,6 +17729,7 @@ public class MessagesController extends BaseController implements NotificationCe
                      dialogId = -update.peer.chat_id;
                  } else {
                      markAsReadMessagesOutbox.put(update.peer.user_id, update.max_id);
@@ -25,7 +25,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -24973,7 +24973,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -25432,7 +25432,7 @@ public class ChatActivity extends BaseFragment implements
                          }
                      }
                  }
@@ -34,7 +34,7 @@ index 0000000..0000000 100644
                      existMessageObject.setType();
                      if (chatAdapter != null) {
                          chatAdapter.updateRowWithMessageObject(existMessageObject, false, false);
-@@ -30272,7 +30272,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -30859,7 +30859,7 @@ public class ChatActivity extends BaseFragment implements
          String callLink = callLink(pinnedMessageObject);
          pinnedMessageButtonShown = botButton != null || !TextUtils.isEmpty(callLink);
          SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
@@ -47,7 +47,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -6056,6 +6056,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6049,6 +6049,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      }
  
      private boolean isCacheHintVisible() {
@@ -57,7 +57,7 @@ index 0000000..0000000 100644
          if (cacheSize == null || deviceSize == null) {
              return false;
          }
-@@ -6599,6 +6602,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6592,6 +6595,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          final boolean isVisible = !isInPreviewMode()
              && folderId == 0 && communityId == 0 && initialDialogsType == DIALOGS_TYPE_DEFAULT
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
              && getGiftAuctionsController().hasActiveAuctions()
              && (rightSlidingDialogContainer == null || !rightSlidingDialogContainer.hasFragment())
              && (!animatorSearchVisible.getValue() || NonIslandHelper.globalSearch());
-@@ -7064,15 +7068,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7057,15 +7061,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          return index >= 0 && index < filters.size() ? filters.get(index) : null;
      }
  
@@ -85,7 +85,7 @@ index 0000000..0000000 100644
          xg_applyDialogsTitle();
          if (dialogStoriesCell != null) {
              dialogStoriesCell.updateItems(true, false);
-@@ -7206,7 +7210,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7199,7 +7203,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      if (viewPages[a].selectedType >= filters.size()) {
                          viewPages[a].selectedType = filters.size() - 1;
                      }
@@ -94,7 +94,7 @@ index 0000000..0000000 100644
                      if (snapped != viewPages[a].selectedType) {
                          viewPages[a].selectedType = snapped;
                          if (a == 0) updateCurrentTab = true;
-@@ -7415,7 +7419,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7449,7 +7453,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      }));
                                  }
                              });
@@ -103,7 +103,7 @@ index 0000000..0000000 100644
                              AlertDialog.Builder builder = AlertsCreator.createContactsPermissionDialog(activity, param -> {
                                  askAboutContacts = param != 0;
                                  MessagesController.getGlobalNotificationsSettings().edit().putBoolean("askAboutContacts", askAboutContacts).apply();
-@@ -7437,7 +7441,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7471,7 +7475,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              if (getParentActivity() == null) {
                  return;
              }
@@ -112,7 +112,7 @@ index 0000000..0000000 100644
                  showDialog(new AlertDialog.Builder(getParentActivity())
                      .setTopAnimation(R.raw.permission_request_apk, AlertsCreator.PERMISSIONS_REQUEST_TOP_ICON_SIZE, false, getThemedColor(Theme.key_dialogTopBackground))
                      .setTopBackgroundColorKey(Theme.key_dialogTopBackground, getResourceProvider())
-@@ -7461,11 +7465,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7495,11 +7499,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      .setNegativeButton(getString(R.string.ContactsPermissionAlertNotNow), (dialog, which) -> MessagesController.getGlobalNotificationsSettings().edit().putBoolean("askedAboutMiuiLockscreen", true).commit())
                      .create());
              }
@@ -126,7 +126,7 @@ index 0000000..0000000 100644
                  showDialog(new AlertDialog.Builder(getParentActivity())
                      .setTopAnimation(R.raw.permission_request_apk, AlertsCreator.PERMISSIONS_REQUEST_TOP_ICON_SIZE, false, getThemedColor(Theme.key_dialogTopBackground))
                      .setTopBackgroundColorKey(Theme.key_dialogTopBackground, getResourceProvider())
-@@ -10987,7 +10992,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -11023,7 +11028,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
              permissons.add(Manifest.permission.POST_NOTIFICATIONS);
          }
@@ -135,7 +135,7 @@ index 0000000..0000000 100644
              if (alert) {
                  AlertDialog.Builder builder = AlertsCreator.createContactsPermissionDialog(activity, param -> {
                      askAboutContacts = param != 0;
-@@ -14761,6 +14766,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14810,6 +14815,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
      @Override
      public void onParentScrollToTop() {

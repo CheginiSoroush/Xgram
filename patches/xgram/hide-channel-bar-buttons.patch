@@ -11,18 +11,18 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -30079,10 +30079,11 @@ public class ChatActivity extends BaseFragment implements
- 
-         bottomChannelButtonsLayout.setCenterAccentBackground(accentTextButton && !NonIslandHelper.chatElements(), animated);
+@@ -30666,10 +30666,11 @@ public class ChatActivity extends BaseFragment implements
          bottomChannelButtonsLayout.updateWrappingVisible(animated);
--        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_SEARCH, showSearchButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
--        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, showSuggestButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
+         // [CHANNEL-BAR] a button that comes or goes after the chat is open slides in while the others make room
+         final boolean barAnimated = animated || openAnimationEnded && bottomChannelButtonsLayout.isLaidOut();
+-        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_SEARCH, showSearchButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+-        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, showSuggestButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
 +        final boolean xgHideChannelBarButtons = com.xgram.XgConfig.HIDE_CHANNEL_BAR_BUTTONS.getValue();
-+        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_SEARCH, showSearchButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
-+        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, showSuggestButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
-         bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIFT, showGiftButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
--        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIGA_GROUP_INFO, showGigaGroupButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
-+        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIGA_GROUP_INFO, showGigaGroupButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, animated);
++        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_SEARCH, showSearchButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
++        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, showSuggestButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+         bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIFT, showGiftButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+-        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIGA_GROUP_INFO, showGigaGroupButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
++        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIGA_GROUP_INFO, showGigaGroupButton && !xgHideChannelBarButtons && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
  
          checkRaiseSensors();
      }

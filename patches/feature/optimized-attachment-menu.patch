@@ -20,15 +20,15 @@ direct gradients, and disable viewer blur. Keep stock button backgrounds
 and video timeline behavior, respecting the global glass-glare setting.
 ---
  .../org/telegram/messenger/ImageLoader.java   |   4 +
- .../ChatAttachAlertPhotoLayout.java           |   5 +
+ .../ChatAttachAlertPhotoLayout.java           |   6 +
  .../java/org/telegram/ui/PhotoViewer.java     | 112 ++++++++++++++++--
- 3 files changed, 109 insertions(+), 12 deletions(-)
+ 3 files changed, 110 insertions(+), 12 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -2039,6 +2039,9 @@ public class ImageLoader {
+@@ -2073,6 +2073,9 @@ public class ImageLoader {
              if (image != null) {
                  final ArrayList<ImageReceiver> finalImageReceiverArray = new ArrayList<>(imageReceiverArray);
                  final ArrayList<Integer> finalImageReceiverGuidsArray = new ArrayList<>(imageReceiverGuidsArray);
@@ -38,7 +38,7 @@ index 0000000..0000000 100644
                  AndroidUtilities.runOnUIThread(() -> {
                      if (image instanceof AnimatedFileDrawable && !((AnimatedFileDrawable) image).isWebmSticker) {
                          boolean imageSet = false;
-@@ -3469,6 +3472,7 @@ public class ImageLoader {
+@@ -3503,6 +3506,7 @@ public class ImageLoader {
              }
              if (drawable != null) {
                  cancelLoadingForImageReceiver(imageReceiver, true);
@@ -50,7 +50,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-@@ -406,6 +406,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -441,6 +441,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
              resumeCameraPreview();
              AndroidUtilities.runOnUIThread(()-> setCurrentSpoilerVisible(-1, true), 150);
              onSelectedItemsCountChanged(getSelectedCount());
@@ -58,7 +58,7 @@ index 0000000..0000000 100644
          }
  
          @Override
-@@ -1067,6 +1068,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -1133,6 +1134,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                      if (parentAlert.isPollAttach) {
                          avatarType = PhotoViewer.SELECT_TYPE_POLL_MEDIA;
                      }
@@ -66,15 +66,16 @@ index 0000000..0000000 100644
                      PhotoViewer.getInstance().openPhotoForSelect(arrayList, finalPosition, avatarType, false, photoViewerProvider, parentAlert.isPollAttach ? null : chatActivity);
                      PhotoViewer.getInstance().setAvatarFor(parentAlert.getAvatarFor());
                      if (parentAlert.isPhotoPicker && !parentAlert.isStickerMode) {
-@@ -3675,6 +3677,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
-     public void onDestroy() {
-         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.cameraInitied);
-         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.albumsDidLoad);
+@@ -3983,6 +3985,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+         // a gallery waiting for the viewer to close must not reach the shared pool from a closed layout
+         AndroidUtilities.cancelRunOnUIThread(pendingGalleryRunnable);
+         pendingGallery = null;
++        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.albumsDidLoad);
 +        com.xgram.helpers.media.AttachmentAnimationHelper.clearAttachmentBackdrop(parentAlert);
      }
  
      @Override
-@@ -3916,6 +3919,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -4223,6 +4227,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
              checkCamera(true);
          }
          com.xgram.helpers.chat.AttachCameraHelper.onLayoutShown(this);
@@ -82,7 +83,7 @@ index 0000000..0000000 100644
      }
  
      public void setCheckCameraWhenShown(boolean checkCameraWhenShown) {
-@@ -4134,6 +4138,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -4452,6 +4457,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
      @Override
      public void onOpenAnimationEnd() {
          checkCamera(parentAlert != null && parentAlert.baseFragment instanceof ChatActivity && com.xgram.helpers.chat.AttachCameraHelper.isInstant());
@@ -94,7 +95,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -2259,7 +2259,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -2331,7 +2331,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  return;
              }
  
@@ -105,7 +106,7 @@ index 0000000..0000000 100644
                  animatingImageView.getClippedVisibleRect(visibleRect);
                  if (!visibleRect.isEmpty()) {
                      visibleRect.inset(dp(1f), dp(1f));
-@@ -6346,7 +6348,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -6464,7 +6466,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
              @Override
              public void invalidate() {
@@ -116,7 +117,7 @@ index 0000000..0000000 100644
                      return;
                  }
                  super.invalidate();
-@@ -6802,6 +6806,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -6920,6 +6924,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          captionEdit = new CaptionPhotoViewer(containerView.getContext(), windowView, containerView, containerView, resourcesProvider, blurManager, this::applyCaption) {
              private final Path path = new Path();
  
@@ -138,7 +139,7 @@ index 0000000..0000000 100644
              @Override
              protected boolean customBlur() {
                  return true;
-@@ -6901,7 +6920,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7019,7 +7038,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
              @Override
              public void invalidate() {
@@ -149,7 +150,7 @@ index 0000000..0000000 100644
                      return;
                  }
                  super.invalidate();
-@@ -6967,6 +6988,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7085,6 +7106,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          topCaptionEdit = new CaptionPhotoViewer(activityContext, windowView, containerView, containerView, resourcesProvider, blurManager, this::applyCaption) {
              private final Path path = new Path();
  
@@ -171,7 +172,7 @@ index 0000000..0000000 100644
              @Override
              protected boolean customBlur() {
                  return true;
-@@ -7011,7 +7047,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7129,7 +7165,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
              @Override
              public void invalidate() {
@@ -182,7 +183,7 @@ index 0000000..0000000 100644
                      return;
                  }
                  super.invalidate();
-@@ -14585,6 +14623,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -14725,6 +14763,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  paintItem.setVisibility(View.GONE);
                  tuneItem.setVisibility(View.GONE);
              }
@@ -194,7 +195,7 @@ index 0000000..0000000 100644
              updateSelectedCount();
          } else {
              setImageIndex(index);
-@@ -16974,7 +17017,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -17114,7 +17157,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          imageReceiver.setImage(ImageLocation.getForWebFile(webDocument), filter, placeHolder != null ? new BitmapDrawable(placeHolder.bitmap) : (isVideo && parentActivity != null ? parentActivity.getResources().getDrawable(R.drawable.nophotos) : null), null, object, cacheType);
                      }
                  } else {
@@ -203,7 +204,7 @@ index 0000000..0000000 100644
                  }
  
                  if (cropTransform != null) {
-@@ -17998,8 +18041,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18138,8 +18181,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      if (provider != null) {
                          provider.onPreOpen();
                      }
@@ -222,7 +223,7 @@ index 0000000..0000000 100644
                          if (containerView == null || windowView == null) {
                              return;
                          }
-@@ -18057,8 +18110,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18197,8 +18250,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          if (animatingImageViews.length > 1) {
                              animators.add(ObjectAnimator.ofFloat(animatingImageView, View.ALPHA, 0f, 1f));
                          }
@@ -241,7 +242,7 @@ index 0000000..0000000 100644
                          animators.add(ObjectAnimator.ofFloat(navigationBar, View.ALPHA, 0.0f, 1.0f));
                          if (sendPhotoType == SELECT_TYPE_AVATAR) {
                              animators.add(ObjectAnimator.ofFloat(photoCropView, View.ALPHA, 0, 1.0f));
-@@ -18079,7 +18142,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18219,7 +18282,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                              }
                          });
  
@@ -254,7 +255,7 @@ index 0000000..0000000 100644
                          setCaptionHwLayerEnabled(false);
                          transitionAnimationStartTime = System.currentTimeMillis();
                          AndroidUtilities.runOnUIThread(() -> {
-@@ -18894,6 +18961,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19044,6 +19111,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      }
  
      public void destroyPhotoViewer() {
@@ -262,7 +263,7 @@ index 0000000..0000000 100644
          com.xgram.helpers.media.AttachmentPreviewHelper.clearAttachmentPreviews(this);
          if (parentActivity == null || windowView == null) {
              return;
-@@ -18938,6 +19006,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19088,6 +19156,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      }
  
      private void onPhotoClosed(PlaceProviderObject object) {
@@ -270,7 +271,7 @@ index 0000000..0000000 100644
          com.xgram.helpers.media.AttachmentPreviewHelper.clearAttachmentPreviews(this);
          if (doneButtonPressed) {
              releasePlayer(true);
-@@ -20723,14 +20792,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -20869,14 +20938,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          if (!fancyShadows) {
              return;
          }
@@ -292,7 +293,7 @@ index 0000000..0000000 100644
          if (clipFancyShadows == null) {
              clipFancyShadows = new Path();
              topFancyShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-@@ -22391,6 +22464,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -22533,6 +22606,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      private final LongSparseArray<RenderNode> matrixRenderNodes = new LongSparseArray<>();
  
      public boolean BLUR_RENDERNODE() {
@@ -302,8 +303,8 @@ index 0000000..0000000 100644
 +        }
          return !textureViewSkipRender
              && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-             && SharedConfig.useNewBlur
-@@ -22471,7 +22548,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             && SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_HIGH
+@@ -22612,7 +22689,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      }
  
      public void drawCaptionBlur(Canvas canvas, BlurringShader.StoryBlurDrawer drawer, int bgColor, int overlayColor, boolean clip, boolean allowTransparent, boolean allowCrossfade, boolean glass) {
@@ -314,7 +315,7 @@ index 0000000..0000000 100644
              bgColor = Theme.multAlpha(bgColor, 0.75f);
          }
          if (BLUR_RENDERNODE()) {
-@@ -22492,7 +22571,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -22633,7 +22712,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              }
              return;
          }
@@ -323,7 +324,7 @@ index 0000000..0000000 100644
  
          drawer.paint.setShader(null);
          if (bgColor != 0) {
-@@ -22501,7 +22580,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -22642,7 +22721,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              canvas.drawPaint(drawer.paint);
          }
  
@@ -332,7 +333,7 @@ index 0000000..0000000 100644
              blurAlpha.set(0, true);
              if (overlayColor != 0) {
                  drawer.paint.setColor(overlayColor);
-@@ -23059,6 +23138,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -23200,6 +23279,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          if (stickerMakerView != null && stickerMakerView.isThanosInProgress) {
              return;
          }
@@ -342,7 +343,7 @@ index 0000000..0000000 100644
          if (!BLUR_RENDERNODE() && !SharedConfig.photoViewerBlurEnabled()) {
              return;
          }
-@@ -24367,6 +24449,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -24573,6 +24655,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              // setMeasuredDimension(widthSize, heightSize);
              ViewGroup.LayoutParams layoutParams = animatingImageView.getLayoutParams();
              animatingImageView.measure(MeasureSpec.makeMeasureSpec(layoutParams.width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(layoutParams.height, MeasureSpec.AT_MOST));

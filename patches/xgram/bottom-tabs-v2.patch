@@ -115,7 +115,7 @@ index 0000000..0000000 100644
          }
          invalidate();
      }
-@@ -605,6 +619,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -660,6 +674,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
  
      @Override
      public void setTextSizeDp(float textSizeDp) {
@@ -123,7 +123,7 @@ index 0000000..0000000 100644
          final float px = dp(textSizeDp);
          if (textView.getTextSize() != px) {
              textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, textSizeDp);
-@@ -783,6 +798,22 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -840,6 +855,22 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          M3MainTabsHelper.applyTabRipple(this, colorSelected);
      }
  
@@ -146,7 +146,7 @@ index 0000000..0000000 100644
      public void setMainTabsCompact(boolean compact) {
          if (textView.getVisibility() == (compact ? GONE : VISIBLE)) {
              return;
-@@ -796,6 +827,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -853,6 +884,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
              setContentDescription(null);
          }
  
@@ -164,23 +164,23 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -363,6 +363,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -371,6 +371,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsView.setMaxWidth(dp(tabsViewWidth));
          M3MainTabsHelper.applyTabsLayout(tabsView);
          MainTabsHelper.applyIosTabsLayout(tabsView);
 +        com.xgram.helpers.theme.MainTabsV2Helper.applyTabsLayout(tabsView);
  
-         tabs = new GlassTabView[7];
+         tabs = new GlassTabView[INDEX_PROFILE + 1];
          tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
-@@ -397,6 +398,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
-         tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
+@@ -405,6 +406,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
          for (GlassTabView tab : tabs) {
              if (MainTabsHelper.isMaterial()) tab.xg_setMaterialTabs();
 +            if (MainTabsHelper.isV2()) tab.xg_setV2();
              tab.setMainTabsCompact(compact || !MainTabsHelper.getShowTitles());
          }
  
-@@ -519,7 +521,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -527,7 +529,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsBarContainer.setClipToPadding(false);
          tabsBarContainer.setPadding(dp(2), 0, dp(2), 0);
          M3MainTabsHelper.applyTabsBar(tabsBarContainer);

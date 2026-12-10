@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -11405,12 +11405,14 @@ public class MessageObject {
+@@ -11414,12 +11414,14 @@ public class MessageObject {
          } else if (type == TYPE_EMOJIS) {
              return (fast ? textHeightCached() : textHeight()) + dp(30);
          } else if (type == TYPE_STICKER || type == TYPE_ANIMATED_STICKER) {

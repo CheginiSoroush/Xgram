@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -10170,6 +10170,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7998,6 +7998,9 @@ public class MessagesController extends BaseController implements NotificationCe
          if (dialogs == null) {
              return new ArrayList<>();
          }
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
                  if (c < 0) {
                      c = 0;
                  }
-@@ -1665,6 +1665,13 @@ public class FilterTabsView extends FrameLayout {
+@@ -1674,6 +1674,13 @@ public class FilterTabsView extends FrameLayout {
                  counterVisible = tabView.tabCounterVisible;
              }
          }
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
          if (indicatorWidth != 0) {
              canvas.save();
              canvas.translate(listView.getTranslationX(), 0);
-@@ -1677,7 +1684,7 @@ public class FilterTabsView extends FrameLayout {
+@@ -1686,7 +1693,7 @@ public class FilterTabsView extends FrameLayout {
              } else {
                  final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
                  selectorDrawable.setBounds((int) (indicatorX - dp(FolderHelper.getTabInternalPadding()) - add), y, (int) (indicatorX + indicatorWidth + dp(FolderHelper.getTabInternalPadding()) + add), y + dp(28));

@@ -4,17 +4,18 @@ Date: Thu, 27 Aug 2026 00:55:20 +0400
 Subject: faster gallery handling in attach sheet
 
 ---
- .../telegram/messenger/MediaController.java   | 42 +++++++++++++++----
+ .../telegram/messenger/MediaController.java   | 95 ++++++++++++++++++-
+ .../messenger/NotificationCenter.java         |  2 +
  .../ui/Cells/PhotoAttachPhotoCell.java        |  1 +
- .../ChatAttachAlertPhotoLayout.java           |  3 +-
- .../java/org/telegram/ui/PhotoViewer.java     | 26 ++++++++++++
- 4 files changed, 64 insertions(+), 8 deletions(-)
+ .../ChatAttachAlertPhotoLayout.java           | 44 ++++++++-
+ .../java/org/telegram/ui/PhotoViewer.java     | 26 +++++
+ 5 files changed, 164 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -77,7 +77,6 @@ import androidx.media3.common.C;
+@@ -78,7 +78,6 @@ import androidx.media3.common.C;
  import androidx.media3.exoplayer.ExoPlayer;
  import androidx.media3.common.Player;
  import androidx.media3.extractor.jpeg.MotionPhotoDescription;
@@ -22,7 +23,7 @@ index 0000000..0000000 100644
  
  import org.telegram.ui.AspectRatioFrameLayout;
  import com.google.android.gms.cast.MediaMetadata;
-@@ -706,7 +705,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -751,7 +750,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                  final ExifInterface ei = new ExifInterface(new File(path));
                  final String xmp = ei.getAttribute(ExifInterface.TAG_XMP);
                  if (xmp != null) {
@@ -31,48 +32,35 @@ index 0000000..0000000 100644
                      if (motionPhoto != null) {
                          MotionPhotoDescription.ContainerItem photo = null, video = null;
                          for (int i = 0; i < motionPhoto.items.size(); ++i) {
-@@ -1338,8 +1337,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
-                     return;
-                 }
-                 refreshGalleryRunnable = null;
--                loadGalleryPhotosAlbums(0);
--            }, 2000);
-+                if (!com.xgram.helpers.media.GalleryHelper.tryConsumeIncremental(0)) {
-+                    loadGalleryPhotosAlbums(0);
-+                }
-+            }, 200);
+@@ -1392,6 +1391,79 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
          }
- 
-         @Override
-@@ -1350,6 +1351,18 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
-             }
-             scheduleReloadRunnable();
-         }
-+
-+        @Override
-+        public void onChange(boolean selfChange, Uri uri, int flags) {
-+            // ContentObserver.onChange(boolean, Uri, int) only exists since API 30, but some older
-+            // frameworks still dispatch to this signature — super.onChange would NoSuchMethodError there.
-+            if (Build.VERSION.SDK_INT < 30) {
-+                onChange(selfChange);
-+                return;
-+            }
-+            com.xgram.helpers.media.GalleryHelper.recordEvent(uri, flags);
-+            super.onChange(selfChange, uri, flags);
-+        }
      }
  
-     private static class GalleryObserverExternal extends ContentObserver {
-@@ -1365,8 +1378,22 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
-             }
-             AndroidUtilities.runOnUIThread(refreshGalleryRunnable = () -> {
-                 refreshGalleryRunnable = null;
--                loadGalleryPhotosAlbums(0);
--            }, 2000);
++    private static class GalleryObserverInternal extends ContentObserver {
++        public GalleryObserverInternal() {
++            super(null);
++        }
++
++        private void scheduleReloadRunnable() {
++            AndroidUtilities.runOnUIThread(refreshGalleryRunnable = () -> {
++                if (PhotoViewer.getInstance().isVisible()) {
++                    scheduleReloadRunnable();
++                    return;
++                }
++                refreshGalleryRunnable = null;
 +                if (!com.xgram.helpers.media.GalleryHelper.tryConsumeIncremental(0)) {
 +                    loadGalleryPhotosAlbums(0);
 +                }
 +            }, 200);
++        }
++
++        @Override
++        public void onChange(boolean selfChange) {
++            super.onChange(selfChange);
++            if (refreshGalleryRunnable != null) {
++                AndroidUtilities.cancelRunOnUIThread(refreshGalleryRunnable);
++            }
++            scheduleReloadRunnable();
 +        }
 +
 +        @Override
@@ -85,34 +73,92 @@ index 0000000..0000000 100644
 +            }
 +            com.xgram.helpers.media.GalleryHelper.recordEvent(uri, flags);
 +            super.onChange(selfChange, uri, flags);
-         }
-     }
++        }
++    }
++
++    private static class GalleryObserverExternal extends ContentObserver {
++        public GalleryObserverExternal() {
++            super(null);
++        }
++
++        @Override
++        public void onChange(boolean selfChange) {
++            super.onChange(selfChange);
++            if (refreshGalleryRunnable != null) {
++                AndroidUtilities.cancelRunOnUIThread(refreshGalleryRunnable);
++            }
++            AndroidUtilities.runOnUIThread(refreshGalleryRunnable = () -> {
++                refreshGalleryRunnable = null;
++                if (!com.xgram.helpers.media.GalleryHelper.tryConsumeIncremental(0)) {
++                    loadGalleryPhotosAlbums(0);
++                }
++            }, 200);
++        }
++
++        @Override
++        public void onChange(boolean selfChange, Uri uri, int flags) {
++            // ContentObserver.onChange(boolean, Uri, int) only exists since API 30, but some older
++            // frameworks still dispatch to this signature — super.onChange would NoSuchMethodError there.
++            if (Build.VERSION.SDK_INT < 30) {
++                onChange(selfChange);
++                return;
++            }
++            com.xgram.helpers.media.GalleryHelper.recordEvent(uri, flags);
++            super.onChange(selfChange, uri, flags);
++        }
++    }
++
++
+     /** UI thread, when the app comes back from background. */
+     public static void checkGallery() {
+         final GalleryStore store = GalleryStore.peek();
+@@ -6666,6 +6738,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
  
-@@ -6946,7 +6973,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
-             AndroidUtilities.cancelRunOnUIThread(broadcastPhotosRunnable);
-         }
-         AndroidUtilities.runOnUIThread(broadcastPhotosRunnable = () -> {
--            if (PhotoViewer.getInstance().isVisible() && !forceBroadcastNewPhotos) {
+     /** While true, gallery updates reach the attach grid even with the photo viewer open (the paint view picks from it). */
+     public static boolean forceBroadcastNewPhotos;
++    private static void broadcastNewPhotos(final int guid, final ArrayList<AlbumEntry> mediaAlbumsSorted, final ArrayList<AlbumEntry> photoAlbumsSorted, final Integer cameraAlbumIdFinal, final AlbumEntry allMediaAlbumFinal, final AlbumEntry allPhotosAlbumFinal, final AlbumEntry allVideosAlbumFinal, int delay) {
++        if (broadcastPhotosRunnable != null) {
++            AndroidUtilities.cancelRunOnUIThread(broadcastPhotosRunnable);
++        }
++        AndroidUtilities.runOnUIThread(broadcastPhotosRunnable = () -> {
 +            if (PhotoViewer.getInstance().isVisible() && (!forceBroadcastNewPhotos || com.xgram.helpers.media.GalleryHelper.isPhotoViewerEditing())) {
-                 broadcastNewPhotos(guid, mediaAlbumsSorted, photoAlbumsSorted, cameraAlbumIdFinal, allMediaAlbumFinal, allPhotosAlbumFinal, allVideosAlbumFinal, 1000);
-                 return;
-             }
-@@ -6956,6 +6983,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
-             allPhotosAlbumEntry = allPhotosAlbumFinal;
-             allMediaAlbumEntry = allMediaAlbumFinal;
-             allVideosAlbumEntry = allVideosAlbumFinal;
++                broadcastNewPhotos(guid, mediaAlbumsSorted, photoAlbumsSorted, cameraAlbumIdFinal, allMediaAlbumFinal, allPhotosAlbumFinal, allVideosAlbumFinal, 1000);
++                return;
++            }
++            allMediaAlbums = mediaAlbumsSorted;
++            allPhotoAlbums = photoAlbumsSorted;
++            broadcastPhotosRunnable = null;
++            allPhotosAlbumEntry = allPhotosAlbumFinal;
++            allMediaAlbumEntry = allMediaAlbumFinal;
++            allVideosAlbumEntry = allVideosAlbumFinal;
 +            com.xgram.helpers.media.GalleryHelper.markFullScanComplete(cameraAlbumIdFinal);
-             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.albumsDidLoad, guid, mediaAlbumsSorted, photoAlbumsSorted, cameraAlbumIdFinal);
-         }, delay);
-     }
++            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.albumsDidLoad, guid, mediaAlbumsSorted, photoAlbumsSorted, cameraAlbumIdFinal);
++        }, delay);
++    }
+ 
+ 
+     public void scheduleVideoConvert(MessageObject messageObject) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
+@@ -73,6 +73,8 @@ public class NotificationCenter {
+     public static final int mediaDidLoad = totalEvents++;
+     public static final int mediaCountDidLoad = totalEvents++;
+     public static final int mediaCountsDidLoad = totalEvents++;
++    // xg: faster-gallery pipeline posts this (upstream 13.4.x replaced it with GalleryStore)
++    public static final int albumsDidLoad = totalEvents++;
+     public static final int encryptedChatUpdated = totalEvents++;
+     public static final int messagesReadEncrypted = totalEvents++;
+     public static final int encryptedChatCreated = totalEvents++;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
-@@ -513,6 +513,7 @@ public class PhotoAttachPhotoCell extends FrameLayout {
- 
-     public void setPhotoEntry(MediaController.PhotoEntry entry, boolean selectedMultiple, boolean needCheckShow, boolean last, boolean allowLivePhotos) {
-         pressed = false;
+@@ -532,6 +532,7 @@ public class PhotoAttachPhotoCell extends FrameLayout {
+         if (photoEntry != null && photoEntry != entry) {
+             photoEntry.cancelLoadLivePhoto(onLivePhotoLoaded);
+         }
 +        com.xgram.helpers.media.GalleryHelper.invalidateThumbnailIfChanged(imageView.getImageReceiver(), photoEntry, entry);
          photoEntry = entry;
          isLast = last;
@@ -121,7 +167,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-@@ -531,7 +531,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -563,7 +563,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
          @Override
          public void sendButtonPressed(int index, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean forceDocument) {
              parentAlert.sent = true;
@@ -130,19 +176,60 @@ index 0000000..0000000 100644
              if (photoEntry != null) {
                  photoEntry.editedInfo = videoEditedInfo;
              }
-@@ -4293,6 +4293,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
-                         }
-                     }
-                 }
+@@ -4576,7 +4576,47 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+ 
+     @Override
+     public void didReceivedNotification(int id, int account, Object... args) {
+-        if (id == NotificationCenter.cameraInitied) {
++        if (id == NotificationCenter.albumsDidLoad) {
++            if (adapter != null) {
++                if (shouldLoadAllMedia()) {
++                    galleryAlbumEntry = MediaController.allMediaAlbumEntry;
++                } else {
++                    galleryAlbumEntry = MediaController.allPhotosAlbumEntry;
++                }
++                if (selectedAlbumEntry == null || parentAlert != null && parentAlert.isStickerMode) {
++                    selectedAlbumEntry = galleryAlbumEntry;
++                } else if (shouldLoadAllMedia()) {
++                    for (int a = 0; a < MediaController.allMediaAlbums.size(); a++) {
++                        MediaController.AlbumEntry entry = MediaController.allMediaAlbums.get(a);
++                        if (entry.bucketId == selectedAlbumEntry.bucketId && entry.videoOnly == selectedAlbumEntry.videoOnly) {
++                            selectedAlbumEntry = entry;
++                            break;
++                        }
++                    }
++                }
++                loading = false;
++                progressView.showTextView();
++                adapter.notifyDataSetChanged();
++                cameraAttachAdapter.notifyDataSetChanged();
++                if (!selectedPhotosOrder.isEmpty() && galleryAlbumEntry != null) {
++                    for (int a = 0, N = selectedPhotosOrder.size(); a < N; a++) {
++                        Integer imageId = (Integer) selectedPhotosOrder.get(a);
++                        Object currentEntry = selectedPhotos.get(imageId);
++                        MediaController.PhotoEntry entry = galleryAlbumEntry.photosByIds.get(imageId);
++                        if (entry != null) {
++                            if (currentEntry instanceof MediaController.PhotoEntry) {
++                                MediaController.PhotoEntry photoEntry = (MediaController.PhotoEntry) currentEntry;
++                                entry.copyFrom(photoEntry);
++                            }
++                            selectedPhotos.put(imageId, entry);
++                        }
++                    }
++                }
 +                com.xgram.helpers.media.GalleryHelper.refreshPhotoViewer(galleryAlbumEntry);
-                 updateAlbumsDropDown();
-             }
-         } else if (id == NotificationCenter.cameraInitied) {
++                updateAlbumsDropDown();
++            }
++        } else if (id == NotificationCenter.cameraInitied) {
++
+             checkCamera(false);
+         }
+     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -19515,6 +19515,32 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19647,6 +19647,32 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          return imagesArrLocals;
      }
  

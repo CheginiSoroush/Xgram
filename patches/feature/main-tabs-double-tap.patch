@@ -4,17 +4,18 @@ Date: Mon, 4 May 2026 22:21:21 +0200
 Subject: double-tap the account tab to quickly switch account to the next one
 
 ---
- .../src/main/java/org/telegram/ui/MainTabsActivity.java       | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../src/main/java/org/telegram/ui/MainTabsActivity.java    | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -381,7 +381,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -424,13 +424,16 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         for (final int index : TABS_ORDER) {
              final GlassTabView view = tabs[index];
  
-             final int position = indexToPosition(index);
++            final int position = indexToPosition(index);
 +            final int tabIndex = index;
              tabs[index].setOnClickListener(v -> {
 +                if (tabIndex == INDEX_PROFILE && MainTabsHelper.onProfileTabTap()) {
@@ -23,3 +24,9 @@ index 0000000..0000000 100644
                  if (viewPager.isManualScrolling() || viewPager.isTouch()) {
                      return;
                  }
+ 
+-                final int position = indexToPosition(index); // News moves Chats: the position is the one now
+-
+                 if (viewPager.getCurrentPosition() == position) {
+                     final BaseFragment fragment = getCurrentVisibleFragment();
+                     if (fragment instanceof MainTabsActivity.TabFragmentDelegate) {

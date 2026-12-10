@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -6730,6 +6730,10 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+@@ -8415,6 +8415,10 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          private int linksButton;
          private int richButton;
          private int buttonsCount;
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
  
          public ButtonsAdapter(Context context) {
              mContext = context;
-@@ -6875,80 +6879,80 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+@@ -8641,80 +8645,80 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
              moneyButton = -1;
  
              if (isPollAttach) {
@@ -138,16 +138,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-@@ -835,7 +835,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
-         gridView.getFastScroll().setAlpha(0f);
-         gridView.getFastScroll().usePadding = false;
-         gridView.getFastScroll().topOffset = ActionBar.getCurrentActionBarHeight(); // + AndroidUtilities.statusBarHeight;
+@@ -864,7 +864,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+         gridView.getFastScroll().setOutlineProvider(ViewOutlineProvider.BOUNDS);
+         gridView.getFastScroll().setClipToOutline(true);
+         gridView.getFastScroll().topOffset = parentAlert.getHeaderRowHeight(); // + parentAlert.getSafeInsetTop();
 -        gridView.setAdapter(adapter = new PhotoAttachAdapter(context, needCamera && !xg_cameraOutsideGrid));
 +        gridView.setAdapter(adapter = new PhotoAttachAdapter(context, needCamera && !xg_cameraOutsideGrid && !com.xgram.helpers.chat.AttachHideHelper.isHidden("preview")));
-         gridView.addItemDecoration(cameraViewItemDecoration = new CameraViewItemDecoration(gridView));
-         adapter.createCache();
-         gridView.setClipToPadding(false);
-@@ -1269,6 +1269,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+         // a fast-scroll jump replaces every visible cell in one layout: the pool has to hold a screenful,
+         // otherwise the default 5 make the rest be created anew on each frame of the drag
+         gridView.getRecycledViewPool().setMaxRecycledViews(0, 64);
+@@ -1334,6 +1334,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
  
          shutterButton = new ShutterButton(context);
          cameraPanel.addView(shutterButton, LayoutHelper.createFrame(84, 84, Gravity.CENTER));

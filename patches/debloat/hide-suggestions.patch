@@ -24,8 +24,8 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -11173,6 +11173,7 @@ public class MessagesController extends BaseController implements NotificationCe
-                 noDialog = true;
+@@ -9007,6 +9007,7 @@ public class MessagesController extends BaseController implements NotificationCe
+                 AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(null, null, null));
              } else if (response instanceof TLRPC.TL_help_promoData) {
                  TLRPC.TL_help_promoData res = (TLRPC.TL_help_promoData) response;
 +                com.xgram.helpers.dialogs.SuggestionFilter.filterPromoData(res);

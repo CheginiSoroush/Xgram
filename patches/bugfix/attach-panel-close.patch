@@ -4,22 +4,23 @@ Date: Mon, 20 Apr 2026 00:37:37 +0300
 Subject: prevent the app from getting stuck when closing the attach panel before it fully opens
 
 ---
- .../ui/Components/ChatAttachAlert.java        | 41 ++++++++++---------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ .../ui/Components/ChatAttachAlert.java        | 48 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 18 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -5411,46 +5411,49 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+@@ -6471,37 +6471,49 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          currentSheetAnimation.setInterpolator(openInterpolator);
          AnimationNotificationsLocker locker = new AnimationNotificationsLocker();
-         BottomSheetDelegateInterface delegate = super.delegate;
-+        final boolean[] finished = { false };
-+        final boolean[] wasCancelled = { false };
-         final Runnable onAnimationEnd = () -> {
+         BottomSheet.BottomSheetDelegateInterface delegate = super.delegate;
+-        openAnimationEnd = () -> {
 -            currentSheetAnimation = null;
 -            appearSpringAnimation = null;
++        final boolean[] finished = { false };
++        final boolean[] wasCancelled = { false };
++        final Runnable onAnimationEnd = () -> {
 +            // idempotent: rapid dismiss cancels one animator mid-flight; original guards
 +            // required both to end naturally, leaking the locker for ~5s. on cancel, leave
 +            // currentSheetAnimation/appearSpringAnimation non-null so the outer
@@ -31,15 +32,13 @@ index 0000000..0000000 100644
 -            currentSheetAnimationType = 0;
 -            if (delegate != null) {
 -                delegate.onOpenAnimationEnd();
--            }
-             if (useHardwareLayer) {
-                 container.setLayerType(View.LAYER_TYPE_NONE, null);
-             }
--
-             if (isFullscreen) {
-                 WindowManager.LayoutParams params = getWindow().getAttributes();
-                 params.flags &= ~WindowManager.LayoutParams.FLAG_FULLSCREEN;
-                 getWindow().setAttributes(params);
++            if (useHardwareLayer) {
++                container.setLayerType(View.LAYER_TYPE_NONE, null);
++            }
++            if (isFullscreen) {
++                WindowManager.LayoutParams params = getWindow().getAttributes();
++                params.flags &= ~WindowManager.LayoutParams.FLAG_FULLSCREEN;
++                getWindow().setAttributes(params);
              }
              NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
 +            if (!wasCancelled[0]) {
@@ -51,8 +50,8 @@ index 0000000..0000000 100644
 +            }
          };
          appearSpringAnimation.addEndListener((animation, cancelled, value, velocity) -> {
--            if (currentSheetAnimation != null && !currentSheetAnimation.isRunning()) {
--                onAnimationEnd.run();
+-            if (appearSpringAnimation == animation && currentSheetAnimation != null && !currentSheetAnimation.isRunning()) {
+-                runOpenAnimationEnd();
 -            }
 +            if (cancelled) wasCancelled[0] = true;
 +            currentSheetAnimationType = 0;
@@ -63,7 +62,7 @@ index 0000000..0000000 100644
              public void onAnimationEnd(Animator animation) {
 -                if (currentSheetAnimation != null && currentSheetAnimation.equals(animation)) {
 -                    if (appearSpringAnimation != null && !appearSpringAnimation.isRunning()) {
--                        onAnimationEnd.run();
+-                        runOpenAnimationEnd();
 -                    }
 -                }
 +                onAnimationEnd.run();

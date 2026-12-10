@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -14297,8 +14297,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -14477,8 +14477,11 @@ public class ChatActivity extends BaseFragment implements
              chatAttachAlert.setMaxSelectedPhotos(-1, true);
          }
          chatAttachAlert.enableDefaultMode();
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
          chatAttachAlert.parentThemeDelegate = themeDelegate;
          showDialog(chatAttachAlert);
      }
-@@ -31096,6 +31099,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -31699,6 +31702,7 @@ public class ChatActivity extends BaseFragment implements
      public void onResume() {
          super.onResume();
          checkShowBlur(false);
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
      private AiButtonDrawable aiButtonIcon;
      private ImageView aiButton;
      private ImageView richButton;
-@@ -4025,6 +4026,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4246,6 +4247,12 @@ public class ChatActivityEnterView extends FrameLayout implements
                      }
                      super.draw(canvas);
                  }
@@ -64,18 +64,18 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -6164,6 +6164,8 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
-     }
- 
-     public void init() {
+@@ -7848,6 +7848,8 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+             resetForOpen();
+             resetKeyboardMetrics();
+         }
 +        xg_selectionGeneration++;
 +        xg_preservedGeneration = -1;
          writeButton.setEffect(effectId = 0);
          botButtonWasVisible = false;
          botButtonProgressWasVisible = false;
-@@ -7101,6 +7103,24 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
- 
-     private boolean confirmationAlertShown = false;
+@@ -8985,6 +8987,24 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+         scheduleDatePicker = picker != null ? picker.create() : null;
+     }
      protected boolean allowPassConfirmationAlert = false;
 +    private static int xg_selectionGeneration = 0;
 +    private int xg_preservedGeneration = -1;
@@ -98,19 +98,19 @@ index 0000000..0000000 100644
  
      public void dismiss(boolean passConfirmationAlert) {
          if (passConfirmationAlert) {
-@@ -7131,7 +7151,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
+@@ -9014,7 +9034,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                  return;
              }
              confirmationAlertShown = true;
--            AlertDialog dialog =
+-            final AlertDialog dialog =
 +            AlertDialog.Builder builder =
                  new AlertDialog.Builder(baseFragment.getParentActivity(), resourcesProvider)
                      .setTitle(getString(R.string.DiscardSelectionAlertTitle))
                      .setMessage(getString(R.string.DiscardSelectionAlertMessage))
-@@ -7151,8 +7171,16 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
-                     })
-                     .setOnPreDismissListener(di -> {
-                         confirmationAlertShown = false;
+@@ -9030,8 +9050,16 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                         if (dismissPrompt == di) {
+                             dismissPrompt = null;
+                         }
 -                    })
 -                    .create();
 +                    });
@@ -123,6 +123,6 @@ index 0000000..0000000 100644
 +                });
 +            }
 +            AlertDialog dialog = builder.create();
+             dismissPrompt = dialog;
              dialog.show();
              TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-             if (button != null) {

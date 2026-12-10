@@ -4,47 +4,16 @@ Date: Fri, 13 Nov 2026 00:59:23 +0200
 Subject: mirror the front round video camera
 
 ---
- .../telegram/ui/Components/InstantCameraView.java  | 12 ++++++++++--
  .../recorder/round/RoundVideoCameraController.java |  6 +++++-
  .../recorder/round/RoundVideoGlProcessor.java      |  7 +++++++
  .../recorder/round/RoundVideoOverlayRenderer.java  | 14 ++++++++++++--
- 4 files changed, 34 insertions(+), 5 deletions(-)
+ 3 files changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-@@ -1935,7 +1935,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
-             GLES20.glEnableVertexAttribArray(textureHandle);
- 
-             GLES20.glUniformMatrix4fv(textureMatrixHandle, 1, false, mSTMatrix, 0);
--            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
-+            float[] xg_vertexMatrix = mMVPMatrix;
-+            if (com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
-+                xg_vertexMatrix = com.xgram.helpers.chat.RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
-+            }
-+            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, xg_vertexMatrix, 0);
- 
-             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
- 
-@@ -2753,7 +2757,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
-             GLES20.glEnableVertexAttribArray(positionHandle);
-             GLES20.glVertexAttribPointer(textureHandle, 2, GLES20.GL_FLOAT, false, 8, textureBuffer);
-             GLES20.glEnableVertexAttribArray(textureHandle);
--            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
-+            float[] xg_vertexMatrix = mMVPMatrix;
-+            if (com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
-+                xg_vertexMatrix = com.xgram.helpers.chat.RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
-+            }
-+            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, xg_vertexMatrix, 0);
- 
-             GLES20.glUniform2f(resolutionHandle, videoWidth, videoHeight);
- 
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -769,6 +769,7 @@ final class RoundVideoCameraController {
+@@ -799,6 +799,7 @@ final class RoundVideoCameraController {
          });
          appliedDisplayRotation = displayRotationDegrees();
          glProcessor.setDisplayRotation(appliedDisplayRotation);
@@ -52,7 +21,7 @@ index 0000000..0000000 100644
          recordingSurface = glProcessor.start();
          if (dualActiveMode) {
              CameraSelection secondarySelection = selectionForFacing(
-@@ -1444,7 +1445,10 @@ final class RoundVideoCameraController {
+@@ -1474,7 +1475,10 @@ final class RoundVideoCameraController {
                      try {
                          activeFacing = selectedFacing;
                          repeatingBuilder = createRepeatingRequestBuilder(true);

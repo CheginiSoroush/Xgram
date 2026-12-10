@@ -4,36 +4,20 @@ Date: Mon, 26 Oct 2026 00:08:31 +0200
 Subject: force wallet availability
 
 ---
- .../java/org/telegram/messenger/AppGlobalConfig.java  | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../src/main/java/org/telegram/messenger/AppGlobalConfig.java  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-@@ -141,7 +141,7 @@ public class AppGlobalConfig {
-         public boolean get() {
-             return super.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet();
-         }
--    };
-+    }.xg_forceEnabled();
-     {
-         map.put("wallet_available", walletAvailable.handler);
-     }
-@@ -523,8 +523,15 @@ public class AppGlobalConfig {
-             this.handler = new Internal(name, defaultValue);
-         }
- 
-+        private boolean xg_forced;
-+
-+        public ConfigBoolean xg_forceEnabled() {
-+            xg_forced = true;
-+            return this;
-+        }
-+
-         public boolean get() {
--            return handler.value;
-+            return xg_forced || handler.value;
-         }
- 
-         public boolean xg_getUnfiltered() {
+@@ -208,7 +208,8 @@ public class AppGlobalConfig {
+         @NonNull
+         public String key() { return walletAvailableServer.key(); }
+         @Override
+-        public boolean get() { return walletAvailableServer.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
++        // xg: force-wallet — available regardless of the server flag, unless paranoia hides it
++        public boolean get() { return !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
+         @Override
+         public void addListener(@NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
+         @Override

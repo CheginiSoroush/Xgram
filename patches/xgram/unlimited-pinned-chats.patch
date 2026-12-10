@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -22993,6 +22993,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20939,6 +20939,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (com.xgram.helpers.security.ParanoiaHelper.hidesArchiveFolder(currentAccount, hasArchivedChats)) {
              getDialogs(0).remove(dialogs_dict.get(DialogObject.makeFolderDialogId(1)));
          }
@@ -25,7 +25,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -3372,9 +3372,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -3395,9 +3395,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                          lastMessageDate = dialog.last_message_date;
                          if (dialogsType == 7 || dialogsType == 8) {
                              MessagesController.DialogFilter filter = MessagesController.getInstance(currentAccount).selectedDialogFilter[dialogsType == 8 ? 1 : 0];
@@ -41,7 +41,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -8800,6 +8800,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -8836,6 +8836,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          final boolean[] hasPinAction = new boolean[1];
          hasPinAction[0] = true;
@@ -49,8 +49,8 @@ index 0000000..0000000 100644
          TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialogId);
          boolean containsFilter;
          final MessagesController.DialogFilter filter = (
-@@ -8854,10 +8855,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-                     maxPinnedCount = getMessagesController().maxPinnedDialogsCountDefault;
+@@ -8890,10 +8891,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     maxPinnedCount = getMessagesController().config.maxPinnedDialogsCountDefault.get();
                  }
              }
 +            maxPinnedCount = com.xgram.helpers.dialogs.PinHelper.serverLimit(currentAccount, maxPinnedCount, containsFilter && filter != null, folderId != 0 || filter != null, false);
@@ -67,7 +67,7 @@ index 0000000..0000000 100644
          }
  
          if (hasPinAction[0]) {
-@@ -8887,20 +8894,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -8923,20 +8930,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          return;
                      }
                      if (!isDialogPinned(dialog)) {
@@ -103,7 +103,7 @@ index 0000000..0000000 100644
                          pinDialog(dialogId, false, filter, minPinnedNum, true);
                          undoView.showWithAction(0, UndoView.ACTION_UNPIN_DIALOGS, 1, 1600, null, null);
                      }
-@@ -9454,9 +9466,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9490,9 +9502,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              filter = null;
          }
          if (filter != null) {
@@ -115,7 +115,7 @@ index 0000000..0000000 100644
      }
  
      private boolean filterAlwaysShowsDialog(MessagesController.DialogFilter filter, long dialogId) {
-@@ -9487,6 +9499,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9523,6 +9535,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
          int count = selectedDialogs.size();
          int pinnedActionCount = 0;
@@ -123,9 +123,9 @@ index 0000000..0000000 100644
          if (action == archive || action == archive2) {
              ArrayList<Long> copy = new ArrayList<>(selectedDialogs);
              getMessagesController().addDialogToFolder(copy, canUnarchiveCount == 0 ? 1 : 0, -1, null, 0);
-@@ -9565,17 +9578,22 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9601,17 +9614,22 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              } else {
-                 maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().dialogFiltersPinnedLimitPremium : getMessagesController().dialogFiltersPinnedLimitDefault;
+                 maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().config.dialogFiltersPinnedLimitPremium.get() : getMessagesController().config.dialogFiltersPinnedLimitDefault.get();
              }
 +            maxPinnedCount = com.xgram.helpers.dialogs.PinHelper.serverLimit(currentAccount, maxPinnedCount, containsFilter && filter != null, folderId != 0 || filter != null, true);
              int newFilterAlwaysShowCount = newPinnedCount + newPinnedSecretCount - alreadyAdded;
@@ -148,7 +148,7 @@ index 0000000..0000000 100644
              }
          } else if (action == community_ungroup) {
              if (alert) {
-@@ -9712,6 +9730,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9748,6 +9766,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          continue;
                      }
                      pinnedActionCount++;
@@ -159,7 +159,7 @@ index 0000000..0000000 100644
                      pinDialog(selectedDialog, true, filter, minPinnedNum, count == 1);
                      if (filter != null) {
                          minPinnedNum++;
-@@ -9730,6 +9752,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9766,6 +9788,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          continue;
                      }
                      pinnedActionCount++;

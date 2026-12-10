@@ -23,7 +23,7 @@ index 0000000..0000000 100644
          replyMessageObject = replyToMessage;
          eventId = eid;
          wasUnread = !messageOwner.out && messageOwner.unread;
-@@ -4243,6 +4244,11 @@ public class MessageObject {
+@@ -4246,6 +4247,11 @@ public class MessageObject {
          message.flags |= 1048576;
      }
  
@@ -39,16 +39,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -923,7 +923,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -757,7 +757,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public int getMaxUserReactionsCount() {
--        return getUserConfig().isPremium() ? reactionsUserMaxPremium : reactionsUserMaxDefault;
-+        return com.xgram.helpers.chat.LocalReactionsHelper.maxCount(this, getUserConfig().isPremium() ? reactionsUserMaxPremium : reactionsUserMaxDefault);
+-        return getUserConfig().isPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
++        return com.xgram.helpers.chat.LocalReactionsHelper.maxCount(this, getUserConfig().isPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get());
      }
  
      public int getChatReactionsCount() {
-@@ -15344,7 +15344,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -13217,7 +13217,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
              FileLog.d("XgRx edit kept recent reactions did=" + message.dialog_id + " mid=" + message.id + " edit=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(message.reactions) + " recent=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(reactions));
          }
@@ -61,7 +61,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -5594,7 +5594,7 @@ public class MessagesStorage extends BaseController {
+@@ -6208,7 +6208,7 @@ public class MessagesStorage extends BaseController {
                                  if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
                                      FileLog.d("XgRx db update reactions did=" + dialogId + " mid=" + msgId + " table=" + i + " stored=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(message.reactions) + " incoming=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(reactions));
                                  }
@@ -86,7 +86,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -24946,7 +24946,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -25405,7 +25405,7 @@ public class ChatActivity extends BaseFragment implements
                  if (!isFeedSearch() && filteredMessagesDict != null) {
                      MessageObject messageObject = filteredMessagesDict.get(msgId);
                      if (messageObject != null) {
@@ -95,7 +95,7 @@ index 0000000..0000000 100644
                          messageObject.forceUpdate = true;
                          messageObject.reactionsChanged = true;
                      }
-@@ -24956,7 +24956,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -25415,7 +25415,7 @@ public class ChatActivity extends BaseFragment implements
                      FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLRPC.TL_messageReactions) args[2]));
                  }
                  if (messageObject != null) {
@@ -104,7 +104,7 @@ index 0000000..0000000 100644
                      updateChangedMessageObject(messageObject, true);
                      invalidateMessagesVisiblePart();
                      if (did == dialog_id) {
-@@ -34947,7 +34947,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35563,7 +35563,7 @@ public class ChatActivity extends BaseFragment implements
      Runnable updateReactionRunnable;
  
      private void showMultipleReactionsPromo(View cell, ReactionsLayoutInBubble.VisibleReaction visibleReaction, int currentChosenReactions) {

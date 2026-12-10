@@ -5,7 +5,7 @@ Subject: stop read-metric, premium-promo and camera reporting behind a toggle
 
 ---
  .../main/java/org/telegram/messenger/ApplicationLoader.java   | 3 +++
- .../ui/Components/chat/ChatActivityMessageMetricsView.java    | 4 ++++
+ .../src/main/java/org/telegram/messenger/FeedReports.java     | 4 ++++
  .../src/main/java/org/telegram/ui/PremiumPreviewFragment.java | 4 ++++
  3 files changed, 11 insertions(+)
 
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoade
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -717,6 +717,9 @@ public class ApplicationLoader extends Application {
+@@ -735,6 +735,9 @@ public class ApplicationLoader extends Application {
      }
  
      public static void logDualCamera(boolean success, boolean vendor) {
@@ -23,21 +23,21 @@ index 0000000..0000000 100644
          applicationLoaderInstance.logDualCameraInternal(success, vendor);
      }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java b/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatActivityMessageMetricsView.java
-@@ -100,6 +100,10 @@ public class ChatActivityMessageMetricsView extends View implements ViewTreeObse
-     private Runnable pendingFlush;
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
+@@ -147,6 +147,10 @@ public final class FeedReports {
+         }
  
-     private void flushImpl() {
-+        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) {
-+            pendingMetrics.clear();
-+            return;
-+        }
-         if (pendingFlush != null) {
-             AndroidUtilities.cancelRunOnUIThread(pendingFlush);
-             pendingFlush = null;
+         private void flush() {
++            if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) {
++                pending.clear();
++                return;
++            }
+             AndroidUtilities.cancelRunOnUIThread(flush);
+             int now = (int) (SystemClock.elapsedRealtime() / 1000);
+             cancel(inFlight.due(now));
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java

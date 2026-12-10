@@ -4,59 +4,11 @@ Date: Wed, 4 Nov 2026 09:52:04 +0400
 Subject: [+] camera exposure and AE lock for the round-video engine
 
 ---
- .../messenger/camera/Camera2Session.java      | 17 ++---
  .../ui/Components/InstantCameraView2.java     | 20 ++++++
  .../round/RoundVideoCameraController.java     | 62 +++++++++++++++++++
  .../recorder/round/RoundVideoSession.java     | 43 +++++++++++++
- 4 files changed, 135 insertions(+), 7 deletions(-)
+ 3 files changed, 125 insertions(+)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java b/TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
-@@ -31,6 +31,8 @@ import android.view.WindowManager;
- import androidx.annotation.NonNull;
- import androidx.annotation.RequiresApi;
- 
-+import com.xgram.core.camera.ExposureEv;
-+
- import org.telegram.messenger.AndroidUtilities;
- import org.telegram.messenger.ApplicationLoader;
- import org.telegram.messenger.FileLog;
-@@ -537,25 +539,26 @@ public class Camera2Session {
-         return aeLocked;
-     }
- 
--    // xgram: raw device compensation steps, converted to/from human EV via getExposureCompensationStep()
-+    // xgram: raw device compensation steps; EV<->step conversion lives in ExposureEv (fractional step, rounding away from zero)
-     private int exposureCompensation = 0;
-     public boolean isFrontCamera() {
-         return isFront;
-     }
--    public float getExposureCompensationStep() {
--        Rational step = cameraCharacteristics != null ? cameraCharacteristics.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP) : null;
--        return step != null && step.floatValue() > 0f ? step.floatValue() : 1f;
-+    public Rational getExposureCompensationStep() {
-+        return cameraCharacteristics != null ? cameraCharacteristics.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP) : null;
-     }
-     public Range<Integer> getExposureCompensationRange() {
-         return cameraCharacteristics != null ? cameraCharacteristics.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE) : null;
-     }
-     public float getExposureCompensationEv() {
--        return exposureCompensation * getExposureCompensationStep();
-+        Rational step = getExposureCompensationStep();
-+        if (step == null) return 0f;
-+        return ExposureEv.stepsToEv(exposureCompensation, step.getNumerator(), step.getDenominator());
-     }
-     public void setExposureCompensationEv(float ev) {
-+        Rational step = getExposureCompensationStep();
-         Range<Integer> range = getExposureCompensationRange();
--        int raw = Math.round(ev / getExposureCompensationStep());
--        if (range != null) raw = Math.max(range.getLower(), Math.min(range.getUpper(), raw));
-+        int raw = step == null || range == null ? 0 : ExposureEv.evToSteps(ev, step.getNumerator(), step.getDenominator(), range.getLower(), range.getUpper());
-         if (exposureCompensation != raw) {
-             exposureCompensation = raw;
-             updateCaptureRequest();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
@@ -137,7 +89,7 @@ index 0000000..0000000 100644
  import java.io.IOException;
  import java.util.ArrayList;
  import java.util.Arrays;
-@@ -184,6 +187,8 @@ final class RoundVideoCameraController {
+@@ -186,6 +189,8 @@ final class RoundVideoCameraController {
      private volatile float zoomProgress;
      private float maximumZoomRatio = 1f;
      private boolean torchEnabled;
@@ -146,7 +98,7 @@ index 0000000..0000000 100644
      private boolean torchVerificationPending;
      private int torchVerificationFrames;
      private int torchVerificationRetries;
-@@ -372,6 +377,47 @@ final class RoundVideoCameraController {
+@@ -401,6 +406,47 @@ final class RoundVideoCameraController {
          return true;
      }
  
@@ -194,7 +146,7 @@ index 0000000..0000000 100644
      boolean stopSegment() {
          Handler handler = cameraHandler;
          if (!active || stopping || handler == null) return false;
-@@ -1688,6 +1734,7 @@ final class RoundVideoCameraController {
+@@ -1728,6 +1774,7 @@ final class RoundVideoCameraController {
          if (activeControls) {
              applyZoom(builder);
              applyTorch(builder);
@@ -202,7 +154,7 @@ index 0000000..0000000 100644
          } else {
              int[] aeModes = selection.characteristics.get(
                      CameraCharacteristics.CONTROL_AE_AVAILABLE_MODES
-@@ -1935,6 +1982,21 @@ final class RoundVideoCameraController {
+@@ -1975,6 +2022,21 @@ final class RoundVideoCameraController {
          }
      }
  
@@ -237,7 +189,7 @@ index 0000000..0000000 100644
  import android.view.TextureView;
  
  import androidx.annotation.MainThread;
-@@ -771,6 +773,47 @@ public final class RoundVideoSession {
+@@ -787,6 +789,47 @@ public final class RoundVideoSession {
          return true;
      }
  

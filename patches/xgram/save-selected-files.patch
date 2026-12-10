@@ -15,7 +15,7 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -909,6 +909,14 @@
+@@ -916,6 +916,14 @@
              android:permission="android.permission.BIND_JOB_SERVICE"
              android:foregroundServiceType="dataSync"
          />
@@ -34,7 +34,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -6511,7 +6511,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -6490,7 +6490,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                  "<?xpacket end=\"w\"?>";
      }
  
@@ -55,7 +55,7 @@ index 0000000..0000000 100644
  
      private ActionBarMenuItem speedItem;
      private ActionBarMenuItem gotoItem;
-@@ -879,6 +880,9 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
+@@ -877,6 +878,9 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
              }
              gotoItem = actionMode.addItemWithWidth(gotoItemId, R.drawable.msg_message, AndroidUtilities.dp(54), getString(R.string.AccDescrGoToMessage));
              forwardItem = actionMode.addItemWithWidth(forwardItemId, R.drawable.msg_forward, AndroidUtilities.dp(54), getString(R.string.Forward));
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
              deleteItem = actionMode.addItemWithWidth(deleteItemId, R.drawable.msg_delete, AndroidUtilities.dp(54), getString(R.string.Delete));
          }
          if (selectedMessagesCountTextView != null) {
-@@ -937,6 +941,11 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
+@@ -935,6 +939,11 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
      }
  
      public void onActionBarItemClick(int id) {
@@ -81,7 +81,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaL
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -1615,6 +1615,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1604,6 +1604,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
      private SharedMediaPreloader sharedMediaPreloader;
  
      private final static int forward = 100;
@@ -89,7 +89,7 @@ index 0000000..0000000 100644
      private final static int delete = 101;
      private final static int gotochat = 102;
      private final static int pin = 103;
-@@ -2046,6 +2047,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -2035,6 +2036,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              if (!isStoriesView()) {
                  gotoItem = createActionModeItem(context, gotochat, R.drawable.msg_message, getString(R.string.AccDescrGoToMessage));
                  forwardItem = createActionModeItem(context, forward, R.drawable.msg_forward, getString(R.string.Forward));
@@ -99,7 +99,7 @@ index 0000000..0000000 100644
              }
  
              pinItem = createActionModeItem(context, pin, R.drawable.msg_pin, getString(R.string.PinMessage));
-@@ -5042,6 +5046,11 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -5124,6 +5128,11 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
      }
  
      public void onActionBarItemClick(View v, int id) {
@@ -115,7 +115,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3966,7 +3966,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3963,7 +3963,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
              @Override
              public void onItemClick(int id) {

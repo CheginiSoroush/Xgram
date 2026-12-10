@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -1345,6 +1345,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -1180,6 +1180,9 @@ public class MessagesController extends BaseController implements NotificationCe
              if (com.xgram.helpers.dialogs.FolderMembershipHelper.isLocallyIncluded(accountInstance.getCurrentAccount(), id, dialogId)) {
                  return true;
              }
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
              if (d.folder_id != 0 && (flags & DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED) != 0) {
                  return false;
              }
-@@ -2470,6 +2473,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -2111,6 +2114,7 @@ public class MessagesController extends BaseController implements NotificationCe
                      putUsers(users, true);
                      putChats(chats, true);
                      dialogFiltersLoaded = true;
@@ -31,7 +31,7 @@ index 0000000..0000000 100644
                      getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
                      if (remote == 0) {
                          loadRemoteFilters(false);
-@@ -2854,6 +2858,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -2554,6 +2558,7 @@ public class MessagesController extends BaseController implements NotificationCe
      public void removeFilter(DialogFilter filter) {
          dialogFilters.remove(filter);
          dialogFiltersById.remove(filter.id);
@@ -43,7 +43,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -3120,7 +3120,8 @@ public class MessagesStorage extends BaseController {
+@@ -3734,7 +3734,8 @@ public class MessagesStorage extends BaseController {
                      FileLog.d("bots = " + bots[b][0] + ", " + bots[b][1]);
                  }
              }*/
@@ -53,7 +53,7 @@ index 0000000..0000000 100644
                  final boolean isFilter = a < N;
                  final boolean isMain = a == N;
                  final boolean isArchive = a == N + 1;
-@@ -3128,7 +3129,7 @@ public class MessagesStorage extends BaseController {
+@@ -3742,7 +3743,7 @@ public class MessagesStorage extends BaseController {
                  MessagesController.DialogFilter filter;
                  int flags;
                  if (a < N) {
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
                      if (filter.pendingUnreadCount >= 0) {
                          continue;
                      }
-@@ -3861,7 +3862,16 @@ public class MessagesStorage extends BaseController {
+@@ -4476,7 +4477,16 @@ public class MessagesStorage extends BaseController {
          storageQueue.postRunnable(() -> deleteDialogFilterInternal(filter));
      }
  
@@ -79,7 +79,7 @@ index 0000000..0000000 100644
          storageQueue.postRunnable(() -> {
              saveDialogFilterInternal(filter, atBegin, peers);
              calcUnreadCounters(false);
-@@ -3901,6 +3911,7 @@ public class MessagesStorage extends BaseController {
+@@ -4516,6 +4526,7 @@ public class MessagesStorage extends BaseController {
      }
  
      public void saveDialogFiltersOrder() {
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
          ArrayList<MessagesController.DialogFilter> filtersFinal = new ArrayList<>(getMessagesController().dialogFilters);
          storageQueue.postRunnable(() -> {
              dialogFilters.clear();
-@@ -6722,7 +6733,8 @@ public class MessagesStorage extends BaseController {
+@@ -7340,7 +7351,8 @@ public class MessagesStorage extends BaseController {
              }
          }*/
  
@@ -97,7 +97,7 @@ index 0000000..0000000 100644
              final boolean isFilter = a < N;
              final boolean isMain = a == N;
              final boolean isArchive = a == N + 1;
-@@ -6731,7 +6743,7 @@ public class MessagesStorage extends BaseController {
+@@ -7349,7 +7361,7 @@ public class MessagesStorage extends BaseController {
              MessagesController.DialogFilter filter;
              int flags;
              if (a < N) {
@@ -106,7 +106,7 @@ index 0000000..0000000 100644
                  if (filter.pendingUnreadCount < 0) {
                      continue;
                  }
-@@ -18494,8 +18506,9 @@ public class MessagesStorage extends BaseController {
+@@ -19342,8 +19354,9 @@ public class MessagesStorage extends BaseController {
  
      public void resetAllUnreadCounters(boolean muted) {
          if (muted && FolderHelper.isMuteFilteringActive()) muted = false;

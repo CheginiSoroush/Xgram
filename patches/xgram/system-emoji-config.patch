@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.jav
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
-@@ -617,7 +617,7 @@ public class SharedConfig {
+@@ -613,7 +613,7 @@ public class SharedConfig {
              bubbleRadius = preferences.getInt("bubbleRadius", 17);
              ivFontSize = preferences.getInt("iv_font_size", fontSize);
              allowBigEmoji = preferences.getBoolean("allowBigEmoji", true);
@@ -19,4 +19,4 @@ index 0000000..0000000 100644
 +            useSystemEmoji = com.xgram.XgConfig.USE_SYSTEM_EMOJI.getValue();
              useSystemBoldFont = preferences.getBoolean("useSystemBoldFont", false);
              forceForumTabs = preferences.getBoolean("forceForumTabs", false);
-             fastWallpaperDisabled = preferences.getBoolean("fastWallpaperDisabled", false);
+             profileNewDesign = preferences.getBoolean("profileNewDesign", false);

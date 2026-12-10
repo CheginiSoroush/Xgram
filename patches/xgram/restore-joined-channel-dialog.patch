@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -8038,6 +8038,8 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5771,6 +5771,8 @@ public class MessagesController extends BaseController implements NotificationCe
                              dialog.view_forum_as_messages = res.full_chat.view_forum_as_messages;
                              getMessagesStorage().setDialogViewThreadAsMessages(dialogId, res.full_chat.view_forum_as_messages);
                          }
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
                      }
                  });
              } else {
-@@ -13146,6 +13148,14 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -11004,6 +11006,14 @@ public class MessagesController extends BaseController implements NotificationCe
          getNotificationsController().deleteAllNotificationChannels();
      }
  
@@ -36,7 +36,7 @@ index 0000000..0000000 100644
      protected void loadUnknownDialog(final TLRPC.InputPeer peer, long taskId) {
          if (peer == null) {
              return;
-@@ -17522,6 +17532,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -15416,6 +15426,7 @@ public class MessagesController extends BaseController implements NotificationCe
              channelPts = channelsPts.get(channelId);
              if (channelPts != 0) {
                  AndroidUtilities.runOnUIThread(() -> {
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
                      NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onReceivedChannelDifference, channelId);
                  });
                  return;
-@@ -18532,6 +18543,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -16427,6 +16438,7 @@ public class MessagesController extends BaseController implements NotificationCe
          pushMessages.add(obj);
  
          getMessagesStorage().putMessages(messagesArr, true, true, false, 0, 0, 0);
@@ -56,7 +56,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -18081,6 +18081,18 @@ public class MessagesStorage extends BaseController {
+@@ -18927,6 +18927,18 @@ public class MessagesStorage extends BaseController {
          });
      }
  

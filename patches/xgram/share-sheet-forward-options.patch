@@ -1,8 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 10 Dec 2026 00:00:00 +0000
+Date: Thu, 10 Dec 2026 00:00:00 +0000
 Subject: [PATCH] share sheet: forward hub v18 - real caption edit after the
- forward lands, edited posts never carry attribution
+
+forward lands, edited posts never carry attribution
 
 v17 wrote the editor text onto the source message's messageOwner.message
 before the forward call - but with hideCaption forced true the local-copy
@@ -27,9 +28,32 @@ v18 changes:
 - onSendClicked only reads the editor while Edit is ON - toggling Edit off
   now really cancels a typed edit at send time;
 - text-only selections skip the edit (no media to carry a caption).
+---
+ .../messenger/SendMessagesHelper.java         |  53 ++
+ .../telegram/ui/Components/ShareAlert.java    | 643 +++++++++++++++++-
+ .../src/main/res/drawable/xg_fwd_chip_all.xml |   9 +
+ .../main/res/drawable/xg_fwd_chip_bots.xml    |   9 +
+ .../res/drawable/xg_fwd_chip_channels.xml     |   9 +
+ .../res/drawable/xg_fwd_chip_contacts.xml     |   9 +
+ .../main/res/drawable/xg_fwd_chip_groups.xml  |   9 +
+ .../src/main/res/drawable/xg_fwd_edit.xml     |   9 +
+ .../src/main/res/drawable/xg_fwd_quote.xml    |   9 +
+ .../src/main/res/drawable/xg_fwd_text.xml     |   9 +
+ .../src/main/res/values-fa/strings.xml        |  14 +
+ TMessagesProj/src/main/res/values/strings.xml |  11 +
+ 12 files changed, 777 insertions(+), 16 deletions(-)
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
+ create mode 100644 TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
+ create mode 100644 TMessagesProj/src/main/res/values-fa/strings.xml
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-index ef661a9..00ceeda 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 @@ -2238,6 +2238,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
@@ -121,7 +145,7 @@ index ef661a9..00ceeda 100644
                                              newMsgArr.remove(index);
                                              final int oldId = newMsgObj1.id;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-index 2734d53..09eb300 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 @@ -48,6 +48,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
@@ -140,7 +164,7 @@ index 2734d53..09eb300 100644
  import org.telegram.ui.Components.Forum.ForumUtilities;
  import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
  import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
-@@ -179,6 +181,33 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -178,6 +180,33 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
      protected LongSparseArray<TLRPC.Dialog> selectedDialogs = new LongSparseArray<>();
      protected Map<TLRPC.Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
      private SwitchView switchView;
@@ -174,7 +198,7 @@ index 2734d53..09eb300 100644
      private int containerViewTop = -1;
      private boolean fullyShown = false;
      private boolean includeStory;
-@@ -695,15 +724,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -667,15 +696,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  int availableHeight = totalHeight - getPaddingTop();
  
                  int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
@@ -198,7 +222,7 @@ index 2734d53..09eb300 100644
                  if (NonIslandHelper.chatElements() && pickerBottom != null && timestampFrameLayout == null) {
                      final LayoutParams lp = (LayoutParams) pickerBottom.getLayoutParams();
                      lp.height = dp(48) + systemInsets.bottom;
-@@ -1104,7 +1137,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1076,7 +1109,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              AndroidUtilities.showKeyboard(searchView.editText);
          });
  
@@ -288,7 +312,7 @@ index 2734d53..09eb300 100644
          topicsBackActionBar = new ActionBar(context);
          topicsBackActionBar.setOccupyStatusBar(false);
          topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-@@ -1181,7 +1295,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1153,7 +1267,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -297,7 +321,7 @@ index 2734d53..09eb300 100644
              }
  
              @Override
-@@ -1261,7 +1375,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1233,7 +1347,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -306,7 +330,7 @@ index 2734d53..09eb300 100644
              }
  
              @Override
-@@ -1362,14 +1476,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1334,14 +1448,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
  
          FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
@@ -323,7 +347,7 @@ index 2734d53..09eb300 100644
  
          frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
          frameLayoutParams.bottomMargin = dp(48);
-@@ -1777,7 +1891,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1749,7 +1863,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          writeButton.setCirclePadding(dp(1), dp(6));
          writeButton.newCounterPos = true;
          writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
@@ -332,7 +356,7 @@ index 2734d53..09eb300 100644
          writeButton.setOnLongClickListener(v -> {
              return onSendLongClick(writeButton);
          });
-@@ -2042,6 +2156,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2013,6 +2127,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
              if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
                  selectedTopicDialog = dialog;
@@ -340,7 +364,7 @@ index 2734d53..09eb300 100644
                  topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
                  AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
                  NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
-@@ -2173,6 +2288,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2144,6 +2259,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          }
          TLRPC.Dialog dialog = selectedTopicDialog;
          selectedTopicDialog = null;
@@ -348,7 +372,7 @@ index 2734d53..09eb300 100644
  
          View cell = null;
          for (int i = 0; i < getMainGridView().getChildCount(); i++) {
-@@ -2385,7 +2501,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2356,7 +2472,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -357,7 +381,7 @@ index 2734d53..09eb300 100644
          });
          ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
          if (darkTheme) {
-@@ -2399,7 +2515,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2370,7 +2486,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -366,7 +390,7 @@ index 2734d53..09eb300 100644
          });
          setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
  
-@@ -2533,14 +2649,29 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2504,14 +2620,29 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                      if (replyTopMsg != null) {
                          replyTopMsg.isTopicMainMessage = true;
                      }
@@ -398,7 +422,7 @@ index 2734d53..09eb300 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2697,6 +2828,474 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2668,6 +2799,474 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -873,7 +897,7 @@ index 2734d53..09eb300 100644
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -3000,6 +3599,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2971,6 +3570,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
@@ -891,7 +915,7 @@ index 2734d53..09eb300 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3062,7 +3672,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3033,7 +3643,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -900,7 +924,7 @@ index 2734d53..09eb300 100644
                      break;
                  }
              }
-@@ -3609,7 +4219,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3580,7 +4190,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -909,7 +933,7 @@ index 2734d53..09eb300 100644
                      break;
                  }
                  case 2: {
-@@ -3854,6 +4464,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3825,6 +4435,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;
@@ -919,7 +943,7 @@ index 2734d53..09eb300 100644
              if (searchIsVisible) {
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
 new file mode 100644
-index 0000000..ec2beba
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_all.xml
 @@ -0,0 +1,9 @@
@@ -934,7 +958,7 @@ index 0000000..ec2beba
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
 new file mode 100644
-index 0000000..e46d3c3
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_bots.xml
 @@ -0,0 +1,9 @@
@@ -949,7 +973,7 @@ index 0000000..e46d3c3
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
 new file mode 100644
-index 0000000..58fd500
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_channels.xml
 @@ -0,0 +1,9 @@
@@ -964,7 +988,7 @@ index 0000000..58fd500
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
 new file mode 100644
-index 0000000..2a5d2be
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_contacts.xml
 @@ -0,0 +1,9 @@
@@ -979,7 +1003,7 @@ index 0000000..2a5d2be
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
 new file mode 100644
-index 0000000..c3aa599
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_chip_groups.xml
 @@ -0,0 +1,9 @@
@@ -994,7 +1018,7 @@ index 0000000..c3aa599
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
 new file mode 100644
-index 0000000..1eb7c97
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_edit.xml
 @@ -0,0 +1,9 @@
@@ -1009,7 +1033,7 @@ index 0000000..1eb7c97
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
 new file mode 100644
-index 0000000..aad4b30
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_quote.xml
 @@ -0,0 +1,9 @@
@@ -1024,7 +1048,7 @@ index 0000000..aad4b30
 +</vector>
 diff --git a/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
 new file mode 100644
-index 0000000..e6d9639
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/xg_fwd_text.xml
 @@ -0,0 +1,9 @@
@@ -1039,7 +1063,7 @@ index 0000000..e6d9639
 +</vector>
 diff --git a/TMessagesProj/src/main/res/values-fa/strings.xml b/TMessagesProj/src/main/res/values-fa/strings.xml
 new file mode 100644
-index 0000000..3770fed
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/values-fa/strings.xml
 @@ -0,0 +1,14 @@
@@ -1058,7 +1082,7 @@ index 0000000..3770fed
 +    <string name="ShareForwardText">متن</string>
 +</resources>
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
-index a70d3aa..dceb22c 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
 +++ b/TMessagesProj/src/main/res/values/strings.xml
 @@ -1368,6 +1368,17 @@

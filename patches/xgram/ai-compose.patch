@@ -4,15 +4,15 @@ Date: Sat, 1 Aug 2026 17:52:54 +0300
 Subject: Client-side AI compose with custom endpoints
 
 ---
- .../telegram/tgnet/ConnectionsManager.java    |  9 ++++++++
- .../ui/Components/ChatActivityEnterView.java  | 21 ++++++++++++++++++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
+ .../telegram/tgnet/ConnectionsManager.java    |  9 +++
+ .../ui/Components/ChatActivityEnterView.java  | 78 ++++++++++++++++++-
+ 2 files changed, 85 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -417,6 +417,9 @@ public class ConnectionsManager extends BaseController {
+@@ -418,6 +418,9 @@ public class ConnectionsManager extends BaseController {
          if (BuildVars.LOGS_ENABLED) {
              FileLog.d("send request " + object + " with token = " + requestToken);
          }
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
          try {
              NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
              object.serializeToStream(buffer);
-@@ -609,6 +612,12 @@ public class ConnectionsManager extends BaseController {
+@@ -610,6 +613,12 @@ public class ConnectionsManager extends BaseController {
  
      public void cancelRequest(int token, boolean notifyServer, Runnable onCancelled) {
          Utilities.stageQueue.postRunnable(() -> {
@@ -39,10 +39,14 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -4054,6 +4054,22 @@ public class ChatActivityEnterView extends FrameLayout implements
-         aiButton.setOnClickListener(v -> {
-             MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
-             final long dialogId = parentFragment != null ? parentFragment.getDialogId() : dialog_id;
+@@ -4272,7 +4272,78 @@ public class ChatActivityEnterView extends FrameLayout implements
+         textFieldContainer.addView(aiButton, LayoutHelper.createFrame(DEFAULT_HEIGHT, DEFAULT_HEIGHT, Gravity.TOP | Gravity.LEFT, 0, 1, 0, 0));
+         aiButton.setContentDescription(getString(R.string.AIEditor));
+         ScaleStateListAnimator.apply(aiButton);
+-        aiButton.setOnClickListener(v -> openAiEditor());
++        aiButton.setOnClickListener(v -> {
++            MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
++            final long dialogId = parentFragment != null ? parentFragment.getDialogId() : dialog_id;
 +            if (com.xgram.helpers.ai.AiComposeHelper.useOwnEditor() && !richDraftActive) {
 +                if (messageEditText == null) return;
 +                com.xgram.helpers.ai.AiComposeHelper.showEditor(getContext(), messageEditText.getText(), text -> {
@@ -59,10 +63,63 @@ index 0000000..0000000 100644
 +                });
 +                return;
 +            }
-             if (richDraftActive) {
-                 if (richDraftMessage == null) return;
-                 new AIEditorAlert(getContext(), resourcesProvider)
-@@ -8400,7 +8416,9 @@ public class ChatActivityEnterView extends FrameLayout implements
++            if (richDraftActive) {
++                if (richDraftMessage == null) return;
++                new AIEditorAlert(getContext(), resourcesProvider)
++                    .setText(richDraftMessage)
++                    .setOnUseRich(this::saveRichDraft)
++                    .setOnSendRich(dialogId, (rich, scheduleDate, scheduleRepeatPeriod, notify) -> {
++                        saveRichDraft(rich);
++                        if (isInScheduleMode() && scheduleDate == 0) {
++                            AlertsCreator.createScheduleDatePickerDialog(parentActivity, dialogId, new AlertsCreator.ScheduleDatePickerDelegate() {
++                                @Override
++                                public void didSelectDate(boolean notify2, int scheduleDate2, int scheduleRepeatPeriod2) {
++                                    sendMessageInternal(notify2, scheduleDate2, scheduleRepeatPeriod2, 0, true);
++                                }
++                            }, resourcesProvider);
++                        } else {
++                            sendMessageInternal(notify, scheduleDate, scheduleRepeatPeriod, 0, true);
++                        }
++                    })
++                    .show();
++                return;
++            }
++            if (messageEditText == null) return;
++            new AIEditorAlert(getContext(), resourcesProvider)
++                .setText(messageEditText.getText())
++                .setOnAlwaysChanged(this::updateAiAlways) // [AI-ALWAYS]
++                .setOnUse(text -> {
++                    messageEditText.setText(text);
++                    messageEditText.setSelection(text.length(), text.length());
++                })
++                .setOnSend(dialogId, editingMessageObject != null, (text, scheduleDate, scheduleRepeatPeriod, notify) -> {
++                    messageEditText.setText(text);
++                    if (editingMessageObject != null) {
++                        doneEditingMessage();
++                    } else {
++                        if (isInScheduleMode() && scheduleDate == 0) {
++                            AlertsCreator.createScheduleDatePickerDialog(parentActivity, dialogId, new AlertsCreator.ScheduleDatePickerDelegate() {
++                                @Override
++                                public void didSelectDate(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
++                                    final boolean shownDialog = sendMessageInternal(notify, scheduleDate, scheduleRepeatPeriod, 0, true);
++                                    if (messageSendPreview != null) {
++                                        messageSendPreview.dismiss(!shownDialog);
++                                        messageSendPreview = null;
++                                    }
++                                }
++                            }, resourcesProvider);
++                        } else {
++                            sendMessageInternal(notify, scheduleDate, scheduleRepeatPeriod, 0, true);
++                        }
++                    }
++                })
++                .show();
++        });
++
+         aiButton.setVisibility(View.GONE);
+         aiButton.setAlpha(0.0f);
+         aiButton.setScaleX(0.6f);
+@@ -8846,7 +8917,9 @@ public class ChatActivityEnterView extends FrameLayout implements
  
          if (shownAiButton == show) return;
          if (show) {
@@ -73,7 +130,7 @@ index 0000000..0000000 100644
          }
          shownAiButton = show;
          aiButton.setVisibility(View.VISIBLE);
-@@ -8425,6 +8443,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8871,6 +8944,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              }
  
              if (

@@ -6,14 +6,13 @@ Subject: Fast binary cache and eliminate redundant reload in LocaleController
 ---
  .../telegram/messenger/ApplicationLoader.java |  9 ++++++--
  .../telegram/messenger/LocaleController.java  | 23 +++++++++++++++----
- .../telegram/tgnet/ConnectionsManager.java    |  2 +-
- 3 files changed, 26 insertions(+), 8 deletions(-)
+ 2 files changed, 25 insertions(+), 7 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -276,8 +276,10 @@ public class ApplicationLoader extends Application {
+@@ -277,8 +277,10 @@ public class ApplicationLoader extends Application {
  
          MediaController.getInstance();
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
@@ -26,7 +25,7 @@ index 0000000..0000000 100644
          }
          BillingController.getInstance().startConnection();
          // HTML widgets: the isolated engine's process up front, after the app's own start, so that a widget's first
-@@ -294,6 +296,9 @@ public class ApplicationLoader extends Application {
+@@ -297,6 +299,9 @@ public class ApplicationLoader extends Application {
  
      private static void initAccount(int a) {
          UserConfig.getInstance(a).loadConfig();
@@ -93,16 +92,3 @@ index 0000000..0000000 100644
          } else {
              Locale newLocale = newConfig.locale;
              if (newLocale != null) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-+++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -766,7 +766,7 @@ public class ConnectionsManager extends BaseController {
-             packageId = "";
-         }
- 
--        native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
-+        native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.getDevicePerformanceClass());
-         checkConnection();
-     }
- 

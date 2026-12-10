@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -307,7 +307,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -306,7 +306,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
  
  
      private ThemeRevealView themeSwitchImageView;
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
      public ActionBarLayout actionBarLayout;
      private ActionBarLayout layersActionBarLayout;
      public ActionBarLayout rightActionBarLayout;
-@@ -7278,6 +7278,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7298,6 +7298,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              onResumeStaticCallback.run();
              onResumeStaticCallback = null;
          }
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
          if (Theme.selectedAutoNightType == Theme.AUTO_NIGHT_TYPE_SYSTEM) {
              Theme.checkAutoNightThemeConditions();
          }
-@@ -7733,6 +7734,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7742,6 +7743,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                      }
                      themeSwitchImageView.setImageBitmap(bitmap);
                      themeSwitchImageView.setVisibility(View.VISIBLE);

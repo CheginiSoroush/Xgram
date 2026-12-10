@@ -11,16 +11,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -923,7 +923,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -757,7 +757,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public int getMaxUserReactionsCount() {
--        return getUserConfig().isPremium() && !com.xgram.XgConfig.LOCAL_PREMIUM.getValue() ? reactionsUserMaxPremium : reactionsUserMaxDefault;
-+        return getUserConfig().isPremium() ? reactionsUserMaxPremium : reactionsUserMaxDefault;
+-        return getUserConfig().isPremium() && !com.xgram.XgConfig.LOCAL_PREMIUM.getValue() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
++        return getUserConfig().isPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
      }
  
      public int getChatReactionsCount() {
-@@ -7094,7 +7094,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4827,7 +4827,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (user == null) {
              return false;
          }

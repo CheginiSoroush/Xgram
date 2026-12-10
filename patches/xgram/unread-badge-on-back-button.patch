@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.jav
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
-@@ -213,6 +213,15 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -217,6 +217,15 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
      public int xg_glassTitleRight;
      public int xg_glassTop;
      public int xg_glassBottom;
@@ -29,9 +29,9 @@ index 0000000..0000000 100644
  
      public void setGlassOnlyBack() {
          glassOnlyBack = true;
-@@ -586,7 +595,10 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -590,7 +599,10 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
              canvas.save();
-             canvas.clipRect(0, -getTranslationY() + (occupyStatusBar ? AndroidUtilities.statusBarHeight : 0), getMeasuredWidth(), getMeasuredHeight());
+             canvas.clipRect(0, -getTranslationY() + (occupyStatusBar ? getStatusBarInset() : 0), getMeasuredWidth(), getMeasuredHeight());
          }
 +        final boolean xg_badged = xg_backBadge != null && child == backButtonImageView;
 +        if (xg_badged) xg_backBadge.beforeBack(canvas);
@@ -40,7 +40,7 @@ index 0000000..0000000 100644
          if (supportsHolidayImage && !titleOverlayShown && !LocaleController.isRTL && (child == titleTextView[0] || child == titleTextView[1] || child == titlesContainer && useContainerForTitles)) {
              Drawable drawable = Theme.getCurrentHolidayDrawable();
              if (drawable != null) {
-@@ -2638,7 +2650,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -2654,7 +2666,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                  chatAvatarContainer == null ? 0 : chatAvatarContainer.xg_getMenuSlotAvatarReserve());
  
          // xgram: back button's own slot; both the symmetric room and the placement clamp derive from it.
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
          // xgram: static avatar only needs the placement clamp, not the symmetric room -- it implies the compact pill, so clamping is enough to keep clear of it.
          final int leftLimit = Math.max(baseLeft,
                  chatAvatarContainer == null ? 0 : chatAvatarContainer.xg_getStaticAvatarReserve());
-@@ -2687,7 +2699,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -2703,7 +2715,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
          } else {
              // xgram: not centered -- pill spans the full back-button-to-menu room, container stays at its own margins (left-aligned), unlike stock's shrink-then-recenter.
              final int stockRightOffset = lerp(menuWidthWithPadding, Math.max(menuWidthWithPadding, p + s), chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
@@ -58,7 +58,7 @@ index 0000000..0000000 100644
              leftDefault = stockLeft;
              rightDefault = width - stockRightOffset;
              if (chatAvatarContainer != null && chatAvatarContainer.getLayoutParams() instanceof MarginLayoutParams) {
-@@ -2764,7 +2776,8 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -2780,7 +2792,8 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                  || (animatorMenuItemsWidth != null && animatorMenuItemsWidth.isAnimating())
                  || (animatorHasMenuItems != null && animatorHasMenuItems.isAnimating())
                  || (animatorAvatarContainerWidth != null && animatorAvatarContainerWidth.isAnimating())
@@ -68,7 +68,7 @@ index 0000000..0000000 100644
      }
  
      public boolean xg_hideChatPill() {
-@@ -2852,7 +2865,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
+@@ -2868,7 +2881,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
              }
          }
          if (glassDrawableBack != null && hasBackButton && !xg_nonIsland) {
@@ -112,7 +112,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -2945,6 +2945,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -3001,6 +3001,7 @@ public class ChatActivity extends BaseFragment implements
              observersGroup.add(NotificationCenter.didLoadSponsoredMessages);
          }
          observersGroup
@@ -120,7 +120,7 @@ index 0000000..0000000 100644
              .add(NotificationCenter.updatedChatRanks)
              .add(NotificationCenter.premiumFloodWaitReceived)
              .add(NotificationCenter.messagesDidLoad)
-@@ -3789,6 +3790,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -3871,6 +3872,7 @@ public class ChatActivity extends BaseFragment implements
          } else {
              actionBar.setBackButtonDrawable(new BackDrawable(isReport()));
          }
@@ -128,7 +128,7 @@ index 0000000..0000000 100644
  
          actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
              @Override
-@@ -21951,6 +21953,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -22375,6 +22377,8 @@ public class ChatActivity extends BaseFragment implements
      public void didReceivedNotification(int id, int account, final Object... args) {
          if (id == NotificationCenter.messagesDidLoad) {
              didReceivedNotification_messagesDidLoad(id, account, args);

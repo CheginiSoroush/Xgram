@@ -96,9 +96,9 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -12398,6 +12398,9 @@ public class MessageObject {
+@@ -12408,6 +12408,9 @@ public class MessageObject {
                  if (!mediaExists) {
-                     mediaExists = file.exists();
+                     mediaExists = FilePathDatabase.fileExists(file);
                  }
 +                if (!mediaExists && currentPhotoObject.location != null && currentPhotoObject.location.volume_id != 0) {
 +                    mediaExists = FileLoader.getInstance(currentAccount).getPathToAttach(currentPhotoObject, null, false, useFileDatabaseQueue).exists();

@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4086,8 +4086,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -4168,8 +4168,6 @@ public class ChatActivity extends BaseFragment implements
                      openTopicsPanel();
                  } else if (id == chat_menu_topic_create) {
                      presentFragment(TopicCreateFragment.create(-dialog_id, 0).setOpenInChatActivity(ChatActivity.this));
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
                  } else if (id == 889) {
                      sendDebugRichMessage();
                  }
-@@ -4570,10 +4568,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -4652,10 +4650,6 @@ public class ChatActivity extends BaseFragment implements
              }
          }
  
@@ -36,7 +36,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -678,7 +678,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -705,7 +705,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
  
          if (BuildConfig.DEBUG_PRIVATE_VERSION) {

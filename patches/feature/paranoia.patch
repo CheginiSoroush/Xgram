@@ -12,7 +12,7 @@ Subject: paranoia mode (hide chats, accounts, disguise as stock app)
  .../messenger/NotificationsController.java    |  3 ++
  .../ui/Adapters/DialogsSearchAdapter.java     |  7 +++-
  .../ui/Adapters/SearchAdapterHelper.java      |  8 ++---
- .../java/org/telegram/ui/CallLogActivity.java |  4 +++
+ .../java/org/telegram/ui/CallLogActivity.java |  2 ++
  .../ui/Cells/AppIconsSelectorCell.java        |  1 +
  .../org/telegram/ui/Cells/SessionCell.java    |  4 +++
  .../ui/Components/SharedMediaLayout.java      | 12 +++----
@@ -27,40 +27,33 @@ Subject: paranoia mode (hide chats, accounts, disguise as stock app)
  .../telegram/ui/Stars/StarsController.java    |  3 ++
  .../ui/Stories/StoriesController.java         | 33 ++++++++++++++++++
  .../org/telegram/ui/Wallet/GramWallet.java    |  2 +-
- 23 files changed, 133 insertions(+), 30 deletions(-)
+ 23 files changed, 131 insertions(+), 30 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-@@ -136,7 +136,15 @@ public class AppGlobalConfig {
+@@ -201,7 +201,19 @@ public class AppGlobalConfig {
+     public final ConfigStringSet botAllowedSuffixes = ConfigStringSet.builder().name("bot_allowed_suffixes").defaultValue(Collections.singleton("bot")).build(registry);
  
-     public final ConfigStringSet botAllowedSuffixes = ofStringSet("bot_allowed_suffixes", Collections.singleton("bot"));
- 
--    public final ConfigBoolean walletAvailable = ofBoolean("wallet_available", BuildVars.DEBUG_VERSION);
-+    public final ConfigBoolean walletAvailable = new ConfigBoolean("wallet_available", BuildVars.DEBUG_VERSION) {
+     /** The built-in wallet: switched off by leaving the key out, so an absent key is the default. */
+-    public final ConfigBoolean walletAvailable = ConfigBoolean.builder().name("wallet_available").defaultValue(BuildVars.DEBUG_VERSION).ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean walletAvailableServer = ConfigBoolean.builder().name("wallet_available").defaultValue(BuildVars.DEBUG_VERSION).ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    // xg: paranoia hides the wallet for locked profiles
++    public final ConfigBoolean walletAvailable = new ConfigBoolean() {
 +        @Override
-+        public boolean get() {
-+            return super.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet();
-+        }
++        @NonNull
++        public String key() { return walletAvailableServer.key(); }
++        @Override
++        public boolean get() { return walletAvailableServer.get() && !com.xgram.helpers.security.ParanoiaHelper.shouldHideWallet(); }
++        @Override
++        public void addListener(@NonNull Runnable listener) { walletAvailableServer.addListener(listener); }
++        @Override
++        public void removeListener(@NonNull Runnable listener) { walletAvailableServer.removeListener(listener); }
 +    };
-+    {
-+        map.put("wallet_available", walletAvailable.handler);
-+    }
-     public final ConfigBoolean walletPaidMessageRecipientMessageAmountCheck = ofBoolean("wallet_paid_message_recipient_message_amount_check", true);
-     public final ConfigLong walletTransferMinNanos = ofLong("wallet_transfer_min_nanos", 100_000_000);
-     public final ConfigLong walletGaslessMinNanos = ofLong("wallet_gasless_min_nanos", 100_000_000);
-@@ -519,6 +527,10 @@ public class AppGlobalConfig {
-             return handler.value;
-         }
- 
-+        public boolean xg_getUnfiltered() {
-+            return handler.value;
-+        }
-+
-         private static class Internal implements ConfigInternal {
-             private final String name;
-             private final boolean defaultValue;
+     public final ConfigBoolean walletPaidMessageRecipientMessageAmountCheck = ConfigBoolean.builder().name("wallet_paid_message_recipient_message_amount_check").defaultValue(true).build(registry);
+     public final ConfigLong walletTransferMinNanos = ConfigLong.builder().name("wallet_transfer_min_nanos").defaultValue(100_000_000).range(0, Long.MAX_VALUE).build(registry);
+     public final ConfigLong walletGaslessMinNanos = ConfigLong.builder().name("wallet_gasless_min_nanos").defaultValue(100_000_000).range(0, Long.MAX_VALUE).build(registry);
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java
@@ -121,7 +114,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -8044,7 +8044,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5777,7 +5777,7 @@ public class MessagesController extends BaseController implements NotificationCe
                          getMediaDataController().putBotInfo(user.id, userFull.bot_info);
                      }
                      int index = blockePeers.indexOfKey(user.id);
@@ -130,7 +123,7 @@ index 0000000..0000000 100644
                          if (index < 0) {
                              blockePeers.put(user.id, 1);
                              getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
-@@ -8995,7 +8995,10 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -6826,7 +6826,10 @@ public class MessagesController extends BaseController implements NotificationCe
          if (blockePeers.indexOfKey(id) >= 0) {
              return;
          }
@@ -142,7 +135,7 @@ index 0000000..0000000 100644
          if (user != null) {
              if (user.bot) {
                  getMediaDataController().removeInline(id);
-@@ -9003,7 +9006,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -6834,7 +6837,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  getMediaDataController().removePeer(id);
              }
          }
@@ -151,7 +144,7 @@ index 0000000..0000000 100644
              totalBlockedCount++;
          }
          getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
-@@ -9188,8 +9191,10 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7019,8 +7022,10 @@ public class MessagesController extends BaseController implements NotificationCe
                  return;
              }
          }
@@ -164,7 +157,7 @@ index 0000000..0000000 100644
          if (user != null) {
              req.id = getInputPeer(user);
          } else {
-@@ -9209,7 +9214,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7040,7 +7045,7 @@ public class MessagesController extends BaseController implements NotificationCe
          }
          loadingBlockedPeers = true;
          TLRPC.TL_contacts_getBlocked req = new TLRPC.TL_contacts_getBlocked();
@@ -173,7 +166,7 @@ index 0000000..0000000 100644
          req.limit = reset ? 20 : 100;
          getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
              if (response != null) {
-@@ -9219,13 +9224,16 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7050,13 +7055,16 @@ public class MessagesController extends BaseController implements NotificationCe
                  getMessagesStorage().putUsersAndChats(res.users, res.chats, true, true);
                  if (reset) {
                      blockePeers.clear();
@@ -190,7 +183,7 @@ index 0000000..0000000 100644
                  loadingBlockedPeers = false;
                  getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
              }
-@@ -9934,7 +9942,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7762,7 +7770,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public ArrayList<TLRPC.Dialog> getAllDialogs() {
@@ -199,7 +192,7 @@ index 0000000..0000000 100644
      }
  
      public void putDialogsEndReachedAfterRegistration() {
-@@ -9955,7 +9963,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7783,7 +7791,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public boolean hasHiddenArchive() {
@@ -208,7 +201,7 @@ index 0000000..0000000 100644
      }
  
  
-@@ -10778,7 +10786,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8610,7 +8618,7 @@ public class MessagesController extends BaseController implements NotificationCe
                      StarsController.getInstance(currentAccount).invalidateProfileGifts(info);
  
                      int index = blockePeers.indexOfKey(user.id);
@@ -217,7 +210,7 @@ index 0000000..0000000 100644
                          if (index < 0) {
                              blockePeers.put(user.id, 1);
                              getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
-@@ -19537,7 +19545,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -17433,7 +17441,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  TL_update.TL_updatePeerBlocked finalUpdate = (TL_update.TL_updatePeerBlocked) baseUpdate;
                  getMessagesStorage().getStorageQueue().postRunnable(() -> AndroidUtilities.runOnUIThread(() -> {
                      long id = MessageObject.getPeerId(finalUpdate.peer_id);
@@ -226,7 +219,7 @@ index 0000000..0000000 100644
                          if (blockePeers.indexOfKey(id) < 0) {
                              blockePeers.put(id, 1);
                          }
-@@ -22541,6 +22549,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20464,6 +20472,7 @@ public class MessagesController extends BaseController implements NotificationCe
          }
          for (int a = 0, N = allDialogs.size(); a < N; a++) {
              TLRPC.Dialog d = allDialogs.get(a);
@@ -234,7 +227,7 @@ index 0000000..0000000 100644
              final boolean isCommunity = d instanceof TLRPC.TL_dialogCommunity;
              if (d instanceof TLRPC.TL_dialog || isCommunity) {
                  long dialogId = d.id;
-@@ -22755,6 +22764,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20700,6 +20709,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  }
                  for (int a = 0, N = allDialogs.size(); a < N; a++) {
                      final TLRPC.Dialog d = allDialogs.get(a);
@@ -242,7 +235,7 @@ index 0000000..0000000 100644
                      final boolean isCommunity = d instanceof TLRPC.TL_dialogCommunity;
                      if (d instanceof TLRPC.TL_dialog || isCommunity) {
                          long dialogId = d.id;
-@@ -22796,6 +22806,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20742,6 +20752,7 @@ public class MessagesController extends BaseController implements NotificationCe
          }
          for (int a = 0, N = allDialogs.size(); a < N; a++) {
              TLRPC.Dialog d = allDialogs.get(a);
@@ -250,7 +243,7 @@ index 0000000..0000000 100644
              if (d instanceof TLRPC.TL_dialog) {
                  ArrayList<MessageObject> messageObjects = dialogMessage.get(d.id);
                  if (messageObjects != null) {
-@@ -22926,6 +22937,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -20872,6 +20883,9 @@ public class MessagesController extends BaseController implements NotificationCe
          }
  
          hasArchivedChats = dialogsByFolder.get(1, null) != null;
@@ -264,7 +257,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -10615,6 +10615,7 @@ public class MessagesStorage extends BaseController {
+@@ -11234,6 +11234,7 @@ public class MessagesStorage extends BaseController {
                      if (id == -1) {
                          continue;
                      }
@@ -272,7 +265,7 @@ index 0000000..0000000 100644
                      dids.add(id);
                      if (users != null && chats != null) {
                          if (DialogObject.isUserDialog(id)) {
-@@ -10700,6 +10701,7 @@ public class MessagesStorage extends BaseController {
+@@ -11319,6 +11320,7 @@ public class MessagesStorage extends BaseController {
                      if (id == -1) {
                          continue;
                      }
@@ -280,7 +273,7 @@ index 0000000..0000000 100644
                      dids.add(id);
                      if (DialogObject.isUserDialog(id)) {
                          usersToLoad.add(id);
-@@ -10734,6 +10736,7 @@ public class MessagesStorage extends BaseController {
+@@ -11353,6 +11355,7 @@ public class MessagesStorage extends BaseController {
                      if (DialogObject.isFolderDialogId(dialogId)) {
                          continue;
                      }
@@ -288,7 +281,7 @@ index 0000000..0000000 100644
                      if (add) {
                          dids.add(dialogId);
                      }
-@@ -18736,6 +18739,7 @@ public class MessagesStorage extends BaseController {
+@@ -19584,6 +19587,7 @@ public class MessagesStorage extends BaseController {
              }
              while (cursor.next()) {
                  long id = cursor.longValue(0);
@@ -296,8 +289,8 @@ index 0000000..0000000 100644
                  DialogsSearchAdapter.DialogSearchResult dialogSearchResult = new DialogsSearchAdapter.DialogSearchResult();
                  dialogSearchResult.date = cursor.intValue(1);
                  dialogsResult.put(id, dialogSearchResult);
-@@ -19011,6 +19015,9 @@ public class MessagesStorage extends BaseController {
-                 cursor = getDatabase().queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM users as u INNER JOIN contacts as c ON u.uid = c.uid");
+@@ -19859,6 +19863,9 @@ public class MessagesStorage extends BaseController {
+                 cursor = getDatabase().queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid");
                  while (cursor.next()) {
                      long uid = cursor.longValue(3);
 +                    if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, uid)) {
@@ -420,38 +413,22 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
-@@ -262,6 +262,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
- 				if (msg.messageOwner.action instanceof TLRPC.TL_messageActionPhoneCall) {
- 					long fromId = msg.getFromChatId();
- 					long userID = fromId == getUserConfig().getClientUserId() ? msg.messageOwner.peer_id.user_id : fromId;
-+					if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, userID)) continue;
- 					int callType = fromId == getUserConfig().getClientUserId() ? TYPE_OUT : TYPE_IN;
- 					TLRPC.PhoneCallDiscardReason reason = msg.messageOwner.action.reason;
- 					if (callType == TYPE_IN && (reason instanceof TLRPC.TL_phoneCallDiscardReasonMissed || reason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
-@@ -294,6 +295,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
- 					long fromId = msg.getFromChatId();
- 					final Set<Long> userIds = action.other_participants.stream().map(DialogObject::getPeerDialogId).collect(Collectors.toSet());
- 					userIds.add(fromId == getUserConfig().getClientUserId() ? msg.messageOwner.peer_id.user_id : fromId);
-+					if (com.xgram.helpers.security.ParanoiaHelper.anyHidden(currentAccount, userIds)) continue;
- 					int callType = fromId == getUserConfig().getClientUserId() ? TYPE_OUT : TYPE_IN;
- 					if (callType == TYPE_IN && action.missed) {
- 						callType = TYPE_MISSED_IN;
-@@ -1238,6 +1240,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
- 						final TLRPC.TL_messageActionConferenceCall action = (TLRPC.TL_messageActionConferenceCall) msg.action;
- 						userIds.add(userID);
- 						userIds.addAll(action.other_participants.stream().map(DialogObject::getPeerDialogId).collect(Collectors.toSet()));
-+						if (com.xgram.helpers.security.ParanoiaHelper.anyHidden(currentAccount, userIds)) continue;
- 						if (callType == TYPE_IN && action.missed) {
- 							callType = TYPE_MISSED_IN;
- 						}
-@@ -1295,6 +1298,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
- 
- 					} else {
- 						userIds.add(userID);
-+						if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, userID)) continue;
- 						TLRPC.PhoneCallDiscardReason reason = msg.action.reason;
- 						if (callType == TYPE_IN && (reason instanceof TLRPC.TL_phoneCallDiscardReasonMissed || reason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
- 							callType = TYPE_MISSED_IN;
+@@ -263,6 +263,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+                                 if (msg.messageOwner.action instanceof TLRPC.TL_messageActionPhoneCall) {
+                                         long fromId = msg.getFromChatId();
+                                         long userID = fromId == getUserConfig().getClientUserId() ? msg.messageOwner.peer_id.user_id : fromId;
++                                if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, userID)) continue;
+                                         int callType = fromId == getUserConfig().getClientUserId() ? TYPE_OUT : TYPE_IN;
+                                         TLRPC.PhoneCallDiscardReason reason = msg.messageOwner.action.reason;
+                                         if (callType == TYPE_IN && (reason instanceof TLRPC.TL_phoneCallDiscardReasonMissed || reason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
+@@ -295,6 +296,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+                                         long fromId = msg.getFromChatId();
+                                         final Set<Long> userIds = action.other_participants.stream().map(DialogObject::getPeerDialogId).collect(Collectors.toSet());
+                                         userIds.add(fromId == getUserConfig().getClientUserId() ? msg.messageOwner.peer_id.user_id : fromId);
++                                        if (com.xgram.helpers.security.ParanoiaHelper.anyHidden(currentAccount, userIds)) continue;
+                                         int callType = fromId == getUserConfig().getClientUserId() ? TYPE_OUT : TYPE_IN;
+                                         if (callType == TYPE_IN && action.missed) {
+                                                 callType = TYPE_MISSED_IN;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
@@ -483,7 +460,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaL
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -1701,7 +1701,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1690,7 +1690,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              this.initialTab = TAB_BOT_PREVIEWS;
          } else if (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) {
              this.initialTab = TAB_STORIES;
@@ -492,7 +469,7 @@ index 0000000..0000000 100644
              this.initialTab = TAB_STORIES;
          } else if (main_tab instanceof TLRPC.TL_profileTabGifts && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
              this.initialTab = TAB_GIFTS;
-@@ -1715,7 +1715,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1704,7 +1704,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              this.initialTab = TAB_AUDIO;
          } else if (main_tab instanceof TLRPC.TL_profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
              this.initialTab = TAB_VOICE;
@@ -501,7 +478,7 @@ index 0000000..0000000 100644
              this.initialTab = getInitialTab();
          } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
              this.initialTab = TAB_GIFTS;
-@@ -6620,10 +6620,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -6717,10 +6717,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
      }
  
      public void setUserInfo(TLRPC.UserFull userInfo) {
@@ -514,7 +491,7 @@ index 0000000..0000000 100644
              scrollToPage(TAB_STORIES);
          }
      }
-@@ -6745,7 +6745,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -6842,7 +6842,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
          final TLRPC.User user = dialog_id <= 0 || profileActivity == null ? null : profileActivity.getMessagesController().getUser(dialog_id);
          boolean hasEditBotPreviews = user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
          boolean hasBotPreviews = user != null && user.bot && !user.bot_can_edit && (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) && !hasEditBotPreviews;
@@ -523,7 +500,7 @@ index 0000000..0000000 100644
          boolean hasGifts = giftsContainer != null && (userInfo != null && userInfo.stargifts_count > 0 || info != null && info.stargifts_count > 0);
          final TLRPC.ProfileTab main_tab = info != null ? info.main_tab : userInfo != null ? userInfo.main_tab : null;
          int changed = 0;
-@@ -6859,7 +6859,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -6956,7 +6956,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              }
              if (hasBotPreviews) {
                  tabs.add(new Pair(TAB_STORIES, getString(R.string.ProfileBotPreviewTab)));
@@ -536,7 +513,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -6945,7 +6945,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6938,7 +6938,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              filterOptions = null;
          }
          final ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();
@@ -545,8 +522,8 @@ index 0000000..0000000 100644
              if (force || filterTabsView.getVisibility() != View.VISIBLE) {
                  boolean animatedUpdateItems = animated;
                  if (filterTabsView.getVisibility() != View.VISIBLE) {
-@@ -8626,7 +8626,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-             getMessagesController().filtersEnabled &&
+@@ -8662,7 +8662,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             getMessagesController().config.filtersEnabled.get() &&
              getMessagesController().dialogFiltersLoaded &&
              getMessagesController().dialogFilters != null &&
 -            getMessagesController().dialogFilters.size() > 0;
@@ -637,7 +614,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -11070,7 +11070,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11726,7 +11726,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              }
          }
          if (!hasMedia && userInfo != null) {

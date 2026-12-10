@@ -11,10 +11,10 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -7141,6 +7141,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-     @Override
+@@ -7175,6 +7175,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      public void onResume() {
          super.onResume();
+         listViewTick();
 +        if (com.xgram.helpers.security.ArchiveLockHelper.shouldGate(this, folderId)) {
 +            if (fragmentView != null) {
 +                fragmentView.setAlpha(0f);

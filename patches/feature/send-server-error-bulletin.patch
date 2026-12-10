@@ -5,10 +5,10 @@ Subject: show a bulletin when the server keeps failing to deliver a message
 
 ---
  TMessagesProj/jni/TgNetWrapper.cpp                    | 11 +++++++++++
- TMessagesProj/jni/tgnet/ConnectionsManager.cpp        |  3 +++
+ TMessagesProj/jni/tgnet/ConnectionsManager.cpp        |  7 +++++--
  TMessagesProj/jni/tgnet/Defines.h                     |  1 +
  .../java/org/telegram/tgnet/ConnectionsManager.java   |  5 +++++
- 4 files changed, 20 insertions(+)
+ 4 files changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/jni/TgNetWrapper.cpp b/TMessagesProj/jni/TgNetWrapper.cpp
 index 0000000..0000000 100644
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
      void onIntegrityCheckClassic(int32_t instanceNum, int32_t requestToken, std::string project, std::string nonce) {
          jstring projectStr = jniEnv[instanceNum]->NewStringUTF(project.c_str());
          jstring nonceStr = jniEnv[instanceNum]->NewStringUTF(nonce.c_str());
-@@ -693,6 +700,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
+@@ -698,6 +705,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
      if (jclass_ConnectionsManager_onPremiumFloodWait == 0) {
          return JNI_FALSE;
      }
@@ -50,16 +50,27 @@ diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp b/TMessagesProj/jni/
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
 +++ b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
-@@ -1380,6 +1380,9 @@ void ConnectionsManager::processServerResponse(TLObject *message, int64_t messag
-                                         request->minStartTime = request->startTime + (request->serverFailureCount > 10 ? 10 : request->serverFailureCount);
-                                     }
-                                     request->serverFailureCount++;
-+                                    if (request->serverFailureCount >= 2 && !isWorkerBusy && (request->requestFlags & RequestFlagInvokeAfter) != 0 && delegate != nullptr) {
-+                                        delegate->xg_onSendServerError(instanceNum, error->error_code, error->error_message);
-+                                    }
-                                 }
-                                 discardResponse = true;
-                             } else if (failServerErrors && error->error_code == -504) {
+@@ -1260,6 +1260,10 @@ bool ConnectionsManager::processRequestResult(Request *request, std::unique_ptr<
+                             request->minStartTime = request->startTime + (request->serverFailureCount > 10 ? 10 : request->serverFailureCount);
+                         }
+                         request->serverFailureCount++;
++                        // xg: surface repeated server errors as a bulletin (send-server-error-bulletin)
++                        if (request->serverFailureCount >= 2 && !isWorkerBusy && (request->requestFlags & RequestFlagInvokeAfter) != 0 && delegate != nullptr) {
++                            delegate->xg_onSendServerError(instanceNum, error->error_code, error->error_message);
++                        }
+                     }
+                     discardResponse = true;
+                 } else if (failServerErrors && error->error_code == -504) {
+@@ -1617,8 +1621,7 @@ void ConnectionsManager::processServerResponse(TLObject *message, int64_t messag
+                 continue;
+             }
+             if (request->sentDatacenterId != datacenter->getDatacenterId()) {
+-                if (LOGS_ENABLED) DEBUG_E("connection(%p, account%u, dc%u) rpc_result for request %d sent to dc%u, ignored", connection, instanceNum, datacenter->getDatacenterId(), request->requestToken, request->sentDatacenterId);
+-                break;
++                if (LOGS_ENABLED) DEBUG_E("connection(%p, account%u, dc%u) rpc_result for request %d sent to dc%u, ignored", connection, instanceNum, datacenter->getDatacenterId(), request->requestToken, request->sentDatacenterId);                break;
+             }
+             if (error != nullptr && error->error_code == 303) {
+                 uint32_t migrateToDatacenterId = parseMigrateError(error->error_message);
 diff --git a/TMessagesProj/jni/tgnet/Defines.h b/TMessagesProj/jni/tgnet/Defines.h
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/tgnet/Defines.h
@@ -76,7 +87,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -1573,6 +1573,11 @@ public class ConnectionsManager extends BaseController {
+@@ -1583,6 +1583,11 @@ public class ConnectionsManager extends BaseController {
          }
      }
  

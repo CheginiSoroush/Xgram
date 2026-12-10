@@ -24,7 +24,7 @@ index 0000000..0000000 100644
      @Nullable
      private ImageView scheduledButton;
      @Nullable
-@@ -3974,7 +3980,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4191,7 +4197,12 @@ public class ChatActivityEnterView extends FrameLayout implements
              attachLayout.setTranslationX(VoiceRecorderHelper.attachTranslationXOffset());
  
              if (chatMode != ChatActivity.MODE_WELCOME_MESSAGES) {

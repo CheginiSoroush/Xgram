@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1798,6 +1798,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -1799,6 +1799,7 @@ public class ChatActivity extends BaseFragment implements
                  return false;
              }
              wasManualScroll = true;
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
              boolean result = true;
              boolean showMenu = true;
              if (view instanceof ChatActionCell) {
-@@ -2014,6 +2015,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -2015,6 +2016,7 @@ public class ChatActivity extends BaseFragment implements
                      return;
                  }
              }
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
              createMenu(view, true, false, x, y, false);
          }
  
-@@ -18901,6 +18903,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -19325,6 +19327,7 @@ public class ChatActivity extends BaseFragment implements
              if (messageMetricsView != null) {
                  messageMetricsView.setIsUserActive();
              }
@@ -36,7 +36,7 @@ index 0000000..0000000 100644
  
              float expandY;
              if (AndroidUtilities.isInMultiwindow || isInBubbleMode()) {
-@@ -32871,6 +32874,43 @@ public class ChatActivity extends BaseFragment implements
+@@ -33487,6 +33490,43 @@ public class ChatActivity extends BaseFragment implements
          return createMenu(v, single, listView, x, y, searchGroup, longpress, false);
      }
  
@@ -80,7 +80,7 @@ index 0000000..0000000 100644
      private boolean xg_needExpandReactions = false;
      public boolean xg_createMenuExpanded(View v, float x, float y) {
          xg_needExpandReactions = true;
-@@ -33085,7 +33125,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -33701,7 +33741,7 @@ public class ChatActivity extends BaseFragment implements
  
          // an on-chain offer's card has its Decline in this menu: a long press opens it too, not the selection mode
          final boolean onchainOfferCard = message.messageOwner != null && message.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftOnchainOffer;
@@ -89,7 +89,7 @@ index 0000000..0000000 100644
              if (getParentActivity() == null) {
                  return false;
              }
-@@ -43651,6 +43691,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -44298,6 +44338,7 @@ public class ChatActivity extends BaseFragment implements
  
          @Override
          public void didLongPress(ChatMessageCell cell, float x, float y) {
@@ -101,7 +101,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
-@@ -2166,7 +2166,7 @@ public class ItemOptions {
+@@ -2429,7 +2429,7 @@ public class ItemOptions {
          }
      }
  

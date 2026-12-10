@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -345,10 +345,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -357,10 +357,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          tabsView = new MainTabsLayout(context, resourceProvider);
          tabsView.setClipChildren(false);
          final int paddingH = dp(mainTabsMargin + 4);
@@ -22,9 +22,9 @@ index 0000000..0000000 100644
          M3MainTabsHelper.applyTabsLayout(tabsView);
 +        MainTabsHelper.applyIosTabsLayout(tabsView);
  
-         tabs = new GlassTabView[5];
+         tabs = new GlassTabView[INDEX_PROFILE + 1];
          tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
-@@ -996,7 +997,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1027,7 +1028,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
  
          if (!M3MainTabsHelper.applyTabsInsets(tabsViewWrapper, tabsView, systemInsets.left, systemInsets.right, navigationBarHeight)) {

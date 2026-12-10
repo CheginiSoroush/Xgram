@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsVi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
-@@ -1392,7 +1392,15 @@ public class FilterTabsView extends FrameLayout {
+@@ -1401,7 +1401,15 @@ public class FilterTabsView extends FrameLayout {
      }
  
      public int getNextPageId(boolean forward) {
@@ -33,7 +33,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13879,6 +13879,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13920,6 +13920,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              return true;
          }
  

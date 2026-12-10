@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -860,6 +860,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -873,6 +873,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
              }
          }
          boolean isOnline = isOnline();
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
          onlineProgress = isOnline ? 1.0f : 0.0f;
      }
  
-@@ -5206,6 +5209,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -5232,6 +5235,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
              }
              if (user != null && !MessagesController.isSupportUser(user) && !user.bot) {
                  boolean isOnline = isOnline();
@@ -32,7 +32,7 @@ index 0000000..0000000 100644
                  wasDrawnOnline = isOnline;
                  if (isOnline || onlineProgress != 0) {
                      int top = (int) (storyParams.originalAvatarRect.bottom - dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 6 : 8));
-@@ -5218,7 +5223,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -5244,7 +5249,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
  
                      Theme.dialogs_onlineCirclePaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider));
                      canvas.drawCircle(left, top, dp(7) * onlineProgress, Theme.dialogs_onlineCirclePaint);
@@ -70,7 +70,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ShareDialogCell.java
-@@ -412,12 +412,14 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
+@@ -433,12 +433,14 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
                  }
  
                  boolean isOnline = !premiumBlocked && !user.self && !user.bot && (user.status != null && user.status.expires > ConnectionsManager.getInstance(currentAccount).getCurrentTime() || MessagesController.getInstance(currentAccount).onlinePrivacy.containsKey(user.id));

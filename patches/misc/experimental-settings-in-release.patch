@@ -4,19 +4,20 @@ Date: Wed, 21 Oct 2026 10:49:16 +0400
 Subject: show stock "experimental" settings in release builds
 
 ---
- .../main/java/org/telegram/utils/settings/SharedSettings.java   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../main/java/org/telegram/utils/settings/SharedSettings.java  | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java b/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
-@@ -8,7 +8,7 @@ import org.telegram.utils.recorder.audio.AudioRecordingSession;
+@@ -7,6 +7,9 @@ import org.telegram.utils.recorder.audio.AudioRecordingSession;
+ 
  public final class SharedSettings {
  
-     public static final BooleanSetting experimentalSettingsAllowed =
--        BooleanSetting.of("experimental_settings_allowed", BuildConfig.DEBUG_VERSION);
++    public static final BooleanSetting experimentalSettingsAllowed =
 +        BooleanSetting.of("experimental_settings_allowed", true);
- 
++
      public static final BooleanSetting audioRecorderV2Enabled =
          BooleanSetting.of("audio_recorder_v2_enabled", BuildConfig.DEBUG_VERSION);
+ 

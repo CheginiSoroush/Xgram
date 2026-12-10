@@ -4,8 +4,8 @@ Date: Sat, 10 Oct 2026 14:44:13 +0300
 Subject: movable chats tab in bottom tabs
 
 ---
- .../org/telegram/ui/MainTabsActivity.java     | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ .../org/telegram/ui/MainTabsActivity.java     | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
@@ -19,7 +19,18 @@ index 0000000..0000000 100644
  
      private static final int INDEX_CHATS = 0;
      private static final int INDEX_CONTACTS = 1;
-@@ -419,9 +418,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -115,10 +114,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return MainTabsHelper.indexToPosition(index);
+     }
+ 
+-    private int positionChats() {
+-        return MainTabsHelper.chatsPosition();
+-    }
+-
+     // xg: the tab pager follows MainTabsHelper's order; upstream's dynamic News/Calls page swapping is dropped
+     // (the fork's own feed feature and tab editor cover it)
+ 
+@@ -431,9 +426,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                          searchLongPressHandled[0] = false;
                          return;
                      }
@@ -32,11 +43,11 @@ index 0000000..0000000 100644
                      }
                      if (dialogsActivity != null && dialogsActivity.searchItem != null) {
                          dialogsActivity.searchItem.performClick();
-@@ -719,15 +718,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -746,15 +741,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      private void openFolder(int folderId) {
--        if (viewPager.getCurrentPosition() == POSITION_CHATS && dialogsActivity != null) {
+-        if (viewPager.getCurrentPosition() == positionChats() && dialogsActivity != null) {
 +        if (viewPager.getCurrentPosition() == MainTabsHelper.chatsPosition() && dialogsActivity != null) {
              dialogsActivity.scrollToFolder(folderId);
          } else {
@@ -44,41 +55,41 @@ index 0000000..0000000 100644
                  prepareDialogsActivity(null);
              }
              pendingFolderId = folderId;
--            selectTab(POSITION_CHATS, true);
--            viewPager.scrollToPosition(POSITION_CHATS);
+-            selectTab(positionChats(), true);
+-            viewPager.scrollToPosition(positionChats());
 +            selectTab(MainTabsHelper.chatsPosition(), true);
 +            viewPager.scrollToPosition(MainTabsHelper.chatsPosition());
          }
      }
  
-@@ -857,7 +856,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -884,7 +879,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              if (currentPosition != profile) {
                  dropFragmentAtPosition(profile);
              }
--            if (pendingFolderId != null && currentPosition == POSITION_CHATS && dialogsActivity != null) {
+-            if (pendingFolderId != null && currentPosition == positionChats() && dialogsActivity != null) {
 +            if (pendingFolderId != null && currentPosition == MainTabsHelper.chatsPosition() && dialogsActivity != null) {
                  dialogsActivity.scrollToFolder(pendingFolderId);
                  pendingFolderId = null;
              }
-@@ -890,7 +889,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -916,7 +911,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
      @Override
      protected int getStartPosition() {
--        return POSITION_CHATS;
+-        return positionChats();
 +        return MainTabsHelper.chatsPosition();
      }
  
      private DialogsActivity dialogsActivity;
-@@ -918,7 +917,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -944,7 +939,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          bundle.putBoolean("hasMainTabs", true);
          dialogsActivity = new DialogsActivity(bundle);
          dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
--        putFragmentAtPosition(POSITION_CHATS, dialogsActivity);
+-        putFragmentAtPosition(positionChats(), dialogsActivity);
 +        putFragmentAtPosition(MainTabsHelper.chatsPosition(), dialogsActivity);
          return dialogsActivity;
      }
  
-@@ -975,9 +974,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1006,9 +1001,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      public void xg_openChatsAtFilter(int filterIndex) {
