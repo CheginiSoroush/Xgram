@@ -282,7 +282,7 @@ index 0000000..0000000 100644
  
 +    sourceSets.main.jniLibs.srcDirs = ['./jni/']
 +    sourceSets.androidTest.kotlin.srcDirs += ['src/androidTest/kotlin']
-+    sourceSets.main.kotlin.srcDir xgGeneratedSources
++    sourceSets.main.kotlin.srcDir xgGeneratedSources.get().asFile
 +    if (rootProject.ext.xgPluginless) {
 +        sourceSets.androidTest.kotlin.setSrcDirs([])
 +        sourceSets.androidTest.assets.setSrcDirs([])
