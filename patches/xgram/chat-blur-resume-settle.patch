@@ -15,7 +15,7 @@ index 0000000..0000000 100644
          }
          if (contentView != null) {
              contentView.onResume();
-+            contentView.invalidateBlur();
++            invalidateBlurCaptures(org.telegram.utils.glass.GlassEngine.FLAG_INVALIDATED_OTHER);
 +            // xgram: re-settle blur/glass captures and insets after returning from background
 +            contentView.post(() -> {
 +                if (isFinished || fragmentView == null) return;

@@ -570,7 +570,7 @@ index 0000000..0000000 100644
              progressDialog.dismiss();
              long localGramBalance = 0L;
 -            if (MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
-+            if (MessagesController.getInstance(currentAccount).config.walletAvailable.xg_getUnfiltered()) {
++            if (MessagesController.getInstance(currentAccount).config.walletAvailableServer.get()) {
                  final GramWallet wallet = GramWallet.getInstance(currentAccount);
                  if (wallet.getBalance() > 0 && !wallet.isBackupEnabled() && !wallet.cantAccessWallet()) {
                      localGramBalance += wallet.getBalance();
@@ -822,7 +822,7 @@ index 0000000..0000000 100644
  
      public static void ensureLocalWalletBalances(int currentAccount, Runnable whenDone) {
 -        if (!MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
-+        if (!MessagesController.getInstance(currentAccount).config.walletAvailable.xg_getUnfiltered()) {
++        if (!MessagesController.getInstance(currentAccount).config.walletAvailableServer.get()) {
              whenDone.run();
              return;
          }

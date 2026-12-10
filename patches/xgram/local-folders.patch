@@ -90,8 +90,8 @@ index 0000000..0000000 100644
 +            if (com.xgram.XgConfig.LOCAL_FOLDERS.getValue()) {
 +                final int count = getMessagesController().getDialogFilters().size();
 +                boolean serverFull =
-+                    count - 1 >= getMessagesController().dialogFiltersLimitDefault && !getUserConfig().isPremium() ||
-+                    count >= getMessagesController().dialogFiltersLimitPremium;
++                    count - 1 >= getMessagesController().config.dialogFiltersLimitDefault.get() && !getUserConfig().isPremium() ||
++                    count >= getMessagesController().config.dialogFiltersLimitPremium.get();
 +                if (serverFull) {
 +                    filter.id = com.xgram.helpers.dialogs.LocalFoldersHelper.nextLocalFilterId();
 +                }

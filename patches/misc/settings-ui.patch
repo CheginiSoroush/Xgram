@@ -34,6 +34,12 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -83,4 +83,5 @@ import org.telegram.messenger.SharedPrefsHelper
+ import org.telegram.messenger.SharedPrefsHelper;
+ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
+ import org.telegram.ui.Cells.TextCell;
++import org.telegram.utils.settings.SharedSettings;
+ import org.telegram.ui.Wallet.GramWallet;
 @@ -787,6 +787,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              items.add(UItem.asShadow(null));
          }

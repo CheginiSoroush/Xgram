@@ -268,7 +268,7 @@ index 0000000..0000000 100644
  
 +    @Override
 +    public boolean xg_canPredictiveBack() {
-+        return xg_canPredictiveBack(ChatAttachAlert.class) && passcodeView.getVisibility() != View.VISIBLE && !actionBar.isSearchFieldVisible()
++        return Build.VERSION.SDK_INT >= 34 && passcodeView.getVisibility() != View.VISIBLE && !actionBar.isSearchFieldVisible()
 +            && (currentAttachLayout == photoLayout || currentAttachLayout == contactsLayout || currentAttachLayout == audioLayout || currentAttachLayout == locationLayout || currentAttachLayout == colorsLayout || currentAttachLayout == quickRepliesLayout)
 +            && (getCommentView() == null || !getCommentView().isPopupShowing());
 +    }

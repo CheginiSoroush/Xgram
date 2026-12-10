@@ -159,18 +159,14 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -19814,8 +19814,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19814,8 +19814,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  zooming = false;
                  moving = false;
              } else if (draggingDown) {
 -                if (Math.abs(dragY - ev.getY()) > getContainerViewHeight() / 6.0f) {
 -                    closePhoto(true, false);
 +                if (Math.abs(dragY - ev.getY()) > com.xgram.helpers.SwipeSensitivity.adjustPixelCompletion(getContainerViewHeight() / 6.0f)) {
-+                    if (enableSwipeToPiP() && (dragY - ev.getY() > 0)) {
-+                        switchToPip(true);
-+                    } else {
-+                        closePhoto(true, false);
-+                    }
++                    closePhoto(true, false);
                  } else {
                      if (pickerView.getVisibility() == View.VISIBLE) {
                          toggleActionBar(true, true);

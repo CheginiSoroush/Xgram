@@ -33,11 +33,11 @@ index 0000000..0000000 100644
  
          if (BitwiseUtils.hasFlag(typeMask, WindowInsetsCompat.Type.ime())) {
              dispatchWindowInsetsAnimationChange(insets);
-@@ -46,24 +52,80 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
+@@ -46,24 +52,81 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
          return insets;
      }
  
--    private int activeAnimationsCounter;
+     private int activeAnimationsCounter;
 +    // The platform may skip onStart/onEnd for a cancelled insets animation (e.g. an aborted
 +    // predictive-back IME dismissal), so active state can't be derived from pairing them alone.
 +    // onProgress carries the authoritative running list every frame — it is used to both pick up

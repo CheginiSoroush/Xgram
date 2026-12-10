@@ -32,10 +32,11 @@ index 0000000..0000000 100644
                      if (motionPhoto != null) {
                          MotionPhotoDescription.ContainerItem photo = null, video = null;
                          for (int i = 0; i < motionPhoto.items.size(); ++i) {
-@@ -1392,6 +1391,79 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -1392,6 +1391,80 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
          }
      }
  
++    private static Runnable refreshGalleryRunnable;
 +    private static class GalleryObserverInternal extends ContentObserver {
 +        public GalleryObserverInternal() {
 +            super(null);
@@ -182,51 +183,12 @@ index 0000000..0000000 100644
              if (photoEntry != null) {
                  photoEntry.editedInfo = videoEditedInfo;
              }
-@@ -4576,7 +4576,47 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -4576,7 +4576,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
  
      @Override
      public void didReceivedNotification(int id, int account, Object... args) {
 -        if (id == NotificationCenter.cameraInitied) {
-+        if (id == NotificationCenter.albumsDidLoad) {
-+            if (adapter != null) {
-+                if (shouldLoadAllMedia()) {
-+                    galleryAlbumEntry = MediaController.allMediaAlbumEntry;
-+                } else {
-+                    galleryAlbumEntry = MediaController.allPhotosAlbumEntry;
-+                }
-+                if (selectedAlbumEntry == null || parentAlert != null && parentAlert.isStickerMode) {
-+                    selectedAlbumEntry = galleryAlbumEntry;
-+                } else if (shouldLoadAllMedia()) {
-+                    for (int a = 0; a < MediaController.allMediaAlbums.size(); a++) {
-+                        MediaController.AlbumEntry entry = MediaController.allMediaAlbums.get(a);
-+                        if (entry.bucketId == selectedAlbumEntry.bucketId && entry.videoOnly == selectedAlbumEntry.videoOnly) {
-+                            selectedAlbumEntry = entry;
-+                            break;
-+                        }
-+                    }
-+                }
-+                loading = false;
-+                progressView.showTextView();
-+                adapter.notifyDataSetChanged();
-+                cameraAttachAdapter.notifyDataSetChanged();
-+                if (!selectedPhotosOrder.isEmpty() && galleryAlbumEntry != null) {
-+                    for (int a = 0, N = selectedPhotosOrder.size(); a < N; a++) {
-+                        Integer imageId = (Integer) selectedPhotosOrder.get(a);
-+                        Object currentEntry = selectedPhotos.get(imageId);
-+                        MediaController.PhotoEntry entry = galleryAlbumEntry.photosByIds.get(imageId);
-+                        if (entry != null) {
-+                            if (currentEntry instanceof MediaController.PhotoEntry) {
-+                                MediaController.PhotoEntry photoEntry = (MediaController.PhotoEntry) currentEntry;
-+                                entry.copyFrom(photoEntry);
-+                            }
-+                            selectedPhotos.put(imageId, entry);
-+                        }
-+                    }
-+                }
-+                com.xgram.helpers.media.GalleryHelper.refreshPhotoViewer(galleryAlbumEntry);
-+                updateAlbumsDropDown();
-+            }
-+        } else if (id == NotificationCenter.cameraInitied) {
++        if (id == NotificationCenter.cameraInitied) {
 +
              checkCamera(false);
          }

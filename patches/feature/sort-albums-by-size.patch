@@ -16,7 +16,7 @@ index 0000000..0000000 100644
                      return 1;
                  }
 +                if (com.xgram.XgConfig.SORT_ALBUMS_BY_SIZE.getValue()) {
-+                    return Integer.compare(o2.photos.size(), o1.photos.size());
++                    return Integer.compare(o2.size(), o1.size());
 +                }
                  int index1 = albums.indexOf(o1);
                  int index2 = albums.indexOf(o2);

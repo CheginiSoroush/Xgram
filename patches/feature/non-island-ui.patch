@@ -4464,7 +4464,7 @@ index 0000000..0000000 100644
  
              return (int) h;
          }
-@@ -888,11 +889,28 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -888,11 +889,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          private Rect blurBounds = new Rect();
  
@@ -4475,9 +4475,6 @@ index 0000000..0000000 100644
              if (child == blurredView) {
                  return true;
              }
-+            if (SizeNotifierFrameLayout.drawingBlur) {
-+                return super.drawChild(canvas, child, drawingTime);
-+            }
 +            if (child == actionBar && fragmentSearchField != null && fragmentSearchField.xg_classicBackground != null
 +                    && fragmentSearchField.getVisibility() == View.VISIBLE
 +                    && Math.max(progressToActionMode, animatorActionModeVisible.getFloatValue()) > 0) {
