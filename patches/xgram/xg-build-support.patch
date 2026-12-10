@@ -17,9 +17,10 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   5 +-
  build.gradle                                  |  17 +-
+ .../telegram/plugin/TelegramBuildAppPlugin.kt |  12 +-
  gradle.properties                             |   2 +-
  settings.gradle                               |  43 ++++-
- 15 files changed, 422 insertions(+), 221 deletions(-)
+ 16 files changed, 430 insertions(+), 225 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 
@@ -989,6 +990,33 @@ index 0000000..0000000 100644
 +  buildDate = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ISO_DATE)
 +  ccachePath = ['sh', '-c', 'command -v ccache'].execute().text.trim() ?: null
 +}
+diff --git a/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt b/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
+index 0000000..0000000 100644
+--- a/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
++++ b/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
+@@ -43,14 +43,18 @@ class TelegramBuildAppPlugin : Plugin<Project> {
+         }
+ 
+         androidComponents.onVariants { variant ->
+-            val flavor = variant.productFlavors.single { it.first == "minApi" }.second
+-            val abiVersionCode = ABI_VERSION_CODES[flavor]
+-                ?: error("No version code digit for flavor '$flavor' in ${project.path}")
++            // xgram: no product flavors - the CI supplies the full versionCode (XG_BUILD), so
++            // upstream's minApi-flavor ABI digit only applies when a flavor is actually present
++            val minApiFlavor = variant.productFlavors.firstOrNull { it.first == "minApi" }
+             val baseVersionCode = project.extensions.getByType(ApplicationExtension::class.java)
+                 .defaultConfig.versionCode
+                 ?: error("defaultConfig.versionCode is not set in ${project.path}")
+             (variant as ApplicationVariant).outputs.forEach { output ->
+-                output.versionCode.set(baseVersionCode * 10 + abiVersionCode)
++                output.versionCode.set(minApiFlavor?.let { flavor ->
++                    val abiVersionCode = ABI_VERSION_CODES[flavor.second]
++                        ?: error("No version code digit for flavor '${flavor.second}' in ${project.path}")
++                    baseVersionCode * 10 + abiVersionCode
++                } ?: baseVersionCode)
+                 if (telegramApp.apkName.isPresent) {
+                     output.outputFileName.set(telegramApp.apkName)
+                 }
 diff --git a/gradle.properties b/gradle.properties
 index 0000000..0000000 100644
 --- a/gradle.properties
