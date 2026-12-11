@@ -19,11 +19,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "$GH_TOKEN" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
+          OWNER_LC=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
           cat > cfg/Dockerfile <<'DOCKER'
           FROM scratch
           COPY bot_token /cfg/bot_token
           DOCKER
-          docker build -t ghcr.io/${{ github.repository_owner }}/xgram-botcfg:cfg cfg/
-          docker push ghcr.io/${{ github.repository_owner }}/xgram-botcfg:cfg
+          docker build -t "ghcr.io/${OWNER_LC}/xgram-botcfg:cfg" cfg/
+          docker push "ghcr.io/${OWNER_LC}/xgram-botcfg:cfg"
           docker logout ghcr.io
