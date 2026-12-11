@@ -397,6 +397,8 @@
     <string name="XgCacheTtlNever">Never (keep forever)</string>
     <string name="XgCacheTtlWeek">Older than 1 week</string>
     <string name="XgCallbackDataCopied">Callback data copied</string>
+    <string name="XgCalculator">Calculator</string>
+    <string name="XgCalculatorInfo">Typing = followed by a math expression sends the evaluated result instead of the raw text. Works in messages and captions.</string>
     <string name="XgCallConfirmation">Ask before calling</string>
     <string name="XgCallConfirmationText">Call **%1$s**?</string>
     <string name="XgCallConfirmationTitle">Confirm calling</string>
@@ -1051,6 +1053,7 @@
     <string name="XgHidePopularApps">Hide popular apps</string>
     <string name="XgHidePopularAppsInfo">Hides the Popular apps list on the Apps tab of search and stops Telegram from loading it.</string>
     <string name="XgHidePremiumBadge">Premium badge</string>
+    <string name="XgHideProfileBalance">Hide stars balance</string>
     <string name="XgHideProfileColorfulBackground">Colorful background</string>
     <string name="XgHideProfileGiftButton">Gift button</string>
     <string name="XgHideProfileGiftsTab">Gifts tab</string>
@@ -2209,6 +2212,8 @@
     <string name="XgSendStickers">Send stickers</string>
     <string name="XgSendToDiscussWithoutJoin">Write to discuss groups without joining</string>
     <string name="XgSendToDiscussWithoutJoinInfo">Skip the client-only membership check for discussion groups</string>
+    <string name="XgSendVideo2k">Send videos in 2K</string>
+    <string name="XgSendVideo2kInfo">Raises the upload bitrate for videos larger than full HD instead of compressing them to 1080p.</string>
     <string name="XgSendWithoutPack">Send without pack</string>
     <string name="XgSendWithoutVia">Send without via</string>
     <string name="XgSendWithoutViaButtonsLost">Inline buttons won\'t be sent</string>
@@ -2317,6 +2322,7 @@
     <string name="XgSuggestCustomEmojiAfter">Suggest custom emoji after regular</string>
     <string name="XgSuggestCustomEmojiAfterInfo">In the \":shortcode\" suggestion popup, show animated/custom emoji after the regular ones instead of before</string>
     <string name="XgSummarize">Summarize</string>
+    <string name="XgStreamVoiceMessages">Stream voice messages</string>
     <string name="XgSuppressScreenshotNotification">Hide Screenshot Notifications</string>
     <string name="XgSuppressScreenshotNotificationInfo">Don\'t let the other side know when you screenshot a secret chat.</string>
     <string name="XgSwipeForSavedMessages">Swipe down for Saved Messages</string>

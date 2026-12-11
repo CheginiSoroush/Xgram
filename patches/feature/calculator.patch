@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+index f6b92ebacd..23a276e9cb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+@@ -4553,6 +4553,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+         com.xgram.helpers.UrlCleanerHelper.markPendingRedirects(sendMessageParams);
+         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
+                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
++        com.xgram.helpers.chat.CalculatorHelper.apply(sendMessageParams);
+         String message = sendMessageParams.message;
+         sendMessageParams.scheduleDate = com.xgram.helpers.security.GhostScheduleHelper.paramsDate(currentAccount, sendMessageParams);
+         String caption = sendMessageParams.caption;

@@ -137,6 +137,7 @@ object Schemas {
                 },
             )
             slider(XgConfig.CHAT_INPUT_MAX_LINES, R.string.XgChatInputMaxLines, 5f, 15f)
+            toggle(XgConfig.CALCULATOR, R.string.XgCalculator, R.string.XgCalculatorInfo)
             toggle(XgConfig.HIDE_KEYBOARD_ON_SCROLL, R.string.XgHideKeyboardOnScroll)
             toggle(XgConfig.KEEP_KEYBOARD_WHILE_TYPING, R.string.XgKeepKeyboardWhileTyping, R.string.XgKeepKeyboardWhileTypingInfo)
             toggle(XgConfig.DISABLE_BOT_DRAFT_TOP, R.string.XgDisableBotDraftTop)
@@ -471,6 +472,7 @@ object Schemas {
             toggle(XgConfig.DISABLE_NEXT_VOICE_AUTOPLAY, R.string.XgDisableNextVoiceAutoplay, R.string.XgDisableNextVoiceAutoplayInfo)
             toggle(XgConfig.VOICE_SKIP_IN_SESSION, R.string.XgVoiceSkipInSession, R.string.XgVoiceSkipInSessionInfo)
             toggle(XgConfig.REMEMBER_SHORT_POSITION, R.string.XgRememberShortPosition, R.string.XgRememberShortPositionInfo)
+            toggle(XgConfig.STREAM_VOICE_MESSAGES, R.string.XgStreamVoiceMessages)
             toggle(XgConfig.VOICE_ENHANCE, R.string.XgVoiceEnhance, R.string.XgVoiceEnhanceInfo)
         }
         section(R.string.XgMediaSaving) {
@@ -492,6 +494,7 @@ object Schemas {
             toggle(XgConfig.DISABLE_PROFILE_SCROLL_SNAP, R.string.XgDisableProfileScrollSnap)
             toggle(XgConfig.PROFILE_PREFER_MEDIA_TAB, R.string.XgProfilePreferMediaTab)
             toggle(XgConfig.SHOW_PROFILE_GIFT_BUTTON, R.string.XgShowProfileGiftButton)
+            toggle(XgConfig.HIDE_PROFILE_BALANCE, R.string.XgHideProfileBalance)
             choice(
                 XgConfig.PROFILE_ID_MODE, R.string.XgProfileIdMode,
                 listOf(R.string.XgProfileIdModeOff, R.string.XgProfileIdModeTelegram, R.string.XgProfileIdModeBotApi),
@@ -1218,6 +1221,7 @@ object Schemas {
                 onChange = { _, _ -> ProxyVpnHelper.reconcile() },
             )
             toggle(XgConfig.ALWAYS_SEND_VIDEOS_HD, R.string.XgAlwaysSendVideosHd, R.string.XgAlwaysSendVideosHdInfo)
+            toggle(XgConfig.SEND_VIDEO_2K, R.string.XgSendVideo2k, R.string.XgSendVideo2kInfo)
             custom(
                 "download-directory", R.string.XgDownloadDirectory,
                 build = { _, id ->

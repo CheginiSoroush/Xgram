@@ -743,3 +743,16 @@ xgram/disable-analytics.patch
 xgram/keep-captions-with-photos.patch
 xgram/share-sheet-forward-options.patch
 xgram/ghost-read-mentions.patch
+
+bugfix/star-gift-upgrade-peer.patch
+bugfix/reconnect-on-foreground.patch
+bugfix/compact-sticker-name-status.patch
+bugfix/emoji-comment-button-over-reply.patch
+bugfix/iv-emoji-loaded.patch
+bugfix/forum-mark-as-read.patch
+bugfix/stop-media-session.patch
+bugfix/photo-paint-quality.patch
+feature/calculator.patch
+feature/stream-voice-messages.patch
+feature/send-video-2k.patch
+debloat/hide-profile-balance.patch
