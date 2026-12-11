@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   sync:
@@ -12,10 +13,17 @@ jobs:
     steps:
       - name: Stage config
         run: |
-          mkdir -p botcfg
-          printf '%s' "${{ secrets.TELEGRAM_BOT_TOKEN }}" > botcfg/bot_token
-      - name: Save to build cache
-        uses: actions/cache@v4
-        with:
-          key: xg-botcfg-${{ github.run_id }}-${{ github.run_attempt }}
-          path: botcfg
+          mkdir -p cfg
+          printf '%s' "${{ secrets.TELEGRAM_BOT_TOKEN }}" > cfg/bot_token
+      - name: Push private config image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
+          cat > cfg/Dockerfile <<'DOCKER'
+          FROM scratch
+          COPY bot_token /cfg/bot_token
+          DOCKER
+          docker build -t ghcr.io/${{ github.repository_owner }}/xgram-botcfg:cfg cfg/
+          docker push ghcr.io/${{ github.repository_owner }}/xgram-botcfg:cfg
+          docker logout ghcr.io
