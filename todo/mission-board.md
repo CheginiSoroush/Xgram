@@ -1,23 +1,24 @@
 # Board of Open Missions
 
-## در جریان — فاز ۴: ادغام Privacy/حالت شبح
-- [x] کامیت `232e0fb`: استثنا کردن دیالوگ‌های typing-spoof فعال از suppress تایپ
-      (`TypingSpoofHelper.setTypingSpoofActive` ↔ `GhostHelper`) — push شده
-- [ ] Audit پچ‌های `patches/privacy/` ×۱۳ در برابر لایهٔ helper (تکرار عملکردی؟)
-      فهرست: allow-screenshots، content-protection-bypass، ghost-read-mentions، device-spoof،
-      ghost-mode، bypass-integrity-check، privacy-contacts، story-ghost-alert،
-      ghost-schedule-send، copy-restricted، save-self-destruct، disable-analytics،
-      suppress-screenshot-notification
-- [ ] پوشش UI همهٔ کلیدهای GHOST_* در `GhostModeSettingsActivity` —
-      کدام کلیدها toggle ندارند؟ (حدس اولیه: `GHOST_READ_ON_SEND`، `GHOST_MARK_READ_LOCALLY`،
-      `GHOST_SCOPE_*` و مدیریت `GHOST_CHAT_OVERRIDES`)
-- [ ] مرز مسئولیت `ParanoiaHelper` با `GhostHelper` (هم‌پوشانی یا مسئولیت مجزا؟) +
-      `patches/feature/paranoia.patch`
-- [ ] استرینگ‌های Ghost در ۱۰ لوکیل `src/res/values*/strings_xg.xml` — وجود و کیفیت ترجمه
-- [ ] اُورراید per-chat (`GHOST_CHAT_OVERRIDES`) — آیا ورودی افزودن/حذف در UI هست یا فقط API؟
-- [ ] هم‌سازی سه نقطهٔ ورودی toggle (GhostPill / صفحهٔ تنظیمات / shortcut لانچر) —
-      آیا همه یک مسیر مشترک (`GhostHelper.toggle`) را صدا می‌زنند؟
-- [ ] بعد از گزارش یافته‌ها: فیکس → اعتبارسنجی → commit+push
+## فاز ۴: ادغام Privacy/حالت شبح — **AUDIT کامل شد؛ نتیجه: بدون باگ عملکردی**
+- [x] کامیت `232e0fb`: استثنا کردن دیالوگ‌های typing-spoof فعال از suppress تایپ — push شده
+- [x] Audit پچ‌های `patches/privacy/` ×۱۳ — هر helper دقیقاً یک پچ سیم‌کشی دارد؛ بدون تکرار
+- [x] پوشش UI همهٔ کلیدهای GHOST_* — کامل (حدس اولیهٔ «کلید بی‌UI» غلط بود):
+      ۵ کلید hide در ghostGroup، ۳ scope در scopeGroup، presence/silent-send به‌صورت radio،
+      read-on-send/mark-read-locally/hide-seen-mentions/la-shortcut/story-alert/schedule-send/hide-app-bar-icon
+      به‌صورت check، و `GhostChatOverridesSettingsActivity` برای اورراید per-chat
+- [x] مرز `ParanoiaHelper` ↔ `GhostHelper` — شفاف و بدون هم‌پوشانی:
+      Ghost = ظاهر شدن نزد دیگران (شبکه)، Paranoia = مخفی‌سازی محلی اپ/چت‌ها + disguise آیکون
+      (پچ paranoia: سیم‌کشی به ۲۴ فایل upstream، همه از طریق ParanoiaHelper)
+- [x] استرینگ‌ها: **۱۰/۱۰ لوکیل** دارای ۵۳ کلید `XgGhost*` + ۲۰ کلید `XgTypingSpoof*` — صفر جاافتادگی
+- [x] نقاط ورودی toggle: ۴ نقطه (GhostPill، صفحهٔ تنظیمات، ShortcutHelper، DrawerHelper)
+      همگی از `GhostHelper.toggleGhostMode()` — یک مسیر واحد ✓
+- [x] نوتهٔ taxonomy در `patches/README.md`: `privacy/privacy-contacts.patch` در واقع
+      سیم‌کشی `ContactChangesHelper` + `UserInfoSaverHelper` است (feature پروفایل) — بدنام
+- [x] صفحات ثبت‌شده در SearchRegistry: Ghost / AntiDeletion / ParanoiaActivity / DeviceSpoof
+
+**حکم فاز ۴:** ادغام privacy/ghost از قبل یکپارچه است؛ نیاز به تغییر کد عملکردی ندارد.
+فقط دو تغییر doc-level کامیت شد (نوت README + این board).
 
 ## فاز ۵ — Media/Player
 - [ ] یکپارچه‌سازی `helpers/media/*` و `helpers/player/*` (Md3Player*)
@@ -37,6 +38,9 @@
 - [ ] قرارداد plural flat-string در همهٔ لوکیل‌ها
 
 ## Follow-up ها (از فازهای قبل — غیر urgent)
+- [ ] (اختیاری — با تأیید کاربر) جابه‌جایی `privacy/privacy-contacts.patch` → `profile/`:
+      نیاز به ویرایش یک خط در `series` + تغییر نام stgit `privacy__privacy-contacts` →
+      `profile__privacy-contacts` + re-export. سود: صرفاً cosmetic.
 - [ ] lint-patches: مقایسه با نرمال‌سازی whitespace برای حذف false-positive های
       re-indentation (134 finding فعلی اکثراً نویزند)
 - [ ] photo-viewer-keyboard-dismiss: اگر upstream در نسخه‌های بعدی فیکس شد، پچ حذف شود

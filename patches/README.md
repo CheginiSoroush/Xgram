@@ -43,6 +43,14 @@ Special-cased paths (do not move without updating code):
 - `patches/hush/hush-map.json` — written by `assets/scripts/sync-hush.ts` and
   committed by `.github/workflows/sync-hush.yml`
 
+Known misnomers (kept in place on purpose — a directory move would churn the
+stgit `group__name` round-trip for a cosmetic gain):
+
+- `privacy/privacy-contacts.patch` — despite the name it wires the profile
+  tracking helpers (`ContactChangesHelper`, `UserInfoSaverHelper`); by the
+  rules below it belongs in `profile/`. Renaming it is an open follow-up in
+  `todo/mission-board.md`.
+
 ## Classification rules
 
 - Intent is what counts, not the file a patch touches: a toggle that hides

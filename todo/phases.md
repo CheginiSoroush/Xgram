@@ -8,7 +8,7 @@
 | 1 | طبقه‌بندی پچ‌ها (taxonomy) | انجام شد | `be80f24` (سازمان‌دهی موضوعی) + `86d396f` (`patches/README.md`) |
 | 2 | UI/Settings | انجام شد | `c2e7963` — تکمیل plural های جاافتاده + حذف آیتم‌های مُرد WHATS_NEW_* ؛ لوکیل‌های XML سالم؛ صفر residual |
 | 3 | شکار باگ | انجام شد | `b39c5f1` — فیکس `CENTER_TITLE_MAIN`→`CENTER_TITLE_DIALOGS`؛ ۷/۷ SUPERSEDE-OK؛ 1200 ریفرنس/0 dangling؛ 757/757؛ bot سالم |
-| 4 | ادغام Privacy/حالت شبح | **در جریان** | `232e0fb` — استثنا کردن دیالوگ‌های typing-spoof فعال از suppress تایپ؛ ادامهٔ audit در `mission-board.md` |
+| 4 | ادغام Privacy/حالت شبح | **Audit کامل شد — بدون باگ عملکردی** | `232e0fb` (استثنای typing-spoof) + نوت‌های doc؛ حکم: ادغام از قبل یکپارچه است (جزئیات در `mission-board.md`) |
 | 5 | یکپارچه‌سازی Media/Player | شروع نشده | — |
 | 6 | سخت‌سازی bot و خط تولید release | شروع نشده | — |
 | 7 | ترجمه و زبان‌ها | شروع نشده | — |
