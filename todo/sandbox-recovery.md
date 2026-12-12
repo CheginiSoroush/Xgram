@@ -4,6 +4,11 @@
 ترتیب اجرا: این فایل → `phases.md` → `mission-board.md`.
 
 ## ۰) هویت پروژه
+- **نکتهٔ کلیدی ریست:** بعد از ریست سندباکس فقط `/home/z/my-project/` می‌ماند؛ `/home/z/Xgram`
+  و همهٔ پروسه‌ها پاک می‌شوند. بازیابی یک‌مرحله‌ای:
+  `bash /home/z/my-project/xgram-restore.sh` — کلون + git identity + ساخت `bot/.env` +
+  شروع supervise را در یک دستور انجام می‌دهد (توکن‌ها در `xgram-token.txt` و همین اسکریپت،
+  هر دو داخل my-project — هرگز به ریپو منتقل نشوند).
 - کلون محلی: `/home/z/Xgram` (repo: `CheginiSoroush/Xgram`، ریپو upstream مستقل نیست —
   fork از Telegram-Android با pin `4a0740dc` که در فایل `upstream-commit` ریشه ذخیره است)
 - زبان کاربر: فارسی — گزارش‌ها و پاسخ‌ها فارسی بده
