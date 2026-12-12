@@ -1,6 +1,7 @@
 package com.xgram.helpers.chat
 
 import com.xgram.XgConfig
+import com.xgram.helpers.security.GhostHelper
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ChatObject
 import org.telegram.messenger.LocaleController
@@ -87,6 +88,9 @@ object TypingSpoofHelper {
         stop(dialogId)
         val loop = Loop(account, dialogId, threadId, action)
         active[dialogId] = loop
+        // xgram: exempt this dialog's typing from ghost suppression while the spoof loop runs,
+        // otherwise GhostHelper.processSendRequest silently drops every fake setTyping request
+        GhostHelper.setTypingSpoofActive(dialogId, true)
         AndroidUtilities.runOnUIThread(loop.runnable)
     }
 
@@ -94,7 +98,9 @@ object TypingSpoofHelper {
     fun stop(dialogId: Long) {
         val loop = active.remove(dialogId) ?: return
         AndroidUtilities.cancelRunOnUIThread(loop.runnable)
+        // cancel goes out while the exemption is still armed so the ghost toggle cannot swallow it
         MessagesController.getInstance(loop.account).sendTyping(dialogId, loop.threadId, 2, 0)
+        GhostHelper.setTypingSpoofActive(dialogId, false)
     }
 
     @JvmStatic

@@ -128,6 +128,17 @@ object GhostHelper {
     @Volatile
     private var overridesCache: Map<Long, ChatOverride> = emptyMap()
 
+    // xgram: TypingSpoof loops send fake setTyping for these dialogs. The user explicitly asked for
+    // activity in that chat, so the global hide-typing toggle must not silently swallow the spoof.
+    // A per-chat override (ALWAYS/NEVER) still wins over this exemption.
+    private val typingSpoofDialogs: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    @JvmStatic
+    fun setTypingSpoofActive(dialogId: Long, active: Boolean) {
+        if (dialogId == 0L) return
+        if (active) typingSpoofDialogs.add(dialogId) else typingSpoofDialogs.remove(dialogId)
+    }
+
     // xgram: entries are "dialogId:read:typing" with signed ids, so user 123 and chat -123 never collide
     private fun overrides(): Map<Long, ChatOverride> {
         val source = XgConfig.GHOST_CHAT_OVERRIDES.value
@@ -223,6 +234,9 @@ object GhostHelper {
             SuppressKind.ONLINE, SuppressKind.STORY_READ, SuppressKind.POST_VIEW -> OVERRIDE_DEFAULT
         }
         if (chatOverride == OVERRIDE_NEVER) return false
+        // xgram: spoof exemption sits between the override poles and the global toggles, so an
+        // explicit per-chat override (ALWAYS suppress / NEVER suppress) still beats the spoof
+        if (kind == SuppressKind.TYPING && chatOverride == OVERRIDE_DEFAULT && typingSpoofDialogs.contains(dialogId)) return false
         if (dialogId != 0L && temporarilyAllowedDialogs.contains(dialogId)) return false
         val suppress = if (chatOverride == OVERRIDE_ALWAYS) {
             true
