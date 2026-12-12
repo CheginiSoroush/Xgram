@@ -585,7 +585,8 @@ export async function readSeries() {
   return raw
     .split(/\r?\n/)
     .map(line => line.trim())
-    .filter(Boolean)
+    // `#` marks a section comment; blank lines are skipped too
+    .filter(line => Boolean(line) && !line.startsWith('#'))
 }
 
 export async function resolvePatchName(repoDir: string, identifier: string) {
