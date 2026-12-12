@@ -1,0 +1,38 @@
+# برنامهٔ ۷ فازی بازبینی — وضعیت
+
+روش کار: کاربر با «پردازش کن» فاز بعدی را تریگر می‌کند.
+در پایان هر فاز، گزارش فارسی داده می‌شود و راهنمای تریگر فاز بعد اعلام می‌گردد.
+
+| # | فاز | وضعیت | خروجی |
+|---|---|---|---|
+| 1 | طبقه‌بندی پچ‌ها (taxonomy) | انجام شد | `be80f24` (سازمان‌دهی موضوعی) + `86d396f` (`patches/README.md`) |
+| 2 | UI/Settings | انجام شد | `c2e7963` — تکمیل plural های جاافتاده + حذف آیتم‌های مُرد WHATS_NEW_* ؛ لوکیل‌های XML سالم؛ صفر residual |
+| 3 | شکار باگ | انجام شد | `b39c5f1` — فیکس `CENTER_TITLE_MAIN`→`CENTER_TITLE_DIALOGS`؛ ۷/۷ SUPERSEDE-OK؛ 1200 ریفرنس/0 dangling؛ 757/757؛ bot سالم |
+| 4 | ادغام Privacy/حالت شبح | **در جریان** | `232e0fb` — استثنا کردن دیالوگ‌های typing-spoof فعال از suppress تایپ؛ ادامهٔ audit در `mission-board.md` |
+| 5 | یکپارچه‌سازی Media/Player | شروع نشده | — |
+| 6 | سخت‌سازی bot و خط تولید release | شروع نشده | — |
+| 7 | ترجمه و زبان‌ها | شروع نشده | — |
+
+## معماری Privacy/Ghost (شناسنامهٔ فاز ۴)
+- **هسته:** `src/fork/helpers/security/GhostHelper.kt` — enum `SuppressKind`
+  (`READ, TYPING, ONLINE, VOICE_READ, STORY_READ, POST_VIEW`)،
+  اسکوپ سراسری (`GHOST_SCOPE_USERS/GROUPS/CHANNELS`)، اُورراید per-chat (`GHOST_CHAT_OVERRIDES`)
+- **صفحهٔ تنظیمات اختصاصی:** `src/fork/ui/settings/GhostModeSettingsActivity.kt`
+- **کلیدهای XgConfig.kt** (خطوط ~2371-2437): `GHOST_MODE_ENABLED`, `GHOST_HIDE_READ`,
+  `GHOST_READ_ON_SEND`, `GHOST_MARK_READ_LOCALLY`, `GHOST_HIDE_SEEN_MENTIONS`,
+  `GHOST_HIDE_VOICE_READ`, `GHOST_HIDE_STORY_READ`, `GHOST_HIDE_POST_VIEWS`,
+  `GHOST_HIDE_TYPING`, `GHOST_PRESENCE_MODE`, `GHOST_SILENT_SEND`, `GHOST_STORY_ALERT`,
+  `GHOST_SCHEDULE_SEND`, `GHOST_HIDE_APP_BAR_ICON`, `GHOST_MODE_LAUNCHER_SHORTCUT`,
+  `GHOST_CHAT_OVERRIDES`, `GHOST_SCOPE_*` ×3 + `TYPING_SPOOF_CHATS`
+- **اکسسوری:** `GhostPill` (pillstack)، `GhostScheduleHelper`، `StoryGhostAlert`،
+  `PresenceHelper`، `ParanoiaHelper`، `SelfDestructHelper`، `TimedProfileMedia`،
+  `TypingSpoofHelper` (در `helpers/chat/`)، `ShortcutHelper` (لانچر)
+- **پچ‌های مرتبط:** `patches/privacy/` ×13 و `patches/feature/paranoia.patch`،
+  `feature/hide-my-phone.patch`، `feature/hide-blocked-messages.patch`
+
+## یافته‌های محیطی مهم (ثبت‌شده در بازبینی‌های قبلی)
+- lint-patches: 134 finding که اکثراً false-positive اند (حساسیت whitespace /
+  re-indentation؛ نمونهٔ ۴۲۲ خطی که با `diff -w` فقط ۸ خط واقعی دارد)
+- workaround عمدی: `patches/bugfix/photo-viewer-keyboard-dismiss.patch` (revert مستندشده — نگه داشته می‌شود)
+- نام‌گذاری stgit: `group__name` تک‌سطحی
+- plural ها: قرارداد flat-string با پسوند quantity (`XgMd3PlayerTracks_zero`) — نه عنصر `<plurals>`
