@@ -415,7 +415,7 @@ index 0000000..0000000 100644
              titleView.setTranslationY(bottomY - barOffset + dp(14) - offset + dp(FAKE_TOP_PADDING) - dp(6) * subtitleOverlayContainer.getTotalVisibility());
              int cellWidth = dp(72);
              lastViewRight += -cellWidth + getAvatarRight(cellWidth, collapsedProgress) + dp(12);
--            if (com.xgram.XgConfig.CENTER_TITLE_MAIN.getValue()) {
+-            if (com.xgram.XgConfig.CENTER_TITLE_DIALOGS.getValue()) {
 -                float titleX = (getMeasuredWidth() - titleView.getDrawable().getCurrentWidth()) / 2f;
 -                titleView.setTranslationX(titleX);
 -                titleView.getDrawable().setRightPadding(0);

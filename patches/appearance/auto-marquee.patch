@@ -1553,7 +1553,7 @@ index 0000000..0000000 100644
 -            titleView.getDrawable().setRightPadding(lastViewRight - dp(12) + actionBar.menu.getVisibleItemsMeasuredWidthWithAlpha() * progress);
 -
 -            telegramLogoView.setTranslationX(titleView.getTranslationX() + dp(1));
-+            if (com.xgram.XgConfig.CENTER_TITLE_MAIN.getValue()) {
++            if (com.xgram.XgConfig.CENTER_TITLE_DIALOGS.getValue()) {
 +                float titleX = (getMeasuredWidth() - titleView.getDrawable().getCurrentWidth()) / 2f;
 +                titleView.setTranslationX(titleX);
 +                titleView.getDrawable().setRightPadding(0);
