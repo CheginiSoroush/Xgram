@@ -1831,8 +1831,10 @@
     <string name="XgPluginsDevModeSheetTitle">Включить режим разработчика?</string>
     <string name="XgPluginsDevModeSheetWarning">Не включайте, если не разрабатываете плагин</string>
     <string name="XgPluginsDevModeTurnOff">Выключить режим разработчика</string>
+    <string name="XgPluginsDevPushed_few">Отправлено %d плагина</string>
     <string name="XgPluginsDevPushed_one">Отправлен %d плагин</string>
     <string name="XgPluginsDevPushed_other">Отправлено %d плагинов</string>
+    <string name="XgPluginsDevPushed_many">Отправлено %d плагинов</string>
     <string name="XgPluginsEmpty">Нет установленных плагинов</string>
     <string name="XgPluginsEnabled">Включён</string>
     <string name="XgPluginsEnableEngine">Включить плагины</string>
@@ -1865,8 +1867,10 @@
     <string name="XgPluginsReload">Перезагрузить</string>
     <string name="XgPluginsRemove">Удалить</string>
     <string name="XgPluginsRemoveAll">Удалить все плагины</string>
+    <string name="XgPluginsRemoveAllConfirm_few">Удалить %d установленных плагина и все их данные? Это нельзя отменить.</string>
     <string name="XgPluginsRemoveAllConfirm_one">Удалить %d установленный плагин и все его данные? Это нельзя отменить.</string>
     <string name="XgPluginsRemoveAllConfirm_other">Удалить все %d установленных плагинов и все их данные? Это нельзя отменить.</string>
+    <string name="XgPluginsRemoveAllConfirm_many">Удалить все %d установленных плагинов и все их данные? Это нельзя отменить.</string>
     <string name="XgPluginsRemoveConfirm">Удалить этот плагин и все его данные? Это нельзя отменить.</string>
     <string name="XgPluginsRemoveTitle">Удалить %s</string>
     <string name="XgPluginsReviewAllow">Разрешить</string>
@@ -1893,8 +1897,10 @@
     <string name="XgPluginUpdated">%1$s обновлён</string>
     <string name="XgPluginUpdatePermissions">Новые разрешения</string>
     <string name="XgPluginUpdatePermissionsDropped">Больше не запрашиваются</string>
+    <string name="XgPluginUpdatePermissionsKept_few">Проверить %1$d уже выданных разрешения</string>
     <string name="XgPluginUpdatePermissionsKept_one">Проверить %1$d уже выданное разрешение</string>
     <string name="XgPluginUpdatePermissionsKept_other">Проверить %1$d уже выданных разрешений</string>
+    <string name="XgPluginUpdatePermissionsKept_many">Проверить %1$d уже выданных разрешений</string>
     <string name="XgPluginUpdatePermissionsKeptTitle">Уже выданы</string>
     <string name="XgPluginUpdatePermissionsNone">Это обновление не запрашивает новых разрешений.</string>
     <string name="XgPluginUpdateTitle">Обновить плагин</string>
@@ -1961,8 +1967,10 @@
     <string name="XgProxyConnectChoice">Подключаться или просто сохранять</string>
     <string name="XgProxyConnectChoiceInfo">При ручном добавлении прокси появляется переключатель «Подключиться сразу», чтобы сохранить прокси без подключения</string>
     <string name="XgProxyDisclaimer">Честно предупреждаю: всё на этой странице экспериментальное и работает примерно в половине случаев. Если что-то не работает, долго грузится или перестали загружаться чаты и медиа, просто выключите функцию. Я не знаю, заработает ли это в вашей сети. Эти функции уже убирали после жалоб на баги, сейчас они вернулись для тестирования, так что пишите о проблемах.</string>
+    <string name="XgProxyImported_few">Импортировано %1$d прокси</string>
     <string name="XgProxyImported_one">Импортирован %1$d прокси</string>
     <string name="XgProxyImported_other">Импортировано %1$d прокси</string>
+    <string name="XgProxyImported_many">Импортировано %1$d прокси</string>
     <string name="XgProxyImportFromClipboard">Импортировать из буфера обмена</string>
     <string name="XgProxyImportNothing">В буфере обмена нет новых ссылок на прокси</string>
     <string name="XgProxyLinkAlert">Своё окно для ссылок на прокси</string>
