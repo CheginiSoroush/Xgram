@@ -12,7 +12,7 @@
 
 ## ۱) چک سلامت ریپو
 ```bash
-git -C /home/z/Xgram log -1 --oneline                        # باید ≥ 232e0fb باشد
+git -C /home/z/Xgram log -1 --oneline                        # باید ≥ f9e30de باشد
 git -C /home/z/Xgram status --short                          # باید خالی باشد
 git -C /home/z/Xgram log origin/main..main --oneline         # باید خالی باشد (همه push شده)
 ```
@@ -87,3 +87,14 @@ git reset --hard && git clean -fd
 - plural ها: flat-string با پسوند quantity (`XgMd3PlayerTracks_zero`) — `<plurals>` نداریم
 - صفحهٔ تنظیمات: ۱۳ صفحه در `src/fork/ui/settings/Schemas.kt` + صفحات اختصاصی مثل
   `GhostModeSettingsActivity.kt`
+
+## ۹) یادآوری دائمی (cron)
+- یک تسک cron روزانه ساعت **۰۹:۰۰ تهران** به اسم «Xgram mission check — todo folder reminder»
+  فعال است: فولدر todo را از raw.githubusercontent.com می‌خواند (repo public → بدون PAT)،
+  سلامت ریپو (`git log -1`، `git status`، parity با origin) و بات (لاگ tail) را چک می‌کند،
+  وضعیت فازها را فارسی گزارش می‌دهد و فاز بازِ مجاز را طبق قوانین همین پلی‌بوک ادامه می‌دهد.
+- **بازسازی بعد از ریست سندباکس** (اگر تسک از بین رفت) با ابزار cron:
+  - `name`: `Xgram mission check — todo folder reminder`
+  - `schedule`: `kind=cron`، `expr=0 0 9 * * ?`، `tz=Asia/Tehran`
+  - `payload.kind`: `agentTurn`
+  - `payload.message`: خواندن `todo/` از raw.githubusercontent (بدون احراز هویت) → چک سلامت ریپو و بات → گزارش فارسی وضعیت → ادامهٔ فاز باز طبق قوانین بخش ۷ و ۸ → آپدیت و push فولدر todo پس از هر ماموریت. کلمهٔ `[release]` در کامیت ممنوع؛ secrets ممنوع.
