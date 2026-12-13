@@ -115,9 +115,18 @@ function parseDiff(file: string, diff: string) {
   return { added, deleted, hunks }
 }
 
+function normalizeLine(content: string) {
+  // xgram: re-indentation must not read as a content change — match lines
+  // ignoring leading/trailing whitespace and collapsed inner runs
+  return content.trim().replace(/\s+/g, ' ')
+}
+
 function countLines(lines: ChangedLine[]) {
   const counts = new Map<string, number>()
   for (const line of lines) {
+    // xgram: exact content here — normalization would let a reverting patch's
+    // own delete+add of the same (re-indented) line cancel out and mask a
+    // genuine full reversion from the report
     const key = `${line.file}\0${line.content}`
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
@@ -230,6 +239,16 @@ for (let patchIndex = 0; patchIndex < patches.length; patchIndex++) {
     delta.added.push(...fileDelta.added)
     delta.deleted.push(...fileDelta.deleted)
 
+    // xgram: how many re-addable lines this patch still has per normalized content —
+    // lets a delete whose content is re-added (re-indent / relocation) skip the
+    // overwrite report, which otherwise floods the report with re-indentation noise
+    const addedCounts = new Map<string, number>()
+    for (const line of fileDelta.added) {
+      const key = normalizeLine(line.content)
+      addedCounts.set(key, (addedCounts.get(key) ?? 0) + 1)
+    }
+    const deletedContent = new Map(fileDelta.deleted.map(line => [line.line, line.content]))
+
     let owners = fileOwners.get(file)
     if (!owners) {
       owners = []
@@ -257,6 +276,17 @@ for (let patchIndex = 0; patchIndex < patches.length; patchIndex++) {
         while (owners.length <= index) owners.push(null)
         const owner = owners.splice(index, 1)[0]
         if (!owner || owner === patch) continue
+        const deleted = deletedContent.get(change.oldLine ?? -1)
+        if (deleted !== undefined) {
+          const key = normalizeLine(deleted)
+          const available = addedCounts.get(key) ?? 0
+          if (available > 0) {
+            // same normalized content is re-added by this patch: re-indent or
+            // relocation, not a clobber — consume one add and stay silent
+            addedCounts.set(key, available - 1)
+            continue
+          }
+        }
         const key = `${owner}\0${patch}`
         let overwrite = overwrites.get(key)
         if (!overwrite) {
