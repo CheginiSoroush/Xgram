@@ -63,3 +63,11 @@
 | آیتم | وضعیت | خروجی |
 |---|---|---|
 | hide-reactions per-type (طراحی خودمان، نه پیکربندی مردهٔ extera) | انجام شد | `31ab021` — `ReactionsHideScope` (mapping نوع چت مشابه GhostHelper؛ رمزگذاری‌شده = خصوصی) + ۳ کلید `hide_reactions_scope_*` + gate در ۶ نقطهٔ ۴ پچ (badges، set ×۲، display، overlay، animateReaction) با sync خط context در non-selected-account-media؛ گروه scope در تنظیمات Reactions؛ ۵ استرینگ ×۱۰ لوکیل؛ چکرها پاس (sort، check-translations ۲۵۷۹ کلید ×۱۰، lint-patches baseline ۱+۱۲۷، xgramchecker res-only)؛ CI یک دور فیکس import خورد (`ChatObject`/`DialogObject` در `org.telegram.messenger` نه tgnet) و سبز شد → **v13.4.6-release.4** با ۲ APK منتشر شد و بات هر دو را با MTProto پست کرد (تست دوم live فیکس retry watcher) |
+
+## ماموریت ۴ hide جاافتاده + بهداشت watcher — بسته شد (۲۰۲۶-۱۲-۱۳)
+
+| آیتم | وضعیت | خروجی |
+|---|---|---|
+| بهداشت پس از ریست سندباکس | انجام شد | restore خودکار؛ release.4 را CI به `@Xgram_hub` پست کرده بود (گام «Upload to Telegram» سبز)؛ watcher با first-run درست فقط علامت زد؛ **ریسک پست تکراری بسته شد**: `XG_NO_AUTOPOST=1` در `bot/.env` محلی (CI پوستر اصلی است؛ watcher فقط notify ادمین؛ post.ts برای fallback دستی می‌ماند)؛ آپستریم چک شد: پین `4a0740dc` هنوز آخرین کامیت upstream است — photo-viewer-keyboard-dismiss همچنان معلق بر upstream |
+| ممیزی ۴ hide جاافتاده (مقایسه با کلون کامل exteraGram) | انجام شد | dialogs-search-bar و nav-bar-labels و hideActionBarStatus/hideDialogsSearchBar/hideNavigationBarLabels در extera **پیکربندی مرده** (صفر gate در سورس)؛ سه‌تای اول از قبل با کلیدهای موجود خودمان پوشش دارند: `BOTTOM_TABS_HIDE_TOP_SEARCH`، `BOTTOM_TABS_COMPACT_MODE`، `ATTACH_HIDDEN` («Camera preview») |
+| action-bar-status (تنها مورد واقعاً جاافتاده) | انجام شد | `27e045b` — کلید `hide_action_bar_status` + پچ `chat/hide-action-bar-status.patch` (gate در شاخهٔ presence کاربر `ChatAvatarContainer.updateSubtitle`؛ فقط آنلاین/آخرین بازدید مخفی، تایپینگ/شمارنده‌ها/برچسب بات دست‌نخورده) + ردیف در ChatHeaderSettingsActivity + پریویو هدر متحرک + ۲ استرینگ ×۱۰ لوکیل؛ استک **761/761** بدون FAIL؛ چکرها پاس (check-translations 2581 کلید ×۱۰ = ۰ مشکل، lint-patches baseline ۱+۱۲۷ ثابت، xgramchecker ok)؛ منتشرشده در release.5 |

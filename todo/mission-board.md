@@ -160,7 +160,10 @@
       (PBKDF2-HmacSHA256 با ۱۲۰هزار تکرار + AES-256-GCM، salt و iv تصادفی برای هر فایل)؛
       ردیف «برون‌بری رمزنگاری‌شده» در تنظیمات بکاپ + تشخیص خودکار فرمت هنگام درون‌بری با
       درخواست گذرواژه؛ فایل امن برای ذخیره/اشتراک‌گذاری. ۵ استرینگ ×۱۰ لوکیل.
-- [ ] ۵ hide کوچک جاافتاده: keyboard-on-scroll (از قبل داریم — فقط تیک آن را در P3 نخوانیم)، dialogs-search-bar، camera-tile، nav-bar-labels، action-bar-status
+- [x] ۵ hide کوچک جاافتاده — **حکم (۲۰۲۶-۱۲-۱۳): سه‌تا از قبل با کلیدهای موجود پوشش داده شده و دو تای extera هم پیکربندی مرده بود؛ فقط action-bar-status واقعاً نبود و ساخته شد**:
+      keyboard-on-scroll (`HIDE_KEYBOARD_ON_SCROLL` از قبل)؛ dialogs-search-bar = extera مرده، ما `BOTTOM_TABS_HIDE_TOP_SEARCH` با suppress فضا+فیلد+آیکون؛
+      nav-bar-labels = extera مرده، ما `BOTTOM_TABS_COMPACT_MODE` (حذف عنوان در همهٔ استایل‌ها شامل V2)؛ camera-tile = extera واقعی ولی ۱۵+ call-site، ما `ATTACH_HIDDEN` کلید «Camera preview» کاشی دوربین را از گرید گالری حذف می‌کند؛
+      **action-bar-status** = extera مرده، تازه‌سازی شد (`27e045b`): کلید `hide_action_bar_status` + gate در شاخهٔ presence کاربر `ChatAvatarContainer.updateSubtitle` (فقط آنلاین/آخرین بازدید؛ تایپینگ، شمارندهٔ تاپیک/سیو، برچسب بات و ساب‌تایتل‌های کاربردی دست‌نخورده) + پچ `chat/hide-action-bar-status.patch` + ردیف در ChatHeaderSettingsActivity + پریویو متحرک + ۲ استرینگ ×۱۰ لوکیل؛ استک 761/761؛ منتشرشده در release.5
 - [ ] unmute با دکمه‌هایvolume، show poll results قبل از vote، swipe actions سفارشی per-direction
 - [ ] دوربین: شدت/گرمای فلاش، zoom slider، wide-angle پیش‌فرض
 
