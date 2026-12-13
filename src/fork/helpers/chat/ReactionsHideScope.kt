@@ -5,10 +5,10 @@ import android.view.View
 
 import com.xgram.XgConfig
 
+import org.telegram.messenger.ChatObject
+import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
-import org.telegram.tgnet.ChatObject
-import org.telegram.tgnet.DialogObject
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Cells.ChatActionCell
 import org.telegram.ui.Cells.ChatMessageCell
