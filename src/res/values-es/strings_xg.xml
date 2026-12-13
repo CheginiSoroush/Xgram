@@ -1015,6 +1015,8 @@ Toca para personalizar…</string>
     <string name="XgHdrImagesInfo">Activa el modo HDR de la pantalla para las fotos HDR en el visor. Desactívalo si las fotos se ven demasiado oscuras</string>
     <string name="XgHiddenCaptionDescription">Leyendas eliminadas</string>
     <string name="XgHiddenSendersAndCaptionDescription">Nombres de remitentes y leyendas eliminados</string>
+    <string name="XgHideActionBarStatus">Ocultar estado</string>
+    <string name="XgHideActionBarStatusInfo">No muestra el estado de conexión / última visita bajo el título del chat. El indicador de escritura se mantiene.</string>
     <string name="XgHideAiFeatures">Ocultar funciones de IA</string>
     <string name="XgHideAllChatsTab">Ocultar pestaña \"Todos los chats\"</string>
     <string name="XgHideAllChatsTabInfo">Mantén presionado el título en la lista de chats para mostrar Todos los chats.</string>

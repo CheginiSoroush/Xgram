@@ -1825,6 +1825,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CHAT_HEADER_NO_PILL = BoolItem("chat_header_no_pill", false)
 
     @JvmField
+    val HIDE_ACTION_BAR_STATUS = BoolItem("hide_action_bar_status", false)
+
+    @JvmField
     val CLOWN_AVATAR_BLOCKED = BoolItem("clown_avatar_blocked", true)
 
     @JvmField

@@ -1173,6 +1173,7 @@ chat/ios-message-menu-glass.patch
 chat/ios-glass-customization.patch
 dialogs/ios-tabs-first-folder.patch
 chat/ios-chat-header-blur.patch
+chat/hide-action-bar-status.patch
 network/proxy-rotation-fix.patch
 dialogs/bottom-tabs-v2.patch
 network/proxy-settings.patch

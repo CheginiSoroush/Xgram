@@ -1002,6 +1002,8 @@
     <string name="XgHdrImagesInfo">Görüntüleyicide HDR fotoğraflar için ekranı HDR moduna geçirir. Fotoğraflar çok karanlık görünüyorsa kapat</string>
     <string name="XgHiddenCaptionDescription">Açıklamalar kaldırıldı</string>
     <string name="XgHiddenSendersAndCaptionDescription">Gönderen adları ve açıklamalar kaldırıldı</string>
+    <string name="XgHideActionBarStatus">Durumu gizle</string>
+    <string name="XgHideActionBarStatusInfo">Sohbet başlığının altındaki çevrimiçi / son görülme durumunu göstermez. Yazıyor göstergesi kalır.</string>
     <string name="XgHideAiFeatures">Yapay zeka özelliklerini gizle</string>
     <string name="XgHideAllChatsTab">\"Tüm Sohbetler\" sekmesini gizle</string>
     <string name="XgHideAllChatsTabInfo">Sohbet listesindeki başlığa uzun basmak \"Tüm Sohbetler\"i gösterir.</string>

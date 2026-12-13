@@ -1001,6 +1001,8 @@
     <string name="XgHdrImagesInfo">在查看器中为 HDR 照片切换屏幕的 HDR 模式。如果照片看起来太暗，请关闭</string>
     <string name="XgHiddenCaptionDescription">说明已移除</string>
     <string name="XgHiddenSendersAndCaptionDescription">发送者名和说明已移除</string>
+    <string name="XgHideActionBarStatus">隐藏状态</string>
+    <string name="XgHideActionBarStatusInfo">不在聊天标题下方显示在线／最后上线状态。输入中指示器不受影响。</string>
     <string name="XgHideAiFeatures">隐藏 AI 功能</string>
     <string name="XgHideAllChatsTab">隐藏「所有聊天」标签</string>
     <string name="XgHideAllChatsTabInfo">长按聊天列表中的标题即可显示「所有聊天」。</string>

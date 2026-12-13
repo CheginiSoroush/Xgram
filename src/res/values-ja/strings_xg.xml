@@ -1001,6 +1001,8 @@
     <string name="XgHdrImagesInfo">ビューアでHDR写真を表示するとき、画面をHDRモードに切り替えます。写真が暗すぎる場合はオフにしてください</string>
     <string name="XgHiddenCaptionDescription">キャプションを削除しました</string>
     <string name="XgHiddenSendersAndCaptionDescription">送信者名とキャプションを削除しました</string>
+    <string name="XgHideActionBarStatus">ステータスを非表示</string>
+    <string name="XgHideActionBarStatusInfo">チャットのタイトル下にオンライン／最終アクセス状況を表示しません。入力中インジケーターは表示されたままです。</string>
     <string name="XgHideAiFeatures">AI 機能を非表示</string>
     <string name="XgHideAllChatsTab">「すべてのチャット」タブを非表示</string>
     <string name="XgHideAllChatsTabInfo">チャットリストのタイトルを長押しすると「すべてのチャット」が表示されます。</string>

@@ -1001,6 +1001,8 @@
     <string name="XgHdrImagesInfo">برای عکس‌های HDR در نمایشگر، صفحه را در حالت HDR قرار می‌دهد. اگر عکس‌ها خیلی تیره به نظر می‌رسند خاموشش کنید</string>
     <string name="XgHiddenCaptionDescription">توضیح‌ها حذف شدند</string>
     <string name="XgHiddenSendersAndCaptionDescription">نام فرستنده‌ها و توضیح‌ها حذف شدند</string>
+    <string name="XgHideActionBarStatus">پنهان کردن وضعیت</string>
+    <string name="XgHideActionBarStatusInfo">وضعیت آنلاین/آخرین بازدید زیر عنوان چت نشان داده نمی‌شود. نشانگر «در حال تایپ» باقی می‌ماند.</string>
     <string name="XgHideAiFeatures">پنهان کردن قابلیت‌های هوش مصنوعی</string>
     <string name="XgHideAllChatsTab">پنهان کردن زبانه «همه گفتگوها»</string>
     <string name="XgHideAllChatsTabInfo">برای نمایش همه گفتگوها، عنوان را در فهرست گفتگوها نگه دارید.</string>

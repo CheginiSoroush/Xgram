@@ -1005,6 +1005,8 @@
     <string name="XgHdrImagesInfo">يبدّل الشاشة إلى وضع HDR لصور HDR في العارض. أوقفه إذا بدت الصور داكنة جدًا</string>
     <string name="XgHiddenCaptionDescription">أُزيلت التعليقات</string>
     <string name="XgHiddenSendersAndCaptionDescription">أُزيلت أسماء المرسلين والتعليقات</string>
+    <string name="XgHideActionBarStatus">إخفاء الحالة</string>
+    <string name="XgHideActionBarStatusInfo">لا يُظهر حالة الاتصال / آخر ظهور تحت عنوان الدردشة. يبقى مؤشر الكتابة كما هو.</string>
     <string name="XgHideAiFeatures">إخفاء ميزات الذكاء الاصطناعي</string>
     <string name="XgHideAllChatsTab">إخفاء تبويب \"كل المحادثات\"</string>
     <string name="XgHideAllChatsTabInfo">اضغط مطولاً على العنوان في قائمة المحادثات لإظهار كل المحادثات.</string>

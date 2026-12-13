@@ -1001,6 +1001,8 @@
     <string name="XgHdrImagesInfo">Вмикає HDR-режим екрана для HDR-фото в переглядачі. Вимкни, якщо фото здаються занадто темними</string>
     <string name="XgHiddenCaptionDescription">Підписи видалено</string>
     <string name="XgHiddenSendersAndCaptionDescription">Імена авторів та підписи видалено</string>
+    <string name="XgHideActionBarStatus">Приховати статус</string>
+    <string name="XgHideActionBarStatusInfo">Не показує статус «у мережі» / «бував(ла) нещодавно» під назвою чату. Індикатор набору тексту залишається.</string>
     <string name="XgHideAiFeatures">Функції AI</string>
     <string name="XgHideAllChatsTab">Приховати вкладку «Усі чати»</string>
     <string name="XgHideAllChatsTabInfo">Довге натискання на назву в списку чатів покаже «Усі чати».</string>

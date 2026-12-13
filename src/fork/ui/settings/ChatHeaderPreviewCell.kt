@@ -7,6 +7,7 @@ import android.os.Build
 import android.view.Gravity
 import android.view.MotionEvent
 import android.widget.FrameLayout
+import com.xgram.XgConfig
 import com.xgram.helpers.XgUtils
 import com.xgram.helpers.chat.UnreadBackBadgeHelper
 import com.xgram.helpers.theme.NonIslandHelper
@@ -82,7 +83,7 @@ class ChatHeaderPreviewCell(context: Context, private val fragment: BaseFragment
         header.avatarImageView.visibility = if (XgUtils.hideChatAvatar()) GONE else VISIBLE
         header.setTitle(user?.let { ContactsController.formatName(it.first_name, it.last_name) }
             ?.takeIf { it.isNotBlank() } ?: LocaleController.getString(R.string.AppName))
-        header.setSubtitle(LocaleController.getString(R.string.Online))
+        header.setSubtitle(if (XgConfig.HIDE_ACTION_BAR_STATUS.value) "" else LocaleController.getString(R.string.Online))
         bar.addView(header, 0, LayoutHelper.createFrame(
             LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT.toFloat(), Gravity.TOP or Gravity.LEFT,
             52f, 0f, 52f, 0f,

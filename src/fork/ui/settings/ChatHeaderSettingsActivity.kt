@@ -93,6 +93,14 @@ class ChatHeaderSettingsActivity : SettingsPageActivity() {
                 )
             )
         }
+        items.add(
+            mkTwoLineCheckItem(
+                TOGGLE_HIDE_ACTION_BAR_STATUS,
+                R.string.XgHideActionBarStatus,
+                R.string.XgHideActionBarStatusInfo,
+                XgConfig.HIDE_ACTION_BAR_STATUS.value,
+            )
+        )
         items.add(UItem.asShadow(null))
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.XgTitleText)))
@@ -170,6 +178,11 @@ class ChatHeaderSettingsActivity : SettingsPageActivity() {
                 refreshAll()
             }
 
+            TOGGLE_HIDE_ACTION_BAR_STATUS -> {
+                (view as? NotificationsCheckCell)?.isChecked = XgConfig.HIDE_ACTION_BAR_STATUS.toggle()
+                refreshAll()
+            }
+
             TOGGLE_CHAT_TITLE_MARQUEE -> {
                 (view as? NotificationsCheckCell)?.isChecked = XgConfig.CHAT_TITLE_MARQUEE.toggle()
                 refreshAll()
@@ -200,6 +213,7 @@ class ChatHeaderSettingsActivity : SettingsPageActivity() {
         private val TOGGLE_IOS_CHAT_HEADER_AVATAR_SWAP = XgUtils.generateId()
         private val TOGGLE_IOS_CHAT_HEADER_AVATAR_STATIC = XgUtils.generateId()
         private val TOGGLE_CHAT_HEADER_NO_PILL = XgUtils.generateId()
+        private val TOGGLE_HIDE_ACTION_BAR_STATUS = XgUtils.generateId()
         private val TOGGLE_CHAT_TITLE_MARQUEE = XgUtils.generateId()
         private val TOGGLE_UNREAD_BADGE_ON_BACK_BUTTON = XgUtils.generateId()
         private val TOGGLE_UNREAD_BADGE_ON_BACK_BUTTON_IOS = XgUtils.generateId()

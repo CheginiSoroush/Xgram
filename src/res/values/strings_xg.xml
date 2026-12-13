@@ -1005,6 +1005,8 @@
     <string name="XgHdrImagesInfo">Switches the display to HDR mode for HDR photos in the viewer. Turn off if photos look too dark</string>
     <string name="XgHiddenCaptionDescription">Captions removed</string>
     <string name="XgHiddenSendersAndCaptionDescription">Sender names and captions removed</string>
+    <string name="XgHideActionBarStatus">Hide status</string>
+    <string name="XgHideActionBarStatusInfo">Does not show the online / last seen status under the chat title. The typing indicator stays.</string>
     <string name="XgHideAiFeatures">AI features</string>
     <string name="XgHideAllChatsTab">Hide \"All Chats\" Tab</string>
     <string name="XgHideAllChatsTabInfo">Long press the title in the chat list to show All Chats.</string>

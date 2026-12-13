@@ -1015,6 +1015,8 @@ Tocca per personalizzare…</string>
     <string name="XgHdrImagesInfo">Attiva la modalità HDR dello schermo per le foto HDR nel visualizzatore. Disattiva se le foto sembrano troppo scure</string>
     <string name="XgHiddenCaptionDescription">Didascalie rimosse</string>
     <string name="XgHiddenSendersAndCaptionDescription">Nomi dei mittenti e didascalie rimossi</string>
+    <string name="XgHideActionBarStatus">Nascondi stato</string>
+    <string name="XgHideActionBarStatusInfo">Non mostra lo stato online / ultimo accesso sotto il titolo della chat. L\'indicatore di digitazione resta visibile.</string>
     <string name="XgHideAiFeatures">Nascondi le funzioni IA</string>
     <string name="XgHideAllChatsTab">Nascondi la scheda «Tutte le chat»</string>
     <string name="XgHideAllChatsTabInfo">Tieni premuto il titolo nell\'elenco chat per mostrare Tutte le chat.</string>
