@@ -3,12 +3,12 @@
 این پوشه حافظهٔ دائمی ماموریت‌هاست تا اگر سندباکس ریست شد، هیچ چیزی فراموش نشود.
 **قانون به‌روزرسانی:** پایان هر فاز یا بعد از هر کامیت مهم، این پوشه باید آپدیت شود.
 
-آخرین به‌روزرسانی: **برنامهٔ ۷ فازی کامل شد** — فاز ۶ (bot/release: بدون باگ) و فاز ۷ (ترجمه: ۶۳ استرینگ جاافتاده رفع شد `9dcc649`) بسته شدند.
+آخرین به‌روزرسانی: **برنامهٔ ۷ فازی + همهٔ follow-up ها بسته شد** — فاز ۶ (بدون باگ)، فاز ۷ (`9dcc649` ۶۳ استرینگ) و ۴ follow-up (`2b7c548` sort، `646d384` move، `71dc4ec` lyrics-toggle، `76c2c0b` lint-patches). تنها آیتم باز: photo-viewer-keyboard-dismiss (معلق بر upstream).
 
 ## Snapshot پروژه
 - Repo: `CheginiSoroush/Xgram` — fork از Telegram-Android **13.4.6 build 7421**
 - Upstream pin: `4a0740dc` (در فایل `upstream-commit` ریشهٔ ریپو)
-- Branch `main`: `f9e30de` == `origin/main` (تمیز، push شده)
+- Branch `main`: بعد از push، HEAD برابر `origin/main` است (تمیز؛ آخرین: `76c2c0b`)
 - ریپو **public** است (fork count: 0)
 - Patch stack: **757 پچ** + فایل ترتیب در ریشهٔ ریپو به اسم `series` (نه patches/series!)
   - `series` ۱۲۳۹ خط دارد که **۲۴۱ خط آن `#` کامنت است** — هنگام پیمایش حتماً فیلتر شود:

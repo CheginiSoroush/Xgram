@@ -77,24 +77,31 @@
       escape `\'` در it و tr طبق قرارداد موجود) → کامیت `9dcc649`؛ چکر حالا **۰ مشکل**؛
       xgramchecker --res-only پاس
 - [x] plural flat-string: منطق stem در چکر + ممیزی فاز ۵ — قرارداد سراسری رعایت شده
-- [ ] follow-up جدید (اختیاری): `sort-strings.ts --check` می‌گوید ۱۰ فایل از قبل unsorted اند —
-      این وضعیت قدیمی است و من ایجادش نکردم؛ نرمال‌سازی نویز diff بزرگی می‌سازد و در
-      pre-commit هم enforce نمی‌شود. با تصمیم کاربر.
+- [x] follow-up (۲۰۲۵-۱۲-۱۳، تصمیم‌گیری مستقل): نرمال‌سازی sort انجام شد — `2b7c548`.
+      اندازه‌گیری قبل از اجرا: فقط ۲۱۷+/۲۰۷− خط در ۱۰ فایل (نه «نویز بزرگ»)؛
+      `sort-strings --check` حالا پاس می‌شود و جای کلیدهای جدید قطعی است.
 
 **حکم فاز ۷:** تنها شکاف واقعی ترجمه رفع شد؛ پوشش فعلاً ۱۰۰٪ (۲۵۴۴ کلید × ۱۰ لوکیل).
 
 ## ✅ برنامهٔ ۷ فازی کامل شد
 تمام فازها (۱-۷) audit و بسته شدند. ادامهٔ کار = follow-up ها زیر + ماموریت‌های جدید کاربر.
 
-## Follow-up ها (از فازهای قبل — غیر urgent)
-- [ ] (فاز ۵ — جزئی) `MD3_PLAYER_ONLINE_LYRICS` فقط با پذیرش پیشنهاد lyrics روشن می‌شود
-      (`Md3PlayerSheet.kt:342`) ولی هیچ toggle خاموش‌کردنی ندارد — پیشنهاد: یک toggle در
-      `Material3SettingsActivity` (فایل fork → بدون refresh استک؛ یک toggle + یک رشتهٔ
-      `XgOnlineLyrics` در ۱۰ لوکیل). با تأیید کاربر.
-- [ ] (اختیاری — با تأیید کاربر) جابه‌جایی `privacy/privacy-contacts.patch` → `profile/`:
-      نیاز به ویرایش یک خط در `series` + تغییر نام stgit `privacy__privacy-contacts` →
-      `profile__privacy-contacts` + re-export. سود: صرفاً cosmetic.
-- [ ] lint-patches: مقایسه با نرمال‌سازی whitespace برای حذف false-positive های
-      re-indentation (134 finding فعلی اکثراً نویزند)
-- [ ] photo-viewer-keyboard-dismiss: اگر upstream در نسخه‌های بعدی فیکس شد، پچ حذف شود
-      (فعلاً عمدی و مستندشده — نگه داشته می‌شود)
+## Follow-up ها — همه بسته شد (۲۰۲۵-۱۲-۱۳، با مجوز تصمیم‌گیری کاربر)
+- [x] (فاز ۵) toggle خاموش‌کردن `MD3_PLAYER_ONLINE_LYRICS` — `71dc4ec`:
+      در `Material3SettingsActivity` زیر گزینهٔ Music player (فقط وقتی MD3_PLAYER روشن است
+      نمایش داده می‌شود، با softRebind هنگام toggle والد) + SearchRegistry entry
+      `md3-player-online-lyrics` + رشتهٔ `XgOnlineLyrics` در ۱۰ لوکیل.
+      check-translations: ۰ مشکل، ۲۵۴۵ کلید.
+- [x] جابه‌جایی `privacy/privacy-contacts.patch` → `profile/` — `646d384`:
+      فقط rename + یک خط `series` (خط ۸۴۶، جایگاه ثابت، مجموع ۷۵۷) + به‌روزرسانی نوت
+      `patches/README.md` («Known misnomers: none currently»). نام stgit در بازسازی بعدی
+      استک خودکار `profile__privacy-contacts` می‌شود؛ lint-patches همان baseline.
+- [x] lint-patches: نرمال‌سازی whitespace در تطبیق خطوط — `76c2c0b`:
+      delete که محتوایش (بعد از نرمال‌سازی) دوباره add می‌شود = re-indent/جابه‌جایی،
+      نه clobber → گزارش نمی‌شود. نکتهٔ مهم: نرمال‌سازی در countLines واقعاً false-negative
+      می‌ساخت (reversion واقعی را ماسک می‌کرد) — آن‌جا exact نگه داشته شد و با baseline
+      اصلی مقایسه/تأیید شد. نتیجه: ۱۳۳ → **۱۲۷** overwrite؛ reversion عمدی همچنان دیده
+      می‌شود. ۱۲۷ باقی‌مانده واقعی‌اند (بازنویسی محتوا؛ همان SUPERSEDE-OK فاز ۳).
+- [x] sort-strings (فاز ۷) — `2b7c548`، بالا.
+- [ ] photo-viewer-keyboard-dismiss: همچنان عمدی و مستندشده — فقط اگر upstream فیکس کرد
+      حذف می‌شود (معلق بر upstream، اقدامی ندارد).
