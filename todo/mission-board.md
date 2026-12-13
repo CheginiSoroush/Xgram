@@ -105,3 +105,42 @@
 - [x] sort-strings (فاز ۷) — `2b7c548`، بالا.
 - [ ] photo-viewer-keyboard-dismiss: همچنان عمدی و مستندشده — فقط اگر upstream فیکس کرد
       حذف می‌شود (معلق بر upstream، اقدامی ندارد).
+
+## ماموریت جدید (۲۰۲۵-۱۲-۱۳): ممیزی مقایسه‌ای exteraGram → برنامهٔ پذیرش
+
+منبع: `exteraSquad/exteraGram` (2018 ستاره، پایهٔ **13.2.2 / 7303** — ما جلوتریم با 13.4.6/7421).
+روش: ۲۱۷ کلید `ExteraConfig.kt` + درخت کامل git (۱۶۶۷۸ مسیر) + دیرهای feature در برابر
+۷۶۲ کلید `XgConfig.kt` و ساختار fork خودمان مقایسه شد.
+
+### مزیت‌های ما که آن‌ها ندارند (خلاصه)
+- پایهٔ upstream جدیدتر؛ Ghost/per-chat scope، AI چهار-پروایدر (transcribe/chat/editor/summary/roles)؛
+  bottom-tabs v2 + tablet mode؛ auto-translate-all؛ Zalgo filter؛ ۷۶۲ کلید کانفیگ در برابر ۲۱۷؛
+  خط ابزار CI (check-translations/sort/lint/xgramchecker) و بکاپ ابری تنظیمات (CloudSettingsHelper)
+
+### برنامهٔ پذیرش — P1 (اولویت بالا)
+- [ ] **مجموعهٔ inline**: ماشین‌حساب ریاضی + نرخ ارز + تبدیل یکاها + timezone + گروه‌بندی رقم،
+      به‌صورت result در autocomplate ورودی (نمونه: `com/exteragram/messenger/inline/*`)
+- [ ] **ارتقای lyrics**: timing کلمه‌به‌کلمه (LrclibWordFile)، خوانندهٔ TTML، تگ‌های Vorbis فایل محلی،
+      multi-provider (`player/lyrics/*`) — ما فقط یک PROVIDER داریم
+- [ ] **Export کامل چت داخل اپ** (HTML/JSON/TXT + فیلتر media + سقف حجم + `PdfDocumentRenderer`)
+      — تلگرام فقط export دسکتاپ دارد؛ ما هیچی نداریم
+- [ ] **امنیت پلاگین**: static analysis قبل از نصب + کاتالوگ DB برای مرور پلاگین‌ها
+      (الگو: PluginCatalogDatabase + pluginsStaticAnalysis) — موتور ما QuickJS می‌ماند (سبک‌تر از embedded Python 3.11)
+
+### P2 (متوسط)
+- [ ] تشخیص گفتار **آفلاین Vosk** به‌عنوان provider پنجم transcribe (بدون API key)
+- [ ] quick admin shortcuts در چت
+- [ ] پلیر: Spotify/Yandex canvas + rhythm background + قواعد pause-on-minimize (voice/round/video)
+- [ ] تفکیک hide-reactions بر اساس نوع چت (group/channel/private) — الان ما global داریم
+- [ ] سیستم‌سازی استایل‌های glass/blur (message menu، header blur، gooey avatar)
+
+### P3 (QoL دسته‌ای)
+- [ ] ۵ hide کوچک جاافتاده: keyboard-on-scroll، dialogs-search-bar، camera-tile، nav-bar-labels، action-bar-status
+- [ ] unmute با دکمه‌هایvolume، show poll results قبل از vote، swipe actions سفارشی per-direction
+- [ ] دوربین: شدت/گرمای فلاش، zoom slider، wide-angle پیش‌فرض
+- [ ] بکاپ محلی رمزنگاری‌شدهٔ تنظیمات (مکمل بکاپ ابری خودمان)
+
+### چیزی که پذیرش نمی‌شود
+- زبان پلاگین Python (QuickJS خودمان سبک‌تر و sandbox-شده است؛ dev server هم داریم)
+- WebAdBlocker وب‌ویو (نیچ؛ ما sponsored را از قبل می‌پوشانیم)
+- هر چیز پایهٔ upstream (ما ۲ نسخه جلوتریم)
