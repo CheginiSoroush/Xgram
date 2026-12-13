@@ -156,10 +156,13 @@
 - [ ] سیستم‌سازی استایل‌های glass/blur (message menu، header blur، gooey avatar)
 
 ### P3 (QoL دسته‌ای)
-- [ ] ۵ hide کوچک جاافتاده: keyboard-on-scroll، dialogs-search-bar، camera-tile، nav-bar-labels، action-bar-status
+- [x] بکاپ محلی رمزنگاری‌شدهٔ تنظیمات — `059f17c`: همان JSON بکاپ به‌صورت XGEB v1
+      (PBKDF2-HmacSHA256 با ۱۲۰هزار تکرار + AES-256-GCM، salt و iv تصادفی برای هر فایل)؛
+      ردیف «برون‌بری رمزنگاری‌شده» در تنظیمات بکاپ + تشخیص خودکار فرمت هنگام درون‌بری با
+      درخواست گذرواژه؛ فایل امن برای ذخیره/اشتراک‌گذاری. ۵ استرینگ ×۱۰ لوکیل.
+- [ ] ۵ hide کوچک جاافتاده: keyboard-on-scroll (از قبل داریم — فقط تیک آن را در P3 نخوانیم)، dialogs-search-bar، camera-tile، nav-bar-labels، action-bar-status
 - [ ] unmute با دکمه‌هایvolume، show poll results قبل از vote، swipe actions سفارشی per-direction
 - [ ] دوربین: شدت/گرمای فلاش، zoom slider، wide-angle پیش‌فرض
-- [ ] بکاپ محلی رمزنگاری‌شدهٔ تنظیمات (مکمل بکاپ ابری خودمان)
 
 ### چیزی که پذیرش نمی‌شود
 - زبان پلاگین Python (QuickJS خودمان سبک‌تر و sandbox-شده است؛ dev server هم داریم)
