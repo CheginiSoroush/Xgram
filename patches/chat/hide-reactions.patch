@@ -18,7 +18,7 @@ index 0000000..0000000 100644
                          drawMention = false;
                      }
 -                    drawReactionMention = reactionMentionCount > 0;
-+                    drawReactionMention = reactionMentionCount > 0 && !com.xgram.XgConfig.HIDE_REACTIONS_BADGES.getValue();
++                    drawReactionMention = reactionMentionCount > 0 && !com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_BADGES.getValue(), currentDialogId);
                      drawPollVotesMention = pollVotesMentionCount > 0;
                  }
  
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
          public void onDoubleTap(View view, int position, float x, float y) {
              if (com.xgram.helpers.chat.DoubleTapActionHelper.onDoubleTap(ChatActivity.this, view, x, y)) return;
 -            if (getParentActivity() == null || isSecretChat() || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode()) {
-+            if (getParentActivity() == null || isSecretChat() || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode() || com.xgram.XgConfig.HIDE_REACTIONS_SET.getValue()) {
++            if (getParentActivity() == null || isSecretChat() || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode() || com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_SET.getValue(), getDialogId())) {
                  return;
              }
              MessageObject messageObject;
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
              final boolean isReactionsViewAvailable = !isEphemeral && !suggestEdit && !isSecretChat() && !isInScheduleMode() && currentUser == null && primaryMessage.hasReactions() && (!ChatObject.isChannel(currentChat) || currentChat.megagroup) && !ChatObject.isMonoForum(currentChat) && !availableReacts.isEmpty() && primaryMessage.messageOwner.reactions.can_see_list && !primaryMessage.isSecretMedia();
              final boolean isReactionsAvailable;
 -            if (suggestEdit || isEphemeral) {
-+            if (suggestEdit || isEphemeral || com.xgram.XgConfig.HIDE_REACTIONS_SET.getValue()) {
++            if (suggestEdit || isEphemeral || com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_SET.getValue(), getDialogId())) {
                  isReactionsAvailable = false;
              } else if (message.isForwardedChannelPost()) {
                  TLRPC.ChatFull chatInfo = getMessagesController().getChatFull(-message.getFromChatId());
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
          hasPaidReaction = false;
          reactionButtons.clear();
 -        if (messageObject != null) {
-+        if (messageObject != null && !com.xgram.XgConfig.HIDE_REACTIONS_DISPLAY.getValue()) {
++        if (messageObject != null && !com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_DISPLAY.getValue(), messageObject.getDialogId())) {
              boolean forceLikeDislikeReactions = false; /*!messageObject.isOutOwner()
                      && !messageObject.isBotPendingDraft
                      && BotForumHelper.isBotForum(currentAccount, messageObject.getDialogId())

@@ -1282,6 +1282,15 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val HIDE_REACTIONS_BADGES = BoolItem("hide_reactions_badges", false)
 
     @JvmField
+    val HIDE_REACTIONS_SCOPE_USERS = BoolItem("hide_reactions_scope_users", true)
+
+    @JvmField
+    val HIDE_REACTIONS_SCOPE_GROUPS = BoolItem("hide_reactions_scope_groups", true)
+
+    @JvmField
+    val HIDE_REACTIONS_SCOPE_CHANNELS = BoolItem("hide_reactions_scope_channels", true)
+
+    @JvmField
     val HIDE_CALL_ACTION_BUTTON = BoolItem("hide_call_action_button", true)
 
     class ProfileIdModeItem : IntItem("profile_id_mode", BOT_API_ID) {

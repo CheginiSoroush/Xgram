@@ -1083,6 +1083,11 @@
     <string name="XgHideReactionsBadgesInfo">بدون نشان اشاره واکنش در فهرست گفتگو</string>
     <string name="XgHideReactionsDisplay">پنهان‌کردن واکنش‌ها روی پیام‌ها</string>
     <string name="XgHideReactionsDisplayInfo">چیپ‌های واکنش زیر حباب‌ها نمایش داده نمی‌شوند</string>
+    <string name="XgHideReactionsScope">محدودهٔ مخفی‌سازی واکنش‌ها</string>
+    <string name="XgHideReactionsScopeChannels">کانال‌ها</string>
+    <string name="XgHideReactionsScopeGroups">گروه‌ها</string>
+    <string name="XgHideReactionsScopeInfo">گزینه‌های مخفی‌سازی واکنش فقط در انواع چت انتخاب‌شده اعمال می‌شوند</string>
+    <string name="XgHideReactionsScopeUsers">چت‌های خصوصی</string>
     <string name="XgHideReactionsSet">غیرفعال‌کردن ثبت واکنش</string>
     <string name="XgHideReactionsSetInfo">بدون نوار واکنش در منوی پیام و بدون واکنش با دوبار لمس</string>
     <string name="XgHideRecentChatsShortcuts">پنهان کردن گفتگوهای اخیر از نماد برنامه</string>

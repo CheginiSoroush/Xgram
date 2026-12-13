@@ -1084,6 +1084,11 @@
     <string name="XgHideReactionsBadgesInfo">Sohbet listesinde tepki bahsi rozeti yok</string>
     <string name="XgHideReactionsDisplay">Mesajlardaki tepkileri gizle</string>
     <string name="XgHideReactionsDisplayInfo">Balonların altındaki tepki çipleri gösterilmez</string>
+    <string name="XgHideReactionsScope">Reaksiyon gizleme kapsamı</string>
+    <string name="XgHideReactionsScopeChannels">Kanallar</string>
+    <string name="XgHideReactionsScopeGroups">Gruplar</string>
+    <string name="XgHideReactionsScopeInfo">Reaksiyon gizleme seçenekleri yalnızca seçili sohbet türlerine uygulanır</string>
+    <string name="XgHideReactionsScopeUsers">Özel sohbetler</string>
     <string name="XgHideReactionsSet">Tepki vermeyi devre dışı bırak</string>
     <string name="XgHideReactionsSetInfo">Mesaj menüsünde tepki çubuğu ve çift dokunuşla tepki yok</string>
     <string name="XgHideRecentChatsShortcuts">Uygulama simgesinden son sohbetleri gizle</string>

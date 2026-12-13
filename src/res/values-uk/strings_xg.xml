@@ -1083,6 +1083,11 @@
     <string name="XgHideReactionsBadgesInfo">Без значка реакцій у списку чатів</string>
     <string name="XgHideReactionsDisplay">Приховати реакції на повідомленнях</string>
     <string name="XgHideReactionsDisplayInfo">Реакції під повідомленнями не показуються</string>
+    <string name="XgHideReactionsScope">Область приховування реакцій</string>
+    <string name="XgHideReactionsScopeChannels">Канали</string>
+    <string name="XgHideReactionsScopeGroups">Групи</string>
+    <string name="XgHideReactionsScopeInfo">Параметри приховування реакцій застосовуються лише до вибраних типів чатів</string>
+    <string name="XgHideReactionsScopeUsers">Приватні чати</string>
     <string name="XgHideReactionsSet">Вимкнути постановку реакцій</string>
     <string name="XgHideReactionsSetInfo">Без панелі реакцій у меню повідомлення та реакції подвійним тапом</string>
     <string name="XgHideRecentChatsShortcuts">Сховати нещодавні чати з іконки додатка</string>

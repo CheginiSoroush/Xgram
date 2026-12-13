@@ -212,7 +212,7 @@ index 0000000..0000000 100644
 @@ -173,6 +173,7 @@ public class ReactionsLayoutInBubble {
          hasPaidReaction = false;
          reactionButtons.clear();
-         if (messageObject != null && !com.xgram.XgConfig.HIDE_REACTIONS_DISPLAY.getValue()) {
+         if (messageObject != null && !com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_DISPLAY.getValue(), messageObject.getDialogId())) {
 +            currentAccount = messageObject.currentAccount;
              boolean forceLikeDislikeReactions = false; /*!messageObject.isOutOwner()
                      && !messageObject.isBotPendingDraft

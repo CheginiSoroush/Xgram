@@ -15,7 +15,7 @@ index 0000000..0000000 100644
      }
  
      public void animateReaction(VisibleReaction reaction) {
-+        if (com.xgram.XgConfig.HIDE_REACTIONS_ENTRY.getValue()) return;
++        if (com.xgram.helpers.chat.ReactionsHideScope.enabledFor(com.xgram.XgConfig.HIDE_REACTIONS_ENTRY.getValue(), messageObject != null ? messageObject.getDialogId() : 0L)) return;
          if (reaction.documentId == 0 && animatedReactions.get(reaction) == null) {
              ImageReceiver imageReceiver = new ImageReceiver();
              imageReceiver.setParentView(parentView);

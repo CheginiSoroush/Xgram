@@ -1087,6 +1087,11 @@
     <string name="XgHideReactionsBadgesInfo">لا توجد شارة ذكر التفاعل في قائمة المحادثات</string>
     <string name="XgHideReactionsDisplay">إخفاء التفاعلات على الرسائل</string>
     <string name="XgHideReactionsDisplayInfo">لا تُعرض رقائق التفاعلات تحت الفقاعات</string>
+    <string name="XgHideReactionsScope">نطاق إخفاء التفاعلات</string>
+    <string name="XgHideReactionsScopeChannels">القنوات</string>
+    <string name="XgHideReactionsScopeGroups">المجموعات</string>
+    <string name="XgHideReactionsScopeInfo">تُطبَّق خيارات إخفاء التفاعلات على أنواع الدردشات المحددة فقط</string>
+    <string name="XgHideReactionsScopeUsers">الدردشات الخاصة</string>
     <string name="XgHideReactionsSet">تعطيل وضع التفاعلات</string>
     <string name="XgHideReactionsSetInfo">لا شريط تفاعلات في قائمة الرسالة ولا تفاعل بالنقر المزدوج</string>
     <string name="XgHideRecentChatsShortcuts">إخفاء المحادثات الأخيرة من أيقونة التطبيق</string>

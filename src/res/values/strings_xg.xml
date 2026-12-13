@@ -1087,6 +1087,11 @@
     <string name="XgHideReactionsBadgesInfo">No reaction mention badge in the chat list</string>
     <string name="XgHideReactionsDisplay">Hide reactions on messages</string>
     <string name="XgHideReactionsDisplayInfo">Reaction chips under bubbles are not shown</string>
+    <string name="XgHideReactionsScope">Reaction hiding scope</string>
+    <string name="XgHideReactionsScopeChannels">Channels</string>
+    <string name="XgHideReactionsScopeGroups">Groups</string>
+    <string name="XgHideReactionsScopeInfo">Apply the reaction-hiding options only to the selected chat types</string>
+    <string name="XgHideReactionsScopeUsers">Private chats</string>
     <string name="XgHideReactionsSet">Disable setting reactions</string>
     <string name="XgHideReactionsSetInfo">No reaction bar in the message menu, no double-tap reaction</string>
     <string name="XgHideRecentChatsShortcuts">Hide recent chats from app icon</string>

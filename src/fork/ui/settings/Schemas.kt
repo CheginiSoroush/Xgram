@@ -326,6 +326,17 @@ object Schemas {
             toggle(XgConfig.HIDE_REACTIONS_DISPLAY, R.string.XgHideReactionsDisplay, R.string.XgHideReactionsDisplayInfo)
             toggle(XgConfig.HIDE_REACTIONS_SET, R.string.XgHideReactionsSet, R.string.XgHideReactionsSetInfo)
             toggle(XgConfig.HIDE_REACTIONS_BADGES, R.string.XgHideReactionsBadges, R.string.XgHideReactionsBadgesInfo)
+            group("hide-reactions-scope", R.string.XgHideReactionsScope, R.string.XgHideReactionsScopeInfo) { id ->
+                ExpandableBoolGroup(
+                    LocaleController.getString(R.string.XgHideReactionsScope),
+                    listOf(
+                        ExpandableBoolGroup.Option(R.string.XgHideReactionsScopeUsers, XgConfig.HIDE_REACTIONS_SCOPE_USERS),
+                        ExpandableBoolGroup.Option(R.string.XgHideReactionsScopeGroups, XgConfig.HIDE_REACTIONS_SCOPE_GROUPS),
+                        ExpandableBoolGroup.Option(R.string.XgHideReactionsScopeChannels, XgConfig.HIDE_REACTIONS_SCOPE_CHANNELS),
+                    ),
+                    sectionId = id,
+                )
+            }
             toggle(XgConfig.CONFIRM_REACTION_NON_MEMBER, R.string.XgConfirmReactionNonMember, R.string.XgConfirmReactionNonMemberInfo)
         }
         section(R.string.XgConfirmationsSection) {

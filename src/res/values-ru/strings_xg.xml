@@ -1083,6 +1083,11 @@
     <string name="XgHideReactionsBadgesInfo">Без значка упоминания реакции в списке чатов</string>
     <string name="XgHideReactionsDisplay">Скрыть реакции на сообщениях</string>
     <string name="XgHideReactionsDisplayInfo">Реакции под пузырями не показываются</string>
+    <string name="XgHideReactionsScope">Область скрытия реакций</string>
+    <string name="XgHideReactionsScopeChannels">Каналы</string>
+    <string name="XgHideReactionsScopeGroups">Группы</string>
+    <string name="XgHideReactionsScopeInfo">Параметры скрытия реакций применяются только к выбранным типам чатов</string>
+    <string name="XgHideReactionsScopeUsers">Личные чаты</string>
     <string name="XgHideReactionsSet">Отключить установку реакций</string>
     <string name="XgHideReactionsSetInfo">Нет панели реакций в меню сообщения и реакции по двойному тапу</string>
     <string name="XgHideRecentChatsShortcuts">Скрыть недавние чаты со значка приложения</string>

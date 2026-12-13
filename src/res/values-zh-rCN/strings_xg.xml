@@ -1083,6 +1083,11 @@
     <string name="XgHideReactionsBadgesInfo">聊天列表中不显示回应提及徽章</string>
     <string name="XgHideReactionsDisplay">隐藏消息上的回应</string>
     <string name="XgHideReactionsDisplayInfo">不显示气泡下方的回应</string>
+    <string name="XgHideReactionsScope">隐藏回应的范围</string>
+    <string name="XgHideReactionsScopeChannels">频道</string>
+    <string name="XgHideReactionsScopeGroups">群组</string>
+    <string name="XgHideReactionsScopeInfo">隐藏回应选项仅应用于所选的聊天类型</string>
+    <string name="XgHideReactionsScopeUsers">私聊</string>
     <string name="XgHideReactionsSet">禁用设置回应</string>
     <string name="XgHideReactionsSetInfo">消息菜单中没有回应栏，也没有双击回应</string>
     <string name="XgHideRecentChatsShortcuts">从应用图标隐藏最近聊天</string>

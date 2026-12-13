@@ -30,7 +30,7 @@ index 0000000..0000000 100644
          }
          boolean animationEnabled = MessagesController.getGlobalMainSettings().getBoolean("view_animations", true);
 -        if (!animationEnabled) {
-+        if (!animationEnabled || com.xgram.XgConfig.HIDE_REACTIONS_ENTRY.getValue()) {
++        if (!animationEnabled || com.xgram.helpers.chat.ReactionsHideScope.enabledForEntry(com.xgram.XgConfig.HIDE_REACTIONS_ENTRY.getValue(), currentOverlay != null ? currentOverlay.cell : currentShortOverlay != null ? currentShortOverlay.cell : null)) {
              return;
          }
          if (animationType == ONLY_MOVE_ANIMATION || animationType == LONG_ANIMATION) {

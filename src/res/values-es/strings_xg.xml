@@ -1097,6 +1097,11 @@ Toca para personalizar…</string>
     <string name="XgHideReactionsBadgesInfo">Sin insignia de mención de reacción en la lista de chats</string>
     <string name="XgHideReactionsDisplay">Ocultar reacciones en los mensajes</string>
     <string name="XgHideReactionsDisplayInfo">No se muestran las reacciones bajo las burbujas</string>
+    <string name="XgHideReactionsScope">Alcance de ocultar reacciones</string>
+    <string name="XgHideReactionsScopeChannels">Canales</string>
+    <string name="XgHideReactionsScopeGroups">Grupos</string>
+    <string name="XgHideReactionsScopeInfo">Las opciones de ocultar reacciones solo se aplican a los tipos de chat seleccionados</string>
+    <string name="XgHideReactionsScopeUsers">Chats privados</string>
     <string name="XgHideReactionsSet">Desactivar poner reacciones</string>
     <string name="XgHideReactionsSetInfo">Sin barra de reacciones en el menú del mensaje y sin reacción con doble toque</string>
     <string name="XgHideRecentChatsShortcuts">Ocultar chats recientes del icono de la app</string>

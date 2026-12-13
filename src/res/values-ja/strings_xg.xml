@@ -1083,6 +1083,11 @@
     <string name="XgHideReactionsBadgesInfo">チャットリストにリアクションのメンションバッジを表示しません</string>
     <string name="XgHideReactionsDisplay">メッセージのリアクションを隠す</string>
     <string name="XgHideReactionsDisplayInfo">吹き出しの下のリアクションを表示しません</string>
+    <string name="XgHideReactionsScope">リアクション非表示の範囲</string>
+    <string name="XgHideReactionsScopeChannels">チャンネル</string>
+    <string name="XgHideReactionsScopeGroups">グループ</string>
+    <string name="XgHideReactionsScopeInfo">リアクション非表示のオプションは、選択したチャットの種類にのみ適用されます</string>
+    <string name="XgHideReactionsScopeUsers">個人チャット</string>
     <string name="XgHideReactionsSet">リアクションの送信を無効にする</string>
     <string name="XgHideReactionsSetInfo">メッセージメニューのリアクションバーとダブルタップのリアクションを無効にします</string>
     <string name="XgHideRecentChatsShortcuts">アプリアイコンから最近のチャットを非表示</string>
