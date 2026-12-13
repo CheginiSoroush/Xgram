@@ -1,6 +1,7 @@
 package com.xgram.helpers.plugins
 
 import com.xgram.core.plugins.ObfuscationDetector
+import com.xgram.core.plugins.UsageScanner
 import com.xgram.core.plugins.PluginAssetsParser
 import com.xgram.core.plugins.PluginManifest
 import com.xgram.core.plugins.PluginManifestParser
@@ -50,6 +51,8 @@ object PluginImportHelper {
         }
         val assets = PluginAssetsParser.parse(source)
         val obfuscation = ObfuscationDetector.detect(source.substring(0, PluginAssetsParser.findFooter(source)))
+        // xgram: static usage scan — advisory cross-check of what the code calls vs declared grants
+        val usage = UsageScanner.scan(source, manifest.grants)
         val installed = PluginManager.findUpdateTarget(manifest)
         // the file, not `installed.source`: something may have rewritten it behind the app
         if (installed != null && runCatching { installed.file.readText() }.getOrElse { installed.source } == source) {
@@ -68,7 +71,7 @@ object PluginImportHelper {
             // what any plugin could do is accepted once, before the first install
             PluginTrustSheet.requireConsent(context, fragment.resourceProvider) {
                 // not `showDialog`: the fragment dismisses that on pause, and the sheet can open files in other apps
-                PluginInstallSheet(context, fragment, manifest, source, assets, obfuscation, installed?.manifest) { enable ->
+                PluginInstallSheet(context, fragment, manifest, source, assets, obfuscation, usage, installed?.manifest) { enable ->
                     // re-resolved: the installed set is the ui thread's to answer for
                     val target = PluginManager.findUpdateTarget(manifest)
                     if (target != null) confirmUpdate(fragment, target, manifest, source, origin)

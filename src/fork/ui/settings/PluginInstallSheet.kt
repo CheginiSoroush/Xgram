@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.xgram.core.plugins.PluginAsset
 import com.xgram.core.plugins.PluginManifest
 import com.xgram.core.plugins.SourceObfuscation
+import com.xgram.core.plugins.UsageScanner
 import com.xgram.helpers.XgUtils
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.AndroidUtilities.dp
@@ -17,6 +18,7 @@ import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Cells.TextCell
+import org.telegram.ui.Cells.TextDetailSettingsCell
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.RecyclerListView
@@ -43,6 +45,7 @@ class PluginInstallSheet(
     source: String,
     assets: List<PluginAsset>,
     obfuscation: SourceObfuscation?,
+    usage: UsageScanner.Report? = null,
     previous: PluginManifest? = null,
     onInstall: (enable: Boolean) -> Unit,
 ) : BottomSheetWithRecyclerListView(
@@ -53,6 +56,7 @@ class PluginInstallSheet(
         val source: String,
         val assets: List<PluginAsset>,
         val obfuscation: SourceObfuscation?,
+        val usage: UsageScanner.Report?,
         val fragment: BaseFragment,
         val previous: PluginManifest?,
     )
@@ -62,13 +66,14 @@ class PluginInstallSheet(
      * constructor, which runs from `super()` - before any field of this class is assigned. That
      * first pass builds nothing, and `init` fills again once there is something to build.
      */
-    private val content: Content? = Content(manifest, source, assets, obfuscation, fragment, previous)
+    private val content: Content? = Content(manifest, source, assets, obfuscation, usage, fragment, previous)
 
     private lateinit var adapter: UniversalAdapter
     private var header: PluginInfoHeaderView? = null
     private var obfuscationBanner: WarningBanner? = null
     private var enableRow: TextCell? = null
     private val grantRows = HashMap<Int, GrantRowView>()
+    private val scanCells = HashMap<Int, TextDetailSettingsCell>()
     private var enableNow = true
     private var showKeptGrants = false
 
@@ -209,6 +214,24 @@ class PluginInstallSheet(
             fillPermissionChanges(items, manifest, content.previous)
         }
 
+        content.usage?.let { usage ->
+            items.add(UItem.asHeader(LocaleController.getString(R.string.XgPluginScanTitle)))
+            if (usage.findings.isEmpty()) {
+                items.add(UItem.asShadow(LocaleController.getString(R.string.XgPluginScanClean)))
+            } else {
+                usage.findings.forEachIndexed { i, finding ->
+                    val cell = scanCells.getOrPut(i) { TextDetailSettingsCell(context) }
+                    cell.setTextAndValue(
+                        LocaleController.getString(scanTitleRes(finding.kind)),
+                        finding.detail,
+                        i != usage.findings.lastIndex,
+                    )
+                    items.add(UItem.asCustom(SCAN_BASE + i, cell))
+                }
+                items.add(UItem.asShadow(null))
+            }
+        }
+
         if (content.previous == null) {
             val enable = enableRow ?: TextCell(context, 23, false, true, resourcesProvider).also { cell ->
                 enableRow = cell
@@ -238,6 +261,14 @@ class PluginInstallSheet(
         }
         items.add(UItem.asButton(BUTTON_SOURCE, R.drawable.xgram_code, LocaleController.getString(R.string.XgPluginsViewSource)))
         items.add(UItem.asShadow(null))
+    }
+
+    private fun scanTitleRes(kind: UsageScanner.Kind): Int = when (kind) {
+        UsageScanner.Kind.UNDECLARED_API -> R.string.XgPluginScanUndeclared
+        UsageScanner.Kind.UNDECLARED_DOMAIN -> R.string.XgPluginScanDomain
+        UsageScanner.Kind.TAKEOVER_RPC -> R.string.XgPluginScanTakeover
+        UsageScanner.Kind.UNSAFE_API -> R.string.XgPluginScanUnsafe
+        UsageScanner.Kind.SUSPICIOUS_CODE -> R.string.XgPluginScanSuspicious
     }
 
     private fun fillPermissions(items: ArrayList<UItem>, manifest: PluginManifest) {
@@ -336,5 +367,6 @@ class PluginInstallSheet(
         private const val GRANT_BASE = 20000
         private const val DROPPED_GRANT_BASE = 21000
         private const val KEPT_GRANT_BASE = 22000
+        private const val SCAN_BASE = 23000
     }
 }

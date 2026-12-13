@@ -1826,6 +1826,13 @@ Toca para personalizar…</string>
     <string name="XgPluginRewrittenBy">Reescrito por %1$s.</string>
     <string name="XgPlugins">Complementos</string>
     <string name="XgPluginsByAuthor">por %1$s</string>
+    <string name="XgPluginScanClean">Nada sospechoso — el código solo llama a lo que el manifiesto declara</string>
+    <string name="XgPluginScanDomain">El código contacta %s fuera de los dominios fetch declarados</string>
+    <string name="XgPluginScanSuspicious">El código construye funciones dinámicamente (eval o new Function)</string>
+    <string name="XgPluginScanTakeover">El código referencia el RPC crítico de la cuenta %s</string>
+    <string name="XgPluginScanTitle">Análisis estático</string>
+    <string name="XgPluginScanUndeclared">El código llama a %s sin declararlo — la llamada se rechazará en tiempo de ejecución</string>
+    <string name="XgPluginScanUnsafe">El código usa la API peligrosa %s</string>
     <string name="XgPluginsCompactView">Vista compacta</string>
     <string name="XgPluginScopeAccountRead">leer %1$s</string>
     <string name="XgPluginScopeAllUpdates">todas las actualizaciones</string>

@@ -1827,6 +1827,13 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginRewrittenBy">Riscritto da %1$s.</string>
     <string name="XgPlugins">Plugin</string>
     <string name="XgPluginsByAuthor">di %1$s</string>
+    <string name="XgPluginScanClean">Niente di sospetto — il codice chiama solo ciò che il manifest dichiara</string>
+    <string name="XgPluginScanDomain">Il codice contatta %s oltre i domini fetch dichiarati</string>
+    <string name="XgPluginScanSuspicious">Il codice costruisce funzioni dinamicamente (eval o new Function)</string>
+    <string name="XgPluginScanTakeover">Il codice fa riferimento all\'RPC critico per l\'account %s</string>
+    <string name="XgPluginScanTitle">Analisi statica</string>
+    <string name="XgPluginScanUndeclared">Il codice chiama %s senza dichiararlo — la chiamata verrà negata a runtime</string>
+    <string name="XgPluginScanUnsafe">Il codice usa la API pericolosa %s</string>
     <string name="XgPluginsCompactView">Vista compatta</string>
     <string name="XgPluginScopeAccountRead">leggere %1$s</string>
     <string name="XgPluginScopeAllUpdates">tutti gli aggiornamenti</string>

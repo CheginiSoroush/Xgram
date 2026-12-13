@@ -1816,6 +1816,13 @@
     <string name="XgPluginRewrittenBy">Изменено плагином %1$s.</string>
     <string name="XgPlugins">Плагины</string>
     <string name="XgPluginsByAuthor">автор: %1$s</string>
+    <string name="XgPluginScanClean">Ничего подозрительного — код вызывает только то, что объявлено в манифесте</string>
+    <string name="XgPluginScanDomain">Код обращается к %s вне объявленных fetch-доменов</string>
+    <string name="XgPluginScanSuspicious">Код создаёт функции динамически (eval или new Function)</string>
+    <string name="XgPluginScanTakeover">Код упоминает критичный для аккаунта RPC %s</string>
+    <string name="XgPluginScanTitle">Статическая проверка</string>
+    <string name="XgPluginScanUndeclared">Код вызывает %s без объявления — вызов будет отклонён при выполнении</string>
+    <string name="XgPluginScanUnsafe">Код использует опасный API %s</string>
     <string name="XgPluginsCompactView">Компактный вид</string>
     <string name="XgPluginScopeAccountRead">чтение %1$s</string>
     <string name="XgPluginScopeAllUpdates">все обновления</string>

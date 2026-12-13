@@ -1810,6 +1810,13 @@
     <string name="XgPluginRewrittenBy">已被 %1$s 改写。</string>
     <string name="XgPlugins">插件</string>
     <string name="XgPluginsByAuthor">作者：%1$s</string>
+    <string name="XgPluginScanClean">未发现可疑内容 — 代码只调用清单中声明的能力</string>
+    <string name="XgPluginScanDomain">代码连接了声明 fetch 域之外的 %s</string>
+    <string name="XgPluginScanSuspicious">代码动态构建函数（eval 或 new Function）</string>
+    <string name="XgPluginScanTakeover">代码引用了账户关键 RPC %s</string>
+    <string name="XgPluginScanTitle">静态扫描</string>
+    <string name="XgPluginScanUndeclared">代码调用了未声明的 %s — 运行时该调用将被拒绝</string>
+    <string name="XgPluginScanUnsafe">代码使用了危险 API %s</string>
     <string name="XgPluginsCompactView">紧凑视图</string>
     <string name="XgPluginScopeAccountRead">读取 %1$s</string>
     <string name="XgPluginScopeAllUpdates">所有更新</string>

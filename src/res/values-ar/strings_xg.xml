@@ -1826,6 +1826,13 @@
     <string name="XgPluginRewrittenBy">أُعيدت كتابته بواسطة %1$s.</string>
     <string name="XgPlugins">الإضافات</string>
     <string name="XgPluginsByAuthor">بواسطة %1$s</string>
+    <string name="XgPluginScanClean">لا شيء مريب — الكود يستدعي فقط ما أعلن عنه البيان</string>
+    <string name="XgPluginScanDomain">الكود يتصل بـ %s خارج نطاقات fetch المعلنة</string>
+    <string name="XgPluginScanSuspicious">الكود يبني الدوال ديناميكياً (eval أو new Function)</string>
+    <string name="XgPluginScanTakeover">الكود يشير إلى RPC حرج للحساب %s</string>
+    <string name="XgPluginScanTitle">فحص ثابت</string>
+    <string name="XgPluginScanUndeclared">الكود يستدعي %s دون إعلانه — سيُرفض الطلب عند التشغيل</string>
+    <string name="XgPluginScanUnsafe">الكود يستخدم واجهة خطرة %s</string>
     <string name="XgPluginsCompactView">عرض مضغوط</string>
     <string name="XgPluginScopeAccountRead">قراءة %1$s</string>
     <string name="XgPluginScopeAllUpdates">جميع التحديثات</string>

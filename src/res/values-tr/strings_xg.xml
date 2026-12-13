@@ -1813,6 +1813,13 @@
     <string name="XgPluginRewrittenBy">%1$s tarafından yeniden yazıldı.</string>
     <string name="XgPlugins">Eklentiler</string>
     <string name="XgPluginsByAuthor">%1$s tarafından</string>
+    <string name="XgPluginScanClean">Şüpheli bir şey yok — kod yalnızca manifestın bildirdiklerini çağırıyor</string>
+    <string name="XgPluginScanDomain">Kod, bildirilen fetch alanları dışında %s ile iletişim kuruyor</string>
+    <string name="XgPluginScanSuspicious">Kod işlevleri dinamik oluşturuyor (eval veya new Function)</string>
+    <string name="XgPluginScanTakeover">Kod, hesap için kritik RPC %s\'e atıfta bulunuyor</string>
+    <string name="XgPluginScanTitle">Statik tarama</string>
+    <string name="XgPluginScanUndeclared">Kod, bildirmeden %s çağırıyor — çalışma zamanında reddedilecek</string>
+    <string name="XgPluginScanUnsafe">Kod, tehlikeli %s API\'sini kullanıyor</string>
     <string name="XgPluginsCompactView">Kompakt görünüm</string>
     <string name="XgPluginScopeAccountRead">%1$s okuma</string>
     <string name="XgPluginScopeAllUpdates">tüm güncellemeler</string>

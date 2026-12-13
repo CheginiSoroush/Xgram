@@ -1816,6 +1816,13 @@
     <string name="XgPluginRewrittenBy">Rewritten by %1$s.</string>
     <string name="XgPlugins">Plugins</string>
     <string name="XgPluginsByAuthor">by %1$s</string>
+    <string name="XgPluginScanClean">Nothing suspicious found — the code only calls what the manifest declares</string>
+    <string name="XgPluginScanDomain">Code contacts %s beyond the declared fetch domains</string>
+    <string name="XgPluginScanSuspicious">Code builds functions dynamically (eval or new Function)</string>
+    <string name="XgPluginScanTakeover">Code references account-critical RPC %s</string>
+    <string name="XgPluginScanTitle">Static scan</string>
+    <string name="XgPluginScanUndeclared">Code calls %s without declaring it — the call will be denied at runtime</string>
+    <string name="XgPluginScanUnsafe">Code uses the dangerous API %s</string>
     <string name="XgPluginsCompactView">Compact view</string>
     <string name="XgPluginScopeAccountRead">read %1$s</string>
     <string name="XgPluginScopeAllUpdates">all updates</string>

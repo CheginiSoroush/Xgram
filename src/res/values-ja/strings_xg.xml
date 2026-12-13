@@ -1810,6 +1810,13 @@
     <string name="XgPluginRewrittenBy">%1$s によって書き換えられました。</string>
     <string name="XgPlugins">プラグイン</string>
     <string name="XgPluginsByAuthor">%1$s 作</string>
+    <string name="XgPluginScanClean">不審な点はありません — コードはマニフェストが宣言したAPIのみを呼び出しています</string>
+    <string name="XgPluginScanDomain">コードが宣言されたfetchドメイン外の %s に接続しています</string>
+    <string name="XgPluginScanSuspicious">コードが関数を動的に生成しています（eval / new Function）</string>
+    <string name="XgPluginScanTakeover">コードがアカウントに重要なRPC %s を参照しています</string>
+    <string name="XgPluginScanTitle">静的スキャン</string>
+    <string name="XgPluginScanUndeclared">コードが未宣言の %s を呼び出しています — 実行時に拒否されます</string>
+    <string name="XgPluginScanUnsafe">コードが危険なAPI %s を使用しています</string>
     <string name="XgPluginsCompactView">コンパクト表示</string>
     <string name="XgPluginScopeAccountRead">%1$s を読み取る</string>
     <string name="XgPluginScopeAllUpdates">すべての更新</string>

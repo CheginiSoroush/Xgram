@@ -1812,6 +1812,13 @@
     <string name="XgPluginRewrittenBy">بازنویسی‌شده توسط %1$s.</string>
     <string name="XgPlugins">افزونه‌ها</string>
     <string name="XgPluginsByAuthor">از %1$s</string>
+    <string name="XgPluginScanClean">چیز مشکوکی پیدا نشد — کد فقط همان‌ها را صدا می‌زند که مانیفست اعلام کرده</string>
+    <string name="XgPluginScanDomain">کد با %s ارتباط می‌گیرد که خارج از دامنه‌های fetch اعلام‌شده است</string>
+    <string name="XgPluginScanSuspicious">کد تابع را به‌صورت پویا می‌سازد (eval یا new Function)</string>
+    <string name="XgPluginScanTakeover">کد به RPC حساس حساب %s ارجاع می‌دهد</string>
+    <string name="XgPluginScanTitle">بررسی ایستا</string>
+    <string name="XgPluginScanUndeclared">کد %s را بدون اعلام صدا می‌زند — در زمان اجرا رد می‌شود</string>
+    <string name="XgPluginScanUnsafe">کد از API پرخطر %s استفاده می‌کند</string>
     <string name="XgPluginsCompactView">نمای فشرده</string>
     <string name="XgPluginScopeAccountRead">خواندن %1$s</string>
     <string name="XgPluginScopeAllUpdates">همهٔ به‌روزرسانی‌ها</string>
