@@ -1601,6 +1601,7 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgOnlineDots">Punti di presenza colorati</string>
     <string name="XgOnlineDotsInfo">Punto azzurro online; giallo entro 20 min e rosso entro un\'ora dopo essere andato offline.</string>
     <string name="XgOnlineDotsSection">Indicatori online</string>
+    <string name="XgOnlineLyrics">Testi online</string>
     <string name="XgOpenAsUserId">Apri come ID utente</string>
     <string name="XgOpenByUserId">Apri tramite ID nella ricerca e nei messaggi</string>
     <string name="XgOpenByUserIdInfo">Mostra una scorciatoia diretta al profilo quando digiti ID numerici nella ricerca o tocchi i numeri nelle chat.</string>

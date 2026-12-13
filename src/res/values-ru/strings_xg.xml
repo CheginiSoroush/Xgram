@@ -1588,6 +1588,7 @@
     <string name="XgOnlineDots">Цветные точки</string>
     <string name="XgOnlineDotsInfo">Синяя в сети, жёлтая в течение 20 мин, красная в течение часа.</string>
     <string name="XgOnlineDotsSection">Онлайн-точки</string>
+    <string name="XgOnlineLyrics">Текст песни онлайн</string>
     <string name="XgOpenAsUserId">Открыть как ID пользователя</string>
     <string name="XgOpenByUserId">Открытие по ID в поиске и чатах</string>
     <string name="XgOpenByUserIdInfo">Показывать прямой переход в профиль при вводе чисел в поиске или нажатии на цифры в сообщениях.</string>

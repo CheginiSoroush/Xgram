@@ -1600,6 +1600,7 @@ Toca para personalizar…</string>
     <string name="XgOnlineDots">Puntos de presencia por colores</string>
     <string name="XgOnlineDotsInfo">Punto azul en línea; amarillo a los 20 min y rojo tras una hora desconectado.</string>
     <string name="XgOnlineDotsSection">Puntos de conexión</string>
+    <string name="XgOnlineLyrics">Letras en línea</string>
     <string name="XgOpenAsUserId">Abrir como ID de usuario</string>
     <string name="XgOpenByUserId">Abrir por ID en búsqueda y mensajes</string>
     <string name="XgOpenByUserIdInfo">Mostrar acceso directo a perfil al escribir ID numéricos en la búsqueda o tocar números en chats.</string>

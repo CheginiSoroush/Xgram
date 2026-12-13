@@ -1586,6 +1586,7 @@
     <string name="XgOnlineDots">نقطه‌های حضور رنگی</string>
     <string name="XgOnlineDotsInfo">نقطه آبی برای آنلاین؛ زرد تا ۲۰ دقیقه و قرمز تا یک ساعت پس از آفلاین شدن.</string>
     <string name="XgOnlineDotsSection">نقطه‌های آنلاین</string>
+    <string name="XgOnlineLyrics">متن آهنگ آنلاین</string>
     <string name="XgOpenAsUserId">باز کردن با شناسه کاربر</string>
     <string name="XgOpenByUserId">باز کردن با شناسه در جستجو و پیام‌ها</string>
     <string name="XgOpenByUserIdInfo">هنگام تایپ شناسه‌های عددی در جستجو یا ضربه روی اعداد در گفتگوها، میان‌بر مستقیم به نمایه نشان داده شود.</string>

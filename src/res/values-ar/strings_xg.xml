@@ -1596,6 +1596,7 @@
     <string name="XgOnlineDots">نقاط تواجد ملونة</string>
     <string name="XgOnlineDotsInfo">نقطة زرقاء للاتصال؛ وصفراء خلال 20 دقيقة وحمراء خلال ساعة بعد انقطاع الاتصال.</string>
     <string name="XgOnlineDotsSection">نقاط الاتصال</string>
+    <string name="XgOnlineLyrics">كلمات الأغاني عبر الإنترنت</string>
     <string name="XgOpenAsUserId">فتح كمعرّف مستخدم</string>
     <string name="XgOpenByUserId">فتح بالمعرّف في البحث والرسائل</string>
     <string name="XgOpenByUserIdInfo">إظهار اختصار مباشر للملف الشخصي عند كتابة معرّفات رقمية في البحث أو النقر على أرقام في المحادثات.</string>

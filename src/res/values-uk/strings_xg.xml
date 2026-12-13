@@ -1588,6 +1588,7 @@
     <string name="XgOnlineDots">Кольорові крапки</string>
     <string name="XgOnlineDotsInfo">Синя в мережі, жовта протягом 20 хв, червона протягом години.</string>
     <string name="XgOnlineDotsSection">Онлайн-крапки</string>
+    <string name="XgOnlineLyrics">Текст пісні онлайн</string>
     <string name="XgOpenAsUserId">Відкрити як ID користувача</string>
     <string name="XgOpenByUserId">Відкриття за ID у пошуку та чатах</string>
     <string name="XgOpenByUserIdInfo">Показувати прямий перехід у профіль при введенні чисел у пошуку або натисканні на цифри в повідомленнях.</string>

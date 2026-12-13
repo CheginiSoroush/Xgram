@@ -1585,6 +1585,7 @@
     <string name="XgOnlineDots">彩色在线状态圆点</string>
     <string name="XgOnlineDotsInfo">在线圆点为蓝色；离线后 20 分钟内为黄色，1 小时内为红色。</string>
     <string name="XgOnlineDotsSection">在线圆点</string>
+    <string name="XgOnlineLyrics">在线歌词</string>
     <string name="XgOpenAsUserId">作为用户 ID 打开</string>
     <string name="XgOpenByUserId">在搜索和消息中按 ID 打开</string>
     <string name="XgOpenByUserIdInfo">在搜索中输入数字或点击消息中的数字时显示直接个人资料快捷方式。</string>

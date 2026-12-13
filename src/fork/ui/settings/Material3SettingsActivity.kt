@@ -62,6 +62,15 @@ class Material3SettingsActivity : SettingsPageActivity() {
             softRebuild()
             listView.adapter.update(true)
         }
+        // xgram: online lyrics only apply to the MD3 player, so the toggle lives just under it
+        if (XgConfig.MD3_PLAYER.value) {
+            items.add(
+                UItem.asCheck(
+                    TOGGLE_MD3_ONLINE_LYRICS,
+                    LocaleController.getString(R.string.XgOnlineLyrics),
+                ).setChecked(XgConfig.MD3_PLAYER_ONLINE_LYRICS.value)
+            )
+        }
         if (XgConfig.M3_SECTIONS_STYLE.value) {
             items.add(
                 UItem.asCheck(
@@ -117,7 +126,7 @@ class Material3SettingsActivity : SettingsPageActivity() {
                 TOGGLE_M3_SECTIONS_STYLE -> rebuildAll()
                 TOGGLE_MATERIAL_PROFILE_ACTIONS -> if (XgConfig.MATERIAL_PROFILE_ACTIONS.value) XgConfig.IOS_PROFILE_ROUND_ACTIONS.value = false
             }
-            if (changed?.id in setOf(TOGGLE_MATERIAL3_SWITCHES, TOGGLE_MATERIAL3_FABS, TOGGLE_M3_SECTIONS_STYLE, TOGGLE_MATERIAL_PROFILE_ACTIONS)) {
+            if (changed?.id in setOf(TOGGLE_MATERIAL3_SWITCHES, TOGGLE_MATERIAL3_FABS, TOGGLE_M3_SECTIONS_STYLE, TOGGLE_MATERIAL_PROFILE_ACTIONS, TOGGLE_MD3_PLAYER)) {
                 softRebuild()
             }
             listView.adapter.update(true)
@@ -152,6 +161,8 @@ class Material3SettingsActivity : SettingsPageActivity() {
             }
 
             TOGGLE_FORUM_SECTIONS -> (view as? TextCheckCell)?.isChecked = XgConfig.FORUM_M3_SECTIONS.toggle()
+
+            TOGGLE_MD3_ONLINE_LYRICS -> (view as? TextCheckCell)?.isChecked = XgConfig.MD3_PLAYER_ONLINE_LYRICS.toggle()
 
             TOGGLE_M3_HEADERS_IN_CARD -> {
                 val new = XgConfig.M3_HEADERS_IN_CARD.toggle()
@@ -217,6 +228,7 @@ class Material3SettingsActivity : SettingsPageActivity() {
         private val TOGGLE_MATERIAL_PROFILE_ACTIONS = XgUtils.generateId()
         private val TOGGLE_M3_NAVIGATION_ANIMATION = XgUtils.generateId()
         private val TOGGLE_MD3_PLAYER = XgUtils.generateId()
+        private val TOGGLE_MD3_ONLINE_LYRICS = XgUtils.generateId()
 
         @RequiresApi(Build.VERSION_CODES.S)
         private fun monetThemeModeLabel(mode: MonetHelper.ThemeMode): String = when (mode) {
@@ -246,6 +258,9 @@ class Material3SettingsActivity : SettingsPageActivity() {
                     visible = { XgConfig.DIALOGS_M3_SECTIONS.value },
                 ),
                 SearchRegistry.Entry("md3-player", R.string.XgMaterial3Player, TOGGLE_MD3_PLAYER),
+                SearchRegistry.Entry("md3-player-online-lyrics", R.string.XgOnlineLyrics, TOGGLE_MD3_ONLINE_LYRICS,
+                    visible = { XgConfig.MD3_PLAYER.value },
+                ),
                 // xgram: slugs kept verbatim from AppearanceSettingsActivity so old deeplinks keep resolving
                 SearchRegistry.Entry("monet-theme", R.string.XgMonetTheme, BUTTON_MONET_THEME),
                 SearchRegistry.Entry("monet-style", R.string.XgMonetStyle, BUTTON_MONET_STYLE),

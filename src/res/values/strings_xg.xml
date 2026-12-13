@@ -1590,6 +1590,7 @@
     <string name="XgOnlineDots">Colored dots</string>
     <string name="XgOnlineDotsInfo">Blue when online, yellow within 20 min, red within an hour.</string>
     <string name="XgOnlineDotsSection">Online dots</string>
+    <string name="XgOnlineLyrics">Online lyrics</string>
     <string name="XgOpenAsUserId">Open as User ID</string>
     <string name="XgOpenByUserId">Open by ID in search and messages</string>
     <string name="XgOpenByUserIdInfo">Show a direct profile shortcut when typing numeric IDs in search or tapping numbers in chats.</string>

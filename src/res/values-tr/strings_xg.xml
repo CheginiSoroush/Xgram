@@ -1587,6 +1587,7 @@
     <string name="XgOnlineDots">Renkli çevrim içi noktaları</string>
     <string name="XgOnlineDotsInfo">Çevrim içi noktası mavi; çevrim dışı kaldıktan sonra 20 dk içinde sarı, bir saat içinde kırmızı.</string>
     <string name="XgOnlineDotsSection">Çevrimiçi noktalar</string>
+    <string name="XgOnlineLyrics">Çevrimiçi şarkı sözleri</string>
     <string name="XgOpenAsUserId">Kullanıcı Kimliği olarak aç</string>
     <string name="XgOpenByUserId">Aramada ve mesajlarda Kimlik ile aç</string>
     <string name="XgOpenByUserIdInfo">Aramada sayı girerken veya mesajlardaki sayılara dokunurken doğrudan profil kısayolu gösterin.</string>
