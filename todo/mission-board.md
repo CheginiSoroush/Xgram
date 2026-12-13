@@ -47,17 +47,44 @@
 **حکم فاز ۵:** یکپارچگی media/player از قبل برقرار است؛ نیاز به تغییر کد عملکردی ندارد.
 فقط یک پیگیری UX جزئی به follow-up ها اضافه شد (زیر).
 
-## فاز ۶ — Bot و خط release
-- [ ] بازبینی `bot/index.ts` + `bot/release.ts` + `bot/supervise.sh` + `bot/apk_upload.py`
-- [ ] مسیر assets/release/*.ts (notes، send، version، changelog، post، site، commits، lib)
-- [ ] CI: config image tag، generate-grants، xgramchecker
-- [ ] بررسی سلامت watcher (ثبت v13.4.6-release.1 در watcher قبلاً دیده شد)
+## فاز ۶ — Bot و خط release: **AUDIT کامل شد؛ نتیجه: بدون باگ عملکردی**
+- [x] `bot/index.ts`: crash-guard روی uncaughtException/unhandledRejection؛ هندلرها fire-and-forget
+      (عملیات کند هرگز getUpdates را بلاک نمی‌کند)؛ Conflict 409 → backoff 15s؛ gate عضویت؛
+      پرداخت Stars با ثبت/رفاند؛ broadcast با pacing 55ms و 403 → markBlocked؛ sweep یادآوری ۲۳h؛
+      watcher هر ۱ ساعت با دروازهٔ همکاری CI (`XG_NO_AUTOPOST=1`)
+- [x] `bot/api.ts`: retry_after برای 429 + ۳ تلاش شبکه؛ `bot/db.ts`: sqlite WAL و کوئری پارامتری
+- [x] `bot/release.ts`: fetch دوگانه (API → atom fallback)؛ آپلود Bot API تا 49MB و بالاتر MTProto
+      (telethon، timeout 10min)؛ skip مودبانه وقتی secrets تنظیم نیست
+- [x] `supervise.sh` (flock تک‌نمونه + حلقه restart) و `run.sh` (kill سرگردان‌ها + .env) — سالم
+- [x] CI: `apk.yml` — ماتریس arm64+plugins (+arm7 اختیاری)، versionCode یکتا با
+      `XG_DAY_STATE`/`XG_TRACK_STATE`، sign+attest؛ `release-on-push.yml` — تریگر `[release]` →
+      dispatch release+tg؛ `bot-config-sync.yml` — bot_token → ایمیج خصوصی ghcr؛
+      `sync-hush.yml` — پایش روزانه upstream فقط ledger (بدون build خودکار) ✓ طراحی درست
+- [x] رفتار زندهٔ watcher تأیید: `v13.4.6-release.1` بدون post ثبت شد
+- نکته: `send.ts` در persistSession از gh CLI داخل runner استفاده می‌کند — قانون «gh ممنوع»
+  فقط برای agent است، داخل CI مجاز و از قبل نصب است. مشکلی ندارد.
 
-## فاز ۷ — ترجمه و زبان‌ها
-- [ ] `assets/scripts/check-translations.ts` + پوشش ۱۰ لوکیل strings_xg.xml
-- [ ] `assets/scripts/sort-strings.ts` (در pre-commit) — رعایت شدن؟
-- [ ] استرینگ‌های fork که فقط انگلیسی مانده‌اند؛ کیفیت ar/fa/ru
-- [ ] قرارداد plural flat-string در همهٔ لوکیل‌ها
+**حکم فاز ۶:** خط bot/release سنجیده و مقاوم است؛ نیاز به تغییر کد ندارد.
+
+## فاز ۷ — ترجمه و زبان‌ها: **AUDIT کامل شد؛ ۱ باگ واقعی — یافت و رفع شد (`9dcc649`)**
+- [x] `check-translations.ts` اجرا شد: ۶۳ مشکل — **همهٔ ۶۳ = همان ۷ کلید جاافتاده ×۹ لوکیل**
+      (XgCalculator, XgCalculatorInfo, XgHideProfileBalance, XgRoundVideoUseNewRecorder,
+      XgSendVideo2k, XgSendVideo2kInfo, XgStreamVoiceMessages)
+- [x] صفر «same as en» خارج از whitelist، صفر mismatch placeholder، صفر XML خراب —
+      یعنی بقیهٔ ۲۵۴۴ کلید در هر ۹ لوکیل کامل‌اند
+- [x] **رفع شد:** ۶۳ استرینگ ترجمه‌شده درج شد؛ terminology با لوکیل هم‌راستا
+      (fa ستاره‌ها/ZWNJ، ru звёзд، ar النجوم، tr Yıldız، ja スター، es Estrellas، it/uk لاتین Stars؛
+      escape `\'` در it و tr طبق قرارداد موجود) → کامیت `9dcc649`؛ چکر حالا **۰ مشکل**؛
+      xgramchecker --res-only پاس
+- [x] plural flat-string: منطق stem در چکر + ممیزی فاز ۵ — قرارداد سراسری رعایت شده
+- [ ] follow-up جدید (اختیاری): `sort-strings.ts --check` می‌گوید ۱۰ فایل از قبل unsorted اند —
+      این وضعیت قدیمی است و من ایجادش نکردم؛ نرمال‌سازی نویز diff بزرگی می‌سازد و در
+      pre-commit هم enforce نمی‌شود. با تصمیم کاربر.
+
+**حکم فاز ۷:** تنها شکاف واقعی ترجمه رفع شد؛ پوشش فعلاً ۱۰۰٪ (۲۵۴۴ کلید × ۱۰ لوکیل).
+
+## ✅ برنامهٔ ۷ فازی کامل شد
+تمام فازها (۱-۷) audit و بسته شدند. ادامهٔ کار = follow-up ها زیر + ماموریت‌های جدید کاربر.
 
 ## Follow-up ها (از فازهای قبل — غیر urgent)
 - [ ] (فاز ۵ — جزئی) `MD3_PLAYER_ONLINE_LYRICS` فقط با پذیرش پیشنهاد lyrics روشن می‌شود

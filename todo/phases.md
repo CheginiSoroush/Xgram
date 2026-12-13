@@ -10,8 +10,8 @@
 | 3 | شکار باگ | انجام شد | `b39c5f1` — فیکس `CENTER_TITLE_MAIN`→`CENTER_TITLE_DIALOGS`؛ ۷/۷ SUPERSEDE-OK؛ 1200 ریفرنس/0 dangling؛ 757/757؛ bot سالم |
 | 4 | ادغام Privacy/حالت شبح | **Audit کامل شد — بدون باگ عملکردی** | `232e0fb` (استثنای typing-spoof) + نوت‌های doc؛ حکم: ادغام از قبل یکپارچه است (جزئیات در `mission-board.md`) |
 | 5 | یکپارچه‌سازی Media/Player | **Audit کامل شد — بدون باگ عملکردی** | ۵۹ پچ media + ۳۰ helper (media/player) + کلیدهای پلیر + plural ها بررسی شد؛ حکم: همه سیم‌کشی‌شده و مکمل؛ ۱ پیگیری جزئی UX در `mission-board.md` |
-| 6 | سخت‌سازی bot و خط تولید release | شروع نشده | — |
-| 7 | ترجمه و زبان‌ها | شروع نشده | — |
+| 6 | سخت‌سازی bot و خط تولید release | **Audit کامل شد — بدون باگ عملکردی** | bot (crash-guard، retry/429، fire-and-forget، flock تک‌نمونه، MTProto فال‌بک >49MB) + CI (apk.yml ماتریس، versionCode با XG_DAY/XG_TRACK_STATE، sign+attest، [release] dispatch، bot-config-sync، sync-hush) — حکم در `mission-board.md` |
+| 7 | ترجمه و زبان‌ها | **Audit کامل شد — ۱ باگ واقعی: یافت و رفع شد** | `9dcc649` — ۷ کلید جاافتاده ×۹ لوکیل = ۶۳ استرینگ اضافه شد؛ check-translations از ۶۳ مشکل به **۰** رسید؛ xgramchecker res-only پاس؛ صفر «same as en» خارج از whitelist |
 
 ## معماری Privacy/Ghost (شناسنامهٔ فاز ۴)
 - **هسته:** `src/fork/helpers/security/GhostHelper.kt` — enum `SuppressKind`
