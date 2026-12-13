@@ -203,11 +203,11 @@ export async function checkReleases(notifyAdmin?: (m: string) => Promise<unknown
     return
   }
   if (rel.tag === seen) return
-  setMeta('last_release_tag', rel.tag)
   // CI (apk.yml -> send.ts) posts releases to the channel itself since the
   // TELEGRAM_* secrets were configured. The watcher only notifies the admin
   // unless XG_NO_AUTOPOST is unset — flip it off to fall back to bot posting.
   if (process.env.XG_NO_AUTOPOST === '1') {
+    setMeta('last_release_tag', rel.tag)
     console.log(`[watcher] new release ${rel.tag} — CI posts it, auto-post disabled`)
     notifyAdmin?.(`🚀 New release ${rel.tag} is out (CI posts it to ${CHANNEL}).`)
     return
@@ -215,9 +215,11 @@ export async function checkReleases(notifyAdmin?: (m: string) => Promise<unknown
   console.log(`[watcher] new release ${rel.tag} — posting to channel`)
   try {
     await postRelease(rel, (m) => console.log(`[watcher] ${m}`))
+    setMeta('last_release_tag', rel.tag)
     setMeta('last_posted_tag', rel.tag)
     notifyAdmin?.(`🚀 New release ${rel.tag} was posted automatically to ${CHANNEL}.`)
   } catch (e) {
+    console.log(`[watcher] posting ${rel.tag} failed: ${(e as Error).message}`)
     notifyAdmin?.(`⚠️ Auto-posting ${rel.tag} failed: ${esc((e as Error).message)}`)
   }
 }
