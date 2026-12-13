@@ -843,7 +843,7 @@ chat/share-intent-lag.patch
 chat/chat-keyboard.patch
 media/keep-screen-on-recording.patch
 dialogs/chat-dialog-state.patch
-privacy/privacy-contacts.patch
+profile/privacy-contacts.patch
 media/md3-player.patch
 appearance/app-icon-picker.patch
 dialogs/system-folders.patch
