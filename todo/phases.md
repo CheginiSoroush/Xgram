@@ -57,3 +57,9 @@
 |---|---|---|
 | ghost در پاراگراف‌های RTL | انجام شد | `88f0f59` — bail-out LTR حذف شد؛ `GhostTextLayout` جهت پاراگراف واقعی را از layout اصلی آینه می‌کند (`FIRSTSTRONG_RTL/LTR`)؛ بیلد اعتبارسنجی CI سبز (attempt ۲ بعد از قطع زیرساختی runner در attempt ۱) → **v13.4.6-release.3** با ۲ APK منتشر شد و بات هر دو APK را با MTProto پست کرد |
 | retry پست release در بات | انجام شد | فیکس باگ watcher: `setMeta('last_release_tag')` فقط بعد از پست موفق ست می‌شود؛ catch حالا لاگ می‌کند؛ مسیر `XG_NO_AUTOPOST` جداگانه mark می‌شود — پستِ شکست‌خورده دیگر برای همیشه skip نمی‌شود و در poll بعدی retry می‌شود |
+
+## ماموریت scope واکنش‌ها بر اساس نوع چت — بسته شد (۲۰۲۶-۱۲-۱۳)
+
+| آیتم | وضعیت | خروجی |
+|---|---|---|
+| hide-reactions per-type (طراحی خودمان، نه پیکربندی مردهٔ extera) | انجام شد | `31ab021` — `ReactionsHideScope` (mapping نوع چت مشابه GhostHelper؛ رمزگذاری‌شده = خصوصی) + ۳ کلید `hide_reactions_scope_*` + gate در ۶ نقطهٔ ۴ پچ (badges، set ×۲، display، overlay، animateReaction) با sync خط context در non-selected-account-media؛ گروه scope در تنظیمات Reactions؛ ۵ استرینگ ×۱۰ لوکیل؛ چکرها پاس (sort، check-translations ۲۵۷۹ کلید ×۱۰، lint-patches baseline ۱+۱۲۷، xgramchecker res-only)؛ CI یک دور فیکس import خورد (`ChatObject`/`DialogObject` در `org.telegram.messenger` نه tgnet) و سبز شد → **v13.4.6-release.4** با ۲ APK منتشر شد و بات هر دو را با MTProto پست کرد (تست دوم live فیکس retry watcher) |
