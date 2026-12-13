@@ -1169,12 +1169,14 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
     private fun showLyrics(lyrics: Md3Lyrics) {
         if (lyrics.instrumental) {
             lyricsView.showState(Md3LyricsView.STATE_INSTRUMENTAL)
-            sourceView.text = Md3OnlineLyrics.PROVIDER
+            sourceView.text = lyrics.provider ?: Md3OnlineLyrics.PROVIDER
             return
         }
         lyricsView.setLyrics(lyrics, positionMs())
+        // xgram: show the real provider (LRCLIB or lrcmux fallback) when the lyrics came online
+        val providerName = lyrics.provider ?: Md3OnlineLyrics.PROVIDER
         sourceView.text = if (lyrics.online) {
-            LocaleController.formatString(if (lyrics.synced) R.string.XgMd3PlayerSourceSynced else R.string.XgMd3PlayerSourcePlain, Md3OnlineLyrics.PROVIDER)
+            LocaleController.formatString(if (lyrics.synced) R.string.XgMd3PlayerSourceSynced else R.string.XgMd3PlayerSourcePlain, providerName)
         } else {
             str(if (lyrics.synced) R.string.XgMd3PlayerSourceSyncedFile else R.string.XgMd3PlayerSourcePlainFile)
         }

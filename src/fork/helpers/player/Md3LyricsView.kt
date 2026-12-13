@@ -504,27 +504,57 @@ class Md3LyricsView(context: Context) : FrameLayout(context) {
                 val filled = ColorUtils.setAlphaComponent(colorActive, (alpha * baseAlpha).toInt())
                 val unfilled = ColorUtils.setAlphaComponent(colorActive, (alpha * baseAlpha * unfilledAlpha).toInt())
                 val h = built.height.toFloat()
-                var fill = fillShader
-                if (fill == null || fillFilled != filled || fillUnfilled != unfilled) {
-                    fill = LinearGradient(0f, 0f, 0f, 1f, filled, unfilled, Shader.TileMode.CLAMP)
-                    fillShader = fill
-                    fillFilled = filled
-                    fillUnfilled = unfilled
+                // xgram: word-level karaoke fill when the line carries word timing, otherwise a vertical sweep
+                val line = lyrics?.lines?.getOrNull(index)
+                val wordFill = line?.takeIf { !it.words.isNullOrEmpty() && built.lineCount == 1 }?.let {
+                    val at = it.wordAt(currentMs()) ?: return@let null
+                    val w = it.words!![at.first]
+                    try {
+                        val xStart = built.getPrimaryHorizontal(w.from)
+                        val xEnd = built.getPrimaryHorizontal(min(w.to, it.text.length))
+                        xStart + (xEnd - xStart) * at.second
+                    } catch (e: Exception) {
+                        null
+                    }
                 }
-                fillMatrix.setScale(1f, max(1f, h * 0.2f))
-                fillMatrix.postTranslate(0f, (progress * 1.2f - 0.2f) * h)
-                fill.setLocalMatrix(fillMatrix)
-                paint.shader = fill
-                paint.color = -0x1
-                val g = glow(progress)
-                if (g > 0.01f) {
-                    paint.setShadowLayer(dp(4f + 2f * g).toFloat(), 0f, 0f, ColorUtils.setAlphaComponent(colorActive, (g * 0.35f * baseAlpha).toInt()))
+                if (wordFill != null) {
+                    paint.shader = null
+                    paint.color = unfilled
+                    paint.clearShadowLayer()
+                    built.draw(canvas)
+                    val g = glow(max(0.15f, min(0.9f, (wordFill - built.getLineRight(0) * 0.1f) / max(1f, built.getLineRight(0)))))
+                    canvas.save()
+                    canvas.clipRect(0f, 0f, wordFill, h)
+                    paint.color = filled
+                    if (g > 0.01f) {
+                        paint.setShadowLayer(dp(4f + 2f * g).toFloat(), 0f, 0f, ColorUtils.setAlphaComponent(colorActive, (g * 0.35f * baseAlpha).toInt()))
+                    }
+                    built.draw(canvas)
+                    paint.clearShadowLayer()
+                    canvas.restore()
                 } else {
+                    var fill = fillShader
+                    if (fill == null || fillFilled != filled || fillUnfilled != unfilled) {
+                        fill = LinearGradient(0f, 0f, 0f, 1f, filled, unfilled, Shader.TileMode.CLAMP)
+                        fillShader = fill
+                        fillFilled = filled
+                        fillUnfilled = unfilled
+                    }
+                    fillMatrix.setScale(1f, max(1f, h * 0.2f))
+                    fillMatrix.postTranslate(0f, (progress * 1.2f - 0.2f) * h)
+                    fill.setLocalMatrix(fillMatrix)
+                    paint.shader = fill
+                    paint.color = -0x1
+                    val g = glow(progress)
+                    if (g > 0.01f) {
+                        paint.setShadowLayer(dp(4f + 2f * g).toFloat(), 0f, 0f, ColorUtils.setAlphaComponent(colorActive, (g * 0.35f * baseAlpha).toInt()))
+                    } else {
+                        paint.clearShadowLayer()
+                    }
+                    built.draw(canvas)
+                    paint.shader = null
                     paint.clearShadowLayer()
                 }
-                built.draw(canvas)
-                paint.shader = null
-                paint.clearShadowLayer()
             } else {
                 paint.shader = null
                 paint.clearShadowLayer()
