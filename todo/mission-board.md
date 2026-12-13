@@ -152,7 +152,7 @@
 - [ ] تشخیص گفتار **آفلاین Vosk** به‌عنوان provider پنجم transcribe (بدون API key)
 - [ ] quick admin shortcuts در چت
 - [ ] پلیر: Spotify/Yandex canvas + rhythm background + قواعد pause-on-minimize (voice/round/video)
-- [ ] تفکیک hide-reactions بر اساس نوع چت (group/channel/private) — الان ما global داریم
+- [ ] تفکیک hide-reactions بر اساس نوع چت — **حکم جدید (۲۰۲۶-۱۲-۱۳): کلیدهای hideReactionsInPrivateChats/Channels/Groups در extera فقط در تنظیمات اکسپوزند و هیچ کد gating از آن‌ها استفاده نمی‌کند (پیکربندی مرده).** اگر پیاده‌سازی شود طراحی خودمان خواهد بود: یک IntItem scope مشترک برای کلیدهای موجود + gate در نقاط chat/hide-reactions.patch — کپی از extera نیست
 - [ ] سیستم‌سازی استایل‌های glass/blur (message menu، header blur، gooey avatar)
 
 ### P3 (QoL دسته‌ای)
