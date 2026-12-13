@@ -71,7 +71,7 @@ object UsageScanner {
         }
         if (permissions.has("fetch")) {
             val fetchScopes = grants.mapNotNull { t ->
-                PluginPermissions.parseGrant(t)?.take { it.name == "fetch" }
+                PluginPermissions.parseGrant(t)?.takeIf { it.name == "fetch" }
             }.flatMap { it.scopes }
             if (fetchScopes.isNotEmpty()) {
                 val hosts = LinkedHashSet<String>()
