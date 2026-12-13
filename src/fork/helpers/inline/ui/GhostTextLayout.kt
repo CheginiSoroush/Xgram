@@ -7,6 +7,7 @@ import android.text.Layout
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.StaticLayout
+import android.text.TextDirectionHeuristic
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.text.style.CharacterStyle
@@ -102,7 +103,7 @@ class GhostTextLayout {
         val text = SpannableStringBuilder(source, start, end)
         text.insert(at, insert)
         text.setSpan(ghostAlpha, at, at + insert.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        val shadow = newLayout(view, real, text, width) ?: return false
+        val shadow = newLayout(view, real, text, width, start) ?: return false
         val firstLine = real.getLineForOffset(start)
         val lastLine = real.getLineForOffset(end)
         layout = shadow
@@ -126,7 +127,7 @@ class GhostTextLayout {
         }
         val text = SpannableStringBuilder(insert)
         text.setSpan(ghostAlpha, 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        val shadow = newLayout(view, real, text, width) ?: return false
+        val shadow = newLayout(view, real, text, width, end) ?: return false
         layout = shadow
         detached = true
         drawTop = real.getLineBottom(real.getLineForOffset(end)).toFloat()
@@ -163,14 +164,14 @@ class GhostTextLayout {
         return abs(shadowTop - realTop) >= EPSILON
     }
 
-    private fun newLayout(view: TextView, real: Layout, text: CharSequence, width: Int): StaticLayout? = try {
+    private fun newLayout(view: TextView, real: Layout, text: CharSequence, width: Int, paragraphOffset: Int): StaticLayout? = try {
         val builder = StaticLayout.Builder.obtain(text, 0, text.length, view.paint, width)
             .setAlignment(real.alignment)
             .setLineSpacing(view.lineSpacingExtra, view.lineSpacingMultiplier)
             .setIncludePad(view.includeFontPadding)
             .setBreakStrategy(view.breakStrategy)
             .setHyphenationFrequency(view.hyphenationFrequency)
-            .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
+            .setTextDirection(paragraphHeuristic(real, paragraphOffset))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             builder.setJustificationMode(view.justificationMode)
         }
@@ -182,4 +183,12 @@ class GhostTextLayout {
         FileLog.e(e)
         null
     }
+
+    // xgram: mirror the real paragraph's resolved direction so ghost lines match the real layout
+    private fun paragraphHeuristic(real: Layout, offset: Int): TextDirectionHeuristic =
+        if (real.getParagraphDirection(real.getLineForOffset(offset)) == Layout.DIR_RIGHT_TO_LEFT) {
+            TextDirectionHeuristics.FIRSTSTRONG_RTL
+        } else {
+            TextDirectionHeuristics.FIRSTSTRONG_LTR
+        }
 }

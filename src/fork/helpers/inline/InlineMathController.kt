@@ -269,9 +269,6 @@ class InlineMathController(private val view: TextView, private val delegate: Del
         if (text is Spanned && text.getSpans(caret - 1, caret, MetricAffectingSpan::class.java).isNotEmpty()) {
             return
         }
-        if (layout.getParagraphDirection(layout.getLineForOffset(caret)) != Layout.DIR_LEFT_TO_RIGHT) {
-            return
-        }
         val paragraphStart = text.lastIndexOf('\n', caret - 1) + 1
         val newline = text.indexOf('\n', caret)
         val paragraphEnd = if (newline < 0) text.length else newline
