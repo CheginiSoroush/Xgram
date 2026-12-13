@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">Скрыть уведомление службы</string>
     <string name="XgBackgroundServiceHideNotificationInfo">Открывает системные настройки этого уведомления. Если его отключить, оно пропадёт, а служба продолжит работать.</string>
     <string name="XgBackgroundServiceInfo">Держит приложение на связи в фоне, чтобы уведомления приходили вовремя, даже без сервисов Google.</string>
+    <string name="XgBackupEncryptedDone">Зашифрованная резервная копия готова</string>
+    <string name="XgBackupEncryptedExport">Зашифрованный экспорт</string>
+    <string name="XgBackupEncryptedImport">Зашифрованный импорт</string>
+    <string name="XgBackupEncryptedPassword">Пароль</string>
+    <string name="XgBackupEncryptedWrongPassword">Неверный пароль или повреждённый файл</string>
     <string name="XgBackupExport">Экспорт настроек</string>
     <string name="XgBackupExportError">Не удалось экспортировать настройки: %1$s</string>
     <string name="XgBackupImport">Импорт настроек</string>

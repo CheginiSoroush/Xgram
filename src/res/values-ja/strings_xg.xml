@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">サービス通知を非表示</string>
     <string name="XgBackgroundServiceHideNotificationInfo">この通知のシステム設定を開きます。オフにすると通知は非表示になりますが、サービスは動作し続けます。</string>
     <string name="XgBackgroundServiceInfo">Googleサービスがなくても通知が時間どおり届くよう、アプリをバックグラウンドで接続したままにします。</string>
+    <string name="XgBackupEncryptedDone">暗号化バックアップが完成しました</string>
+    <string name="XgBackupEncryptedExport">暗号化エクスポート</string>
+    <string name="XgBackupEncryptedImport">暗号化インポート</string>
+    <string name="XgBackupEncryptedPassword">パスワード</string>
+    <string name="XgBackupEncryptedWrongPassword">パスワードが違うか、ファイルが壊れています</string>
     <string name="XgBackupExport">設定をエクスポート</string>
     <string name="XgBackupExportError">設定のエクスポートに失敗: %1$s</string>
     <string name="XgBackupImport">設定をインポート</string>

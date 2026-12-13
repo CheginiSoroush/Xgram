@@ -17,9 +17,11 @@ import android.widget.TextView
 import com.xgram.XgConfig
 import com.xgram.SearchRegistry
 import com.xgram.helpers.cloud.CloudSettingsHelper
+import com.xgram.helpers.cloud.EncryptedBackupHelper
 import com.xgram.helpers.XgUtils
 import com.xgram.helpers.SharePicker
 import com.xgram.helpers.cloud.SettingsBackupHelper
+import com.xgram.ui.showInputDialog
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.Emoji
 import org.telegram.messenger.LocaleController
@@ -171,6 +173,13 @@ class BackupSettingsActivity : SettingsPageActivity() {
         )
         items.add(
             UItem.asButton(
+                BUTTON_EXPORT_ENCRYPTED,
+                R.drawable.msg_locked,
+                LocaleController.getString(R.string.XgBackupEncryptedExport)
+            )
+        )
+        items.add(
+            UItem.asButton(
                 BUTTON_IMPORT,
                 R.drawable.msg_download,
                 LocaleController.getString(R.string.XgBackupImport)
@@ -189,6 +198,7 @@ class BackupSettingsActivity : SettingsPageActivity() {
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
             BUTTON_EXPORT -> launchExport()
+            BUTTON_EXPORT_ENCRYPTED -> launchEncryptedExport()
             BUTTON_IMPORT -> launchImport()
             BUTTON_RESET -> confirmReset()
             BUTTON_SYNC_NOW -> onSyncClick()
@@ -389,6 +399,46 @@ class BackupSettingsActivity : SettingsPageActivity() {
         SharePicker.showShareSheet(this, file, "application/json")
     }
 
+    // xgram: password-encrypted export — same settings json, sealed with AES-GCM
+    private fun launchEncryptedExport() {
+        showInputDialog(
+            fragment = this,
+            title = LocaleController.getString(R.string.XgBackupEncryptedExport),
+            hint = LocaleController.getString(R.string.XgBackupEncryptedPassword),
+        ) { password ->
+            if (password.isEmpty()) return@showInputDialog false
+            Utilities.globalQueue.postRunnable {
+                val date = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                val file = File(AndroidUtilities.getCacheDir(), "$date$EncryptedBackupHelper.FILENAME_SUFFIX")
+                val err: String? = try {
+                    file.parentFile?.mkdirs()
+                    file.writeBytes(EncryptedBackupHelper.encrypt(SettingsBackupHelper.export(), password))
+                    null
+                } catch (e: Exception) {
+                    e.message ?: e.javaClass.simpleName
+                }
+                AndroidUtilities.runOnUIThread {
+                    if (err != null) {
+                        bulletin().createErrorBulletin(
+                            LocaleController.formatString(R.string.XgBackupExportError, err)
+                        ).show()
+                        return@runOnUIThread
+                    }
+                    bulletin().createSimpleBulletin(
+                        R.raw.done,
+                        LocaleController.getString(R.string.XgBackupEncryptedDone),
+                    ).show()
+                    openSharePickerEncrypted(file)
+                }
+            }
+            true
+        }
+    }
+
+    private fun openSharePickerEncrypted(file: File) {
+        SharePicker.showShareSheet(this, file, EncryptedBackupHelper.MIME)
+    }
+
     private fun launchImport() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
@@ -408,11 +458,18 @@ class BackupSettingsActivity : SettingsPageActivity() {
         val ctx = context ?: parentActivity ?: return
         if (requestCode == REQ_IMPORT) {
             Utilities.globalQueue.postRunnable {
-                val text = try {
-                    ctx.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+                val bytes = try {
+                    ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                 } catch (_: Exception) {
                     null
                 }
+                if (bytes != null && EncryptedBackupHelper.isEncrypted(bytes)) {
+                    AndroidUtilities.runOnUIThread {
+                        promptEncryptedImport(bytes)
+                    }
+                    return@postRunnable
+                }
+                val text = bytes?.toString(Charsets.UTF_8)
                 AndroidUtilities.runOnUIThread {
                     if (text == null) {
                         bulletin().createErrorBulletin(
@@ -423,6 +480,29 @@ class BackupSettingsActivity : SettingsPageActivity() {
                     SettingsBackupHelper.showImportConfirm(this, text)
                 }
             }
+        }
+    }
+
+    private fun promptEncryptedImport(bytes: ByteArray) {
+        showInputDialog(
+            fragment = this,
+            title = LocaleController.getString(R.string.XgBackupEncryptedImport),
+            hint = LocaleController.getString(R.string.XgBackupEncryptedPassword),
+        ) { password ->
+            if (password.isEmpty()) return@showInputDialog false
+            Utilities.globalQueue.postRunnable {
+                val json = EncryptedBackupHelper.decrypt(bytes, password)
+                AndroidUtilities.runOnUIThread {
+                    if (json == null) {
+                        bulletin().createErrorBulletin(
+                            LocaleController.getString(R.string.XgBackupEncryptedWrongPassword)
+                        ).show()
+                        return@runOnUIThread
+                    }
+                    SettingsBackupHelper.showImportConfirm(this, json)
+                }
+            }
+            true
         }
     }
 
@@ -447,6 +527,7 @@ class BackupSettingsActivity : SettingsPageActivity() {
         private val BUTTON_RESTORE = XgUtils.generateId()
         private val BUTTON_DELETE = XgUtils.generateId()
         private val BUTTON_EXPORT = XgUtils.generateId()
+        private val BUTTON_EXPORT_ENCRYPTED = XgUtils.generateId()
         private val BUTTON_IMPORT = XgUtils.generateId()
         private val BUTTON_RESET = XgUtils.generateId()
 

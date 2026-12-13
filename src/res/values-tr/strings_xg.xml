@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">Hizmet bildirimini gizle</string>
     <string name="XgBackgroundServiceHideNotificationInfo">Bu bildirimin sistem ayarlarını açar. Kapatırsanız bildirim gizlenir, hizmet çalışmaya devam eder.</string>
     <string name="XgBackgroundServiceInfo">Google hizmetleri olmadan bile bildirimlerin zamanında gelmesi için uygulamayı arka planda bağlı tutar.</string>
+    <string name="XgBackupEncryptedDone">Şifreli yedek hazır</string>
+    <string name="XgBackupEncryptedExport">Şifreli dışa aktarma</string>
+    <string name="XgBackupEncryptedImport">Şifreli içe aktarma</string>
+    <string name="XgBackupEncryptedPassword">Şifre</string>
+    <string name="XgBackupEncryptedWrongPassword">Şifre yanlış veya dosya bozuk</string>
     <string name="XgBackupExport">Ayarları dışa aktar</string>
     <string name="XgBackupExportError">Ayarlar dışa aktarılamadı: %1$s</string>
     <string name="XgBackupImport">Ayarları içe aktar</string>

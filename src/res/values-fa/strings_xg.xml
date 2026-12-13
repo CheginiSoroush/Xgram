@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">پنهان کردن اعلان سرویس</string>
     <string name="XgBackgroundServiceHideNotificationInfo">تنظیمات سیستم این اعلان را باز می‌کند. خاموش کردن آن، اعلان را پنهان می‌کند و سرویس به کار خود ادامه می‌دهد.</string>
     <string name="XgBackgroundServiceInfo">برنامه را در پس‌زمینه متصل نگه می‌دارد تا اعلان‌ها به‌موقع برسند، حتی بدون سرویس‌های گوگل.</string>
+    <string name="XgBackupEncryptedDone">پشتیبان رمزنگاری‌شده آماده است</string>
+    <string name="XgBackupEncryptedExport">برون‌بری رمزنگاری‌شده</string>
+    <string name="XgBackupEncryptedImport">درون‌بری رمزنگاری‌شده</string>
+    <string name="XgBackupEncryptedPassword">گذرواژه</string>
+    <string name="XgBackupEncryptedWrongPassword">گذرواژه نادرست یا فایل آسیب‌دیده</string>
     <string name="XgBackupExport">صادر کردن تنظیمات</string>
     <string name="XgBackupExportError">صادر کردن تنظیمات ناموفق بود: %1$s</string>
     <string name="XgBackupImport">وارد کردن تنظیمات</string>

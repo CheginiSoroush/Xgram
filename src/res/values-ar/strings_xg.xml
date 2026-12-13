@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">إخفاء إشعار الخدمة</string>
     <string name="XgBackgroundServiceHideNotificationInfo">يفتح إعدادات النظام لهذا الإشعار. إيقافه يخفيه بينما تستمر الخدمة بالعمل.</string>
     <string name="XgBackgroundServiceInfo">تُبقي التطبيق متصلاً في الخلفية لتصل الإشعارات في وقتها، حتى بدون خدمات Google.</string>
+    <string name="XgBackupEncryptedDone">النسخة الاحتياطية المشفرة جاهزة</string>
+    <string name="XgBackupEncryptedExport">تصدير مشفر</string>
+    <string name="XgBackupEncryptedImport">استيراد مشفر</string>
+    <string name="XgBackupEncryptedPassword">كلمة المرور</string>
+    <string name="XgBackupEncryptedWrongPassword">كلمة مرور خاطئة أو ملف تالف</string>
     <string name="XgBackupExport">تصدير الإعدادات</string>
     <string name="XgBackupExportError">فشل تصدير الإعدادات: %1$s</string>
     <string name="XgBackupImport">استيراد الإعدادات</string>

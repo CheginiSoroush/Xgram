@@ -276,6 +276,11 @@
     <string name="XgBackgroundServiceHideNotification">Ocultar notificación del servicio</string>
     <string name="XgBackgroundServiceHideNotificationInfo">Abre los ajustes del sistema para esta notificación. Si la desactivas, se oculta mientras el servicio sigue funcionando.</string>
     <string name="XgBackgroundServiceInfo">Mantiene la app conectada en segundo plano para que las notificaciones lleguen a tiempo.</string>
+    <string name="XgBackupEncryptedDone">Copia de seguridad cifrada lista</string>
+    <string name="XgBackupEncryptedExport">Exportación cifrada</string>
+    <string name="XgBackupEncryptedImport">Importación cifrada</string>
+    <string name="XgBackupEncryptedPassword">Contraseña</string>
+    <string name="XgBackupEncryptedWrongPassword">Contraseña incorrecta o archivo dañado</string>
     <string name="XgBackupExport">Exportar ajustes</string>
     <string name="XgBackupExportError">No se pudieron exportar los ajustes: %1$s</string>
     <string name="XgBackupImport">Importar ajustes</string>

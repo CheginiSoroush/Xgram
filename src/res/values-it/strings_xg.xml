@@ -276,6 +276,11 @@
     <string name="XgBackgroundServiceHideNotification">Nascondi la notifica del servizio</string>
     <string name="XgBackgroundServiceHideNotificationInfo">Apre le impostazioni di sistema per questa notifica. Disattivandola, viene nascosta mentre il servizio continua a funzionare.</string>
     <string name="XgBackgroundServiceInfo">Mantiene l\'app connessa in background affinché le notifiche arrivino in tempo, anche senza i servizi Google.</string>
+    <string name="XgBackupEncryptedDone">Backup cifrato pronto</string>
+    <string name="XgBackupEncryptedExport">Esportazione cifrata</string>
+    <string name="XgBackupEncryptedImport">Importazione cifrata</string>
+    <string name="XgBackupEncryptedPassword">Parola d\'ordine</string>
+    <string name="XgBackupEncryptedWrongPassword">Password errata o file danneggiato</string>
     <string name="XgBackupExport">Esporta impostazioni</string>
     <string name="XgBackupExportError">Esportazione delle impostazioni non riuscita: %1$s</string>
     <string name="XgBackupImport">Importa impostazioni</string>

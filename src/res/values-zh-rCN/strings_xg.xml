@@ -275,6 +275,11 @@
     <string name="XgBackgroundServiceHideNotification">隐藏服务通知</string>
     <string name="XgBackgroundServiceHideNotificationInfo">打开此通知的系统设置。关闭后通知会隐藏，但服务仍会继续运行。</string>
     <string name="XgBackgroundServiceInfo">让应用在后台保持连接，即使没有 Google 服务，通知也能及时到达。</string>
+    <string name="XgBackupEncryptedDone">加密备份已生成</string>
+    <string name="XgBackupEncryptedExport">加密导出</string>
+    <string name="XgBackupEncryptedImport">加密导入</string>
+    <string name="XgBackupEncryptedPassword">密码</string>
+    <string name="XgBackupEncryptedWrongPassword">密码错误或文件已损坏</string>
     <string name="XgBackupExport">导出设置</string>
     <string name="XgBackupExportError">导出设置失败: %1$s</string>
     <string name="XgBackupImport">导入设置</string>
