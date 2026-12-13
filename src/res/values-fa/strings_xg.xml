@@ -394,6 +394,8 @@
     <string name="XgCacheTtlMonth">قدیمی‌تر از ۱ ماه</string>
     <string name="XgCacheTtlNever">هرگز (برای همیشه نگه دار)</string>
     <string name="XgCacheTtlWeek">قدیمی‌تر از ۱ هفته</string>
+    <string name="XgCalculator">ماشین‌حساب</string>
+    <string name="XgCalculatorInfo">با تایپ = و یک عبارت ریاضی، به‌جای متن خام نتیجهٔ محاسبه ارسال می‌شود. در پیام‌ها و کپشن‌ها کار می‌کند.</string>
     <string name="XgCallbackDataCopied">داده callback کپی شد</string>
     <string name="XgCallConfirmation">پرسش پیش از تماس</string>
     <string name="XgCallConfirmationText">با **%1$s** تماس گرفته شود؟</string>
@@ -1047,6 +1049,7 @@
     <string name="XgHidePopularApps">مخفی کردن اپ‌های محبوب</string>
     <string name="XgHidePopularAppsInfo">فهرست «اپ‌های محبوب» را در زبانهٔ اپ‌های جستجو مخفی می‌کند و جلوی بارگیری آن توسط تلگرام را می‌گیرد.</string>
     <string name="XgHidePremiumBadge">پنهان کردن نشان پریمیوم</string>
+    <string name="XgHideProfileBalance">مخفی‌کردن موجودی ستاره‌ها</string>
     <string name="XgHideProfileColorfulBackground">پنهان کردن پس‌زمینه رنگی نمایه</string>
     <string name="XgHideProfileGiftButton">پنهان کردن دکمه هدیه</string>
     <string name="XgHideProfileGiftsTab">پنهان کردن زبانه هدیه‌ها</string>
@@ -2134,6 +2137,7 @@
     <string name="XgRoundRecorderZoomButtons">دکمه‌های سطح زوم</string>
     <string name="XgRoundRecorderZoomButtonsInfo">دکمه‌های زوم ثابت ۱×/۲×/۳×/۵×/۱۰× روی دوربین گرد، محدود به توان لنز.</string>
     <string name="XgRoundRecorderZoomSlider">لغزنده زوم</string>
+    <string name="XgRoundVideoUseNewRecorder">استفاده از ضبط‌کنندهٔ جدید</string>
     <string name="XgRoundVideos">ویدیوهای گرد</string>
     <string name="XgSameAsIncoming">مانند دریافتی / ارسالی</string>
     <string name="XgSaveAnyStory">ذخیره هر استوری</string>
@@ -2204,6 +2208,8 @@
     <string name="XgSendStickers">ارسال استیکر</string>
     <string name="XgSendToDiscussWithoutJoin">نوشتن در گروه‌های گفتگو بدون عضویت</string>
     <string name="XgSendToDiscussWithoutJoinInfo">رد کردن بررسی عضویت سمت برنامه برای گروه‌های گفتگو</string>
+    <string name="XgSendVideo2k">ارسال ویدیو در 2K</string>
+    <string name="XgSendVideo2kInfo">بیت‌ریت آپلود ویدیوهای بزرگ‌تر از Full HD را بالا می‌برد به‌جای فشرده‌سازی به 1080p.</string>
     <string name="XgSendWithoutPack">ارسال بدون بسته</string>
     <string name="XgSendWithoutVia">ارسال بدون واسطه</string>
     <string name="XgSendWithoutViaButtonsLost">دکمه‌های درون‌خطی ارسال نمی‌شوند</string>
@@ -2299,6 +2305,7 @@
     <string name="XgStoryGhostAlertNever">دیگر نپرس</string>
     <string name="XgStoryGhostAlertTitle">حالت روح این بازدید را پنهان نمی‌کند</string>
     <string name="XgStoryGhostAlertWatch">به هر حال ببین</string>
+    <string name="XgStreamVoiceMessages">پخش جریانی پیام‌های صوتی</string>
     <string name="XgStripTrackingParams">حذف پارامترهای ردیابی</string>
     <string name="XgStripTrackingParamsAlreadyLatest">قوانین از قبل به‌روز هستند</string>
     <string name="XgStripTrackingParamsOnOpen">هنگام باز کردن پیوندها</string>

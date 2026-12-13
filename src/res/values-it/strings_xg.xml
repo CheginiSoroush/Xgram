@@ -397,6 +397,8 @@ Questa azione non può essere annullata.</string>
     <string name="XgCacheTtlMonth">Più vecchi di 1 mese</string>
     <string name="XgCacheTtlNever">Mai (conserva per sempre)</string>
     <string name="XgCacheTtlWeek">Più vecchi di 1 settimana</string>
+    <string name="XgCalculator">Calcolatrice</string>
+    <string name="XgCalculatorInfo">Digita = seguito da un\'espressione matematica per inviare il risultato calcolato invece del testo originale. Funziona nei messaggi e nelle didascalie.</string>
     <string name="XgCallbackDataCopied">Dati di callback copiati</string>
     <string name="XgCallConfirmation">Chiedi prima di chiamare</string>
     <string name="XgCallConfirmationText">Chiamare **%1$s**?</string>
@@ -1061,6 +1063,7 @@ Tocca per personalizzare…</string>
     <string name="XgHidePopularApps">Nascondi app popolari</string>
     <string name="XgHidePopularAppsInfo">Nasconde l\'elenco App popolari nella scheda App della ricerca e impedisce a Telegram di caricarlo.</string>
     <string name="XgHidePremiumBadge">Nascondi il badge Premium</string>
+    <string name="XgHideProfileBalance">Nascondi saldo Stars</string>
     <string name="XgHideProfileColorfulBackground">Nascondi lo sfondo colorato del profilo</string>
     <string name="XgHideProfileGiftButton">Nascondi il pulsante regalo</string>
     <string name="XgHideProfileGiftsTab">Nascondi la scheda Regali</string>
@@ -2157,6 +2160,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgRoundRecorderZoomButtons">Pulsanti del livello di zoom</string>
     <string name="XgRoundRecorderZoomButtonsInfo">Pulsanti fissi di zoom 1×/2×/3×/5×/10× sulla fotocamera rotonda, limitati a ciò che l\'obiettivo supporta.</string>
     <string name="XgRoundRecorderZoomSlider">Cursore dello zoom</string>
+    <string name="XgRoundVideoUseNewRecorder">Usa il nuovo registratore</string>
     <string name="XgRoundVideos">Video rotondi</string>
     <string name="XgSameAsIncoming">Come in arrivo / inviati</string>
     <string name="XgSaveAnyStory">Salva qualsiasi storia</string>
@@ -2227,6 +2231,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgSendStickers">Invia sticker</string>
     <string name="XgSendToDiscussWithoutJoin">Scrivi nei gruppi di discussione senza unirti</string>
     <string name="XgSendToDiscussWithoutJoinInfo">Salta il controllo di appartenenza solo lato client per i gruppi di discussione</string>
+    <string name="XgSendVideo2k">Invia video in 2K</string>
+    <string name="XgSendVideo2kInfo">Aumenta il bitrate di caricamento dei video più grandi del Full HD invece di comprimerli a 1080p.</string>
     <string name="XgSendWithoutPack">Invia senza pacchetto</string>
     <string name="XgSendWithoutVia">Invia senza «via»</string>
     <string name="XgSendWithoutViaButtonsLost">I pulsanti inline non verranno inviati</string>
@@ -2322,6 +2328,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgStoryGhostAlertNever">Non chiedere più</string>
     <string name="XgStoryGhostAlertTitle">La modalità fantasma non nasconde questa visualizzazione</string>
     <string name="XgStoryGhostAlertWatch">Guarda comunque</string>
+    <string name="XgStreamVoiceMessages">Riproduci in streaming i messaggi vocali</string>
     <string name="XgStripTrackingParams">Rimuovi i parametri di tracciamento</string>
     <string name="XgStripTrackingParamsAlreadyLatest">Hai già il set di regole più recente</string>
     <string name="XgStripTrackingParamsOnOpen">All\'apertura dei link</string>

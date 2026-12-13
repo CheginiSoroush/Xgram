@@ -394,6 +394,8 @@
     <string name="XgCacheTtlMonth">1 个月前</string>
     <string name="XgCacheTtlNever">从不（永久保留）</string>
     <string name="XgCacheTtlWeek">1 周前</string>
+    <string name="XgCalculator">计算器</string>
+    <string name="XgCalculatorInfo">输入 = 加数学表达式后，将发送计算结果而不是原始文本。适用于消息和说明文字。</string>
     <string name="XgCallbackDataCopied">回调数据已复制</string>
     <string name="XgCallConfirmation">通话前询问</string>
     <string name="XgCallConfirmationText">呼叫 **%1$s**？</string>
@@ -1047,6 +1049,7 @@
     <string name="XgHidePopularApps">隐藏热门应用</string>
     <string name="XgHidePopularAppsInfo">隐藏搜索中“应用”标签页里的“热门应用”列表，并阻止 Telegram 加载它。</string>
     <string name="XgHidePremiumBadge">隐藏 Premium 徽章</string>
+    <string name="XgHideProfileBalance">隐藏星星余额</string>
     <string name="XgHideProfileColorfulBackground">隐藏彩色的个人资料背景</string>
     <string name="XgHideProfileGiftButton">隐藏礼物按钮</string>
     <string name="XgHideProfileGiftsTab">隐藏\"礼物\"标签页</string>
@@ -2132,6 +2135,7 @@
     <string name="XgRoundRecorderZoomButtons">缩放级别按钮</string>
     <string name="XgRoundRecorderZoomButtonsInfo">在圆形相机上显示固定的 1×/2×/3×/5×/10× 缩放按钮，以镜头支持的范围为上限。</string>
     <string name="XgRoundRecorderZoomSlider">缩放滑块</string>
+    <string name="XgRoundVideoUseNewRecorder">使用新的录制器</string>
     <string name="XgRoundVideos">圆形视频</string>
     <string name="XgSameAsIncoming">与收到的消息相同</string>
     <string name="XgSaveAnyStory">保存任何故事</string>
@@ -2202,6 +2206,8 @@
     <string name="XgSendStickers">发送贴纸</string>
     <string name="XgSendToDiscussWithoutJoin">不加入即在讨论组发言</string>
     <string name="XgSendToDiscussWithoutJoinInfo">跳过讨论组的客户端成员检查</string>
+    <string name="XgSendVideo2k">以 2K 发送视频</string>
+    <string name="XgSendVideo2kInfo">提高大于 Full HD 视频的上传码率，而不是压缩到 1080p。</string>
     <string name="XgSendWithoutPack">不带贴纸包发送</string>
     <string name="XgSendWithoutVia">不带 via 发送</string>
     <string name="XgSendWithoutViaButtonsLost">内联按钮不会被发送</string>
@@ -2297,6 +2303,7 @@
     <string name="XgStoryGhostAlertNever">不再询问</string>
     <string name="XgStoryGhostAlertTitle">幽灵模式没有隐藏此次浏览</string>
     <string name="XgStoryGhostAlertWatch">仍然查看</string>
+    <string name="XgStreamVoiceMessages">流式播放语音消息</string>
     <string name="XgStripTrackingParams">移除追踪参数</string>
     <string name="XgStripTrackingParamsAlreadyLatest">已是最新规则集</string>
     <string name="XgStripTrackingParamsOnOpen">打开链接时</string>

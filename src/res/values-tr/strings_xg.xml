@@ -394,6 +394,8 @@
     <string name="XgCacheTtlMonth">1 aydan eski</string>
     <string name="XgCacheTtlNever">Asla (sürekli tut)</string>
     <string name="XgCacheTtlWeek">1 haftadan eski</string>
+    <string name="XgCalculator">Hesap makinesi</string>
+    <string name="XgCalculatorInfo">= yazıp bir matematik ifadesi girildiğinde ham metin yerine hesaplanan sonuç gönderilir. Mesajlarda ve açıklamalarda çalışır.</string>
     <string name="XgCallbackDataCopied">Geri çağırma verisi kopyalandı</string>
     <string name="XgCallConfirmation">Aramadan önce sor</string>
     <string name="XgCallConfirmationText">**%1$s** aransın mı?</string>
@@ -1048,6 +1050,7 @@
     <string name="XgHidePopularApps">Popüler uygulamaları gizle</string>
     <string name="XgHidePopularAppsInfo">Aramadaki Uygulamalar sekmesindeki Popüler uygulamalar listesini gizler ve Telegram\'ın onu yüklemesini engeller.</string>
     <string name="XgHidePremiumBadge">Premium rozetini gizle</string>
+    <string name="XgHideProfileBalance">Yıldız bakiyesini gizle</string>
     <string name="XgHideProfileColorfulBackground">Renkli profil arka planını gizle</string>
     <string name="XgHideProfileGiftButton">Hediye düğmesini gizle</string>
     <string name="XgHideProfileGiftsTab">\"Hediyeler\" sekmesini gizle</string>
@@ -2135,6 +2138,7 @@
     <string name="XgRoundRecorderZoomButtons">Yakınlaştırma seviyesi düğmeleri</string>
     <string name="XgRoundRecorderZoomButtonsInfo">Yuvarlak kamerada, lensin desteklediği sınırla sabit 1×/2×/3×/5×/10× yakınlaştırma düğmeleri.</string>
     <string name="XgRoundRecorderZoomSlider">Yakınlaştırma kaydırıcısı</string>
+    <string name="XgRoundVideoUseNewRecorder">Yeni kaydediciyi kullan</string>
     <string name="XgRoundVideos">Yuvarlak videolar</string>
     <string name="XgSameAsIncoming">Gelen ile aynı</string>
     <string name="XgSaveAnyStory">Tüm hikayeleri kaydet</string>
@@ -2205,6 +2209,8 @@
     <string name="XgSendStickers">Çıkartma gönder</string>
     <string name="XgSendToDiscussWithoutJoin">Katılmadan tartışma gruplarına yaz</string>
     <string name="XgSendToDiscussWithoutJoinInfo">Tartışma grupları için yalnızca istemci tarafındaki üyelik kontrolünü atlar</string>
+    <string name="XgSendVideo2k">Videoları 2K olarak gönder</string>
+    <string name="XgSendVideo2kInfo">Full HD\'den büyük videoların yükleme bit hızını yükseltir, 1080p\'ye sıkıştırmaz.</string>
     <string name="XgSendWithoutPack">Paket olmadan gönder</string>
     <string name="XgSendWithoutVia">via olmadan gönder</string>
     <string name="XgSendWithoutViaButtonsLost">Satır içi düğmeler gönderilmeyecek</string>
@@ -2300,6 +2306,7 @@
     <string name="XgStoryGhostAlertNever">Bir daha sorma</string>
     <string name="XgStoryGhostAlertTitle">Hayalet modu bu görüntülemeyi gizlemiyor</string>
     <string name="XgStoryGhostAlertWatch">Yine de izle</string>
+    <string name="XgStreamVoiceMessages">Sesli mesajları akışla oynat</string>
     <string name="XgStripTrackingParams">İzleme parametrelerini temizle</string>
     <string name="XgStripTrackingParamsAlreadyLatest">Zaten en son kural setindesiniz</string>
     <string name="XgStripTrackingParamsOnOpen">Bağlantıları açarken</string>

@@ -396,6 +396,8 @@
     <string name="XgCacheTtlMonth">أقدم من شهر واحد</string>
     <string name="XgCacheTtlNever">أبداً (الاحتفاظ إلى الأبد)</string>
     <string name="XgCacheTtlWeek">أقدم من أسبوع واحد</string>
+    <string name="XgCalculator">الحاسبة</string>
+    <string name="XgCalculatorInfo">عند كتابة = متبوعة بتعبير رياضي، تُرسَل النتيجة المحسوبة بدلاً من النص الأصلي. تعمل في الرسائل والتسميات التوضيحية.</string>
     <string name="XgCallbackDataCopied">تم نسخ بيانات الاستدعاء</string>
     <string name="XgCallConfirmation">السؤال قبل الاتصال</string>
     <string name="XgCallConfirmationText">الاتصال بـ **%1$s**؟</string>
@@ -1051,6 +1053,7 @@
     <string name="XgHidePopularApps">إخفاء التطبيقات الشائعة</string>
     <string name="XgHidePopularAppsInfo">يخفي قائمة التطبيقات الشائعة في تبويب التطبيقات بالبحث ويمنع تيليجرام من تحميلها.</string>
     <string name="XgHidePremiumBadge">إخفاء شارة Premium</string>
+    <string name="XgHideProfileBalance">إخفاء رصيد النجوم</string>
     <string name="XgHideProfileColorfulBackground">إخفاء خلفية الملف الشخصي الملونة</string>
     <string name="XgHideProfileGiftButton">إخفاء زر الهدية</string>
     <string name="XgHideProfileGiftsTab">إخفاء تبويب الهدايا</string>
@@ -2168,6 +2171,7 @@
     <string name="XgRoundRecorderZoomButtons">أزرار مستوى التكبير</string>
     <string name="XgRoundRecorderZoomButtonsInfo">أزرار تكبير ثابتة 1×/2×/3×/5×/10× فوق الكاميرا الدائرية، بحدود ما تدعمه العدسة.</string>
     <string name="XgRoundRecorderZoomSlider">شريط التكبير</string>
+    <string name="XgRoundVideoUseNewRecorder">استخدام المسجّل الجديد</string>
     <string name="XgRoundVideos">الفيديوهات الدائرية</string>
     <string name="XgSameAsIncoming">مثل الواردة / الصادرة</string>
     <string name="XgSaveAnyStory">حفظ أي قصة</string>
@@ -2238,6 +2242,8 @@
     <string name="XgSendStickers">إرسال الملصقات</string>
     <string name="XgSendToDiscussWithoutJoin">الكتابة في مجموعات النقاش دون الانضمام</string>
     <string name="XgSendToDiscussWithoutJoinInfo">تخطي التحقق من العضوية الذي يجريه التطبيق فقط لمجموعات النقاش</string>
+    <string name="XgSendVideo2k">إرسال الفيديو بدقة 2K</string>
+    <string name="XgSendVideo2kInfo">يرفع معدل بت رفع الفيديو الأكبر من Full HD بدلاً من ضغطه إلى 1080p.</string>
     <string name="XgSendWithoutPack">إرسال دون الحزمة</string>
     <string name="XgSendWithoutVia">إرسال دون عبر</string>
     <string name="XgSendWithoutViaButtonsLost">لن تُرسل الأزرار المضمّنة</string>
@@ -2333,6 +2339,7 @@
     <string name="XgStoryGhostAlertNever">لا تسأل مرة أخرى</string>
     <string name="XgStoryGhostAlertTitle">وضع الشبح لا يخفي هذه المشاهدة</string>
     <string name="XgStoryGhostAlertWatch">شاهد على أي حال</string>
+    <string name="XgStreamVoiceMessages">بث الرسائل الصوتية</string>
     <string name="XgStripTrackingParams">إزالة معاملات التتبع</string>
     <string name="XgStripTrackingParamsAlreadyLatest">القواعد محدّثة بالفعل</string>
     <string name="XgStripTrackingParamsOnOpen">عند فتح الروابط</string>

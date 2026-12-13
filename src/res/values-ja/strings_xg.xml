@@ -394,6 +394,8 @@
     <string name="XgCacheTtlMonth">1ヶ月以上前</string>
     <string name="XgCacheTtlNever">無効（永久保持）</string>
     <string name="XgCacheTtlWeek">1週間以上前</string>
+    <string name="XgCalculator">電卓</string>
+    <string name="XgCalculatorInfo">= に続けて数式を入力すると、元のテキストの代わりに計算結果が送信されます。メッセージとキャプションで動作します。</string>
     <string name="XgCallbackDataCopied">コールバックデータをコピーしました</string>
     <string name="XgCallConfirmation">通話前に確認</string>
     <string name="XgCallConfirmationText">**%1$s** に発信しますか？</string>
@@ -1047,6 +1049,7 @@
     <string name="XgHidePopularApps">人気アプリを非表示</string>
     <string name="XgHidePopularAppsInfo">検索のアプリタブにある「人気のアプリ」リストを非表示にし、Telegramが読み込むのを止めます。</string>
     <string name="XgHidePremiumBadge">Premiumバッジを非表示</string>
+    <string name="XgHideProfileBalance">スターの残高を隠す</string>
     <string name="XgHideProfileColorfulBackground">カラフルなプロフィール背景を非表示</string>
     <string name="XgHideProfileGiftButton">ギフトボタンを非表示</string>
     <string name="XgHideProfileGiftsTab">「ギフト」タブを非表示</string>
@@ -2132,6 +2135,7 @@
     <string name="XgRoundRecorderZoomButtons">ズームレベルボタン</string>
     <string name="XgRoundRecorderZoomButtonsInfo">丸型カメラの上に固定の1×/2×/3×/5×/10×ズームボタンを表示します（レンズの対応範囲まで）。</string>
     <string name="XgRoundRecorderZoomSlider">ズームスライダー</string>
+    <string name="XgRoundVideoUseNewRecorder">新しいレコーダーを使用</string>
     <string name="XgRoundVideos">丸型ビデオ</string>
     <string name="XgSameAsIncoming">受信メッセージと同じ</string>
     <string name="XgSaveAnyStory">すべてのストーリーを保存</string>
@@ -2202,6 +2206,8 @@
     <string name="XgSendStickers">スタンプを送信</string>
     <string name="XgSendToDiscussWithoutJoin">ディスカッショングループに参加せずに書き込む</string>
     <string name="XgSendToDiscussWithoutJoinInfo">ディスカッショングループのクライアント側メンバーシップチェックをスキップします</string>
+    <string name="XgSendVideo2k">2Kで動画を送信</string>
+    <string name="XgSendVideo2kInfo">Full HDより大きい動画のアップロードビットレートを上げ、1080pへの圧縮を避けます。</string>
     <string name="XgSendWithoutPack">パックなしで送信</string>
     <string name="XgSendWithoutVia">via なしで送信</string>
     <string name="XgSendWithoutViaButtonsLost">インラインボタンは送信されません</string>
@@ -2297,6 +2303,7 @@
     <string name="XgStoryGhostAlertNever">今後は確認しない</string>
     <string name="XgStoryGhostAlertTitle">ゴーストモードはこの閲覧を隠していません</string>
     <string name="XgStoryGhostAlertWatch">そのまま見る</string>
+    <string name="XgStreamVoiceMessages">音声メッセージをストリーミング</string>
     <string name="XgStripTrackingParams">トラッキングパラメータを削除</string>
     <string name="XgStripTrackingParamsAlreadyLatest">すでに最新のルールセットです</string>
     <string name="XgStripTrackingParamsOnOpen">リンクを開くとき</string>

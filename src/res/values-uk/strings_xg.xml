@@ -394,6 +394,8 @@
     <string name="XgCacheTtlMonth">Старші за 1 місяць</string>
     <string name="XgCacheTtlNever">Ніколи (зберігати назавжди)</string>
     <string name="XgCacheTtlWeek">Старші за 1 тиждень</string>
+    <string name="XgCalculator">Калькулятор</string>
+    <string name="XgCalculatorInfo">Якщо ввести = і математичний вираз, замість початкового тексту буде надіслано результат обчислення. Працює в повідомленнях і підписах.</string>
     <string name="XgCallbackDataCopied">Callback data скопійовано</string>
     <string name="XgCallConfirmation">Запитувати перед дзвінком</string>
     <string name="XgCallConfirmationText">Зателефонувати **%1$s**?</string>
@@ -1047,6 +1049,7 @@
     <string name="XgHidePopularApps">Приховати популярні застосунки</string>
     <string name="XgHidePopularAppsInfo">Приховує список «Популярні застосунки» на вкладці «Застосунки» пошуку та забороняє Telegram його завантажувати.</string>
     <string name="XgHidePremiumBadge">Значок Premium</string>
+    <string name="XgHideProfileBalance">Приховати баланс Stars</string>
     <string name="XgHideProfileColorfulBackground">Кольоровий фон</string>
     <string name="XgHideProfileGiftButton">Кнопка подарунка</string>
     <string name="XgHideProfileGiftsTab">Вкладка «Подарунки»</string>
@@ -2148,6 +2151,7 @@
     <string name="XgRoundRecorderZoomButtons">Кнопки рівня зуму</string>
     <string name="XgRoundRecorderZoomButtonsInfo">Фіксовані кнопки зуму 1×/2×/3×/5×/10× поверх круглої камери, в межах можливостей об\'єктива.</string>
     <string name="XgRoundRecorderZoomSlider">Слайдер зуму</string>
+    <string name="XgRoundVideoUseNewRecorder">Використовувати новий рекордер</string>
     <string name="XgRoundVideos">Відеоповідомлення</string>
     <string name="XgSameAsIncoming">Як у вхідних / вихідних</string>
     <string name="XgSaveAnyStory">Зберігати будь-які історії</string>
@@ -2218,6 +2222,8 @@
     <string name="XgSendStickers">Надсилати наліпки</string>
     <string name="XgSendToDiscussWithoutJoin">Писати в групи обговорення без вступу</string>
     <string name="XgSendToDiscussWithoutJoinInfo">Пропускати клієнтську перевірку членства для груп обговорення</string>
+    <string name="XgSendVideo2k">Надсилати відео в 2K</string>
+    <string name="XgSendVideo2kInfo">Підвищує бітрейт завантаження відео більших за Full HD замість стискання до 1080p.</string>
     <string name="XgSendWithoutPack">Надіслати без набору</string>
     <string name="XgSendWithoutVia">Надіслати без via</string>
     <string name="XgSendWithoutViaButtonsLost">Інлайн-кнопки не буде надіслано</string>
@@ -2313,6 +2319,7 @@
     <string name="XgStoryGhostAlertNever">Більше не питати</string>
     <string name="XgStoryGhostAlertTitle">Режим привида не приховує цей перегляд</string>
     <string name="XgStoryGhostAlertWatch">Все одно дивитися</string>
+    <string name="XgStreamVoiceMessages">Стрімити голосові повідомлення</string>
     <string name="XgStripTrackingParams">Очищати трекінгові параметри</string>
     <string name="XgStripTrackingParamsAlreadyLatest">Вже використовується найновіший набір правил</string>
     <string name="XgStripTrackingParamsOnOpen">При відкритті посилань</string>
