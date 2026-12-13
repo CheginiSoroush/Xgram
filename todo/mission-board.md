@@ -117,17 +117,38 @@
   bottom-tabs v2 + tablet mode؛ auto-translate-all؛ Zalgo filter؛ ۷۶۲ کلید کانفیگ در برابر ۲۱۷؛
   خط ابزار CI (check-translations/sort/lint/xgramchecker) و بکاپ ابری تنظیمات (CloudSettingsHelper)
 
-### برنامهٔ پذیرش — P1 (اولویت بالا)
-- [ ] **مجموعهٔ inline**: ماشین‌حساب ریاضی + نرخ ارز + تبدیل یکاها + timezone + گروه‌بندی رقم،
-      به‌صورت result در autocomplate ورودی (نمونه: `com/exteragram/messenger/inline/*`)
-- [ ] **ارتقای lyrics**: timing کلمه‌به‌کلمه (LrclibWordFile)، خوانندهٔ TTML، تگ‌های Vorbis فایل محلی،
-      multi-provider (`player/lyrics/*`) — ما فقط یک PROVIDER داریم
-- [ ] **Export کامل چت داخل اپ** (HTML/JSON/TXT + فیلتر media + سقف حجم + `PdfDocumentRenderer`)
-      — تلگرام فقط export دسکتاپ دارد؛ ما هیچی نداریم
-- [ ] **امنیت پلاگین**: static analysis قبل از نصب + کاتالوگ DB برای مرور پلاگین‌ها
-      (الگو: PluginCatalogDatabase + pluginsStaticAnalysis) — موتور ما QuickJS می‌ماند (سبک‌تر از embedded Python 3.11)
+### برنامهٔ پذیرش — P1 (اولویت بالا) — **اجرا شد (۲۰۲۶-۱۲-۱۳)**
+- [x] **مجموعهٔ inline** — `163e8b1`: پورت کامل `com/exteragram/messenger/inline/*` به
+      `src/fork/helpers/inline/` (۱۵ فایل): پارسر ریاضی (توابع، پایه‌های hex/bin/oct)، تبدیل ارز
+      روی ExchangeRates خودمان (Coinbase+Wallex) + Stars، تبدیل یکاها، عبارات timezone
+      (تهران و کلمات فارسی اضافه شد)، گروه‌بندی رقم. ghost-text بعد از `=` نمایش داده می‌شود؛
+      space/tab درج، backspace برگرداندن. پچ‌ها: `feature/inline-edit-text` (EditTextEffects ←
+      InlineEditText)، `feature/inline-bold-cursor` (رسم ghost + شیفت cursor)،
+      `feature/inline-enter-view` (سیم‌کشی ChatActivityEnterView) — آخر series تا روی همهٔ
+      پچ‌های input اعمال شوند؛ git apply --check روی درخت بازسازی‌شدهٔ full-stack پاس شد.
+      تنظیمات: ۹ کلید XgInline* در Chats & Messages > Message input + انتخاب ارز مقصد.
+      محدودیت مستند: پاراگراف‌های RTL (فارسی خالص) ghost نمی‌گیرند — فقط عبارت‌های LTR/عددی؛
+      RTL ghost کار بعدی است.
+- [x] **ارتقای lyrics** — `3a676cd`: timing کلمه‌به‌کلمه (پارس تگ‌های `<mm:ss.xx>` به span کلمه،
+      karaoke fill افقی در Md3LyricsView؛ sweep عمودی برای خطوط ساده/شکسته حفظ شد) +
+      provider دوم **lrcmux** به‌عنوان fallback با JSON کلمه‌به‌کلمه + نام provider در ردیف منبع +
+      کش دیسک با فرمت v1 حفظ spanها. TTML/Vorbis محلی پورت نشد: AudioInfo تلگرام از قبل
+      lyrics امبدد را می‌دهد و LRC ورد-تایم داخل همان مسیر می‌آید (بهانهٔ فنی نداشتیم؛
+      اولویت با اثر کاربر بود).
+- [x] **Export چت — حکم اصلاح شد**: ادعای قبلی «ما هیچی نداریم» غلط بود؛ export خودمان از قبل
+      server-side با HTML/JSON + فیلتر نوع مدیا + سقف حجم + صف دانلود است.
+      تنها برتری واقعی extera = **takeout حساب کامل** (PersonalInfo/Userpics/Contacts/Sessions/
+      Stories/ProfileMusic با API سرور تلگرام) — سیستم جدا و بزرگ؛ به‌عنوان ماموریت مستقل در
+      P2 برنامه می‌رود، اینجا بسته می‌شود چون با per-chat export قابل مقایسه نیست.
+- [x] **امنیت پلاگین** — `d5baaab`: `UsageScanner` در xg-core (پاس لکسیکی با JsLiterals؛
+      call-site های `xg.*` + fetch سراسری + هندل db در برابر grantهای مانیفست چک می‌شود)؛
+      یافته‌ها: API اعلام‌نشده (در runtime رد می‌شود)، دامنه‌های fetch خارج از scope،
+      RPC های takeover حساس حساب، unsafe.*، ساخت تابع پویا (eval/new Function)؛
+      بخش «بررسی ایستا» در PluginInstallSheet + ۷ استرینگ ×۱۰ لوکیل. موتور ناتیو extera
+      (AnalyzerNative، ۲۲۱۳ خط) پورت نشد — برای مدل grant ما سنگین و زائد است.
 
 ### P2 (متوسط)
+- [ ] **takeout حساب کامل** (برداشت واقعی از P1-c): پورت `export/api/*` (ExportApi + TakeoutRequests) با ExportService پس‌زمینه و ExportActivity — بزرگ، جلسهٔ مستقل می‌خواهد
 - [ ] تشخیص گفتار **آفلاین Vosk** به‌عنوان provider پنجم transcribe (بدون API key)
 - [ ] quick admin shortcuts در چت
 - [ ] پلیر: Spotify/Yandex canvas + rhythm background + قواعد pause-on-minimize (voice/round/video)
