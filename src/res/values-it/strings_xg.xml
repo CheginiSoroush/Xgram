@@ -1963,6 +1963,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgPluginUpdatePermissionsKeptTitle">Già concessi</string>
     <string name="XgPluginUpdatePermissionsNone">Questo aggiornamento non richiede nuovi permessi.</string>
     <string name="XgPluginUpdateTitle">Aggiorna plugin</string>
+    <string name="XgPolls">Sondaggi</string>
     <string name="XgPoweredByProvider">Traduzioni fornite da %1$s.</string>
     <string name="XgPredictiveBack">Indietro predittivo</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2309,6 +2310,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgShowOnTabsMix">Icone con titoli</string>
     <string name="XgShowOnTabsTitles">Titoli</string>
     <string name="XgShowPinnedPanel">Mostra i messaggi fissati</string>
+    <string name="XgShowPollResultsBeforeVoting">Mostra i risultati dei sondaggi prima di votare</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">Mostra i risultati dei sondaggi prima di votare. Nei sondaggi anonimi con rivoto, l\'app registra e ritira brevemente un voto di prova così il server rivela i totali.</string>
     <string name="XgShowProfileGiftButton">Mostra il pulsante azione «Regalo»</string>
     <string name="XgShowProfileRegDate">Mostra data di registrazione e DC</string>
     <string name="XgShowReactions">Mostra reazioni</string>
@@ -2509,6 +2512,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgUnlimitedLimits">Limiti illimitati</string>
     <string name="XgUnlimitedPinnedChats">Chat fissate illimitate</string>
     <string name="XgUnlimitedPinnedChatsInfo">Fissa più chat di quante Telegram permetta. Quelle in più restano su questo dispositivo.</string>
+    <string name="XgUnmuteVideosWithVolume">Riattiva l\'audio dei video con i pulsanti del volume</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">Mentre è in riproduzione un video o un videomessaggio muto, i pulsanti del volume riattivano il suo audio invece di modificare il volume di sistema.</string>
     <string name="XgUnpinAction">Rimuovi dai fissati</string>
     <string name="XgUnreadBadgeOnBackButton">Mostra il contatore delle chat non lette</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">Mostra il numero di chat non lette sul pulsante indietro dentro una chat.</string>
@@ -2550,6 +2555,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgV2RayTestMs">%1$d millisecondi</string>
     <string name="XgVersion">Xgram %1$s (%2$s)</string>
     <string name="XgVersionBetaSuffix">(Beta)</string>
+    <string name="XgVideoSoundOn">Audio video attivo</string>
     <string name="XgViewOnceShowNormal">Mostra come foto normale invece di limitarla dietro la rivelazione singola</string>
     <string name="XgVoiceEnhance">Miglioramento voce</string>
     <string name="XgVoiceEnhanceInfo">Guadagno automatico sui messaggi vocali che registri. La soppressione del rumore viene aggiunta quando RNNoise è disattivato</string>

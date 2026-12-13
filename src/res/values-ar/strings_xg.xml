@@ -1972,6 +1972,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">ممنوحة مسبقًا</string>
     <string name="XgPluginUpdatePermissionsNone">هذا التحديث لا يطلب أي أذونات جديدة.</string>
     <string name="XgPluginUpdateTitle">تحديث الإضافة</string>
+    <string name="XgPolls">الاستطلاعات</string>
     <string name="XgPoweredByProvider">الترجمات مقدَّمة من %1$s.</string>
     <string name="XgPredictiveBack">الرجوع التنبؤي</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2320,6 +2321,8 @@
     <string name="XgShowOnTabsMix">أيقونات مع عناوين</string>
     <string name="XgShowOnTabsTitles">العناوين</string>
     <string name="XgShowPinnedPanel">إظهار الرسائل المثبتة</string>
+    <string name="XgShowPollResultsBeforeVoting">إظهار نتائج الاستطلاعات قبل التصويت</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">يُظهر نتائج الاستطلاعات قبل التصويت. في الاستطلاعات المجهولة القابلة لإعادة التصويت يسجّل التطبيق تصويتًا تجريبيًا قصيرًا ويسحبه ليكشف الخادم الإجماليات.</string>
     <string name="XgShowProfileGiftButton">إظهار زر الإجراء «هدية»</string>
     <string name="XgShowProfileRegDate">إظهار تاريخ التسجيل &amp; مركز البيانات</string>
     <string name="XgShowReactions">إظهار التفاعلات</string>
@@ -2520,6 +2523,8 @@
     <string name="XgUnlimitedLimits">حدود غير محدودة</string>
     <string name="XgUnlimitedPinnedChats">محادثات مثبتة غير محدودة</string>
     <string name="XgUnlimitedPinnedChatsInfo">ثبّت محادثات أكثر مما يسمح به Telegram. تبقى التثبيتات الإضافية على هذا الجهاز.</string>
+    <string name="XgUnmuteVideosWithVolume">تشغيل صوت الفيديو بأزرار الصوت</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">أثناء تشغيل فيديو أو رسالة فيديو صامتة، تزيل أزرار الصوت كتمه بدلًا من تغيير صوت النظام.</string>
     <string name="XgUnpinAction">إلغاء تثبيت الإجراء</string>
     <string name="XgUnreadBadgeOnBackButton">إظهار عدّاد المحادثات غير المقروءة</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">يعرض عدد المحادثات غير المقروءة على زر الرجوع داخل المحادثة.</string>
@@ -2561,6 +2566,7 @@
     <string name="XgV2RayTestMs">%1$d مللي ثانية</string>
     <string name="XgVersion">Xgram %1$s (%2$s)</string>
     <string name="XgVersionBetaSuffix">(تجريبي)</string>
+    <string name="XgVideoSoundOn">تم تشغيل صوت الفيديو</string>
     <string name="XgViewOnceShowNormal">إظهارها كصورة عادية بدلاً من حجبها خلف الكشف لمرة واحدة</string>
     <string name="XgVoiceEnhance">تحسين الصوت</string>
     <string name="XgVoiceEnhanceInfo">تضخيم تلقائي للرسائل الصوتية التي تسجلها. يُضاف كتم الضوضاء عندما يكون خيار RNNoise متوقفاً</string>

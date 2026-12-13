@@ -1942,6 +1942,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">پیش‌تر داده شده</string>
     <string name="XgPluginUpdatePermissionsNone">این به‌روزرسانی مجوز جدیدی درخواست نمی‌کند.</string>
     <string name="XgPluginUpdateTitle">به‌روزرسانی افزونه</string>
+    <string name="XgPolls">نظرسنجی‌ها</string>
     <string name="XgPoweredByProvider">ترجمه‌ها توسط %1$s انجام می‌شوند.</string>
     <string name="XgPredictiveBack">بازگشت پیش‌بینانه</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2286,6 +2287,8 @@
     <string name="XgShowOnTabsMix">نماد همراه با عنوان</string>
     <string name="XgShowOnTabsTitles">عنوان‌ها</string>
     <string name="XgShowPinnedPanel">نمایش پیام‌های سنجاق‌شده</string>
+    <string name="XgShowPollResultsBeforeVoting">نمایش نتایج نظرسنجی قبل از رأی دادن</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">نتایج نظرسنجی‌ها را پیش از رأی دادن نشان می‌دهد. در نظرسنجی‌های ناشناسِ قابل رأی‌گیری مجدد، برنامه کوتاه یک رأی آزمایشی ثبت و پس می‌گیرد تا سرور جمع آرا را نشان دهد.</string>
     <string name="XgShowProfileGiftButton">نمایش دکمه عملیات «هدیه»</string>
     <string name="XgShowProfileRegDate">نمایش تاریخ ثبت‌نام و مرکز داده</string>
     <string name="XgShowReactions">نمایش واکنش‌ها</string>
@@ -2486,6 +2489,8 @@
     <string name="XgUnlimitedLimits">محدودیت‌های نامحدود</string>
     <string name="XgUnlimitedPinnedChats">گفتگوهای سنجاق‌شده نامحدود</string>
     <string name="XgUnlimitedPinnedChatsInfo">بیش از حد مجاز تلگرام گفتگو سنجاق کنید. سنجاق‌های اضافه روی همین دستگاه می‌مانند.</string>
+    <string name="XgUnmuteVideosWithVolume">صوت‌دار کردن ویدیوها با دکمه‌های صدا</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">وقتی ویدیو یا ویدیوپیام بی‌صدا در حال پخش است، دکمه‌های صدا به‌جای تغییر صدای سیستم، ویدیو را صوت‌دار می‌کنند.</string>
     <string name="XgUnpinAction">برداشتن سنجاق کنش</string>
     <string name="XgUnreadBadgeOnBackButton">نمایش شمارنده چت‌های خوانده‌نشده</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">تعداد چت‌های خوانده‌نشده را روی دکمه بازگشت در چت نمایش می‌دهد</string>
@@ -2527,6 +2532,7 @@
     <string name="XgV2RayTestMs">%1$d میلی‌ثانیه</string>
     <string name="XgVersion">Xgram %1$s (%2$s)</string>
     <string name="XgVersionBetaSuffix">(آزمایشی)</string>
+    <string name="XgVideoSoundOn">صدای ویدیو روشن شد</string>
     <string name="XgViewOnceShowNormal">به‌جای پشت سر گذاشتن آشکارسازی یک‌باره، به‌صورت عکس معمولی نشان بده</string>
     <string name="XgVoiceEnhance">بهبود صدا</string>
     <string name="XgVoiceEnhanceInfo">تقویت خودکار صدا برای پیام‌های صوتی که ضبط می‌کنید. کاهش نویز وقتی RNNoise خاموش است اضافه می‌شود</string>

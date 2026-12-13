@@ -1940,6 +1940,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">付与済み</string>
     <string name="XgPluginUpdatePermissionsNone">この更新は新しい権限を要求しません。</string>
     <string name="XgPluginUpdateTitle">プラグインを更新</string>
+    <string name="XgPolls">アンケート</string>
     <string name="XgPoweredByProvider">翻訳提供: %1$s</string>
     <string name="XgPredictiveBack">予測的「戻る」</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2284,6 +2285,8 @@
     <string name="XgShowOnTabsMix">アイコンとタイトル</string>
     <string name="XgShowOnTabsTitles">タイトル</string>
     <string name="XgShowPinnedPanel">ピン留めメッセージを表示</string>
+    <string name="XgShowPollResultsBeforeVoting">投票前にアンケート結果を表示</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">投票前にアンケート結果を表示します。匿名で再投票できるアンケートでは、サーバーに集計を開示させるため、アプリが一時的にテスト票を投じて撤回します。</string>
     <string name="XgShowProfileGiftButton">「ギフト」アクションボタンを表示</string>
     <string name="XgShowProfileRegDate">登録日と DC を表示</string>
     <string name="XgShowReactions">リアクションを表示</string>
@@ -2484,6 +2487,8 @@
     <string name="XgUnlimitedLimits">制限解除</string>
     <string name="XgUnlimitedPinnedChats">無制限ピン留めチャット</string>
     <string name="XgUnlimitedPinnedChatsInfo">Telegramの上限を超えてチャットをピン留めできます。超過分はこの端末にのみ保存されます。</string>
+    <string name="XgUnmuteVideosWithVolume">音量ボタンで動画のミュートを解除</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">ミュートされた動画や円形ビデオメッセージの再生中は、音量ボタンでシステム音量を変える代わりにミュートを解除します。</string>
     <string name="XgUnpinAction">アクションの固定を解除</string>
     <string name="XgUnreadBadgeOnBackButton">未読チャットの件数を表示</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">チャット内の戻るボタンに未読チャットの件数を表示します</string>
@@ -2525,6 +2530,7 @@
     <string name="XgV2RayTestMs">%1$d ミリ秒</string>
     <string name="XgVersion">Xgram v%1$s (ビルド %2$s)</string>
     <string name="XgVersionBetaSuffix">(ベータ)</string>
+    <string name="XgVideoSoundOn">動画の音声をオンにしました</string>
     <string name="XgViewOnceShowNormal">1回限りの表示で制限せず、通常の写真として表示する</string>
     <string name="XgVoiceEnhance">音声の強調</string>
     <string name="XgVoiceEnhanceInfo">録音したボイスメッセージの音量を自動調整します。RNNoise がオフのとき、ノイズ抑制も追加されます</string>

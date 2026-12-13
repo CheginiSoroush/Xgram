@@ -339,6 +339,9 @@ object Schemas {
             }
             toggle(XgConfig.CONFIRM_REACTION_NON_MEMBER, R.string.XgConfirmReactionNonMember, R.string.XgConfirmReactionNonMemberInfo)
         }
+        section(R.string.XgPolls) {
+            toggle(XgConfig.SHOW_POLL_RESULTS_BEFORE_VOTING, R.string.XgShowPollResultsBeforeVoting, R.string.XgShowPollResultsBeforeVotingInfo)
+        }
         section(R.string.XgConfirmationsSection) {
             group("confirm-before-sending", R.string.XgConfirmBeforeSending) { id ->
                 ExpandableBoolGroup(
@@ -513,6 +516,7 @@ object Schemas {
             toggle(XgConfig.SEND_MP4_DOCUMENT_AS_VIDEO, R.string.XgSendMp4DocumentAsVideo, R.string.XgSendMp4DocumentAsVideoInfo)
             toggle(XgConfig.DISABLE_MOTION_PHOTOS, R.string.XgDisableMotionPhotos, R.string.XgDisableMotionPhotosInfo)
             toggle(XgConfig.DISABLE_VOLUME_PLAY_VIDEO, R.string.XgDisableVolumePlayVideo, R.string.XgDisableVolumePlayVideoInfo)
+            toggle(XgConfig.UNMUTE_VIDEOS_WITH_VOLUME, R.string.XgUnmuteVideosWithVolume, R.string.XgUnmuteVideosWithVolumeInfo)
             toggle(
                 XgConfig.HDR_IMAGES, R.string.XgHdrImages, R.string.XgHdrImagesInfo,
                 visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE },

@@ -1244,3 +1244,7 @@ debloat/hide-profile-balance.patch
 feature/inline-edit-text.patch
 feature/inline-bold-cursor.patch
 feature/inline-enter-view.patch
+
+# == features — poll results preview + volume-key unmute (ported/designed; kept last on the stack)
+feature/poll-results-before-voting.patch
+feature/unmute-videos-with-volume.patch

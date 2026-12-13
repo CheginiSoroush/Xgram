@@ -1946,6 +1946,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Already granted</string>
     <string name="XgPluginUpdatePermissionsNone">This update doesn\'t ask for any new permissions.</string>
     <string name="XgPluginUpdateTitle">Update plugin</string>
+    <string name="XgPolls">Polls</string>
     <string name="XgPoweredByProvider">Translations are powered by %1$s.</string>
     <string name="XgPredictiveBack">Predictive back</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2290,6 +2291,8 @@
     <string name="XgShowOnTabsMix">Icons with Titles</string>
     <string name="XgShowOnTabsTitles">Titles</string>
     <string name="XgShowPinnedPanel">Show pinned messages</string>
+    <string name="XgShowPollResultsBeforeVoting">Show poll results before voting</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">Shows poll results before you vote. On anonymous revotable polls the app briefly casts and withdraws a probe vote so the server reveals the totals.</string>
     <string name="XgShowProfileGiftButton">Show \"Gift\" action button</string>
     <string name="XgShowProfileRegDate">Show registration date &amp; DC</string>
     <string name="XgShowReactions">Show Reactions</string>
@@ -2490,6 +2493,8 @@
     <string name="XgUnlimitedLimits">Unlimited Limits</string>
     <string name="XgUnlimitedPinnedChats">Unlimited Pinned Chats</string>
     <string name="XgUnlimitedPinnedChatsInfo">Pin more chats than Telegram allows. Extra pins stay on this device.</string>
+    <string name="XgUnmuteVideosWithVolume">Unmute videos with volume buttons</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">While a muted video or video message plays, the volume buttons unmute it instead of changing system volume.</string>
     <string name="XgUnpinAction">Unpin action</string>
     <string name="XgUnreadBadgeOnBackButton">Show unread chats counter</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">Show the number of unread chats on the back button in a chat.</string>
@@ -2531,6 +2536,7 @@
     <string name="XgV2RayTestMs">%1$d ms</string>
     <string name="XgVersion">Xgram %1$s (%2$s)</string>
     <string name="XgVersionBetaSuffix">(Beta)</string>
+    <string name="XgVideoSoundOn">Video sound on</string>
     <string name="XgViewOnceShowNormal">Show as a regular photo</string>
     <string name="XgVoiceEnhance">Voice enhance</string>
     <string name="XgVoiceEnhanceInfo">Automatic gain on voice messages you record. Noise suppression is added when the RNNoise option is off</string>

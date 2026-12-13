@@ -1954,6 +1954,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Уже видані</string>
     <string name="XgPluginUpdatePermissionsNone">Це оновлення не запитує нових дозволів.</string>
     <string name="XgPluginUpdateTitle">Оновлення плагіна</string>
+    <string name="XgPolls">Опитування</string>
     <string name="XgPoweredByProvider">Переклад виконано через %1$s.</string>
     <string name="XgPredictiveBack">Предиктивний жест «Назад»</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2300,6 +2301,8 @@
     <string name="XgShowOnTabsMix">Іконки з назвами</string>
     <string name="XgShowOnTabsTitles">Назви</string>
     <string name="XgShowPinnedPanel">Показувати закріплені повідомлення</string>
+    <string name="XgShowPollResultsBeforeVoting">Показувати результати опитувань до голосування</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">Показує результати опитувань до голосування. В анонімних опитуваннях з переголосуванням програма коротко подає та відкликає пробний голос, щоб сервер розкрив підсумки.</string>
     <string name="XgShowProfileGiftButton">Показувати кнопку «Подарунок»</string>
     <string name="XgShowProfileRegDate">Показувати дату реєстрації та DC</string>
     <string name="XgShowReactions">Показувати реакції</string>
@@ -2500,6 +2503,8 @@
     <string name="XgUnlimitedLimits">Зняття обмежень</string>
     <string name="XgUnlimitedPinnedChats">Необмежені закріплені чати</string>
     <string name="XgUnlimitedPinnedChatsInfo">Закріплюйте більше чатів, ніж дозволяє Telegram. Зайві закріплення залишаються на цьому пристрої.</string>
+    <string name="XgUnmuteVideosWithVolume">Увімкнути звук відео кнопками гучності</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">Поки відтворюється беззвучне відео чи відеокружок, кнопки гучності вмикають його звук замість зміни системної гучності.</string>
     <string name="XgUnpinAction">Відкріпити дію</string>
     <string name="XgUnreadBadgeOnBackButton">Показати лічильник непрочитаних чатів</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">Показує кількість непрочитаних чатів на кнопці «назад» у чаті.</string>
@@ -2541,6 +2546,7 @@
     <string name="XgV2RayTestMs">%1$d мс</string>
     <string name="XgVersion">Xgram %1$s (%2$s)</string>
     <string name="XgVersionBetaSuffix">(Бета)</string>
+    <string name="XgVideoSoundOn">Звук відео увімкнено</string>
     <string name="XgViewOnceShowNormal">Показувати як звичайне фото</string>
     <string name="XgVoiceEnhance">Покращення голосу</string>
     <string name="XgVoiceEnhanceInfo">Автоматичне підсилення голосових, які ви записуєте. Шумозаглушення додається, коли RNNoise вимкнено</string>

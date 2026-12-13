@@ -1943,6 +1943,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Zaten verildi</string>
     <string name="XgPluginUpdatePermissionsNone">Bu güncelleme yeni izin istemiyor.</string>
     <string name="XgPluginUpdateTitle">Eklentiyi güncelle</string>
+    <string name="XgPolls">Anketler</string>
     <string name="XgPoweredByProvider">Çeviriler %1$s tarafından desteklenmektedir.</string>
     <string name="XgPredictiveBack">Tahmini geri hareketi</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2287,6 +2288,8 @@
     <string name="XgShowOnTabsMix">Simgeler ve başlıklar</string>
     <string name="XgShowOnTabsTitles">Başlıklar</string>
     <string name="XgShowPinnedPanel">Sabitlenmiş mesajları göster</string>
+    <string name="XgShowPollResultsBeforeVoting">Oylamadan önce anket sonuçlarını göster</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">Anket sonuçlarını oylamadan önce gösterir. Yeniden oylanabilen anonim anketlerde uygulama kısa bir test oyu verip geri çeker, böylece sunucu toplamları açıklar.</string>
     <string name="XgShowProfileGiftButton">\"Hediye\" eylem düğmesini göster</string>
     <string name="XgShowProfileRegDate">Kayıt tarihini ve DC\'yi göster</string>
     <string name="XgShowReactions">Tepkileri Göster</string>
@@ -2487,6 +2490,8 @@
     <string name="XgUnlimitedLimits">Sınırsız Limitler</string>
     <string name="XgUnlimitedPinnedChats">Sınırsız Sabitlenmiş Sohbet</string>
     <string name="XgUnlimitedPinnedChatsInfo">Telegram\'ın izin verdiğinden fazla sohbet sabitle. Fazla sabitlemeler bu cihazda kalır.</string>
+    <string name="XgUnmuteVideosWithVolume">Ses düğmeleriyle videoların sesini aç</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">Sessiz bir video veya video mesajı oynatılırken ses düğmeleri sistem sesini değiştirmek yerine videonun sesini açar.</string>
     <string name="XgUnpinAction">Eylemin sabitlemesini kaldır</string>
     <string name="XgUnreadBadgeOnBackButton">Okunmamış sohbet sayacını göster</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">Sohbette geri düğmesinde okunmamış sohbet sayısını gösterir.</string>
@@ -2528,6 +2533,7 @@
     <string name="XgV2RayTestMs">%1$d milisaniye</string>
     <string name="XgVersion">Xgram v%1$s (derleme %2$s)</string>
     <string name="XgVersionBetaSuffix">(Beta)</string>
+    <string name="XgVideoSoundOn">Video sesi açıldı</string>
     <string name="XgViewOnceShowNormal">Tek seferlik açılmanın ardına gizlemek yerine normal bir fotoğraf olarak göster</string>
     <string name="XgVoiceEnhance">Ses iyileştirme</string>
     <string name="XgVoiceEnhanceInfo">Kaydettiğiniz sesli mesajlarda otomatik kazanç. RNNoise seçeneği kapalıyken gürültü bastırma da eklenir</string>

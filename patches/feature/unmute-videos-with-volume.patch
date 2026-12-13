@@ -1,0 +1,93 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sun, 14 Dec 2026 03:00:00 +0330
+Subject: unmute videos with volume buttons (photo viewer + inline playback)
+
+---
+ 
+ 0 file changed, 0 insertions(+), 0 deletions(-)
+---
+ TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 16 ++++++++++++++++ | TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java | 7 ++++--- | TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java | 16 +++++++++++++---
+ 3 files changed, 33 insertions(+), 6 deletions(-)
+
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -33324,6 +33324,22 @@
+         return false;
+     }
+ 
++    public boolean xgMaybeUnmuteMutedVideo() {
++        if (!com.xgram.XgConfig.UNMUTE_VIDEOS_WITH_VOLUME.getValue() || chatListView == null) {
++            return false;
++        }
++        MessageObject playingMessage = MediaController.getInstance().getPlayingMessageObject();
++        if (playingMessage == null || !(playingMessage.isVideo() || playingMessage.isRoundVideo())) {
++            return false;
++        }
++        if (!MediaController.getInstance().isSilent) {
++            return false;
++        }
++        MediaController.getInstance().updateSilent(false);
++        BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_unmute, getString(R.string.XgVideoSoundOn)).show();
++        return true;
++    }
++
+     @Override
+     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+         fixLayout();
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -8817,17 +8817,18 @@
+                         showVoiceChatTooltip(mute ? UndoView.ACTION_VOIP_SOUND_MUTED : UndoView.ACTION_VOIP_SOUND_UNMUTED);
+                     }
+                 }
+-            } else if (!com.xgram.XgConfig.DISABLE_VOLUME_PLAY_VIDEO.getValue() && !mainFragmentsStack.isEmpty() && (!PhotoViewer.hasInstance() || !PhotoViewer.getInstance().isVisible()) && event.getRepeatCount() == 0) {
++            } else if (!mainFragmentsStack.isEmpty() && (!PhotoViewer.hasInstance() || !PhotoViewer.getInstance().isVisible()) && event.getRepeatCount() == 0) {
+                 BaseFragment fragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);
+                 if (fragment instanceof ChatActivity && !BaseFragment.hasSheets(fragment)) {
+-                    if (((ChatActivity) fragment).maybePlayVisibleVideo()) {
++                    boolean resumed = !com.xgram.XgConfig.DISABLE_VOLUME_PLAY_VIDEO.getValue() && ((ChatActivity) fragment).maybePlayVisibleVideo();
++                    if (!resumed && com.xgram.XgConfig.UNMUTE_VIDEOS_WITH_VOLUME.getValue() && ((ChatActivity) fragment).xgMaybeUnmuteMutedVideo()) {
+                         return true;
+                     }
+                 }
+                 if (AndroidUtilities.isTablet() && !rightFragmentsStack.isEmpty()) {
+                     fragment = rightFragmentsStack.get(rightFragmentsStack.size() - 1);
+                     if (fragment instanceof ChatActivity && !BaseFragment.hasSheets(fragment)) {
+-                        if (((ChatActivity) fragment).maybePlayVisibleVideo()) {
++                        if (!com.xgram.XgConfig.DISABLE_VOLUME_PLAY_VIDEO.getValue() && ((ChatActivity) fragment).maybePlayVisibleVideo()) {
+                             return true;
+                         }
+                     }
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -9228,9 +9228,9 @@
+         return insets.left;
+     }
+ 
+-	private int getRightInset() {
+-		return insets.right;
+-	}
++        private int getRightInset() {
++                return insets.right;
++        }
+ 
+     private void dismissInternal() {
+         if (activityVisibilityController != null) {
+@@ -24615,6 +24615,16 @@
+             int keyCode = event.getKeyCode();
+             if (!muteVideo && sendPhotoType != SELECT_TYPE_AVATAR && isCurrentVideo && videoPlayer != null && event.getRepeatCount() == 0 && event.getAction() == KeyEvent.ACTION_DOWN && (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP || event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN)) {
+                 videoPlayer.setVolume(1.0f);
++            } else if (com.xgram.XgConfig.UNMUTE_VIDEOS_WITH_VOLUME.getValue() && muteVideo && sendPhotoType != SELECT_TYPE_AVATAR && isCurrentVideo && videoPlayer != null && event.getRepeatCount() == 0 && event.getAction() == KeyEvent.ACTION_DOWN && (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)) {
++                muteVideo = false;
++                if (muteHints != null) {
++                    for (HintView2 hint : muteHints) {
++                        hint.hide();
++                    }
++                }
++                updateMuteButton();
++                videoPlayer.setVolume(1.0f);
++                return true;
+             }
+             return super.dispatchKeyEvent(event);
+         }

@@ -1940,6 +1940,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">已授予</string>
     <string name="XgPluginUpdatePermissionsNone">此更新不请求任何新权限。</string>
     <string name="XgPluginUpdateTitle">更新插件</string>
+    <string name="XgPolls">投票</string>
     <string name="XgPoweredByProvider">翻译由 %1$s 提供支持。</string>
     <string name="XgPredictiveBack">预测式返回</string>
     <string name="XgPredictiveBackMaterial3">Material 3</string>
@@ -2284,6 +2285,8 @@
     <string name="XgShowOnTabsMix">图标和标题</string>
     <string name="XgShowOnTabsTitles">标题</string>
     <string name="XgShowPinnedPanel">显示置顶消息</string>
+    <string name="XgShowPollResultsBeforeVoting">投票前显示投票结果</string>
+    <string name="XgShowPollResultsBeforeVotingInfo">在投票前显示投票结果。对于可重投的匿名投票，应用会短暂投出并撤回一张探测票，让服务器公开统计结果。</string>
     <string name="XgShowProfileGiftButton">显示「礼物」操作按钮</string>
     <string name="XgShowProfileRegDate">显示注册日期和数据中心</string>
     <string name="XgShowReactions">显示回应</string>
@@ -2484,6 +2487,8 @@
     <string name="XgUnlimitedLimits">解除限制</string>
     <string name="XgUnlimitedPinnedChats">无限置顶聊天</string>
     <string name="XgUnlimitedPinnedChatsInfo">可置顶超出 Telegram 限制的聊天，超出部分仅保存在本设备。</string>
+    <string name="XgUnmuteVideosWithVolume">用音量键取消视频静音</string>
+    <string name="XgUnmuteVideosWithVolumeInfo">静音视频或圆形视频消息播放时，音量键会取消其静音，而不是更改系统音量。</string>
     <string name="XgUnpinAction">取消固定操作</string>
     <string name="XgUnreadBadgeOnBackButton">显示未读会话计数</string>
     <string name="XgUnreadBadgeOnBackButtonInfo">在会话内的返回按钮上显示未读会话数量。</string>
@@ -2525,6 +2530,7 @@
     <string name="XgV2RayTestMs">%1$d 毫秒</string>
     <string name="XgVersion">Xgram v%1$s (构建 %2$s)</string>
     <string name="XgVersionBetaSuffix">(测试版)</string>
+    <string name="XgVideoSoundOn">已开启视频声音</string>
     <string name="XgViewOnceShowNormal">显示为普通照片，而非限制在一览即焚之后</string>
     <string name="XgVoiceEnhance">语音增强</string>
     <string name="XgVoiceEnhanceInfo">自动增益你录制的语音消息。关闭 RNNoise 选项时会同时启用降噪</string>

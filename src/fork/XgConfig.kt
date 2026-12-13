@@ -978,6 +978,12 @@ object XgConfig {
     val DISABLE_VOLUME_PLAY_VIDEO = BoolItem("disable_volume_play_video", true)
 
     @JvmField
+    val UNMUTE_VIDEOS_WITH_VOLUME = BoolItem("unmute_videos_with_volume", false)
+
+    @JvmField
+    val SHOW_POLL_RESULTS_BEFORE_VOTING = BoolItem("show_poll_results_before_voting", false)
+
+    @JvmField
     val DISABLE_QUICK_SHARE = BoolItem("disable_quick_share", true)
 
     @JvmField
