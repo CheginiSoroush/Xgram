@@ -36,3 +36,17 @@
 - workaround عمدی: `patches/bugfix/photo-viewer-keyboard-dismiss.patch` (revert مستندشده — نگه داشته می‌شود)
 - نام‌گذاری stgit: `group__name` تک‌سطحی
 - plural ها: قرارداد flat-string با پسوند quantity (`XgMd3PlayerTracks_zero`) — نه عنصر `<plurals>`
+
+## ماموریت پذیرش exteraGram + release — بسته شد (۲۰۲۶-۱۲-۱۳)
+
+| آیتم | وضعیت | خروجی |
+|---|---|---|
+| P1 inline suite | انجام شد | `163e8b1` + فیکس کامپایل `3ee7025` — helpers/inline ×۱۵ فایل، ۳ پچ آخر series، ۹ کلید XgInline*، ۱۷ استرینگ ×۱۰ |
+| P1 lyrics کلمه‌به‌کلمه + lrcmux | انجام شد | `3a676cd` — span کلمه، karaoke fill، provider دوم، کش v1 |
+| P1 export | حکم اصلاح شد | export ما از قبل server-side کامل است؛ takeout حساب کامل به P2 رفت |
+| P1 امنیت پلاگین | انجام شد | `d5baaab` + `68aec61` — UsageScanner در xg-core + بخش Static scan در sheet نصب، ۷ استرینگ ×۱۰ |
+| P3 بکاپ رمزنگاری‌شده | انجام شد | `059f17c` + `35909b1` — XGEB v1 (PBKDF2 ۱۲۰k + AES-256-GCM)، ۵ استرینگ ×۱۰ |
+| P2 hide-reactions per-type | حکم | در extera پیکربندی مرده است (کلیدها اکسپوز ولی بی‌مصرف) — اگر پیاده شود طراحی خودمان |
+| release | انجام شد | CI validation ×۲ (یکی کامپایل‌فیکس خورد، بعد سبز) → **v13.4.6-release.2** با ۲ APK منتشر شد؛ بات پست کرد و APK 60MB را با MTProto بالا فرستاد |
+
+نکتهٔ فرایند: apk.yml فقط workflow_dispatch است؛ build اعتبارسنجی با prerelease=true و release واقعی با mode=release اجرا شد. دو دور خطای کامپایل (XgConfig import، star-projection، Color import، internal constructor، takeIf، msg_locked، expression-body return) همان‌جا در CI گرفته و فیکس شد — چرخهٔ بازخورد CI ابزار اعتبارسنجی واقعی این ریپو است چون SDK اندروید محلی نیست.
