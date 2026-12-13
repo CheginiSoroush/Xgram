@@ -174,7 +174,7 @@ class BackupSettingsActivity : SettingsPageActivity() {
         items.add(
             UItem.asButton(
                 BUTTON_EXPORT_ENCRYPTED,
-                R.drawable.msg_locked,
+                R.drawable.msg_secret,
                 LocaleController.getString(R.string.XgBackupEncryptedExport)
             )
         )

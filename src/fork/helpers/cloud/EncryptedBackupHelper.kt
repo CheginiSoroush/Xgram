@@ -32,17 +32,19 @@ object EncryptedBackupHelper {
     }
 
     /** returns the decrypted json, or null when the password/format is wrong */
-    fun decrypt(bytes: ByteArray, password: String): String? = try {
+    fun decrypt(bytes: ByteArray, password: String): String? {
         if (!isEncrypted(bytes)) return null
-        var off = MAGIC.size
-        val salt = bytes.copyOfRange(off, off + SALT_LEN); off += SALT_LEN
-        val iv = bytes.copyOfRange(off, off + IV_LEN); off += IV_LEN
-        val key = deriveKey(password, salt)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, iv))
-        String(cipher.doFinal(bytes.copyOfRange(off, bytes.size)), Charsets.UTF_8)
-    } catch (e: Exception) {
-        null
+        return try {
+            var off = MAGIC.size
+            val salt = bytes.copyOfRange(off, off + SALT_LEN); off += SALT_LEN
+            val iv = bytes.copyOfRange(off, off + IV_LEN); off += IV_LEN
+            val key = deriveKey(password, salt)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, iv))
+            String(cipher.doFinal(bytes.copyOfRange(off, bytes.size)), Charsets.UTF_8)
+        } catch (e: Exception) {
+            null
+        }
     }
 
     private fun deriveKey(password: String, salt: ByteArray): SecretKeySpec {
