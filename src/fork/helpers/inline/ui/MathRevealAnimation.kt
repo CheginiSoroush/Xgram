@@ -2,6 +2,7 @@
 package com.xgram.helpers.inline.ui
 
 import android.graphics.Canvas
+import android.graphics.Color
 import android.os.SystemClock
 import android.text.Editable
 import android.text.Layout

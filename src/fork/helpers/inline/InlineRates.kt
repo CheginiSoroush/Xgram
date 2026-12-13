@@ -4,6 +4,7 @@ package com.xgram.helpers.inline
 
 import android.os.SystemClock
 
+import com.xgram.XgConfig
 import com.xgram.helpers.inline.rates.Currencies
 import com.xgram.helpers.inline.rates.CurrencyRates
 import com.xgram.helpers.pillstack.ExchangeRates
@@ -38,11 +39,12 @@ class InlineRates(private val onUpdated: Runnable) : CurrencyRates {
 
     private fun usdRate(code: String): Double? {
         if (code == Currencies.STARS) {
+            // xgram: the upstream property is a star-projected generic, box it before comparing
             val rate = try {
-                MessagesController.getInstance(UserConfig.selectedAccount).config.starsUsdSellRate1000.get()
+                (MessagesController.getInstance(UserConfig.selectedAccount).config.starsUsdSellRate1000.get() as? Number)?.toInt()
             } catch (e: Exception) {
-                0
-            }
+                null
+            } ?: 0
             return if (rate > 0) rate / STARS_RATE_SCALE else null
         }
         val state = ExchangeRates.getCached()

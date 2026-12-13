@@ -19,7 +19,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToLong
 
-class Md3Lyrics private constructor(
+class Md3Lyrics internal constructor(
     val lines: List<Line>,
     val synced: Boolean,
     val instrumental: Boolean,
