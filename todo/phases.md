@@ -50,3 +50,10 @@
 | release | انجام شد | CI validation ×۲ (یکی کامپایل‌فیکس خورد، بعد سبز) → **v13.4.6-release.2** با ۲ APK منتشر شد؛ بات پست کرد و APK 60MB را با MTProto بالا فرستاد |
 
 نکتهٔ فرایند: apk.yml فقط workflow_dispatch است؛ build اعتبارسنجی با prerelease=true و release واقعی با mode=release اجرا شد. دو دور خطای کامپایل (XgConfig import، star-projection، Color import، internal constructor، takeIf، msg_locked، expression-body return) همان‌جا در CI گرفته و فیکس شد — چرخهٔ بازخورد CI ابزار اعتبارسنجی واقعی این ریپو است چون SDK اندروید محلی نیست.
+
+## ماموریت RTL ghost + watcher retry — بسته شد (۲۰۲۶-۱۲-۱۳)
+
+| آیتم | وضعیت | خروجی |
+|---|---|---|
+| ghost در پاراگراف‌های RTL | انجام شد | `88f0f59` — bail-out LTR حذف شد؛ `GhostTextLayout` جهت پاراگراف واقعی را از layout اصلی آینه می‌کند (`FIRSTSTRONG_RTL/LTR`)؛ بیلد اعتبارسنجی CI سبز (attempt ۲ بعد از قطع زیرساختی runner در attempt ۱) → **v13.4.6-release.3** با ۲ APK منتشر شد و بات هر دو APK را با MTProto پست کرد |
+| retry پست release در بات | انجام شد | فیکس باگ watcher: `setMeta('last_release_tag')` فقط بعد از پست موفق ست می‌شود؛ catch حالا لاگ می‌کند؛ مسیر `XG_NO_AUTOPOST` جداگانه mark می‌شود — پستِ شکست‌خورده دیگر برای همیشه skip نمی‌شود و در poll بعدی retry می‌شود |

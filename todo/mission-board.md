@@ -127,8 +127,8 @@
       `feature/inline-enter-view` (سیم‌کشی ChatActivityEnterView) — آخر series تا روی همهٔ
       پچ‌های input اعمال شوند؛ git apply --check روی درخت بازسازی‌شدهٔ full-stack پاس شد.
       تنظیمات: ۹ کلید XgInline* در Chats & Messages > Message input + انتخاب ارز مقصد.
-      محدودیت مستند: پاراگراف‌های RTL (فارسی خالص) ghost نمی‌گیرند — فقط عبارت‌های LTR/عددی؛
-      RTL ghost کار بعدی است.
+      RTL ghost: رفع شد (`88f0f59`) — ghost اکنون در پاراگراف‌های RTL هم کار می‌کند؛
+      GhostTextLayout جهت پاراگراف واقعی را آینه می‌کند (FIRSTSTRONG_RTL/LTR)؛ منتشرشده در release.3.
 - [x] **ارتقای lyrics** — `3a676cd`: timing کلمه‌به‌کلمه (پارس تگ‌های `<mm:ss.xx>` به span کلمه،
       karaoke fill افقی در Md3LyricsView؛ sweep عمودی برای خطوط ساده/شکسته حفظ شد) +
       provider دوم **lrcmux** به‌عنوان fallback با JSON کلمه‌به‌کلمه + نام provider در ردیف منبع +
