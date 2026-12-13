@@ -1140,6 +1140,23 @@
     <string name="XgIgnoreTranslationsDisabled">تجاهل \"الترجمة معطّلة\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">إظهار شريط الترجمة حتى لو عطّلت القناة أو المستخدم الترجمة.</string>
     <string name="XgIncomingMessages">الرسائل الواردة</string>
+    <string name="XgInlineAngleUnit">وحدة الزاوية للدوال المثلثية</string>
+    <string name="XgInlineAngleUnitDegrees">درجات</string>
+    <string name="XgInlineAngleUnitRadians">راديان</string>
+    <string name="XgInlineCurrency">تحويل العملات</string>
+    <string name="XgInlineDigitGrouping">تجميع الأرقام</string>
+    <string name="XgInlineMath">نتائج الحساب</string>
+    <string name="XgInlineMathResultAnnouncement">النتيجة %s</string>
+    <string name="XgInlineMeasureSystem">نظام القياس</string>
+    <string name="XgInlineMeasureSystemAuto">تلقائي</string>
+    <string name="XgInlineMeasureSystemImperial">إمبراطوري</string>
+    <string name="XgInlineMeasureSystemMetric">متري</string>
+    <string name="XgInlineResults">النتائج المضمّنة</string>
+    <string name="XgInlineResultsInfo">اعرض النتائج الحسابية والعملات والوحدات مباشرة أثناء الكتابة — أنهِ التعبير بعلامة = ثم اضغط مسافة أو Tab لإدراجه</string>
+    <string name="XgInlineTargetCurrency">العملة الهدف</string>
+    <string name="XgInlineTargetCurrencyAuto">تلقائي (حسب رقم الهاتف)</string>
+    <string name="XgInlineTimeZones">نتائج المناطق الزمنية</string>
+    <string name="XgInlineUnits">تحويل الوحدات</string>
     <string name="XgInPlaceTranslation">الترجمة في المكان</string>
     <string name="XgInputTranslate">الترجمة قبل الإرسال</string>
     <string name="XgInputTranslateInfo">يضيف خيارات الترجمة إلى قائمة تحديد النص وإجراءات حقل الإدخال.</string>

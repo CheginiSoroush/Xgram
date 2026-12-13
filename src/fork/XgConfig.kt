@@ -2338,6 +2338,35 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val CALCULATOR = BoolItem("calculator", true)
 
     @JvmField
+    val INLINE_RESULTS = BoolItem("inline_results", true)
+
+    @JvmField
+    val INLINE_MATH_RESULT = BoolItem("inline_math_result", true)
+
+    @JvmField
+    val INLINE_CURRENCY_RATES = BoolItem("inline_currency_rates", true)
+
+    @JvmField
+    val INLINE_UNIT_CONVERSION = BoolItem("inline_unit_conversion", true)
+
+    @JvmField
+    val INLINE_TIME_ZONES = BoolItem("inline_time_zones", false)
+
+    @JvmField
+    val INLINE_TARGET_CURRENCY = StringItem("inline_target_currency", "")
+
+    // xgram: 0 = degrees, 1 = radians (AngleUnit)
+    @JvmField
+    val INLINE_ANGLE_UNIT = IntItem("inline_angle_unit", 0)
+
+    // xgram: 0 = auto, 1 = metric, 2 = imperial (MeasureSystem)
+    @JvmField
+    val INLINE_MEASURE_SYSTEM = IntItem("inline_measure_system", 0)
+
+    @JvmField
+    val INLINE_DIGIT_GROUPING = BoolItem("inline_digit_grouping", true)
+
+    @JvmField
     val HIDE_PROFILE_BALANCE = BoolItem("hide_profile_balance", false)
 
     @JvmField

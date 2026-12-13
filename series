@@ -1237,3 +1237,9 @@ feature/send-video-2k.patch
 
 # == debloat — hide or disable stock noise
 debloat/hide-profile-balance.patch
+
+# == features — inline math suite (ported from exteraGram; kept last so hunks apply over every
+#    earlier patch that touches the input field files)
+feature/inline-edit-text.patch
+feature/inline-bold-cursor.patch
+feature/inline-enter-view.patch

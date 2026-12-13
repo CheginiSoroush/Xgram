@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sat, 13 Dec 2026 11:30:00 +0330
+Subject: draw inline math ghost results in the message field
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+index 0000000..0000000 100644
+@@ -57,6 +57,8 @@
+ import android.view.accessibility.AccessibilityNodeInfo;
+ import android.widget.TextView;
+ 
++import com.xgram.helpers.inline.InlineMathController;
++
+ import org.telegram.messenger.AndroidUtilities;
+ import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.FileLog;
+@@ -951,6 +953,12 @@
+         }
+ 
+         int topPadding = getExtendedPaddingTop();
++        // xgram: inline math ghost state
++        final InlineMathController inlineMath = getInlineMath();
++        final int inlineMathLeft = inlineMath == null ? 0 : getTotalPaddingLeft();
++        final int inlineMathTop = inlineMath == null ? 0 : getTotalPaddingTop();
++        final float inlineMathCursorX = inlineMath == null ? 0 : inlineMath.getCursorShiftX();
++        final float inlineMathCursorY = inlineMath == null ? 0 : inlineMath.getCursorShiftY();
+         scrollY = Integer.MAX_VALUE;
+         try {
+             if (mScrollYField != null) {
+@@ -967,6 +975,10 @@
+         ignoreTopCount = 1;
+         ignoreBottomCount = 1;
+         canvas.save();
++        // xgram: hide the region the ghost replaces, it is redrawn with the result below
++        if (inlineMath != null) {
++            inlineMath.clipReplacedParagraph(canvas, inlineMathTop);
++        }
+         canvas.translate(0, topPadding);
+         try {
+             drawInMaim = true;
+@@ -1009,7 +1021,7 @@
+                             voffsetCursor = getTotalPaddingTop() - getExtendedPaddingTop();
+                         }
+                     }
+-                    canvas.translate(getPaddingLeft(), getExtendedPaddingTop() + voffsetCursor);
++                    canvas.translate(getPaddingLeft() + inlineMathCursorX, getExtendedPaddingTop() + voffsetCursor + inlineMathCursorY);
+                     Layout layout = getLayout();
+                     int line = layout.getLineForOffset(getSelectionStart());
+                     int lineCount = layout.getLineCount();
+@@ -1048,7 +1060,7 @@
+                             voffsetCursor = getTotalPaddingTop() - getExtendedPaddingTop();
+                         }
+                     }
+-                    canvas.translate(getPaddingLeft(), getExtendedPaddingTop() + voffsetCursor);
++                    canvas.translate(getPaddingLeft() + inlineMathCursorX, getExtendedPaddingTop() + voffsetCursor + inlineMathCursorY);
+                     Layout layout = getLayout();
+                     int line = layout.getLineForOffset(getSelectionStart());
+                     int lineCount = layout.getLineCount();
+@@ -1075,6 +1087,10 @@
+                 }
+             }
+         }
++        // xgram: draw the ghost result and the reveal animation
++        if (inlineMath != null) {
++            inlineMath.draw(canvas, inlineMathLeft, inlineMathTop, getScrollY() - offsetY, getScrollY() + getMeasuredHeight() - offsetY);
++        }
+         if (lineVisible && lineColor != 0) {
+             int lineWidth = dp(1);
+             boolean wasLineActive = lineActive;
+@@ -1199,7 +1215,7 @@
+ 
+     private Rect mTempRect;
+ 
+-    private int clampHorizontalPosition(final Drawable drawable, float horizontal) {
++    private int clampHorizontalPosition(final Drawable drawable, float horizontal, boolean snapToEdges) {
+         horizontal = Math.max(0.5f, horizontal - 0.5f);
+         if (mTempRect == null) {
+             mTempRect = new Rect();
+@@ -1215,7 +1231,7 @@
+         float horizontalDiff = horizontal - scrollX;
+         int viewClippedWidth = getWidth() - getCompoundPaddingLeft() - getCompoundPaddingRight();
+         final int left;
+-        if (horizontalDiff >= (viewClippedWidth - 1f)) {
++        if (snapToEdges && horizontalDiff >= (viewClippedWidth - 1f)) {
+             left = viewClippedWidth + scrollX - (drawableWidth - mTempRect.right);
+         } else if (Math.abs(horizontalDiff) <= 1f || (TextUtils.isEmpty(getText()) && (1024 * 1024 - scrollX) <= (viewClippedWidth + 1f) && horizontal <= 1f)) {
+             left = scrollX - mTempRect.left;
+@@ -1226,7 +1242,9 @@
+     }
+ 
+     private void updateCursorPosition(int top, int bottom, float horizontal) {
+-        final int left = clampHorizontalPosition(gradientDrawable, horizontal);
++        // xgram: when the ghost shifts existing text the cursor must not snap to the view edges
++        final InlineMathController inlineMath = getInlineMath();
++        final int left = clampHorizontalPosition(gradientDrawable, horizontal, inlineMath == null || !inlineMath.hasCursorShift());
+         final int width = dp(cursorWidth);
+         gradientDrawable.setBounds(left, top - mTempRect.top, left + width, bottom + mTempRect.bottom);
+     }

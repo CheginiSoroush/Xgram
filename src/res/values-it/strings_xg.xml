@@ -1146,6 +1146,23 @@ Tocca per personalizzare…</string>
     <string name="XgIgnoreTranslationsDisabled">Ignora «Traduzioni disattivate»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Mostra il banner di traduzione anche se il canale o l\'utente ha disattivato le traduzioni.</string>
     <string name="XgIncomingMessages">Messaggi in arrivo</string>
+    <string name="XgInlineAngleUnit">Unità d\'angolo per la trigonometria</string>
+    <string name="XgInlineAngleUnitDegrees">Gradi</string>
+    <string name="XgInlineAngleUnitRadians">Radianti</string>
+    <string name="XgInlineCurrency">Conversione valute</string>
+    <string name="XgInlineDigitGrouping">Raggruppa cifre</string>
+    <string name="XgInlineMath">Risultati matematici</string>
+    <string name="XgInlineMathResultAnnouncement">Risultato %s</string>
+    <string name="XgInlineMeasureSystem">Sistema di misura</string>
+    <string name="XgInlineMeasureSystemAuto">Automatico</string>
+    <string name="XgInlineMeasureSystemImperial">Imperiale</string>
+    <string name="XgInlineMeasureSystemMetric">Metrico</string>
+    <string name="XgInlineResults">Risultati in linea</string>
+    <string name="XgInlineResultsInfo">Mostra risultati di matematica, valute e unità mentre scrivi — termina un\'espressione con = e premi spazio o tab per inserirla</string>
+    <string name="XgInlineTargetCurrency">Valuta di destinazione</string>
+    <string name="XgInlineTargetCurrencyAuto">Automatica (dal telefono)</string>
+    <string name="XgInlineTimeZones">Risultati fusi orari</string>
+    <string name="XgInlineUnits">Conversione unità</string>
     <string name="XgInPlaceTranslation">Traduzione sul posto</string>
     <string name="XgInputTranslate">Traduci prima di inviare</string>
     <string name="XgInputTranslateInfo">Aggiunge opzioni di traduzione al menu di selezione del testo e alle azioni del campo di input.</string>

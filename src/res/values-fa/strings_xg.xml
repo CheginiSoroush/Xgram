@@ -1132,6 +1132,23 @@
     <string name="XgIgnoreTranslationsDisabled">نادیده گرفتن «ترجمه غیرفعال است»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">نوار ترجمه را حتی اگر کانال یا کاربر ترجمه را غیرفعال کرده باشد نشان بده.</string>
     <string name="XgIncomingMessages">پیام‌های دریافتی</string>
+    <string name="XgInlineAngleUnit">یکای زاویه برای توابع مثلثاتی</string>
+    <string name="XgInlineAngleUnitDegrees">درجه</string>
+    <string name="XgInlineAngleUnitRadians">رادیان</string>
+    <string name="XgInlineCurrency">تبدیل ارز</string>
+    <string name="XgInlineDigitGrouping">گروه‌بندی رقم‌ها</string>
+    <string name="XgInlineMath">نتیجه‌های ریاضی</string>
+    <string name="XgInlineMathResultAnnouncement">نتیجه: %s</string>
+    <string name="XgInlineMeasureSystem">سامانهٔ اندازه‌گیری</string>
+    <string name="XgInlineMeasureSystemAuto">خودکار</string>
+    <string name="XgInlineMeasureSystemImperial">امپریال</string>
+    <string name="XgInlineMeasureSystemMetric">متریک</string>
+    <string name="XgInlineResults">نتیجه‌های درون‌خطی</string>
+    <string name="XgInlineResultsInfo">نمایش زندهٔ نتیجهٔ ریاضی، ارز و یکا هنگام تایپ — عبارت را با = تمام کنید و با فاصله یا Tab درجش کنید</string>
+    <string name="XgInlineTargetCurrency">ارز مقصد</string>
+    <string name="XgInlineTargetCurrencyAuto">خودکار (بر اساس شمارهٔ تلفن)</string>
+    <string name="XgInlineTimeZones">نتیجه‌های منطقهٔ زمانی</string>
+    <string name="XgInlineUnits">تبدیل یکاها</string>
     <string name="XgInPlaceTranslation">ترجمه درجا</string>
     <string name="XgInputTranslate">ترجمه پیش از ارسال</string>
     <string name="XgInputTranslateInfo">گزینه‌های ترجمه را به منوی انتخاب متن و کنش‌های کادر ورودی اضافه می‌کند.</string>

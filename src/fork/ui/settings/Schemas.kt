@@ -8,6 +8,7 @@ import com.xgram.XgConfig
 import com.xgram.XgHooks
 import com.xgram.helpers.XgUtils
 import com.xgram.helpers.icons.IconPackHelper
+import com.xgram.helpers.pillstack.ExchangeRates
 import com.xgram.ui.settings.fonts.FontsSettingsActivity
 import com.xgram.helpers.LocalPremiumHelper
 import com.xgram.helpers.ProxyVpnHelper
@@ -138,6 +139,48 @@ object Schemas {
             )
             slider(XgConfig.CHAT_INPUT_MAX_LINES, R.string.XgChatInputMaxLines, 5f, 15f)
             toggle(XgConfig.CALCULATOR, R.string.XgCalculator, R.string.XgCalculatorInfo)
+            toggle(XgConfig.INLINE_RESULTS, R.string.XgInlineResults, R.string.XgInlineResultsInfo)
+            toggle(XgConfig.INLINE_MATH_RESULT, R.string.XgInlineMath, visible = { XgConfig.INLINE_RESULTS.value })
+            toggle(XgConfig.INLINE_CURRENCY_RATES, R.string.XgInlineCurrency, visible = { XgConfig.INLINE_RESULTS.value })
+            toggle(XgConfig.INLINE_UNIT_CONVERSION, R.string.XgInlineUnits, visible = { XgConfig.INLINE_RESULTS.value })
+            toggle(XgConfig.INLINE_DIGIT_GROUPING, R.string.XgInlineDigitGrouping, visible = { XgConfig.INLINE_RESULTS.value })
+            toggle(XgConfig.INLINE_TIME_ZONES, R.string.XgInlineTimeZones, visible = { XgConfig.INLINE_RESULTS.value })
+            choice(
+                XgConfig.INLINE_ANGLE_UNIT, R.string.XgInlineAngleUnit,
+                options = listOf(R.string.XgInlineAngleUnitDegrees, R.string.XgInlineAngleUnitRadians),
+                visible = { XgConfig.INLINE_RESULTS.value },
+            )
+            choice(
+                XgConfig.INLINE_MEASURE_SYSTEM, R.string.XgInlineMeasureSystem,
+                options = listOf(R.string.XgInlineMeasureSystemAuto, R.string.XgInlineMeasureSystemMetric, R.string.XgInlineMeasureSystemImperial),
+                visible = { XgConfig.INLINE_RESULTS.value },
+            )
+            custom(
+                "inline-target-currency", R.string.XgInlineTargetCurrency,
+                visible = { XgConfig.INLINE_RESULTS.value },
+                build = { _, id ->
+                    val current = XgConfig.INLINE_TARGET_CURRENCY.value
+                    UItem.asButton(
+                        id,
+                        LocaleController.getString(R.string.XgInlineTargetCurrency),
+                        if (current.isEmpty()) LocaleController.getString(R.string.XgInlineTargetCurrencyAuto) else current,
+                    )
+                },
+                click = { page, view ->
+                    val codes = ExchangeRates.allSupportedCodes() + "XTR"
+                    val current = XgConfig.INLINE_TARGET_CURRENCY.value
+                    val options = listOf(LocaleController.getString(R.string.XgInlineTargetCurrencyAuto)) + codes
+                    val selected = if (current.isEmpty()) 0 else codes.indexOf(current) + 1
+                    RadioItemOptions.show(
+                        page, view,
+                        options,
+                        selected.coerceAtLeast(0),
+                    ) { which ->
+                        XgConfig.INLINE_TARGET_CURRENCY.value = if (which == 0) "" else codes[which - 1]
+                        page.refresh()
+                    }
+                },
+            )
             toggle(XgConfig.HIDE_KEYBOARD_ON_SCROLL, R.string.XgHideKeyboardOnScroll)
             toggle(XgConfig.KEEP_KEYBOARD_WHILE_TYPING, R.string.XgKeepKeyboardWhileTyping, R.string.XgKeepKeyboardWhileTypingInfo)
             toggle(XgConfig.DISABLE_BOT_DRAFT_TOP, R.string.XgDisableBotDraftTop)

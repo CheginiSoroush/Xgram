@@ -1131,6 +1131,23 @@
     <string name="XgIgnoreTranslationsDisabled">「翻訳が無効」を無視</string>
     <string name="XgIgnoreTranslationsDisabledInfo">チャンネルやユーザーが翻訳を無効にしていても翻訳バーを表示します。</string>
     <string name="XgIncomingMessages">受信メッセージ</string>
+    <string name="XgInlineAngleUnit">三角関数の角度単位</string>
+    <string name="XgInlineAngleUnitDegrees">度</string>
+    <string name="XgInlineAngleUnitRadians">ラジアン</string>
+    <string name="XgInlineCurrency">通貨換算</string>
+    <string name="XgInlineDigitGrouping">桁のグループ化</string>
+    <string name="XgInlineMath">計算結果</string>
+    <string name="XgInlineMathResultAnnouncement">結果 %s</string>
+    <string name="XgInlineMeasureSystem">測定系</string>
+    <string name="XgInlineMeasureSystemAuto">自動</string>
+    <string name="XgInlineMeasureSystemImperial">ヤード・ポンド法</string>
+    <string name="XgInlineMeasureSystemMetric">メートル法</string>
+    <string name="XgInlineResults">インライン結果</string>
+    <string name="XgInlineResultsInfo">入力中に数式・通貨・単位の結果を表示 — 式を = で終えてスペースまたはTabで挿入</string>
+    <string name="XgInlineTargetCurrency">変換先の通貨</string>
+    <string name="XgInlineTargetCurrencyAuto">自動（電話番号から）</string>
+    <string name="XgInlineTimeZones">タイムゾーン結果</string>
+    <string name="XgInlineUnits">単位換算</string>
     <string name="XgInPlaceTranslation">その場で翻訳</string>
     <string name="XgInputTranslate">送信前に翻訳</string>
     <string name="XgInputTranslateInfo">テキスト選択メニューと入力欄の操作に翻訳オプションを追加します。</string>

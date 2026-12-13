@@ -1133,6 +1133,23 @@
     <string name="XgIgnoreTranslationsDisabled">\"Çeviriler devre dışı\" seçeneğini yoksay</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Kanal veya kullanıcı çeviriyi kapatsa bile çeviri çubuğu gösterilir.</string>
     <string name="XgIncomingMessages">Gelen mesajlar</string>
+    <string name="XgInlineAngleUnit">Trigonometrik açı birimi</string>
+    <string name="XgInlineAngleUnitDegrees">Derece</string>
+    <string name="XgInlineAngleUnitRadians">Radyan</string>
+    <string name="XgInlineCurrency">Döviz dönüşümü</string>
+    <string name="XgInlineDigitGrouping">Basamak gruplama</string>
+    <string name="XgInlineMath">Matematik sonuçları</string>
+    <string name="XgInlineMathResultAnnouncement">Sonuç %s</string>
+    <string name="XgInlineMeasureSystem">Ölçü sistemi</string>
+    <string name="XgInlineMeasureSystemAuto">Otomatik</string>
+    <string name="XgInlineMeasureSystemImperial">Emperyal</string>
+    <string name="XgInlineMeasureSystemMetric">Metrik</string>
+    <string name="XgInlineResults">Satır içi sonuçlar</string>
+    <string name="XgInlineResultsInfo">Yazarken canlı matematik, döviz ve birim sonuçları — ifadeyi = ile bitirin ve eklemek için boşluk veya Tab\'a basın</string>
+    <string name="XgInlineTargetCurrency">Hedef para birimi</string>
+    <string name="XgInlineTargetCurrencyAuto">Otomatik (telefona göre)</string>
+    <string name="XgInlineTimeZones">Saat dilimi sonuçları</string>
+    <string name="XgInlineUnits">Birim dönüşümü</string>
     <string name="XgInPlaceTranslation">Yerinde çeviri</string>
     <string name="XgInputTranslate">Göndermeden önce çevir</string>
     <string name="XgInputTranslateInfo">Metin seçim menüsüne ve giriş alanı işlemlerine çeviri seçenekleri ekler.</string>

@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Sat, 13 Dec 2026 11:30:00 +0330
+Subject: add inline math host view under EditTextEffects
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java | 2 +-
+ 1 file changed, 1 insertions(+), 1 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
+index 0000000..0000000 100644
+@@ -29,7 +29,7 @@
+ import java.util.List;
+ import java.util.Stack;
+ 
+-public class EditTextEffects extends EditText {
++public class EditTextEffects extends com.xgram.helpers.inline.InlineEditText { // xgram: inline math host
+     private final static int SPOILER_TIMEOUT = 10000;
+ 
+     private List<SpoilerEffect> spoilers = new ArrayList<>();

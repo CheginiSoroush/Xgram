@@ -1134,6 +1134,23 @@
     <string name="XgIgnoreTranslationsDisabled">Игнорировать «Перевод отключён»</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Показывает баннер перевода, даже если канал или пользователь отключили перевод.</string>
     <string name="XgIncomingMessages">Входящие сообщения</string>
+    <string name="XgInlineAngleUnit">Единица угла для тригонометрии</string>
+    <string name="XgInlineAngleUnitDegrees">Градусы</string>
+    <string name="XgInlineAngleUnitRadians">Радианы</string>
+    <string name="XgInlineCurrency">Конвертация валют</string>
+    <string name="XgInlineDigitGrouping">Группировка цифр</string>
+    <string name="XgInlineMath">Математика</string>
+    <string name="XgInlineMathResultAnnouncement">Результат %s</string>
+    <string name="XgInlineMeasureSystem">Система мер</string>
+    <string name="XgInlineMeasureSystemAuto">Автоматически</string>
+    <string name="XgInlineMeasureSystemImperial">Имперская</string>
+    <string name="XgInlineMeasureSystemMetric">Метрическая</string>
+    <string name="XgInlineResults">Встроенные результаты</string>
+    <string name="XgInlineResultsInfo">Живые результаты математики, валют и единиц при наборе — завершите выражение знаком = и нажмите пробел или Tab, чтобы вставить</string>
+    <string name="XgInlineTargetCurrency">Целевая валюта</string>
+    <string name="XgInlineTargetCurrencyAuto">Автоматически (по телефону)</string>
+    <string name="XgInlineTimeZones">Часовые пояса</string>
+    <string name="XgInlineUnits">Конвертация единиц</string>
     <string name="XgInPlaceTranslation">Перевод на месте</string>
     <string name="XgInputTranslate">Перевод перед отправкой</string>
     <string name="XgInputTranslateInfo">Добавляет возможность перевода в контекстное меню выделения и действия в поле ввода.</string>

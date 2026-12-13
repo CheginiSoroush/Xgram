@@ -1136,6 +1136,23 @@
     <string name="XgIgnoreTranslationsDisabled">Ignore \"Translations disabled\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">Show the translate banner even if the channel or user disabled translations.</string>
     <string name="XgIncomingMessages">Incoming messages</string>
+    <string name="XgInlineAngleUnit">Angle unit for trig functions</string>
+    <string name="XgInlineAngleUnitDegrees">Degrees</string>
+    <string name="XgInlineAngleUnitRadians">Radians</string>
+    <string name="XgInlineCurrency">Currency conversion</string>
+    <string name="XgInlineDigitGrouping">Group digits</string>
+    <string name="XgInlineMath">Math results</string>
+    <string name="XgInlineMathResultAnnouncement">Result %s</string>
+    <string name="XgInlineMeasureSystem">Measurement system</string>
+    <string name="XgInlineMeasureSystemAuto">Automatic</string>
+    <string name="XgInlineMeasureSystemImperial">Imperial</string>
+    <string name="XgInlineMeasureSystemMetric">Metric</string>
+    <string name="XgInlineResults">Inline results</string>
+    <string name="XgInlineResultsInfo">Show live math, currency and unit results as you type — end an expression with = and press space or tab to insert it</string>
+    <string name="XgInlineTargetCurrency">Target currency</string>
+    <string name="XgInlineTargetCurrencyAuto">Automatic (by phone)</string>
+    <string name="XgInlineTimeZones">Time zone results</string>
+    <string name="XgInlineUnits">Unit conversion</string>
     <string name="XgInPlaceTranslation">In-place translation</string>
     <string name="XgInputTranslate">Translate before sending</string>
     <string name="XgInputTranslateInfo">Adds translation options to the text selection menu and input field actions.</string>

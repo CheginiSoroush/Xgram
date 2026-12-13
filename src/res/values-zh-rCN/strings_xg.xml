@@ -1131,6 +1131,23 @@
     <string name="XgIgnoreTranslationsDisabled">忽略\"已禁用翻译\"</string>
     <string name="XgIgnoreTranslationsDisabledInfo">即使频道或用户已禁用翻译，也显示翻译横幅。</string>
     <string name="XgIncomingMessages">收到的消息</string>
+    <string name="XgInlineAngleUnit">三角函数角度单位</string>
+    <string name="XgInlineAngleUnitDegrees">度</string>
+    <string name="XgInlineAngleUnitRadians">弧度</string>
+    <string name="XgInlineCurrency">货币换算</string>
+    <string name="XgInlineDigitGrouping">数字分组</string>
+    <string name="XgInlineMath">数学结果</string>
+    <string name="XgInlineMathResultAnnouncement">结果 %s</string>
+    <string name="XgInlineMeasureSystem">度量系统</string>
+    <string name="XgInlineMeasureSystemAuto">自动</string>
+    <string name="XgInlineMeasureSystemImperial">英制</string>
+    <string name="XgInlineMeasureSystemMetric">公制</string>
+    <string name="XgInlineResults">内联结果</string>
+    <string name="XgInlineResultsInfo">输入时实时显示数学、货币和单位结果 — 表达式以 = 结尾，按空格或 Tab 插入</string>
+    <string name="XgInlineTargetCurrency">目标货币</string>
+    <string name="XgInlineTargetCurrencyAuto">自动（依手机号）</string>
+    <string name="XgInlineTimeZones">时区结果</string>
+    <string name="XgInlineUnits">单位换算</string>
     <string name="XgInPlaceTranslation">就地翻译</string>
     <string name="XgInputTranslate">发送前翻译</string>
     <string name="XgInputTranslateInfo">在文本选择菜单和输入栏操作中添加翻译选项。</string>
