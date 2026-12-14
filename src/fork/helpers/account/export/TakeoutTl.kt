@@ -9,8 +9,8 @@ import org.telegram.tgnet.Vector
 /**
  * Stock Android never implemented account takeout, so `TLRPC.java` has no classes for these
  * constructors and the generated tables cannot name them. Duplicated from the plugins TL layer
- * on purpose: `helpers/plugins/**` sources are excluded from the pluginless build while this
- * helper is not. Ids and layouts are the official ones (stable since layer 100).
+ * on purpose: the pluginless build excludes the plugins TL sources while this helper is not.
+ * Ids and layouts are the official ones (stable since layer 100).
  */
 class TakeoutSessionInit : TLObject() {
     @JvmField var contacts = false
