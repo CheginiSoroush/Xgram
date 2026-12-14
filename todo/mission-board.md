@@ -148,7 +148,7 @@
       (AnalyzerNative، ۲۲۱۳ خط) پورت نشد — برای مدل grant ما سنگین و زائد است.
 
 ### P2 (متوسط)
-- [ ] **takeout حساب کامل** (برداشت واقعی از P1-c): پورت `export/api/*` (ExportApi + TakeoutRequests) با ExportService پس‌زمینه و ExportActivity — بزرگ، جلسهٔ مستقل می‌خواهد
+- [x] **takeout حساب کامل** (برداشت واقعی از P1-c) — **حکم (۲۰۲۶-۱۲-۱۴): پکیج export/extera پورت کامل موتور دسکتاپ است (~۱۵K خط: ExportApi ۱۸۳۵ + ExportParser ۱۱۸۷ + نویسنده‌های HTML/JSON پیام) و دوسومش تکرار سیستم per-chat export موجود خودمان است؛ فقط نشست takeout و دسته‌های سطح حساب پورت شد** (`27541ad`): نشست takeout واقعی (init/invokeWithTakeout/finish — لایهٔ TL مستقل `TakeoutTl.kt` چون نسخهٔ plugins در بیلد pluginless حذف می‌شود) + ۷ دسته سطح حساب (personal info، فهرست dialogs، contacts.getSaved سمت سرور، sessions، آرشیو stories، موزیک پروفایل، userpics) + دانلود مدیا با پمپ FileLoader (observer + stall-timeout + سقف هم‌زمانی) + سرویس foreground dataSync خودمان با نوتیفیکیشن پیشرفت و wake lock (پچ `feature/account-takeout-manifest`) + مدیریت TAKEOUT_INIT_DELAY با تاریخ مجاز + شیت انتخاب دسته‌ها؛ ردیف در صفحهٔ Privacy؛ خروجی: پوشهٔ JSON + مدیا در Downloads/<dir>/Account Export؛ استک 765/765؛ ۱۴ استرینگ ×۱۰ لوکیل؛ منتشرشده در release.8. ادامهٔ احتمالی درخواستی: bulk chats روی ChatExportHelper
 - [ ] تشخیص گفتار **آفلاین Vosk** به‌عنوان provider پنجم transcribe (بدون API key)
 - [ ] quick admin shortcuts در چت
 - [ ] پلیر: Spotify/Yandex canvas + rhythm background + قواعد pause-on-minimize (voice/round/video)
