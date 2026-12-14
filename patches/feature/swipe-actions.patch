@@ -4,14 +4,14 @@ Date: Mon, 14 Dec 2026 10:24:07 +0000
 Subject: message swipe actions (port exteraGram, scrub to pick)
 
 ---
- .../java/org/telegram/ui/ChatActivity.java    | 199 ++++++++++++++++++
- 1 file changed, 199 insertions(+)
+ .../java/org/telegram/ui/ChatActivity.java    | 194 ++++++++++++++++++
+ 1 file changed, 194 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1190,6 +1190,175 @@ public class ChatActivity extends BaseFragment implements
+@@ -1190,6 +1190,170 @@ public class ChatActivity extends BaseFragment implements
      private VelocityTracker topicsPanelVelocityTracker;
      private boolean startedTrackingSlidingView;
  
@@ -140,13 +140,8 @@ index 0000000..0000000 100644
 +                forwardMessages(messages, true, false, true, 0, 0);
 +            }
 +            case DELETE -> processSelectedOption(OPTION_DELETE);
-+            case TRANSLATE -> {
-+                String toLangValue = TranslateAlert2.getToLanguage();
-+                int[] messageIdToTranslate = new int[] { message.getId() };
-+                final CharSequence finalMessageText = message.getMessageTextToTranslate(selectedObjectGroup, messageIdToTranslate);
-+                TLRPC.InputPeer inputPeer = message.isPoll() || message.isVoiceTranscriptionOpen() || message.isSponsored() || message.scheduled || chatMode == MODE_QUICK_REPLIES ? null : getMessagesController().getInputPeer(dialog_id);
-+                TranslateAlert2.showAlert(getParentActivity(), this, currentAccount, inputPeer, messageIdToTranslate[0], message.summarized, "und", toLangValue, finalMessageText, null, isPeerNoForwards() || message.messageOwner.noforwards || message.type == MessageObject.TYPE_PAID_MEDIA, null, null);
-+            }
++            case TRANSLATE ->
++                com.xgram.helpers.translate.TranslateHelper.startTranslate(this, message, selectedObjectGroup, "und", com.xgram.helpers.translate.TranslateHelper.currentTargetLanguage(), null);
 +        }
 +        return true;
 +    }
@@ -187,7 +182,7 @@ index 0000000..0000000 100644
      private boolean canShowPagedownButton;
      private TextSelectionHint textSelectionHint;
      private boolean textSelectionHintWasShowed;
-@@ -3496,6 +3665,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -3496,6 +3660,9 @@ public class ChatActivity extends BaseFragment implements
  
      @Override
      public void onFragmentDestroy() {
@@ -197,7 +192,7 @@ index 0000000..0000000 100644
          AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
          if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
          TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
-@@ -5127,6 +5299,14 @@ public class ChatActivity extends BaseFragment implements
+@@ -5127,6 +5294,14 @@ public class ChatActivity extends BaseFragment implements
                  if (slidingView == null || Thread.currentThread() != Looper.getMainLooper().getThread()) {
                      return;
                  }
@@ -212,7 +207,7 @@ index 0000000..0000000 100644
                  Paint chatActionBackgroundPaint = getThemedPaint(Theme.key_paint_chatActionBackground);
                  Paint chatActionBackgroundDarkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint;
                  if (outlineActionBackgroundPaint.getColor() != chatActionBackgroundPaint.getColor()) {
-@@ -5408,6 +5588,20 @@ public class ChatActivity extends BaseFragment implements
+@@ -5408,6 +5583,20 @@ public class ChatActivity extends BaseFragment implements
                              slidingView = null;
                              return;
                          }
@@ -233,7 +228,7 @@ index 0000000..0000000 100644
                          startedTrackingPointerId = e.getPointerId(0);
                          maybeStartTrackingSlidingView = true;
                          xg_swipeDisabledForCurrentTouch = false;
-@@ -5441,6 +5635,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -5441,6 +5630,9 @@ public class ChatActivity extends BaseFragment implements
                              wasTrackingVibrate = false;
                          }
                          slidingViewSetOffset(dx);
@@ -243,7 +238,7 @@ index 0000000..0000000 100644
                          MessageObject messageObject = getSlidingMessageObject();
                          if (messageObject != null && (messageObject.isRoundVideo() || messageObject.isVideo())) {
                              updateTextureViewPosition(false, false);
-@@ -5453,6 +5650,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5453,6 +5645,7 @@ public class ChatActivity extends BaseFragment implements
                  } else if (slidingView != null && (e == null || e.getPointerId(0) == startedTrackingPointerId && (e.getAction() == MotionEvent.ACTION_CANCEL || e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_POINTER_UP))) {
                      if (e != null && e.getAction() != MotionEvent.ACTION_CANCEL && !xg_swipeDisabledForCurrentTouch && Math.abs(getSlidingNonAnimationTranslationX(false)) >= com.xgram.helpers.SwipeSensitivity.adjustDpCompletion(AndroidUtilities.dp(50))) {
                          MessageObject message = getSlidingMessageObject();
@@ -251,7 +246,7 @@ index 0000000..0000000 100644
                          final boolean allowReplyOnOpenTopic = canSendMessageToTopic(message);
                          if (
                              bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE && !(bottomOverlayChatWaitsReply && allowReplyOnOpenTopic || message.wasJustSent) ||
-@@ -5485,6 +5683,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5485,6 +5678,7 @@ public class ChatActivity extends BaseFragment implements
                          } else {
                              showFieldPanelForReply(getSlidingMessageObject());
                          }

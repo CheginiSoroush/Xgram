@@ -43,8 +43,10 @@ enum class XgSwipeAction(
 
     companion object {
 
+        @JvmStatic
         fun of(actionId: Int): XgSwipeAction? = entries.firstOrNull { it.actionId == actionId }
 
+        @JvmStatic
         fun quickReactionEmoticon(account: Int): String? {
             val controller = MediaDataController.getInstance(account)
             val setting = controller.doubleTapReaction ?: return null
@@ -52,6 +54,7 @@ enum class XgSwipeAction(
             return controller.reactionsMap[setting]?.reaction
         }
 
+        @JvmStatic
         fun enabled(): List<XgSwipeAction> {
             val result = ArrayList<XgSwipeAction>()
             for (part in XgConfig.SWIPE_ACTIONS.value.split(",")) {
@@ -61,12 +64,14 @@ enum class XgSwipeAction(
             return result
         }
 
+        @JvmStatic
         fun disabled(): List<XgSwipeAction> {
             val result = ArrayList(entries.toList())
             result.removeAll(enabled())
             return result
         }
 
+        @JvmStatic
         fun setEnabled(actions: List<XgSwipeAction>) {
             val raw = StringBuilder()
             for (action in actions) {
