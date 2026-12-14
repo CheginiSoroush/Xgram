@@ -989,8 +989,10 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
             meshStamp = stamp
             rebuildMeshShaders(bw, bh)
         }
+        val bmp = meshBitmap ?: return
         val mc = meshCanvas ?: return
-        mc.eraseColor(Color.TRANSPARENT)
+        // Canvas.eraseColor is gone from the API 36 stubs; erase the bitmap instead
+        bmp.eraseColor(Color.TRANSPARENT)
         val t = (SystemClock.elapsedRealtime() % 86400000L) / 1000f
         val rhythm = XgConfig.MD3_PLAYER_RHYTHM.value
         val pulse = if (rhythm) 1f + Md3PlayerRhythm.level * 0.25f else 1f
@@ -1006,7 +1008,6 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
             mc.drawCircle(0f, 0f, kotlin.math.min(bw, bh) * MESH_R[i] * pulse, blobPaint)
             mc.restore()
         }
-        val bmp = meshBitmap ?: return
         meshDrawPaint.shader = BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
         backgroundRect.set(0f, 0f, w.toFloat(), h + radius)
         canvas.drawRoundRect(backgroundRect, radius, radius, meshDrawPaint)
