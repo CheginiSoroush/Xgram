@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 16:33:20 +0000
+Subject: [account-takeout] register the foreground dataSync service for the account export
+
+---
+ TMessagesProj/src/main/AndroidManifest.xml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -1149,6 +1149,8 @@
+             </intent-filter>
+         </service>
+ 
++        <service android:name="com.xgram.helpers.account.export.AccountTakeoutService" android:exported="false" android:foregroundServiceType="dataSync"/>
++
+     </application>
+ 
+ </manifest>

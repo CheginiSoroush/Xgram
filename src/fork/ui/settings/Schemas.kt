@@ -7,6 +7,7 @@ import androidx.core.content.edit
 import com.xgram.XgConfig
 import com.xgram.XgHooks
 import com.xgram.helpers.XgUtils
+import com.xgram.helpers.account.export.AccountTakeoutHelper
 import com.xgram.helpers.icons.IconPackHelper
 import com.xgram.helpers.pillstack.ExchangeRates
 import com.xgram.ui.settings.fonts.FontsSettingsActivity
@@ -609,6 +610,13 @@ object Schemas {
                 onChange = { _, new -> if (new) WidgetMedia.xg_onAutoplayDisabled() },
             )
             toggle(XgConfig.FORCE_RELAY_CALLS, R.string.XgForceRelayCalls, R.string.XgForceRelayCallsInfo)
+        }
+        section(R.string.XgAccountExport, R.string.XgAccountExportInfo) {
+            custom(
+                "account-export-open", R.string.XgAccountExport,
+                build = { _, id -> UItem.asButton(id, LocaleController.getString(R.string.XgChatExportGo)) },
+                click = { page, _ -> AccountTakeoutHelper.start(page, page.currentAccount) },
+            )
         }
         section(R.string.XgStripTrackingParams) {
             toggle(XgConfig.STRIP_TRACKING_PARAMS_ON_OPEN, R.string.XgStripTrackingParamsOnOpen, onChange = { page, _ -> page.refresh() })
