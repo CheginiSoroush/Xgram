@@ -24,8 +24,9 @@ object XgSwipeGlyphBounds {
     fun measure(drawable: Drawable?): RectF? {
         if (drawable == null) return null
         if (sample == null || sample!!.isRecycled) {
-            sample = Bitmap.createBitmap(SAMPLE_SIZE, SAMPLE_SIZE, Bitmap.Config.ARGB_8888)
-            sampleCanvas = Canvas(sample)
+            val fresh = Bitmap.createBitmap(SAMPLE_SIZE, SAMPLE_SIZE, Bitmap.Config.ARGB_8888)
+            sample = fresh
+            sampleCanvas = Canvas(fresh)
             pixels = IntArray(SAMPLE_SIZE * SAMPLE_SIZE)
         }
         val bmp = sample!!
