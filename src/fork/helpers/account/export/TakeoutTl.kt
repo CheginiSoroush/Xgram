@@ -111,7 +111,9 @@ class TakeoutInvoke(private val takeoutId: Long, @JvmField val query: TLObject) 
 class TakeoutGetSavedContacts : TLObject() {
 
     override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
-        return Vector.TLDeserialize(stream, constructor, exception, TakeoutSavedPhoneContact::TLdeserialize)
+        return Vector.TLDeserialize(stream, constructor, exception) { s, c, e ->
+            TakeoutSavedPhoneContact.TLdeserialize(s, c, e)
+        }
     }
 
     override fun serializeToStream(stream: OutputSerializedData) {

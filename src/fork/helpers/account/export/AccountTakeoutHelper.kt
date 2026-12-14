@@ -182,21 +182,21 @@ object AccountTakeoutHelper {
     // sequential category fetcher; steps are filtered by the selected types
     private fun runNextStep(session: Session, index: Int) {
         if (session.aborted || session.finished) return
-        val steps = buildList {
-            if (session.has(TYPE_PERSONAL_INFO)) add(::fetchPersonalInfo)
-            if (session.has(TYPE_DIALOGS)) add(::fetchDialogsIndex)
-            if (session.has(TYPE_CONTACTS)) add(::fetchContacts)
-            if (session.has(TYPE_SESSIONS)) add(::fetchSessions)
-            if (session.has(TYPE_USERPICS)) add(::fetchUserpics)
-            if (session.has(TYPE_STORIES)) add(::fetchStories)
-            if (session.has(TYPE_MUSIC)) add(::fetchMusic)
-        }
+        val steps = ArrayList<(Session, () -> Unit) -> Unit>()
+        if (session.has(TYPE_PERSONAL_INFO)) steps.add(::fetchPersonalInfo)
+        if (session.has(TYPE_DIALOGS)) steps.add(::fetchDialogsIndex)
+        if (session.has(TYPE_CONTACTS)) steps.add(::fetchContacts)
+        if (session.has(TYPE_SESSIONS)) steps.add(::fetchSessions)
+        if (session.has(TYPE_USERPICS)) steps.add(::fetchUserpics)
+        if (session.has(TYPE_STORIES)) steps.add(::fetchStories)
+        if (session.has(TYPE_MUSIC)) steps.add(::fetchMusic)
         if (index >= steps.size) {
             startMediaPhase(session)
             return
         }
         updateProgress(session)
-        steps[index](session) {
+        val step = steps[index]
+        step(session) {
             AndroidUtilities.runOnUIThread({ runNextStep(session, index + 1) }, SLICE_DELAY_MS)
         }
     }
@@ -647,7 +647,10 @@ object AccountTakeoutHelper {
             val array = ArrayList<JSONObject>()
             for (document in documents) {
                 collected++
-                val title = FileLoader.getDocumentFileName(document).ifEmpty { "track_$collected" }
+                // xgram: audio metadata lives on the unified DocumentAttribute base in 13.4.6, not on Document
+                val audio = document.attributes.firstOrNull { it is TLRPC.TL_documentAttributeAudio }
+                val title = audio?.title?.takeIf { it.isNotEmpty() }
+                    ?: FileLoader.getDocumentFileName(document).ifEmpty { "track_$collected" }
                 val item = DownloadItem("music", String.format(Locale.US, "music_%03d_%s", collected, safeFileName(title, "mp3")))
                 item.document = document
                 item.attachName = FileLoader.getAttachFileName(document)
@@ -655,8 +658,8 @@ object AccountTakeoutHelper {
                 val entry = JSONObject()
                 entry.put("file", item.entryName)
                 entry.put("title", title)
-                entry.put("performer", document.performer ?: JSONObject.NULL)
-                entry.put("duration", document.duration)
+                entry.put("performer", audio?.performer ?: JSONObject.NULL)
+                entry.put("duration", audio?.duration ?: 0.0)
                 entry.put("size", document.size)
                 entry.put("date", document.date)
                 array.add(entry)
@@ -852,7 +855,8 @@ object AccountTakeoutHelper {
         val root = session.root ?: return
         var skipped = 0
         for (item in session.items) {
-            val src = item.file ?: run {
+            val src = item.file
+            if (src == null) {
                 if (item.attachName != null) skipped++
                 continue
             }
