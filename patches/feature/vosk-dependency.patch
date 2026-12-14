@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 22:58:14 +0000
+Subject: vosk: add offline speech recognition dependency
+
+---
+ TMessagesProj/build.gradle | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
+index 7b2a52f68..3fd2aaf1f 100644
+--- a/TMessagesProj/build.gradle
++++ b/TMessagesProj/build.gradle
+@@ -68,6 +68,9 @@ dependencies {
+ 
+     implementation 'org.nanohttpd:nanohttpd:2.3.1'
+ 
++    // xgram: offline voice recognition (vosk) — ~3.5MB per ABI-split APK, models download at runtime
++    implementation 'com.alphacephei:vosk-android:0.3.75'
++
+     compileOnly 'org.checkerframework:checker-qual:2.5.2'
+     compileOnly 'org.checkerframework:checker-compat-qual:2.5.0'
+     compileOnly 'com.google.j2objc:j2objc-annotations:2.8'

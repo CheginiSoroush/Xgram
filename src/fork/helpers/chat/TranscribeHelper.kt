@@ -5,6 +5,8 @@ import android.util.Base64
 import com.xgram.XgConfig
 import com.xgram.helpers.ai.AiComposeHelper
 import com.xgram.helpers.ai.AiProviderStore
+import com.xgram.helpers.ai.VoskModels
+import com.xgram.helpers.ai.VoskTranscriber
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLoader
@@ -60,12 +62,26 @@ object TranscribeHelper {
     fun shouldUseCustomTranscribe(account: Int): Boolean = XgConfig.AI_TRANSCRIBE_ENABLED.value
 
     private fun isProviderConfigured(): Boolean {
+        // xgram: vosk needs a downloaded model instead of credentials
+        if (XgConfig.AI_TRANSCRIBE_VOSK.value) {
+            return VoskModels.isDownloaded(voskLanguage())
+        }
         val p = AiProviderStore.voiceProvider() ?: return false
         return when (p.kind) {
             XgConfig.TRANSCRIBE_PROVIDER_CF -> p.accountId.isNotBlank() && p.key.isNotBlank()
             XgConfig.TRANSCRIBE_PROVIDER_CUSTOM -> p.url.isNotBlank()
             else -> p.key.isNotBlank()
         }
+    }
+
+    // xgram: vosk model language — first hinted language, else system language, else english
+    private fun voskLanguage(): String {
+        val hint = XgConfig.AI_TRANSCRIBE_LANGUAGE.value.trim()
+            .split(',').firstOrNull { it.isNotBlank() }
+            ?.trim()?.lowercase()?.takeWhile { it in 'a'..'z' }
+            ?.takeIf { it.isNotEmpty() }
+        val sys = java.util.Locale.getDefault().language.lowercase()
+        return listOfNotNull(hint, sys).firstOrNull { VoskModels.find(it) != null } ?: "en"
     }
 
     private fun reqKey(messageObject: MessageObject): String {
@@ -144,17 +160,29 @@ object TranscribeHelper {
                 val mime = if (isRound) "video/mp4" else "audio/ogg"
                 val fileName = if (isRound) "video.mp4" else "voice.ogg"
 
-                val provider = AiProviderStore.voiceProvider() ?: throw IOException("No voice provider selected")
-                val customPrompt = XgConfig.AI_TRANSCRIBE_PROMPT.value.trim()
+                // xgram: offline vosk path runs without any provider credentials
+                val transcribedText: String = if (XgConfig.AI_TRANSCRIBE_VOSK.value) {
+                    val lang = voskLanguage()
+                    if (!VoskModels.isDownloaded(lang)) {
+                        throw IOException(LocaleController.getString(R.string.XgVoskModelMissing))
+                    }
+                    withRetry {
+                        VoskTranscriber.transcribe(file, lang)
+                            ?: throw IOException(LocaleController.getString(R.string.XgVoskFailed))
+                    }
+                } else {
+                    val provider = AiProviderStore.voiceProvider() ?: throw IOException("No voice provider selected")
+                    val customPrompt = XgConfig.AI_TRANSCRIBE_PROMPT.value.trim()
 
-                val transcribedText = withRetry {
-                    when (provider.kind) {
-                        XgConfig.TRANSCRIBE_PROVIDER_GROQ -> transcribeGroq(provider, file, fileName, mime, customPrompt)
-                        XgConfig.TRANSCRIBE_PROVIDER_GEMINI -> transcribeGemini(provider, file, mime, customPrompt)
-                        XgConfig.TRANSCRIBE_PROVIDER_OPENAI -> transcribeOpenAI(provider, file, fileName, mime, customPrompt)
-                        XgConfig.TRANSCRIBE_PROVIDER_CF -> transcribeCloudflare(provider, file, customPrompt)
-                        XgConfig.TRANSCRIBE_PROVIDER_CUSTOM -> transcribeCustom(provider, file, fileName, mime, customPrompt)
-                        else -> throw IllegalStateException("Unknown provider: ${provider.kind}")
+                    withRetry {
+                        when (provider.kind) {
+                            XgConfig.TRANSCRIBE_PROVIDER_GROQ -> transcribeGroq(provider, file, fileName, mime, customPrompt)
+                            XgConfig.TRANSCRIBE_PROVIDER_GEMINI -> transcribeGemini(provider, file, mime, customPrompt)
+                            XgConfig.TRANSCRIBE_PROVIDER_OPENAI -> transcribeOpenAI(provider, file, fileName, mime, customPrompt)
+                            XgConfig.TRANSCRIBE_PROVIDER_CF -> transcribeCloudflare(provider, file, customPrompt)
+                            XgConfig.TRANSCRIBE_PROVIDER_CUSTOM -> transcribeCustom(provider, file, fileName, mime, customPrompt)
+                            else -> throw IllegalStateException("Unknown provider: ${provider.kind}")
+                        }
                     }
                 }
 

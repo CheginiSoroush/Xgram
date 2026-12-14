@@ -480,6 +480,10 @@ object XgConfig {
     @JvmField
     val ATTACH_CAMERA_EXPOSURE_BACK = FloatItem("attach_camera_exposure_back", 0f)
 
+    // camera QoL: wide-angle lens preference (zoom slider + keep-zoom live under round_recorder_*)
+    @JvmField
+    val CAMERA_START_WIDE_ANGLE = BoolItem("camera_start_wide_angle", false)
+
     @JvmField
     val ATTACH_HIDDEN = StringSetItem("attach_hidden", emptySet())
 
@@ -642,6 +646,9 @@ object XgConfig {
 
     @JvmField
     val HIDE_KEYBOARD_ON_SCROLL = BoolItem("hide_keyboard_on_scroll", true)
+
+    @JvmField
+    val QUICK_ADMIN_SHORTCUTS = BoolItem("quick_admin_shortcuts", true)
 
     @JvmField
     val KEEP_KEYBOARD_WHILE_TYPING = BoolItem("keep_keyboard_while_typing", false)
@@ -881,6 +888,9 @@ object XgConfig {
     const val AI_PROVIDER_OPENROUTER = 5
 
     @JvmField
+    val AI_TRANSCRIBE_VOSK = BoolItem("ai_transcribe_vosk", false)
+
+    @JvmField
     val AI_TRANSCRIBE_ENABLED = BoolItem("ai_transcribe_enabled", false)
 
     @JvmField
@@ -987,6 +997,30 @@ object XgConfig {
 
     @JvmField
     val UNMUTE_VIDEOS_WITH_VOLUME = BoolItem("unmute_videos_with_volume", false)
+
+    @JvmField
+    val UNMUTE_CHATS_WITH_VOLUME = BoolItem("unmute_chats_with_volume", false)
+
+    // glass/blur effects (blur3 based, upstream primitives)
+    const val GLASS_OUTLINE_GLARE = 0
+    const val GLASS_OUTLINE_SOLID = 1
+    const val GLASS_OUTLINE_HIDDEN = 2
+
+    const val HEADER_BLUR_DEFAULT = 0
+    const val HEADER_BLUR_PROGRESSIVE = 1
+    const val HEADER_BLUR_FADE = 2
+
+    @JvmField
+    val GLASS_MESSAGE_MENU = BoolItem("glass_message_menu", true)
+
+    @JvmField
+    val GLASS_OUTLINE_STYLE = IntItem("glass_outline_style", GLASS_OUTLINE_GLARE)
+
+    @JvmField
+    val HEADER_BLUR_STYLE = IntItem("header_blur_style", HEADER_BLUR_DEFAULT)
+
+    @JvmField
+    val GOOEY_AVATAR_ANIMATION = BoolItem("gooey_avatar_animation", true)
 
     // pause-on-minimize rules: what stops when the app leaves the foreground (PiP/multiwindow exempt)
     @JvmField

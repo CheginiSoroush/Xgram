@@ -183,6 +183,7 @@ object Schemas {
                 },
             )
             toggle(XgConfig.HIDE_KEYBOARD_ON_SCROLL, R.string.XgHideKeyboardOnScroll)
+            toggle(XgConfig.QUICK_ADMIN_SHORTCUTS, R.string.XgAdminShortcuts, R.string.XgAdminShortcutsInfo)
             toggle(XgConfig.KEEP_KEYBOARD_WHILE_TYPING, R.string.XgKeepKeyboardWhileTyping, R.string.XgKeepKeyboardWhileTypingInfo)
             toggle(XgConfig.DISABLE_BOT_DRAFT_TOP, R.string.XgDisableBotDraftTop)
             toggle(XgConfig.DISABLE_LINK_PREVIEWS, R.string.XgDisableLinkPreviews, R.string.XgDisableLinkPreviewsInfo)
@@ -519,6 +520,7 @@ object Schemas {
             toggle(XgConfig.DISABLE_MOTION_PHOTOS, R.string.XgDisableMotionPhotos, R.string.XgDisableMotionPhotosInfo)
             toggle(XgConfig.DISABLE_VOLUME_PLAY_VIDEO, R.string.XgDisableVolumePlayVideo, R.string.XgDisableVolumePlayVideoInfo)
             toggle(XgConfig.UNMUTE_VIDEOS_WITH_VOLUME, R.string.XgUnmuteVideosWithVolume, R.string.XgUnmuteVideosWithVolumeInfo)
+            toggle(XgConfig.UNMUTE_CHATS_WITH_VOLUME, R.string.XgUnmuteChatsWithVolume, R.string.XgUnmuteChatsWithVolumeInfo)
             toggle(
                 XgConfig.HDR_IMAGES, R.string.XgHdrImages, R.string.XgHdrImagesInfo,
                 visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE },
@@ -1443,6 +1445,32 @@ object Schemas {
                 )
             }
         }
+        section(R.string.XgGlassAndEffects) {
+            toggle(XgConfig.GLASS_MESSAGE_MENU, R.string.XgGlassMessageMenu, R.string.XgGlassMessageMenuInfo)
+            toggle(XgConfig.GOOEY_AVATAR_ANIMATION, R.string.XgGooeyAvatar)
+            custom(
+                "glass-outline-style", R.string.XgGlassOutlineStyle,
+                build = { _, id ->
+                    UItem.asButton(
+                        id,
+                        LocaleController.getString(R.string.XgGlassOutlineStyle),
+                        glassOutlineStyleLabel(XgConfig.GLASS_OUTLINE_STYLE.value),
+                    )
+                },
+                click = { page, _ -> showGlassOutlineStyleSelector(page) },
+            )
+            custom(
+                "header-blur-style", R.string.XgHeaderBlurStyle,
+                build = { _, id ->
+                    UItem.asButton(
+                        id,
+                        LocaleController.getString(R.string.XgHeaderBlurStyle),
+                        headerBlurStyleLabel(XgConfig.HEADER_BLUR_STYLE.value),
+                    )
+                },
+                click = { page, _ -> showHeaderBlurStyleSelector(page) },
+            )
+        }
         section {
             custom(
                 null, 0,
@@ -1878,6 +1906,74 @@ object Schemas {
                     val newClass = values[which]
                     SharedConfig.overrideDevicePerformanceClass(if (newClass == measuredClass) -1 else newClass)
                     page.refresh()
+                }.create()
+        )
+    }
+
+    private fun glassOutlineStyleLabel(style: Int): String = when (style) {
+        XgConfig.GLASS_OUTLINE_SOLID -> LocaleController.getString(R.string.XgGlassOutlineSolid)
+        XgConfig.GLASS_OUTLINE_HIDDEN -> LocaleController.getString(R.string.XgGlassOutlineHidden)
+        else -> LocaleController.getString(R.string.XgGlassOutlineGlare)
+    }
+
+    private fun headerBlurStyleLabel(style: Int): String = when (style) {
+        XgConfig.HEADER_BLUR_PROGRESSIVE -> LocaleController.getString(R.string.XgHeaderBlurProgressive)
+        XgConfig.HEADER_BLUR_FADE -> LocaleController.getString(R.string.XgHeaderBlurFade)
+        else -> LocaleController.getString(R.string.XgHeaderBlurDefault)
+    }
+
+    private fun showGlassOutlineStyleSelector(page: SchemaPageActivity) {
+        val context = page.context ?: return
+        val values = intArrayOf(
+            XgConfig.GLASS_OUTLINE_GLARE,
+            XgConfig.GLASS_OUTLINE_SOLID,
+            XgConfig.GLASS_OUTLINE_HIDDEN,
+        )
+        val items = listOf(
+            RadioDialogBuilder.Item(LocaleController.getString(R.string.XgGlassOutlineGlare)),
+            RadioDialogBuilder.Item(LocaleController.getString(R.string.XgGlassOutlineSolid)),
+            RadioDialogBuilder.Item(LocaleController.getString(R.string.XgGlassOutlineHidden)),
+        )
+        page.showDialog(
+            RadioDialogBuilder(context, page.resourceProvider)
+                .setTitle(LocaleController.getString(R.string.XgGlassOutlineStyle))
+                .setItems(items, values.indexOf(XgConfig.GLASS_OUTLINE_STYLE.value).coerceAtLeast(0)) { _, which ->
+                    val newValue = values[which]
+                    if (XgConfig.GLASS_OUTLINE_STYLE.value == newValue) return@setItems
+                    XgConfig.GLASS_OUTLINE_STYLE.value = newValue
+                    page.refresh()
+                    page.showRestart()
+                }.create()
+        )
+    }
+
+    private fun showHeaderBlurStyleSelector(page: SchemaPageActivity) {
+        val context = page.context ?: return
+        val values = intArrayOf(
+            XgConfig.HEADER_BLUR_DEFAULT,
+            XgConfig.HEADER_BLUR_PROGRESSIVE,
+            XgConfig.HEADER_BLUR_FADE,
+        )
+        val items = listOf(
+            RadioDialogBuilder.Item(LocaleController.getString(R.string.XgHeaderBlurDefault)),
+            RadioDialogBuilder.Item(
+                LocaleController.getString(R.string.XgHeaderBlurProgressive),
+                LocaleController.getString(R.string.XgHeaderBlurProgressiveInfo),
+            ),
+            RadioDialogBuilder.Item(
+                LocaleController.getString(R.string.XgHeaderBlurFade),
+                LocaleController.getString(R.string.XgHeaderBlurFadeInfo),
+            ),
+        )
+        page.showDialog(
+            RadioDialogBuilder(context, page.resourceProvider)
+                .setTitle(LocaleController.getString(R.string.XgHeaderBlurStyle))
+                .setItems(items, values.indexOf(XgConfig.HEADER_BLUR_STYLE.value).coerceAtLeast(0)) { _, which ->
+                    val newValue = values[which]
+                    if (XgConfig.HEADER_BLUR_STYLE.value == newValue) return@setItems
+                    XgConfig.HEADER_BLUR_STYLE.value = newValue
+                    page.refresh()
+                    page.showRestart()
                 }.create()
         )
     }

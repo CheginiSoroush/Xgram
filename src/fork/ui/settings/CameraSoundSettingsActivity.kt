@@ -69,6 +69,12 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
                 LocaleController.getString(R.string.XgRoundRecorderZoomSlider),
             ).setChecked(XgConfig.ROUND_RECORDER_ZOOM_SLIDER.value)
         )
+        items.add(
+            UItem.asCheck(
+                TOGGLE_CAMERA_START_WIDE_ANGLE,
+                LocaleController.getString(R.string.XgCameraStartWideAngle),
+            ).setChecked(XgConfig.CAMERA_START_WIDE_ANGLE.value)
+        )
         if (newRecorder) {
             items.add(
                 UItem.asButton(
@@ -345,6 +351,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
                 listView.adapter.update(true)
             }
             TOGGLE_ROUND_RECORDER_ZOOM_SLIDER -> (view as? TextCheckCell)?.isChecked = XgConfig.ROUND_RECORDER_ZOOM_SLIDER.toggle()
+            TOGGLE_CAMERA_START_WIDE_ANGLE -> (view as? TextCheckCell)?.isChecked = XgConfig.CAMERA_START_WIDE_ANGLE.toggle()
             TOGGLE_ROUND_RECORDER_ZOOM_BUTTONS ->
                 (view as? NotificationsCheckCell)?.isChecked = XgConfig.ROUND_RECORDER_ZOOM_BUTTONS.toggle()
             TOGGLE_ROUND_RECORDER_KEEP_ZOOM -> (view as? TextCheckCell)?.isChecked = XgConfig.ROUND_RECORDER_KEEP_ZOOM.toggle()
@@ -389,6 +396,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
         private val BUTTON_ROUND_AUDIO_BITRATE = XgUtils.generateId()
         private val BUTTON_ROUND_AUDIO_SOURCE = XgUtils.generateId()
         private val TOGGLE_ROUND_RECORDER_ZOOM_SLIDER = XgUtils.generateId()
+        private val TOGGLE_CAMERA_START_WIDE_ANGLE = XgUtils.generateId()
         private val TOGGLE_ROUND_RECORDER_ZOOM_BUTTONS = XgUtils.generateId()
         private val TOGGLE_ROUND_RECORDER_KEEP_ZOOM = XgUtils.generateId()
         private val TOGGLE_ROUND_RECORDER_MIRROR_FRONT = XgUtils.generateId()
@@ -455,6 +463,7 @@ class CameraSoundSettingsActivity : SettingsPageActivity() {
                 SearchRegistry.Entry("attach-camera-exposure-levels", R.string.XgAttachCameraExposureLevels, TOGGLE_ATTACH_CAMERA_EXPOSURE_LEVELS),
                 SearchRegistry.Entry("round-default-camera", R.string.XgRoundDefaultCamera, BUTTON_ROUND_DEFAULT_CAMERA),
                 SearchRegistry.Entry("round-recorder-zoom-slider", R.string.XgRoundRecorderZoomSlider, TOGGLE_ROUND_RECORDER_ZOOM_SLIDER),
+                SearchRegistry.Entry("camera-start-wide-angle", R.string.XgCameraStartWideAngle, TOGGLE_CAMERA_START_WIDE_ANGLE),
                 SearchRegistry.Entry("round-recorder-zoom-buttons", R.string.XgRoundRecorderZoomButtons, TOGGLE_ROUND_RECORDER_ZOOM_BUTTONS),
                 SearchRegistry.Entry("round-recorder-keep-zoom", R.string.XgRoundRecorderKeepZoom, TOGGLE_ROUND_RECORDER_KEEP_ZOOM),
                 SearchRegistry.Entry("round-recorder-mirror-front", R.string.XgRoundRecorderMirrorFront, TOGGLE_ROUND_RECORDER_MIRROR_FRONT),

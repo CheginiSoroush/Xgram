@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 22:58:14 +0000
+Subject: camera: wire keep-zoom on pinch release and wide-angle lens
+ preference
+
+finishZoomGesture now resets round video zoom to 1x by default, honoring
+the existing round_recorder_keep_zoom opt-in; the back-lens preference
+comparator prefers the widest focal length when start-with-wide-angle
+is enabled
+---
+ .../ui/Components/InstantCameraView2.java     |  5 +++++
+ .../round/RoundVideoCameraController.java     | 21 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
+index 86afe040b..0c4c3bdf6 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
+@@ -1135,6 +1135,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+         if (!pinchZoomActive) return;
+         pinchZoomActive = false;
+         if (xg_controls != null) xg_controls.pinchEnd();
++        // xgram: keep-zoom opt-in; by default the round video zoom resets when fingers release
++        if (!com.xgram.XgConfig.ROUND_RECORDER_KEEP_ZOOM.getValue() && session != null) {
++            session.setZoomRatio(1f);
++            if (xg_controls != null) xg_controls.onZoomReset();
++        }
+         zoomPointerId1 = -1;
+         zoomPointerId2 = -1;
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+index 0f08c5a20..df795d90f 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
+@@ -2416,11 +2416,32 @@ final class RoundVideoCameraController {
+             @NonNull CameraCandidate current,
+             @NonNull RoundVideoSession.CameraFacing facing
+     ) {
++        // xgram: start-with-wide-angle — prefer the widest-FoV back lens when enabled
++        if (facing == RoundVideoSession.CameraFacing.BACK
++                && com.xgram.XgConfig.CAMERA_START_WIDE_ANGLE.getValue()) {
++            float candidateFocal = widestFocalLength(candidate.characteristics);
++            float currentFocal = widestFocalLength(current.characteristics);
++            if (candidateFocal > 0f && currentFocal > 0f && candidateFocal != currentFocal) {
++                return candidateFocal < currentFocal;
++            }
++        }
+         return facing == RoundVideoSession.CameraFacing.BACK
+                 && hasFlashUnit(candidate.characteristics)
+                 && !hasFlashUnit(current.characteristics);
+     }
+ 
++    private static float widestFocalLength(@Nullable CameraCharacteristics characteristics) {
++        float[] focalLengths = characteristics != null
++                ? characteristics.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)
++                : null;
++        if (focalLengths == null || focalLengths.length == 0) return 0f;
++        float min = focalLengths[0];
++        for (float f : focalLengths) {
++            if (f > 0f && f < min) min = f;
++        }
++        return min;
++    }
++
+     private static boolean hasFlashUnit(@NonNull CameraCharacteristics characteristics) {
+         return Boolean.TRUE.equals(
+                 characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)

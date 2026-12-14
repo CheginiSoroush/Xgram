@@ -1,0 +1,291 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 22:58:14 +0000
+Subject: glass: toggleable menu glass, header blur styles, gooey avatar toggle
+
+message menu and header menu glass now honor glass_message_menu; the
+header fade drawable supports default/progressive/fade styles via a
+sharp capture source and a multi-sigma RenderNode pipeline; the gooey
+avatar animation can be turned off
+---
+ .../java/org/telegram/ui/ChatActivity.java    |  15 ++-
+ .../org/telegram/ui/SettingsActivity.java     |   2 +
+ .../utils/glass/BaseFragmentSimpleGlass.java  |  44 ++++++-
+ .../glass/fade/GlassFadeBlurredDrawable.java  | 114 +++++++++++++++++-
+ 4 files changed, 164 insertions(+), 11 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index a1a799e37..67adf1e91 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -5019,7 +5019,7 @@ public class ChatActivity extends BaseFragment implements
+         navbarContentDrawableFactory.setSourceRootView(viewPositionWatcher, parentView);
+         scrimBlur3Factory.setSourceRootView(viewPositionWatcher, parentView);
+ 
+-        if (headerItem != null) {
++        if (headerItem != null && XgConfig.GLASS_MESSAGE_MENU.getValue()) {
+             headerItem.setBlurredBackgroundFactory(scrimBlur3Factory, BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider));
+         }
+ 
+@@ -34197,11 +34197,14 @@ public class ChatActivity extends BaseFragment implements
+ 
+             updateScrimSourceBitmap();
+ 
+-            final BlurredBackgroundDrawable xg_messageMenuBackground = scrimBlur3Factory.create(popupLayout, true)
+-                .setColorProvider(BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider))
+-                .setRadius(dp(XgConfig.IOS_MESSAGE_MENU.getValue() ? 24 : 12))
+-                .setPadding(dp(8));
+-            popupLayout.setBackground(xg_messageMenuBackground);
++            // xgram: glass message menu is toggleable; solid 9-patch background stays as fallback
++            if (XgConfig.GLASS_MESSAGE_MENU.getValue()) {
++                final BlurredBackgroundDrawable xg_messageMenuBackground = scrimBlur3Factory.create(popupLayout, true)
++                    .setColorProvider(BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider))
++                    .setRadius(dp(XgConfig.IOS_MESSAGE_MENU.getValue() ? 24 : 12))
++                    .setPadding(dp(8));
++                popupLayout.setBackground(xg_messageMenuBackground);
++            }
+ 
+             boolean addGap = false;
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index 5b990dc86..28a0d717d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -405,6 +405,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+                 return false;
+             }
+         };
++        // xgram: gooey avatar animation toggle (default on, matches upstream)
++        avatarGooey.setGooeyEnabled(com.xgram.XgConfig.GOOEY_AVATAR_ANIMATION.getValue());
+         avatarContainer = new FrameLayout(context);
+         avatarContainer.setPivotX(0);
+         avatarContainer.setPivotY(0);
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
+index 714179e93..7e7e547c3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
+@@ -62,6 +62,9 @@ public class BaseFragmentSimpleGlass {
+ 
+     private final @NonNull GlassSource glassSourceForFadeDrawable;
+ 
++    // xgram: sharp capture source for progressive header blur (null-sharp on pre-13)
++    private final @NonNull GlassSource glassSourceForHeaderFade;
++
+ 
+     public BaseFragmentSimpleGlass(GlassEngine engine, GlassEngine.ThemedColorDelegate themedColor) {
+         glassEngine = engine;
+@@ -101,8 +104,12 @@ public class BaseFragmentSimpleGlass {
+             menuFactory.setLiquidGlassEffectAllowed(true);
+ 
+             glassSourceForFadeDrawable = glassCaptureSourceCanvas.getSource(GlassCaptureSourceCanvas.SourceIndex.BLURRED);
++            glassSourceForHeaderFade = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
++                    ? glassCaptureSourceCanvas.getSource(GlassCaptureSourceCanvas.SourceIndex.GLASS)
++                    : glassSourceForFadeDrawable;
+         } else {
+             glassSourceForFadeDrawable = GlassSourceEmpty.INSTANCE;
++            glassSourceForHeaderFade = GlassSourceEmpty.INSTANCE;
+             glassCaptureSourceCanvas = null;
+             glassSource = null;
+             frostedGlassSource = null;
+@@ -155,7 +162,42 @@ public class BaseFragmentSimpleGlass {
+ 
+     @NonNull
+     public Drawable createActionBarFadeDrawable(View view) {
+-        return createActionBarFadeDrawable(glassEngine, glassSourceForFadeDrawable, glassBackgroundSourceColor, view);
++        // xgram: header blur style — default (upstream blurred), progressive (sharp + multi-sigma), plain fade
++        final int style = com.xgram.XgConfig.HEADER_BLUR_STYLE.getValue();
++        final boolean progressive = style == com.xgram.XgConfig.HEADER_BLUR_PROGRESSIVE
++                && glassSourceForHeaderFade != glassSourceForFadeDrawable;
++        final GlassFadeBlurredDrawable glassBlurredFadeDrawable = new GlassFadeBlurredDrawable(
++                style == com.xgram.XgConfig.HEADER_BLUR_FADE ? GlassSourceEmpty.INSTANCE
++                        : progressive ? glassSourceForHeaderFade : glassSourceForFadeDrawable);
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && progressive) {
++            final float[] sigmas = new float[com.xgram.ui.glass.GlassProgressiveBlur.HEADER_SIGMAS_DP.length];
++            for (int i = 0; i < sigmas.length; i++) {
++                sigmas[i] = AndroidUtilities.dpf2(com.xgram.ui.glass.GlassProgressiveBlur.HEADER_SIGMAS_DP[i]);
++            }
++            glassBlurredFadeDrawable.setProgressiveBlur(sigmas);
++        }
++        glassBlurredFadeDrawable.setGradientProfile(
++                com.xgram.ui.glass.XgGlassUiHelper.HEADER_FADE_ALPHAS,
++                com.xgram.ui.glass.XgGlassUiHelper.HEADER_FADE_POSITIONS);
++
++        final GlassFadeRangeParams gradientRangeMask = new GlassFadeRangeParams(
++                dp(32), GlassFadeRangeParams.Gravity.START, 0, 0);
++        final GlassFadeRangeParams gradientRangeFade = new GlassFadeRangeParams(
++                dp(56), GlassFadeRangeParams.Gravity.START, 0, 0);
++        final GlassFadeRangeParams gradientRangeFallback = new GlassFadeRangeParams(
++                dp(48), GlassFadeRangeParams.Gravity.START, 0, 0);
++
++        glassBlurredFadeDrawable.setDirection(GlassFadeDirection.TOP);
++        glassBlurredFadeDrawable.setOverlayColorSource(glassBackgroundSourceColor);
++        glassBlurredFadeDrawable.setOverlayAlpha(160);
++        glassBlurredFadeDrawable.setMaskRange(gradientRangeMask);
++        glassBlurredFadeDrawable.setOverlayRange(gradientRangeFade);
++
++        glassBlurredFadeDrawable.setOverlayOnlyAlpha(210);
++        glassBlurredFadeDrawable.setOverlayOnlyRange(gradientRangeFallback);
++
++        glassEngine.registerDrawable(view, glassBlurredFadeDrawable);
++        return glassBlurredFadeDrawable;
+     }
+ 
+     /**
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
+index d3b5c2239..e3be81238 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
+@@ -70,6 +70,24 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {
+     @NonNull private GlassFadeRangeParams overlayRange = GlassFadeRangeParams.FILL;
+     @NonNull private GlassFadeRangeParams overlayOnlyRange = GlassFadeRangeParams.FILL;
+ 
++    // xgram: custom fade gradient profile + progressive blur support
++    @Nullable private float[] xgGradientAlphas;
++    @Nullable private float[] xgGradientPositions;
++    @Nullable private float[] xgProgressiveBlurSigmas;
++
++    public void setGradientProfile(@Nullable float[] alphas, @Nullable float[] positions) {
++        xgGradientAlphas = alphas;
++        xgGradientPositions = positions;
++        shaderDirty = true;
++        invalidateSelf();
++    }
++
++    public void setProgressiveBlur(@Nullable float[] sigmasPx) {
++        xgProgressiveBlurSigmas = sigmasPx;
++        shaderDirty = true;
++        invalidateSelf();
++    }
++
+     public GlassFadeBlurredDrawable(@NonNull GlassSource source) {
+         this.source = source;
+         downsampledSource = source instanceof GlassFadeDownsampledSource
+@@ -273,15 +291,26 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {
+                 + (reverse ? -offset : offset)) * scale;
+         final float end = start + (reverse ? -1f : 1f) * Math.max(length * scale, 0.001f);
+ 
+-        final int[] colors = new int[8];
+-        GradientProtectionDrawable.fillColors(GradientProtectionDrawable.DEFAULT_INTERPOLATOR, color, colors);
++        final int[] colors;
++        final float[] positions;
++        if (xgGradientAlphas != null) {
++            colors = new int[xgGradientAlphas.length];
++            for (int i = 0; i < colors.length; i++) {
++                colors[i] = Theme.multAlpha(color, xgGradientAlphas[i]);
++            }
++            positions = xgGradientPositions;
++        } else {
++            colors = new int[8];
++            GradientProtectionDrawable.fillColors(GradientProtectionDrawable.DEFAULT_INTERPOLATOR, color, colors);
++            positions = null;
++        }
+ 
+         if (direction == GlassFadeDirection.TOP || direction == GlassFadeDirection.BOTTOM) {
+             return new LinearGradient(0f, end, 0f, start,
+-                    colors, null, Shader.TileMode.CLAMP);
++                    colors, positions, Shader.TileMode.CLAMP);
+         }
+         return new LinearGradient(end, 0f, start, 0f,
+-                colors, null, Shader.TileMode.CLAMP);
++                colors, positions, Shader.TileMode.CLAMP);
+     }
+ 
+     public static float alignDownsampleOrigin(float value, int phase, int downsample) {
+@@ -624,6 +653,10 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {
+         private final RenderNode contentNode = new RenderNode("glass-fade-content");
+         private final RuntimeShader runtimeShader = new RuntimeShader(AGSL_SOURCE);
+         private int shaderWidth = -1, shaderHeight = -1, shaderDownsample;
++        // xgram: progressive blur state (sharp content through multi-level RenderNode pipeline)
++        @Nullable private com.xgram.ui.glass.GlassProgressiveBlur xgProgressiveBlur;
++        @Nullable private float[] xgProgressiveSigmas;
++        @Nullable private RenderEffect xgProgressiveEffect;
+         private RenderEffect[] effectPool;
+         private float[] effectPoolOffsetX;
+         private float[] effectPoolOffsetY;
+@@ -640,6 +673,11 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {
+ 
+         @Override
+         void buildDisplayList(Rect bounds, RectF boundsRelativeRoot) {
++            // xgram: progressive multi-sigma blur path (sharp content through the level pipeline)
++            if (xgProgressiveBlurSigmas != null) {
++                xgBuildProgressiveDisplayList(bounds, boundsRelativeRoot);
++                return;
++            }
+             final boolean useDownsampledSource = canDrawDownsampled();
+             final int downsample = useDownsampledSource ? downsampledSource.getDownsample() : 1;
+             final int nodePadding = useDownsampledSource ? DOWNSAMPLED_NODE_PADDING : 0;
+@@ -732,6 +770,74 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {
+             shaderDirty = false;
+         }
+ 
++        // xgram: progressive blur — sharp content through GlassProgressiveBlur, AGSL fade on top
++        private void xgBuildProgressiveDisplayList(Rect bounds, RectF boundsRelativeRoot) {
++            final int width = bounds.width();
++            final int height = bounds.height();
++            final boolean vertical = direction == GlassFadeDirection.TOP || direction == GlassFadeDirection.BOTTOM;
++            if (xgProgressiveBlur == null || xgProgressiveSigmas != xgProgressiveBlurSigmas) {
++                if (xgProgressiveBlur != null) {
++                    xgProgressiveBlur.discard();
++                }
++                xgProgressiveBlur = new com.xgram.ui.glass.GlassProgressiveBlur(xgProgressiveBlurSigmas);
++                xgProgressiveSigmas = xgProgressiveBlurSigmas;
++            }
++            if (shaderDirty || xgProgressiveEffect == null || shaderWidth != width || shaderHeight != height || shaderDownsample != 0) {
++                final float axisLength = vertical ? height : width;
++                runtimeShader.setInputShader("alphaMask", createGradient(maskRange, axisLength,
++                        maskRange.marginEnd, Color.WHITE, 1));
++                runtimeShader.setInputShader("overlay", createGradient(overlayRange, axisLength,
++                        overlayRange.marginEnd, overlayColor, 1));
++                runtimeShader.setFloatUniform("background_color_premultiplied",
++                        Color.red(overlayColor) / 255f,
++                        Color.green(overlayColor) / 255f,
++                        Color.blue(overlayColor) / 255f,
++                        1f);
++                runtimeShader.setFloatUniform("shader_offset", 0f, 0f);
++                xgProgressiveEffect = RenderEffect.createRuntimeShaderEffect(runtimeShader, "content");
++                shaderWidth = width;
++                shaderHeight = height;
++                shaderDownsample = 0;
++            }
++            xgProgressiveBlur.setLayout(width, height, vertical,
++                    direction == GlassFadeDirection.TOP || direction == GlassFadeDirection.LEFT);
++
++            final RecordingCanvas sharpCanvas = xgProgressiveBlur.beginRecording(overlayColor);
++            if (canDrawDownsampled()) {
++                downsampledSource.drawDownsampled(sharpCanvas, boundsRelativeRoot, 1,
++                        boundsRelativeRoot.left, boundsRelativeRoot.top);
++            } else {
++                sharpCanvas.translate(-boundsRelativeRoot.left, -boundsRelativeRoot.top);
++                source.draw(sharpCanvas, boundsRelativeRoot.left, boundsRelativeRoot.top,
++                        boundsRelativeRoot.right, boundsRelativeRoot.bottom);
++            }
++            xgProgressiveBlur.endRecording();
++
++            contentNode.setPosition(0, 0, width, height);
++            contentNode.setPivotX(0f);
++            contentNode.setPivotY(0f);
++            contentNode.setScaleX(1f);
++            contentNode.setScaleY(1f);
++            contentNode.setTranslationX(0f);
++            contentNode.setTranslationY(0f);
++
++            final RecordingCanvas canvas = contentNode.beginRecording();
++            if (canDrawDownsampled()) {
++                downsampledSource.drawDownsampled(canvas, boundsRelativeRoot, 1,
++                        boundsRelativeRoot.left, boundsRelativeRoot.top);
++            } else {
++                canvas.save();
++                canvas.translate(-boundsRelativeRoot.left, -boundsRelativeRoot.top);
++                source.draw(canvas, boundsRelativeRoot.left, boundsRelativeRoot.top,
++                        boundsRelativeRoot.right, boundsRelativeRoot.bottom);
++                canvas.restore();
++            }
++            contentNode.endRecording();
++
++            contentNode.setRenderEffect(xgProgressiveEffect);
++            shaderDirty = false;
++        }
++
+         @Override
+         void discard() {
+             contentNode.discardDisplayList();

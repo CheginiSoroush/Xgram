@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 22:58:14 +0000
+Subject: chats: volume-up inside a muted chat unmutes its notifications
+
+opt-in (default off) companion to unmute-videos-with-volume; reuses the
+existing launch volume branch, shows the standard unmute bulletin
+---
+ .../main/java/org/telegram/ui/ChatActivity.java  | 16 ++++++++++++++++
+ .../java/org/telegram/ui/LaunchActivity.java     |  3 +++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 5d4288fd0..a1a799e37 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -33577,6 +33577,22 @@ public class ChatActivity extends BaseFragment implements
+         return true;
+     }
+ 
++    // xgram: volume-up inside a muted chat unmutes its notifications (opt-in)
++    public boolean xgMaybeUnmuteMutedChat() {
++        if (!com.xgram.XgConfig.UNMUTE_CHATS_WITH_VOLUME.getValue() || chatListView == null || dialog_id == 0) {
++            return false;
++        }
++        if (!getMessagesController().isDialogMuted(dialog_id, getTopicId())) {
++            return false;
++        }
++        NotificationsController.getInstance(currentAccount).muteDialog(dialog_id, getTopicId(), false);
++        updateTitleIcons();
++        if (BulletinFactory.canShowBulletin(this)) {
++            BulletinFactory.createMuteBulletin(this, NotificationsController.SETTING_MUTE_UNMUTE, 0, getResourceProvider()).show();
++        }
++        return true;
++    }
++
+     @Override
+     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+         fixLayout();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index 9f4a3bdc4..be5a17738 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -8825,6 +8825,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+                     if (!resumed && com.xgram.XgConfig.UNMUTE_VIDEOS_WITH_VOLUME.getValue() && ((ChatActivity) fragment).xgMaybeUnmuteMutedVideo()) {
+                         return true;
+                     }
++                    if (!resumed && event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP && com.xgram.XgConfig.UNMUTE_CHATS_WITH_VOLUME.getValue() && ((ChatActivity) fragment).xgMaybeUnmuteMutedChat()) {
++                        return true;
++                    }
+                 }
+                 if (AndroidUtilities.isTablet() && !rightFragmentsStack.isEmpty()) {
+                     fragment = rightFragmentsStack.get(rightFragmentsStack.size() - 1);

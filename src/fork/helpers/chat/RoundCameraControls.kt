@@ -121,6 +121,20 @@ class RoundCameraControls(
         pinchEngaged = false
     }
 
+    // xgram: zoom was reset externally (e.g. keep-zoom off) — re-sync the dial position
+    fun onZoomReset() {
+        val session = sessionSource.get() ?: return
+        val caps = lens ?: return
+        val view = dial ?: return
+        view.attach(
+            caps.minimumZoomRatio,
+            caps.maximumZoomRatio,
+            caps.activeFacing == RoundVideoSession.CameraFacing.FRONT,
+            session.zoomRatio,
+        )
+        view.show(true)
+    }
+
     fun release() {
         host.removeCallbacks(settleRetry)
         dial?.release()

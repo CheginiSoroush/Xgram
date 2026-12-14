@@ -765,3 +765,8 @@ feature/swipe-actions.patch
 feature/account-takeout-manifest.patch
 media/player-rhythm-hook.patch
 media/pause-on-minimize.patch
+feature/admin-shortcuts.patch
+feature/unmute-chats-with-volume.patch
+feature/camera-qol.patch
+feature/glass-effects.patch
+feature/vosk-dependency.patch
