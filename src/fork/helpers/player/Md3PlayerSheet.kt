@@ -960,21 +960,21 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
 
     /** static gradient from a primary-tinted top into the plain surface (Spotify-style) */
     private fun drawSoftCanvas(canvas: Canvas, radius: Float) {
-        val stamp = canvasStamp() xor (height shl 4)
+        val stamp = canvasStamp() xor (root.height shl 4)
         if (softStamp != stamp || softPaint.shader == null) {
             softStamp = stamp
-            val h = height.coerceAtLeast(1).toFloat()
+            val h = root.height.coerceAtLeast(1).toFloat()
             val top = ColorUtils.blendARGB(colors.surface, colors.primary, if (dark) 0.34f else 0.22f)
             softPaint.shader = LinearGradient(0f, 0f, 0f, h * 0.9f, intArrayOf(top, colors.surface), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
         }
-        backgroundRect.set(0f, 0f, width.toFloat(), height + radius)
+        backgroundRect.set(0f, 0f, root.width.toFloat(), root.height + radius)
         canvas.drawRoundRect(backgroundRect, radius, radius, softPaint)
     }
 
     /** drifting color mesh (Yandex-style): low-res offscreen blobs scaled up through a bitmap shader */
     private fun drawMeshCanvas(canvas: Canvas, radius: Float) {
-        val w = width.coerceAtLeast(1)
-        val h = height.coerceAtLeast(1)
+        val w = root.width.coerceAtLeast(1)
+        val h = root.height.coerceAtLeast(1)
         val bw = (w / 8).coerceIn(24, 220)
         val bh = (h / 8).coerceIn(24, 440)
         val stamp = canvasStamp() xor (bw shl 8) xor bh
