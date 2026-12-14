@@ -244,6 +244,14 @@ object XgConfig {
     @JvmField
     val MD3_PLAYER_ONLINE_LYRICS = BoolItem("md3_player_online_lyrics", false)
 
+    // player canvas: 0 = off, 1 = soft gradient (static), 2 = drifting mesh (animated)
+    @JvmField
+    val MD3_PLAYER_CANVAS = IntItem("md3_player_canvas", 0)
+
+    // pulse the player background/glow from the exoplayer visualizer pipeline
+    @JvmField
+    val MD3_PLAYER_RHYTHM = BoolItem("md3_player_rhythm", false)
+
     @JvmField
     val M3_BOTTOM_TABS = BoolItem("m3_bottom_tabs", false)
 
@@ -979,6 +987,16 @@ object XgConfig {
 
     @JvmField
     val UNMUTE_VIDEOS_WITH_VOLUME = BoolItem("unmute_videos_with_volume", false)
+
+    // pause-on-minimize rules: what stops when the app leaves the foreground (PiP/multiwindow exempt)
+    @JvmField
+    val PAUSE_ON_MINIMIZE_VOICE = BoolItem("pause_on_minimize_voice", false)
+
+    @JvmField
+    val PAUSE_ON_MINIMIZE_ROUND = BoolItem("pause_on_minimize_round", false)
+
+    @JvmField
+    val PAUSE_ON_MINIMIZE_VIDEO = BoolItem("pause_on_minimize_video", true)
 
     @JvmField
     val SHOW_POLL_RESULTS_BEFORE_VOTING = BoolItem("show_poll_results_before_voting", false)

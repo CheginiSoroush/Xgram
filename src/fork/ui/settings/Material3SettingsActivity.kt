@@ -70,6 +70,21 @@ class Material3SettingsActivity : SettingsPageActivity() {
                     LocaleController.getString(R.string.XgOnlineLyrics),
                 ).setChecked(XgConfig.MD3_PLAYER_ONLINE_LYRICS.value)
             )
+            items.add(
+                UItem.asButton(
+                    BUTTON_MD3_CANVAS,
+                    LocaleController.getString(R.string.XgMd3PlayerCanvas),
+                    canvasModeLabel(),
+                )
+            )
+            items.add(
+                mkTwoLineCheckItem(
+                    TOGGLE_MD3_RHYTHM,
+                    R.string.XgMd3PlayerRhythm,
+                    R.string.XgMd3PlayerRhythmInfo,
+                    XgConfig.MD3_PLAYER_RHYTHM.value
+                )
+            )
         }
         if (XgConfig.M3_SECTIONS_STYLE.value) {
             items.add(
@@ -164,6 +179,21 @@ class Material3SettingsActivity : SettingsPageActivity() {
 
             TOGGLE_MD3_ONLINE_LYRICS -> (view as? TextCheckCell)?.isChecked = XgConfig.MD3_PLAYER_ONLINE_LYRICS.toggle()
 
+            TOGGLE_MD3_RHYTHM -> (view as? NotificationsCheckCell)?.isChecked = XgConfig.MD3_PLAYER_RHYTHM.toggle()
+
+            BUTTON_MD3_CANVAS -> RadioItemOptions.show(
+                this, view,
+                listOf(
+                    LocaleController.getString(R.string.XgMd3PlayerCanvasOff),
+                    LocaleController.getString(R.string.XgMd3PlayerCanvasSoft),
+                    LocaleController.getString(R.string.XgMd3PlayerCanvasMesh),
+                ),
+                XgConfig.MD3_PLAYER_CANVAS.value,
+            ) { which ->
+                XgConfig.MD3_PLAYER_CANVAS.value = which
+                listView.adapter.update(true)
+            }
+
             TOGGLE_M3_HEADERS_IN_CARD -> {
                 val new = XgConfig.M3_HEADERS_IN_CARD.toggle()
                 (view as? TextCheckCell)?.isChecked = new
@@ -229,6 +259,16 @@ class Material3SettingsActivity : SettingsPageActivity() {
         private val TOGGLE_M3_NAVIGATION_ANIMATION = XgUtils.generateId()
         private val TOGGLE_MD3_PLAYER = XgUtils.generateId()
         private val TOGGLE_MD3_ONLINE_LYRICS = XgUtils.generateId()
+        private val BUTTON_MD3_CANVAS = XgUtils.generateId()
+        private val TOGGLE_MD3_RHYTHM = XgUtils.generateId()
+
+        private fun canvasModeLabel(): String = LocaleController.getString(
+            when (XgConfig.MD3_PLAYER_CANVAS.value) {
+                1 -> R.string.XgMd3PlayerCanvasSoft
+                2 -> R.string.XgMd3PlayerCanvasMesh
+                else -> R.string.XgMd3PlayerCanvasOff
+            }
+        )
 
         @RequiresApi(Build.VERSION_CODES.S)
         private fun monetThemeModeLabel(mode: MonetHelper.ThemeMode): String = when (mode) {
@@ -259,6 +299,12 @@ class Material3SettingsActivity : SettingsPageActivity() {
                 ),
                 SearchRegistry.Entry("md3-player", R.string.XgMaterial3Player, TOGGLE_MD3_PLAYER),
                 SearchRegistry.Entry("md3-player-online-lyrics", R.string.XgOnlineLyrics, TOGGLE_MD3_ONLINE_LYRICS,
+                    visible = { XgConfig.MD3_PLAYER.value },
+                ),
+                SearchRegistry.Entry("md3-player-canvas", R.string.XgMd3PlayerCanvas, BUTTON_MD3_CANVAS,
+                    visible = { XgConfig.MD3_PLAYER.value },
+                ),
+                SearchRegistry.Entry("md3-player-rhythm", R.string.XgMd3PlayerRhythm, TOGGLE_MD3_RHYTHM,
                     visible = { XgConfig.MD3_PLAYER.value },
                 ),
                 // xgram: slugs kept verbatim from AppearanceSettingsActivity so old deeplinks keep resolving

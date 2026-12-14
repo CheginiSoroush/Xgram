@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 19:49:04 +0000
+Subject: player rhythm hook
+
+---
+ .../src/main/java/org/telegram/messenger/MediaController.java  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -4095,11 +4095,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+                     public void onVisualizerUpdate(boolean playing, boolean animate, float[] values) {
+                         Theme.getCurrentAudiVisualizerDrawable().setWaveform(playing, animate, values);
+                         com.xgram.helpers.profile.IosProfileMusic.onVisualizer(playing, values);
++                        com.xgram.helpers.player.Md3PlayerRhythm.onVisualizer(playing, values);
+                     }
+ 
+                     @Override
+                     public boolean needUpdate() {
+-                        return Theme.getCurrentAudiVisualizerDrawable().getParentView() != null || com.xgram.helpers.profile.IosProfileMusic.needsVisualizer();
++                        return Theme.getCurrentAudiVisualizerDrawable().getParentView() != null || com.xgram.helpers.profile.IosProfileMusic.needsVisualizer() || com.xgram.helpers.player.Md3PlayerRhythm.needsVisualizer();
+                     }
+                 });
+                 if (exists) {

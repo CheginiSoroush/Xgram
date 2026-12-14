@@ -1415,6 +1415,10 @@
     <string name="XgMaterial3Sliders">Kaydırıcılar</string>
     <string name="XgMaterial3Switches">Anahtarlar</string>
     <string name="XgMaterialProfileActions">Profil eylem düğmeleri</string>
+    <string name="XgMd3PlayerCanvas">Albüm tuvali</string>
+    <string name="XgMd3PlayerCanvasMesh">Örgü</string>
+    <string name="XgMd3PlayerCanvasOff">Kapalı</string>
+    <string name="XgMd3PlayerCanvasSoft">Yumuşak</string>
     <string name="XgMd3PlayerClassic">Klasik oynatıcı</string>
     <string name="XgMd3PlayerFindLyrics">Çevrimiçi ara</string>
     <string name="XgMd3PlayerFromChat">Sohbetten oynatılıyor</string>
@@ -1433,6 +1437,8 @@
     <string name="XgMd3PlayerOpen">Oynatıcıyı aç</string>
     <string name="XgMd3PlayerQueue">Sıra</string>
     <string name="XgMd3PlayerRetry">Yeniden dene</string>
+    <string name="XgMd3PlayerRhythm">Müzik ritmi</string>
+    <string name="XgMd3PlayerRhythmInfo">Oynatıcı arka planı ve kapak parlaması çalan şarkıyla uyum içinde atar</string>
     <string name="XgMd3PlayerSeek">Oynatma konumu</string>
     <string name="XgMd3PlayerSourcePlain">Sözler · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">Dosyadan sözler</string>
@@ -1445,6 +1451,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d parça</string>
     <string name="XgMd3PlayerUpNext">Sıradaki</string>
     <string name="XgMediaAndCalls">Medya ve aramalar</string>
+    <string name="XgMediaBackground">Arka planda oynatma</string>
     <string name="XgMediaSaving">Kaydetme ve paylaşma</string>
     <string name="XgMediaSpoilerLabel">Sürpriz</string>
     <string name="XgMediaSpoilerMode">Medya sürpriz (spoiler) stili</string>
@@ -1689,6 +1696,12 @@
     <string name="XgPasscodeStateHidden">Gizli</string>
     <string name="XgPasscodeStateNone">Yapılandırılmadı</string>
     <string name="XgPasscodeStateSet">Parola ayarlandı</string>
+    <string name="XgPauseOnMinimizeRound">Video mesajlarını duraklat</string>
+    <string name="XgPauseOnMinimizeRoundInfo">Uygulamadan çıkınca dairesel video mesajlarını durdurur</string>
+    <string name="XgPauseOnMinimizeVideo">Videoları duraklat</string>
+    <string name="XgPauseOnMinimizeVideoInfo">Uygulamadan çıkınca sohbetlerden açılan videoları durdurur. Kapatırsanız video arka planda oynamaya devam eder.</string>
+    <string name="XgPauseOnMinimizeVoice">Sesli mesajları duraklat</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">Uygulamadan çıkınca sesli mesajları durdurur</string>
     <string name="XgPerAccountPasscode">Hesap başına parola</string>
     <string name="XgPerformanceClass">Performans sınıfı</string>
     <string name="XgPerformanceClassAverage">Orta</string>
@@ -2376,8 +2389,6 @@
     <string name="XgSummarize">Özetle</string>
     <string name="XgSuppressScreenshotNotification">Ekran görüntüsü bildirimlerini gizle</string>
     <string name="XgSuppressScreenshotNotificationInfo">Gizli bir sohbette ekran görüntüsü aldığınızda karşı tarafa bildirim gitmesin.</string>
-    <string name="XgSwipeForSavedMessages">Kaydedilen Mesajlar için aşağı kaydırın</string>
-    <string name="XgSwipeForSearch">Arama için aşağı kaydırın</string>
     <string name="XgSwipeActions">Kaydırma eylemleri</string>
     <string name="XgSwipeActionsBehavior">Davranış</string>
     <string name="XgSwipeActionsBehaviorInfo">Döngü son eylemden sonra baştan tekrarlar. Ters, seçim yönünü değiştirir.</string>
@@ -2388,6 +2399,8 @@
     <string name="XgSwipeActionsMaster">Kaydırma eylemlerini etkinleştir</string>
     <string name="XgSwipeActionsOrderInfo">Açmak veya kapatmak için dokunun. Yeniden sıralamak için basılı tutup sürükleyin.</string>
     <string name="XgSwipeActionsReversed">Seçim yönünü ters çevir</string>
+    <string name="XgSwipeForSavedMessages">Kaydedilen Mesajlar için aşağı kaydırın</string>
+    <string name="XgSwipeForSearch">Arama için aşağı kaydırın</string>
     <string name="XgSwipePreviewMessage">Beni sola kaydır</string>
     <string name="XgSwipePreviewReply">Orijinal mesaj</string>
     <string name="XgSwipeRepeat">Tekrarla</string>

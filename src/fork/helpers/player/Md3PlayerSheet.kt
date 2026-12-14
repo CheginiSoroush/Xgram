@@ -5,16 +5,23 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.SystemClock
 import android.text.TextUtils
 import android.util.TypedValue
+import android.view.Choreographer
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -73,9 +80,31 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
         @JvmField
         var instance: Md3PlayerSheet? = null
 
+        // player canvas styles
+        const val CANVAS_OFF = 0
+        const val CANVAS_SOFT = 1
+        const val CANVAS_MESH = 2
+        private const val MESH_BLOBS = 4
+
+        @JvmStatic
+        fun isAlive(): Boolean {
+            val sheet = instance ?: return false
+            return !sheet.closing && !sheet.detached
+        }
+
         private val SPEEDS = floatArrayOf(1f, 1.2f, 1.5f, 1.7f, 2f, 0.5f)
         private val EMPHASIZED = CubicBezierInterpolator(0.2, 0.0, 0.0, 1.0)
         private val BACK_GESTURE = PathInterpolator(0.1f, 0.1f, 0f, 1f)
+
+        // mesh blob layout: base position, drift amplitude, angular speed, radius and alpha are all
+        // relative (0..1 of the offscreen bitmap), so the same numbers work on phones and tablets
+        private val MESH_X = floatArrayOf(0.50f, 0.30f, 0.72f, 0.42f)
+        private val MESH_Y = floatArrayOf(0.30f, 0.66f, 0.80f, 0.12f)
+        private val MESH_AX = floatArrayOf(0.26f, 0.18f, 0.16f, 0.22f)
+        private val MESH_AY = floatArrayOf(0.10f, 0.10f, 0.06f, 0.08f)
+        private val MESH_W = floatArrayOf(0.31f, 0.19f, 0.23f, 0.13f)
+        private val MESH_R = floatArrayOf(0.95f, 0.85f, 0.75f, 0.70f)
+        private val MESH_ALPHA = floatArrayOf(0.60f, 0.50f, 0.42f, 0.38f)
 
         private fun lerpRect(a: RectF, b: RectF, t: Float, out: RectF) {
             out.set(a.left + (b.left - a.left) * t, a.top + (b.top - a.top) * t, a.right + (b.right - a.right) * t, a.bottom + (b.bottom - a.bottom) * t)
@@ -148,6 +177,31 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
     private var lyricsKey: String? = null
     private var touchInLyrics = false
 
+    // album canvas + rhythm state (both drawn by root.onDraw, beneath all content)
+    private val meshDrawPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val softPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val blobShaders = arrayOfNulls<RadialGradient>(MESH_BLOBS)
+    private val coverCenter = FloatArray(2)
+    private var meshBitmap: Bitmap? = null
+    private var meshCanvas: Canvas? = null
+    private var meshStamp = 0
+    private var softStamp = 0
+    private var glowStamp = 0
+    private var meshRunning = false
+    private val meshCallback = object : Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
+            if (!meshRunning) return
+            if (XgConfig.MD3_PLAYER_CANVAS.value != CANVAS_MESH || closing || detached || !root.isAttachedToWindow) {
+                meshRunning = false
+                return
+            }
+            root.invalidate()
+            Choreographer.getInstance().postFrameCallback(this)
+        }
+    }
+
     private val bulletinDelegate = object : Bulletin.Delegate {
         override fun getBottomOffset(tag: Int): Int = getBottomInset()
     }
@@ -192,16 +246,22 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
             backgroundPaint.color = colors.surface
             backgroundRect.set(0f, 0f, width.toFloat(), height + r)
             canvas.drawRoundRect(backgroundRect, r, r, backgroundPaint)
+            drawCanvasBackground(canvas, r)
+            drawRhythmGlow(canvas)
         }
 
         override fun onAttachedToWindow() {
             super.onAttachedToWindow()
             Bulletin.addDelegate(this, bulletinDelegate)
+            Md3PlayerRhythm.track(this)
+            if (XgConfig.MD3_PLAYER_CANVAS.value == CANVAS_MESH) ensureMeshLoop()
         }
 
         override fun onDetachedFromWindow() {
             super.onDetachedFromWindow()
             Bulletin.removeDelegate(this)
+            Md3PlayerRhythm.untrack(this)
+            stopMeshLoop()
         }
     }
 
@@ -866,10 +926,141 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
         canvas.restore()
     }
 
+    // ===== album canvas + rhythm (drawn by root.onDraw beneath every child) =====
+
+    private fun canvasMode(): Int = XgConfig.MD3_PLAYER_CANVAS.value
+
+    /** colors lerp per frame on track change; stamping avoids shader rebuilds when nothing moved */
+    private fun canvasStamp(): Int =
+        colors.primary xor colors.primaryContainer xor colors.secondaryContainer xor colors.surface
+
+    private fun ensureMeshLoop() {
+        if (!meshRunning) {
+            meshRunning = true
+            Choreographer.getInstance().postFrameCallback(meshCallback)
+        }
+    }
+
+    private fun stopMeshLoop() {
+        if (meshRunning) {
+            meshRunning = false
+            Choreographer.getInstance().removeFrameCallback(meshCallback)
+        }
+    }
+
+    private fun drawCanvasBackground(canvas: Canvas, radius: Float) {
+        when (canvasMode()) {
+            CANVAS_SOFT -> drawSoftCanvas(canvas, radius)
+            CANVAS_MESH -> {
+                ensureMeshLoop()
+                drawMeshCanvas(canvas, radius)
+            }
+        }
+    }
+
+    /** static gradient from a primary-tinted top into the plain surface (Spotify-style) */
+    private fun drawSoftCanvas(canvas: Canvas, radius: Float) {
+        val stamp = canvasStamp() xor (height shl 4)
+        if (softStamp != stamp || softPaint.shader == null) {
+            softStamp = stamp
+            val h = height.coerceAtLeast(1).toFloat()
+            val top = ColorUtils.blendARGB(colors.surface, colors.primary, if (dark) 0.34f else 0.22f)
+            softPaint.shader = LinearGradient(0f, 0f, 0f, h * 0.9f, intArrayOf(top, colors.surface), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
+        }
+        backgroundRect.set(0f, 0f, width.toFloat(), height + radius)
+        canvas.drawRoundRect(backgroundRect, radius, radius, softPaint)
+    }
+
+    /** drifting color mesh (Yandex-style): low-res offscreen blobs scaled up through a bitmap shader */
+    private fun drawMeshCanvas(canvas: Canvas, radius: Float) {
+        val w = width.coerceAtLeast(1)
+        val h = height.coerceAtLeast(1)
+        val bw = (w / 8).coerceIn(24, 220)
+        val bh = (h / 8).coerceIn(24, 440)
+        val stamp = canvasStamp() xor (bw shl 8) xor bh
+        var bitmap = meshBitmap
+        if (bitmap == null || bitmap.width != bw || bitmap.height != bh) {
+            bitmap = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
+            meshBitmap = bitmap
+            meshCanvas = Canvas(bitmap)
+            meshStamp = 0
+        }
+        if (meshStamp != stamp) {
+            meshStamp = stamp
+            rebuildMeshShaders(bw, bh)
+        }
+        val mc = meshCanvas ?: return
+        mc.eraseColor(Color.TRANSPARENT)
+        val t = (SystemClock.elapsedRealtime() % 86400000L) / 1000f
+        val rhythm = XgConfig.MD3_PLAYER_RHYTHM.value
+        val pulse = if (rhythm) 1f + Md3PlayerRhythm.level * 0.25f else 1f
+        val levelBoost = if (rhythm) 0.62f + 0.55f * Md3PlayerRhythm.level else 1f
+        for (i in 0 until MESH_BLOBS) {
+            val shader = blobShaders[i] ?: continue
+            blobPaint.shader = shader
+            blobPaint.alpha = (255f * MESH_ALPHA[i] * (if (dark) 1f else 0.72f) * levelBoost).toInt().coerceIn(0, 255)
+            val bx = (bw * (MESH_X[i] + MESH_AX[i] * kotlin.math.sin(t * MESH_W[i] + i * 2.1f))).coerceIn(0f, bw.toFloat())
+            val by = (bh * (MESH_Y[i] + MESH_AY[i] * kotlin.math.cos(t * MESH_W[i] * 0.83f + i * 1.3f))).coerceIn(0f, bh.toFloat())
+            mc.save()
+            mc.translate(bx, by)
+            mc.drawCircle(0f, 0f, kotlin.math.min(bw, bh) * MESH_R[i] * pulse, blobPaint)
+            mc.restore()
+        }
+        val bmp = meshBitmap ?: return
+        meshDrawPaint.shader = BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        backgroundRect.set(0f, 0f, w.toFloat(), h + radius)
+        canvas.drawRoundRect(backgroundRect, radius, radius, meshDrawPaint)
+    }
+
+    private fun rebuildMeshShaders(bw: Int, bh: Int) {
+        val cols = intArrayOf(colors.primary, colors.primaryContainer, colors.secondaryContainer, colors.secondaryContainer)
+        for (i in 0 until MESH_BLOBS) {
+            val color = cols[i]
+            blobShaders[i] = RadialGradient(0f, 0f, kotlin.math.min(bw, bh) * MESH_R[i], color, ColorUtils.blendARGB(color, colors.surface, 0.88f), Shader.TileMode.CLAMP)
+        }
+    }
+
+    /** cover glow pulsing with the playback waveform; also keeps root animating while settling */
+    private fun drawRhythmGlow(canvas: Canvas) {
+        if (!XgConfig.MD3_PLAYER_RHYTHM.value) return
+        val settling = Md3PlayerRhythm.advance()
+        if (settling && !meshRunning) root.postInvalidateOnAnimation()
+        val level = Md3PlayerRhythm.level
+        if (level <= 0.005f) return
+        computeCoverCenter()
+        val size = cover.width.takeIf { it > 0 }?.toFloat() ?: return
+        val radius = size * 1.5f
+        val stamp = coverCenter[0].toInt() * 31 + coverCenter[1].toInt() * 17 + colors.primary
+        if (glowStamp != stamp || glowPaint.shader == null) {
+            glowStamp = stamp
+            glowPaint.shader = RadialGradient(coverCenter[0], coverCenter[1], radius, colors.primary, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        }
+        glowPaint.alpha = (255f * level * (if (dark) 0.26f else 0.16f)).toInt().coerceIn(0, 255)
+        canvas.drawCircle(coverCenter[0], coverCenter[1], radius, glowPaint)
+    }
+
+    private fun computeCoverCenter() {
+        var x = cover.width * 0.5f
+        var y = cover.height * 0.5f
+        var v: View = cover
+        var depth = 0
+        while (v !== root && depth < 24) {
+            x += v.left
+            y += v.top
+            val p = v.parent as? View ?: break
+            v = p
+            depth++
+        }
+        coverCenter[0] = x
+        coverCenter[1] = y
+    }
+
     private fun detach() {
         if (detached) return
         detached = true
         unregisterBack()
+        stopMeshLoop()
+        Md3PlayerRhythm.untrack(root)
         lyricsAnimator?.removeAllListeners()
         lyricsAnimator?.cancel()
         lyricsAnimator = null

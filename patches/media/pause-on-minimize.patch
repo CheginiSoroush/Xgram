@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 19:49:12 +0000
+Subject: pause on minimize rules
+
+---
+ .../src/main/java/org/telegram/ui/LaunchActivity.java         | 1 +
+ TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java  | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -7059,6 +7059,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         if (PhotoViewer.hasInstance() && PhotoViewer.getInstance().isVisible()) {
+             PhotoViewer.getInstance().onStop();
+         }
++        com.xgram.helpers.media.PauseOnMinimize.onAppBackgrounded(this);
+         Browser.unbindCustomTabsService(this);
+         ApplicationLoader.mainInterfaceStopped = true;
+         GroupCallPip.updateVisibility(this);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -19343,7 +19343,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+             return;
+         }
+         if (videoPlayer != null ? isPlaying : photoViewerWebView != null && photoViewerWebView.isControllable() && photoViewerWebView.isPlaying()) {
+-            pauseVideoOrWeb();
++            if (com.xgram.helpers.media.PauseOnMinimize.shouldPauseVideo()) {
++                pauseVideoOrWeb();
++            }
+         }
+     }
+ 

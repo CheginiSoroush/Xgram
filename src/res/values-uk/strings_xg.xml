@@ -1416,6 +1416,10 @@
     <string name="XgMaterial3Sliders">Повзунки</string>
     <string name="XgMaterial3Switches">Перемикачі</string>
     <string name="XgMaterialProfileActions">Кнопки дій у профілі</string>
+    <string name="XgMd3PlayerCanvas">Обкладинка на тлі</string>
+    <string name="XgMd3PlayerCanvasMesh">Сітка</string>
+    <string name="XgMd3PlayerCanvasOff">Вимк.</string>
+    <string name="XgMd3PlayerCanvasSoft">М\'який</string>
     <string name="XgMd3PlayerClassic">Класичний плеєр</string>
     <string name="XgMd3PlayerFindLyrics">Шукати онлайн</string>
     <string name="XgMd3PlayerFromChat">Відтворення з чату</string>
@@ -1434,6 +1438,8 @@
     <string name="XgMd3PlayerOpen">Відкрити плеєр</string>
     <string name="XgMd3PlayerQueue">Черга</string>
     <string name="XgMd3PlayerRetry">Спробувати ще раз</string>
+    <string name="XgMd3PlayerRhythm">Ритм музики</string>
+    <string name="XgMd3PlayerRhythmInfo">Фон плеєра та сяйво обкладинки пульсують у такт доріжці</string>
     <string name="XgMd3PlayerSeek">Позиція відтворення</string>
     <string name="XgMd3PlayerSourcePlain">Текст · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">Текст із файлу</string>
@@ -1446,6 +1452,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d трека</string>
     <string name="XgMd3PlayerUpNext">Далі</string>
     <string name="XgMediaAndCalls">Медіа та дзвінки</string>
+    <string name="XgMediaBackground">Фонове відтворення</string>
     <string name="XgMediaSaving">Збереження й поширення</string>
     <string name="XgMediaSpoilerLabel">Спойлер</string>
     <string name="XgMediaSpoilerMode">Стиль спойлера медіа</string>
@@ -1690,6 +1697,12 @@
     <string name="XgPasscodeStateHidden">Приховано</string>
     <string name="XgPasscodeStateNone">Не налаштовано</string>
     <string name="XgPasscodeStateSet">Код встановлено</string>
+    <string name="XgPauseOnMinimizeRound">Ставити відеоповідомлення на паузу</string>
+    <string name="XgPauseOnMinimizeRoundInfo">Зупиняти кружечки під час виходу із застосунку</string>
+    <string name="XgPauseOnMinimizeVideo">Ставити відео на паузу</string>
+    <string name="XgPauseOnMinimizeVideoInfo">Зупиняти відео з чатів під час виходу із застосунку. Вимкніть, щоб відео продовжувало грати у фоні.</string>
+    <string name="XgPauseOnMinimizeVoice">Ставити голосові на паузу</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">Зупиняти голосові повідомлення під час виходу із застосунку</string>
     <string name="XgPerAccountPasscode">Код-пароль для кожного акаунта</string>
     <string name="XgPerformanceClass">Клас продуктивності</string>
     <string name="XgPerformanceClassAverage">Середній</string>
@@ -2389,8 +2402,6 @@
     <string name="XgSummarize">Зробити самарі</string>
     <string name="XgSuppressScreenshotNotification">Приховувати сповіщення про скриншоти</string>
     <string name="XgSuppressScreenshotNotificationInfo">Не сповіщати співрозмовника, коли ви робите скриншот секретного чату.</string>
-    <string name="XgSwipeForSavedMessages">Потягніть униз для збереженого</string>
-    <string name="XgSwipeForSearch">Потягніть униз для пошуку</string>
     <string name="XgSwipeActions">Дії свайпу</string>
     <string name="XgSwipeActionsBehavior">Поведінка</string>
     <string name="XgSwipeActionsBehaviorInfo">Цикл повторює дії спочатку після останньої. Реверс змінює напрям вибору.</string>
@@ -2401,6 +2412,8 @@
     <string name="XgSwipeActionsMaster">Увімкнути дії свайпу</string>
     <string name="XgSwipeActionsOrderInfo">Торкніться, щоб увімкнути або вимкнути. Утримуйте та перетягуйте, щоб змінити порядок.</string>
     <string name="XgSwipeActionsReversed">Змінити напрям вибору</string>
+    <string name="XgSwipeForSavedMessages">Потягніть униз для збереженого</string>
+    <string name="XgSwipeForSearch">Потягніть униз для пошуку</string>
     <string name="XgSwipePreviewMessage">Смахніть мене вліво</string>
     <string name="XgSwipePreviewReply">Оригінальне повідомлення</string>
     <string name="XgSwipeRepeat">Повторити</string>

@@ -1416,6 +1416,10 @@
     <string name="XgMaterial3Sliders">Ползунки</string>
     <string name="XgMaterial3Switches">Переключатели</string>
     <string name="XgMaterialProfileActions">Кнопки действий в профиле</string>
+    <string name="XgMd3PlayerCanvas">Обложка на фоне</string>
+    <string name="XgMd3PlayerCanvasMesh">Сетка</string>
+    <string name="XgMd3PlayerCanvasOff">Выкл.</string>
+    <string name="XgMd3PlayerCanvasSoft">Мягкий</string>
     <string name="XgMd3PlayerClassic">Классический плеер</string>
     <string name="XgMd3PlayerFindLyrics">Искать онлайн</string>
     <string name="XgMd3PlayerFromChat">Воспроизведение из чата</string>
@@ -1434,6 +1438,8 @@
     <string name="XgMd3PlayerOpen">Открыть плеер</string>
     <string name="XgMd3PlayerQueue">Очередь</string>
     <string name="XgMd3PlayerRetry">Повторить</string>
+    <string name="XgMd3PlayerRhythm">Ритм музыки</string>
+    <string name="XgMd3PlayerRhythmInfo">Фон плеера и свечение обложки пульсируют в такт треку</string>
     <string name="XgMd3PlayerSeek">Позиция воспроизведения</string>
     <string name="XgMd3PlayerSourcePlain">Текст · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">Текст из файла</string>
@@ -1446,6 +1452,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d трека</string>
     <string name="XgMd3PlayerUpNext">Далее</string>
     <string name="XgMediaAndCalls">Медиа и звонки</string>
+    <string name="XgMediaBackground">Фоновое воспроизведение</string>
     <string name="XgMediaSaving">Сохранение и отправка</string>
     <string name="XgMediaSpoilerLabel">Спойлер</string>
     <string name="XgMediaSpoilerMode">Стиль медиа-спойлеров</string>
@@ -1690,6 +1697,12 @@
     <string name="XgPasscodeStateHidden">Скрыт</string>
     <string name="XgPasscodeStateNone">Не настроен</string>
     <string name="XgPasscodeStateSet">Код-пароль установлен</string>
+    <string name="XgPauseOnMinimizeRound">Ставить видео-сообщения на паузу</string>
+    <string name="XgPauseOnMinimizeRoundInfo">Останавливать кружочки при выходе из приложения</string>
+    <string name="XgPauseOnMinimizeVideo">Ставить видео на паузу</string>
+    <string name="XgPauseOnMinimizeVideoInfo">Останавливать видео из чатов при выходе из приложения. Выключите, чтобы видео продолжало играть в фоне.</string>
+    <string name="XgPauseOnMinimizeVoice">Ставить голосовые на паузу</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">Останавливать голосовые сообщения при выходе из приложения</string>
     <string name="XgPerAccountPasscode">Код-пароль для каждого аккаунта</string>
     <string name="XgPerformanceClass">Класс производительности</string>
     <string name="XgPerformanceClassAverage">Средний</string>
@@ -2389,8 +2402,6 @@
     <string name="XgSummarize">Пересказ</string>
     <string name="XgSuppressScreenshotNotification">Скрывать уведомления о скриншотах</string>
     <string name="XgSuppressScreenshotNotificationInfo">Не уведомлять собеседника, когда вы делаете скриншот секретного чата.</string>
-    <string name="XgSwipeForSavedMessages">Потяните вниз, чтобы открыть «Избранное»</string>
-    <string name="XgSwipeForSearch">Потяните вниз, чтобы открыть поиск</string>
     <string name="XgSwipeActions">Действия при свайпе</string>
     <string name="XgSwipeActionsBehavior">Поведение</string>
     <string name="XgSwipeActionsBehaviorInfo">Цикл повторяет действия с начала после последнего. Реверс меняет направление выбора.</string>
@@ -2401,6 +2412,8 @@
     <string name="XgSwipeActionsMaster">Включить действия при свайпе</string>
     <string name="XgSwipeActionsOrderInfo">Нажмите, чтобы включить или отключить. Удерживайте и перетаскивайте для изменения порядка.</string>
     <string name="XgSwipeActionsReversed">Обратить направление выбора</string>
+    <string name="XgSwipeForSavedMessages">Потяните вниз, чтобы открыть «Избранное»</string>
+    <string name="XgSwipeForSearch">Потяните вниз, чтобы открыть поиск</string>
     <string name="XgSwipePreviewMessage">Смахните меня влево</string>
     <string name="XgSwipePreviewReply">Исходное сообщение</string>
     <string name="XgSwipeRepeat">Повторить</string>

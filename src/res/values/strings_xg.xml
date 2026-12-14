@@ -1418,6 +1418,10 @@
     <string name="XgMaterial3Sliders">Sliders</string>
     <string name="XgMaterial3Switches">Switches</string>
     <string name="XgMaterialProfileActions">Profile action buttons</string>
+    <string name="XgMd3PlayerCanvas">Album canvas</string>
+    <string name="XgMd3PlayerCanvasMesh">Mesh</string>
+    <string name="XgMd3PlayerCanvasOff">Off</string>
+    <string name="XgMd3PlayerCanvasSoft">Soft</string>
     <string name="XgMd3PlayerClassic">Classic player</string>
     <string name="XgMd3PlayerFindLyrics">Search online</string>
     <string name="XgMd3PlayerFromChat">Playing from chat</string>
@@ -1436,6 +1440,8 @@
     <string name="XgMd3PlayerOpen">Open player</string>
     <string name="XgMd3PlayerQueue">Queue</string>
     <string name="XgMd3PlayerRetry">Retry</string>
+    <string name="XgMd3PlayerRhythm">Music rhythm</string>
+    <string name="XgMd3PlayerRhythmInfo">Pulse the player background and artwork glow with the playing track</string>
     <string name="XgMd3PlayerSeek">Playback position</string>
     <string name="XgMd3PlayerSourcePlain">Lyrics · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">Lyrics from the file</string>
@@ -1448,6 +1454,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d tracks</string>
     <string name="XgMd3PlayerUpNext">Up next</string>
     <string name="XgMediaAndCalls">Media and calls</string>
+    <string name="XgMediaBackground">Background playback</string>
     <string name="XgMediaSaving">Saving and sharing</string>
     <string name="XgMediaSpoilerLabel">Spoiler</string>
     <string name="XgMediaSpoilerMode">Media spoiler style</string>
@@ -1692,6 +1699,12 @@
     <string name="XgPasscodeStateHidden">Hidden</string>
     <string name="XgPasscodeStateNone">Not configured</string>
     <string name="XgPasscodeStateSet">Passcode set</string>
+    <string name="XgPauseOnMinimizeRound">Pause video messages</string>
+    <string name="XgPauseOnMinimizeRoundInfo">Stop round video messages when you leave the app</string>
+    <string name="XgPauseOnMinimizeVideo">Pause videos</string>
+    <string name="XgPauseOnMinimizeVideoInfo">Stop videos opened from chats when you leave the app. Turn off to keep video playing in the background.</string>
+    <string name="XgPauseOnMinimizeVoice">Pause voice messages</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">Stop voice messages when you leave the app</string>
     <string name="XgPerAccountPasscode">Per-account passcode</string>
     <string name="XgPerformanceClass">Performance class</string>
     <string name="XgPerformanceClassAverage">Average</string>
@@ -2389,11 +2402,11 @@
     <string name="XgSwipeActionsMaster">Enable swipe actions</string>
     <string name="XgSwipeActionsOrderInfo">Tap to enable or disable. Long-press and drag to reorder.</string>
     <string name="XgSwipeActionsReversed">Reverse scrub direction</string>
+    <string name="XgSwipeForSavedMessages">Swipe down for Saved Messages</string>
+    <string name="XgSwipeForSearch">Swipe down for search</string>
     <string name="XgSwipePreviewMessage">Swipe me left</string>
     <string name="XgSwipePreviewReply">Original message</string>
     <string name="XgSwipeRepeat">Repeat</string>
-    <string name="XgSwipeForSavedMessages">Swipe down for Saved Messages</string>
-    <string name="XgSwipeForSearch">Swipe down for search</string>
     <string name="XgSystemFolderAdministrator">Administrator</string>
     <string name="XgSystemFolderBots">Bots</string>
     <string name="XgSystemFolderChannels">Channels</string>

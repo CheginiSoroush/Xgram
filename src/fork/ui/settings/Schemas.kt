@@ -524,6 +524,11 @@ object Schemas {
                 visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE },
             )
         }
+        section(R.string.XgMediaBackground) {
+            toggle(XgConfig.PAUSE_ON_MINIMIZE_VIDEO, R.string.XgPauseOnMinimizeVideo, R.string.XgPauseOnMinimizeVideoInfo)
+            toggle(XgConfig.PAUSE_ON_MINIMIZE_VOICE, R.string.XgPauseOnMinimizeVoice, R.string.XgPauseOnMinimizeVoiceInfo)
+            toggle(XgConfig.PAUSE_ON_MINIMIZE_ROUND, R.string.XgPauseOnMinimizeRound, R.string.XgPauseOnMinimizeRoundInfo)
+        }
         section(R.string.XgMediaVoice) {
             toggle(XgConfig.QUIET_VOICE_WHEN_LOCKED, R.string.XgQuietVoiceWhenLocked, R.string.XgQuietVoiceWhenLockedInfo)
             toggle(XgConfig.DISABLE_PROFILE_MUSIC_AUTOPLAY, R.string.XgDisableProfileMusicAutoplay, R.string.XgDisableProfileMusicAutoplayInfo)

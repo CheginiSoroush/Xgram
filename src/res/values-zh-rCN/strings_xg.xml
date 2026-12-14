@@ -1413,6 +1413,10 @@
     <string name="XgMaterial3Sliders">滑块</string>
     <string name="XgMaterial3Switches">开关</string>
     <string name="XgMaterialProfileActions">个人资料操作按钮</string>
+    <string name="XgMd3PlayerCanvas">专辑画布</string>
+    <string name="XgMd3PlayerCanvasMesh">网格</string>
+    <string name="XgMd3PlayerCanvasOff">关闭</string>
+    <string name="XgMd3PlayerCanvasSoft">柔和</string>
     <string name="XgMd3PlayerClassic">经典播放器</string>
     <string name="XgMd3PlayerFindLyrics">在线搜索</string>
     <string name="XgMd3PlayerFromChat">正在播放聊天中的内容</string>
@@ -1431,6 +1435,8 @@
     <string name="XgMd3PlayerOpen">打开播放器</string>
     <string name="XgMd3PlayerQueue">播放队列</string>
     <string name="XgMd3PlayerRetry">重试</string>
+    <string name="XgMd3PlayerRhythm">音乐律动</string>
+    <string name="XgMd3PlayerRhythmInfo">播放器背景和封面光晕随播放的曲目脉动</string>
     <string name="XgMd3PlayerSeek">播放位置</string>
     <string name="XgMd3PlayerSourcePlain">歌词 · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">来自文件的歌词</string>
@@ -1443,6 +1449,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d 首曲目</string>
     <string name="XgMd3PlayerUpNext">接下来播放</string>
     <string name="XgMediaAndCalls">媒体与通话</string>
+    <string name="XgMediaBackground">后台播放</string>
     <string name="XgMediaSaving">保存与分享</string>
     <string name="XgMediaSpoilerLabel">剧透</string>
     <string name="XgMediaSpoilerMode">媒体剧透样式</string>
@@ -1687,6 +1694,12 @@
     <string name="XgPasscodeStateHidden">已隐藏</string>
     <string name="XgPasscodeStateNone">未设置</string>
     <string name="XgPasscodeStateSet">已设置密码</string>
+    <string name="XgPauseOnMinimizeRound">暂停视频消息</string>
+    <string name="XgPauseOnMinimizeRoundInfo">离开应用时停止圆形视频消息</string>
+    <string name="XgPauseOnMinimizeVideo">暂停视频</string>
+    <string name="XgPauseOnMinimizeVideoInfo">离开应用时停止从聊天打开的视频。关闭后视频可在后台继续播放。</string>
+    <string name="XgPauseOnMinimizeVoice">暂停语音消息</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">离开应用时停止语音消息</string>
     <string name="XgPerAccountPasscode">每个账号独立密码</string>
     <string name="XgPerformanceClass">性能等级</string>
     <string name="XgPerformanceClassAverage">中</string>
@@ -2373,8 +2386,6 @@
     <string name="XgSummarize">总结</string>
     <string name="XgSuppressScreenshotNotification">隐藏截图通知</string>
     <string name="XgSuppressScreenshotNotificationInfo">在密聊中截图时不通知对方。</string>
-    <string name="XgSwipeForSavedMessages">下拉打开已保存消息</string>
-    <string name="XgSwipeForSearch">下拉打开搜索</string>
     <string name="XgSwipeActions">滑动操作</string>
     <string name="XgSwipeActionsBehavior">行为</string>
     <string name="XgSwipeActionsBehaviorInfo">循环会在最后一个操作后从头开始。反向会改变选择方向。</string>
@@ -2385,6 +2396,8 @@
     <string name="XgSwipeActionsMaster">启用滑动操作</string>
     <string name="XgSwipeActionsOrderInfo">点按以启用或停用。长按并拖动可重新排序。</string>
     <string name="XgSwipeActionsReversed">反转选择方向</string>
+    <string name="XgSwipeForSavedMessages">下拉打开已保存消息</string>
+    <string name="XgSwipeForSearch">下拉打开搜索</string>
     <string name="XgSwipePreviewMessage">向左滑动我</string>
     <string name="XgSwipePreviewReply">原始消息</string>
     <string name="XgSwipeRepeat">重复</string>

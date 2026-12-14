@@ -1422,6 +1422,10 @@
     <string name="XgMaterial3Sliders">أشرطة التمرير</string>
     <string name="XgMaterial3Switches">المفاتيح</string>
     <string name="XgMaterialProfileActions">أزرار إجراءات الملف الشخصي</string>
+    <string name="XgMd3PlayerCanvas">خلفية الألبوم</string>
+    <string name="XgMd3PlayerCanvasMesh">شبكي</string>
+    <string name="XgMd3PlayerCanvasOff">إيقاف</string>
+    <string name="XgMd3PlayerCanvasSoft">ناعم</string>
     <string name="XgMd3PlayerClassic">المشغل الكلاسيكي</string>
     <string name="XgMd3PlayerFindLyrics">بحث عبر الإنترنت</string>
     <string name="XgMd3PlayerFromChat">التشغيل من المحادثة</string>
@@ -1440,6 +1444,8 @@
     <string name="XgMd3PlayerOpen">فتح المشغل</string>
     <string name="XgMd3PlayerQueue">قائمة الانتظار</string>
     <string name="XgMd3PlayerRetry">إعادة المحاولة</string>
+    <string name="XgMd3PlayerRhythm">إيقاع الموسيقى</string>
+    <string name="XgMd3PlayerRhythmInfo">نبض خلفية المشغل وتوهج الغلاف مع الأغنية المشغلة</string>
     <string name="XgMd3PlayerSeek">موضع التشغيل</string>
     <string name="XgMd3PlayerSourcePlain">الكلمات · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">الكلمات من الملف</string>
@@ -1454,6 +1460,7 @@
     <string name="XgMd3PlayerTracks_zero">لا مقاطع</string>
     <string name="XgMd3PlayerUpNext">التالي</string>
     <string name="XgMediaAndCalls">الوسائط والمكالمات</string>
+    <string name="XgMediaBackground">التشغيل في الخلفية</string>
     <string name="XgMediaSaving">الحفظ والمشاركة</string>
     <string name="XgMediaSpoilerLabel">مخفي</string>
     <string name="XgMediaSpoilerMode">نمط إخفاء الوسائط</string>
@@ -1698,6 +1705,12 @@
     <string name="XgPasscodeStateHidden">مخفي</string>
     <string name="XgPasscodeStateNone">غير مضبوط</string>
     <string name="XgPasscodeStateSet">رمز المرور مضبوط</string>
+    <string name="XgPauseOnMinimizeRound">إيقاف رسائل الفيديو مؤقتاً</string>
+    <string name="XgPauseOnMinimizeRoundInfo">إيقاف رسائل الفيديو الدائرية عند مغادرة التطبيق</string>
+    <string name="XgPauseOnMinimizeVideo">إيقاف الفيديوهات مؤقتاً</string>
+    <string name="XgPauseOnMinimizeVideoInfo">إيقاف الفيديوهات المفتوحة من الدردشات عند مغادرة التطبيق. أوقفه لاستمرار تشغيل الفيديو في الخلفية.</string>
+    <string name="XgPauseOnMinimizeVoice">إيقاف الرسائل الصوتية مؤقتاً</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">إيقاف الرسائل الصوتية عند مغادرة التطبيق</string>
     <string name="XgPerAccountPasscode">رمز مرور لكل حساب</string>
     <string name="XgPerformanceClass">فئة الأداء</string>
     <string name="XgPerformanceClassAverage">متوسطة</string>
@@ -2409,8 +2422,6 @@
     <string name="XgSummarize">تلخيص</string>
     <string name="XgSuppressScreenshotNotification">إخفاء إشعارات لقطات الشاشة</string>
     <string name="XgSuppressScreenshotNotificationInfo">لا تُعلِم الطرف الآخر عند أخذ لقطة شاشة لمحادثة سرية.</string>
-    <string name="XgSwipeForSavedMessages">اسحب للأسفل للرسائل المحفوظة</string>
-    <string name="XgSwipeForSearch">اسحب للأسفل للبحث</string>
     <string name="XgSwipeActions">إجراءات التمرير</string>
     <string name="XgSwipeActionsBehavior">السلوك</string>
     <string name="XgSwipeActionsBehaviorInfo">يبدأ التكرار من جديد بعد الإجراء الأخير. المعكوس يقلب اتجاه الاختيار.</string>
@@ -2421,6 +2432,8 @@
     <string name="XgSwipeActionsMaster">تمكين إجراءات التمرير</string>
     <string name="XgSwipeActionsOrderInfo">اضغط للتمكين أو التعطيل. اضغط مطولاً واسحب لإعادة الترتيب.</string>
     <string name="XgSwipeActionsReversed">عكس اتجاه الاختيار</string>
+    <string name="XgSwipeForSavedMessages">اسحب للأسفل للرسائل المحفوظة</string>
+    <string name="XgSwipeForSearch">اسحب للأسفل للبحث</string>
     <string name="XgSwipePreviewMessage">مرّرني إلى اليسار</string>
     <string name="XgSwipePreviewReply">الرسالة الأصلية</string>
     <string name="XgSwipeRepeat">تكرار</string>

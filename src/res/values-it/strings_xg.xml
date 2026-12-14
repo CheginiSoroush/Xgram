@@ -1428,6 +1428,10 @@ Tocca per personalizzare…</string>
     <string name="XgMaterial3Sliders">Cursori</string>
     <string name="XgMaterial3Switches">Interruttori</string>
     <string name="XgMaterialProfileActions">Pulsanti azione del profilo</string>
+    <string name="XgMd3PlayerCanvas">Tela dell\'album</string>
+    <string name="XgMd3PlayerCanvasMesh">Reticolo</string>
+    <string name="XgMd3PlayerCanvasOff">Disattivato</string>
+    <string name="XgMd3PlayerCanvasSoft">Morbido</string>
     <string name="XgMd3PlayerClassic">Lettore classico</string>
     <string name="XgMd3PlayerFindLyrics">Cerca online</string>
     <string name="XgMd3PlayerFromChat">In riproduzione dalla chat</string>
@@ -1446,6 +1450,8 @@ Tocca per personalizzare…</string>
     <string name="XgMd3PlayerOpen">Apri lettore</string>
     <string name="XgMd3PlayerQueue">Coda</string>
     <string name="XgMd3PlayerRetry">Riprova</string>
+    <string name="XgMd3PlayerRhythm">Ritmo musicale</string>
+    <string name="XgMd3PlayerRhythmInfo">Lo sfondo del player e il bagliore della copertina pulsano con il brano</string>
     <string name="XgMd3PlayerSeek">Posizione di riproduzione</string>
     <string name="XgMd3PlayerSourcePlain">Testo · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">Testo dal file</string>
@@ -1458,6 +1464,7 @@ Tocca per personalizzare…</string>
     <string name="XgMd3PlayerTracks_other">%1$d tracce</string>
     <string name="XgMd3PlayerUpNext">Prossimo</string>
     <string name="XgMediaAndCalls">Media e chiamate</string>
+    <string name="XgMediaBackground">Riproduzione in background</string>
     <string name="XgMediaSaving">Salvataggio e condivisione</string>
     <string name="XgMediaSpoilerLabel">Contenuto nascosto</string>
     <string name="XgMediaSpoilerMode">Stile spoiler dei media</string>
@@ -1703,6 +1710,12 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPasscodeStateHidden">Nascosto</string>
     <string name="XgPasscodeStateNone">Non configurato</string>
     <string name="XgPasscodeStateSet">Codice impostato</string>
+    <string name="XgPauseOnMinimizeRound">Pausa i videomessaggi</string>
+    <string name="XgPauseOnMinimizeRoundInfo">Ferma i videomessaggi rotondi quando esci dall\'app</string>
+    <string name="XgPauseOnMinimizeVideo">Pausa i video</string>
+    <string name="XgPauseOnMinimizeVideoInfo">Ferma i video aperti dalle chat quando esci dall\'app. Disattiva per continuare a riprodurre video in background.</string>
+    <string name="XgPauseOnMinimizeVoice">Pausa i messaggi vocali</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">Ferma i messaggi vocali quando esci dall\'app</string>
     <string name="XgPerAccountPasscode">Codice di blocco per account</string>
     <string name="XgPerformanceClass">Classe di prestazioni</string>
     <string name="XgPerformanceClassAverage">Media</string>
@@ -2398,8 +2411,6 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgSummarize">Riassumi</string>
     <string name="XgSuppressScreenshotNotification">Nascondi le notifiche degli screenshot</string>
     <string name="XgSuppressScreenshotNotificationInfo">Non avvisa l\'altra persona quando fai uno screenshot di una chat segreta.</string>
-    <string name="XgSwipeForSavedMessages">Scorri in basso per i Messaggi salvati</string>
-    <string name="XgSwipeForSearch">Scorri in basso per cercare</string>
     <string name="XgSwipeActions">Azioni swipe</string>
     <string name="XgSwipeActionsBehavior">Comportamento</string>
     <string name="XgSwipeActionsBehaviorInfo">Il ciclo riparte dall\'inizio dopo l\'ultima azione. Invertito capovolge la direzione di selezione.</string>
@@ -2410,6 +2421,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgSwipeActionsMaster">Attiva azioni swipe</string>
     <string name="XgSwipeActionsOrderInfo">Tocca per attivare o disattivare. Tieni premuto e trascina per riordinare.</string>
     <string name="XgSwipeActionsReversed">Inverti direzione di selezione</string>
+    <string name="XgSwipeForSavedMessages">Scorri in basso per i Messaggi salvati</string>
+    <string name="XgSwipeForSearch">Scorri in basso per cercare</string>
     <string name="XgSwipePreviewMessage">Scorrimi a sinistra</string>
     <string name="XgSwipePreviewReply">Messaggio originale</string>
     <string name="XgSwipeRepeat">Ripeti</string>

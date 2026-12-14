@@ -1413,6 +1413,10 @@
     <string name="XgMaterial3Sliders">スライダー</string>
     <string name="XgMaterial3Switches">スイッチ</string>
     <string name="XgMaterialProfileActions">プロフィールの操作ボタン</string>
+    <string name="XgMd3PlayerCanvas">アルバムキャンバス</string>
+    <string name="XgMd3PlayerCanvasMesh">メッシュ</string>
+    <string name="XgMd3PlayerCanvasOff">オフ</string>
+    <string name="XgMd3PlayerCanvasSoft">ソフト</string>
     <string name="XgMd3PlayerClassic">クラシックプレーヤー</string>
     <string name="XgMd3PlayerFindLyrics">オンラインで検索</string>
     <string name="XgMd3PlayerFromChat">チャットから再生中</string>
@@ -1431,6 +1435,8 @@
     <string name="XgMd3PlayerOpen">プレーヤーを開く</string>
     <string name="XgMd3PlayerQueue">キュー</string>
     <string name="XgMd3PlayerRetry">再試行</string>
+    <string name="XgMd3PlayerRhythm">音楽リズム</string>
+    <string name="XgMd3PlayerRhythmInfo">再生中の曲に合わせてプレーヤーの背景とアートワークの光が脈動します</string>
     <string name="XgMd3PlayerSeek">再生位置</string>
     <string name="XgMd3PlayerSourcePlain">歌詞 · %1$s</string>
     <string name="XgMd3PlayerSourcePlainFile">ファイルの歌詞</string>
@@ -1443,6 +1449,7 @@
     <string name="XgMd3PlayerTracks_other">%1$d 曲</string>
     <string name="XgMd3PlayerUpNext">次に再生</string>
     <string name="XgMediaAndCalls">メディアと通話</string>
+    <string name="XgMediaBackground">バックグラウンド再生</string>
     <string name="XgMediaSaving">保存と共有</string>
     <string name="XgMediaSpoilerLabel">スポイラー</string>
     <string name="XgMediaSpoilerMode">メディアスポイラーのスタイル</string>
@@ -1687,6 +1694,12 @@
     <string name="XgPasscodeStateHidden">非表示</string>
     <string name="XgPasscodeStateNone">未設定</string>
     <string name="XgPasscodeStateSet">パスコード設定済み</string>
+    <string name="XgPauseOnMinimizeRound">ビデオメッセージを一時停止</string>
+    <string name="XgPauseOnMinimizeRoundInfo">アプリを離れると円形ビデオメッセージを停止します</string>
+    <string name="XgPauseOnMinimizeVideo">動画を一時停止</string>
+    <string name="XgPauseOnMinimizeVideoInfo">アプリを離れるとチャットで開いた動画を停止します。オフにすると動画はバックグラウンドで再生され続けます。</string>
+    <string name="XgPauseOnMinimizeVoice">ボイスメッセージを一時停止</string>
+    <string name="XgPauseOnMinimizeVoiceInfo">アプリを離れるとボイスメッセージを停止します</string>
     <string name="XgPerAccountPasscode">アカウントごとのパスコード</string>
     <string name="XgPerformanceClass">パフォーマンスクラス</string>
     <string name="XgPerformanceClassAverage">中</string>
@@ -2373,8 +2386,6 @@
     <string name="XgSummarize">要約</string>
     <string name="XgSuppressScreenshotNotification">スクリーンショット通知を隠す</string>
     <string name="XgSuppressScreenshotNotificationInfo">シークレットチャットでスクリーンショットを撮っても相手に通知されないようにします。</string>
-    <string name="XgSwipeForSavedMessages">下にスワイプして保存済みメッセージを開く</string>
-    <string name="XgSwipeForSearch">下にスワイプして検索</string>
     <string name="XgSwipeActions">スワイプアクション</string>
     <string name="XgSwipeActionsBehavior">動作</string>
     <string name="XgSwipeActionsBehaviorInfo">ループは最後のアクションの後、最初から繰り返します。反転すると選択方向が変わります。</string>
@@ -2385,6 +2396,8 @@
     <string name="XgSwipeActionsMaster">スワイプアクションを有効化</string>
     <string name="XgSwipeActionsOrderInfo">タップで有効/無効を切り替え。長押ししてドラッグで並べ替え。</string>
     <string name="XgSwipeActionsReversed">選択方向を反転</string>
+    <string name="XgSwipeForSavedMessages">下にスワイプして保存済みメッセージを開く</string>
+    <string name="XgSwipeForSearch">下にスワイプして検索</string>
     <string name="XgSwipePreviewMessage">左にスワイプしてください</string>
     <string name="XgSwipePreviewReply">元のメッセージ</string>
     <string name="XgSwipeRepeat">繰り返す</string>

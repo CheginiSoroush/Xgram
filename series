@@ -763,3 +763,5 @@ feature/poll-results-before-voting.patch
 feature/unmute-videos-with-volume.patch
 feature/swipe-actions.patch
 feature/account-takeout-manifest.patch
+media/player-rhythm-hook.patch
+media/pause-on-minimize.patch
