@@ -115,7 +115,7 @@ class SwipeActionsSettingsActivity : SettingsPageActivity() {
         val PAGE = SearchRegistry.Page(
             slug = "swipe-actions",
             titleRes = R.string.XgSwipeActions,
-            iconRes = R.drawable.xgram_chats_replies,
+            iconRes = R.drawable.xgram_arrow_left_right,
             factory = ::SwipeActionsSettingsActivity,
             entries = listOf(
                 SearchRegistry.Entry("swipe-actions-master", R.string.XgSwipeActionsMaster, TOGGLE_MASTER),

@@ -23,28 +23,25 @@ object XgSwipeGlyphBounds {
     @Synchronized
     fun measure(drawable: Drawable?): RectF? {
         if (drawable == null) return null
-        var bitmap = sample
-        var canvas = sampleCanvas
-        var px = pixels
-        if (bitmap == null || bitmap.isRecycled) {
-            bitmap = Bitmap.createBitmap(SAMPLE_SIZE, SAMPLE_SIZE, Bitmap.Config.ARGB_8888)
-            canvas = Canvas(bitmap)
-            px = IntArray(SAMPLE_SIZE * SAMPLE_SIZE)
-            sample = bitmap
-            sampleCanvas = canvas
-            pixels = px
+        if (sample == null || sample!!.isRecycled) {
+            sample = Bitmap.createBitmap(SAMPLE_SIZE, SAMPLE_SIZE, Bitmap.Config.ARGB_8888)
+            sampleCanvas = Canvas(sample)
+            pixels = IntArray(SAMPLE_SIZE * SAMPLE_SIZE)
         }
+        val bmp = sample!!
+        val cnv = sampleCanvas!!
+        val arr = pixels!!
         val intrinsicWidth = drawable.intrinsicWidth
         val intrinsicHeight = drawable.intrinsicHeight
         val aspect = if (intrinsicWidth > 0 && intrinsicHeight > 0) intrinsicHeight / intrinsicWidth.toFloat() else 1f
         val width = if (aspect <= 1f) SAMPLE_SIZE else Math.max(1, Math.round(SAMPLE_SIZE / aspect))
         val height = if (aspect <= 1f) Math.max(1, Math.round(SAMPLE_SIZE * aspect)) else SAMPLE_SIZE
-        bitmap.eraseColor(Color.TRANSPARENT)
+        bmp.eraseColor(Color.TRANSPARENT)
         val oldBounds: Rect = drawable.copyBounds()
         drawable.setBounds(0, 0, width, height)
-        canvas!!.draw(drawable)
+        drawable.draw(cnv)
         drawable.bounds = oldBounds
-        bitmap.getPixels(px, 0, width, 0, 0, width, height)
+        bmp.getPixels(arr, 0, width, 0, 0, width, height)
         var left = width
         var top = height
         var right = -1
@@ -52,7 +49,7 @@ object XgSwipeGlyphBounds {
         for (y in 0 until height) {
             val row = y * width
             for (x in 0 until width) {
-                if (px[row + x] ushr 24 > ALPHA_THRESHOLD) {
+                if (arr[row + x] ushr 24 > ALPHA_THRESHOLD) {
                     if (x < left) left = x
                     if (x > right) right = x
                     if (y < top) top = y

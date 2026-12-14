@@ -49,12 +49,12 @@ class XgSwipeActionsHelper(
     private val outlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
-        strokeWidth = AndroidUtilities.dp(2f)
+        strokeWidth = AndroidUtilities.dpf2(2f)
     }
     private val outlineDarkenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
-        strokeWidth = AndroidUtilities.dp(2f)
+        strokeWidth = AndroidUtilities.dpf2(2f)
     }
     private val path = Path()
     private val rect = RectF()
@@ -557,8 +557,8 @@ class XgSwipeActionsHelper(
     private fun applyServiceShaderMatrix() {
         val width = parent.measuredWidth
         val top = parent.y + rect.top
-        resourcesProvider?.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0, top)
-            ?: Theme.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0, top)
+        resourcesProvider?.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0f, top)
+            ?: Theme.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0f, top)
     }
 
     private fun getIconFilter(): ColorFilter {

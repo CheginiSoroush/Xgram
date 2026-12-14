@@ -201,7 +201,7 @@ object Schemas {
             toggle(XgConfig.CHAT_TWO_FINGER_SELECT, R.string.XgChatTwoFingerSelect, R.string.XgChatTwoFingerSelectInfo)
             toggle(XgConfig.SELECTION_BOTTOM_NO_QUOTE, R.string.XgSelectionBottomNoQuote, R.string.XgSelectionBottomNoQuoteInfo)
             toggle(XgConfig.SHORTER_SWIPE_GESTURES, R.string.XgShorterSwipeGestures, R.string.XgShorterSwipeGesturesInfo)
-            link(R.string.XgSwipeActions, R.drawable.xgram_chats_replies, slug = "swipe-actions-open") { SwipeActionsSettingsActivity() }
+            link(R.string.XgSwipeActions, R.drawable.xgram_arrow_left_right, slug = "swipe-actions-open") { SwipeActionsSettingsActivity() }
             toggle(XgConfig.KEEP_CHATS_IN_STACK, R.string.XgKeepChatsInStack, R.string.XgKeepChatsInStackInfo)
             toggle(XgConfig.DISABLE_INTRO_STICKER, R.string.XgDisableIntroSticker, R.string.XgDisableIntroStickerInfo)
             toggle(XgConfig.HIDE_TRANSLATE_BAR, R.string.XgHideTranslateBar, R.string.XgHideTranslateBarInfo)

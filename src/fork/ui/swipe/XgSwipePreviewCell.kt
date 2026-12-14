@@ -25,8 +25,8 @@ import org.telegram.ui.Cells.ChatMessageCell
 import org.telegram.ui.Components.BackgroundGradientDrawable
 import org.telegram.ui.Components.CubicBezierInterpolator
 import org.telegram.ui.Components.LayoutHelper
-import org.telegram.ui.Components.MotionBackgroundDrawable
 import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble
+import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable
 
 // xgram: live preview cell for the swipe actions settings page (ported from exteraGram's
 // SwipeActionsCell) — a fake message that slides left in a loop through the enabled actions
@@ -206,14 +206,15 @@ class XgSwipePreviewCell(context: Context) : FrameLayout(context) {
     private fun drawWallpaper(canvas: Canvas, drawable: Drawable) {
         if (drawable is ColorDrawable || drawable is GradientDrawable || drawable is MotionBackgroundDrawable) {
             drawable.setBounds(0, 0, measuredWidth, measuredHeight)
-            if (drawable is BackgroundGradientDrawable gradient) {
+            if (drawable is BackgroundGradientDrawable) {
+                val gradient = drawable as BackgroundGradientDrawable
                 backgroundGradientDisposable = gradient.drawExactBoundsSize(canvas, this)
             } else {
                 drawable.draw(canvas)
             }
-        } else if (drawable is BitmapDrawable bitmap && bitmap.bitmap != null) {
+        } else if (drawable is BitmapDrawable && drawable.bitmap != null) {
             canvas.save()
-            if (bitmap.tileModeX == Shader.TileMode.REPEAT) {
+            if (drawable.tileModeX == Shader.TileMode.REPEAT) {
                 val scale = 2.0f / AndroidUtilities.density
                 canvas.scale(scale, scale)
                 drawable.setBounds(0, 0, Math.ceil(measuredWidth / scale.toDouble()).toInt(), Math.ceil(measuredHeight / scale.toDouble()).toInt())
