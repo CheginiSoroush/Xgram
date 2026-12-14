@@ -4,14 +4,14 @@ Date: Mon, 14 Dec 2026 10:24:07 +0000
 Subject: message swipe actions (port exteraGram, scrub to pick)
 
 ---
- .../java/org/telegram/ui/ChatActivity.java    | 194 ++++++++++++++++++
- 1 file changed, 194 insertions(+)
+ .../java/org/telegram/ui/ChatActivity.java    | 193 ++++++++++++++++++
+ 1 file changed, 193 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1190,6 +1190,170 @@ public class ChatActivity extends BaseFragment implements
+@@ -1190,6 +1190,169 @@ public class ChatActivity extends BaseFragment implements
      private VelocityTracker topicsPanelVelocityTracker;
      private boolean startedTrackingSlidingView;
  
@@ -39,18 +39,17 @@ index 0000000..0000000 100644
 +                && !isSecretChat() && !isInScheduleMode() && !actionBar.isActionModeShowed()
 +                && (currentChat == null || ChatObject.isChannelAndNotMegaGroup(currentChat) || ChatObject.canUserDoAction(currentChat, ChatObject.ACTION_SEND_REACTIONS));
 +        for (com.xgram.ui.swipe.XgSwipeAction action : com.xgram.ui.swipe.XgSwipeAction.enabled()) {
-+            final boolean allowed;
-+            switch (action) {
++            final boolean allowed = switch (action) {
 +                case REACTION ->
-+                    allowed = canReact && com.xgram.ui.swipe.XgSwipeAction.quickReactionEmoticon(currentAccount) != null;
-+                case REPLY -> allowed = canReply;
++                    canReact && com.xgram.ui.swipe.XgSwipeAction.quickReactionEmoticon(currentAccount) != null;
++                case REPLY -> canReply;
 +                case COPY ->
-+                    allowed = !message.isExpiredStory() && (message.type == MessageObject.TYPE_TEXT || message.type == MessageObject.TYPE_ARTICLE
++                    !message.isExpiredStory() && (message.type == MessageObject.TYPE_TEXT || message.type == MessageObject.TYPE_ARTICLE
 +                            || message.isAnimatedEmoji() || message.isAnimatedEmojiStickers()
 +                            || getMessageCaption(message, getValidGroupedMessage(message)) != null)
 +                            && !(noforwards || message.type == MessageObject.TYPE_PAID_MEDIA);
 +                case FORWARD ->
-+                    allowed = currentEncryptedChat == null && !message.isSponsored()
++                    currentEncryptedChat == null && !message.isSponsored()
 +                            && !isQuickRepliesOrWelcomeMessagesMode() && chatMode != MODE_SCHEDULED
 +                            && (!message.needDrawBluredPreview() || message.hasExtendedMediaPreview())
 +                            && !message.isLiveLocation() && message.type != MessageObject.TYPE_PHONE_CALL
@@ -61,26 +60,26 @@ index 0000000..0000000 100644
 +                            && !message.isWallpaperAction() && !message.isExpiredStory()
 +                            && message.type != MessageObject.TYPE_STORY_MENTION && message.type != MessageObject.TYPE_GIFT_STARS;
 +                case EDIT ->
-+                    allowed = message.canEditMessage(currentChat) && (chatActivityEnterView == null || !chatActivityEnterView.hasAudioToSend())
++                    message.canEditMessage(currentChat) && (chatActivityEnterView == null || !chatActivityEnterView.hasAudioToSend())
 +                            && message.getDialogId() != mergeDialogId && message.type != MessageObject.TYPE_STORY
 +                            && message.type != MessageObject.TYPE_POLL;
 +                case SAVE ->
-+                    allowed = !noforwards && message.type != MessageObject.TYPE_PAID_MEDIA && !message.hasRevealedExtendedMedia()
++                    !noforwards && message.type != MessageObject.TYPE_PAID_MEDIA && !message.hasRevealedExtendedMedia()
 +                            && !message.needDrawBluredPreview() && !message.isVoiceOnce() && !message.isRoundOnce()
 +                            && (message.isVideo() || message.isPhoto() || message.isDocument() || message.isMusic());
 +                case REPEAT ->
-+                    allowed = currentEncryptedChat == null && !message.isSponsored() && !noforwards
++                    currentEncryptedChat == null && !message.isSponsored() && !noforwards
 +                            && !isQuickRepliesOrWelcomeMessagesMode() && chatMode != MODE_SCHEDULED
 +                            && !message.isExpiredStory() && message.getId() > 0;
 +                case DELETE ->
-+                    allowed = message.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat)
++                    message.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat)
 +                            && !(message.messageOwner != null && message.messageOwner.action instanceof TLRPC.TL_messageActionTopicCreate);
 +                case TRANSLATE ->
-+                    allowed = !message.isEphemeral() && message.contentType == 0
++                    !message.isEphemeral() && message.contentType == 0
 +                            && !TextUtils.isEmpty(message.getMessageTextToTranslate(getValidGroupedMessage(message), null))
 +                            && !message.isAnimatedEmoji() && !message.isDice()
 +                            && getMessagesController().getTranslateController().isContextTranslateEnabled();
-+            }
++            };
 +            if (allowed) {
 +                result.add(action);
 +            }
@@ -182,7 +181,7 @@ index 0000000..0000000 100644
      private boolean canShowPagedownButton;
      private TextSelectionHint textSelectionHint;
      private boolean textSelectionHintWasShowed;
-@@ -3496,6 +3660,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -3496,6 +3659,9 @@ public class ChatActivity extends BaseFragment implements
  
      @Override
      public void onFragmentDestroy() {
@@ -192,7 +191,7 @@ index 0000000..0000000 100644
          AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
          if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
          TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
-@@ -5127,6 +5294,14 @@ public class ChatActivity extends BaseFragment implements
+@@ -5127,6 +5293,14 @@ public class ChatActivity extends BaseFragment implements
                  if (slidingView == null || Thread.currentThread() != Looper.getMainLooper().getThread()) {
                      return;
                  }
@@ -207,7 +206,7 @@ index 0000000..0000000 100644
                  Paint chatActionBackgroundPaint = getThemedPaint(Theme.key_paint_chatActionBackground);
                  Paint chatActionBackgroundDarkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint;
                  if (outlineActionBackgroundPaint.getColor() != chatActionBackgroundPaint.getColor()) {
-@@ -5408,6 +5583,20 @@ public class ChatActivity extends BaseFragment implements
+@@ -5408,6 +5582,20 @@ public class ChatActivity extends BaseFragment implements
                              slidingView = null;
                              return;
                          }
@@ -228,7 +227,7 @@ index 0000000..0000000 100644
                          startedTrackingPointerId = e.getPointerId(0);
                          maybeStartTrackingSlidingView = true;
                          xg_swipeDisabledForCurrentTouch = false;
-@@ -5441,6 +5630,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -5441,6 +5629,9 @@ public class ChatActivity extends BaseFragment implements
                              wasTrackingVibrate = false;
                          }
                          slidingViewSetOffset(dx);
@@ -238,7 +237,7 @@ index 0000000..0000000 100644
                          MessageObject messageObject = getSlidingMessageObject();
                          if (messageObject != null && (messageObject.isRoundVideo() || messageObject.isVideo())) {
                              updateTextureViewPosition(false, false);
-@@ -5453,6 +5645,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5453,6 +5644,7 @@ public class ChatActivity extends BaseFragment implements
                  } else if (slidingView != null && (e == null || e.getPointerId(0) == startedTrackingPointerId && (e.getAction() == MotionEvent.ACTION_CANCEL || e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_POINTER_UP))) {
                      if (e != null && e.getAction() != MotionEvent.ACTION_CANCEL && !xg_swipeDisabledForCurrentTouch && Math.abs(getSlidingNonAnimationTranslationX(false)) >= com.xgram.helpers.SwipeSensitivity.adjustDpCompletion(AndroidUtilities.dp(50))) {
                          MessageObject message = getSlidingMessageObject();
@@ -246,7 +245,7 @@ index 0000000..0000000 100644
                          final boolean allowReplyOnOpenTopic = canSendMessageToTopic(message);
                          if (
                              bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE && !(bottomOverlayChatWaitsReply && allowReplyOnOpenTopic || message.wasJustSent) ||
-@@ -5485,6 +5678,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5485,6 +5677,7 @@ public class ChatActivity extends BaseFragment implements
                          } else {
                              showFieldPanelForReply(getSlidingMessageObject());
                          }
