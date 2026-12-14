@@ -1,8 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 10:19:15 +0000
+Subject:
+
+---
+ .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index d469421d83..e7ee41e766 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -18866,7 +18866,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -18848,7 +18848,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
          if ((currentNameStatusDrawable != null || currentNameEmojiStatusDrawable != null || topicButton != null && (drawTopic || transitionParams.animateDrawTopic)) && drawNameLayout && nameLayout != null && (currentPosition == null || currentPosition.minX == 0 && currentPosition.minY == 0) && !(currentMessageObject.deleted && !drawingToBitmap && currentMessagesGroup != null && currentMessagesGroup.messages.size() >= 1)) {
              int color;
              float nameX, nameY;
@@ -11,7 +20,7 @@ index d469421d83..e7ee41e766 100644
                  color = getThemedColor(Theme.key_chat_stickerNameText);
                  if (currentMessageObject.isOutOwner()) {
                      nameX = dp(28);
-@@ -19009,7 +19009,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -18991,7 +18991,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                      end = backgroundDrawableLeft + backgroundDrawableRight;
                  }
              }

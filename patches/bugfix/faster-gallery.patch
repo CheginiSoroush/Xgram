@@ -4,12 +4,12 @@ Date: Thu, 27 Aug 2026 00:55:20 +0400
 Subject: faster gallery handling in attach sheet
 
 ---
- .../telegram/messenger/MediaController.java   | 95 ++++++++++++++++++-
- .../messenger/NotificationCenter.java         |  2 +
- .../ui/Cells/PhotoAttachPhotoCell.java        |  1 +
- .../ChatAttachAlertPhotoLayout.java           | 44 ++++++++-
- .../java/org/telegram/ui/PhotoViewer.java     | 26 +++++
- 5 files changed, 164 insertions(+), 4 deletions(-)
+ .../telegram/messenger/MediaController.java   | 102 +++++++++++++++++-
+ .../messenger/NotificationCenter.java         |   2 +
+ .../ui/Cells/PhotoAttachPhotoCell.java        |   1 +
+ .../ChatAttachAlertPhotoLayout.java           |   3 +-
+ .../java/org/telegram/ui/PhotoViewer.java     |  26 +++++
+ 5 files changed, 131 insertions(+), 3 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
@@ -113,7 +113,7 @@ index 0000000..0000000 100644
      /** UI thread, when the app comes back from background. */
      public static void checkGallery() {
          final GalleryStore store = GalleryStore.peek();
-@@ -6666,6 +6738,31 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -6666,6 +6739,31 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
  
      /** While true, gallery updates reach the attach grid even with the photo viewer open (the paint view picks from it). */
      public static boolean forceBroadcastNewPhotos;
@@ -183,12 +183,10 @@ index 0000000..0000000 100644
              if (photoEntry != null) {
                  photoEntry.editedInfo = videoEditedInfo;
              }
-@@ -4576,7 +4576,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
- 
+@@ -4577,6 +4577,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
      @Override
      public void didReceivedNotification(int id, int account, Object... args) {
--        if (id == NotificationCenter.cameraInitied) {
-+        if (id == NotificationCenter.cameraInitied) {
+         if (id == NotificationCenter.cameraInitied) {
 +
              checkCamera(false);
          }

@@ -1,416 +1,182 @@
-
-# == xgram core — engine, branding, build support, forward hub
 xgram/xg-build-support.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/photo-viewer-crop.patch
-
-# == xgram core — engine, branding, build support, forward hub
 xgram/branding.patch
-
-# == misc — build, plumbing and tooling patches
 misc/remove-play.patch
 misc/settings-ui.patch
 misc/defaults.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-trending-stickers.patch
-
-# == features — standalone additions
 feature/show-seconds.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-rounding.patch
-
-# == features — standalone additions
 feature/all-recent-stickers.patch
 feature/bottom-tabs.patch
 feature/minimize-sticker-creator.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-ai-features.patch
-
-# == features — standalone additions
 feature/stickers.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-sensitive.patch
 debloat/disable-swipe-to-unarchive.patch
-
-# == xgram core — engine, branding, build support, forward hub
 accounts/multi-account.patch
-
-# == features — standalone additions
 feature/autofill-hints.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/keyboard-image-paste.patch
-
-# == features — standalone additions
 feature/default-delete-for-both.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-paid-reaction-upsell.patch
-
-# == misc — build, plumbing and tooling patches
 misc/database.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-voice-hint.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/recyclerlist-double-tap.patch
-
-# == features — standalone additions
 feature/hide-keyboard-on-scroll.patch
-
-# == hooks — injection points into stock classes
 hooks/photo-viewer-menu.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-bot-elements.patch
-
-# == features — standalone additions
 feature/call-confirmation.patch
 feature/double-tap-delay.patch
-
-# == xgram core — engine, branding, build support, forward hub
 profile/mutual-contact-icon.patch
-
-# == hooks — injection points into stock classes
 hooks/chat-activity.patch
 hooks/send-preview.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-pull-to-next.patch
 debloat/always-show-go-to-down.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/web-preview-refetch.patch
-
-# == features — standalone additions
 feature/web-preview.patch
 feature/jump-to-discussion.patch
-
-# == debloat — hide or disable stock noise
 debloat/intro-sticker.patch
 debloat/hide-fade-views.patch
 debloat/hide-stories.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/dialogs-list-scrolling.patch
 bugfix/shared-media-player.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-reactions-entry.patch
 debloat/simple-attachalert-anim.patch
 debloat/hide-suggestions.patch
-
-# == features — standalone additions
 feature/double-tap-action.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-chat-title-phone.patch
-
-# == xgram core — engine, branding, build support, forward hub
 profile/id-in-profile.patch
-
-# == features — standalone additions
 feature/hide-spoiler-pending.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/paid-reaction-animation.patch
-
-# == features — standalone additions
 feature/folders-display-mode.patch
-
-# == hooks — injection points into stock classes
 hooks/profile-menu.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-chat-themes.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/attach-panel-perf.patch
-
-# == features — standalone additions
 feature/remember-all-replies.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/attach-panel-close.patch
-
-# == features — standalone additions
 feature/max-chat-input-lines.patch
-
-# == hooks — injection points into stock classes
 hooks/launch-activity.patch
-
-# == features — standalone additions
 feature/monet-theme.patch
 feature/ios-menu-gesture.patch
 feature/old-mention-indicator.patch
 feature/dialogs-fab.patch
 feature/non-island-ui.patch
 feature/customize-text-classifier.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/message-send-ime-jump.patch
-
-# == features — standalone additions
 feature/message-menu.patch
-
-# == hooks — injection points into stock classes
 hooks/popup-swipeback.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/formatting-regular.patch
-
-# == features — standalone additions
 feature/custom-formatting-ui.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/photo-viewer-blur.patch
 bugfix/lazy-photoviewer-init.patch
-
-# == debloat — hide or disable stock noise
 debloat/recyclerview-instant-tap.patch
 debloat/motion-photos.patch
-
-# == features — standalone additions
 feature/long-press-reply-in-replies.patch
 feature/animation-multiplier.patch
 feature/predictive-back.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-bg-parallax.patch
-
-# == features — standalone additions
 feature/no-join-discuss.patch
 feature/voice-recorder.patch
-
-# == hooks — injection points into stock classes
 hooks/admin-logs.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/admin-logs-scroll.patch
-
-# == features — standalone additions
 feature/hide-pinned-panel.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/missing-replace-emoji.patch
-
-# == debloat — hide or disable stock noise
 debloat/cloud-drafts.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/media-loading-perf.patch
-
-# == features — standalone additions
 feature/hide-my-phone.patch
 feature/interactive-chat-preview.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/photo-spoiler-power-saving.patch
 bugfix/shared-media-spoiler.patch
-
-# == debloat — hide or disable stock noise
 debloat/notification-bubbles.patch
-
-# == hooks — injection points into stock classes
 hooks/app-loader.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/nav-stack-lockup.patch
-
-# == features — standalone additions
 feature/static-pinned-reactions.patch
-
-# == hooks — injection points into stock classes
 hooks/icon-replacement.patch
-
-# == debloat — hide or disable stock noise
 debloat/chat-hide-bottom-bar.patch
-
-# == features — standalone additions
 feature/jump-to-beginning.patch
 feature/chat-editor.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/web-preview-all-lines.patch
-
-# == features — standalone additions
 feature/chats-long-tap-folders.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-scrim-blur.patch
 debloat/profile-scroll-snap.patch
-
-# == features — standalone additions
 feature/deeplink-in-search.patch
 feature/main-tabs-double-tap.patch
 feature/reorder-accounts.patch
 feature/create-as-supergroup.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/profile-scroll-jump.patch
-
-# == hooks — injection points into stock classes
 hooks/loginactivity.patch
-
-# == features — standalone additions
 feature/login-options.patch
 feature/open-archive-on-pull.patch
-
-# == hooks — injection points into stock classes
 hooks/messagescontroller.patch
-
-# == features — standalone additions
 feature/maps.patch
 feature/global-from-user-search.patch
 feature/forwarded-time.patch
-
-# == debloat — hide or disable stock noise
 debloat/profile-photo-blur.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/reaction-sending-race.patch
-
-# == features — standalone additions
 feature/custom-emoji-after-regular.patch
 feature/custom-font.patch
 feature/profile-reduce-motion.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/profile-black-bar.patch
-
-# == features — standalone additions
 feature/prefer-media-tab.patch
 feature/hide-send-as.patch
 feature/hide-call-action.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/top-peers-unread-counter.patch
 bugfix/stale-unread-mention.patch
-
-# == features — standalone additions
 feature/forward-options.patch
-
-# == debloat — hide or disable stock noise
 debloat/hashtag-suggestions.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/faster-gallery.patch
 bugfix/sticker-over-side-controls.patch
-
-# == features — standalone additions
 feature/cycle-forward-mode.patch
 feature/long-tap-mention-name.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/search-emoji-size.patch
 bugfix/motion-photo-with-caption.patch
-
-# == features — standalone additions
 feature/strip-tracking.patch
-
-# == xgram core — engine, branding, build support, forward hub
 chat/two-finger-select.patch
-
-# == debloat — hide or disable stock noise
 debloat/reduce-menu-motion.patch
-
-# == features — standalone additions
 feature/md3-components.patch
 feature/clickable-web-preview-photos.patch
-
-# == debloat — hide or disable stock noise
 debloat/volume-keys-videos.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/chat-preview-reactions-read.patch
-
-# == features — standalone additions
 feature/better-spoilers.patch
 feature/old-layout-nav.patch
 feature/round-recorder.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/cross-peer-reply-stale-quote.patch
 bugfix/phantom-photo-seekbar.patch
 bugfix/phantom-peek-dialogs.patch
-
-# == hooks — injection points into stock classes
 hooks/notifications-controller.patch
-
-# == features — standalone additions
 feature/passcode.patch
 feature/paranoia.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/expand-emoji-tabs.patch
 bugfix/spoiler-reveal-keep.patch
-
-# == features — standalone additions
 feature/reaction-confirm-non-member.patch
 feature/no-selection-cap.patch
 feature/seekable-gifs.patch
 feature/disable-browser-collapse.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/pause-on-media-transient.patch
-
-# == features — standalone additions
 feature/md3-sections.patch
-
-# == debloat — hide or disable stock noise
 debloat/quick-share.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/apply-style-overlapping-spans.patch
 bugfix/painter-pan-bounds.patch
-
-# == features — standalone additions
 feature/linked-channel-in-profile.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/statistics-shared-message-text.patch
-
-# == features — standalone additions
 feature/keep-search-peer-select.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/sheet-bg-bottom-gap.patch
 bugfix/theme-tint.patch
 bugfix/message-persist-transient.patch
 bugfix/audio-alert-search.patch
 bugfix/photo-viewer-apply-caption.patch
-
-# == features — standalone additions
 feature/hide-blocked-messages.patch
 feature/show-deleted-replies.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/reply-name-end-padding.patch
 bugfix/image-loader-leak.patch
 bugfix/chat-avatar-leak.patch
 bugfix/chat-attach-alert-adapter-leak.patch
-
-# == debloat — hide or disable stock noise
 debloat/sponsored-data-saver.patch
-
-# == features — standalone additions
 feature/original-video-quality.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/correct-folder-pin-count.patch
 bugfix/photo-crop-not-applied-on-send.patch
 bugfix/media-cancel-race.patch
-
-# == debloat — hide or disable stock noise
 debloat/keep-bot-drafts-at-bottom.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/channel-history-stuck-forward.patch
 bugfix/zoom-reset-on-edit.patch
 bugfix/pip-empty-snapshot.patch
@@ -420,40 +186,24 @@ bugfix/owner-admin-check-npe.patch
 bugfix/restore-comments-thread.patch
 bugfix/spoiler-tile-blink.patch
 bugfix/deeplink-album-member-anchor.patch
-
-# == features — standalone additions
 feature/biometric-confirmation.patch
 feature/painter-text.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/reaction-overlay-fragment-leak.patch
 bugfix/photo-viewer-leaks.patch
 bugfix/notification-center-leaks.patch
-
-# == features — standalone additions
 feature/high-quality-crop.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/notification-channel-id.patch
 bugfix/reply-longpress-cancel.patch
 bugfix/open-in-preview.patch
 bugfix/topic-separator-avatar-hitbox.patch
 bugfix/expandable-switch-badge-overlap.patch
 bugfix/image-filter-downsample.patch
-
-# == features — standalone additions
 feature/hq-sticker-previews.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/lingering-media-session.patch
 bugfix/catch-shared-media-swipe.patch
 bugfix/recyclerlist-ripple.patch
 bugfix/popup-drag-select-high-ids.patch
-
-# == features — standalone additions
 feature/web-preview-spoiler.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/edit-cover-null-frame.patch
 bugfix/profile-note-npe.patch
 bugfix/webm-sticker-precache-centering.patch
@@ -462,85 +212,45 @@ bugfix/profile-photo-location-dc-id.patch
 bugfix/chat-activity-scroll.patch
 bugfix/universal-adapter-reorder-npe.patch
 bugfix/sticker-maker-recycled-bitmap.patch
-
-# == debloat — hide or disable stock noise
 debloat/community-dialogs.patch
-
-# == features — standalone additions
 feature/profile-copy-name.patch
 feature/join-request-member-count.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/folder-pins-missing-dialogs.patch
-
-# == features — standalone additions
 feature/select-all-dialogs.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/forward-bar-stale-count.patch
 bugfix/video-audio-focus.patch
 bugfix/reorder-sync-dispatch.patch
 bugfix/optimistic-hidden-forwards.patch
 bugfix/file-load-cancel-stuck.patch
-
-# == features — standalone additions
 feature/hide-bubble-tails.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/ime-insets-animation-desync.patch
-
-# == debloat — hide or disable stock noise
 debloat/disable-swipe-to-hide-general-topic.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/list-row-dead-zones.patch
 bugfix/storage-usage-nested-scroll.patch
 bugfix/preserve-download-filename.patch
-
-# == features — standalone additions
 feature/send-mp4-as-video.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/admin-sort-overflow.patch
 bugfix/reaction-animation-alignment.patch
 bugfix/dialog-preview-code-color.patch
 bugfix/recyclerview-null-holder.patch
 bugfix/sticky-date-jump.patch
-
-# == features — standalone additions
 feature/md3-profile-actions.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/message-cache-fallback.patch
 bugfix/sections-adapter-first-diff.patch
-
-# == features — standalone additions
 feature/refresh-sticker-set.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/profile-menu-duplicate-actions.patch
 bugfix/album-caption-link-ripple.patch
 bugfix/recyclerview-prelayout-space-change.patch
 bugfix/save-uncached-documents-to-downloads.patch
-
-# == xgram core — engine, branding, build support, forward hub
 media/save-stories.patch
 translation/ai-compose.patch
-
-# == features — standalone additions
 feature/faster-file-load.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/album-caption-spoiler-reset.patch
 bugfix/story-privacy-hint-npe.patch
 bugfix/preview-rotation-black-screen.patch
 bugfix/community-admin-list-spam.patch
-
-# == features — standalone additions
 feature/unified-video-rewind.patch
 feature/user-deeplink.patch
-
-# == xgram core — engine, branding, build support, forward hub
 translation/chat-ai-deeplink.patch
 translation/translator.patch
 appearance/colorful-icons-and-popups.patch
@@ -567,77 +277,41 @@ dialogs/folder-tabs-customization.patch
 dialogs/main-tabs-customize.patch
 misc/remove-dump-canvas.patch
 premium/local-premium.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/community-picker-avatar-npe.patch
-
-# == features — standalone additions
 feature/remember-poll-settings.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/reply-bar-revealed-spoiler.patch
-
-# == debloat — hide or disable stock noise
 debloat/profile-music-autoplay.patch
-
-# == features — standalone additions
 feature/override-forum-mode.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/profile-music-sheet-layout.patch
 bugfix/edge-to-edge-iv.patch
 bugfix/webm-sticker-speed.patch
 bugfix/call-end-lockscreen-flash.patch
 bugfix/reply-preview-shared-emoji-spans.patch
 bugfix/video-stream-cancel-restart.patch
-
-# == features — standalone additions
 feature/hd-bluetooth-call-audio.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/video-bubble-progress.patch
 bugfix/glass-panel-keyboard-tint.patch
-
-# == features — standalone additions
 feature/bot-stop-without-delete.patch
 feature/long-tap-chip-profile.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/custom-emoji-reaction-litemode.patch
 bugfix/qr-scanner-corner-points.patch
 bugfix/music-session-album.patch
 bugfix/stale-emoji-suggestions.patch
 bugfix/recycler-stale-longpress-position.patch
 bugfix/message-drawable-oom-cache.patch
-
-# == features — standalone additions
 feature/switch-account-shortcut.patch
 feature/md3-navbar.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/native-byte-buffer-pool.patch
 bugfix/chat-reply-line-leak.patch
 bugfix/bot-location-context.patch
 bugfix/story-viewer-leaks.patch
 bugfix/video-speed-artifacts.patch
-
-# == features — standalone additions
 feature/hashtag-default-tab.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/forward-hide-caption-strips-text.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-rich-editor-button.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/playback-progress-on-message-replace.patch
 bugfix/action-bar-overlay-animation.patch
-
-# == features — standalone additions
 feature/hdr-images.patch
-
-# == xgram core — engine, branding, build support, forward hub
 media/send-round-video.patch
 media/gif-restriction-bypass.patch
 dialogs/folders-tabs.patch
@@ -647,25 +321,15 @@ chat/show-spoilers-directly.patch
 chat/selection-no-quote.patch
 appearance/md3-sections-textcell-fix.patch
 chat/popup-swipeback-live-blur.patch
-
-# == features — standalone additions
 feature/sort-albums-by-size.patch
-
-# == misc — build, plumbing and tooling patches
 misc/debug-stale-reactions.patch
 misc/debug-notifications.patch
 misc/debug-mentions.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/share-alert-search-dead-zone.patch
 bugfix/sections-scroll-view-alpha.patch
 bugfix/channel-reactions-toggle.patch
 bugfix/group-call-record-timer.patch
-
-# == features — standalone additions
 feature/download-stickers.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/chat-preview-scroll-persist.patch
 bugfix/nomedia-media-cache.patch
 bugfix/reaction-tag-text-baseline.patch
@@ -673,23 +337,15 @@ bugfix/image-cache-large-heap.patch
 bugfix/shared-media-photo-transition-offset.patch
 bugfix/shared-media-blank-cells.patch
 bugfix/stale-cross-chat-reply-quote.patch
-
-# == features — standalone additions
 feature/instant-camera-mode.patch
 feature/minimize-attach-panel.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/link-scrim-offset.patch
 bugfix/scrim-touch-lock.patch
-
-# == features — standalone additions
 feature/md3-sliders.patch
 feature/explicit-biometric-confirmation.patch
 feature/cross-account-forward.patch
 feature/edit-pending-messages.patch
 feature/plugins.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/settings-activity-bulletin.patch
 bugfix/table-spans.patch
 bugfix/avatar-preview-file-ref.patch
@@ -698,51 +354,27 @@ bugfix/chat-keyboard-transition-gap.patch
 bugfix/keyboard-transition-delay.patch
 bugfix/rich_preview_entities.patch
 bugfix/reactions-cull-during-change.patch
-
-# == features — standalone additions
 feature/bot-description-media-viewer.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/forward-sender-avatar.patch
 bugfix/search-highlight-block-offset.patch
 bugfix/video-no-thumb-placeholder.patch
-
-# == features — standalone additions
 feature/proxy-batch-import.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/channel-updates-queue-pts.patch
-
-# == features — standalone additions
 feature/keep-chats-in-stack.patch
 feature/attachment-preview-resolution.patch
 feature/optimized-attachment-menu.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/sticker-mask-alpha.patch
 bugfix/sent-message-server-entities.patch
 bugfix/tgnet-session-reset.patch
 bugfix/background-pending-requests.patch
 bugfix/emoji-status-tabs.patch
 bugfix/case-insensitive-settings-search.patch
-
-# == features — standalone additions
 feature/edited-message-date.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/photo-viewer-selection-crash.patch
 bugfix/forum-cache-race.patch
-
-# == xgram core — engine, branding, build support, forward hub
 chat/edit-stale-message-object.patch
-
-# == hooks — injection points into stock classes
 hooks/code-highlight-spans.patch
-
-# == features — standalone additions
 feature/shared-media-selection-menu.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/extended-grid-layout-cache.patch
 bugfix/forum-bot-menu-layering.patch
 bugfix/deleted-bot-bottom-overlay.patch
@@ -753,8 +385,6 @@ bugfix/photo-editor-blur-outline.patch
 bugfix/notification-avatar-reload.patch
 bugfix/profile-post-button-flicker.patch
 bugfix/sticker-pack-edit.patch
-
-# == xgram core — engine, branding, build support, forward hub
 appearance/theme-m3.patch
 appearance/default-themes.patch
 dialogs/dialogs-tweaks.patch
@@ -763,11 +393,7 @@ calls/disable-call-rating.patch
 media/hide-profile-similar-gifts-tabs.patch
 settings/customizable-settings-rows.patch
 privacy/ghost-mode.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/launch-activity-leaks.patch
-
-# == xgram core — engine, branding, build support, forward hub
 xgram/build-configuration.patch
 misc/android-auto-cleanup.patch
 media/sticker-maker-segmentation-crash.patch
@@ -832,11 +458,7 @@ misc/logs-respect-toggle.patch
 profile/hide-chat-avatar.patch
 media/always-show-downloads.patch
 profile/clown-avatar-blocked.patch
-
-# == features — standalone additions
 feature/chat-search-filters.patch
-
-# == xgram core — engine, branding, build support, forward hub
 notifications/inapp-notification-vibration.patch
 accounts/many-accounts-warning.patch
 chat/share-intent-lag.patch
@@ -851,20 +473,14 @@ notifications/notifications-channel-scope.patch
 chat/topics-panel-redraw-storm.patch
 dialogs/movable-chats-tab.patch
 media/reply-background.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/forum-title-overlay.patch
 bugfix/story-reactions-window-keyboard.patch
 bugfix/folder-slot-stolen-by-picker.patch
 bugfix/transcription-on-message-replace.patch
 bugfix/sheet-dialog-dismiss.patch
 bugfix/item-options-touch-through.patch
-
-# == features — standalone additions
 feature/join-request-open-profile.patch
 feature/join-request-open-page.patch
-
-# == xgram core — engine, branding, build support, forward hub
 chat/local-message-edit.patch
 premium/force-wallet.patch
 media/chat-snowflakes.patch
@@ -878,48 +494,28 @@ appearance/light-status-bar-insets.patch
 chat/reply-quote-command-color.patch
 media/next-audio-controls.patch
 dialogs/bottom-tabs-lift.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/adaptive-shortcut-icons.patch
 bugfix/photo-viewer-reparent.patch
 bugfix/pin-unloaded-dialog.patch
-
-# == xgram core — engine, branding, build support, forward hub
 media/saved-media-date.patch
 chat/topics-fragment.patch
 media/public-media-lookup.patch
 chat/chat-blur-resume-settle.patch
 dialogs/infinite-folder-swipe.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/keep-history-on-channel-too-long.patch
 bugfix/keep-channel-queue-during-diff.patch
-
-# == features — standalone additions
 feature/app-icon-splash.patch
-
-# == xgram core — engine, branding, build support, forward hub
 chat/restricted-quote-reply.patch
 chat/side-button-action.patch
 chat/contact-link-query.patch
-
-# == features — standalone additions
 feature/profile-gift-button.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/expanded-dark-theme.patch
 bugfix/no-quick-ack-sent-state.patch
 bugfix/sent-message-server-order.patch
 bugfix/settings-camera-button-clip.patch
 bugfix/settings-header-avatar.patch
-
-# == features — standalone additions
 feature/animated-avatars.patch
-
-# == misc — build, plumbing and tooling patches
 misc/experimental-settings-in-release.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/suggest-photo-notification.patch
 bugfix/rich-message-auto-entities.patch
 bugfix/slowmode-blocks-media-edit.patch
@@ -931,11 +527,7 @@ bugfix/profile-channel-stale-post.patch
 bugfix/hidden-members-self.patch
 bugfix/profile-member-tap-mismatch.patch
 bugfix/tgnet-msg-id-checks.patch
-
-# == misc — build, plumbing and tooling patches
 misc/tgnet-msg-id-binary-search.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/hashtag-search.patch
 bugfix/transcribe-icon-stuck.patch
 bugfix/file-load-resume-holes.patch
@@ -947,27 +539,17 @@ bugfix/saved-music-dont-restart.patch
 bugfix/audio-player-cover-source.patch
 bugfix/frozen-overlay-search.patch
 bugfix/rich-table-emoji-height.patch
-
-# == misc — build, plumbing and tooling patches
 misc/adaptive-action-bar-shadow.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/search-all-chats-crash.patch
 bugfix/private-reply-multiline.patch
 bugfix/reaction-order.patch
-
-# == features — standalone additions
 feature/selection-process-text.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/emoji-pager-fake-drag-crash.patch
 bugfix/secret-media-viewer-hd-photo.patch
 bugfix/sticker-bottom-padding.patch
 bugfix/signature-profiles-own-post.patch
 bugfix/message-preview-open-anim.patch
 bugfix/video-codec-support.patch
-
-# == xgram core — engine, branding, build support, forward hub
 translation/translate-on-send.patch
 media/photoviewer-stickermaker-npe.patch
 premium/wallet-delete-npe.patch
@@ -980,11 +562,7 @@ settings/settings-search-history.patch
 media/send-videos-hd.patch
 archive/save-deleted-messages.patch
 archive/edit-history.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/storage-query-plans.patch
-
-# == xgram core — engine, branding, build support, forward hub
 chat/ios-message-menu.patch
 chat/suggest-emoji-crash.patch
 media/rich-editor-media-caption.patch
@@ -1008,18 +586,10 @@ media/mirror-front-attach-camera.patch
 media/mirror-front-video-message.patch
 chat/disable-link-previews.patch
 media/send-link-preview-media.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/alert-dialog-vertical-buttons.patch
-
-# == features — standalone additions
 feature/wallet-private-key.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/preview-status-bar-color.patch
 bugfix/forum-topics-transition.patch
-
-# == xgram core — engine, branding, build support, forward hub
 dialogs/dialogs-m3-sections.patch
 misc/wallet-engine-source-build.patch
 appearance/tablet-mode.patch
@@ -1030,38 +600,22 @@ media/attach-camera-exposure.patch
 media/round-video-512p.patch
 media/round-video-zoom-ratio.patch
 media/round-video-controls.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/paint-density-scale.patch
 bugfix/inline-restriction-check.patch
-
-# == features — standalone additions
 feature/inline-send-without-via.patch
 feature/send-sticker-without-pack.patch
 feature/send-server-error-bulletin.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/video-auto-quality.patch
 bugfix/video-auto-quality-label.patch
 bugfix/video-quality-menu-check-color.patch
 bugfix/glass-lite-mode-blur.patch
-
-# == features — standalone additions
 feature/dont-autoplay-widgets.patch
 feature/compact-mode-per-chat-type.patch
 feature/folder-tabs-bottom.patch
-
-# == xgram core — engine, branding, build support, forward hub
 dialogs/tab-visibility-call-fix.patch
-
-# == features — standalone additions
 feature/bottom-tabs-hide-on-scroll.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/profile-media-undock-rows-hidden.patch
 bugfix/widget-resize-at-chat-bottom.patch
-
-# == xgram core — engine, branding, build support, forward hub
 media/hide-gift-elements.patch
 media/save-selected-files.patch
 appearance/auto-marquee.patch
@@ -1070,11 +624,7 @@ dialogs/unread-badge-on-back-button.patch
 appearance/liquid-glass-controls.patch
 appearance/simple-text-view-left-slot.patch
 chat/glass-glare-styles.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/reaction-read-sync.patch
-
-# == xgram core — engine, branding, build support, forward hub
 feed/feed-chatactivity.patch
 chat/ios-input-bar.patch
 appearance/action-button-style.patch
@@ -1090,37 +640,17 @@ premium/stories-premium-badge-overlap.patch
 media/quiet-voice-locked.patch
 chat/ios-header-alignment.patch
 dialogs/chat-list-and-glass-fixes.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/stale-wallpaper-load.patch
-
-# == features — standalone additions
 feature/wallet_explorer_links.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/non-selected-account-media.patch
-
-# == hooks — injection points into stock classes
 hooks/fragment-lifecycle.patch
-
-# == features — standalone additions
 feature/cross-account-chats.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/bottom-bar-ripple-origin.patch
-
-# == xgram core — engine, branding, build support, forward hub
 feed/wide-channel-posts.patch
 hooks/restore-lost-hooks.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/share-alert-keyboard.patch
 bugfix/ime-insets-animation-count.patch
-
-# == features — standalone additions
 feature/qr_scan_from_gallery.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/webm-stream-lost-wakeup.patch
 bugfix/xml-referenced-strings.patch
 bugfix/dialogs-select-scroll.patch
@@ -1137,17 +667,11 @@ bugfix/scrim-double-service.patch
 bugfix/forward-ripple-hotspot.patch
 bugfix/about-link-collapsed-ripple.patch
 bugfix/unsent-message-date-cursor.patch
-
-# == xgram core — engine, branding, build support, forward hub
 dialogs/dialogs-title-visibility.patch
 media/snowflakes-ignore-lite-mode.patch
 chat/no-forward-limit.patch
 dialogs/add-to-folder-in-folder.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/file-ref-stale-cache-stall.patch
-
-# == xgram core — engine, branding, build support, forward hub
 archive/archive-chat.patch
 privacy/copy-restricted.patch
 privacy/story-ghost-alert.patch
@@ -1220,8 +744,6 @@ privacy/disable-analytics.patch
 media/keep-captions-with-photos.patch
 xgram/share-sheet-forward-options.patch
 privacy/ghost-read-mentions.patch
-
-# == bug fixes — stock behavior and fork regressions
 bugfix/star-gift-upgrade-peer.patch
 bugfix/reconnect-on-foreground.patch
 bugfix/compact-sticker-name-status.patch
@@ -1230,21 +752,13 @@ bugfix/iv-emoji-loaded.patch
 bugfix/forum-mark-as-read.patch
 bugfix/stop-media-session.patch
 bugfix/photo-paint-quality.patch
-
-# == features — standalone additions
 feature/calculator.patch
 feature/stream-voice-messages.patch
 feature/send-video-2k.patch
-
-# == debloat — hide or disable stock noise
 debloat/hide-profile-balance.patch
-
-# == features — inline math suite (ported from exteraGram; kept last so hunks apply over every
-#    earlier patch that touches the input field files)
 feature/inline-edit-text.patch
 feature/inline-bold-cursor.patch
 feature/inline-enter-view.patch
-
-# == features — poll results preview + volume-key unmute (ported/designed; kept last on the stack)
 feature/poll-results-before-voting.patch
 feature/unmute-videos-with-volume.patch
+feature/swipe-actions.patch

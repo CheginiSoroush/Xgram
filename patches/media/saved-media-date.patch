@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -35526,7 +35526,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35525,7 +35525,7 @@ public class ChatActivity extends BaseFragment implements
                  return;
              }
          }
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
      }
  
      public void processSelectedOption(int option) {
-@@ -35830,7 +35830,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35829,7 +35829,7 @@ public class ChatActivity extends BaseFragment implements
                          break;
                      }
                  }
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
                  BulletinFactory.createSaveToGalleryBulletin(this, selectedObject.isVideo() && !selectedObject.isLivePhoto(), selectedObject.isLivePhoto(), themeDelegate).show();
                  break;
              }
-@@ -35978,7 +35978,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35977,7 +35977,7 @@ public class ChatActivity extends BaseFragment implements
                              path = f.getPath();
                          }
                      }

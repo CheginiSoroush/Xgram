@@ -34,7 +34,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -6490,7 +6490,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -6491,7 +6491,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                  "<?xpacket end=\"w\"?>";
      }
  
@@ -115,7 +115,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3963,7 +3963,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3960,7 +3960,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
              @Override
              public void onItemClick(int id) {

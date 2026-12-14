@@ -22,7 +22,7 @@ index 0000000..0000000 100644
          if (!(parentFragment instanceof ChatActivity) || !ChatObject.isChannelAndNotMegaGroup(((ChatActivity) parentFragment).getCurrentChat())) {
              return;
          }
-@@ -8557,7 +8560,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8549,7 +8552,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                      naturalWidths.put(position, (int) attachButton.glassTabView.measureAttachTabWidth());
                      attachButton.glassTabView.setAdditionalWidth(getAdditionalWidth(position));
                      attachButton.glassTabView.setCounter(err ? "!" : null, err, false);

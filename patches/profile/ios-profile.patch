@@ -16,7 +16,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -4093,11 +4093,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -4094,11 +4094,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                      @Override
                      public void onVisualizerUpdate(boolean playing, boolean animate, float[] values) {
                          Theme.getCurrentAudiVisualizerDrawable().setWaveform(playing, animate, values);
@@ -164,7 +164,7 @@ index 0000000..0000000 100644
          avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);
          avatarImage.setRoundRadiusForExpand(getSmallAvatarRoundRadius());
          avatarImage.setPivotX(0);
-@@ -12624,6 +12642,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12679,6 +12697,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  final MessagesController.PeerColors peerColors = MessagesController.getInstance(currentAccount).profilePeerColors;
                  peerColor = peerColors == null ? null : peerColors.getColor(colorId);
              }
@@ -174,7 +174,7 @@ index 0000000..0000000 100644
              if (com.xgram.XgConfig.HIDE_PROFILE_COLORFUL_BACKGROUND.getValue()) {
                  peerColor = null;
              }
-@@ -12893,6 +12914,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12948,6 +12969,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  MessagesController.PeerColors peerColors = MessagesController.getInstance(currentAccount).profilePeerColors;
                  peerColor = peerColors == null ? null : peerColors.getColor(colorId);
              }
@@ -184,7 +184,7 @@ index 0000000..0000000 100644
              if (com.xgram.XgConfig.HIDE_PROFILE_COLORFUL_BACKGROUND.getValue()) {
                  peerColor = null;
              }
-@@ -13163,6 +13187,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -13218,6 +13242,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      }
  
      private void updatedPeerColor() {
@@ -192,7 +192,7 @@ index 0000000..0000000 100644
          adaptedColors.clear();
          if (topView != null) {
              topView.setBackgroundColorId(peerColor, true);
-@@ -13647,7 +13672,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -13702,7 +13727,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
      @Override
      public Theme.ResourcesProvider getResourceProvider() {
@@ -201,7 +201,7 @@ index 0000000..0000000 100644
      }
  
      public int getThemedColor(int key) {
-@@ -16537,7 +16562,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16592,7 +16617,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
      @Override
      public ArrayList<ThemeDescription> getThemeDescriptions() {

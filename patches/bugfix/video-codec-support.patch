@@ -73,7 +73,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -10084,7 +10084,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -10070,7 +10070,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          videoEditedInfo.end = videoCutEnd;
          videoEditedInfo.compressQuality = selectedCompression;
          videoEditedInfo.xg_originalQuality = xg_isOriginalVideoQuality();
@@ -81,7 +81,7 @@ index 0000000..0000000 100644
          videoEditedInfo.xg_preferHevc = xg_encodesToHevc();
          videoEditedInfo.rotationValue = rotationValue;
          videoEditedInfo.originalWidth = originalWidth;
-@@ -15431,6 +15430,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -15417,6 +15416,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          animateCaption = false;
                      }
                      isCurrentVideo = false;
@@ -90,7 +90,7 @@ index 0000000..0000000 100644
                      if (object instanceof MediaController.PhotoEntry && !((MediaController.PhotoEntry) object).isVideo) {
                          final MediaController.PhotoEntry entry = (MediaController.PhotoEntry) object;
                          if (!entry.isVideo && sendPhotoType != SELECT_TYPE_STICKER && sendPhotoType != SELECT_TYPE_QR && (currentIndex == index ? getCurrentVideoEditedInfo() : entry.editedInfo) == null) {
-@@ -21655,10 +21656,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -21641,10 +21642,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          return xg_originalQualitySelected && xg_originalVideoQualityAvailable();
      }
  
@@ -101,7 +101,7 @@ index 0000000..0000000 100644
      private boolean xg_encodesToHevc() {
          return xg_isOriginalVideoQuality() && com.xgram.helpers.media.OriginalVideoQualityHelper.isHevc(xg_videoCodecMime);
      }
-@@ -21912,7 +21909,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -21898,7 +21895,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  ? (editState.croppedMediaEntities != null && !editState.croppedMediaEntities.isEmpty() ? editState.croppedMediaEntities : null)
                  : (editState.mediaEntities != null && !editState.mediaEntities.isEmpty() ? editState.mediaEntities : null);
          Object paintPath = editState.croppedPaintPath != null ? editState.croppedPaintPath : editState.paintPath;
@@ -110,7 +110,7 @@ index 0000000..0000000 100644
                  || editState.cropState != null || mediaEntities != null || paintPath != null || editState.savedFilterState != null || sendPhotoType == SELECT_TYPE_AVATAR;
      }
  
-@@ -22342,6 +22339,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -22328,6 +22325,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      }
  
                      updateVideoInfo();

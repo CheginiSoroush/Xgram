@@ -6,12 +6,12 @@ Subject: disable profile photo blur, replacing it with a simple fade gradient
 ---
  .../ui/Components/ProfileActionsView.java     |  5 ++++-
  .../ui/Components/ProfileBalanceView.java     |  2 +-
- .../ui/Components/ProfileButtonsGlass.java    | 13 ++++++++++--
+ .../ui/Components/ProfileButtonsGlass.java    | 11 ++++++++--
  .../ui/Components/ProfileGalleryBlurView.java |  8 ++++++--
  .../ui/Components/ProfileGalleryView.java     |  7 ++++---
  .../ui/Components/ProfileMusicView.java       |  2 +-
  .../java/org/telegram/ui/ProfileActivity.java | 20 ++++++++++++-------
- 7 files changed, 40 insertions(+), 17 deletions(-)
+ 7 files changed, 38 insertions(+), 17 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 index 0000000..0000000 100644

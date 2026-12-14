@@ -1,17 +1,17 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 13 Dec 2026 11:30:00 +0330
+Date: Sun, 13 Dec 2026 11:30:00 +0330
 Subject: draw inline math ghost results in the message field
 
 ---
- TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java | 28 +++++++++++++++++++++++-----
+ .../ui/Components/EditTextBoldCursor.java     | 28 +++++++++++++++----
  1 file changed, 23 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
-index 0000000..0000000 100644
-@@ -57,6 +57,8 @@
+@@ -57,6 +57,8 @@ import android.view.ViewTreeObserver;
  import android.view.accessibility.AccessibilityNodeInfo;
  import android.widget.TextView;
  
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
  import org.telegram.messenger.AndroidUtilities;
  import org.telegram.messenger.BuildVars;
  import org.telegram.messenger.FileLog;
-@@ -951,6 +953,12 @@
+@@ -954,6 +956,12 @@ public class EditTextBoldCursor extends EditTextEffects {
          }
  
          int topPadding = getExtendedPaddingTop();
@@ -33,7 +33,7 @@ index 0000000..0000000 100644
          scrollY = Integer.MAX_VALUE;
          try {
              if (mScrollYField != null) {
-@@ -967,6 +975,10 @@
+@@ -970,6 +978,10 @@ public class EditTextBoldCursor extends EditTextEffects {
          ignoreTopCount = 1;
          ignoreBottomCount = 1;
          canvas.save();
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
          canvas.translate(0, topPadding);
          try {
              drawInMaim = true;
-@@ -1009,7 +1021,7 @@
+@@ -1012,7 +1024,7 @@ public class EditTextBoldCursor extends EditTextEffects {
                              voffsetCursor = getTotalPaddingTop() - getExtendedPaddingTop();
                          }
                      }
@@ -53,7 +53,7 @@ index 0000000..0000000 100644
                      Layout layout = getLayout();
                      int line = layout.getLineForOffset(getSelectionStart());
                      int lineCount = layout.getLineCount();
-@@ -1048,7 +1060,7 @@
+@@ -1051,7 +1063,7 @@ public class EditTextBoldCursor extends EditTextEffects {
                              voffsetCursor = getTotalPaddingTop() - getExtendedPaddingTop();
                          }
                      }
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
                      Layout layout = getLayout();
                      int line = layout.getLineForOffset(getSelectionStart());
                      int lineCount = layout.getLineCount();
-@@ -1075,6 +1087,10 @@
+@@ -1078,6 +1090,10 @@ public class EditTextBoldCursor extends EditTextEffects {
                  }
              }
          }
@@ -73,7 +73,7 @@ index 0000000..0000000 100644
          if (lineVisible && lineColor != 0) {
              int lineWidth = dp(1);
              boolean wasLineActive = lineActive;
-@@ -1199,7 +1215,7 @@
+@@ -1202,7 +1218,7 @@ public class EditTextBoldCursor extends EditTextEffects {
  
      private Rect mTempRect;
  
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
          horizontal = Math.max(0.5f, horizontal - 0.5f);
          if (mTempRect == null) {
              mTempRect = new Rect();
-@@ -1215,7 +1231,7 @@
+@@ -1218,7 +1234,7 @@ public class EditTextBoldCursor extends EditTextEffects {
          float horizontalDiff = horizontal - scrollX;
          int viewClippedWidth = getWidth() - getCompoundPaddingLeft() - getCompoundPaddingRight();
          final int left;
@@ -91,7 +91,7 @@ index 0000000..0000000 100644
              left = viewClippedWidth + scrollX - (drawableWidth - mTempRect.right);
          } else if (Math.abs(horizontalDiff) <= 1f || (TextUtils.isEmpty(getText()) && (1024 * 1024 - scrollX) <= (viewClippedWidth + 1f) && horizontal <= 1f)) {
              left = scrollX - mTempRect.left;
-@@ -1226,7 +1242,9 @@
+@@ -1229,7 +1245,9 @@ public class EditTextBoldCursor extends EditTextEffects {
      }
  
      private void updateCursorPosition(int top, int bottom, float horizontal) {

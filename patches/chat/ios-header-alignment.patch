@@ -165,7 +165,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -9335,9 +9335,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9390,9 +9390,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          nameY = AndroidUtilities.lerp(minNameY, backwardInitialValues[8], backwardDiff);
          onlineY = AndroidUtilities.lerp(minOnlineY, backwardInitialValues[9], backwardDiff);
  
@@ -177,7 +177,7 @@ index 0000000..0000000 100644
          nameTextView.setTranslationX(nameX);
          nameTextView.setTranslationY(nameY);
          onlineTextView.setTranslationX(onlineX + customPhotoOffset);
-@@ -9804,7 +9803,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9859,7 +9858,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  nameY = avatarBottom + dp(1.3f) + dp(7) * diff + titleAnimationsYDiff * (1f - avatarAnimationProgress);
                  onlineY = avatarBottom + dp(24) + (float) Math.floor(11 * AndroidUtilities.density) * diff;
                  final float minimizedX = openAnimationInProgress ? xg_getStartTitleX() : -dpf2(42 + 4);
@@ -186,7 +186,7 @@ index 0000000..0000000 100644
  
                  if (showStatusButton != null) {
                      showStatusButton.setAlpha((int) (0xFF * diff));
-@@ -9832,7 +9831,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9887,7 +9886,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (openAnimationInProgress) {
                      // from the title of the chat's header to the centre
                      nameX = AndroidUtilities.lerp(getPreviousHeaderTranslationX(nameTextView, PREVIOUS_HEADER_TITLE, minimizedX), nameX, diff);
@@ -195,7 +195,7 @@ index 0000000..0000000 100644
                  }
  
                  if (expandAnimator == null || !expandAnimator.isRunning()) {
-@@ -11002,21 +11001,43 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11057,21 +11056,43 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      boolean profileTransitionInProgress;
  
      private float prevAvatarTranslation;
@@ -245,7 +245,7 @@ index 0000000..0000000 100644
      }
  
      @Override
-@@ -11085,26 +11106,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11140,26 +11161,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          listView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
          // no stand-in for the chat's menu in the old action bar: the glass header comes in with the transition
  
@@ -279,7 +279,7 @@ index 0000000..0000000 100644
              final FrameLayout.LayoutParams onlineLayoutParams = (FrameLayout.LayoutParams) onlineTextView.getLayoutParams();
              onlineLayoutParams.rightMargin = (int) (-21 * AndroidUtilities.density + AndroidUtilities.dp(8));
              onlineTextView.setLayoutParams(onlineLayoutParams);
-@@ -11317,6 +11326,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11372,6 +11381,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              if (previousFragment instanceof ChatActivity) {
                  ChatAvatarContainer avatarContainer = ((ChatActivity) previousFragment).getAvatarContainer();
                  AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
@@ -287,7 +287,7 @@ index 0000000..0000000 100644
                      fixAvatarImageInCenter();
                  });
                  View subtitleTextView = avatarContainer.getSubtitleTextView();
-@@ -11330,6 +11340,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11385,6 +11395,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  // topics, also in the side panel of the chat list: the avatar goes back to where the header shows it
                  final ChatAvatarContainer avatarContainer = previousTransitionFragment.getAvatarContainer();
                  AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
@@ -295,7 +295,7 @@ index 0000000..0000000 100644
                      fixAvatarImageInCenter();
                  });
                  if (isPreviousTopicsSubtitleDifferent(avatarContainer)) {
-@@ -11420,11 +11431,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11475,11 +11486,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          return animatorSet;
      }
  

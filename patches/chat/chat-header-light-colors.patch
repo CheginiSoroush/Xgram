@@ -193,7 +193,7 @@ index 0000000..0000000 100644
          }
  
          int inputFieldHeight = 0;
-@@ -45824,22 +45817,26 @@ public class ChatActivity extends BaseFragment implements
+@@ -45823,22 +45816,26 @@ public class ChatActivity extends BaseFragment implements
                      return compactColor;
                  }
              }

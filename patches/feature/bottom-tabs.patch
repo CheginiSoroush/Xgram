@@ -4041,7 +4041,7 @@ index 0000000..0000000 100644
  import org.telegram.PhoneFormat.PhoneFormat;
  import org.telegram.messenger.AndroidUtilities;
  import org.telegram.messenger.ApplicationLoader;
-@@ -217,7 +219,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -218,7 +220,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              hasMainTabs = arguments.getBoolean("hasMainTabs", false);
          }
  

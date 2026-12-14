@@ -4,10 +4,10 @@ Date: Sat, 7 Nov 2026 23:41:00 +0400
 Subject: respect lite mode blur setting in glass panels
 
 ---
- .../ui/Components/ProfileButtonsGlass.java    |  7 ++-
- .../java/org/telegram/ui/ProfileActivity.java | 59 +------------------
- .../glass/source/GlassSourceRenderNode.java   | 13 ++++
- 3 files changed, 19 insertions(+), 60 deletions(-)
+ .../telegram/ui/Components/ProfileButtonsGlass.java |  7 ++++---
+ .../main/java/org/telegram/ui/ProfileActivity.java  |  4 ++--
+ .../utils/glass/source/GlassSourceRenderNode.java   | 13 +++++++++++++
+ 3 files changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
 index 0000000..0000000 100644
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -6616,67 +6616,67 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6616,12 +6616,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
          @Override
          public int getStrokeColorTop() {
@@ -55,61 +55,6 @@ index 0000000..0000000 100644
          }
      };
  
-     /** The glass of the media's tabs: no tint over the profile's colours, the simple screens' tint over the grey. */
-     private final BlurredBackgroundProvider tabsGlassColors = new BlurredBackgroundProvider() {
-         private BlurredBackgroundProvider base() {
-             if (tabsGlassBase == null) {
-                 tabsGlassBase = BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider);
-             }
-             return tabsGlassBase;
-         }
- 
-         @Override
-         public int getShadowColor() {
-             return Theme.multAlpha(base().getShadowColor(), 1f - getBackdropProgress());
-         }
- 
-         @Override
-         public int getBackgroundColor() {
-             return Theme.multAlpha(base().getBackgroundColor(), 1f - getBackdropProgress());
-         }
- 
-         @Override
-         public int getStrokeColorTop() {
-             return ColorUtils.blendARGB(base().getStrokeColorTop(), 0x20FFFFFF, getBackdropProgress());
-         }
- 
-         @Override
-         public int getStrokeColorBottom() {
-             return ColorUtils.blendARGB(base().getStrokeColorBottom(), 0x14FFFFFF, getBackdropProgress());
-         }
- 
-         @Override
-         public float getStrokeWidthTop() {
-             return base().getStrokeWidthTop();
-         }
- 
-         @Override
-         public float getStrokeWidthBottom() {
-             return base().getStrokeWidthBottom();
-         }
- 
-         @Override
-         public float getShadowRadius() {
-             return base().getShadowRadius();
-         }
- 
-         @Override
-         public float getShadowDx() {
-             return base().getShadowDx();
-         }
- 
-         @Override
-         public float getShadowDy() {
-             return base().getShadowDy();
-         }
-     };
-     private BlurredBackgroundProvider tabsGlassBase;
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceRenderNode.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceRenderNode.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/glass/source/GlassSourceRenderNode.java

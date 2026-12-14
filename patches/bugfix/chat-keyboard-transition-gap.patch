@@ -4,8 +4,8 @@ Date: Tue, 6 Oct 2026 16:12:25 +0400
 Subject: fix blank area where keyboard was when leaving chat
 
 ---
- .../main/java/org/telegram/ui/ChatActivity.java   | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ .../main/java/org/telegram/ui/ChatActivity.java    | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
          private void drawListImpl(Canvas blurCanvas, RectF position) {
              final long drawingTime = SystemClock.uptimeMillis();
  
-@@ -19743,16 +19748,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -19743,16 +19747,6 @@ public class ChatActivity extends BaseFragment implements
                  }
              }
  

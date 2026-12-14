@@ -47,7 +47,7 @@ index 0000000..0000000 100644
              }
  
              @Override
-@@ -40370,7 +40370,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -40369,7 +40369,7 @@ public class ChatActivity extends BaseFragment implements
          private int botForumStartThreadRow = -5;
  
          public int messagesStartRow;

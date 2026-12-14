@@ -233,7 +233,7 @@ index 0000000..0000000 100644
              TLRPC.TL_messages_getMessageEditData req = new TLRPC.TL_messages_getMessageEditData();
              req.peer = getMessagesController().getInputPeer(dialog_id);
              req.id = messageObject.getId();
-@@ -47711,6 +47711,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -47713,6 +47713,11 @@ public class ChatActivity extends BaseFragment implements
                  options.add(OPTION_COPY);
                  icons.add(R.drawable.msg_copy);
              }

@@ -5,14 +5,14 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
 
 ---
  .gitmodules                                   | 119 +++++------
- TMessagesProj/build.gradle                    | 176 ++++++++++-------
+ TMessagesProj/build.gradle                    | 176 ++++++++++------
  TMessagesProj/proguard-rules.pro              |  15 ++
  TMessagesProj/src/main/AndroidManifest.xml    |   7 +
  .../org/telegram/messenger/BuildVars.java     |  12 +-
  .../telegram/tgnet/ConnectionsManager.java    |   2 +-
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++-
  .../org/telegram/ui/SettingsActivity.java     |  24 +--
- TMessagesProj_App/build.gradle                | 184 +++++++++++++-----
+ TMessagesProj_App/build.gradle                | 191 ++++++++++++++----
  TMessagesProj_App/jni/CMakeLists.txt          |  10 +
  TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   5 +-
@@ -20,7 +20,7 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  .../telegram/plugin/TelegramBuildAppPlugin.kt |  12 +-
  gradle.properties                             |   2 +-
  settings.gradle                               |  43 +++-
- 16 files changed, 430 insertions(+), 227 deletions(-)
+ 16 files changed, 437 insertions(+), 227 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 

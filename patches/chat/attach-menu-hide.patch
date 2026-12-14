@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -8415,6 +8415,10 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8407,6 +8407,10 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          private int linksButton;
          private int richButton;
          private int buttonsCount;
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
  
          public ButtonsAdapter(Context context) {
              mContext = context;
-@@ -8641,80 +8645,80 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8633,80 +8637,80 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
              moneyButton = -1;
  
              if (isPollAttach) {

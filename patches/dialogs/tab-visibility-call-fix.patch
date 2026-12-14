@@ -1,10 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 10:18:56 +0000
+Subject:
+
+---
+ .../src/main/java/org/telegram/ui/MainTabsActivity.java         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -263,4 +263,4 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -262,7 +262,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return ColorUtils.blendARGB(
                  getThemedColor(Theme.key_windowBackgroundGray),
                  (dialogsActivity != null ? dialogsActivity : this).getThemedColor(Theme.key_windowBackgroundWhite),
 -                viewPager != null ? viewPager.getPositionVisibility(positionChats()) : 1);
 +                viewPager != null ? viewPager.getPositionVisibility(MainTabsHelper.chatsPosition()) : 1);
      }
+ 
+     /** The fade over the content behind the tabs; a menu's item lifted out of the content passes under it too. */

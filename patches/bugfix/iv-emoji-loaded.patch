@@ -1,8 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 10:19:15 +0000
+Subject:
+
+---
+ .../src/main/java/org/telegram/ui/ArticleViewer.java        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
-index 9ae462d47a..553bc8a06b 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
-@@ -4167,7 +4167,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -4153,7 +4153,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
          NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.messagePlayingDidReset);
          NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.messagePlayingPlayStateChanged);
          NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.messagePlayingDidStart);
@@ -11,7 +20,7 @@ index 9ae462d47a..553bc8a06b 100644
          if (parentActivity == activity || parentActivity != null && isSheet && sheet != null && sheet.dialog != null) {
              updatePaintColors(this);
              refreshThemeColors();
-@@ -6069,7 +6069,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -6055,7 +6055,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
          NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingDidReset);
          NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingPlayStateChanged);
          NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingDidStart);
@@ -20,7 +29,7 @@ index 9ae462d47a..553bc8a06b 100644
  
          if (activityVisibilityController != null) {
              activityVisibilityController.destroy();
-@@ -16074,7 +16074,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -16060,7 +16060,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
              NotificationCenter.getInstance(currentAccount).removeObserver(ArticleViewer.this, NotificationCenter.messagePlayingDidReset);
              NotificationCenter.getInstance(currentAccount).removeObserver(ArticleViewer.this, NotificationCenter.messagePlayingPlayStateChanged);
              NotificationCenter.getInstance(currentAccount).removeObserver(ArticleViewer.this, NotificationCenter.messagePlayingDidStart);

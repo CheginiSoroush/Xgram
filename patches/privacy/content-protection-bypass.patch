@@ -301,7 +301,7 @@ index 0000000..0000000 100644
              }
              if (f != null && !f.exists()) {
                  f = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), f.getName());
-@@ -14365,7 +14367,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -14351,7 +14353,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
          animatorPollAttachButtonsVisibility.setValue(sendPhotoTypeIsPollMediaEdit, false);
  
@@ -310,7 +310,7 @@ index 0000000..0000000 100644
          if (messageObject != null && messages == null) {
              if (messageObject.messageOwner != null && MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaWebPage && MessageObject.getMedia(messageObject.messageOwner).webpage != null) {
                  TLRPC.WebPage webPage = MessageObject.getMedia(messageObject.messageOwner).webpage;
-@@ -14818,7 +14820,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -14804,7 +14806,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              com.xgram.helpers.media.PhotoViewerHelper.setFooter(menuItem, newMessageObject);
  
              boolean isInvoice = newMessageObject.isInvoice();
@@ -319,7 +319,7 @@ index 0000000..0000000 100644
              if ((isVideo || com.xgram.helpers.media.PhotoViewerHelper.gifAsVideo(newMessageObject)) && !isLivePhoto) {
                  bottomLayout.setVisibility(View.VISIBLE);
                  bottomLayout.setTag(1);
-@@ -15946,7 +15948,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -15932,7 +15934,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  return;
              }
              MessageObject newMessageObject = imagesArr.get(currentIndex);
@@ -328,7 +328,7 @@ index 0000000..0000000 100644
              sameImage = (init || force) && currentMessageObject != null && currentMessageObject.getId() == newMessageObject.getId();
              if (sameImage) {
                  newMessageObject.putInDownloadsStore = currentMessageObject.putInDownloadsStore;
-@@ -17739,7 +17741,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -17725,7 +17727,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              if (chatActivity != null && chatActivity.getCurrentEncryptedChat() != null ||
                  avatarsDialogId != 0 && MessagesController.getInstance(currentAccount).isPeerNoForwards(avatarsDialogId) ||
                  messageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwards(messageObject.getDialogId()) ||
@@ -337,7 +337,7 @@ index 0000000..0000000 100644
                  isPageBlocksNoForwards(pageBlocksAdapter)
              ) {
                  windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
-@@ -19851,7 +19853,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19837,7 +19839,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          final Object parent = adapter.getParentObject();
          if (parent instanceof MessageObject && ((MessageObject) parent).messageOwner != null) {
              final MessageObject messageObject = (MessageObject) parent;

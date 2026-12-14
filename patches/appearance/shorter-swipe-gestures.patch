@@ -9,8 +9,8 @@ Subject: count swipe gestures at half the distance
  .../src/main/java/org/telegram/ui/ChatActivity.java |  8 ++++++--
  .../telegram/ui/Components/SharedMediaLayout.java   |  9 ++++++++-
  .../main/java/org/telegram/ui/DialogsActivity.java  | 13 ++++++++++---
- .../src/main/java/org/telegram/ui/PhotoViewer.java  |  8 ++++++--
- 6 files changed, 32 insertions(+), 10 deletions(-)
+ .../src/main/java/org/telegram/ui/PhotoViewer.java  |  2 +-
+ 6 files changed, 27 insertions(+), 9 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
 index 0000000..0000000 100644
@@ -122,7 +122,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -1506,14 +1506,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -1503,14 +1503,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                  if (Math.abs(velX) > 1500) {
                                      backAnimation = animatingForward ? velX > 0 : velX < 0;
                                  } else {
@@ -146,7 +146,7 @@ index 0000000..0000000 100644
                              }
                          }
                          float dx;
-@@ -2727,7 +2734,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2724,7 +2731,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          @Override
          public float getSwipeThreshold(RecyclerView.ViewHolder viewHolder) {
@@ -159,14 +159,12 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -19814,8 +19814,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19800,7 +19800,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  zooming = false;
                  moving = false;
              } else if (draggingDown) {
 -                if (Math.abs(dragY - ev.getY()) > getContainerViewHeight() / 6.0f) {
--                    closePhoto(true, false);
 +                if (Math.abs(dragY - ev.getY()) > com.xgram.helpers.SwipeSensitivity.adjustPixelCompletion(getContainerViewHeight() / 6.0f)) {
-+                    closePhoto(true, false);
+                     closePhoto(true, false);
                  } else {
                      if (pickerView.getVisibility() == View.VISIBLE) {
-                         toggleActionBar(true, true);

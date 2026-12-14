@@ -33,7 +33,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -1702,6 +1702,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -1699,6 +1699,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              actionBar.setTranslationY(0);
          }
          final float xg_preSearchAlpha = containersAlpha;

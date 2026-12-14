@@ -1452,6 +1452,19 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val DISABLE_CHAT_SWIPE = BoolItem("disable_chat_swipe", false)
 
     @JvmField
+    val SWIPE_ACTIONS_ENABLED = BoolItem("swipe_actions_enabled", false)
+
+    // comma-separated XgSwipeAction ids, ordered by user (order = scrub order)
+    @JvmField
+    val SWIPE_ACTIONS = StringItem("swipe_actions", "2")
+
+    @JvmField
+    val SWIPE_ACTIONS_LOOP = BoolItem("swipe_actions_loop", false)
+
+    @JvmField
+    val SWIPE_ACTIONS_REVERSED = BoolItem("swipe_actions_reversed", false)
+
+    @JvmField
     val HIDE_POPULAR_APPS = BoolItem("hide_popular_apps", true)
 
     @JvmField

@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -33878,10 +33878,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -33877,10 +33877,11 @@ public class ChatActivity extends BaseFragment implements
  
              updateScrimSourceBitmap();
  
@@ -26,7 +26,7 @@ index 0000000..0000000 100644
  
              boolean addGap = false;
  
-@@ -35061,6 +35062,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35060,6 +35061,7 @@ public class ChatActivity extends BaseFragment implements
                      ? com.xgram.helpers.chat.MessageMenuPreviewHelper.create(contentView.getContext(), (ChatMessageCell) v, scrimPopupContainerLayout, reactionsLayout, chatListView.getWidth(), xg_menuBottom - xg_menuTop, this::closeMenu)
                      : null;
              if (xg_column != null) {

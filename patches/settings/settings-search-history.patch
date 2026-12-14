@@ -46,7 +46,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -1043,6 +1043,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1044,6 +1044,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              return true;
          }
  

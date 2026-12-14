@@ -7,7 +7,7 @@ Subject: disable predictive back, or opt into material3-style one
  .../ui/ActionBar/ActionBarLayout.java         | 27 ++++++--
  .../telegram/ui/ActionBar/BottomSheet.java    | 63 ++++++++++++++++++-
  .../ui/Components/AudioPlayerAlert.java       |  5 ++
- .../ui/Components/ChatAttachAlert.java        |  7 +++
+ .../ui/Components/ChatAttachAlert.java        |  6 ++
  .../ui/Components/EmojiPacksAlert.java        |  5 ++
  .../Premium/boosts/BoostPagerBottomSheet.java |  5 ++
  .../telegram/ui/Components/ShareAlert.java    |  5 ++
@@ -21,7 +21,7 @@ Subject: disable predictive back, or opt into material3-style one
  .../recorder/StoryPrivacyBottomSheet.java     |  5 ++
  .../telegram/ui/Wallet/NavBottomSheet.java    |  5 ++
  .../telegram/ui/community/CommunitySheet.java |  5 ++
- 17 files changed, 241 insertions(+), 18 deletions(-)
+ 17 files changed, 240 insertions(+), 18 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
 index 0000000..0000000 100644
@@ -262,7 +262,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -8828,6 +8828,12 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8820,6 +8820,12 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          }
      }
  

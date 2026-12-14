@@ -6,7 +6,7 @@ Subject: Xgram build configuration
 ---
  .gitignore                                    |   3 +
  TMessagesProj/build.gradle                    |  57 +++++++---
- TMessagesProj/jni/CMakeLists.txt              |   3 +
+ TMessagesProj/jni/CMakeLists.txt              |   4 +
  TMessagesProj/jni/exports.map                 |   1 +
  TMessagesProj/proguard-rules.pro              |  13 ++-
  TMessagesProj/src/main/AndroidManifest.xml    |   6 -
@@ -16,7 +16,7 @@ Subject: Xgram build configuration
  build.gradle                                  |  56 +++++++++-
  gradle.properties                             |   2 +-
  settings.gradle                               |   3 +-
- 12 files changed, 187 insertions(+), 110 deletions(-)
+ 12 files changed, 188 insertions(+), 110 deletions(-)
 
 diff --git a/.gitignore b/.gitignore
 index 0000000..0000000 100644

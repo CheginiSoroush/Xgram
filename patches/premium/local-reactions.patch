@@ -86,7 +86,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -25405,7 +25405,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -25404,7 +25404,7 @@ public class ChatActivity extends BaseFragment implements
                  if (!isFeedSearch() && filteredMessagesDict != null) {
                      MessageObject messageObject = filteredMessagesDict.get(msgId);
                      if (messageObject != null) {
@@ -95,7 +95,7 @@ index 0000000..0000000 100644
                          messageObject.forceUpdate = true;
                          messageObject.reactionsChanged = true;
                      }
-@@ -25415,7 +25415,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -25414,7 +25414,7 @@ public class ChatActivity extends BaseFragment implements
                      FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLRPC.TL_messageReactions) args[2]));
                  }
                  if (messageObject != null) {
@@ -104,7 +104,7 @@ index 0000000..0000000 100644
                      updateChangedMessageObject(messageObject, true);
                      invalidateMessagesVisiblePart();
                      if (did == dialog_id) {
-@@ -35563,7 +35563,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35562,7 +35562,7 @@ public class ChatActivity extends BaseFragment implements
      Runnable updateReactionRunnable;
  
      private void showMultipleReactionsPromo(View cell, ReactionsLayoutInBubble.VisibleReaction visibleReaction, int currentChosenReactions) {

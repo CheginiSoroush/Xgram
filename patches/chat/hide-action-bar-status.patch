@@ -4,14 +4,14 @@ Date: Sun, 13 Dec 2026 22:30:00 +0330
 Subject: hide action bar status
 
 ---
- .../src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../org/telegram/ui/Components/ChatAvatarContainer.java     | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
-@@ -1630,8 +1630,14 @@
+@@ -1628,9 +1628,15 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
                  } else if (user.bot) {
                      newStatus = UserObject.getBotStatus(user);
                  } else {
@@ -26,6 +26,4 @@ index 0000000..0000000 100644
 +                    }
                  }
                  newSubtitle = newStatus;
--- 
-2.39.5
-
+             } else {

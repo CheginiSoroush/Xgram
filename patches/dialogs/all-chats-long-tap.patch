@@ -19,7 +19,7 @@ index 0000000..0000000 100644
      private boolean askingForPermissions;
      private int searchViewPagerIndex;
      @Nullable
-@@ -3157,6 +3158,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3154,6 +3155,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      @Override
      public ActionBar createActionBar(Context context) {
          ActionBar actionBar = new ActionBar(context, resourceProvider) {
@@ -45,7 +45,7 @@ index 0000000..0000000 100644
  
              @Override
              public void setTranslationY(float translationY) {
-@@ -7072,6 +7092,24 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7069,6 +7089,24 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          switchToCurrentSelectedMode(false);
      }
  
@@ -70,7 +70,7 @@ index 0000000..0000000 100644
      public MessagesController.DialogFilter xg_getCurrentFilter() {
          if (viewPages == null || viewPages.length == 0 || viewPages[0] == null) {
              return null;
-@@ -7087,13 +7125,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7084,13 +7122,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          if (filter == null) {
              return;
          }
@@ -89,7 +89,7 @@ index 0000000..0000000 100644
      }
  
      private void xg_applyDialogsTitle() {
-@@ -7192,10 +7234,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7189,10 +7231,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      selectWithStableId = true;
                  }
                  filterTabsView.removeTabs();
@@ -105,7 +105,7 @@ index 0000000..0000000 100644
                          filterTabsView.xg_addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked, "\uD83D\uDCAC");
                      } else {
                          final MessagesController.DialogFilter filter = filters.get(a);
-@@ -7219,11 +7265,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7216,11 +7262,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          viewPages[0].selectedType = id;
                      }
                  }
@@ -120,7 +120,7 @@ index 0000000..0000000 100644
                      if (snapped != viewPages[a].selectedType) {
                          viewPages[a].selectedType = snapped;
                          if (a == 0) updateCurrentTab = true;
-@@ -7242,6 +7290,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7239,6 +7287,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
          } else {

@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -8017,6 +8017,9 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -8009,6 +8009,9 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          if (topCommentTextView != null) {
              topCommentTextView.onDestroy();
          }

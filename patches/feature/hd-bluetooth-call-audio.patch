@@ -6,7 +6,8 @@ Subject: Play call audio as media on Bluetooth to avoid the low-quality HFP prof
 ---
  .../telegram/messenger/voip/VoIPService.java  | 39 +++++++++++++++----
  .../java/org/telegram/ui/VoIPFragment.java    |  4 +-
- 2 files changed, 34 insertions(+), 9 deletions(-)
+ .../org/webrtc/audio/WebRtcAudioTrack.java    | 33 ++++++++++++++++
+ 3 files changed, 67 insertions(+), 9 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
 index 0000000..0000000 100755
@@ -174,32 +175,31 @@ diff --git a/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcA
 index 0000000..0000000 100644
 --- a/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java
 +++ b/TMessagesProj_Modules/webrtc/src/main/java/org/webrtc/audio/WebRtcAudioTrack.java
-@@ -15,3 +15,4 @@ package org.webrtc.audio;
+@@ -13,6 +13,7 @@ package org.webrtc.audio;
+ import android.annotation.TargetApi;
+ import android.content.Context;
  import android.media.AudioAttributes;
 +import android.media.AudioDeviceInfo;
  import android.media.AudioFormat;
  import android.media.AudioManager;
-@@ -27,6 +28,7 @@
- import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackErrorCallback;
+ import android.media.AudioTrack;
+@@ -28,6 +29,7 @@ import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackErrorCallback;
  import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStartErrorCode;
  import org.webrtc.audio.JavaAudioDeviceModule.AudioTrackStateCallback;
  
 +public
  class WebRtcAudioTrack {
    private static final String TAG = "WebRtcAudioTrackExternal";
-@@ -274,6 +275,7 @@
-     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-       initialBufferSizeInFrames = audioTrack.getBufferSizeInFrames();
+ 
+@@ -276,6 +278,7 @@ class WebRtcAudioTrack {
      } else {
        initialBufferSizeInFrames = -1;
      }
 +    xg_onAudioTrackCreated(audioTrack);
      logMainParameters();
-@@ -553,15 +555,45 @@ public class WebRtcAudioTrack {
-   // Sets all samples to be played out to zero if `mute` is true, i.e.,
-   // ensures that the speaker is muted.
-   public void setSpeakerMute(boolean mute) {
-     Logging.w(TAG, "setSpeakerMute(" + mute + ")");
+     logMainParametersExtended();
+     return minBufferSizeInBytes;
+@@ -556,9 +559,39 @@ class WebRtcAudioTrack {
      speakerMute = mute;
    }
  
@@ -239,5 +239,3 @@ index 0000000..0000000 100644
      if (audioTrack != null) {
        audioTrack.release();
        audioTrack = null;
-     }
-   }

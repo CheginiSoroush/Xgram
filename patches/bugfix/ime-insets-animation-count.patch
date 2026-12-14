@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  import java.util.List;
  
  import me.vkryl.core.BitwiseUtils;
-@@ -63,6 +64,10 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
+@@ -64,6 +65,10 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
      // until its own first frame, so eviction requires missing several consecutive dispatches.
      private static final int XG_ABSENT_DISPATCHES_TO_EVICT = 3;
  
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
      public boolean hasActiveAnimations() {
          return !xg_activeImeAnimations.isEmpty();
      }
-@@ -114,8 +119,16 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
+@@ -115,8 +120,16 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
          }
      }
  
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
          if (BitwiseUtils.hasFlag(animation.getTypeMask(), WindowInsetsCompat.Type.ime())) {
              xg_trackAnimation(animation);
          }
-@@ -125,6 +138,11 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
+@@ -126,6 +139,11 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
      @Override
      public void onEnd(@NonNull WindowInsetsAnimationCompat animation) {
          super.onEnd(animation);

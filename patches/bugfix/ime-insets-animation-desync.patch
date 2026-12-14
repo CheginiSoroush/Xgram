@@ -4,9 +4,9 @@ Date: Thu, 23 Jul 2026 07:02:27 +0400
 Subject: Fix chat permanently not following keyboard during predictive back
 
 ---
- .../inset/WindowAnimatedInsetsProvider.java   | 72 +++++++++++++++++--
+ .../inset/WindowAnimatedInsetsProvider.java   | 71 +++++++++++++++++--
  .../inset/WindowInsetsStateHolder.java        |  2 +-
- 2 files changed, 68 insertions(+), 6 deletions(-)
+ 2 files changed, 68 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowAnimatedInsetsProvider.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowAnimatedInsetsProvider.java
 index 0000000..0000000 100644
@@ -33,8 +33,7 @@ index 0000000..0000000 100644
  
          if (BitwiseUtils.hasFlag(typeMask, WindowInsetsCompat.Type.ime())) {
              dispatchWindowInsetsAnimationChange(insets);
-@@ -46,24 +52,81 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
-         return insets;
+@@ -47,23 +53,80 @@ public class WindowAnimatedInsetsProvider extends WindowInsetsAnimationCompat.Ca
      }
  
      private int activeAnimationsCounter;

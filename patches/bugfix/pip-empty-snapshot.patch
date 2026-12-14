@@ -4,9 +4,9 @@ Date: Sat, 20 Jun 2026 16:21:05 +0400
 Subject: hopefully fix pip opening with failed red snapshot
 
 ---
- .../telegram/messenger/AndroidUtilities.java  |  5 +-
- .../java/org/telegram/ui/PhotoViewer.java     | 46 ++++++++++++-------
- 2 files changed, 33 insertions(+), 18 deletions(-)
+ .../telegram/messenger/AndroidUtilities.java  |  5 +--
+ .../java/org/telegram/ui/PhotoViewer.java     | 32 +++++++++----------
+ 2 files changed, 19 insertions(+), 18 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 index 0000000..0000000 100644
@@ -58,51 +58,39 @@ index 0000000..0000000 100644
                                  animation.replaceAnimatedBitmap(toBitmap);
                                  animation.invalidateInternal();
                              });
-@@ -9237,30 +9241,26 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
-         if (videoSurfaceView != null) {
-             videoPlayer.player.pause();
-             if (usedSurfaceView) {
+@@ -9240,27 +9244,23 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  Bitmap bitmap = Bitmaps.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
                  awaitBeforeAnimation = true;
                  final boolean[] started = new boolean[1];
 -                AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, () -> {
-+                AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, success -> {
 -                    if (textureImageView != null) {
--                        textureImageView.setImageBitmap(bitmap);
--                        textureImageView.setVisibility(View.VISIBLE);
--                        if (videoSurfaceView != null) {
--                            videoSurfaceView.setVisibility(View.INVISIBLE);
--                        }
--                        if (!started[0]) {
--                            started[0] = true;
--                            start.run();
--                        }
--                    }
++                AndroidUtilities.getBitmapFromSurface(videoSurfaceView, bitmap, success -> {
 +                    if (started[0]) {
 +                        return;
 +                    }
 +                    // on failed capture keep the live surface and let it animate instead of flashing an empty (red) snapshot
 +                    if (success && textureImageView != null) {
-+                        textureImageView.setImageBitmap(bitmap);
-+                        textureImageView.setVisibility(View.VISIBLE);
-+                        if (videoSurfaceView != null) {
-+                            videoSurfaceView.setVisibility(View.INVISIBLE);
-+                        }
-+                    }
+                         textureImageView.setImageBitmap(bitmap);
+                         textureImageView.setVisibility(View.VISIBLE);
+                         if (videoSurfaceView != null) {
+                             videoSurfaceView.setVisibility(View.INVISIBLE);
+                         }
+-                        if (!started[0]) {
+-                            started[0] = true;
+-                            start.run();
+-                        }
+                     }
 +                    started[0] = true;
 +                    start.run();
                  });
                  AndroidUtilities.runOnUIThread(() -> {
--                    if (!started[0]) {
+                     if (!started[0]) {
 -                        if (textureImageView != null) {
 -                            textureImageView.setVisibility(View.VISIBLE);
 -                        }
 -                        if (videoSurfaceView != null) {
 -                            videoSurfaceView.setVisibility(View.INVISIBLE);
 -                        }
--                        started[0] = true;
--                        start.run();
-+                    if (!started[0]) {
-+                        started[0] = true;
-+                        start.run();
+                         started[0] = true;
+                         start.run();
                      }

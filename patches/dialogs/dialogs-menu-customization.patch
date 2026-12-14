@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13938,42 +13938,44 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13935,42 +13935,44 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          } else {
              isCurrentThemeDark = Theme.isCurrentThemeDark();
          }
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
          io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> {
              presentFragment(new ContactsActivity(null));
          });
-@@ -13982,23 +13984,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13979,23 +13981,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          });
          io.addGap();
          final boolean xg_needNewMessage = !DialogsFabHelper.hasNewMessage();
@@ -126,7 +126,7 @@ index 0000000..0000000 100644
                  presentFragment(new WalletActivity());
              });
          } else {
-@@ -14027,7 +14031,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14024,7 +14028,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
          }
@@ -136,7 +136,7 @@ index 0000000..0000000 100644
              io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
                  presentFragment(new SettingsActivity());
              });
-@@ -14048,7 +14053,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14045,7 +14050,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              final boolean proxyVisible = proxyEnabled && !TextUtils.isEmpty(proxyAddress)
                      || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty();
  

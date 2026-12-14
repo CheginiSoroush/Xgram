@@ -4,8 +4,8 @@ Date: Tue, 1 Sep 2026 00:20:31 +0400
 Subject: lock scroll/swipes when long-tap scrim is rendered in ChatActivity
 
 ---
- .../java/org/telegram/ui/ChatActivity.java    | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ .../java/org/telegram/ui/ChatActivity.java    | 37 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 7 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
@@ -49,9 +49,7 @@ index 0000000..0000000 100644
              && (quickShareSelectorOverlay == null || !quickShareSelectorOverlay.isActive());
      }
  
-@@ -46313,6 +46319,23 @@ public class ChatActivity extends BaseFragment implements
-     /** The link a tap on `span` opens, as News's rule reads it (FeedTelemetry.linkKind); null: none. */
-     private static String feedUrl(CharacterStyle span) {
+@@ -46315,6 +46321,23 @@ public class ChatActivity extends BaseFragment implements
          return span instanceof URLSpanUserMention ? "@" : span instanceof URLSpan && !(span instanceof FormattedDateSpan) ? ((URLSpan) span).getURL() : null;
      }
  
@@ -73,7 +71,9 @@ index 0000000..0000000 100644
 +    }
 +
      public void didLongPressLink(ChatMessageCell cell, MessageObject messageObject, CharacterStyle span, String str) {
-@@ -46475,7 +46496,7 @@ public class ChatActivity extends BaseFragment implements
+         // An open from this menu is the tap's open_link / open_iv, under the same guard and hold.
+         final Runnable feed = () -> { if (messageMetricsView != null) messageMetricsView.feedLink(messageObject, feedUrl(span)); };
+@@ -46475,7 +46498,7 @@ public class ChatActivity extends BaseFragment implements
          } else {
              dialog.setScrim(cell, span, null);
          }
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
      }
  
      public void didLongPressFormattedDate(ChatMessageCell cell, CharacterStyle span, String originalText, TLRPC.TL_messageEntityFormattedDate entity) {
-@@ -46555,7 +46576,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46555,7 +46578,7 @@ public class ChatActivity extends BaseFragment implements
  
          dialog.setItemOptions(options);
          dialog.setScrim(cell, span, s);
@@ -91,7 +91,7 @@ index 0000000..0000000 100644
      }
  
  
-@@ -46652,7 +46673,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46652,7 +46675,7 @@ public class ChatActivity extends BaseFragment implements
  
              dialog.setItemOptions(options);
              dialog.setScrim(cell, link, null);
@@ -100,7 +100,7 @@ index 0000000..0000000 100644
          }), null, null, 0, getMessagesController().webFileDatacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
          progress.onCancel(() -> getConnectionsManager().cancelRequest(reqId, true));
          progress.init();
-@@ -46705,7 +46726,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46705,7 +46728,7 @@ public class ChatActivity extends BaseFragment implements
  
              dialog.setItemOptions(options);
              dialog.setScrim(cell, link, null);
@@ -109,7 +109,7 @@ index 0000000..0000000 100644
          };
          if (true || BuildVars.DEBUG_PRIVATE_VERSION) {
              TL_account.checkUsername req2 = new TL_account.checkUsername();
-@@ -46945,7 +46966,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46945,7 +46968,7 @@ public class ChatActivity extends BaseFragment implements
              } else {
                  dialog.setScrim(cell, link, null);
              }

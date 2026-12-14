@@ -1,171 +1,21 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 14 Dec 2026 03:00:00 +0330
+Date: Mon, 14 Dec 2026 03:00:00 +0330
 Subject: show poll results before voting (port exteraGram, incl. anonymous probe)
 
 ---
- 
- 0 file changed, 0 insertions(+), 0 deletions(-)
----
- TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java | 53 +++++++++++++++++++++++++++++++++++++++++++---------- | TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java | 6 ++++-- | TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++- | TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java | 8 +++++++- | TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java | 15 ++++++++++++++-
+ .../messenger/MessagesController.java         | 65 ++++++++++++++++++-
+ .../messenger/SendMessagesHelper.java         |  8 ++-
+ .../telegram/ui/Cells/ChatMessageCell.java    |  6 +-
+ .../telegram/ui/Cells/ChatMessagePoll.java    | 53 ++++++++++++---
+ .../poll/buttons/PollButtonDrawable.java      | 15 ++++-
  5 files changed, 132 insertions(+), 15 deletions(-)
 
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
-@@ -142,6 +142,23 @@
-         this.cell = cell;
-     }
- 
-+    static boolean xgIsPollResultsPreviewEnabled(MessageObject messageObject, TLRPC.TL_messageMediaPoll media) {
-+        return messageObject != null
-+                && media != null
-+                && (messageObject.forceShowPollResults
-+                || com.xgram.XgConfig.SHOW_POLL_RESULTS_BEFORE_VOTING.getValue()
-+                && media.poll != null
-+                && media.results != null
-+                && media.results.total_voters > 0
-+                && !media.results.results.isEmpty()
-+                && !media.poll.closed
-+                && (!media.poll.hide_results_until_close || media.poll.creator));
-+    }
-+
-+    private boolean xgShouldDrawVoteControlsInPreview(MessageObject messageObject) {
-+        return messageObject != null && cell.pollResultsPreview && !messageObject.forceShowPollResults && !cell.pollVoted && !cell.pollClosed;
-+    }
-+
-     void setMessageContentIfPoll(final MessageObject messageObject, boolean messageIdChanged) {
-         if (cell.timerParticles == null) {
-             cell.timerParticles = new TimerParticles();
-@@ -168,7 +185,7 @@
-             total_voters = media.results.total_voters;
-             timerTransitionProgress = media.poll.close_date - ConnectionsManager.getInstance(cell.currentAccount).getCurrentTime() < 60 ? 0.0f : 1.0f;
-             cell.pollClosed = media.poll.closed;
--            cell.pollResultsPreview = messageObject.forceShowPollResults;
-+            cell.pollResultsPreview = xgIsPollResultsPreviewEnabled(messageObject, media);
-             hideResults = media.poll.hide_results_until_close;
-             title = media.poll.question;
-             if (cell.pollClosed) {
-@@ -722,6 +739,14 @@
-             }
-         }
-         normalizePollPercents(hasDifferent, restPercent, sortedPollButtons);
-+        if (xgShouldDrawVoteControlsInPreview(messageObject)) {
-+            for (int b = 0, N2 = cell.pollButtons.size(); b < N2; b++) {
-+                PollButton button = cell.pollButtons.get(b);
-+                if (button.pollButtonDrawable != null) {
-+                    button.pollButtonDrawable.setVotersCount(button.count, button.percent, false);
-+                }
-+            }
-+        }
-         int width = cell.backgroundWidth - dp(76);
-         for (int b = 0, N2 = cell.pollButtons.size(); b < N2; b++) {
-             PollButton button = cell.pollButtons.get(b);
-@@ -823,7 +848,7 @@
-         }
- 
-         final TLRPC.PollResults results = media.results;
--        final boolean canViewHiddenResultsWithoutVote = !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
-+        final boolean canViewHiddenResultsWithoutVote = !cell.pollResultsPreview && !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
-         final boolean canVote = !cell.pollVoted && !cell.pollClosed && !hasVoteRestrictions;
-         final boolean isAnonymousPoll = !media.poll.public_voters;
- 
-@@ -1699,6 +1724,13 @@
-         final boolean todoAllowed = todo && cell.currentMessageObject.canCompleteTodo();
-         final boolean isVotedButHiddenResults = cell.pollVoted && !hasResults && hideResults;
-         final int buttonAlpha = (int) (animateAnswerAlpha && !isVotedButHiddenResults ? 255 * Math.min((cell.pollUnvoteInProgress ? 1.0f - animationProgress : animationProgress) / 0.3f, 1.0f) : 255);
-+        final boolean xgDrawVoteControlsInPreview = xgShouldDrawVoteControlsInPreview(cell.currentMessageObject);
-+        final boolean xgDrawVoteControls = todo
-+                || !cell.pollVoted && !cell.pollClosed
-+                && (!cell.pollResultsPreview || xgDrawVoteControlsInPreview)
-+                && !(hasVoteRestrictions && (!hideResults || hasResults))
-+                || isVotedButHiddenResults
-+                || animateAnswerAlpha;
- 
-         for (int a = Math.max(cell.firstVisiblePollButton, 0); a <= Math.min(cell.lastVisiblePollButton == -1 ? Integer.MAX_VALUE : cell.lastVisiblePollButton, cell.pollButtons.size() - 1); a++) {
-             PollButton button = cell.pollButtons.get(a);
-@@ -1801,20 +1833,21 @@
-                     Theme.chat_docBackPaint.setAlpha((int) (buttonAlpha * oldAlpha));
-                 }
- 
--                final boolean drawChosenCheckbox = button.chosen || button.prevChosen || cell.lastPoll != null && cell.lastPoll.quiz && button.correct && (cell.pollVoted || cell.pollClosed || cell.pollResultsPreview || (hasVoteRestrictions && (!hideResults || hasResults)));
-+                final boolean drawChosenCheckbox = !xgDrawVoteControlsInPreview && (button.chosen || button.prevChosen || cell.lastPoll != null && cell.lastPoll.quiz && button.correct && (cell.pollVoted || cell.pollClosed || cell.pollResultsPreview || (hasVoteRestrictions && (!hideResults || hasResults))));
- 
-                 int currentPercent = MathUtils.clamp((int) Math.ceil(button.prevPercent + (button.percent - button.prevPercent) * animationProgress), 0, 100);
--                String text = String.format("%d%%", currentPercent);
--                int width = (int) Math.ceil(Theme.chat_instantViewPaint.measureText(text));
--                canvas.drawText(text, -dp(6.5f) - width, dp(14) + (drawChosenCheckbox && button.title != null && button.title.getLineCount() < 2 ? cell.resultsPollButtonOffset : 0), Theme.chat_instantViewPaint);
-+                if (!xgDrawVoteControlsInPreview) {
-+                    String text = String.format("%d%%", currentPercent);
-+                    int width = (int) Math.ceil(Theme.chat_instantViewPaint.measureText(text));
-+                    canvas.drawText(text, -dp(6.5f) - width, dp(14) + (drawChosenCheckbox && button.title != null && button.title.getLineCount() < 2 ? cell.resultsPollButtonOffset : 0), Theme.chat_instantViewPaint);
-+                }
- 
--                width = cell.backgroundWidth - dp(76);
-                 float currentPercentProgress = button.prevPercentProgress + (button.percentProgress - button.prevPercentProgress) * animationProgress;
- 
-                 if (!isVotedButHiddenResults) {
-                     final int lineColor = Theme.chat_docBackPaint.getColor();
-                     final int lineAlpha = Color.alpha(lineColor);
--                    final float lineWidth = width - (withMediaInAnswers ? dp(37.33f) : 0);
-+                    final float lineWidth = cell.backgroundWidth - dp(76) - (withMediaInAnswers ? dp(37.33f) : 0);
-                     Theme.chat_docBackPaint.setColor(ColorUtils.setAlphaComponent(color1, 16 * lineAlpha / 255));
-                     cell.rect.set(Math.max(lineWidth * currentPercentProgress - dp(2), 0), bh + dp(6), lineWidth, bh + dp(11));
-                     canvas.drawRoundRect(cell.rect, dp(2), dp(2), Theme.chat_docBackPaint);
-@@ -1851,7 +1884,7 @@
-             }
- 
- 
--            if (todo || !cell.pollVoted && !cell.pollClosed && !cell.pollResultsPreview && !(hasVoteRestrictions && (!hideResults || hasResults)) || isVotedButHiddenResults || animateAnswerAlpha) {
-+            if (xgDrawVoteControls) {
-                 if (cell.isDrawSelectionBackground()) {
-                     Theme.chat_replyLinePaint.setColor(cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outVoiceSeekbarSelected : Theme.key_chat_inVoiceSeekbarSelected));
-                 } else {
-@@ -1983,7 +2016,7 @@
-                 canvas.restore();
-             }
- 
--            if (!cell.pollVoted && !cell.pollClosed && !cell.pollResultsPreview || isVotedButHiddenResults || animateAnswerAlpha) {
-+            if (xgDrawVoteControls && !cell.pollResultsPreview) {
-                 final int oldPaintColor = Theme.chat_replyLinePaint.getColor();
-                 if (cell.isDrawSelectionBackground()) {
-                     Theme.chat_replyLinePaint.setColor(cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outVoiceSeekbarSelected : Theme.key_chat_inVoiceSeekbarSelected));
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -6378,11 +6378,13 @@
-             ArrayList<TLRPC.PollAnswerVoters> newResults = null;
-             TLRPC.Poll newPoll = null;
-             int newVoters = 0;
-+            boolean newPollResultsPreview = false;
-             if (MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaPoll) {
-                 TLRPC.TL_messageMediaPoll mediaPoll = (TLRPC.TL_messageMediaPoll) MessageObject.getMedia(messageObject.messageOwner);
-                 newResults = mediaPoll.results.results;
-                 newPoll = mediaPoll.poll;
-                 newVoters = mediaPoll.results.total_voters;
-+                newPollResultsPreview = ChatMessagePoll.xgIsPollResultsPreviewEnabled(messageObject, mediaPoll);
-             }
-             if (newResults != null && lastPollResults != null && newVoters != lastPollResultsVoters) {
-                 pollChanged = true;
-@@ -6390,7 +6392,7 @@
-             if (!pollChanged && newResults != lastPollResults) {
-                 pollChanged = true;
-             }
--            if (!pollChanged && (messageObject.forceShowPollResults != pollResultsPreview)) {
-+            if (!pollChanged && newPollResultsPreview != pollResultsPreview) {
-                 pollChanged = true;
-             }
-             if (lastPoll != newPoll && (lastPoll != null && lastPoll.closed) != newPoll.closed) {
-@@ -6403,7 +6405,7 @@
-             animatePollAvatars = false;
-             if (pollChanged && attachedToWindow) {
-                 pollAnimationProgressTime = 0.0f;
--                if ((pollVoted || pollResultsPreview) && !(messageObject.isVoted() || messageObject.forceShowPollResults)) {
-+                if ((pollVoted || pollResultsPreview) && !(messageObject.isVoted() || newPollResultsPreview)) {
-                     pollUnvoteInProgress = true;
-                 }
-                 animatePollAvatars = lastPollResultsVoters == 0 || lastPollResultsVoters != 0 && newVoters == 0;
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -8893,6 +8893,7 @@
+@@ -8893,6 +8893,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                      minExpireTime = Math.min(minExpireTime, mediaPoll.poll.close_date - currentServerTime);
                                  }
                              }
@@ -173,7 +23,7 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
                              if (Math.abs(time - messageObject.pollLastCheckTime) < timeout) {
                                  if (!messageObject.pollVisibleOnScreen && !expired) {
                                      array.remove(messageObject.getId());
-@@ -8904,7 +8905,8 @@
+@@ -8904,7 +8905,8 @@ public class MessagesController extends BaseController implements NotificationCe
                                  TLRPC.TL_messages_getPollResults req = new TLRPC.TL_messages_getPollResults();
                                  req.peer = getInputPeer(messageObject.getDialogId());
                                  req.msg_id = messageObject.getId();
@@ -183,7 +33,7 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
                                  getConnectionsManager().sendRequest(req, (response, error) -> {
                                      if (error == null) {
                                          TLRPC.Updates updates = (TLRPC.Updates) response;
-@@ -8920,6 +8922,17 @@
+@@ -8920,6 +8922,17 @@ public class MessagesController extends BaseController implements NotificationCe
                                              }
                                          }
                                          processUpdates(updates, false);
@@ -201,7 +51,7 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
                                      }
                                  });
                              }
-@@ -12742,6 +12755,51 @@
+@@ -12742,6 +12755,51 @@ public class MessagesController extends BaseController implements NotificationCe
          });
      }
  
@@ -253,7 +103,7 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
      public void addToPollsQueue(long dialogId, ArrayList<MessageObject> visibleObjects) {
          SparseArray<MessageObject> array = pollsToCheck.get(dialogId);
          if (array == null) {
-@@ -12776,6 +12834,11 @@
+@@ -12776,6 +12834,11 @@ public class MessagesController extends BaseController implements NotificationCe
              } else {
                  array.put(id, messageObject);
              }
@@ -265,9 +115,11 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
          }
          if (hasExpiredPolls) {
              lastViewsCheckTime = 0;
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -4010,6 +4010,10 @@
+@@ -4010,6 +4010,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
      }
  
      public int sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable) {
@@ -278,7 +130,7 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
          if (messageObject == null) {
              return 0;
          }
-@@ -4036,7 +4040,9 @@
+@@ -4036,7 +4040,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          return getConnectionsManager().sendRequest(req, (response, error) -> {
              if (error == null) {
                  voteSendTime.put(messageObject.getPollId(), 0L);
@@ -289,9 +141,168 @@ Subject: show poll results before voting (port exteraGram, incl. anonymous probe
                  voteSendTime.put(messageObject.getPollId(), SystemClock.elapsedRealtime());
              }
              AndroidUtilities.runOnUIThread(() -> {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -6378,11 +6378,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             ArrayList<TLRPC.PollAnswerVoters> newResults = null;
+             TLRPC.Poll newPoll = null;
+             int newVoters = 0;
++            boolean newPollResultsPreview = false;
+             if (MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaPoll) {
+                 TLRPC.TL_messageMediaPoll mediaPoll = (TLRPC.TL_messageMediaPoll) MessageObject.getMedia(messageObject.messageOwner);
+                 newResults = mediaPoll.results.results;
+                 newPoll = mediaPoll.poll;
+                 newVoters = mediaPoll.results.total_voters;
++                newPollResultsPreview = ChatMessagePoll.xgIsPollResultsPreviewEnabled(messageObject, mediaPoll);
+             }
+             if (newResults != null && lastPollResults != null && newVoters != lastPollResultsVoters) {
+                 pollChanged = true;
+@@ -6390,7 +6392,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             if (!pollChanged && newResults != lastPollResults) {
+                 pollChanged = true;
+             }
+-            if (!pollChanged && (messageObject.forceShowPollResults != pollResultsPreview)) {
++            if (!pollChanged && newPollResultsPreview != pollResultsPreview) {
+                 pollChanged = true;
+             }
+             if (lastPoll != newPoll && (lastPoll != null && lastPoll.closed) != newPoll.closed) {
+@@ -6403,7 +6405,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             animatePollAvatars = false;
+             if (pollChanged && attachedToWindow) {
+                 pollAnimationProgressTime = 0.0f;
+-                if ((pollVoted || pollResultsPreview) && !(messageObject.isVoted() || messageObject.forceShowPollResults)) {
++                if ((pollVoted || pollResultsPreview) && !(messageObject.isVoted() || newPollResultsPreview)) {
+                     pollUnvoteInProgress = true;
+                 }
+                 animatePollAvatars = lastPollResultsVoters == 0 || lastPollResultsVoters != 0 && newVoters == 0;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
+@@ -142,6 +142,23 @@ class ChatMessagePoll {
+         this.cell = cell;
+     }
+ 
++    static boolean xgIsPollResultsPreviewEnabled(MessageObject messageObject, TLRPC.TL_messageMediaPoll media) {
++        return messageObject != null
++                && media != null
++                && (messageObject.forceShowPollResults
++                || com.xgram.XgConfig.SHOW_POLL_RESULTS_BEFORE_VOTING.getValue()
++                && media.poll != null
++                && media.results != null
++                && media.results.total_voters > 0
++                && !media.results.results.isEmpty()
++                && !media.poll.closed
++                && (!media.poll.hide_results_until_close || media.poll.creator));
++    }
++
++    private boolean xgShouldDrawVoteControlsInPreview(MessageObject messageObject) {
++        return messageObject != null && cell.pollResultsPreview && !messageObject.forceShowPollResults && !cell.pollVoted && !cell.pollClosed;
++    }
++
+     void setMessageContentIfPoll(final MessageObject messageObject, boolean messageIdChanged) {
+         if (cell.timerParticles == null) {
+             cell.timerParticles = new TimerParticles();
+@@ -168,7 +185,7 @@ class ChatMessagePoll {
+             total_voters = media.results.total_voters;
+             timerTransitionProgress = media.poll.close_date - ConnectionsManager.getInstance(cell.currentAccount).getCurrentTime() < 60 ? 0.0f : 1.0f;
+             cell.pollClosed = media.poll.closed;
+-            cell.pollResultsPreview = messageObject.forceShowPollResults;
++            cell.pollResultsPreview = xgIsPollResultsPreviewEnabled(messageObject, media);
+             hideResults = media.poll.hide_results_until_close;
+             title = media.poll.question;
+             if (cell.pollClosed) {
+@@ -722,6 +739,14 @@ class ChatMessagePoll {
+             }
+         }
+         normalizePollPercents(hasDifferent, restPercent, sortedPollButtons);
++        if (xgShouldDrawVoteControlsInPreview(messageObject)) {
++            for (int b = 0, N2 = cell.pollButtons.size(); b < N2; b++) {
++                PollButton button = cell.pollButtons.get(b);
++                if (button.pollButtonDrawable != null) {
++                    button.pollButtonDrawable.setVotersCount(button.count, button.percent, false);
++                }
++            }
++        }
+         int width = cell.backgroundWidth - dp(76);
+         for (int b = 0, N2 = cell.pollButtons.size(); b < N2; b++) {
+             PollButton button = cell.pollButtons.get(b);
+@@ -823,7 +848,7 @@ class ChatMessagePoll {
+         }
+ 
+         final TLRPC.PollResults results = media.results;
+-        final boolean canViewHiddenResultsWithoutVote = !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
++        final boolean canViewHiddenResultsWithoutVote = !cell.pollResultsPreview && !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
+         final boolean canVote = !cell.pollVoted && !cell.pollClosed && !hasVoteRestrictions;
+         final boolean isAnonymousPoll = !media.poll.public_voters;
+ 
+@@ -1699,6 +1724,13 @@ class ChatMessagePoll {
+         final boolean todoAllowed = todo && cell.currentMessageObject.canCompleteTodo();
+         final boolean isVotedButHiddenResults = cell.pollVoted && !hasResults && hideResults;
+         final int buttonAlpha = (int) (animateAnswerAlpha && !isVotedButHiddenResults ? 255 * Math.min((cell.pollUnvoteInProgress ? 1.0f - animationProgress : animationProgress) / 0.3f, 1.0f) : 255);
++        final boolean xgDrawVoteControlsInPreview = xgShouldDrawVoteControlsInPreview(cell.currentMessageObject);
++        final boolean xgDrawVoteControls = todo
++                || !cell.pollVoted && !cell.pollClosed
++                && (!cell.pollResultsPreview || xgDrawVoteControlsInPreview)
++                && !(hasVoteRestrictions && (!hideResults || hasResults))
++                || isVotedButHiddenResults
++                || animateAnswerAlpha;
+ 
+         for (int a = Math.max(cell.firstVisiblePollButton, 0); a <= Math.min(cell.lastVisiblePollButton == -1 ? Integer.MAX_VALUE : cell.lastVisiblePollButton, cell.pollButtons.size() - 1); a++) {
+             PollButton button = cell.pollButtons.get(a);
+@@ -1801,20 +1833,21 @@ class ChatMessagePoll {
+                     Theme.chat_docBackPaint.setAlpha((int) (buttonAlpha * oldAlpha));
+                 }
+ 
+-                final boolean drawChosenCheckbox = button.chosen || button.prevChosen || cell.lastPoll != null && cell.lastPoll.quiz && button.correct && (cell.pollVoted || cell.pollClosed || cell.pollResultsPreview || (hasVoteRestrictions && (!hideResults || hasResults)));
++                final boolean drawChosenCheckbox = !xgDrawVoteControlsInPreview && (button.chosen || button.prevChosen || cell.lastPoll != null && cell.lastPoll.quiz && button.correct && (cell.pollVoted || cell.pollClosed || cell.pollResultsPreview || (hasVoteRestrictions && (!hideResults || hasResults))));
+ 
+                 int currentPercent = MathUtils.clamp((int) Math.ceil(button.prevPercent + (button.percent - button.prevPercent) * animationProgress), 0, 100);
+-                String text = String.format("%d%%", currentPercent);
+-                int width = (int) Math.ceil(Theme.chat_instantViewPaint.measureText(text));
+-                canvas.drawText(text, -dp(6.5f) - width, dp(14) + (drawChosenCheckbox && button.title != null && button.title.getLineCount() < 2 ? cell.resultsPollButtonOffset : 0), Theme.chat_instantViewPaint);
++                if (!xgDrawVoteControlsInPreview) {
++                    String text = String.format("%d%%", currentPercent);
++                    int width = (int) Math.ceil(Theme.chat_instantViewPaint.measureText(text));
++                    canvas.drawText(text, -dp(6.5f) - width, dp(14) + (drawChosenCheckbox && button.title != null && button.title.getLineCount() < 2 ? cell.resultsPollButtonOffset : 0), Theme.chat_instantViewPaint);
++                }
+ 
+-                width = cell.backgroundWidth - dp(76);
+                 float currentPercentProgress = button.prevPercentProgress + (button.percentProgress - button.prevPercentProgress) * animationProgress;
+ 
+                 if (!isVotedButHiddenResults) {
+                     final int lineColor = Theme.chat_docBackPaint.getColor();
+                     final int lineAlpha = Color.alpha(lineColor);
+-                    final float lineWidth = width - (withMediaInAnswers ? dp(37.33f) : 0);
++                    final float lineWidth = cell.backgroundWidth - dp(76) - (withMediaInAnswers ? dp(37.33f) : 0);
+                     Theme.chat_docBackPaint.setColor(ColorUtils.setAlphaComponent(color1, 16 * lineAlpha / 255));
+                     cell.rect.set(Math.max(lineWidth * currentPercentProgress - dp(2), 0), bh + dp(6), lineWidth, bh + dp(11));
+                     canvas.drawRoundRect(cell.rect, dp(2), dp(2), Theme.chat_docBackPaint);
+@@ -1851,7 +1884,7 @@ class ChatMessagePoll {
+             }
+ 
+ 
+-            if (todo || !cell.pollVoted && !cell.pollClosed && !cell.pollResultsPreview && !(hasVoteRestrictions && (!hideResults || hasResults)) || isVotedButHiddenResults || animateAnswerAlpha) {
++            if (xgDrawVoteControls) {
+                 if (cell.isDrawSelectionBackground()) {
+                     Theme.chat_replyLinePaint.setColor(cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outVoiceSeekbarSelected : Theme.key_chat_inVoiceSeekbarSelected));
+                 } else {
+@@ -1983,7 +2016,7 @@ class ChatMessagePoll {
+                 canvas.restore();
+             }
+ 
+-            if (!cell.pollVoted && !cell.pollClosed && !cell.pollResultsPreview || isVotedButHiddenResults || animateAnswerAlpha) {
++            if (xgDrawVoteControls && !cell.pollResultsPreview) {
+                 final int oldPaintColor = Theme.chat_replyLinePaint.getColor();
+                 if (cell.isDrawSelectionBackground()) {
+                     Theme.chat_replyLinePaint.setColor(cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outVoiceSeekbarSelected : Theme.key_chat_inVoiceSeekbarSelected));
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
-@@ -268,7 +268,20 @@
+@@ -268,7 +268,20 @@ public class PollButtonDrawable extends Drawable implements DownloadController.F
  
  
      public void setVotersCount(int count, boolean animated) {

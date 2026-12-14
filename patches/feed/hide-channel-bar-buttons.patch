@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -30666,10 +30666,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -30665,10 +30665,11 @@ public class ChatActivity extends BaseFragment implements
          bottomChannelButtonsLayout.updateWrappingVisible(animated);
          // [CHANNEL-BAR] a button that comes or goes after the chat is open slides in while the others make room
          final boolean barAnimated = animated || openAnimationEnded && bottomChannelButtonsLayout.isLaidOut();
