@@ -24,12 +24,12 @@
 | --- | --- |
 | [privacy & protection](FEATURES.md#privacy--protection) | ghost mode, deleted messages and edit history kept locally, presence logger, read time, no analytics |
 | [unlocks & restrictions](FEATURES.md#unlocks--restrictions) | copy, save and forward from protected chats, screenshots anywhere, device spoof, local premium ui |
-| [translation & ai](FEATURES.md#translation--ai) | whole-chat translation via google, deepl or your own llm, free voice transcription, ai per task |
-| [appearance & customization](FEATURES.md#appearance--customization) | ios-style design, liquid glass, signature themes, bottom tab editor, channel feed, material 3 player |
-| [messages & sending](FEATURES.md#messages--sending) | forward all messages, auto-forward rules, bookmarks, export chat, 720p round videos |
-| [media & downloads](FEATURES.md#media-camera--player) | batch download queue that survives app close, lock screen and process death, hd photos |
+| [translation & ai](FEATURES.md#translation--ai) | whole-chat translation via google, deepl or your own llm, cloud and offline (vosk) voice transcription, ai per task |
+| [appearance & customization](FEATURES.md#appearance--customization) | ios-style design, liquid glass, glass menus and header blur styles, signature themes, bottom tab editor, channel feed, material 3 player |
+| [messages & sending](FEATURES.md#messages--sending) | forward all messages, auto-forward rules, bookmarks, export chat, quick admin shortcuts, 720p round videos |
+| [media & downloads](FEATURES.md#media-camera--player) | batch download queue that survives app close, lock screen and process death, hd photos, wide-angle camera start |
 | [chat list & folders](FEATURES.md#chat-list--folders) | local folders beyond the server limit, unread chats first |
-| [notifications & calls](FEATURES.md#notifications--calls) | unifiedpush without google play, background service, silence non-contacts |
+| [notifications & calls](FEATURES.md#notifications--calls) | unifiedpush without google play, background service, silence non-contacts, volume-key unmute |
 | [proxy, plugins & performance](FEATURES.md#proxy-plugins--performance) | built-in v2ray (vmess, vless, trojan, ss), websocket tunnel, proxy subscriptions, plugin market |
 | [debloat & premium noise](FEATURES.md#debloat--premium-noise) | hide gifts, premium badges, upsells, banners and prompts |
 
@@ -89,12 +89,12 @@ built on the open-source [telegram for android](https://github.com/DrKLO/Telegra
 | --- | --- |
 | [حریم خصوصی](FEATURES.md#privacy--protection) | حالت شبح، پیام‌های حذف‌شده و تاریخچه‌ی ویرایش‌ها حفظ می‌شن، لاگر آنلاین، بدون آنالیتیکس |
 | [شکستن محدودیت‌ها](FEATURES.md#unlocks--restrictions) | کپی و ذخیره از چت‌های محافظت‌شده، اسکرین‌شات همه‌جا، جعل دستگاه، قابلیت‌های پرمیوم محلی |
-| [ترجمه و هوش مصنوعی](FEATURES.md#translation--ai) | ترجمه کل چت با گوگل، دیپل یا LLM خودت، تبدیل رایگان صدا به متن |
-| [ظاهر و شخصی‌سازی](FEATURES.md#appearance--customization) | طراحی iOS، افکت شیشه‌ای، تم‌های اختصاصی، ادیتور تب پایین، فید کانال‌ها |
-| [پیام‌ها](FEATURES.md#messages--sending) | فوروارد همه‌ی پیام‌ها، قوانین فوروارد خودکار، بوکمارک، خروجی چت، ویدیوی دایره‌ای 720p |
-| [رسانه و دانلود](FEATURES.md#media-camera--player) | صف دانلود گروهی که با بستن اپ و قفل صفحه زنده می‌مونه، عکس‌های HD |
+| [ترجمه و هوش مصنوعی](FEATURES.md#translation--ai) | ترجمه کل چت با گوگل، دیپل یا LLM خودت، تبدیل صدا به متن ابری و آفلاین (Vosk)، هوش مصنوعی برای هر کار |
+| [ظاهر و شخصی‌سازی](FEATURES.md#appearance--customization) | طراحی iOS، افکت شیشه‌ای، منوهای شیشه‌ای و استایل‌های بلور هدر، تم‌های اختصاصی، ادیتور تب پایین، فید کانال‌ها |
+| [پیام‌ها](FEATURES.md#messages--sending) | فوروارد همه‌ی پیام‌ها، قوانین فوروارد خودکار، بوکمارک، خروجی چت، میان‌برهای ادمین، ویدیوی دایره‌ای 720p |
+| [رسانه و دانلود](FEATURES.md#media-camera--player) | صف دانلود گروهی که با بستن اپ و قفل صفحه زنده می‌مونه، عکس‌های HD، شروع دوربین با لنز واید |
 | [لیست چت و پوشه‌ها](FEATURES.md#chat-list--folders) | پوشه‌های محلی بدون محدودیت سرور، چت‌های خوانده‌نشده اول |
-| [نوتیفیکیشن و تماس](FEATURES.md#notifications--calls) | UnifiedPush بدون گوگل پلی، سرویس پس‌زمینه، بی‌صدا کردن غریبه‌ها |
+| [نوتیفیکیشن و تماس](FEATURES.md#notifications--calls) | UnifiedPush بدون گوگل پلی، سرویس پس‌زمینه، بی‌صدا کردن غریبه‌ها، آنموت با دکمه‌ی صدا |
 | [پروکسی و پلاگین](FEATURES.md#proxy-plugins--performance) | V2Ray داخلی (VMess، VLESS، Trojan، SS)، تانل وب‌سوکت، اشتراک پروکسی، بازار پلاگین |
 | [حذف مزاحمت‌ها](FEATURES.md#debloat--premium-noise) | مخفی‌کردن هدیه‌ها، نشان‌های پرمیوم، تبلیغات و بنرها |
 

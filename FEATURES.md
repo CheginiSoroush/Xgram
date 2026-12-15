@@ -76,6 +76,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **ai by task** — voice-to-text, ai editor and summaries each get their own provider, model and temperature
 - **ai compose & tools** — the stock ai editor (styles, translate, fix, emojis) on your own endpoint
 - **free voice transcription** via groq whisper, gemini flash, openai or cloudflare ai
+- **offline voice transcription** — vosk models run fully on-device: pick a language (en, fa, ru, uk, tr, es, it, ja, zh or ar) in Settings → Xgram → AI → voice, the small model (~3.5 MB per abi) downloads once with a progress bar and transcribes voice messages without any provider, key or network
 - **insecure endpoints opt-in** — plain-http providers (e.g. ollama on your lan) work behind an explicit toggle. secure by default
 
 ### appearance & customization
@@ -85,6 +86,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **ios-style design** — compact bottom bar, compact header pill with adjustable avatar placement, ios input bar, taller chat list rows, message menu as a card over a blurred chat, unread counter on the header back button; header, chat list, input bar and message menu are on by default for new installs - *inspired by iOs_pop_up (Gabiitha)*
 - **liquid glass controls** — live preview, separate ios bottom-bar transparency, and a reset for glass settings - *inspired by LiquidGram and Easygram*
 - **ios glass details** — a brief highlight on the selected tab, denser glass behind message actions, and a soft blur under the chat header
+- **glass message menu & header blur styles** — the message menu and chat header sit on the glass background, with a three-way header blur style (default, progressive multi-level blur, fade; api 31+) and an optional gooey avatar effect
 - **ios profile** — header colored from the avatar when no profile color is set (auto, vivid, dark, muted palettes), tinted page and cards, round action buttons with labels underneath, equalizer in the music pill and an avatar pulse to the beat, gifts in draggable floating bubbles - *inspired by iOS Profile V2 (@nufxa)*
 - **ios message menu gestures** — open the ios-style message menu on long press, with selection moved to a Select item, and slide your finger to an action - *inspired by iOS Message Menu (@nufxa)*
 - **themes & chrome** — standalone amoled, material 3 colors for monet themes, liquid-glass refraction, tint and blur strength, avatar corner radius, action button colors, chat input text size, optional font scaling for messages
@@ -142,6 +144,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **silent broadcast bell** — moved out of the input into the chat menu
 - **reactions** — hide them, disable setting them, hide chat-list badges, mark read instantly
 - **chat menu** — privacy and local-data actions grouped under xgram, with its own order section
+- **quick admin shortcuts** — a permissions / administrators / members / recent actions row in the chat header menu for admins, owners and channel creators, off by default on existing installs
 - **text & input fixes** — better url parsing, separator after mention, keyboard stays up when scrolling a chat with a draft
 - **long-press to close the pinned panel** — until a new pin, or always in this chat
 - **return after a pinned jump** — the down button takes you back to where you were reading after jumping to a pinned message
@@ -157,6 +160,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **attach menu hiding** — hide the camera preview tile, the record button or any attach tab (gallery, camera, files, poll, location and more) from the attach menu, chosen in camera and sound settings
 - **camera, player & gestures** — mirrored front camera, original-quality video playback, tap-to-fullscreen gifs, music sleep timer, halved swipe distances, no pull-down-to-stories
 - **rear lens first** — the attachment camera always opens on the rear lens
+- **wide-angle camera start** — the round camera can open on the widest rear lens (lowest focal length wins when several lenses match), and the round recorder can keep your zoom after releasing the slider instead of resetting to 1x
 
 ### chat list & folders
 
@@ -173,6 +177,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **unifiedpush** notifications without google play
 - **background service** — optional always-on connection for on-time notifications, at a battery cost
 - **silence non-contacts** — notifications from people outside your contacts come without sound or vibration; bots, service chats and login codes keep their sound - *inspired by HushTelegram*
+- **volume-key unmute** — pressing volume up inside a muted chat offers to unmute its notifications, and the same keys can give sound back to muted videos
 - **test server sign-in** — the login screen's Test Backend box accepts 999 test numbers when enabled, so an account can sign in on Telegram's test servers, kept apart from other accounts - *inspired by HushTelegram*
 - **bot token sign-in** — a Sign in with a bot token button on the login screen signs an account in as a bot made with @BotFather, without older history, contacts or stickers - *inspired by HushTelegram*
 - **free proxies** — a public MTProto proxy list is downloaded and timed every 6 hours, keeping the 10 fastest in the proxy list; Telegram connects through them unless a proxy of your own is in use, and the login screen always shows the proxy button - *inspired by HushTelegram*
