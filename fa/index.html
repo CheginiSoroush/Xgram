@@ -29,7 +29,7 @@
       <a href="https://github.com/CheginiSoroush/Xgram" target="_blank" rel="noopener">گیت‌هاب</a>
     </div>
     <div class="lang"><a href="../index.html">EN</a><a href="index.html" class="on">فارسی</a></div>
-    <button class="nav-burger" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+    <button class="nav-burger" type="button" aria-label="باز کردن منو" data-label-open="باز کردن منو" data-label-close="بستن منو" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg class="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -70,11 +70,26 @@
 </header>
 
 <main>
+<section id="whats-new" class="container whatsnew">
+  <div class="wn-card">
+    <div class="wn-head">
+      <span class="wn-badge">تازه</span>
+      <h2>تازه‌های این نسخه</h2>
+    </div>
+    <ul class="wn-list">
+      <li class="wn-item"><span class="wn-tag">هوش مصنوعی</span><p><b>تبدیل ویس به متن آفلاین</b> — با هوش مصنوعی Vosk؛ همه‌چیز روی دستگاه و بدون اینترنت.</p></li>
+      <li class="wn-item"><span class="wn-tag">مدیریت</span><p><b>میان‌برهای مدیریتی سریع</b> — حذف، بن، بی‌صدا و پین فقط با یک تپ.</p></li>
+      <li class="wn-item"><span class="wn-tag">رابط کاربری</span><p><b>رابط شیشه‌ای با بلور پیش‌رونده</b> — افکت شیشه‌ی مات لایه‌لایه.</p></li>
+      <li class="wn-item"><span class="wn-tag">دوربین</span><p><b>دوربین بهبودیافته</b> — لنز عقب اول، کاشی مربعی، عکس‌های HD.</p></li>
+      <li class="wn-item"><span class="wn-tag">چت‌ها</span><p><b>لغو بی‌صدا کردن چت‌ها</b> در یک لحظه.</p></li>
+    </ul>
+  </div>
+</section>
 <section id="features" class="container">
   <div class="sec-head">
     <span class="kicker">امکانات</span>
     <h2>بیش از ۱۰۰ قابلیت اضافه بر تلگرام</h2>
-    <p class="sec-sub">همه‌چیز زیر <b>تنظیمات ← Xgram</b> قرار دارد. این ده بخش دلیل اصلی نصب هستند — لیست کامل در گیت‌هاب.</p>
+    <p class="sec-sub">همه‌چیز زیر <b>تنظیمات ← Xgram</b> قرار دارد. این بخش‌ها دلیل اصلی نصب هستند — لیست کامل در گیت‌هاب.</p>
   </div>
   <div class="grid">
     <div class="card">
@@ -95,12 +110,12 @@
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
       <h3>ترجمه و هوش مصنوعی</h3>
-      <p>ترجمه کل چت با گوگل، دیپل یا مدل زبانی خودت؛ تبدیل صدا به متن در حالت ابری یا کاملاً آفلاین روی دستگاه (Vosk) و ابزارهای هوش مصنوعی با کلید خودت.</p>
+      <p>ترجمه کل چت با گوگل، دیپل یا مدل زبانی خودت؛ تبدیل ویس به متن به‌صورت آفلاین با هوش مصنوعی Vosk — همه‌چیز روی دستگاه و بدون اینترنت — و ابزارهای هوش مصنوعی با کلید خودت.</p>
     </div>
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
       <h3>طراحی iOS</h3>
-      <p>نوار پایین فشرده، هدر و منوهای شیشه‌ای، سه استایل بلور هدر، تم‌های امضادار، ادیتور کامل تب‌های پایین و افکت‌های Liquid Glass.</p>
+      <p>نوار پایین فشرده، هدر و منوهای شیشه‌ای با بلور پیش‌رونده، سه استایل بلور هدر، تم‌های امضادار، ادیتور کامل تب‌های پایین و افکت‌های Liquid Glass.</p>
     </div>
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
@@ -130,7 +145,7 @@
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
       <h3>میان‌برهای ادمین و بیشتر</h3>
-      <p>میان‌برهای سریع ادمین در منوی چت، آنموت چت‌های بی‌صدا و ویدیوهای بی‌صدا با دکمه‌های صدا، و شروع دوربین روی لنز واید.</p>
+      <p>حذف، بن، بی‌صدا و پین فقط با یک تپ در منوی چت؛ لغو بی‌صدا کردن چت‌ها در یک لحظه؛ دوربین بهبودیافته — لنز عقب اول، کاشی مربعی و عکس‌های HD — و ویدیوهای بی‌صدا با دکمه‌های صدا.</p>
     </div>
   </div>
 </section>

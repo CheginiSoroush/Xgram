@@ -25,7 +25,7 @@
       <a href="https://github.com/CheginiSoroush/Xgram" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="lang"><a href="index.html" class="on">EN</a><a href="fa/">فارسی</a></div>
-    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <button class="nav-burger" type="button" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg class="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -66,11 +66,26 @@
 </header>
 
 <main>
+<section id="whats-new" class="container whatsnew">
+  <div class="wn-card">
+    <div class="wn-head">
+      <span class="wn-badge">new</span>
+      <h2>What's new in this release</h2>
+    </div>
+    <ul class="wn-list">
+      <li class="wn-item"><span class="wn-tag">offline ai</span><p><b>offline voice-to-text</b> — voice notes transcribed on-device with vosk. no internet, fully private.</p></li>
+      <li class="wn-item"><span class="wn-tag">admins</span><p><b>quick admin shortcuts</b> — delete, ban, mute or pin with a single tap.</p></li>
+      <li class="wn-item"><span class="wn-tag">ui</span><p><b>glass ui with progressive blur</b> — layered frosted-glass effect.</p></li>
+      <li class="wn-item"><span class="wn-tag">camera</span><p><b>camera upgrades</b> — rear lens first, square viewfinder tile, hd photos.</p></li>
+      <li class="wn-item"><span class="wn-tag">chats</span><p><b>unmute muted chats</b> in one tap.</p></li>
+    </ul>
+  </div>
+</section>
 <section id="features" class="container">
   <div class="sec-head">
     <span class="kicker">features</span>
     <h2>Over 100 additions on top of Telegram</h2>
-    <p class="sec-sub">everything lives under <b>Settings → Xgram</b>. here are the ten areas people install it for — the full list is on GitHub.</p>
+    <p class="sec-sub">everything lives under <b>Settings → Xgram</b>. here are the areas people install it for — the full list is on GitHub.</p>
   </div>
   <div class="grid">
     <div class="card">
@@ -91,12 +106,12 @@
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
       <h3>Translation &amp; AI</h3>
-      <p>whole-chat translation with Google, DeepL or your own LLM. voice transcription in the cloud or fully offline on-device (Vosk), AI editor and summaries — your keys, your providers.</p>
+      <p>whole-chat translation with Google, DeepL or your own LLM. voice notes transcribed fully offline on-device with Vosk — no internet, fully private — cloud transcription optional, plus AI editor and summaries. your keys, your providers.</p>
     </div>
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
       <h3>iOS-style design</h3>
-      <p>compact bottom bar, glass headers and menus, three header blur styles, signature themes, liquid-glass controls and a full tab editor.</p>
+      <p>compact bottom bar, glass headers and menus with progressive blur, three header blur styles, signature themes, liquid-glass controls and a full tab editor.</p>
     </div>
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
@@ -126,7 +141,7 @@
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
       <h3>Admin shortcuts &amp; extras</h3>
-      <p>quick admin shortcuts in the chat menu, unmute muted chats and silent videos with the volume keys, and start the camera on the wide-angle lens.</p>
+      <p>delete, ban, mute or pin with a single tap from the chat menu, unmute muted chats in one tap, camera upgrades — rear lens first, square viewfinder and HD photos — and silent videos with the volume keys.</p>
     </div>
   </div>
 </section>

@@ -46,22 +46,26 @@
     .catch(function () { /* keep static fallbacks */ });
 })();
 
-/* mobile nav — burger toggles the panel, clicks inside/outside close it */
+/* mobile nav — burger toggles the panel, clicks inside/outside close it.
+   open/close labels come from the button's data-label-* attributes so the
+   persian page keeps proper rtl aria labels */
 (function () {
   var burger = document.querySelector('.nav-burger');
   var menu = document.getElementById('mobile-menu');
   if (!burger || !menu) return;
+  var labelOpen = burger.getAttribute('data-label-open') || 'Open menu';
+  var labelClose = burger.getAttribute('data-label-close') || 'Close menu';
 
   function setOpen(open) {
     if (open) {
       menu.removeAttribute('hidden');
       burger.setAttribute('aria-expanded', 'true');
-      burger.setAttribute('aria-label', 'Close menu');
+      burger.setAttribute('aria-label', labelClose);
       document.body.classList.add('menu-open');
     } else {
       menu.setAttribute('hidden', '');
       burger.setAttribute('aria-expanded', 'false');
-      burger.setAttribute('aria-label', 'Open menu');
+      burger.setAttribute('aria-label', labelOpen);
       document.body.classList.remove('menu-open');
     }
   }
