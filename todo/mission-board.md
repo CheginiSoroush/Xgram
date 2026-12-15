@@ -190,3 +190,8 @@ glass/blur (گیت منو + سه استایل هدر + گوئی؛ glass نوار
 دو دوربین key تکراری حذف شد؛ استرینگ‌ها ۲۶۲۷→۲۶۶۲ کلید ×۱۰ لوکیل (صفر مشکل).
 اعتبارسنجی: استک ۷۷۲/۷۷۲، check-translations صفر، sort-strings پاس، lint-patches بدون reversion جدید،
 xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بودند، جدید نیستند). پنج پچ جدید در series انتها.
+
+**منتشرشده در release.10** (۲۰۲۶-۱۲-۱۵): بیلد سبز پس از دو فیکس (84fe32d + فیکس glass-preview کاربر روی c869ab5)؛
+هر دو APK (arm64 و plugins-arm64) در ریلیز؛ پست کانال توسط CI موفق؛ watcher بات نسخه را ذخیره کرد (XG_NO_AUTOPOST).
+پست‌های کانال و بدنه ریلیز انگلیسی‌فقط شدند (post.ts/send.ts/apk.yml) و README/FEATURES/سایت gh-pages با
+ویژگی‌های ماموریت آپدیت شدند. **ماموریت exteraGram بسته است.**
