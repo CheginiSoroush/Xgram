@@ -1,0 +1,19 @@
+# Xgram
+
+Xgram is a free and open-source messaging client built as an stgit patchset on top of the official Telegram for Android app (GPL-2.0 fork), adding a large set of community-requested features. Most options live under Settings > Xgram.
+
+Highlights:
+- Ghost mode: hide read receipts, online status, typing, story views and more, with per-chat overrides and a quick drawer toggle
+- Anti-deletion and edit history: deleted messages stay in the chat, every edit revision is archived with diffs, JSON export included
+- Keep removed chats: read groups and channels that kicked you, including saved messages
+- Save view-once photos, videos, video notes and voice notes; keep secret-chat media playable
+- Read time and presence logger: see when private messages are read and keep per-contact online history
+- Whole-chat translation and transcription on your own keys
+- Adblock and content filtering: hide sponsored messages and banners, regex rules to spoiler or clean message text
+- iOS-style layout, themes, tabs, feed, folders, unread-first chat list
+- Enhanced downloads, HD photos, camera and player tweaks, round videos, bookmarks, export
+- UnifiedPush notifications, plugin market, smaller APK, debloated premium noise
+
+Xgram credits the original Telegram for Android project and its contributors. All sources are published in this repository under the GNU GPL-2.0 license.
+
+Get the latest build from GitHub Releases, or add this repository to Obtainium to receive every update automatically.
