@@ -93,7 +93,7 @@ class AiVoiceSettingsActivity : AiTaskSettingsActivity(
             val status = when {
                 VoskTranscriber.isBusy(m.lang) -> LocaleController.getString(R.string.XgVoskDownloading)
                 VoskModels.isDownloaded(m.lang) -> LocaleController.getString(R.string.XgVoskStatusDownloaded)
-                else -> LocaleController.getString(R.string.XgVoskStatusDownload, AndroidUtilities.formatFileSize(m.sizeBytes))
+                else -> LocaleController.formatString(R.string.XgVoskStatusDownload, AndroidUtilities.formatFileSize(m.sizeBytes))
             }
             "${m.title} \u00b7 $status"
         }.toTypedArray()
@@ -115,7 +115,7 @@ class AiVoiceSettingsActivity : AiTaskSettingsActivity(
         val activity = getParentActivity() ?: return
         AlertDialog.Builder(activity, getResourceProvider())
             .setTitle(LocaleController.getString(R.string.XgVoskDeleteTitle))
-            .setMessage(LocaleController.getString(R.string.XgVoskDeleteInfo, model.title))
+            .setMessage(LocaleController.formatString(R.string.XgVoskDeleteInfo, model.title))
             .setPositiveButton(LocaleController.getString(R.string.Delete)) { _, _ ->
                 runCatching { VoskTranscriber.delete(model.lang) }
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, LocaleController.getString(R.string.XgVoskModelDeleted)).show()
@@ -134,7 +134,8 @@ class AiVoiceSettingsActivity : AiTaskSettingsActivity(
             onDone = { success, _ ->
                 AndroidUtilities.runOnUIThread {
                     BulletinFactory.of(this).createSimpleBulletin(
-                        if (success) R.raw.ic_download else R.raw.ic_error,
+                        // xgram: R.raw.ic_error does not exist upstream — R.raw.error is the bulletin failure sound
+                        if (success) R.raw.ic_download else R.raw.error,
                         LocaleController.getString(if (success) R.string.XgVoskModelDownloaded else R.string.XgVoskModelError),
                     ).show()
                     listView?.adapter?.update(true)

@@ -189,7 +189,8 @@ object VoskTranscriber {
             }
         }
 
-        stream.startListening(listener)
+        // xgram: SpeechStreamService begins via start(listener); startListening exists only on SpeechService
+        stream.start(listener)
         val finished = try {
             latch.await(TRANSCRIBE_TIMEOUT_MINUTES, TimeUnit.MINUTES)
         } catch (e: InterruptedException) {

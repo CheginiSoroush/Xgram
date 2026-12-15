@@ -68,6 +68,12 @@ export async function writePinnedUpstreamCommit(commit: string) {
 }
 
 export async function ensureEmptyCloneTarget(targetDir: string) {
+  // xgram: a dangling symlink (like a stray dev alias accidentally committed) fails existsSync
+  // but still blocks fs.mkdir with EEXIST — clear the link itself out of the way first
+  const linkStat = await fs.lstat(targetDir).catch(() => null)
+  if (linkStat?.isSymbolicLink()) {
+    await fs.unlink(targetDir)
+  }
   if (!existsSync(targetDir)) {
     return
   }

@@ -97,14 +97,17 @@ class GlassProgressiveBlur(sigmasPx: FloatArray) {
                 LinearGradient(from, 0f, to, 0f, Color.TRANSPARENT, Color.WHITE, Shader.TileMode.CLAMP)
             matrix.setTranslate(if (vertical) 0f else -start.toFloat(), if (vertical) -start.toFloat() else 0f)
             matrix.postScale(1f / ds, 1f / ds)
-            mask.localMatrix = matrix
+            // xgram: Shader.setLocalMatrix has no matching getter, so Kotlin's synthetic
+            // property assignment does not resolve — call the setter directly
+            mask.setLocalMatrix(matrix)
 
             val sigma = sigmas[i - 1] / ds
             val radius = max(0f, (sigma - .5f) / .57735f)
-            level.renderEffect = RenderEffect.createBlendModeEffect(
+            // xgram: same as above — RenderNode has no public renderEffect getter
+            level.setRenderEffect(RenderEffect.createBlendModeEffect(
                 RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.MIRROR),
                 RenderEffect.createShaderEffect(mask),
-                BlendMode.DST_IN)
+                BlendMode.DST_IN))
         }
     }
 
