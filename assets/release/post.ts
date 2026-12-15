@@ -109,6 +109,7 @@ const MD_BETA_WARNING = `*${MD_BETA_WARNING_TEXT}*`
 
 export interface RichSection { title: string, lines: string[] }
 export interface RichApk { id: string, file: string, variant: string }
+export interface RichApkLink { id: string, file: string, variant: string, url: string }
 
 const mdEsc = (s: string) => s.replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -166,14 +167,18 @@ export function richEnglishSections(notes: Sections, links: boolean): RichSectio
   return richSections(notes.en, 'en', links)
 }
 
-/** Rich release post for the main channel: one collapsible english block. */
-export function richMainPost(info: PostInfo, notes: Sections, apks: RichApk[], extra: string, limit = RICH_LIMIT): string {
+const richDownload = (links: RichApkLink[]) =>
+  `##### Download\n${links.map(l => `- [${mdEsc(l.file)}](${l.url}) · ${mdEsc(l.variant)}`).join('\n')}`
+
+/** Rich post for the main channel: english block + download LINKS (no documents — the updater reads APK files from the CI feed). */
+export function richMainPost(info: PostInfo, notes: Sections, links: RichApkLink[], extra: string, limit = RICH_LIMIT): string {
   const main: RichSection[] = richEnglishSections(notes, true)
   return fitRich(cut => [
     richTitle(info),
     richHead(info.track === 'beta' ? MD_BETA_WARNING : null),
     extra ? mdEsc(extra) : null,
-    richFiles(apks),
+    links.length ? richDownload(links) : null,
+    links.length ? null : `##### Download\nAll APK files live on the GitHub page: [${info.repo}](https://github.com/${info.repo}/releases)`,
     changelog('What’s new', cut(main), true),
     richTags(TAG.release),
   ].filter(Boolean).join('\n\n'), longestOf(main), limit)

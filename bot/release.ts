@@ -1,8 +1,7 @@
-import { sendDocumentFile, sendMessage, tg, esc, TgError, sleep } from './api'
+import { sendMessage, esc } from './api'
 import { setMeta, getMeta } from './db'
-import { CHANNEL, CHANNEL_LINK, REPO_PAGE, BOT_HANDLE } from './texts'
-import { rmSync } from 'node:fs'
-import { spawnSync } from 'node:child_process'
+import { CHANNEL, CHANNEL_LINK, REPO_PAGE, BOT_LINK, BOT_HANDLE } from './texts'
+import { kb } from './api'
 
 const GH_API = () => `https://api.github.com/repos/${process.env.REPO || 'CheginiSoroush/Xgram'}`
 const ghHeaders = (): Record<string, string> => {
@@ -27,8 +26,6 @@ export interface Release {
 }
 
 const MB = 1024 * 1024
-export const MAX_UPLOAD = 49 * MB
-
 export function fmtSize(bytes: number) {
   if (bytes >= MB) return `${(bytes / MB).toFixed(1)} MB`
   return `${Math.round(bytes / 1024)} KB`
@@ -105,89 +102,47 @@ function variantOf(name: string) {
   return parts.join(' + ') || name
 }
 
-export function buildReleaseText(rel: Release, apkAttached: boolean) {
+export function buildReleaseText(rel: Release) {
   const lines: string[] = []
-  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> released!`)
+  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> is out!`)
   if (rel.name && rel.name !== rel.tag) lines.push(esc(rel.name))
   if (rel.date) lines.push(`📅 ${fmtDate(rel.date)}`)
   const body = rel.body ? md2html(rel.body) : ''
   if (body) lines.push('', '📝 <b>What\'s new</b>', body)
-  lines.push('', '⬇️ <b>Downloads</b>')
-  if (apkAttached && rel.assets.length) {
-    lines.push('The APK files below are attached 👇')
-  } else if (rel.assets.length) {
-    for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
+  // download links only — the bot never attaches APK files; the in-app updater
+  // pulls documents from the CI channel (@XgramCI), this is the humans' feed
+  lines.push('', '⬇️ <b>Download</b>')
+  if (rel.assets.length) {
+    for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)} · ${esc(variantOf(a.name))}`)
+    lines.push(`All files and checksums: <a href="${rel.url}">release page</a>`)
   } else {
     lines.push(`Grab the APK files from the <a href="${rel.url || REPO_PAGE + '/releases'}">release page</a>.`)
   }
-  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')} • 🤖 <a href="https://t.me/${BOT_HANDLE}">@${BOT_HANDLE}</a>`)
+  lines.push('', `🔗 <a href="${rel.url || REPO_PAGE + '/releases'}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')} • 🤖 <a href="${BOT_LINK}">@${BOT_HANDLE}</a>`)
   return lines.join('\n')
 }
 
-async function downloadAsset(asset: Asset, dest: string) {
-  // private repos: the html download link rejects api tokens, so pull the asset
-  // through the releases/assets api endpoint with an octet-stream accept header
-  const headers: Record<string, string> = { 'user-agent': 'xgram-release-bot', accept: 'application/octet-stream' }
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  const res = await fetch(asset.apiUrl || asset.url, { headers, redirect: 'follow' })
-  if (!res.ok) throw new Error(`download HTTP ${res.status}`)
-  const buf = await res.arrayBuffer()
-  await Bun.write(dest, buf)
-  return buf
+export function releaseKeyboard(rel: Release) {
+  const url = rel.url || REPO_PAGE + '/releases'
+  return kb([
+    [{ text: '⬇️ Download APK', url }, { text: '⭐ Star on GitHub', url: REPO_PAGE }],
+    [{ text: '📣 Channel', url: CHANNEL_LINK }, { text: '🤖 Bot', url: BOT_LINK }],
+  ])
 }
 
-export async function uploadApks(rel: Release, log: (m: string) => void) {
-  const ok: string[] = []
-  const skipped: string[] = []
-  const tmpDir = `${import.meta.dir}/tmp`
-  await Bun.write(`${tmpDir}/.keep`, '')
-  for (const asset of rel.assets) {
-    const dest = `${tmpDir}/${asset.name}`
-    const caption = `📦 <b>Xgram ${esc(rel.tag)}</b>\n🤖 ${esc(variantOf(asset.name))}\n@${CHANNEL.replace('@', '')} • Support: @${BOT_HANDLE}`
-    try {
-      log(`downloading ${asset.name}…`)
-      const buf = await downloadAsset(asset, dest)
-      log(`downloaded ${fmtSize(buf.byteLength)}`)
-      if (buf.byteLength <= MAX_UPLOAD) {
-        await sendDocumentFile(CHANNEL, buf, asset.name, caption)
-        log(`uploaded via Bot API: ${asset.name}`)
-      } else {
-        log(`${asset.name} is ${fmtSize(buf.byteLength)} — over the Bot API limit, uploading via MTProto`)
-        const py = spawnSync('python3', [`${import.meta.dir}/apk_upload.py`, CHANNEL, dest, caption], {
-          cwd: import.meta.dir,
-          env: process.env,
-          encoding: 'utf8',
-          timeout: 10 * 60 * 1000,
-        })
-        if (py.status !== 0) throw new Error(`mtproto upload failed: ${(py.stderr || py.stdout || '').slice(-400)}`)
-        log(`uploaded via MTProto: ${asset.name}`)
-      }
-      ok.push(asset.name)
-    } catch (e) {
-      log(`upload failed for ${asset.name}: ${(e as Error).message}`)
-      skipped.push(` • ${asset.name} — upload failed, use the <a href="${asset.url}">direct link</a> instead`)
-    } finally {
-      try {
-        rmSync(dest, { force: true })
-      } catch {}
-    }
-    await sleep(800)
-  }
-  return { ok, skipped }
-}
-
+/** Attractive download-links post for the main channel — never attaches files. */
 export async function postRelease(rel: Release, log: (m: string) => void) {
-  const text = buildReleaseText(rel, rel.assets.length > 0)
-  await sendMessage(CHANNEL, text)
-  log('posted release notes')
-  const upload = await uploadApks(rel, log)
-  if (upload.skipped.length) {
-    await sendMessage(CHANNEL, `⚠️ Some APK files could not be attached:\n${upload.skipped.join('\n')}`)
-  }
-  if (!upload.ok.length && !rel.assets.length) {
-    await sendMessage(CHANNEL, `ℹ️ No APK files were seen on this release — check the <a href="${rel.url}">release page</a>.`)
-  }
-  return upload
+  const text = buildReleaseText(rel)
+  await sendMessage(CHANNEL, text, releaseKeyboard(rel))
+  log('posted notes with download links (no file uploads)')
+}
+
+export function buildDownloadLinksText(rel: Release) {
+  const lines: string[] = []
+  lines.push(`📦 <b>Xgram ${esc(rel.tag)}</b> — direct APK links`)
+  for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)} · ${esc(variantOf(a.name))}`)
+  lines.push('', `🔗 <a href="${rel.url}">Release page</a> • ${CHANNEL_LINK.replace('https://t.me/', '@')} • 🤖 <a href="${BOT_LINK}">@${BOT_HANDLE}</a>`)
+  return lines.join('\n')
 }
 
 export async function checkReleases(notifyAdmin?: (m: string) => Promise<unknown>) {

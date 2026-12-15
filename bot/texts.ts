@@ -38,7 +38,7 @@ Everything is ready. Send /help to see everything the bot can do and /download t
 
 export const GATE = `🔒 One step left
 
-This bot is connected to the Xgram channel — new releases, full update notes and APK files land there first.
+This bot is connected to the Xgram channel — new drops, changelogs and download links land there first.
 
 Join ${CHANNEL} first, then hit the button below and I will let you through.`
 
@@ -48,7 +48,7 @@ Tap 📣 Join ${CHANNEL} first, then tap ✅ I joined and I will check again.`
 
 export const REMINDER = `👋 Hi there!
 
-You started the Xgram bot but have not joined ${CHANNEL} yet. New releases, full update notes and APK files land there first — do not miss the next one.`
+You started the Xgram bot but have not joined ${CHANNEL} yet. New drops, changelogs and download links land there first — do not miss the next one.`
 
 export const HELP = `🧭 Xgram bot — help
 
@@ -119,10 +119,10 @@ An independent Telegram client for Android with extra privacy, chat and speed fe
 The app talks straight to Telegram servers — no middle servers, no analytics, no call log uploads. Source is open: ${REPO_PAGE}
 
 <b>How do I update?</b>
-When a new release ships, the bot posts it with the APK in ${CHANNEL}. /download works anytime. In-app: Settings → Xgram → Check updates.
+When a new drop ships, the bot posts the changelog and download links in ${CHANNEL}. /download works anytime. In-app: Settings → Xgram → Check updates.
 
 <b>Is joining the channel required?</b>
-The bot works best for channel members — releases, notes and APK files land there first. Not joining just means you miss the announcements.
+The bot works best for channel members — changelogs and download links land there first. Not joining just means you miss the announcements.
 
 <b>A feature is missing or broken?</b>
 Send feedback right here (plain text is fine) or use /feedback &lt;text&gt;. It goes straight to the team.

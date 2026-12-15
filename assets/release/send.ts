@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { InputMedia, MemoryStorage, TelegramClient, type InputRichMessageMedia, type RichMediaUploadCache } from '@mtcute/node'
 import { flat, type Sections, type Track } from './lib'
-import { fitCaption, englishNoteLines, mainPost, richApks, richEnglishSections, richCiPost, richMainPost, type PostInfo } from './post'
+import { fitCaption, englishNoteLines, mainPost, richApks, richEnglishSections, richCiPost, richMainPost, type PostInfo, type RichApkLink } from './post'
 
 interface ApkFile { file: string }
 interface BuildInfo {
@@ -89,8 +89,13 @@ async function publishRich(post: PostInfo, files: string[]) {
     console.log('CI channel only: skipping the main channel post.')
     return
   }
-  const main = richMainPost(post, notes, apks, process.env.RELEASE_EXTRA?.trim() ?? '')
-  await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main, attachments }, uploadCache })
+  // main channel: download links only — no APK documents (the in-app updater
+  // reads its documents from the CI feed; the main channel stays light)
+  const apkLinks: RichApkLink[] = post.tag
+    ? apks.map(a => ({ ...a, url: `https://github.com/${info.repo}/releases/download/${post.tag}/${a.file}` }))
+    : []
+  const main = richMainPost(post, notes, apkLinks, process.env.RELEASE_EXTRA?.trim() ?? '')
+  await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main } })
 }
 
 try {

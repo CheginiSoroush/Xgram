@@ -4,7 +4,7 @@ import {
   WELCOME, JOINED_FIRST, GATE, STILL_NOT_JOINED, REMINDER, HELP, FEATURES, FAQ, ABOUT, supportText, PAYMENT_THANKS, FEEDBACK_HINT,
   FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, COFFEE_TIERS, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
 } from './texts'
-import { checkReleases, fetchRelease, postRelease, buildReleaseText, fmtSize, md2html } from './release'
+import { checkReleases, fetchRelease, postRelease, buildReleaseText, buildDownloadLinksText, releaseKeyboard, fmtSize, md2html } from './release'
 
 const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
 const isadmin = (id: number) => ADMIN_ID > 0 && id === ADMIN_ID
@@ -189,43 +189,40 @@ async function adminPost(m: any, args: string) {
 }
 
 async function adminRelease(m: any) {
-  await sendMessage(m.chat.id, `🚀 Fetching the latest release and posting it to ${CHANNEL}…`)
+  await sendMessage(m.chat.id, `🚀 Fetching the latest GitHub drop and posting it to ${CHANNEL}…`)
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release (GitHub API limit?). Try again later.')
+    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest GitHub data (API limit?). Try again later.')
     return
   }
-  const res = await postRelease(rel, (msg) => console.log(`[release] ${msg}`))
+  await postRelease(rel, (msg) => console.log(`[release] ${msg}`))
   setMeta('last_posted_tag', rel.tag)
-  await sendMessage(m.chat.id, `✅ ${rel.tag} posted — notes + ${res.ok.length} APK files${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+  await sendMessage(m.chat.id, `✅ ${rel.tag} posted to ${CHANNEL} — download links only, no file uploads.`)
 }
 
 async function adminApk(m: any) {
-  await sendMessage(m.chat.id, '📦 Fetching APK files…')
+  await sendMessage(m.chat.id, '📦 Fetching APK download links…')
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch the release assets (GitHub API limit?). Try again later.')
+    await sendMessage(m.chat.id, '⚠️ Could not fetch the GitHub data (API limit?). Try again later.')
     return
   }
   if (!rel.assets.length) {
-    await sendMessage(m.chat.id, `⚠️ No APK files on ${rel.tag} — check the release page.`)
+    await sendMessage(m.chat.id, `⚠️ No APK files on ${rel.tag} — check the GitHub page.`)
     return
   }
-  const res = await postRelease(rel, (msg) => console.log(`[apk] ${msg}`))
-  await sendMessage(m.chat.id, `✅ ${res.ok.length} APK files uploaded${res.skipped.length ? ` (${res.skipped.length} skipped)` : ''}.`)
+  await sendMessage(CHANNEL, buildDownloadLinksText(rel), releaseKeyboard(rel))
+  await sendMessage(m.chat.id, `✅ ${rel.assets.length} download link(s) posted to ${CHANNEL}.`)
 }
 
 async function adminPreview(m: any) {
   const rel = await fetchRelease()
   if (!rel) {
-    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest release.')
+    await sendMessage(m.chat.id, '⚠️ Could not fetch the latest GitHub drop.')
     return
   }
-  let text = buildReleaseText(rel, false).replace(`@${CHANNEL.replace('@', '')}`, '(preview — channel line removed from the private message)')
-  if (rel.assets.length) {
-    text += `\n\n<b>Files to be attached</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
-  }
-  await sendMessage(m.chat.id, text)
+  const text = buildReleaseText(rel).replace(`@${CHANNEL.replace('@', '')}`, '(preview)')
+  await sendMessage(m.chat.id, text, releaseKeyboard(rel))
 }
 
 function adminStatsText() {
@@ -488,7 +485,7 @@ async function setCommands() {
         { command: 'remind', description: 'Run membership reminder' },
         { command: 'post', description: 'Post an update to the channel' },
         { command: 'release', description: 'Post the latest release to the channel' },
-        { command: 'apk', description: 'Upload the latest release APKs' },
+        { command: 'apk', description: 'Post the latest APK download links' },
         { command: 'preview', description: 'Preview the release post' },
         { command: 'setcard', description: 'Set or remove the transfer card' },
         { command: 'payments', description: 'Recent Stars payments' },
@@ -530,7 +527,7 @@ async function main() {
       for (const u of updates) {
         offset = u.update_id + 1
         if (u.channel_post || u.edited_message) continue
-        // fire-and-forget: slow handlers (broadcast, /apk upload, /release post)
+        // fire-and-forget: slow handlers (broadcast, /apk links, /release post)
         // must never block the getUpdates loop or the bot looks dead
         handleUpdate(u).catch((e) => console.log('[update] handler error:', (e as Error).message))
       }

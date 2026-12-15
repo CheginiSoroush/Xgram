@@ -382,23 +382,31 @@ function variantOf(name) {
   return parts.join(' + ') || name
 }
 
-function buildReleaseText(rel, apkAttached) {
+function buildReleaseText(rel) {
   const lines = []
-  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> released!`)
+  lines.push(`🚀 <b>Xgram ${esc(rel.tag)}</b> is out!`)
   if (rel.name && rel.name !== rel.tag) lines.push(esc(rel.name))
   if (rel.date) lines.push(`📅 ${fmtDate(rel.date)}`)
   const body = rel.body ? md2html(rel.body) : ''
   if (body) lines.push('', "📝 <b>What's new</b>", body)
-  lines.push('', '⬇️ <b>Downloads</b>')
-  if (apkAttached && rel.assets.length) {
-    lines.push('The APK files below are attached 👇')
-  } else if (rel.assets.length) {
-    for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)}`)
+  // download links only — the bot never attaches APK files
+  lines.push('', '⬇️ <b>Download</b>')
+  if (rel.assets.length) {
+    for (const a of rel.assets) lines.push(` • <a href="${a.url}">${esc(a.name)}</a> — ${fmtSize(a.size)} · ${esc(variantOf(a.name))}`)
+    lines.push(`All files and checksums: <a href="${rel.url}">release page</a>`)
   } else {
     lines.push(`Grab the APK files from the <a href="${rel.url || REPO_PAGE() + '/releases'}">release page</a>.`)
   }
   lines.push('', `🔗 <a href="${rel.url || REPO_PAGE() + '/releases'}">Release page</a> • ${CHANNEL_LINK().replace('https://t.me/', '@')} • 🤖 <a href="https://t.me/${BOT_HANDLE()}">@${BOT_HANDLE()}</a>`)
   return lines.join('\n')
+}
+
+function releaseKeyboard(rel) {
+  const url = rel.url || REPO_PAGE() + '/releases'
+  return { inline_keyboard: [
+    [{ text: '⬇️ Download APK', url }, { text: '⭐ Star on GitHub', url: REPO_PAGE() }],
+    [{ text: '📣 Channel', url: CHANNEL_LINK() }, { text: '🤖 Bot', url: `https://t.me/${BOT_HANDLE()}` }],
+  ] }
 }
 
 /* ─────────────────────────────────────────── gate flow ─── */
@@ -478,7 +486,7 @@ async function sendUpdates(chatId) {
     await sendMessage(chatId, `🆕 I cannot reach the releases feed right now — check the <a href="${REPO_PAGE()}/releases">releases page</a> directly.`)
     return
   }
-  await sendMessage(chatId, buildReleaseText(rel, false))
+  await sendMessage(chatId, buildReleaseText(rel))
 }
 
 /* ─────────────────────────────────────────────── support ─── */
@@ -614,7 +622,7 @@ async function adminRelease(chatId) {
     await sendMessage(chatId, '⚠️ Could not fetch the latest release (GitHub API limit?). Try again later.')
     return
   }
-  await sendMessage(CHANNEL(), buildReleaseText(rel, false))
+  await sendMessage(CHANNEL(), buildReleaseText(rel), releaseKeyboard(rel))
   setMeta('last_posted_tag', rel.tag)
   await saveMeta()
   await sendMessage(chatId, `✅ ${rel.tag} posted — notes + ${rel.assets.length} download links (Workers post links instead of APK files).`)
@@ -626,7 +634,7 @@ async function adminPreview(chatId) {
     await sendMessage(chatId, '⚠️ Could not fetch the latest release.')
     return
   }
-  let text = buildReleaseText(rel, false).replace(`@${CHANNEL().replace('@', '')}`, '(preview — channel line removed from the private message)')
+  const text = buildReleaseText(rel).replace(`@${CHANNEL().replace('@', '')}`, '(preview — channel line removed from the private message)')
   if (rel.assets.length) {
     text += `\n\n<b>Files on the release</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
   }
@@ -949,7 +957,7 @@ async function checkReleases() {
   }
   console.log(`[watcher] new release ${rel.tag} — posting to channel`)
   try {
-    await sendMessage(CHANNEL(), buildReleaseText(rel, false))
+    await sendMessage(CHANNEL(), buildReleaseText(rel), releaseKeyboard(rel))
     setMeta('last_release_tag', rel.tag)
     setMeta('last_posted_tag', rel.tag)
     await saveMeta()
