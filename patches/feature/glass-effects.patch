@@ -27,7 +27,7 @@ index a1a799e37..67adf1e91 100644
              headerItem.setBlurredBackgroundFactory(scrimBlur3Factory, BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider));
          }
  
-@@ -34197,11 +34197,14 @@ public class ChatActivity extends BaseFragment implements
+@@ -34197,11 +34197,17 @@ public class ChatActivity extends BaseFragment implements
  
              updateScrimSourceBitmap();
  
@@ -36,9 +36,12 @@ index a1a799e37..67adf1e91 100644
 -                .setRadius(dp(XgConfig.IOS_MESSAGE_MENU.getValue() ? 24 : 12))
 -                .setPadding(dp(8));
 -            popupLayout.setBackground(xg_messageMenuBackground);
-+            // xgram: glass message menu is toggleable; solid 9-patch background stays as fallback
++            // xgram: glass message menu is toggleable; solid 9-patch background stays as fallback.
++            // xgram: the drawable is declared here (nullable) because the menu-preview path below
++            // xgram: re-tints it with the dense provider and must still compile when glass is off.
++            BlurredBackgroundDrawable xg_messageMenuBackground = null;
 +            if (XgConfig.GLASS_MESSAGE_MENU.getValue()) {
-+                final BlurredBackgroundDrawable xg_messageMenuBackground = scrimBlur3Factory.create(popupLayout, true)
++                xg_messageMenuBackground = scrimBlur3Factory.create(popupLayout, true)
 +                    .setColorProvider(BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider))
 +                    .setRadius(dp(XgConfig.IOS_MESSAGE_MENU.getValue() ? 24 : 12))
 +                    .setPadding(dp(8));
@@ -47,6 +50,16 @@ index a1a799e37..67adf1e91 100644
  
              boolean addGap = false;
  
+@@ -35383,6 +35383,8 @@ public class ChatActivity extends BaseFragment implements
+                     : null;
+             if (xg_column != null) {
+-                xg_messageMenuBackground.setColorProvider(BlurredBackgroundProviderImpl.xg_messageMenuBackground(resourceProvider, true));
++                if (xg_messageMenuBackground != null) {
++                    xg_messageMenuBackground.setColorProvider(BlurredBackgroundProviderImpl.xg_messageMenuBackground(resourceProvider, true));
++                }
+                 xg_column.onChanged = () -> {
+                     xg_menuShift = xg_column.shift;
+                     xg_menuClipTop = xg_column.clipTop;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 index 5b990dc86..28a0d717d 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
