@@ -1,0 +1,29 @@
+name = "xgramci-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# the watcher + reminder sweep run on this schedule; the tick itself is rate-limited
+# internally (23h sweep interval, release check every tick is 1-2 subrequests)
+[triggers]
+crons = ["*/15 * * * *"]
+
+# create the namespace first:  wrangler kv namespace create BOTSTATE
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+REPO = "CheginiSoroush/Xgram"
+CHANNEL_ID = "@Xgram_hub"
+BOT_HANDLE = "xgramci_bot"
+XG_NO_AUTOPOST = "1"          # watcher only notifies the admin; CI posts to the channel
+BATCH_SIZE = "30"             # users per cron tick (free plan subrequest limit)
+
+# SECRETS — never put these in this file, set with `wrangler secret put NAME`:
+#   BOT_TOKEN       (required)  the @xgramci_bot token
+#   WEBHOOK_SECRET  (required)  random string, also passed to setWebhook secret_token
+#   ADMIN_ID        (optional)  admin user id; alternatively claim with /admin
+#   GITHUB_TOKEN    (optional)  higher GitHub API rate limits; repo is public anyway
+#
+# after deploying:  wrangler deploy
+# then register the webhook (see DEPLOY.md)
