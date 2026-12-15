@@ -16,8 +16,8 @@ export interface PostInfo {
 /** The updater (UpdateHelper.kt) searches for these exact tags and clips its dialog to the first blockquote. */
 export const TAG = { beta: '#prerelease', release: '#release' } as const
 
-const BETA_WARNING = html`<i>نسخه‌ی پیش‌انتشار برای تست است؛ ناپایدار است و ممکن است کرش کند یا درست کار نکند.</i>`
-const MD_BETA_WARNING_TEXT = 'نسخه‌ی پیش‌انتشار برای تست است؛ ناپایدار است و ممکن است کرش کند یا درست کار نکند.'
+const BETA_WARNING = html`<i>Pre-release build for testing — unstable and may crash or misbehave.</i>`
+const MD_BETA_WARNING_TEXT = 'Pre-release build for testing — unstable and may crash or misbehave.'
 const MAIN_HANDLE = (process.env.TELEGRAM_MAIN_CHANNEL || '@xgramapp').replace('@', '')
 /** The support bot gets a visible mention in every channel post: updates, downloads and support live there. */
 const BOT_HANDLE = (process.env.TELEGRAM_BOT_HANDLE || 'xgramci_bot').replace('@', '')
@@ -48,14 +48,11 @@ export function noteLines(s: Sections[Lang], lang: Lang, links: boolean): string
   return used.flatMap(g => [`**${GROUP_TITLE[lang][g]}**`, ...s[g].map(text)])
 }
 
-/** Both release-note languages in one block: persian first, english right after, each with its own flag header. */
-export function bilingualNoteLines(notes: Sections, links: boolean): string[] {
-  const header: Record<Lang, string> = { fa: '**🇮🇷 تغییرات این نسخه**', en: '**🇬🇧 What’s new**' }
-  return (['fa', 'en'] as Lang[]).flatMap(lang => {
-    const lines = flat(notes[lang])
-    if (!lines.length) return []
-    return [header[lang], ...noteLines(notes[lang], lang, links)]
-  })
+/** English-only note lines under a single "What's new" header (channel posts are english-only). */
+export function englishNoteLines(notes: Sections, links: boolean): string[] {
+  const lines = flat(notes.en)
+  if (!lines.length) return []
+  return ['**What’s new**', ...noteLines(notes.en, 'en', links)]
 }
 
 const title = (info: PostInfo) => html`<b>Xgram ${info.base} · ${info.label}</b>`
@@ -83,7 +80,7 @@ export function fitCaption(info: PostInfo, notes: string[], limit = 1000): Rich 
     const cut = captionFor(info, [...notes.slice(0, n), '...', ...notes.slice(-n)])
     if (cut.text.length <= limit) return cut
   }
-  return captionFor(info, [`به‌روزرسانی ${info.base} / Update ${info.base}`])
+  return captionFor(info, [`Update ${info.base}`])
 }
 
 export interface MainPost {
@@ -91,11 +88,11 @@ export interface MainPost {
   reply: Rich | null
 }
 
-/** Release post in the main channel: bilingual notes, links and tags. Falls back to whichever language has content. */
+/** Release post in the main channel: english notes, links and tags. */
 export function mainPost(info: PostInfo, notes: Sections, downloadUrl: string, extra: string, maxChars = 3800): MainPost {
-  const head = html`<b>Xgram ${info.base} · ${info.label}</b> — <a href="${downloadUrl}">دانلود / Download</a>`
+  const head = html`<b>Xgram ${info.base} · ${info.label}</b> — <a href="${downloadUrl}">Download</a>`
   const tags = html`${TAG.release} · @${MAIN_HANDLE} · 🤖 <a href="https://t.me/${BOT_HANDLE}">@${BOT_HANDLE}</a>`
-  const main = rich(bilingualNoteLines(notes, true).join('\n'))
+  const main = rich(englishNoteLines(notes, true).join('\n'))
   const note = extra ? html`${esc(extra)}` : null
 
   const whole = join([head, note, main, tags], '\n\n')
@@ -108,7 +105,7 @@ export function mainPost(info: PostInfo, notes: Sections, downloadUrl: string, e
 
 export const RICH_LIMIT = 32000
 
-const MD_BETA_WARNING = `*${MD_BETA_WARNING_TEXT} / Pre-release build for testing — unstable and may crash.*`
+const MD_BETA_WARNING = `*${MD_BETA_WARNING_TEXT}*`
 
 export interface RichSection { title: string, lines: string[] }
 export interface RichApk { id: string, file: string, variant: string }
@@ -159,32 +156,25 @@ export function richCiPost(info: PostInfo, sections: RichSection[], apks: RichAp
     richTitle(info),
     richHead(info.track === 'beta' ? MD_BETA_WARNING : null),
     richFiles(apks),
-    changelog('چه چیزهایی تازه / What’s new', cut(sections), true),
+    changelog('What’s new', cut(sections), true),
     richTags(TAG[info.track]),
   ].filter(Boolean).join('\n\n'), longestOf(sections), limit)
 }
 
-/** Both release-note languages as rich sections: persian first, english after, each heading carrying its flag. */
-export function richBilingualSections(notes: Sections, links: boolean): RichSection[] {
-  const out: RichSection[] = []
-  for (const lang of ['fa', 'en'] as Lang[]) {
-    const flag = lang === 'fa' ? '🇮🇷' : '🇬🇧'
-    for (const section of richSections(notes[lang], lang, links)) {
-      out.push({ title: `${flag} ${section.title}`, lines: section.lines })
-    }
-  }
-  return out
+/** English-only rich sections (channel posts are english-only). */
+export function richEnglishSections(notes: Sections, links: boolean): RichSection[] {
+  return richSections(notes.en, 'en', links)
 }
 
-/** Rich release post for the main channel: one collapsible block with both languages. */
+/** Rich release post for the main channel: one collapsible english block. */
 export function richMainPost(info: PostInfo, notes: Sections, apks: RichApk[], extra: string, limit = RICH_LIMIT): string {
-  const main: RichSection[] = richBilingualSections(notes, true)
+  const main: RichSection[] = richEnglishSections(notes, true)
   return fitRich(cut => [
     richTitle(info),
     richHead(info.track === 'beta' ? MD_BETA_WARNING : null),
     extra ? mdEsc(extra) : null,
     richFiles(apks),
-    changelog('چه چیزهایی تازه / What’s new', cut(main), true),
+    changelog('What’s new', cut(main), true),
     richTags(TAG.release),
   ].filter(Boolean).join('\n\n'), longestOf(main), limit)
 }

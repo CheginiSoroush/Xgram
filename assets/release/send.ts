@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { InputMedia, MemoryStorage, TelegramClient, type InputRichMessageMedia, type RichMediaUploadCache } from '@mtcute/node'
 import { flat, type Sections, type Track } from './lib'
-import { fitCaption, bilingualNoteLines, mainPost, richApks, richBilingualSections, richCiPost, richMainPost, type PostInfo } from './post'
+import { fitCaption, englishNoteLines, mainPost, richApks, richEnglishSections, richCiPost, richMainPost, type PostInfo } from './post'
 
 interface ApkFile { file: string }
 interface BuildInfo {
@@ -79,17 +79,17 @@ async function publishRich(post: PostInfo, files: string[]) {
     attachments[apk.id] = InputMedia.document(`file:${join(outDir, apk.file)}`, { fileName: apk.file, fileMime: APK_MIME })
   }
   const uploadCache: RichMediaUploadCache = new Map()
-  const written = info.track !== 'beta' && flat(notes.fa).length > 0
+  const written = info.track !== 'beta' && flat(notes.en).length > 0
   const sections = written
-    ? richBilingualSections(notes, false)
-    : [{ title: 'چه چیزهایی تازه / What’s new', lines: notes.commits.length ? notes.commits : [`به‌روزرسانی ${info.base} / Update ${info.base}`] }]
+    ? richEnglishSections(notes, false)
+    : [{ title: 'What’s new', lines: notes.commits.length ? notes.commits : [`Update ${info.base}`] }]
   await tg.sendRichMessage(channelCI, { content: { type: 'markdown', content: richCiPost(post, sections, apks), attachments }, uploadCache })
 
   if (ciOnly || info.track === 'beta') {
     console.log('CI channel only: skipping the main channel post.')
     return
   }
-  const main = richMainPost(post, { fa: notes.fa, en: notes.en }, apks, process.env.RELEASE_EXTRA?.trim() ?? '')
+  const main = richMainPost(post, notes, apks, process.env.RELEASE_EXTRA?.trim() ?? '')
   await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main, attachments }, uploadCache })
 }
 
@@ -109,11 +109,11 @@ try {
   if (richMode) {
     await publishRich(post, files)
   } else {
-    // beta shows the commit list, release the written notes (both languages)
-    const ciNotes = info.track === 'beta' || !flat(notes.fa).length
+    // beta shows the commit list, release the written notes (english only)
+    const ciNotes = info.track === 'beta' || !flat(notes.en).length
       ? notes.commits.map(c => `– ${c}`)
-      : bilingualNoteLines(notes, false)
-    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`به‌روزرسانی ${info.base} / Update ${info.base}`])
+      : englishNoteLines(notes, false)
+    const caption = fitCaption(post, ciNotes.length ? ciNotes : [`Update ${info.base}`])
 
     let firstId: number
     if (files.length === 1) {
