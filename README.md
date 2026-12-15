@@ -33,6 +33,14 @@
 | [proxy, plugins & performance](FEATURES.md#proxy-plugins--performance) | built-in v2ray (vmess, vless, trojan, ss), websocket tunnel, proxy subscriptions, plugin market |
 | [debloat & premium noise](FEATURES.md#debloat--premium-noise) | hide gifts, premium badges, upsells, banners and prompts |
 
+new in the latest release:
+
+- **offline voice-to-text (vosk)** — voice notes transcribed on-device, no internet, fully private
+- **quick admin shortcuts** — delete, ban, mute or pin with a single tap
+- **glass ui with progressive blur** — layered frosted-glass effect
+- **camera upgrades** — rear lens first, square viewfinder tile, hd photos
+- **unmute muted chats in one tap**
+
 the complete list — 100+ features — is in [FEATURES.md](FEATURES.md).
 
 ## download
