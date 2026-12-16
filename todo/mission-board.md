@@ -355,3 +355,22 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] انتشار: ۷ باندل در `plugins/` (اسم‌گذاری هم‌قرارداد بچ‌های قبل) + catalog.json (**۳۹ ورودی**) با size+sha256 بایت‌دقیق + آپلود به ریلیز `plugins`
 
 **قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.
+
+#### بچ ۵ — اجرا شد (۲۰۲۶-۱۲-۱۶، خودکار طبق اجازهٔ مستمر کاربر) — **اولین بچ از Tier B؛ گزارش جداگانهٔ Tier B = همین بخش**
+
+- [x] انتخاب بچ (تصمیم مستقل): از ۲۳ مورد Tier B، پنج کاندید با شانس کامل‌شدنی با API فعلی انتخاب و آدیت شد — AniList.co، Simple Photo Link (x0)، Modrinth Search، Forwards، Music Uploader (+ video_feed به‌عنوان کاندید جایگزین). نتیجهٔ آدیت: ۳ پورت + ۴ حکم ثبت‌شده.
+- [x] سورس‌گیری با token مستقیم (بدون پلاگین GitHub): packit (modrinth/x0/music_uploader/forwards) + Islite/AniList.co (tarball کامل) + Hazzz895/ExteraPluginsAssets (سورس جاوای DEX فورواردس) + WizKids-cell/GiftVision + zzzzzllllllaaaa/extera-plugins (video_feed)
+- [x] آدیت §1.2 هر مورد:
+      - Modrinth (۱۸۳ خط): فقط api.modrinth.com؛ پاک
+      - x0 (۲۳۶ خط): فقط POST https://x0.at؛ پاک
+      - AniList (۱۶ فایل، ~۴۹۰KB): graphql.anilist.co + shikimori.one + img.anili.st/shikimori.io + mapping JSON روی GitHub raw؛ بدون exec/eval؛ بدون self-update؛ User-Agent از md5(user_id) — تولیدشده محلی، اطلاعاتی بیرون نمی‌رود؛ پاک
+      - Forwards (۵۷ خط پایتون + DEX embedded با InMemoryDexClassLoader): DEX با استرینگ‌ها کامل خوانده شد + سورس جاوای منتشرشده (Hazzz895/ExteraPluginsAssets Main.java) مقایسه شد — هوک ChatMessageCell.measureTime/drawViewsAndRepliesLayout فقط برای رسم؛ پاک ولی…
+      - Music Uploader (۱۴۹۷ خط): صفر شبکه؛ اسکن MediaStore + دیالوگ پیکر سفارشی؛ پاک ولی UI-بلوکه
+- [x] **کشف dedupe مهم — Forwards → N (زائد):** Xgram از قبل بومی دارد؛ `XgConfig.SHOW_FORWARDS_COUNT` («show_forwards_count») در ChatHelper همان آیکون `mini_forwarded` + `LocaleController.formatShortNumber` را کنار زمان پیام می‌کشد — پورت بی‌معنا؛ ثبت در inventory
+- [x] **حکم‌های دیگر:** GiftVision → **N بدون عملکرد** (کل پلاگین صفحات تنظیمات ثابت ایموجی است، «Real NFTs are not displayed yet»)؛ Music Uploader و video_feed → **معطل API** (پیکر چندتایی سفارشی و فید عمودی فول‌اسکرین، همان کلاس Kanban/Web Tabs)
+- [x] **Modrinth Search** (`xgram.modrinth-search`): پنج فرمان .srcmod/.srctp/.srcplug/.srcdata/.srcshd؛ همان limit=1 و شکل کارت اصل؛ UA سفارشی حذف؛ خطاهای hosting/connection/not-found جدا
+- [x] **Simple Photo Link** (`xgram.simple-photo-link`): پاسخ رسانه‌دار + .x0 → آپلود multipart دست‌ساز (بدون FormData) به x0.at → لینک با قالب کد اختیاری؛ مسیر رسانه با account API (getMessages+downloadMedia) جایگزین حلقهٔ polling FileLoader؛ سقف 32MB موتور fetch جایگزین timeout اصل شد
+- [x] **AniList** (`xgram.anilist`) — هستهٔ سوئیت: .anime/.аниме → GraphQL (متغیر isAdult برای فیلتر هنتای که پیش‌فرضش مثل اصل روشن است) → کارت md با امتیاز/وضعیت/فرمت/فصل/ژانر/استودیو/قسمت بعدی/لینک/MAL؛ کاور img.anili.st → fs → sendMedia با کپشن (سقف 1024 کپشن رعایت شد؛ کپ کوتاه‌شده) با fallback متن (4096)؛ limiter با 0.7s مثل اصل؛ کش ۱۰تایی؛ موتور Shikimori/ادیتور قالب/پاپ‌آپ/پلیر وب‌ویو → معطل API جدید (ثبت‌شده)
+- [x] زیرساخت بعد از wipe از نو ساخته شد: build sdk/cli با bun؛ `tl-names.txt` از اسکیمای رسمی **لایهٔ ۲۰۷** بازتولید شد (۷۰۶ متد + ۱۶۰ آپدیت — دقیقاً مطابق بچ ۲؛ صفحهٔ رسمی core.telegram.org/schema.tl?layer=207)؛ استاب محلی `android.tl.d.ts` (gitignored) بازساختی شد و برای اولین بار از بچ ۳ **typecheck کامل سبز است** (اجرای اول ۱۰۱ خطا: ۸۰ خطای tl-generate + ۲۱ خطای واقعی؛ همه رفع شدند → صفر)؛ `xg check` سبز روی **۳۲ پلاگین**؛ build سبز روی ۳۲
+- [x] انتشار: ۳ باندل در `plugins/` + catalog.json (**۴۲ ورودی**) با size+sha256 بایت‌دقیق + آپلود به ریلیز `plugins` (حذف catalog.json قبلی + آپلود ۴ دارایی) — **تأیید بایت‌به‌بایت ۴۲/۴۲ دارایی پس از آپلود (دانلود دور + sha256)**
+- [x] حساب تیرها بعد از بچ ۵: Tier A ۱۶/۱۶ + ذخیرهٔ A ۶ = **۲۲ پورت exteraGram** + ۱۷ باندل اولیه = ۴۲ ورودی کاتالوگ؛ Tier B باقی‌مانده: ۱۳ مورد (۸ UI/API-بلوکه، ۲ آدیت‌محور، ۳ کم‌ارزش) — بچ بعدی بعد از گزارش جداگانه

@@ -33,10 +33,10 @@
 | exteraFetch (shareui_efch) | ابزار | **A** | نمایش اطلاعات سیستم با `[.efch]` |
 | exteraGit | ابزار | **A** | جستجوی GitHub/GitLab با دستور نقطه‌ای — معادل نداریم |
 | Exit process (shareui_frel) | سیستم | **C** | نامش «MEMORY LEAKS» است؛ ری‌استارت در منوی کناری خودمان هست |
-| Modrinth Search | ابزار | **B** | جستجوی ماد Minecraft — کم‌اهمیت برای کاربر فارسی‌زبان |
+| Modrinth Search | ابزار | **B→✅ پورت شد (بچ ۵)** | جستجوی ماد Minecraft — کم‌اهمیت برای کاربر فارسی‌زبان؛ آدیت §1.2 پاک بود و با API فعلی کامل شد → پورت شد |
 | No More MusicPlayer | پلیر | **N** | پلیر MD3 فول‌اسکرین با متن هم‌زمان داریم |
 | Spamify | متفرقه | **C** | ابزار اسپم — ضد ارزش |
-| Simple Photo Link (x0) | ابزار | **B** | آپلود رسانه به x0.at و گرفتن لینک |
+| Simple Photo Link (x0) | ابزار | **B→✅ پورت شد (بچ ۵)** | آپلود رسانه به x0.at و گرفتن لینک؛ آدیت §1.2 پاک (فقط POST به x0.at) → پورت شد |
 | GoogleThat+ (shareui_gtht) | ابزار | **A** | `[.search query]` — سبک و پرکاربرد |
 | Advanced Calculator (shareui_advcalc) | ابزار | **A** | ریاضی پیشرفته، BMI، تبدیل ارز |
 | Shell Executor (shareui_sh) | سیستم | **C** | اجرای شل — خطر امنیتی صریح |
@@ -52,7 +52,7 @@
 | MoonInfo | اطلاعاتی | **N** | اطلاعات کلاینت در تنظیمات — صفحه about داریم |
 | Randomizer (rand_choice) | ابزار | **A** | `.rand` انتخاب/عدد تصادفی |
 | Timers & Stopwatches | ابزار | **A** | تایمر/کرنومتر از منوی چت — معادل نداریم |
-| Music Uploader | رسانه | **B** | آپلود موسیقی دستگاه؛ ارزش جزئی |
+| Music Uploader | رسانه | **B→معطل API** | بدون شبکه؛ اما هستهٔ UX یک دیالوگ پیکر سفارشی است (جستجو، کاور، تیک چندتایی + ۴ حالت) — با API فعلی کامل نمی‌شود، مثل Kanban تا رسیدن API جدید معطل |
 | Templates (templates) | پیام‌رسانی | **A** | قالب پیام با ویرایش/ارسال سریع — معادل نداریم (فقط نسخهٔ mr-Vestr v5.0 بگیریم) |
 | Аккаунт для бота (bot_account_router) | اکانت | **B** | بازکردن چت بات از اکانت دیگر بدون سوییچ |
 | Playlist Downloader | رسانه | **A** | دانلود یک‌جای ترک‌های پلی‌لیست چت |
@@ -62,7 +62,7 @@
 | Python Interpreter | سیستم | **C** | exec پایتون — خطر امنیتی |
 | IOS-like selection | UI | **B** | افکت انتخاب iOS؛ منوی iOS و ژست‌ها بومی‌اند — فقط افکت انتخاب می‌ماند |
 | Folders Below | لیست چت | **N** | bottom tabs بومی خود پوشه‌ها را پایین می‌آورد |
-| Forwards (forwards) | متادیتا | **B** | نمایش تعداد فوروارد پیام — نیاز به مکان‌یابی در UI |
+| Forwards (forwards) | متادیتا | **B→N (زائد)** | کد داخل .plugin یک DEX embedded است اما سورس جاوا منتشرشده + استرینگ‌های DEX هر دو پاک‌اند؛ **ولی Xgram از قبل بومی دارد**: `XgConfig.SHOW_FORWARDS_COUNT` (show_forwards_count) همان آیکون mini_forwarded + formatShortNumber را کنار زمان پیام می‌کشد (ChatHelper) → پورت بی‌معنا |
 | Reach Text (lyrics) | پلیر | **N** | synced lyrics در پلیر MD3 بومی |
 | Rounder (rounder) | رسانه | **N** | ارسال ویدیو راند بومی (گالری، زوم، ۶۰fps) |
 | Gift ID (gift_id) | متادیتا | **A** | نمایش شناسهٔ گیف در اطلاعات آن |
@@ -87,7 +87,7 @@
 | Bunker Neon Loader | Bunker | UI | **B** | لودر سفارشی مدیا — هوک عمیق |
 | Bunker Proxy Publisher | Bunker | پروکسی | **C** | انتشار خودکار پروکسی؛ اشتراک پروکسی بومی داریم |
 | auto-otvet | 90Sawat | خودکار | **N** | Auto-Responder باندل‌شده داریم |
-| GiftVision | WizKids-cell | گیف | **B** | پیش‌نمایش بصری گیف/NFT |
+| GiftVision | WizKids-cell | گیف | **B→N (بدون عملکرد)** | آدیت کامل سورس: فقط صفحات تنظیمات ثابت با متن ایموجی است — «Real NFTs are not displayed yet»؛ چیزی برای پورت نیست |
 | Helios 拾光 (vps_tdl_downloader) | Aoki222 | دانلود | **B** | دانلود VPS از طریق tdl — پاور یوزر، وابستگی خارجی |
 | Mango SoundPad (soundpad_reloaded) | mango-plugins | رسانه | **A** | ساندبورد ۳۲ اسلات برای ویس/ویدیو‌نوت/تماس |
 | M²Gram | marwintg12-wq | ترکیبی | **B** | «تم‌ها، حریم خصوصی، ابزار پیام» — آدیت و جداسازی |
@@ -113,7 +113,7 @@
 | Empty Chats Fix | cafb985-dev | فیکس | **C** | فیکس موردی — بررسی می‌کنیم اگر رخداد داشتیم |
 | Nothing Ear fix | kozminA200 | سخت‌افزار | **C** | فیکس هدفون خاص |
 | Download ETA | Nedomyzekant | دانلود | **A** | نمایش ETA دانلود — سبک |
-| auto_replace / keyword_ping / no_typing / video_feed | zzzzzllllllaaaa | خودکار | **A/B** | جایگزینی متن (A)، اعلان کلمه کلیدی (A)، no_typing = N (typing spoof بومی)، video_feed = B |
+| auto_replace / keyword_ping / no_typing / video_feed | zzzzzllllllaaaa | خودکار | **A/B** | جایگزینی متن (A)، اعلان کلمه کلیدی (A)، no_typing = N (typing spoof بومی)، video_feed = معطل API (فید عمودی فول‌اسکرین با overlay سفارشی، مثل Kanban) |
 | ocean_tools | ilitovdanya/exteraocean | ترکیبی | **B** | سوئیت — آدیت و جداسازی لازم |
 | ExteraMax (v1.5.28، ۲۸-کارکرده) | MaxExteraPlugins | ترکیبی | **B** | ghost/spy/filter — تقریباً همه بومی؛ آدیت برای یافتن بخش‌های یکتا |
 | delete_from_gallery | MaxExteraPlugins | رسانه | **A** | حذف رسانهٔ چت از گالری دستگاه |
@@ -124,7 +124,7 @@
 | Forward-Plus / Kuplu-Forwarder | jlourcey / Duduks | فوروارد | **N** | no forward limit بومی |
 | Prefixfy | sadatirnen | متن | **A** | استایل‌دهی متن با پیشوند (‌مثل bold همه‌جا) |
 | TalkMetrics | ThreepleS | آمار | **N** | Chat Analytics باندل‌شده داریم |
-| AniList.co | Islite | سرگرمی | **B** | جستجوی انیمه — سبک و بامزه |
+| AniList.co | Islite | سرگرمی | **B→✅ پورت شد (بچ ۵، هسته)** | سورس ۱۶ فایله (~۴۹۰KB) آدیت شد: پاک؛ هستهٔ جستجو+کارت پورت شد؛ موتور Shikimori، ادیتور قالب، پاپ‌آپ و پلیر وب‌ویو به API جدید UI موکول شد |
 | xf-topic-notifications | firestarter1996 | — | **C** | برای Nagram XF — کلاینت دیگر |
 | paranoia-security | WhoIS7-code | حریم خصوصی | **B** | ضد اجبار؛ با ghost/privacy بومی مقایسه و تنها بخش یکتا گزارش شود |
 | material-you | houp3r | تم | **B** | رنگ‌های M3 داینامیک — متریال ۳ ما بخشی را دارد |
@@ -174,11 +174,17 @@ keyword_ping، auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy.
 
 ### Tier B — نیازمند API جدید یا آدیت اول (قبل از پورت گزارش جداگانه می‌گیرند)
 
+**بچ ۵ (۲۰۲۶-۱۲-۱۶) از همین Tier بیرون کشید:** ✅ AniList.co (هسته)، ✅ Simple Photo Link، ✅ Modrinth Search؛
+حکم‌های جدید آدیت: **N** = Forwards (بومی `show_forwards_count`) و GiftVision (بدون عملکرد واقعی)؛
+**معطل API** = Music Uploader و video_feed (هر دو هسته‌شان UI سفارشی است).
+
+باقی‌مانده Tier B:
+
 UiTweaks، IOS-like selection (افکت انتخاب)، Better Search، ShareUI، Cursor Glide،
-Neon Loader، GiftVision، Feel Rich، Forwards (شمارنده)، Simple Photo Link، Music Uploader،
-bot_account_router، Modrinth Search، ADB Lite، material-you، VideoMassageenchanted،
-paranoia-security، M²Gram و ocean_tools (جداسازی)، direct/premium (آدیت)، video_feed،
-AniList.co، DevSettingIcons، Helios tdl.
+Neon Loader، Feel Rich، bot_account_router،
+ADB Lite، material-you، VideoMassageenchanted،
+paranoia-security، M²Gram و ocean_tools (جداسازی)، direct/premium (آدیت)،
+DevSettingIcons، Helios tdl.
 
 ### Tier C — رد (فقط ثبت)
 

@@ -473,5 +473,53 @@ export default defineConfig({
         grants: ['unsafe.jvm', 'unsafe.xposed', 'unsafe.fs'],
       },
     },
+    'modrinth-search': {
+      entry: 'src/modrinth-search/index.ts',
+      manifest: {
+        name: 'Modrinth Search',
+        id: 'xgram.modrinth-search',
+        author: '@shareui/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://search',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Searches modrinth.com from the chat with the .srcmod/.srctp/.srcplug/.srcdata/.srcshd commands and sends the top hit as a card',
+          fa: 'با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد',
+        },
+        grants: ['interceptSendMessage', 'fetch(api.modrinth.com)'],
+      },
+    },
+    'simple-photo-link': {
+      entry: 'src/simple-photo-link/index.ts',
+      manifest: {
+        name: 'Simple Photo Link',
+        id: 'xgram.simple-photo-link',
+        author: '@shrdevv/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://share',
+        extra: { 'xg-tags': 'tools media' },
+        description: {
+          en: 'Replies to a media message with .x0 to upload it to x0.at hosting and send the direct link here',
+          fa: 'با پاسخ دادن به پیام رسانه‌دار و ارسال x0. فایل در x0.at بارگذاری می‌شود و لینک مستقیمش همین‌جا می‌آید',
+        },
+        grants: ['interceptSendMessage', 'fetch(x0.at)', 'account.read(messages)', 'account.write(send)'],
+      },
+    },
+    'anilist': {
+      entry: 'src/anilist/index.ts',
+      manifest: {
+        name: 'AniList',
+        id: 'xgram.anilist',
+        author: '@Islite (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://star',
+        extra: { 'xg-tags': 'tools fun' },
+        description: {
+          en: 'Searches AniList with the .anime command and sends an anime card: score, status, episodes, genres, studios, next airing, cover and link',
+          fa: 'با دستور anime. در AniList جستجو می‌کند و کارت انیمه می‌فرستد: امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی، کاور و لینک',
+        },
+        grants: ['interceptSendMessage', 'fetch(graphql.anilist.co)', 'fetch(img.anili.st)', 'fs', 'account.write(send)'],
+      },
+    },
   },
 })
