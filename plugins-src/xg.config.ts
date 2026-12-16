@@ -201,5 +201,85 @@ export default defineConfig({
         grants: ['account.write(send)'],
       },
     },
+    'keyword-ping': {
+      entry: 'src/keyword-ping/index.ts',
+      manifest: {
+        name: 'Keyword Ping',
+        id: 'xgram.keyword-ping',
+        author: '@piganet (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://pin',
+        extra: { 'xg-tags': 'chat tools' },
+        description: {
+          en: 'Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat',
+          fa: 'به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت',
+        },
+        grants: ['onUpdate(new_message)', 'account.read(dialogs)'],
+      },
+    },
+    'auto-replace': {
+      entry: 'src/auto-replace/index.ts',
+      manifest: {
+        name: 'Auto Replace',
+        id: 'xgram.auto-replace',
+        author: '@piganet (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://edit',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Rewrites your outgoing text before it is sent, rule by rule: fix typos or expand abbreviations automatically',
+          fa: 'متن خروجی شما را پیش از ارسال قاعده‌به‌قاعده بازنویسی می‌کند: اصلاح غلط تایپی یا بازکردن مخفف‌ها به‌صورت خودکار',
+        },
+        grants: ['interceptSendMessage'],
+      },
+    },
+    'text-styler': {
+      entry: 'src/text-styler/index.ts',
+      manifest: {
+        name: 'Text Styler',
+        id: 'xgram.text-styler',
+        author: '@sadatirnen (Prefixfy, original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://edit',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Sends any text in one of 30 Unicode styles through the .st command: bold, italic, monospace, gothic, circled, upside down and more',
+          fa: 'هر متنی را با دستور st. در یکی از ۳۰ استایل یونیکد می‌فرستد: بولد، ایتالیک، مونواسپیس، گوتیک، حلقوی، وارونه و بیشتر',
+        },
+        grants: ['interceptSendMessage'],
+      },
+    },
+    'notes-vault': {
+      entry: 'src/notes-vault/index.ts',
+      manifest: {
+        name: 'Notes Vault',
+        id: 'xgram.notes-vault',
+        author: '@koresent (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://bookmark',
+        extra: { 'xg-tags': 'tools productivity' },
+        description: {
+          en: 'Markdown notes that live in your own GitHub repository: save any message into the vault and browse, copy or delete notes',
+          fa: 'یادداشت‌های مارک‌داوان که در مخزن گیت‌هاب خودتان زندگی می‌کنند: هر پیامی را در گنجینه ذخیره کنید و یادداشت‌ها را ببینید، کپی یا حذف کنید',
+        },
+        grants: ['fetch(api.github.com)', 'clipboard.write'],
+      },
+    },
+    'delete-from-gallery': {
+      entry: 'src/delete-from-gallery/index.ts',
+      manifest: {
+        name: 'Delete From Gallery',
+        id: 'xgram.delete-from-gallery',
+        author: '@itNotMax/@MaxExteraPlugins (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://delete',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Adds "Delete from device" and "Send and delete" to the attachment picker, so picked photos and videos leave the device gallery',
+          fa: 'دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
   },
 })

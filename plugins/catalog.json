@@ -665,6 +665,156 @@
     "size": 9924,
     "sha256": "11bca12d04fcad4a2ea6b59d37f16ba18e1bb4895a78d9bcc6d9cd2ffbfc42e3"
    }
+  },
+  {
+   "id": "xgram.keyword-ping",
+   "slug": "keyword-ping",
+   "name": "Keyword Ping",
+   "author": "@piganet (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "onUpdate(new_message)",
+    "account.read(dialogs)"
+   ],
+   "requires": [],
+   "tags": [
+    "chat",
+    "tools"
+   ],
+   "icon": "xg://pin",
+   "description": {
+    "en": "Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat",
+    "fa": "به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت"
+   },
+   "changelog": {
+    "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping"
+   },
+   "file": {
+    "name": "xgram-Keyword-Ping-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.0.xg.js",
+    "size": 7893,
+    "sha256": "bdaab1ea40dd9f2d938ef2dde44e3b5edd9de576632709d597541f88895d16f9"
+   }
+  },
+  {
+   "id": "xgram.auto-replace",
+   "slug": "auto-replace",
+   "name": "Auto Replace",
+   "author": "@piganet (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://edit",
+   "description": {
+    "en": "Rewrites your outgoing text before it is sent, rule by rule: fix typos or expand abbreviations automatically",
+    "fa": "متن خروجی شما را پیش از ارسال قاعده‌به‌قاعده بازنویسی می‌کند: اصلاح غلط تایپی یا بازکردن مخفف‌ها به‌صورت خودکار"
+   },
+   "changelog": {
+    "en": "- rules run on every outgoing text, in order, case-sensitive: \"find => replace\" pairs\n- rules are added, edited and deleted on the plugin page (no multiline setting block needed)\n- replies, topics and media are kept; the replacement happens before sending"
+   },
+   "file": {
+    "name": "xgram-Auto-Replace-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Replace-1.0.0.xg.js",
+    "size": 7381,
+    "sha256": "bf2a7f7a3d505fb04b5a102cc942f6b87c8ae28c1584fdd6b5a19573fb597725"
+   }
+  },
+  {
+   "id": "xgram.text-styler",
+   "slug": "text-styler",
+   "name": "Text Styler",
+   "author": "@sadatirnen (Prefixfy, original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://edit",
+   "description": {
+    "en": "Sends any text in one of 30 Unicode styles through the .st command: bold, italic, monospace, gothic, circled, upside down and more",
+    "fa": "هر متنی را با دستور st. در یکی از ۳۰ استایل یونیکد می‌فرستد: بولد، ایتالیک، مونواسپیس، گوتیک، حلقوی، وارونه و بیشتر"
+   },
+   "changelog": {
+    "en": "- .st <text> sends the text in your default style; .st bold <text> picks a style inline\n- 30 Unicode styles from the original: bold, italic, bold italic, fancy, gothic, fraktur, double-struck, monospace, small caps, fullwidth, vaporwave, upside down, mirrored, alternating, leet, circled, squared, bubbles, super/subscript, morse, mixed, smiley and 7 decorated lines\n- .st alone opens the style picker and remembers your choice\n- non-ASCII text (emoji, Persian, CJK) passes through untouched"
+   },
+   "file": {
+    "name": "xgram-Text-Styler-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-Styler-1.0.0.xg.js",
+    "size": 15507,
+    "sha256": "2db0f1e2977aac56fb7d165b0a49d3c9dec8f8639a0c2a2202859456b7e917c1"
+   }
+  },
+  {
+   "id": "xgram.notes-vault",
+   "slug": "notes-vault",
+   "name": "Notes Vault",
+   "author": "@koresent (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "fetch(api.github.com)",
+    "clipboard.write"
+   ],
+   "requires": [],
+   "tags": [
+    "tools",
+    "productivity"
+   ],
+   "icon": "xg://bookmark",
+   "description": {
+    "en": "Markdown notes that live in your own GitHub repository: save any message into the vault and browse, copy or delete notes",
+    "fa": "یادداشت‌های مارک‌داوان که در مخزن گیت‌هاب خودتان زندگی می‌کنند: هر پیامی را در گنجینه ذخیره کنید و یادداشت‌ها را ببینید، کپی یا حذف کنید"
+   },
+   "changelog": {
+    "en": "- notes live in your own GitHub repository (Contents API); token, repo, branch and folder on the plugin page\n- \"Save to Notes Vault\" in the message menu stores the picked message text as a .md note\n- the vault page lists your notes and can copy, rename and delete them\n- new notes from text right on the page; the token stays on the device"
+   },
+   "file": {
+    "name": "xgram-Notes-Vault-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Notes-Vault-1.0.0.xg.js",
+    "size": 17134,
+    "sha256": "3796e92421d9fb7f74e366f6580a8b870a879363c9806ffa261b8d34f7c15206"
+   }
+  },
+  {
+   "id": "xgram.delete-from-gallery",
+   "slug": "delete-from-gallery",
+   "name": "Delete From Gallery",
+   "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "unsafe.jvm",
+    "unsafe.xposed"
+   ],
+   "requires": [],
+   "tags": [
+    "media"
+   ],
+   "icon": "xg://delete",
+   "description": {
+    "en": "Adds \"Delete from device\" and \"Send and delete\" to the attachment picker, so picked photos and videos leave the device gallery",
+    "fa": "دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود"
+   },
+   "changelog": {
+    "en": "- \"Delete from device\" in the attachment picker removes the picked photos/videos from the device gallery\n- \"Send and delete\" sends first, then deletes after a safe delay\n- Android 11+ asks via the standard system confirm dialog; below that it deletes directly with a file fallback\n- the original author-channel nag (remote config, subscription checks) is not ported"
+   },
+   "file": {
+    "name": "xgram-Delete-From-Gallery-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Delete-From-Gallery-1.0.0.xg.js",
+    "size": 10979,
+    "sha256": "87e0068a9cb31c163b8eef58e95825165eecba0d376af6722dadccc3d1c82134"
+   }
   }
  ]
 }

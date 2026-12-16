@@ -292,4 +292,22 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
       `xg check` سبز روی ۱۲ پلاگین؛ typecheck معنایی نیازمند `android.tl.d.ts` تولیدی است (فقط با ورک‌تری اندروید — با `--no-typecheck` چک شد،
       esbuild + اعتبارسنجی manifest/grant کامل انجام می‌شود)
 
+#### بچ ۲ — اجرا شد (۲۰۲۶-۱۲-۱۶، خودکار طبق اجازهٔ «خودت هم تصمیم بگیر»)
+
+- [x] انتخاب بچ: از ذخیرهٔ Tier A، پنج موردی که با API سطح‌بالا فعلی کامل شدنی بود — keyword_ping، auto_replace، Prefixfy (هسته)، Notes Vault، delete_from_gallery.
+      سه مورد سنگین به بچ ۳ موکول شد: Telegram Kanban (UI برد)، Bot/Chat Web Tabs (وب‌ویو/view عمیق)، GroupAutoTag (سورس ۱۰۲KB نیازمند جداسازی).
+- [x] آدیت سورس هر ۵ مورد:
+      - keyword_ping و auto_replace: پاک — بدون شبکه/exec/تلمتری
+      - Prefixfy (۱.۳MB): بدون exec/تلمتری؛ فقط هستهٔ استایل‌دهی یونیکد پورت شد (۳۰ استایل با جداول اصلی)؛ schedule engine، per-chat rules، پردازش edit-message، فونت‌های تصویری، پک‌های config حذف
+      - delete_from_gallery: **ماژول AuthorChannelHelper حذف شد** — نگاه اجباری به کانال با fetch دور (links.json) و چک is_subscribed، طبق §1.2 پورت نمی‌شود؛ هستهٔ حذف مدیا پورت شد
+      - notes_vault: پاک — فقط GitHub Contents API؛ فایل debug-log و ریپوی پیش‌فرض «koresent/notes» حذف شد (repo باید مخزن خود کاربر باشد)
+- [x] تأیید نام‌های JVM/delete_from_gallery روی سورس استوک تلگرام (ChatAttachAlert.selectedMenuItem ActionBarMenuItem، addSubItem بدون دuplicate-check → hasSubItem لازم، onMenuItemClick مسیر delegate، selectedPhotos/PhotoEntry.imageId/isVideo/path، LaunchActivity.onActivityResult، writeButton) — ثبت: نیازمند تست روی دستگاه
+- [x] **Keyword Ping** (`xgram.keyword-ping`): onUpdate(new_message) → بولتین با نام چت + کلیدواژه + اسنیپت؛ دکمهٔ بولتین چت را باز می‌کند؛ سوییچ «هشدار در چت باز هم» با getCurrentScreen؛ سوییچ کل بلاگ حذف (لیست پلاگین‌ها سوییچ است)
+- [x] **Auto Replace** (`xgram.auto-replace`): interceptSendMessage بدون فیلتر؛ قواعد «find => replace» حساس به بزرگی/کوچکی و ترتیبی؛ چون UI اعلانی اینپوت چندخطی ندارد، هر قاعده یک ردیف قابل‌ویرایش است؛ سقف ۲۰۰ قاعده
+- [x] **Text Styler** (`xgram.text-styler`): دستور `.st` — بدون آرگومان: انتخابگر استایل؛ با استایل و متن؛ ۳۰ استایل با جداول اصلی Prefixfy (bold/italic/bold-italic/math سری‌ها، small caps، fullwidth، vaporwave، upside down، mirrored، alternating، leet، circled، squared، bubbles، super/subscript، morse، mixed با crc32، smiley، ۷ mark تزئینی)؛ non-ASCII دست‌نخورده؛ **bugfix**: fromCodePoint برای کدپوینت‌های astral + نگاشت small_caps + toggle فقط روی حروف — تست‌شده با هارنس مستقل (۱۶ مورد)
+- [x] **Notes Vault** (`xgram.notes-vault`): GitHub Contents API با fetch(api.github.com) — لیست/دریافت/PUT/DELETE؛ «Save to Notes Vault» در منوی پیام (bubble+selection)؛ صفحهٔ گنجینه: کپی/تغییرنام/حذف + یادداشت جدید؛ توکن فقط localStorage؛ **محدودیت ثبت‌شده**: ویرایش چندخطی کامل بدنه در UI اعلانی فعلی ممکن نیست (نیازمند API جدید — به کاربر گزارش شد)؛ دکمهٔ کامپوزر اصل با hook به chat action تبدیل شد
+- [x] **Delete From Gallery** (`xgram.delete-from-gallery`): دو hook (onSelectedItemsCountChanged after، onMenuItemClick before) + createDeleteRequest (اندروید ۱۱+) با hook onActivityResult، مسیر مستقیم ContentResolver + fallback فایل (کهتر)؛ «ارسال و حذف» با writeButton.performClick و تأخیر ۲.۵/۴.۵ث؛ grant های unsafe.jvm + unsafe.xposed
+- [x] زیرساخت: `tl-names.txt` بعد از wipe دوباره از اسکیمای رسمی لایهٔ ۲۰۷ بازتولید شد (۷۰۶ متد، ۱۶۰ آپدیت)؛ وابستگی‌های sdk/cli نصب شدند؛ `xg check` سبز روی **۱۷ پلاگین**؛ build سبز روی ۱۷
+- [x] انتشار: ۵ باندل در `plugins/` + catalog.json (۲۷ ورودی) + آپلود به ریلیز `plugins` با تأیید بایت‌به‌بایت (sha256+size)
+
 **قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.
