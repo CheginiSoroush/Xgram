@@ -260,7 +260,7 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
         xf-topic، Empty Chats Fix، Nothing Ear fix، تستی‌ها
       - **ذخیرهٔ Tier A (بچ بعدی):** Notes Vault، Telegram Kanban، Bot/Chat Web Tabs، keyword_ping،
         auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy
-- [ ] **تایید کاربر برای Tier A** (قانون ماموریت: هیچ پورتی بدون گزارش فارسی و تایید)
+- [x] **تایید کاربر برای Tier A** (۲۰۲۶-۱۲-۱۶: «پردازش کن، خودت هم تصمیم بگیر») + تصمیم: بخش فقط-کانال فعلاً کنار؛ ~۱۰۰ پلاگین گیت‌هابی مبناست
 
 ### فاز ۴ — پورت و انتشار (بچ‌های ۵تایی)
 - [ ] هر پورت: کامل خواندن منبع → audit → split پلاگین‌های چندکاریه به چند پلاگین کوچک → بالاترین rung API
@@ -268,5 +268,28 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [ ] معادل‌سازی طبق §3 راهنما (BasePlugin → manifest، settings → settingsPage، hooks → interceptors و…)
 - [ ] انتشار طبق `plugins/README.md`: bundle + محاسبهٔ sha256/size → catalog.json → آپلود به ریلیز `plugins` (byte-for-byte)
 - [ ] هر بچ: اعتبارسنجی CI + گزارش فارسی → بعد بچ بعدی
+- [ ] **بچ ۲ (ذخیرهٔ Tier A):** Notes Vault، Telegram Kanban، Bot/Chat Web Tabs، keyword_ping، auto_replace،
+      delete_from_gallery، GroupAutoTag، Prefixfy
+
+#### بچ ۱ — اجرا شد (۲۰۲۶-۱۲-۱۶، کامیت `2701964`)
+
+- [x] آدیت سورس پایتونی هر ۵ پلاگین (اسکن exec/marshal/zlib/base64/شبکه):
+      فقط advcalc شبکه دارد (exchangerate-api.com — بخشی از قابلیت) و templates لینک‌های ترویجی دارد که کنار گذاشته شد؛ بقیه پاک
+- [x] **Randomizer** (`xgram.randomizer`): interceptSendMessage با فیلتر `.rand/.ранд`؛ بازه صحیح/اعشاری با حفظ ارقام،
+      انتخاب با `/` و «or/или/یا»، لیبل با دبل‌اسپیس. تغییرها: خروجی en/fa/ru با زبان اپ (سوییچ ru/en حذف)، باگ سینتکس سورس v1.0.0 طبیعتاً رفع
+- [x] **Advanced Calculator** (`xgram.advcalc`): `.calc` با پارسر بازگشتی امن (بدون eval!)، γ/فاکتوریل با Lanczos،
+      کسرها/توان/√/ضرب ضمنی 2pi؛ `.calcbmi`؛ ارز با fetch دامنه‌دار. حذف‌شده: اعداد مختلط، zeta، تنظیم دقت، پیشوندهای قابل‌تنظیم (فیلتر ثابت است)
+- [x] **Timers & Stopwatches** (`xgram.timers`): chat action + دستور `.tm` → settingsPage زنده؛ pause/resume/reset/حذف؛
+      اضافه‌کاری تایمر تمام‌شده شمرده می‌شود؛ نوتیف اختیاری در چت مبدأ با topic؛ state با لنگر wall-clock از ری‌استارت جان به‌در می‌برد؛ ذخیرهٔ ۵ثانیه‌ای
+- [x] **Playlist Downloader** (`xgram.playlist-downloader`): iterHistory (سقف ۲۰۰۰ پیام) → شمارش music → تأیید →
+      downloadMedia ترک‌به‌ترک با بولتین پیشرفت → خلاصه. تغییرها: دیالوگ پیشرفت سفارشی → بولتین؛ «clear cache» بی‌معنا حذف
+- [x] **Templates** (`xgram.templates`): CRUD با نام/متن مارک‌داون؛ ارسال به چت جاری (با topic) از chat action؛
+      ارسال گروهی بی‌صدا به چند چت از صفحهٔ مدیریت (selectPeers). حذف‌شده طبق §1.2: پیوست مدیا (split بعدی)، پاپ‌آپ alias روی composer (xposed)،
+      تاخیر زمان‌بندی، ۲۰ پک زبان (en/fa/ru نگه داشته شد)، لینک‌های تبلیغی @I_am_Vestr/@mr_Vestr
+- [x] انتشار: ۵ باندل در `plugins/` + catalog.json (۲۲ ورودی) + آپلود به ریلیز `plugins`؛ **تأیید بایت‌به‌بایت ۲۲/۲۲ دارایی (sha256+size)** پس از آپلود
+- [x] زیرساخت بازسازی شد: `@xgram/cli` + `@xgram/plugin-types` از sdk/ خود ریپو نصب (package.json + bun.lock)،
+      `tl-names.txt` غایب از اسکیمای رسمی تلگرام (لایهٔ ۲۰۷) بازتولید شد (gitignored — در CI از مسیر اصلی می‌آید)؛
+      `xg check` سبز روی ۱۲ پلاگین؛ typecheck معنایی نیازمند `android.tl.d.ts` تولیدی است (فقط با ورک‌تری اندروید — با `--no-typecheck` چک شد،
+      esbuild + اعتبارسنجی manifest/grant کامل انجام می‌شود)
 
 **قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.
