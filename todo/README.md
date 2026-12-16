@@ -3,28 +3,26 @@
 این پوشه حافظهٔ دائمی ماموریت‌هاست تا اگر سندباکس ریست شد، هیچ چیزی فراموش نشود.
 **قانون به‌روزرسانی:** پایان هر فاز یا بعد از هر کامیت مهم، این پوشه باید آپدیت شود.
 
-آخرین به‌روزرسانی: **برنامهٔ ۷ فازی + همهٔ follow-up ها بسته شد** — فاز ۶ (بدون باگ)، فاز ۷ (`9dcc649` ۶۳ استرینگ) و ۴ follow-up (`2b7c548` sort، `646d384` move، `71dc4ec` lyrics-toggle، `76c2c0b` lint-patches). تنها آیتم باز: photo-viewer-keyboard-dismiss (معلق بر upstream).
+آخرین به‌روزرسانی: **۲۰۲۶-۱۲-۱۶ — ماموریت پلاگین‌های exteraGram در چک‌پوینت**: بچ‌های ۱ تا ۵ اجرا و push شدند (Tier A کامل ۱۶/۱۶ + ذخیرهٔ Tier A ۶ مورد + اولین بچ Tier B = مجموعاً ۲۲ پورت) — ۴۲ ورودی کاتالوگ plugins؛ مانده: ۱۳ مورد Tier B (۸ نیازمند API جدید، ۲ آدیت‌محور، ۳ کم‌ارزش) — بچ بعدی منوط به تصمیم کاربر. برنامهٔ ۷ فازی و follow-up ها از قبل بسته‌اند.
 
 ## Snapshot پروژه
 - Repo: `CheginiSoroush/Xgram` — fork از Telegram-Android **13.4.6 build 7421**
 - Upstream pin: `4a0740dc` (در فایل `upstream-commit` ریشهٔ ریپو)
-- Branch `main`: بعد از push، HEAD برابر `origin/main` است (تمیز؛ آخرین: `76c2c0b`)
+- Branch `main`: بعد از push، HEAD برابر `origin/main` است (تمیز؛ آخرین: `a94a952` — بچ ۵ پلاگین‌ها)
 - ریپو **public** است (fork count: 0)
 - Patch stack: **757 پچ** + فایل ترتیب در ریشهٔ ریپو به اسم `series` (نه patches/series!)
   - `series` ۱۲۳۹ خط دارد که **۲۴۱ خط آن `#` کامنت است** — هنگام پیمایش حتماً فیلتر شود:
     ```bash
     case "$p" in ''|'#'*) continue;; esac
     ```
-- Bot production: `@xgramci_bot` — لوکال، bun، لاگ `bot/bot.log`، health-check فقط با getMe
+- Bot production: `@xgramci_bot` — روی **Cloudflare Workers** (webhook mode، `https://xgramci-bot.soc45308.workers.dev/`)؛ اجرای بات محلی **ممنوع** (تداخل 409 با webhook)؛ health-check: curl همان url باید `xgram bot worker is live` بدهد + getWebhookInfo بدون last_error
 - توکن بات و PAT **هیچ‌کدام در ریپو نیستند** (بررسی شده با grep کل ریپو)
 
-## یادآوری دائمی (cron — حفظ حافظه بین سشن‌ها)
-- یک تسک cron روزانه ساعت **۰۹:۰۰ تهران** فعال است به اسم
-  «Xgram mission check — todo folder reminder»:
-  فولدر `todo/` را از `raw.githubusercontent.com/CheginiSoroush/Xgram/main/todo/...` می‌خواند
-  (repo public است → بدون احراز هویت)، سلامت ریپو/بات را چک می‌کند و وضعیت فازها را گزارش می‌دهد.
-- اگر بعد از ریست سندباکس این تسک موجود نبود → باید دوباره ساخته شود
-  (مشخصات دقیق بازسازی: بخش ۹ در `sandbox-recovery.md`).
+## یادآوری دائمی (cron) — **لغو شد به درخواست کاربر (۲۰۲۶-۱۲-۱۶)**
+- تسک cron روزانهٔ «Xgram mission check — todo folder reminder» به درخواست صریح کاربر
+  («منصرف شدم بیخیال») حذف شد. **بازسازی ممنوع** — این خواستهٔ پایدار کاربر است؛
+  هیچ سشن آینده‌ای نباید آن را دوباره بسازد.
+- تسک «Xgram upstream sync check» (هر ۳ روز) همچنان فعال است؛ لغو آن فقط با دستور صریح کاربر.
 
 ## فهرست فایل‌ها
 | فایل | محتوا |
