@@ -30,6 +30,37 @@
    }
   },
   {
+   "id": "xgram.advcalc",
+   "slug": "advcalc",
+   "name": "Advanced Calculator",
+   "author": "@shareui (@doctashare) (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage",
+    "fetch(api.exchangerate-api.com)",
+    "clipboard.write"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://settings",
+   "description": {
+    "en": "Math from the .calc command with functions and constants, BMI, and currency conversion",
+    "fa": "محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز"
+   },
+   "changelog": {
+    "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin"
+   },
+   "file": {
+    "name": "xgram-Advanced-Calculator-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Advanced-Calculator-1.0.0.xg.js",
+    "size": 13930,
+    "sha256": "6dbe83802151708fec49a171b57a274e0d1cade0a67ce2cc80d5949bd208a224"
+   }
+  },
+  {
    "id": "xgram.anti-revoke",
    "slug": "anti-revoke",
    "name": "Anti Revoke",
@@ -367,6 +398,64 @@
    }
   },
   {
+   "id": "xgram.playlist-downloader",
+   "slug": "playlist-downloader",
+   "name": "Playlist Downloader",
+   "author": "@ameerchik6 (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "account.read(history, dialogs, peers, messages)"
+   ],
+   "requires": [],
+   "tags": [
+    "media"
+   ],
+   "icon": "xg://download",
+   "description": {
+    "en": "Downloads every music track in a chat in one tap, through the built-in downloader",
+    "fa": "همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند"
+   },
+   "changelog": {
+    "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts"
+   },
+   "file": {
+    "name": "xgram-Playlist-Downloader-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Playlist-Downloader-1.0.0.xg.js",
+    "size": 5132,
+    "sha256": "9f8fde9f98f4cebdb20e8a6985335735b40662446d9cd8c432b8fff585e2cbdc"
+   }
+  },
+  {
+   "id": "xgram.randomizer",
+   "slug": "randomizer",
+   "name": "Randomizer",
+   "author": "@Kaktusik_A & AI (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://refresh",
+   "description": {
+    "en": "Random numbers and choices from the .rand command: ranges, decimals, picks from a list",
+    "fa": "عدد و انتخاب تصادفی با دستور .rand: بازه‌ها، اعشار و انتخاب از لیست"
+   },
+   "changelog": {
+    "en": "- .rand 1-100 sends a random number from the range; decimal ranges keep their decimal places\n- .rand cat/dog/fox or .rand apple or banana pick from a list (یا works too)\n- a label before a double space prefixes the result: .rand Question  1-10\n- the command is intercepted — only the result is sent, replies and topics are kept\n- usage help on the plugin page"
+   },
+   "file": {
+    "name": "xgram-Randomizer-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Randomizer-1.0.0.xg.js",
+    "size": 7100,
+    "sha256": "7d354290b9d9b6f52cfd3ba24045ebf5211e00d0acebc44ff20870bbd4268275"
+   }
+  },
+  {
    "id": "xgram.reg-date",
    "slug": "reg-date",
    "name": "Registration Date",
@@ -426,6 +515,35 @@
    }
   },
   {
+   "id": "xgram.templates",
+   "slug": "templates",
+   "name": "Templates",
+   "author": "@mr_Vestr (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "account.write(send)"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://copy",
+   "description": {
+    "en": "Reusable message templates: save any text you send often and send it to the current chat or any chats",
+    "fa": "قالب پیام قابل‌استفاده مجدد: هر متنی را که زیاد می‌فرستید ذخیره کنید و به چت فعلی یا هر چت دیگری بفرستید"
+   },
+   "changelog": {
+    "en": "- named templates with multi-line text; markdown survives sending\n- \"Send template\" in the chat menu picks one and sends it into the current chat and topic\n- the Templates page sends a template into any number of picked chats at once\n- rename, edit text and delete from each template's menu"
+   },
+   "file": {
+    "name": "xgram-Templates-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Templates-1.0.0.xg.js",
+    "size": 9783,
+    "sha256": "616489e39c4a830e1410dbf7defd452a21b6b8707b4077d9fe00fbf8f07e52f8"
+   }
+  },
+  {
    "id": "xgram.text-animation",
    "slug": "text-animation",
    "name": "Text animation",
@@ -453,6 +571,36 @@
     "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
     "size": 42572,
     "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
+   }
+  },
+  {
+   "id": "xgram.timers",
+   "slug": "timers",
+   "name": "Timers & Stopwatches",
+   "author": "@Kaktusik_A & AI (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage",
+    "account.write(send)"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://bookmark",
+   "description": {
+    "en": "Timers and stopwatches from the chat menu or the .tm command, with optional chat notifications",
+    "fa": "تایمر و کرنومتر از منوی چت یا دستور .tm، با اعلام اختیاری در چت"
+   },
+   "changelog": {
+    "en": "- named timers (1h 5m 30s or plain seconds) and stopwatches, several at once\n- pause, resume, reset and delete per entry; finished timers count overtime\n- an optional per-entry switch posts a message into the chat it was started from, topics included\n- state survives app restarts; the manager opens from the chat menu or .tm"
+   },
+   "file": {
+    "name": "xgram-Timers-Stopwatches-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Timers-Stopwatches-1.0.0.xg.js",
+    "size": 11942,
+    "sha256": "243d504fc1b4fe55d388443583900c04da4baf2070d7426d0c3db014ef4bfc5e"
    }
   },
   {

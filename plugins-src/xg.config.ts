@@ -121,5 +121,85 @@ export default defineConfig({
         grants: ['account.read(messages, peers)', 'account.write(send)'],
       },
     },
+    'randomizer': {
+      entry: 'src/randomizer/index.ts',
+      manifest: {
+        name: 'Randomizer',
+        id: 'xgram.randomizer',
+        author: '@Kaktusik_A & AI (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://refresh',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Random numbers and choices from the .rand command: ranges, decimals, picks from a list',
+          fa: 'عدد و انتخاب تصادفی با دستور .rand: بازه‌ها، اعشار و انتخاب از لیست',
+        },
+        grants: ['interceptSendMessage'],
+      },
+    },
+    'advcalc': {
+      entry: 'src/advcalc/index.ts',
+      manifest: {
+        name: 'Advanced Calculator',
+        id: 'xgram.advcalc',
+        author: '@shareui (@doctashare) (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://settings',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Math from the .calc command with functions and constants, BMI, and currency conversion',
+          fa: 'محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز',
+        },
+        grants: ['interceptSendMessage', 'fetch(api.exchangerate-api.com)', 'clipboard.write'],
+      },
+    },
+    'timers': {
+      entry: 'src/timers/index.ts',
+      manifest: {
+        name: 'Timers & Stopwatches',
+        id: 'xgram.timers',
+        author: '@Kaktusik_A & AI (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://bookmark',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Timers and stopwatches from the chat menu or the .tm command, with optional chat notifications',
+          fa: 'تایمر و کرنومتر از منوی چت یا دستور .tm، با اعلام اختیاری در چت',
+        },
+        grants: ['interceptSendMessage', 'account.write(send)'],
+      },
+    },
+    'playlist-downloader': {
+      entry: 'src/playlist-downloader/index.ts',
+      manifest: {
+        name: 'Playlist Downloader',
+        id: 'xgram.playlist-downloader',
+        author: '@ameerchik6 (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://download',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Downloads every music track in a chat in one tap, through the built-in downloader',
+          fa: 'همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند',
+        },
+        grants: ['account.read(history, dialogs, peers, messages)'],
+      },
+    },
+    'templates': {
+      entry: 'src/templates/index.ts',
+      manifest: {
+        name: 'Templates',
+        id: 'xgram.templates',
+        author: '@mr_Vestr (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://copy',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Reusable message templates: save any text you send often and send it to the current chat or any chats',
+          fa: 'قالب پیام قابل‌استفاده مجدد: هر متنی را که زیاد می‌فرستید ذخیره کنید و به چت فعلی یا هر چت دیگری بفرستید',
+        },
+        grants: ['account.write(send)'],
+      },
+    },
   },
 })

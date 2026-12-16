@@ -5,5 +5,13 @@
   "scripts": {
     "build": "xg build",
     "check": "xg check"
+  },
+  "devDependencies": {
+    "@xgram/cli": "file:../sdk/cli",
+    "typescript": "^5",
+    "@xgram/plugin-types": "file:../sdk/types"
+  },
+  "overrides": {
+    "@xgram/plugin-types": "file:../sdk/types"
   }
 }
