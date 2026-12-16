@@ -135,8 +135,8 @@ xg.registerSettings(page)
 xg.interceptSendMessage({}, ({ message }) => {
   const list = rules()
   if (list.length === 0) return 'send'
-  const text = message.text
-  if (typeof text !== 'string' || text === '') return 'send'
+  const text = message.text.text
+  if (text === '') return 'send'
   let replaced = text
   for (const rule of list) {
     if (rule.from === '') continue

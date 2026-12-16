@@ -310,4 +310,27 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] زیرساخت: `tl-names.txt` بعد از wipe دوباره از اسکیمای رسمی لایهٔ ۲۰۷ بازتولید شد (۷۰۶ متد، ۱۶۰ آپدیت)؛ وابستگی‌های sdk/cli نصب شدند؛ `xg check` سبز روی **۱۷ پلاگین**؛ build سبز روی ۱۷
 - [x] انتشار: ۵ باندل در `plugins/` + catalog.json (۲۷ ورودی) + آپلود به ریلیز `plugins` با تأیید بایت‌به‌بایت (sha256+size)
 
+#### بچ ۳ — اجرا شد (۲۰۲۶-۱۲-۱۶، خودکار طبق اجازهٔ «خودت هم تصمیم بگیر»)
+
+- [x] انتخاب بچ (تصمیم مستقل): سه ابزار سبک Tier A + یکی از سنگین‌ها — GoogleThat+، exteraGit، MK Weather، exteraFetch، GroupAutoTag.
+      دو سنگین باقی‌مانده به بچ ۴ موکول شدند با دلیل روشن: Telegram Kanban و Bot/Chat Web Tabs به API جدید UI/وب‌ویو نیاز دارند (برد کانبان و وب‌تپ با صفحات اعلانی فعلی کامل نمی‌شوند) — پورت‌شان بدون API جدید ناقص می‌شود.
+- [x] آدیت سورس هر ۵ مورد (از packit index و مخازن اصلی):
+      - GoogleThat+ (shareui_gtht 1.0.5): پاک — حتی شبکه ندارد؛ فقط ساخت لینک جستجو
+      - exteraGit (shareui_exteragit 1.0.0، MIT): شبکه فقط api.github.com + gitlab.com (ذات قابلیت)؛ بدون exec/تلمتری
+      - MK Weather (0.1.0): OpenWeatherMap ذات قابلیت؛ **GeoIP با http://ip-api.com (cleartext) طبق §1.2 جایگزین شد → https://ipwho.is**؛ لینک‌های دونیت/تبلیغی حذف
+      - exteraFetch (shareui_efch 1.2.0): **subprocess برای چک su حذف شد** (جایگزین: وجود فایل‌های su)؛ fragment و نوتیفیکیشن سفارشی (UI عمیق) پورت نشد؛ سطرهای نیازمند آرایه‌های جاوا (PSS، اندازهٔ cache، SUPPORTED_ABIS) با معادل تک‌فراخوانی جایگزین/حذف شدند
+      - GroupAutoTag (1.0.29، سورس ۱۰۲KB): **همان AuthorChannelHelper بچ ۲ حذف شد** (links.json + گیت اشتراک اجباری)؛ اسکن دیتابیسِ رتبه‌ها ساده‌سازی شد (فقط رتبه‌های اعمال‌شدهٔ خود پلاگین)؛ fragment سفارشی → صفحات اعلانی
+- [x] **GoogleThat+** (`xgram.google-that`): interceptSendMessage بدون فیلتر (دستور قابل‌تنظیم)؛ ۸ موتور جستجو؛ خروجی md با لینک؛ دیالوگ اسپینر حذف (ساخت لینک لحظه‌ای است)؛ بدون grant شبکه
+- [x] **exteraGit** (`xgram.extera-git`): پیشوند + ۶ کلمهٔ فرمان قابل‌تنظیم؛ نتایج به‌صورت کارت با لینک‌های md (معادل TextUrl با ریاضی آفست UTF-16 حذف شد)؛ مرتب‌سازی تاریخ/ستاره، نمایش سازمان‌ها/گروه‌ها و لایسنس مثل اصل سوییچ است؛ مثل اصل فقط نتیجهٔ اول هر جستجو
+- [x] **MK Weather** (`xgram.mk-weather`): `.weather <شهر>` + `.weatherkey`؛ بدون شهر → شهر با IP (HTTPS)؛ واحدهای C/F؛ lang پارامتر از زبان اپ (en/fa/ru)؛ آیکون‌ها و جهت باد مثل اصل؛ کلید فقط localStorage
+- [x] **exteraFetch** (`xgram.extera-fetch`): `.efch` → کارت اطلاعات سیستم با unsafe.jvm (ActivityManager/StatFs/SystemClock/BatteryManager sticky intent/ConnectivityManager/TelephonyManager/WifiManager/Build/DisplayMetrics) + `account.getMe()` برای سطرهای حساب؛ چک CPU با دلتای دو-نمونه‌ای مثل اصل (بار اول N/A)؛ ۹ گروه سطر در تنظیمات toggle-پذیر
+- [x] **Group Auto Tag** (`xgram.group-auto-tag`): interceptRpc روی channels.joinChannel + messages.importChatInvite (پس-پاسخ) + تأخیر ۳ثانیه‌ای؛ درخواست رتبه با TLRPC$TL_messages_editChatParticipantRank و RequestDelegate با defineClass روی unsafe.jvm؛ چک اجازه ChatObject.canManageMyTag با fallback admin_rights؛ اعمال گروهی با فاصلهٔ ۳۵۰ms و خلاصه؛ مدیر گروه‌ها (صفحهٔ transient): تگ هر گروه با tap، مستثنا با لمس طولانی؛ سقف تگ ۱۶ نویسه مثل TagEditCell؛ state هر حساب جدا
+- [x] **رفع ۳ باگ واقعی بچ ۲ که typecheck کامل آشکار کرد** (بچ ۲ فقط با --no-typecheck چک شده بود):
+      - auto-replace: `message.text` در واقع TextWithEntities است نه string — شرط `typeof !== 'string'` همیشه بقیه را رد می‌کرد و پلاگین هیچ‌وقت جایگزین نمی‌کرد → `message.text.text`
+      - text-styler: همان باگ در exec regex → `message.text.text`؛ + `subtitle` نامعتبر روی select → جداکننده؛ + نوع برگشتی middleware حروفی از دست رفته بود
+      - مجموعة tsc کامل این بار سبز است (با android.tl.d.ts استاب محلی؛ typecheck معنایی واقعی همچنان نیازمند ورک‌تری اندروید در CI)
+- [x] زیرساخت: sdk/cli بعد از wipe از نو build شد (`bun run build` در sdk/cli — اجرای bin با node جواب نمی‌دهد؛ باید bun باشد)؛ `xg check` سبز روی **۲۲ پلاگین**؛ build سبز روی ۲۲
+- [x] انتشار: ۵ باندل در `plugins/` + catalog.json (**۳۲ ورودی**) + آپلود به ریلیز `plugins` با تأیید بایت‌به‌بایت **۳۲/۳۲ دارایی (sha256+size+دانلود دور)**
+- [x] حساب تیرها تا این بچ: از Tier A (۱۶) پورت شد **۹** (بچ ۱: ۵ + بچ ۳: ۴) و از ذخیرهٔ Tier A پورت شد **۶** (بچ ۲: ۵ + GroupAutoTag) = **۱۵ پلاگین جدید**؛ ماندهٔ Tier A: ۷ مورد UI-عمیق/هوک — Account Unread Badge، Don't kill the download!، Gift ID، Emoji Downloader، Mango SoundPad، Hold 2x Anywhere، Download ETA (بچ ۵، نیاز به unsafe.xposed)؛ ماندهٔ ذخیره: Telegram Kanban و Bot/Chat Web Tabs (بچ ۴، نیاز به API جدید UI/وب‌ویو)
+
 **قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.

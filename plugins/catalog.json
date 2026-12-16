@@ -815,6 +815,159 @@
     "size": 10979,
     "sha256": "87e0068a9cb31c163b8eef58e95825165eecba0d376af6722dadccc3d1c82134"
    }
+  },
+  {
+   "id": "xgram.google-that",
+   "slug": "google-that",
+   "name": "GoogleThat+",
+   "author": "@shareui/@doctashare & @zwylair (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://search",
+   "description": {
+    "en": "Turns any query into a search-engine link with the .search command: Google, Bing, DuckDuckGo, Yandex and more",
+    "fa": "هر عبارتی را با دستور search. به لینک موتور جستجو تبدیل می‌کند: گوگل، بینگ، داک‌داک‌گو، یاندکس و بیشتر"
+   },
+   "changelog": {
+    "en": "- .search <query> replies with a search link on any of 8 engines\n- engine, command word and the click hint are configurable on the plugin page"
+   },
+   "file": {
+    "name": "xgram-GoogleThat-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GoogleThat-1.0.0.xg.js",
+    "size": 5530,
+    "sha256": "e4560839a31827fe8440be7f781180cf7efd09866f5b60fb812963a1344f3b6b"
+   }
+  },
+  {
+   "id": "xgram.extera-git",
+   "slug": "extera-git",
+   "name": "exteraGit",
+   "author": "@shareui/@doctashare (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage",
+    "fetch(api.github.com)",
+    "fetch(gitlab.com)"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://archive",
+   "description": {
+    "en": "Searches GitHub and GitLab right from the chat: repos, users, orgs and projects with stars, forks and licenses",
+    "fa": "گیت‌هاب و گیت‌لب را مستقیم از گفتگو جستجو می‌کند: مخزن، کاربر، سازمان و پروژه با ستاره، فورک و لایسنس"
+   },
+   "changelog": {
+    "en": "- exg gitsrc/gituser/gitorg search GitHub, glsrc/gluser/glgroup search GitLab\n- prefix and every command word are configurable; sorting, orgs/groups and license rows are switches"
+   },
+   "file": {
+    "name": "xgram-exteraGit-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraGit-1.0.0.xg.js",
+    "size": 21277,
+    "sha256": "af7fa5d7e6e02141dbca03f6fbe2b962d6bd70a6f9e78b764aca9cad9b510893"
+   }
+  },
+  {
+   "id": "xgram.mk-weather",
+   "slug": "mk-weather",
+   "name": "MK Weather",
+   "author": "@ffs_tmp_info (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage",
+    "fetch(api.openweathermap.org)",
+    "fetch(ipwho.is)"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://star",
+   "description": {
+    "en": "Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key",
+    "fa": "آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد"
+   },
+   "changelog": {
+    "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch"
+   },
+   "file": {
+    "name": "xgram-MKWeather-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-MKWeather-1.0.0.xg.js",
+    "size": 10563,
+    "sha256": "8b14a681edbcfbf18822b958e58e53e37842e58ebe2e71a0a246536a6ae18ea7"
+   }
+  },
+  {
+   "id": "xgram.extera-fetch",
+   "slug": "extera-fetch",
+   "name": "exteraFetch",
+   "author": "@shareui/@doctashare (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptSendMessage",
+    "unsafe.jvm"
+   ],
+   "requires": [],
+   "tags": [
+    "tools"
+   ],
+   "icon": "xg://info",
+   "description": {
+    "en": "Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details",
+    "fa": "با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه"
+   },
+   "changelog": {
+    "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check"
+   },
+   "file": {
+    "name": "xgram-exteraFetch-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraFetch-1.0.0.xg.js",
+    "size": 15954,
+    "sha256": "acbbce5cf46d3c999120aa27ec6e954ad3fc05c665f3e5047bf34d67612ff0c5"
+   }
+  },
+  {
+   "id": "xgram.group-auto-tag",
+   "slug": "group-auto-tag",
+   "name": "Group Auto Tag",
+   "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "interceptRpc",
+    "unsafe.jvm",
+    "account.read(dialogs, peers)"
+   ],
+   "requires": [],
+   "tags": [
+    "chat",
+    "tools"
+   ],
+   "icon": "xg://group",
+   "description": {
+    "en": "Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions",
+    "fa": "برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها"
+   },
+   "changelog": {
+    "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters"
+   },
+   "file": {
+    "name": "xgram-GroupAutoTag-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GroupAutoTag-1.0.0.xg.js",
+    "size": 18127,
+    "sha256": "20f2c6ac8780ae918802e0e92f5d7f96f3f068805378da699e1ecfcd194657b8"
+   }
   }
  ]
 }

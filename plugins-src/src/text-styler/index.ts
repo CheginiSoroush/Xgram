@@ -344,7 +344,6 @@ const page = xg.ui.settingsPage({
     xg.ui.select({
       id: 'default-style',
       text: t('defaultStyle'),
-      subtitle: t('defaultStyleSub'),
       items: (Object.keys(LABELS) as StyleKey[]).map(key => ({ text: LABELS[key] })),
       selected: Math.max(0, (Object.keys(LABELS) as StyleKey[]).indexOf(loadJson<string>(SET_DEFAULT, DEFAULT_STYLE) as StyleKey)),
       onChange: (index) => {
@@ -352,6 +351,7 @@ const page = xg.ui.settingsPage({
         saveJson(SET_DEFAULT, keys[index] ?? DEFAULT_STYLE)
       },
     }),
+    xg.ui.separator(t('defaultStyleSub')),
     xg.ui.separator(t('usage')),
   ],
 })
@@ -360,8 +360,8 @@ xg.registerSettings(page)
 
 const COMMAND = /^\.st(?:yle)?(?:\s+(.*))?$/
 
-xg.interceptSendMessage({ text: COMMAND }, async ({ message }) => {
-  const match = COMMAND.exec(message.text)
+xg.interceptSendMessage({ text: COMMAND }, async ({ message }): Promise<'send' | 'drop'> => {
+  const match = COMMAND.exec(message.text.text)
   if (match === null) return 'send'
   const rest = (match[1] ?? '').trim()
   const keys = Object.keys(LABELS) as StyleKey[]

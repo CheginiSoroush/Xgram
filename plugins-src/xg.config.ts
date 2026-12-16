@@ -281,5 +281,85 @@ export default defineConfig({
         grants: ['unsafe.jvm', 'unsafe.xposed'],
       },
     },
+    'google-that': {
+      entry: 'src/google-that/index.ts',
+      manifest: {
+        name: 'GoogleThat+',
+        id: 'xgram.google-that',
+        author: '@shareui/@doctashare & @zwylair (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://search',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Turns any query into a search-engine link with the .search command: Google, Bing, DuckDuckGo, Yandex and more',
+          fa: 'هر عبارتی را با دستور search. به لینک موتور جستجو تبدیل می‌کند: گوگل، بینگ، داک‌داک‌گو، یاندکس و بیشتر',
+        },
+        grants: ['interceptSendMessage'],
+      },
+    },
+    'extera-git': {
+      entry: 'src/extera-git/index.ts',
+      manifest: {
+        name: 'exteraGit',
+        id: 'xgram.extera-git',
+        author: '@shareui/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://archive',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Searches GitHub and GitLab right from the chat: repos, users, orgs and projects with stars, forks and licenses',
+          fa: 'گیت‌هاب و گیت‌لب را مستقیم از گفتگو جستجو می‌کند: مخزن، کاربر، سازمان و پروژه با ستاره، فورک و لایسنس',
+        },
+        grants: ['interceptSendMessage', 'fetch(api.github.com)', 'fetch(gitlab.com)'],
+      },
+    },
+    'mk-weather': {
+      entry: 'src/mk-weather/index.ts',
+      manifest: {
+        name: 'MK Weather',
+        id: 'xgram.mk-weather',
+        author: '@ffs_tmp_info (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://star',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key',
+          fa: 'آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد',
+        },
+        grants: ['interceptSendMessage', 'fetch(api.openweathermap.org)', 'fetch(ipwho.is)'],
+      },
+    },
+    'extera-fetch': {
+      entry: 'src/extera-fetch/index.ts',
+      manifest: {
+        name: 'exteraFetch',
+        id: 'xgram.extera-fetch',
+        author: '@shareui/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://info',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details',
+          fa: 'با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه',
+        },
+        grants: ['interceptSendMessage', 'unsafe.jvm'],
+      },
+    },
+    'group-auto-tag': {
+      entry: 'src/group-auto-tag/index.ts',
+      manifest: {
+        name: 'Group Auto Tag',
+        id: 'xgram.group-auto-tag',
+        author: '@itNotMax/@MaxExteraPlugins (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://group',
+        extra: { 'xg-tags': 'chat tools' },
+        description: {
+          en: 'Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions',
+          fa: 'برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها',
+        },
+        grants: ['interceptRpc', 'unsafe.jvm', 'account.read(dialogs, peers)'],
+      },
+    },
   },
 })
