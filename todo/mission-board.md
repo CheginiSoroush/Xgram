@@ -195,3 +195,16 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 هر دو APK (arm64 و plugins-arm64) در ریلیز؛ پست کانال توسط CI موفق؛ watcher بات نسخه را ذخیره کرد (XG_NO_AUTOPOST).
 پست‌های کانال و بدنه ریلیز انگلیسی‌فقط شدند (post.ts/send.ts/apk.yml) و README/FEATURES/سایت gh-pages با
 ویژگی‌های ماموریت آپدیت شدند. **ماموریت exteraGram بسته است.**
+
+---
+
+## آماده‌سازی انتشار در استورها + بستهٔ اعتراض گوگل (۲۰۲۶-۱۲-۱۵)
+
+- [x] fastlane metadata (short + full description) در `fastlane/metadata/android/en-US/` — کامیت‌های `db1e60c1` و `a18bad2b` (پیش‌نیاز IzzyOnDroid/F-Droid)
+- [x] داده‌های واقعی فرم اعتراض استخراج شد: package `com.xgram.messenger`؛ APK sha256 `e4a9a20f…21101f0`؛
+      گواهی X.509 `CN=Xgram Release, O=Xgram, C=US` با sha256 `E4710323…08B0A` — از APK Signing Block (v2, id 0x7109871a)
+- [x] فرم رسمی شناسایی شد: Play Protect Appeals (۵ فیلد: email / developer / package / sha256 فایل آپلودشده در VirusTotal / توضیح) —
+      گزارش URL ویروستوتال کافی نیست؛ باید خود فایل هم آپلود شود تا گزارش «فایل» ساخته شود (کاربر: با Choose file)
+- [x] رتبه‌بندی استورهای آسان: GitHub+Obtainium (آماده) → Orion (ورودی JSON کاتالوگ آماده؛ PR نیازمند فورک دستی کاربر —
+      PAT فقط روی ریپوی خودمان دسترسی دارد) → Cafe Bazaar/Myket (ثبت‌نام با شماره ایرانی، کاربر) → Play (۱۲ تستر × ۱۴ روز) → F-Droid (نیازمند flavor بدون GMS)
+- [ ] IzzyOnDroid فعلاً حذف شد از مسیر آسان: APK ۶۶MB بالاتر از حدود ۳۰MB آن‌ها است (استثنا فقط با درخواست)
