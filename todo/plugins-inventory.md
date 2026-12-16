@@ -1,0 +1,188 @@
+# انوینتوری اکوسیستم پلاگین‌های exteraGram (فاز ۰ — ۲۰۲۶-۱۲-۱۶)
+
+> هدف: ارزیابی کامل پلاگین‌های exteraGram برای Xgram. حکم‌ها بر اساس توضیحات رسمی، منبع و
+> مقایسه با `FEATURES.md` و ۱۷ پلاگین باندل‌شدهٔ مارکت خودمان است. آدیت کدِ واقعی هر پلاگین
+> موقع پورت (طبق §1.2 راهنمای `sdk/docs/python-plugin-porting.md`) انجام می‌شود.
+>
+> **حکم‌ها:**
+> - **A** = ارزش پورت بلافاصله (معادل بومی نداریم، امن، درخواست‌محور)
+> - **B** = نیازمند API جدید یا آدیت اول / جزئی بودن ارزش
+> - **C** = رد (خطر امنیتی / آزمایشی / بی‌ارزش برای ما)
+> - **N** = زائد — Xgram از قبل بومی یا باندل دارد
+
+## خلاصه شمارش
+
+| منبع | تعداد | وضعیت فهرست‌برداری |
+| --- | --- | --- |
+| packit official index (`shareui/packit` → `configs/plugins.json`) | ۴۳ (۴۱ واقعی + QuantaHut/CactusLib کتابخانه + testzalupa تستی) | کامل |
+| مخزن‌های ایندکس‌دار (`extera-plugins.json`) — koresent، Bunker، auto-otvet، GiftVision، tdl، SoundPad، M²Gram، تستی‌ها | ۱۶ واقعی + ۳ تستی | کامل |
+| مخزن‌های تک‌پلاگین/مجموعه (ریلیز یا فایل در ریپو) | ~۴۰ | کامل |
+| کانال‌های تلگرام رسمی + آرشیو @xplugins (دوران JS) | تخمین ۱۰۰–۲۰۰ | **نیازمند سشن کاربر** — بات‌ها اجازه خواندن هیستوری ندارند (تست MTProto: `BotMethodInvalidError`) و `t.me/s` نام فایل‌ها را نشان نمی‌دهد |
+| exterastore.app (کاتالوگ کامونیته) | ناشناخته | سایت الان down است (HTTP 522) |
+
+**جمع قابل شمارش از گیت‌هاب: ~۱۰۰ پلاگین یکتا.** ادعای ۲۰۰–۳۰۰ کانال‌محور است؛ برای تکمیل، سشن MTProto کاربر یا بازشدن exterastore.app لازم است.
+
+---
+
+## ۱) ایندکس رسمی packit (۴۳)
+
+| پلاگین | دسته | حکم | توضیح / معادل بومی |
+| --- | --- | --- | --- |
+| UiTweaks (+ QuantaHut) | UI | **B** | توییک عمیق UI با هوک Xposed؛ به API جدید نیاز دارد |
+| CactusLib Mini | کتابخانه | **N** | وابستهٔ پلاگین‌های دیگر؛ معنا فقط در اکوسیستم exteraGram |
+| exteraFetch (shareui_efch) | ابزار | **A** | نمایش اطلاعات سیستم با `[.efch]` |
+| exteraGit | ابزار | **A** | جستجوی GitHub/GitLab با دستور نقطه‌ای — معادل نداریم |
+| Exit process (shareui_frel) | سیستم | **C** | نامش «MEMORY LEAKS» است؛ ری‌استارت در منوی کناری خودمان هست |
+| Modrinth Search | ابزار | **B** | جستجوی ماد Minecraft — کم‌اهمیت برای کاربر فارسی‌زبان |
+| No More MusicPlayer | پلیر | **N** | پلیر MD3 فول‌اسکرین با متن هم‌زمان داریم |
+| Spamify | متفرقه | **C** | ابزار اسپم — ضد ارزش |
+| Simple Photo Link (x0) | ابزار | **B** | آپلود رسانه به x0.at و گرفتن لینک |
+| GoogleThat+ (shareui_gtht) | ابزار | **A** | `[.search query]` — سبک و پرکاربرد |
+| Advanced Calculator (shareui_advcalc) | ابزار | **A** | ریاضی پیشرفته، BMI، تبدیل ارز |
+| Shell Executor (shareui_sh) | سیستم | **C** | اجرای شل — خطر امنیتی صریح |
+| Vanilla Music Player | پلیر | **N** | برگرداندن پلیر تلگرام خام — پلیر خودمان هدف است |
+| Account Unread Badge (shareui_accountunread) | UI | **A** | تعداد خوانده‌نشدهٔ هر اکانت در سوییچر |
+| Foreground service (shareui_fservice) | سیستم | **N** | سرویس پس‌زمینه بومی داریم (Notifications) |
+| ShareUI (shareui_shareui) | UI | **B** | جایگزینی share سیستم فقط برای پلاگین‌ها — ارزش کم |
+| Don't kill the download! (shareui_dkta) | دانلود | **A** | ادامهٔ دانلود پس از خروج از چت؛ صف «save what you see» ما فقط برای فایل‌های انتخابی است |
+| Better Search (shareui_bettersearch) | UI | **B** | بهبود سرچ سراسری با interceptRpc — API جدید می‌خواهد |
+| Plugin creator | توسعه | **C** | ساخت فایل از متن؛ برای ما workflow پورت خودمان را داریم |
+| Chimera NFT | ظاهری | **C** | نمایش NFT گیف — تزئینی |
+| Custom Name & Icon | هویت | **N** | local names + آیکون‌پیکر فول‌اسکرین بومی |
+| MoonInfo | اطلاعاتی | **N** | اطلاعات کلاینت در تنظیمات — صفحه about داریم |
+| Randomizer (rand_choice) | ابزار | **A** | `.rand` انتخاب/عدد تصادفی |
+| Timers & Stopwatches | ابزار | **A** | تایمر/کرنومتر از منوی چت — معادل نداریم |
+| Music Uploader | رسانه | **B** | آپلود موسیقی دستگاه؛ ارزش جزئی |
+| Templates (templates) | پیام‌رسانی | **A** | قالب پیام با ویرایش/ارسال سریع — معادل نداریم (فقط نسخهٔ mr-Vestr v5.0 بگیریم) |
+| Аккаунт для бота (bot_account_router) | اکانت | **B** | بازکردن چت بات از اکانت دیگر بدون سوییچ |
+| Playlist Downloader | رسانه | **A** | دانلود یک‌جای ترک‌های پلی‌لیست چت |
+| Resident Evil 7 cards | بازی | **C** | بازی کارتی — خارج از دامنه |
+| Liquid Glass [Fork] | ظاهری | **N** | liquid glass بومی داریم (پیش‌نمایش زنده + تنظیمات) |
+| DotFi (fullscreen_music_player) | پلیر | **N** | پلیر فول‌اسکرین بومی داریم |
+| Python Interpreter | سیستم | **C** | exec پایتون — خطر امنیتی |
+| IOS-like selection | UI | **B** | افکت انتخاب iOS؛ منوی iOS و ژست‌ها بومی‌اند — فقط افکت انتخاب می‌ماند |
+| Folders Below | لیست چت | **N** | bottom tabs بومی خود پوشه‌ها را پایین می‌آورد |
+| Forwards (forwards) | متادیتا | **B** | نمایش تعداد فوروارد پیام — نیاز به مکان‌یابی در UI |
+| Reach Text (lyrics) | پلیر | **N** | synced lyrics در پلیر MD3 بومی |
+| Rounder (rounder) | رسانه | **N** | ارسال ویدیو راند بومی (گالری، زوم، ۶۰fps) |
+| Gift ID (gift_id) | متادیتا | **A** | نمایش شناسهٔ گیف در اطلاعات آن |
+| Feel Rich | ظاهری | **B** | ویرایش محلی موجودی ستاره — local premium ما را چک کنیم |
+| Emoji Downloader | رسانه | **A** | ذخیرهٔ تکی ایموجی/استیکر با لانگ‌پرس (بومی ما فقط zip کل پک) |
+| testzalupa | تستی | **C** | پلاگین تست |
+| DevSettingIcons (devsettingicons) | توسعه | **B** | آیکون‌های R.drawable برای توسعه‌دهندهٔ پلاگین — برای پورترها مفید، نه کاربر |
+
+## ۲) مخزن‌های ایندکس‌دار `extera-plugins.json`
+
+| پلاگین | منبع | دسته | حکم | توضیح |
+| --- | --- | --- | --- | --- |
+| Avatar Online Ring | koresent/tg-plugins | UI | **N** | online dots بومی (رنگ‌بندی، روی آواتار) |
+| Bot Web Tabs | koresent | بات‌ها | **A** | وب‌اپ دکمه‌های بات با سشن دائمی |
+| Chat Web Tabs | koresent | UI | **A** | وب‌تپ ثابت برای چت‌ها |
+| Cursor Glide | koresent | UI | **B** | انیمیشن کرسر — جزئی |
+| Telegram Kanban | koresent | ابزار | **A** | برد کانبان از چت‌ها/تاپیک‌ها — ایدهٔ قوی |
+| Local Renamer | koresent | هویت | **N** | local names بومی |
+| Notes Vault | koresent | ابزار | **A** | نوت مارک‌داون سینک با ریپوی GitHub |
+| Plugin Updater | koresent | توسعه | **N** | کاتالوگ خودمان آپدیت خودکار دارد |
+| Bunker Chat Translator | ANT1VEN0M/Bunker-Auto-Engine | ترجمه | **N** | ترجمهٔ کل چت بومی (۶ پرووایدر + LLM) |
+| Bunker Neon Loader | Bunker | UI | **B** | لودر سفارشی مدیا — هوک عمیق |
+| Bunker Proxy Publisher | Bunker | پروکسی | **C** | انتشار خودکار پروکسی؛ اشتراک پروکسی بومی داریم |
+| auto-otvet | 90Sawat | خودکار | **N** | Auto-Responder باندل‌شده داریم |
+| GiftVision | WizKids-cell | گیف | **B** | پیش‌نمایش بصری گیف/NFT |
+| Helios 拾光 (vps_tdl_downloader) | Aoki222 | دانلود | **B** | دانلود VPS از طریق tdl — پاور یوزر، وابستگی خارجی |
+| Mango SoundPad (soundpad_reloaded) | mango-plugins | رسانه | **A** | ساندبورد ۳۲ اسلات برای ویس/ویدیو‌نوت/تماس |
+| M²Gram | marwintg12-wq | ترکیبی | **B** | «تم‌ها، حریم خصوصی، ابزار پیام» — آدیت و جداسازی |
+| NEXUS TEST / Repo Counter / Repo Hello | تستی | — | **C** | پلاگین‌های تست |
+
+## ۳) مخزن‌های تک‌پلاگین و مجموعه‌ها
+
+| پلاگین | منبع | دسته | حکم | توضیح |
+| --- | --- | --- | --- | --- |
+| Templates v5 | mr-Vestr/plugins (release) | پیام‌رسانی | **A** | نسخهٔ جدیدتر packit — همین را پورت کنیم |
+| ADB Lite | mr-Vestr/plugins | سیستم | **B** | کنترل ADB از چت — پاور یوزر |
+| Plugin creator | mr-Vestr | توسعه | **C** | مانند packit |
+| MusicPlus (.elyx) | hesCalledAJ | پلیر | **N** | پلیر MD3 خودمان غنی‌تر است |
+| tg_ws | d1str1butive | پروکسی | **N** | تونل websocket بومی داریم |
+| Privacy Cleaner | py-sato | حریم خصوصی | **N** | ghost mode + regex filters + debloat بومی |
+| MK Weather | MKultra6969/MK_ExteraWeather | ابزار | **A** | هواشناسی `[.weather]` |
+| Olbanskiy Lang | MKultra6969 | شوخی | **C** | تبدیل متن به پادونکا — تزئینی |
+| Auto Forwarder | 0x11DFE (auto_forwarder.py) | خودکار | **N** | auto-forward rules بومی؛ ویژگی‌های خاصش را جدا گزارش کنیم |
+| LegacyGram | repinek | debloat | **N** | «حذف امکانات پولی» — debloat بومی؛ نگهداری متوقف شده |
+| direct.plugin / premium.plugin | The-MoonTg-project | نامشخص | **B** | توضیح ندارد — آدیت کد لازم |
+| charm_messages / whois_checker | Fussymarmot | متفرقه | **N** | whois = save user info بومی؛ charm تزئینی |
+| Hold 2x Anywhere | shiyu0806 | رسانه | **A** | نگه‌داشتن برای سرعت ۲x همه‌جا |
+| Empty Chats Fix | cafb985-dev | فیکس | **C** | فیکس موردی — بررسی می‌کنیم اگر رخداد داشتیم |
+| Nothing Ear fix | kozminA200 | سخت‌افزار | **C** | فیکس هدفون خاص |
+| Download ETA | Nedomyzekant | دانلود | **A** | نمایش ETA دانلود — سبک |
+| auto_replace / keyword_ping / no_typing / video_feed | zzzzzllllllaaaa | خودکار | **A/B** | جایگزینی متن (A)، اعلان کلمه کلیدی (A)، no_typing = N (typing spoof بومی)، video_feed = B |
+| ocean_tools | ilitovdanya/exteraocean | ترکیبی | **B** | سوئیت — آدیت و جداسازی لازم |
+| ExteraMax (v1.5.28، ۲۸-کارکرده) | MaxExteraPlugins | ترکیبی | **B** | ghost/spy/filter — تقریباً همه بومی؛ آدیت برای یافتن بخش‌های یکتا |
+| delete_from_gallery | MaxExteraPlugins | رسانه | **A** | حذف رسانهٔ چت از گالری دستگاه |
+| GroupAutoTag | MaxExteraPlugins | مدیریت | **A** | تگ خودکار رتبه در گروه‌ها |
+| plugin_exporter | MaxExteraPlugins | توسعه | **C** | برای اکوسیستم exteraGram؛ کاتالوگ خودمان را داریم |
+| succubus-player | BroZYTnikkkk | پلیر | **N** | پلیر داریم |
+| Chat-Export | ownermorax | خروجی | **N** | export chat بومی (json/html با مدیا) |
+| Forward-Plus / Kuplu-Forwarder | jlourcey / Duduks | فوروارد | **N** | no forward limit بومی |
+| Prefixfy | sadatirnen | متن | **A** | استایل‌دهی متن با پیشوند (‌مثل bold همه‌جا) |
+| TalkMetrics | ThreepleS | آمار | **N** | Chat Analytics باندل‌شده داریم |
+| AniList.co | Islite | سرگرمی | **B** | جستجوی انیمه — سبک و بامزه |
+| xf-topic-notifications | firestarter1996 | — | **C** | برای Nagram XF — کلاینت دیگر |
+| paranoia-security | WhoIS7-code | حریم خصوصی | **B** | ضد اجبار؛ با ghost/privacy بومی مقایسه و تنها بخش یکتا گزارش شود |
+| material-you | houp3r | تم | **B** | رنگ‌های M3 داینامیک — متریال ۳ ما بخشی را دارد |
+| VideoMassageenchanted | kifil228 | رسانه | **B** | بهبود ویدیو مسج — آدیت |
+| LiteGram | nonFeature | debloat | **N** | مانند LegacyGram |
+| MoonInfo-style ابزارهای اطلاعاتی | متفرقه | اطلاعاتی | **N** | about/«what's new» بومی |
+
+## ۴) موارد فقط-کانال (فهرست‌برداری نشده)
+
+- کانال‌های رسمی پایتون exteraGram (کاتالوگ داخل خود app تا ۲۰۰۰ سند آخر هر کانال را می‌خواند).
+- آرشیو کانال قدیمی **@xplugins** (دوران JS) — فقط ایده؛ پورت مستقیم ندارند.
+- **موانع فنی:** بات تلگرام اجازهٔ `messages.getHistory` ندارد (تست شد: `BotMethodInvalidError`)،
+  پیش‌نمایش وب `t.me/s` نام اسناد را نمایش نمی‌دهد، و exterastore.app الان 522 می‌دهد.
+- **برای تکمیل:** یا سشن MTProto کاربر (فقط خواندن کانال‌های عمومی) یا بازشدن exterastore.app.
+
+---
+
+## پیشنهاد نهایی tier (فاز ۳ — منتظر تایید کاربر)
+
+### Tier A — پورت بلافاصله (۱۶ مورد، ارزش بالا و معادل بومی ندارد)
+
+1. **Templates** (mr-Vestr v5.0) — قالب پیام
+2. **Playlist Downloader** — دانلود یک‌جای پلی‌لیست
+3. **Timers & Stopwatches** — تایمر/کرنومتر
+4. **Advanced Calculator** — ریاضی/ارز/BMI
+5. **MK Weather** — هواشناسی `.weather`
+6. **exteraGit** — جستجوی GitHub/GitLab
+7. **GoogleThat+** — جستجوی وب `.search`
+8. **exteraFetch** — اطلاعات سیستم `.efch`
+9. **Account Unread Badge** — بج اکانت‌ها
+10. **Don't kill the download!** — ادامهٔ دانلود خارج از چت
+11. **Gift ID** — شناسهٔ گیف
+12. **Emoji Downloader** — ذخیرهٔ تکی ایموجی/استیکر
+13. **Mango SoundPad** — ساندبورد
+14. **Hold 2x Anywhere** — سرعت ۲x همه‌جا
+15. **Download ETA** — زمان باقی‌ماندهٔ دانلود
+16. **Randomizer** — `.rand`
+
+**ذخیره (بچ بعدی اگر کاربر خواست):** Notes Vault، Telegram Kanban، Bot/Chat Web Tabs،
+keyword_ping، auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy.
+
+### Tier B — نیازمند API جدید یا آدیت اول (قبل از پورت گزارش جداگانه می‌گیرند)
+
+UiTweaks، IOS-like selection (افکت انتخاب)، Better Search، ShareUI، Cursor Glide،
+Neon Loader، GiftVision، Feel Rich، Forwards (شمارنده)، Simple Photo Link، Music Uploader،
+bot_account_router، Modrinth Search، ADB Lite، material-you، VideoMassageenchanted،
+paranoia-security، M²Gram و ocean_tools (جداسازی)، direct/premium (آدیت)، video_feed،
+AniList.co، DevSettingIcons، Helios tdl.
+
+### Tier C — رد (فقط ثبت)
+
+Shell Executor، Python Interpreter، Exit process، Spamify، Chimera NFT، Resident Evil 7 cards،
+Bunker Proxy Publisher، Plugin creator/Exporter، Olbanskiy Lang، xf-topic-notifications،
+Empty Chats Fix، Nothing Ear fix، پلاگین‌های تستی (testzalupa، NEXUS TEST، Repo Counter/Hello).
+
+### زائد — بومی یا باندل‌شده (۲۵+ مورد)
+
+Chat Translator، Local Renamer، Avatar Online Ring، Plugin Updater، auto-otvet، Privacy Cleaner،
+LegacyGram/LiteGram، No More/Vanilla/Succubus MusicPlayer، MusicPlus، DotFi، Liquid Glass Fork،
+Folders Below، Reach Text، Rounder، Custom Name & Icon، MoonInfo، Foreground service، tg_ws،
+Chat-Export، Forward-Plus/Kuplu، TalkMetrics، whois_checker، no_typing، Auto Forwarder، ExteraMax (بیشترش).

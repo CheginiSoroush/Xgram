@@ -217,35 +217,50 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 مسیر پورت از قبل مستند است: `sdk/docs/python-plugin-porting.md` (بازنویسی روی API بالاترِ خودمان، نه ترنسلیتریشن؛ خروجی معمولا کد کوتاه‌تر با grant های باریک‌تر).
 موتور و مارکت خودمان: `@plugin-api 1`، کاتالوگ از ریلیز `plugins` همین ریپو (`plugins/README.md`).
 
-### فاز ۰ — انوینتوری کامل (اول همه را جمع کن)
-- [ ] منبع‌ها شناسایی‌شده: **packit official index = ۴۳ پلاگین** (`shareui/packit` → `configs/plugins.json`، فایل‌ها در `shareui/packit-source`)،
-      `mr-Vestr/plugins` (~۱۵)، `AlexeiCrystal/extera-plugins` (۶)، `repinek/LegacyGram`، `pixwet/CactusPlugins` (۲)،
-      `AyugramTop/Plugins`، `0x11DFE/Auto-Forwarder-Plugin`، `py-sato/Privacy-Cleaner`، `MKultra6969` (Weather/PluginSec/Lang)،
-      کانال رسمی پایتون exteraGram + آرشیو کانال قدیمی @xplugins (دوران JS — فقط ایده، پورت مستقیم نمی‌شود)
-- [ ] خروجی: `todo/plugins-inventory.md` — جدول: نام / منبع+لینک / دسته / حجم / امنیت / حکم اولیه / معادل native ما
+### فاز ۰ — انوینتوری کامل (اول همه را جمع کن) — **اجرا شد (۲۰۲۶-۱۲-۱۶)**
+- [x] منبع‌ها شناسایی و فهرست‌برداری شد → خروجی کامل: **`todo/plugins-inventory.md`**
+      - **packit official index = ۴۳** (`shareui/packit` → `configs/plugins.json`) — کامل واکشی شد
+      - ایندکس‌های گیت (`extera-plugins.json`): koresent (۸)، Bunker (۳)، auto-otvet، GiftVision،
+        Helios tdl، SoundPad، M²Gram، ۳ تستی — کامل
+      - مجموعه/تک‌پلاگین‌ها: mr-Vestr (Templates/AdbLite/Plugin creator)، MusicPlus، tg_ws،
+        Privacy Cleaner، MK Weather، Auto Forwarder، LegacyGram، The-MoonTg، RubyPlugins،
+        Hold 2x، Download ETA، ۴گانهٔ zzzzz، exteraocean، ExteraMax، delete_from_gallery،
+        GroupAutoTag، Prefixfy، TalkMetrics، AniList، paranoia، material-you، Chat-Export،
+        Forward-Plus، succubus، xf-topic، hold-on و ~۲۰ مورد دیگر — کامل
+      - **جمع قابل شمارش: ~۱۰۰ پلاگین یکتا از گیت‌هاب**
+- [x] **موانع فنی کانال‌ها مستند شد:** بات‌ها `messages.getHistory` ندارند (تست واقعی MTProto با
+      xgramci_bot → `BotMethodInvalidError`)، پیش‌نمایش `t.me/s` نام اسناد را نمی‌دهد،
+      exterastore.app در حال حاضر 522 است → بخش «فقط-کانال» (تخمین ۱۰۰–۲۰۰ پلاگین دیگر از
+      ادعای کاربر ۲۰۰–۳۰۰) نیازمند سشن MTProto کاربر یا بازشدن exterastore.app است
 
-### فاز ۱ — غربال امنیتی (قبل از هر پورت، طبق §1.2 راهنمای پورت)
-- [ ] هر پلاگین چک شود: تلمتری، ارسال دیتا به هاست بی‌ربط، join/subscribe کانال، self-update، `exec`/`marshal`/`zlib`/base64 blob، **DEX embed شده = blocker**
-- [ ] مرجع کمکی: `MKultra6969/MK_PluginSec` و قوانین `shareui.github.io/packit/rules`
-- [ ] هر مورد مشکوک: رد + ثبت در انوینتوری با دلیل
+### فاز ۱ — غربال امنیتی — **غربال اولیهٔ سطح متادیتا انجام شد؛ آدیت کد در لحظهٔ پورت (§1.2)**
+- [x] پرچم‌های قرمز از توضیحات/ماهیت: Shell Executor، Python Interpreter، Exit process، Spamify،
+      Bunker Proxy Publisher، self-update و تلتری‌های اعلام‌شده در برخی RU پلاگین‌ها → همگی **Tier C**
+- [x] مرجع کمکی ثبت شد: `MKultra6969/MK_PluginSec` + قوانین `shareui.github.io/packit/rules`
+- [ ] آدیت سورسِ تک‌تک، شرط ورود به هر بچ پورت است (قرارداد ثابت راهنمای پورت)
 
-### فاز ۲ — dedupe با native های خودمان (چیزایی که از قبل داریم پورت نکن)
-- [ ] هر پلاگین مقابل `FEATURES.md` و کلیدهای XgConfig چک شود
-- [ ] ردهای مشخص از پیش: auto-forward (native داریم — HushTelegram)، Privacy Cleaner (ghost/paranoia)،
-      Custom Name & Icon (local names/disguise)، IOS-like selection (iOS layout)، Forwards (forward hub)،
-      No More/Vanilla Music Player (MD3 player خودمان)، Registration Date (save user info)
-- [ ] از قبل پوشش با **۱۶ پلاگین باندل‌شدهٔ مارکت خودمان** هم ثبت شود تا دوباره پورت نشوند
+### فاز ۲ — dedupe با native های خودمان — **انجام شد (۲۰۲۶-۱۲-۱۶)**
+- [x] هر پلاگین مقابل `FEATURES.md`، کلیدهای XgConfig و ۱۷ پلاگین باندل‌شده چک شد
+- [x] ستون «حکم / معادل بومی» در انوینتوری برای همهٔ ~۱۰۰ مورد پر شد
+- [x] **۲۵+ مورد زائد** شناسایی شد (پلیرها، ترجمه، liquid glass، local rename، فوروارد، export،
+      proxy publisher، privacy cleaner، debloat، whois، typing spoof و…) — فهرست کامل در انوینتوری
 
-### فاز ۳ — رتبه‌بندی (tier) و پروپوزال به کاربر
-- [ ] **Tier A — پورت بلافاصله (ارزش بالا، معادل native نداریم):** Voice Changer (بررسی کیفیت نسخهٔ باندل)،
-      Weather (MK_ExteraWeather)، Playlist Downloader، Emoji Downloader، Gift ID، Chat Analytics،
-      Timers & Stopwatches / Advanced Calculator، Account Unread Badge، Don't kill the download!,
-      exteraGit / GoogleThat+ (دستورهای [.])
-- [ ] **Tier B — نیازمند API جدید؛ اول به کاربر گزارش، بعد تصمیم:** UiTweaks، Rounder، DotFi، Folders Below،
-      Reach Text، Liquid Glass، ShareUI
-- [ ] **Tier C — رد:** Shell Executor، Python Interpreter (ریسک امنیتی)، Exit process (memory leak خودش)،
-      NFT/Rich/Spamify/آزمایشی‌ها
-- [ ] جدول نهایی tierها به کاربر گزارش شود؛ فقط Tier A + موافقت کاربر وارد فاز ۴ شود
+### فاز ۳ — رتبه‌بندی (tier) و پروپوزال به کاربر — **انجام شد (۲۰۲۶-۱۲-۱۶) — منتظر تایید**
+- [x] جدول نهایی tierها در `todo/plugins-inventory.md` ثبت شد؛ خلاصه:
+      - **Tier A (۱۶ مورد — پورت بلافاصله):** Templates، Playlist Downloader، Timers & Stopwatches،
+        Advanced Calculator، MK Weather، exteraGit، GoogleThat+، exteraFetch، Account Unread Badge،
+        Don't kill the download!، Gift ID، Emoji Downloader، Mango SoundPad، Hold 2x Anywhere،
+        Download ETA، Randomizer
+      - **Tier B (۲۳ مورد — نیازمند API/آدیت):** UiTweaks، IOS-like selection، Better Search، ShareUI،
+        Cursor Glide، Neon Loader، GiftVision، Feel Rich، Forwards، Simple Photo Link، Music Uploader،
+        bot_account_router، Modrinth، ADB Lite، material-you، VideoMassageenchanted، paranoia،
+        M²Gram، ocean_tools، direct/premium، video_feed، AniList، DevSettingIcons
+      - **Tier C (۱۳ مورد — رد):** Shell Executor، Python Interpreter، Exit process، Spamify،
+        Chimera NFT، RE7 cards، Proxy Publisher، Plugin creator/Exporter، Olbanskiy Lang،
+        xf-topic، Empty Chats Fix، Nothing Ear fix، تستی‌ها
+      - **ذخیرهٔ Tier A (بچ بعدی):** Notes Vault، Telegram Kanban، Bot/Chat Web Tabs، keyword_ping،
+        auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy
+- [ ] **تایید کاربر برای Tier A** (قانون ماموریت: هیچ پورتی بدون گزارش فارسی و تایید)
 
 ### فاز ۴ — پورت و انتشار (بچ‌های ۵تایی)
 - [ ] هر پورت: کامل خواندن منبع → audit → split پلاگین‌های چندکاریه به چند پلاگین کوچک → بالاترین rung API
