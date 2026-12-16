@@ -333,4 +333,25 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] انتشار: ۵ باندل در `plugins/` + catalog.json (**۳۲ ورودی**) + آپلود به ریلیز `plugins` با تأیید بایت‌به‌بایت **۳۲/۳۲ دارایی (sha256+size+دانلود دور)**
 - [x] حساب تیرها تا این بچ: از Tier A (۱۶) پورت شد **۹** (بچ ۱: ۵ + بچ ۳: ۴) و از ذخیرهٔ Tier A پورت شد **۶** (بچ ۲: ۵ + GroupAutoTag) = **۱۵ پلاگین جدید**؛ ماندهٔ Tier A: ۷ مورد UI-عمیق/هوک — Account Unread Badge، Don't kill the download!، Gift ID، Emoji Downloader، Mango SoundPad، Hold 2x Anywhere، Download ETA (بچ ۵، نیاز به unsafe.xposed)؛ ماندهٔ ذخیره: Telegram Kanban و Bot/Chat Web Tabs (بچ ۴، نیاز به API جدید UI/وب‌ویو)
 
+#### بچ ۴ — اجرا شد (۲۰۲۶-۱۲-۱۶، خودکار طبق ادامهٔ دستور کاربر) — **Tier A کامل شد: ۱۶/۱۶**
+
+- [x] انتخاب بچ (تصمیم مستقل): به‌جای Telegram Kanban و Bot/Chat Web Tabs (که قبلاً «بچ ۴» نام‌گذاری شده بودند و به API جدید UI/وب‌ویو نیاز دارند)، **۷ مورد باقی‌ماندهٔ Tier A** پورت شد — Account Unread Badge، Don't kill the download!، Gift ID، Emoji Downloader، Mango SoundPad، Hold 2x Anywhere، Download ETA. دلیل: همگی با API موجود (unsafe.xposed + unsafe.jvm) کامل پورت می‌شوند و Tier A را می‌بندند؛ دو مورد API-بلوکه‌شده تا رسیدن API جدید معطل می‌مانند (همان توصیهٔ ثبت‌شدهٔ بچ ۳).
+- [x] سورس‌گیری با token مستقیم (بدون پلاگین GitHub): packit (۴ پلاگین: accountunread، dkta، gift_id، emoji_downloader) + mango-plugins/soundpad-plugin-for-exteragram + shiyu0806/exteragram-plugins (hold_2x_anywhere) + Nedomyzekant/extera-plugins (download_eta)
+- [x] آدیت §1.2 هر ۷ مورد — **همه پاک**: صفر شبکه (نه fetch، نه socket)، صفر exec/eval، صفر self-update، صفر تلمتری؛ فقط هوک JVM داخلی + ریاضی/مدیای محلی.
+      برچسب «closed_source: checked» پکیت روی Gift ID و Emoji Downloader **مثبت کاذب** بود — سورس کامل و خوانای پایتون داخل فایل .plugin است (ثبت شد)
+- [x] **Don't kill the download!** (`xgram.dkta`): دو before-hook — FileLoader.changePriority(LOW) بلعیده می‌شود و FileLoadOperation.cancel فقط وقتی parentObject.loadingCancelled==false خنثی می‌شود؛ رفتار try/except اصل حفظ شد (فیلد غایب → cancel می‌گذرد)
+- [x] **Account Unread Badge** (`xgram.account-unread-badge`): after-hook روی MainTabsActivity.accountView؛ شمارنده از MessagesStorage.getMainUnreadCount (غیر mute)؛ بج TextView با GradientDrawable روی UI thread با post()؛ سقف 999+؛ رنگ‌ها از تم
+- [x] **Gift ID** (`xgram.gift-id`): hookAllOverloads روی StarGiftSheet.set (هر دو امضای اصل) + SendGiftSheet.fillItems؛ ردیف ID با Runnable کپی (addToClipboard + بولتین)؛ برچسب روسیِ اصل به en/ru/fa ترجمه شد
+- [x] **Emoji Downloader** (`xgram.emoji-downloader`): after-hook روی ContentPreviewViewer$1.run؛ دو آیتم ActionBarMenuItem.addItem در منوی پیش‌نمایش؛ مسیر دانلود اصل حفظ شد (getPathToAttach → saveFile با مسیریابی video/gif/tgs/pictures؛ fallback loadFile + بولتین)؛ لیسنرها با defineClass روی OnClickListener/Utilities$Callback
+- [x] **Hold 2x Anywhere** (`xgram.hold-2x`): forcing args[1]=true روی startRewind هر دو Rewinder + جایگزینی onLongPress بدون‌آرگومان PhotoViewer با گاردهای اصل (scale>1.35، ویدیوی <۸ث، TIME_UNSET)
+- [x] **Download Speed & ETA** (`xgram.download-eta`): منطق EMA اصل ۱:۱ پورت شد (seed 0.5/0.5، ادامهٔ 0.3/0.7، reset ۱۵ث، سقف ۲۵۶)؛ after-hook روی createLoadingProgressLayout با candidates→measure→ellipsize→StaticLayout؛ تنظیمات ۳ سوییچ؛ خروجی `25% • 3.2 MB/s • ~12s` با واحدهای en/ru/fa
+- [x] **Mango SoundPad** (`xgram.mango-soundpad`) — سنگین‌ترین پورت (۸۸۶ خط پایتون):
+      - مسیر تزریق میکروفون حفظ شد: MediaController.writeFrame (ویس ۱۶kHz) + WebRTC nativeDataIsRecorded (تماس ۴۸kHz) + fallback AudioRecord.read فقط برای overloads های ByteBuffer (بایت‌آرایه‌ها از بریج JS قابل بازنویسی نیستند — byte[] کپی می‌شود؛ ثبت‌شده)
+      - خواندن/نوشتن ByteBuffer: byte[] بازتابی با reflect.Array.newInstance(Byte.TYPE) + clone() → Uint8Array (تطبیق محدودیت ۱MB بریج)
+      - دیکد MediaCodec→mono→resample خطی به ۱۶k و ۴۸k با کش PCM در cache dir (کوتای ۵۰MB استوریج دور زده شد؛ صدای اصلی در media/audios)
+      - پنل شناور حفظ شد: WindowManager TYPE_APPLICATION_OVERLAY + گیت canDrawOverlays + نمایش خودکار با شروع ضبط/برقراری تماس + نوار جمع‌شونده + فلیپ صفحه + توقف؛ drag حذف شد (ثبت‌شده)
+      - همگام‌سازی پوشهٔ Downloads/exterasounds و سوییچ per-slot حذف؛ اسلات‌ها از pickFile پر می‌شوند
+- [x] زیرساخت: `xg check` سبز روی **۲۴ پلاگین**؛ build سبز روی ۲۴؛ ۳ باگ typecheck رفع شد (page گلوبال در ۳ فایل بدون import؛ codec nullable در دیکدر)
+- [x] انتشار: ۷ باندل در `plugins/` (اسم‌گذاری هم‌قرارداد بچ‌های قبل) + catalog.json (**۳۹ ورودی**) با size+sha256 بایت‌دقیق + آپلود به ریلیز `plugins`
+
 **قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.

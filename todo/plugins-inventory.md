@@ -146,22 +146,28 @@
 
 ### Tier A — پورت بلافاصله (۱۶ مورد، ارزش بالا و معادل بومی ندارد)
 
-1. **Templates** (mr-Vestr v5.0) — قالب پیام
-2. **Playlist Downloader** — دانلود یک‌جای پلی‌لیست
-3. **Timers & Stopwatches** — تایمر/کرنومتر
-4. **Advanced Calculator** — ریاضی/ارز/BMI
-5. **MK Weather** — هواشناسی `.weather`
-6. **exteraGit** — جستجوی GitHub/GitLab
-7. **GoogleThat+** — جستجوی وب `.search`
-8. **exteraFetch** — اطلاعات سیستم `.efch`
-9. **Account Unread Badge** — بج اکانت‌ها
-10. **Don't kill the download!** — ادامهٔ دانلود خارج از چت
-11. **Gift ID** — شناسهٔ گیف
-12. **Emoji Downloader** — ذخیرهٔ تکی ایموجی/استیکر
-13. **Mango SoundPad** — ساندبورد
-14. **Hold 2x Anywhere** — سرعت ۲x همه‌جا
-15. **Download ETA** — زمان باقی‌ماندهٔ دانلود
-16. **Randomizer** — `.rand`
+۱. **Templates** (mr-Vestr v5.0) — قالب پیام — ✅ پورت شد (بچ ۱)
+۲. **Playlist Downloader** — دانلود یک‌جای پلی‌لیست — ✅ پورت شد (بچ ۱)
+۳. **Timers & Stopwatches** — تایمر/کرنومتر — ✅ پورت شد (بچ ۱)
+۴. **Advanced Calculator** — ریاضی/ارز/BMI — ✅ پورت شد (بچ ۱)
+۵. **MK Weather** — هواشناسی `.weather` — ✅ پورت شد (بچ ۳)
+۶. **exteraGit** — جستجوی GitHub/GitLab — ✅ پورت شد (بچ ۳)
+۷. **GoogleThat+** — جستجوی وب `.search` — ✅ پورت شد (بچ ۳)
+۸. **exteraFetch** — اطلاعات سیستم `.efch` — ✅ پورت شد (بچ ۳)
+۹. **Account Unread Badge** — بج اکانت‌ها — ✅ پورت شد (بچ ۴)
+۱۰. **Don't kill the download!** — ادامهٔ دانلود خارج از چت — ✅ پورت شد (بچ ۴)
+۱۱. **Gift ID** — شناسهٔ گیف — ✅ پورت شد (بچ ۴)
+۱۲. **Emoji Downloader** — ذخیرهٔ تکی ایموجی/استیکر — ✅ پورت شد (بچ ۴)
+۱۳. **Mango SoundPad** — ساندبورد — ✅ پورت شد (بچ ۴)
+۱۴. **Hold 2x Anywhere** — سرعت ۲x همه‌جا — ✅ پورت شد (بچ ۴)
+۱۵. **Download ETA** — زمان باقی‌ماندهٔ دانلود — ✅ پورت شد (بچ ۴)
+۱۶. **Randomizer** — `.rand` — ✅ پورت شد (بچ ۱)
+
+**حکم فاز ۳ → Tier A کامل شد (۱۶/۱۶) با بچ ۴ (۲۰۲۶-۱۲-۱۶):** هر ۷ مورد باقی‌مانده از
+`unsafe.xposed` + `unsafe.jvm` استفاده می‌کنند که از قبل در SDK پشتیبانی می‌شود
+(xg.xposed.hookAllOverloads + handle-level field access). آدیت §1.2 هر ۷ مورد پاک:
+صفر شبکه، صفر exec، صفر self-update. برچسب «closed_source» پکیت برای Gift ID و
+Emoji Downloader مثبت کاذب بود — سورس کامل و خوانا داخل فایل .plugin هست.
 
 **ذخیره (بچ بعدی اگر کاربر خواست):** Notes Vault، Telegram Kanban، Bot/Chat Web Tabs،
 keyword_ping، auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy.

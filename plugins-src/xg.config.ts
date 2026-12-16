@@ -361,5 +361,117 @@ export default defineConfig({
         grants: ['interceptRpc', 'unsafe.jvm', 'account.read(dialogs, peers)'],
       },
     },
+    'dkta': {
+      entry: 'src/dkta/index.ts',
+      manifest: {
+        name: "Don't kill the download!",
+        id: 'xgram.dkta',
+        author: '@shareui/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://download',
+        extra: { 'xg-tags': 'media tools' },
+        description: {
+          en: 'Keeps file downloads running in the background after you leave the chat',
+          fa: 'دانلود فایل‌ها را پس از خروج از چت در پس‌زمینه ادامه می‌دهد',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'account-unread-badge': {
+      entry: 'src/account-unread-badge/index.ts',
+      manifest: {
+        name: 'Account Unread Badge',
+        id: 'xgram.account-unread-badge',
+        author: '@shareui/@doctashare (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://user',
+        extra: { 'xg-tags': 'ui' },
+        description: {
+          en: 'Shows each account\u2019s unread count as a pill badge in the account switcher',
+          fa: 'تعداد خوانده‌نشدهٔ هر اکانت را به‌شکل بج در سوییچر اکانت‌ها نشان می‌دهد',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'gift-id': {
+      entry: 'src/gift-id/index.ts',
+      manifest: {
+        name: 'Gift ID',
+        id: 'xgram.gift-id',
+        author: '@PESSDES_Plugins (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://star',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Adds a copyable ID row to gift info and the send-gift sheet',
+          fa: 'یک ردیف شناسهٔ قابل کپی به اطلاعات هدیه و صفحهٔ ارسال هدیه می‌افزاید',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'emoji-downloader': {
+      entry: 'src/emoji-downloader/index.ts',
+      manifest: {
+        name: 'Emoji Downloader',
+        id: 'xgram.emoji-downloader',
+        author: '@PESSDES_Plugins (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://share',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Adds Download and Copy ID to the emoji/sticker long-press menu, so a single emoji or sticker can be saved to the device',
+          fa: 'دو گزینهٔ دانلود و کپی شناسه به منوی لمس طولانی ایموجی/استیکر می‌افزاید تا یک ایموجی یا استیکر تکی روی دستگاه ذخیره شود',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'hold-2x': {
+      entry: 'src/hold-2x/index.ts',
+      manifest: {
+        name: 'Hold 2x Anywhere',
+        id: 'xgram.hold-2x',
+        author: 'Muse (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://forward',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Long-pressing anywhere on a video plays it forward at 2x; release restores normal speed, and long videos use the same speed control',
+          fa: 'لمس طولانی هر جای ویدیو آن را با سرعت ۲x به جلو پخش می‌کند؛ رها کردن سرعت عادی را برمی‌گرداند و ویدیوهای بلند هم همان کنترل سرعت را دارند',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'download-eta': {
+      entry: 'src/download-eta/index.ts',
+      manifest: {
+        name: 'Download Speed & ETA',
+        id: 'xgram.download-eta',
+        author: '@Nedomyzekant (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://refresh',
+        extra: { 'xg-tags': 'media tools' },
+        description: {
+          en: 'Replaces the download subtitle under file names with percentage, smoothed speed and estimated time remaining',
+          fa: 'زیرنویس دانلود زیر نام فایل‌ها را با درصد، سرعت هموارشده و زمان باقی‌ماندهٔ تخمینی عوض می‌کند',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'mango-soundpad': {
+      entry: 'src/mango-soundpad/index.ts',
+      manifest: {
+        name: 'Mango SoundPad',
+        id: 'xgram.mango-soundpad',
+        author: '@Mango_mango_mango_mango (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://star',
+        extra: { 'xg-tags': 'media tools' },
+        description: {
+          en: 'A 32-slot soundboard with a floating panel: sounds are mixed into the microphone so they are heard in voice notes, video notes and calls',
+          fa: 'ساند‌بورد ۳۲ اسلاتی با پنل شناور: صداها داخل میکروفون می‌ریزند تا در ویس، ویدیو‌نوت و تماس شنیده شوند',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed', 'unsafe.fs'],
+      },
+    },
   },
 })
