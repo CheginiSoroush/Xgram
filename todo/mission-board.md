@@ -208,3 +208,50 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] رتبه‌بندی استورهای آسان: GitHub+Obtainium (آماده) → Orion (ورودی JSON کاتالوگ آماده؛ PR نیازمند فورک دستی کاربر —
       PAT فقط روی ریپوی خودمان دسترسی دارد) → Cafe Bazaar/Myket (ثبت‌نام با شماره ایرانی، کاربر) → Play (۱۲ تستر × ۱۴ روز) → F-Droid (نیازمند flavor بدون GMS)
 - [ ] IzzyOnDroid فعلاً حذف شد از مسیر آسان: APK ۶۶MB بالاتر از حدود ۳۰MB آن‌ها است (استثنا فقط با درخواست)
+
+---
+
+## ماموریت جدید: بررسی و پورت اکوسیستم پلاگین‌های exteraGram (۲۰۲۶-۱۲-۱۶، باز شد)
+
+**زمینه:** اکوسیستم پلاگین exteraGram الان **پایتونی** است (فرمت `.elyx` / `.plugin` روی BasePlugin SDK) — با موتور QuickJS ما سازگار مستقیم نیست.
+مسیر پورت از قبل مستند است: `sdk/docs/python-plugin-porting.md` (بازنویسی روی API بالاترِ خودمان، نه ترنسلیتریشن؛ خروجی معمولا کد کوتاه‌تر با grant های باریک‌تر).
+موتور و مارکت خودمان: `@plugin-api 1`، کاتالوگ از ریلیز `plugins` همین ریپو (`plugins/README.md`).
+
+### فاز ۰ — انوینتوری کامل (اول همه را جمع کن)
+- [ ] منبع‌ها شناسایی‌شده: **packit official index = ۴۳ پلاگین** (`shareui/packit` → `configs/plugins.json`، فایل‌ها در `shareui/packit-source`)،
+      `mr-Vestr/plugins` (~۱۵)، `AlexeiCrystal/extera-plugins` (۶)، `repinek/LegacyGram`، `pixwet/CactusPlugins` (۲)،
+      `AyugramTop/Plugins`، `0x11DFE/Auto-Forwarder-Plugin`، `py-sato/Privacy-Cleaner`، `MKultra6969` (Weather/PluginSec/Lang)،
+      کانال رسمی پایتون exteraGram + آرشیو کانال قدیمی @xplugins (دوران JS — فقط ایده، پورت مستقیم نمی‌شود)
+- [ ] خروجی: `todo/plugins-inventory.md` — جدول: نام / منبع+لینک / دسته / حجم / امنیت / حکم اولیه / معادل native ما
+
+### فاز ۱ — غربال امنیتی (قبل از هر پورت، طبق §1.2 راهنمای پورت)
+- [ ] هر پلاگین چک شود: تلمتری، ارسال دیتا به هاست بی‌ربط، join/subscribe کانال، self-update، `exec`/`marshal`/`zlib`/base64 blob، **DEX embed شده = blocker**
+- [ ] مرجع کمکی: `MKultra6969/MK_PluginSec` و قوانین `shareui.github.io/packit/rules`
+- [ ] هر مورد مشکوک: رد + ثبت در انوینتوری با دلیل
+
+### فاز ۲ — dedupe با native های خودمان (چیزایی که از قبل داریم پورت نکن)
+- [ ] هر پلاگین مقابل `FEATURES.md` و کلیدهای XgConfig چک شود
+- [ ] ردهای مشخص از پیش: auto-forward (native داریم — HushTelegram)، Privacy Cleaner (ghost/paranoia)،
+      Custom Name & Icon (local names/disguise)، IOS-like selection (iOS layout)، Forwards (forward hub)،
+      No More/Vanilla Music Player (MD3 player خودمان)، Registration Date (save user info)
+- [ ] از قبل پوشش با **۱۶ پلاگین باندل‌شدهٔ مارکت خودمان** هم ثبت شود تا دوباره پورت نشوند
+
+### فاز ۳ — رتبه‌بندی (tier) و پروپوزال به کاربر
+- [ ] **Tier A — پورت بلافاصله (ارزش بالا، معادل native نداریم):** Voice Changer (بررسی کیفیت نسخهٔ باندل)،
+      Weather (MK_ExteraWeather)، Playlist Downloader، Emoji Downloader، Gift ID، Chat Analytics،
+      Timers & Stopwatches / Advanced Calculator، Account Unread Badge، Don't kill the download!,
+      exteraGit / GoogleThat+ (دستورهای [.])
+- [ ] **Tier B — نیازمند API جدید؛ اول به کاربر گزارش، بعد تصمیم:** UiTweaks، Rounder، DotFi، Folders Below،
+      Reach Text، Liquid Glass، ShareUI
+- [ ] **Tier C — رد:** Shell Executor، Python Interpreter (ریسک امنیتی)، Exit process (memory leak خودش)،
+      NFT/Rich/Spamify/آزمایشی‌ها
+- [ ] جدول نهایی tierها به کاربر گزارش شود؛ فقط Tier A + موافقت کاربر وارد فاز ۴ شود
+
+### فاز ۴ — پورت و انتشار (بچ‌های ۵تایی)
+- [ ] هر پورت: کامل خواندن منبع → audit → split پلاگین‌های چندکاریه به چند پلاگین کوچک → بالاترین rung API
+      (interceptor > account > declarative UI > io > unsafe.jvm > xposed) → فقط grant های لازم
+- [ ] معادل‌سازی طبق §3 راهنما (BasePlugin → manifest، settings → settingsPage، hooks → interceptors و…)
+- [ ] انتشار طبق `plugins/README.md`: bundle + محاسبهٔ sha256/size → catalog.json → آپلود به ریلیز `plugins` (byte-for-byte)
+- [ ] هر بچ: اعتبارسنجی CI + گزارش فارسی → بعد بچ بعدی
+
+**قانون:** هیچ پورت و push ای بدون گزارش فارسی و تایید کاربر برای tierهای A/B انجام نمی‌شود؛ Tier C فقط ثبت می‌شود.
