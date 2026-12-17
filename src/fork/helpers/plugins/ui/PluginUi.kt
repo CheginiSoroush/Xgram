@@ -25,6 +25,7 @@ import com.xgram.helpers.plugins.UiListener
 import com.xgram.helpers.plugins.platform.PluginJvm
 import com.xgram.helpers.plugins.telegram.PeerSpecs
 import com.xgram.ui.settings.PluginSettingsActivity
+import com.xgram.ui.settings.PluginSurfaceActivity
 import com.xgram.ui.showInputDialog
 import org.json.JSONArray
 import org.json.JSONObject
@@ -93,6 +94,7 @@ object PluginUi : SessionResource {
     private data class PageKey(val session: PluginSession, val pageId: Long)
     private val openPeerPickers = HashMap<PluginSession, MutableSet<GroupCreateActivity>>()
     private val openPages = HashMap<PageKey, MutableList<PluginSettingsActivity>>()
+    private val openSurfaces = HashMap<PageKey, MutableList<PluginSurfaceActivity>>()
 
     fun listenerFor(session: PluginSession): UiListener = object : UiListener {
         private val onHost = EngineDispatch.createHostDispatcher { session.isCurrent() }
@@ -109,6 +111,11 @@ object PluginUi : SessionResource {
 
         override fun uiOpenPage(pageId: Long): String? {
             openPage(session, pageId)
+            return null
+        }
+
+        override fun uiOpenSurface(surfaceId: Long): String? {
+            openSurface(session, surfaceId)
             return null
         }
 
@@ -178,6 +185,21 @@ object PluginUi : SessionResource {
         }
     }
 
+    fun onSurfaceOpened(activity: PluginSurfaceActivity) {
+        openSurfaces.getOrPut(PageKey(activity.session, activity.surfaceId)) { mutableListOf() }.add(activity)
+    }
+
+    fun onSurfaceClosed(activity: PluginSurfaceActivity) {
+        val key = PageKey(activity.session, activity.surfaceId)
+        val list = openSurfaces[key] ?: return
+        list.remove(activity)
+        if (list.isNotEmpty()) return
+        openSurfaces.remove(key)
+        EngineDispatch.onEngine(activity.session) {
+            activity.session.engine.uiPageClosed(activity.surfaceId)
+        }
+    }
+
     /** the key goes before the fragment, so teardown does not notify the closed engine */
     override fun detach(session: PluginSession) {
         AndroidUtilities.runOnUIThread {
@@ -188,6 +210,11 @@ object PluginUi : SessionResource {
                 // not finishFragment(), which closes whatever is on top
                 for (activity in list.toList()) activity.removeSelfFromStack()
             }
+            val mineSurfaces = openSurfaces.filterKeys { it.session === session }
+            for ((key, list) in mineSurfaces) {
+                openSurfaces.remove(key)
+                for (activity in list.toList()) activity.removeSelfFromStack()
+            }
         }
     }
 
@@ -195,6 +222,13 @@ object PluginUi : SessionResource {
         AndroidUtilities.runOnUIThread {
             val fragment = LaunchActivity.getSafeLastFragment() ?: return@runOnUIThread
             fragment.presentFragment(PluginSettingsActivity(session, pageId))
+        }
+    }
+
+    fun openSurface(session: PluginSession, surfaceId: Long) {
+        AndroidUtilities.runOnUIThread {
+            val fragment = LaunchActivity.getSafeLastFragment() ?: return@runOnUIThread
+            fragment.presentFragment(PluginSurfaceActivity(session, surfaceId))
         }
     }
 
@@ -267,6 +301,7 @@ object PluginUi : SessionResource {
     fun invalidate(session: PluginSession, pageId: Long) {
         AndroidUtilities.runOnUIThread {
             openPages[PageKey(session, pageId)]?.lastOrNull()?.requestRender()
+            openSurfaces[PageKey(session, pageId)]?.lastOrNull()?.requestRender()
         }
     }
 
@@ -274,6 +309,7 @@ object PluginUi : SessionResource {
     fun openMenu(session: PluginSession, menuId: Long, pageId: Long, anchorKey: String, itemsJson: String): String? =
         openMenu(session, menuId, itemsJson) { menu ->
             val activity = openPages[PageKey(session, pageId)]?.lastOrNull()
+                ?: openSurfaces[PageKey(session, pageId)]?.lastOrNull()
             val anchorView = activity?.anchorViewFor(anchorKey)
             if (activity == null || anchorView == null || activity.parentActivity == null || !anchorView.isAttachedToWindow) {
                 return@openMenu menu.settle(-1)

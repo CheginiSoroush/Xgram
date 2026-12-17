@@ -497,33 +497,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "xg_native"
-version = "0.1.0"
-dependencies = [
- "adler",
- "base64",
- "cap-std",
- "csscolorparser",
- "hex",
- "jni",
- "kurbo",
- "leb128",
- "libc",
- "libsqlite3-sys",
- "lzma-rs",
- "object",
- "percent-encoding",
- "rquickjs",
- "rusqlite",
- "serde_json",
- "sha1",
- "slotmap",
- "tgtext",
- "url",
- "yuv",
-]
-
-[[package]]
 name = "io-extras"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1558,6 +1531,33 @@ name = "writeable"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4"
+
+[[package]]
+name = "xg_native"
+version = "0.1.0"
+dependencies = [
+ "adler",
+ "base64",
+ "cap-std",
+ "csscolorparser",
+ "hex",
+ "jni",
+ "kurbo",
+ "leb128",
+ "libc",
+ "libsqlite3-sys",
+ "lzma-rs",
+ "object",
+ "percent-encoding",
+ "rquickjs",
+ "rusqlite",
+ "serde_json",
+ "sha1",
+ "slotmap",
+ "tgtext",
+ "url",
+ "yuv",
+]
 
 [[package]]
 name = "yoke"

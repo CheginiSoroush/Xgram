@@ -40,6 +40,9 @@ interface UiListener {
 
     fun uiOpenPage(pageId: Long): String?
 
+    /** opens a plugin surface page; `null` (never refuses today) */
+    fun uiOpenSurface(surfaceId: Long): String?
+
     fun uiOpenFragment(handle: Long): String?
 
     fun uiOpenScreen(optionsJson: String): String?

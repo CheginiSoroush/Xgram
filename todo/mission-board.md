@@ -440,3 +440,13 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] متغیرها بامپ شدند: XG_DAY_STATE=20261217:1، XG_TRACK_STATE=13.4.6 beta:8 release:11، LAST_RELEASE_SHA=3cda008
 - [x] فال‌بک استاتیک سایت gh-pages تازه شد (کامیت 567eb3c): tag/date/اسم فایل‌ها/سایز/نوت release.11 (اِن/فا)؛ Pages rebuild در جریان
 - [x] کاتالوگ plugins از قبل کامل بود — ۴۵/۴۵ دارایی بایت‌تایتیک؛ نیازی به APK تازه فقط برای نسخهٔ باندل‌شده بود (ریلیز plugins بازار درون‌برنامه‌ای مستقل از APK است)
+
+## Stage A پیاده‌سازی API UI — سرفیس‌های اعلانی (۲۰۲۶-۱۲-۱۷، «تصمیم با خودت پردازش کن»)
+
+- [x] تصمیم مستقل: پیاده‌سازی مرحلهٔ A سند طراحی با حلقهٔ بازخورد محلی تازه — rustup 1.99.1 + cargo test روی host سندباکس راه‌اندازی شد؛ vendor rquickjs-sys-0.14.0 با sha256 تطبیق‌شده + پچ security بازسازی شد، libclang از pip؛ baseline تست: ۸۰۲ پاس + ۲ خطای محیطی از قبل موجود (btoa/utf-16 وابسته به host — در CI سبزند)
+- [x] Rust (`surface.rs`): کارخانه‌های نود xg.ui.surface/column/row/stack/text/image/progress/spacer/divider — واژگان مشترک با صفحات از طریق serialize_leaf استخراج‌شده از pages.rs، کوتا ۲۰۰۰ نود/۳۰ عمق، overlays، bottomButton، onClose، transient؛ سرفیس‌ها فضای id مشترک با صفحات دارند (یک alloc) و همان ورودی‌های JNI (uiRender/uiEvent/uiPageClosed) هر دو را سرویس می‌کنند؛ فقط یک متد host جدید (uiOpenSurface → openSurface) — صفر تغییر در قراردادهای آپدیتر
+- [x] تست‌های rust: surface_tests.rs — رندر درخت کامل (JSON دقیق)، اسلات‌ها پس از رندر مجدد، invalidate از مسیر host، onClose/transient با ردِ invalidate، کوتای نود/عمق، اعتبارسنجی کارخانه‌ها (children/selection/style/value/source/height)، عدم برخورد id صفحه/سرفیس — سوئیت کامل ۸۰۹ پاس
+- [x] Kotlin (`PluginSurfaceActivity`): رندرر درخت تم‌شده روی واژگان مشترک (column/row/stack/text/image/check/button/select/slider/header/separator/progress/spacer/divider/native)، منابع تصویر fs پلاگین (نمونه‌برداری‌شده) + xg://، ژست‌های tap/long-press، انکر منو با View.tag، دکمهٔ چسبان پایین با insets؛ PluginUi: رجیستری openSurfaces + مسیر invalidate/منو/detach
+- [x] SDK: types واژگان سرفیس در common.d.ts (UINode/UISurface + ۹ کارخانه با ژست‌ها و grow) — درج تمیز ۱۳۲ خطی
+- [x] push با [release] → build release+tg → تست دستگاهی مرحلهٔ A
+- [ ] ماندهٔ مرحلهٔ A برای بچ بعد (روی موتور تأییدشدهٔ دستگاه): Music Uploader picker v2 (کاورها) + پاپ‌آپ AniList؛ سپس Stage B (pager/grid/drag → video_feed + کانبان)

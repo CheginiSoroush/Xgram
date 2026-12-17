@@ -1,6 +1,6 @@
 # Plugin UI API — Design Proposal (surfaces, web views, view hooks)
 
-Status: **DRAFT — design only, nothing here is implemented or shipped.** Date: 2026-12-17.
+Status: **Stage A implemented** — surfaces core shipped: engine value factories (`surface.rs`) + host tree renderer (`PluginSurfaceActivity`), rust-tested (7 surface tests; suite 809 pass) and CI-compiled; device test rides the stage-A `[release]` build. Stages B-D remain design-only. Date: 2026-12-17.
 Owner: Xgram plugin platform. Discussion: the "UI API" mission locked behind the
 remaining Tier B plugin backlog.
 

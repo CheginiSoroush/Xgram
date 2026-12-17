@@ -39,6 +39,7 @@ const BOTTOM_BUTTON_KEY: &str = "b";
 
 pub trait UiHost {
   fn ui_open_page(&self, page_id: i64) -> Option<String>;
+  fn ui_open_surface(&self, surface_id: i64) -> Option<String>;
   fn ui_open_fragment(&self, handle: i64) -> Option<String>;
   fn ui_open_screen(&self, options_json: &str) -> Option<String>;
   fn ui_register_settings(&self, page_id: i64);
@@ -72,9 +73,9 @@ pub(crate) enum MenuAnchor {
   DialogEntryTap(i64),
 }
 
-struct CallbackEntry {
-  func: Persistent<Function<'static>>,
-  row: Rc<str>,
+pub(crate) struct CallbackEntry {
+  pub(crate) func: Persistent<Function<'static>>,
+  pub(crate) row: Rc<str>,
 }
 
 struct UiPageDef {
@@ -100,12 +101,15 @@ impl UiState {
 }
 
 pub struct UiState {
-  host: Rc<dyn UiHost>,
-  lifecycle: Rc<Lifecycle>,
+  pub(crate) host: Rc<dyn UiHost>,
+  pub(crate) lifecycle: Rc<Lifecycle>,
   pub(crate) log: crate::Log,
-  jvm: Option<Rc<crate::api::platform::jvm::JvmState>>,
-  next_id: RequestIds,
+  pub(crate) jvm: Option<Rc<crate::api::platform::jvm::JvmState>>,
+  pub(crate) next_id: RequestIds,
   pages: RefCell<HashMap<i64, UiPageDef>>,
+  /// surfaces live in the same id space as pages (one allocator), so the JNI render/event/close
+  /// entries serve both and the host opens the right activity by which map holds the id
+  pub(crate) surfaces: RefCell<HashMap<i64, crate::api::ui::surface::UiSurfaceDef>>,
   /// a separator's slot holds no callback
   menus: RefCell<HashMap<i64, Vec<Option<Persistent<Function<'static>>>>>>,
   settings: Registry<i64>,
@@ -122,7 +126,7 @@ fn copy_text<'js>(out: &Object<'js>, obj: &Object<'js>, key: &str) -> JsResult<(
   set_opt(out, &format!("{key}Entities"), obj.get::<_, Option<Value>>(&format!("{key}Entities"))?)
 }
 
-fn new_element<'js>(ctx: &Ctx<'js>, ty: &str) -> JsResult<Object<'js>> {
+pub(crate) fn new_element<'js>(ctx: &Ctx<'js>, ty: &str) -> JsResult<Object<'js>> {
   let obj = Object::new(ctx.clone())?;
   obj.set(ELEMENT_TAG, ty)?;
   Ok(obj)
@@ -272,6 +276,7 @@ pub fn install_ui<'js>(
     jvm,
     next_id: RequestIds::default(),
     pages: RefCell::new(HashMap::new()),
+    surfaces: RefCell::new(HashMap::new()),
     menus: RefCell::new(HashMap::new()),
     settings: Registry::default(),
   });
@@ -409,6 +414,8 @@ pub fn install_ui<'js>(
     Function::new(ctx.clone(), move |ctx: Ctx<'js>, page: Value<'js>| state2.js_register_settings(&ctx, page))?,
   )?;
 
+  crate::api::ui::surface::install_surface(ctx, &state, &ui)?;
+
   Ok(state)
 }
 
@@ -538,21 +545,126 @@ fn copy_secondary_click<'js>(
   out: &Object<'js>,
   obj: &Object<'js>,
   row: &Rc<str>,
-  alloc: &mut dyn FnMut(&Rc<str>, Function<'js>) -> u32,
+  alloc: &mut SlotAlloc<'_, 'js>,
 ) -> JsResult<()> {
   if let Some(f) = obj.get::<_, Option<Function>>("onSecondaryClick")? {
-    out.set("onSecondaryClick", alloc(row, f))?;
+    out.set("onSecondaryClick", alloc.alloc(row, f))?;
   }
   Ok(())
 }
 
-fn alloc_row_key(counts: &mut HashMap<String, u32>, ty: &str, id: Option<&str>, text: Option<&str>) -> Rc<str> {
+pub(crate) fn alloc_row_key(counts: &mut HashMap<String, u32>, ty: &str, id: Option<&str>, text: Option<&str>) -> Rc<str> {
   let base = match id {
     Some(id) => format!("i:{id}"),
     None => format!("t:{ty}:{}", text.unwrap_or("")),
   };
   let occurrence = *counts.entry(base.clone()).and_modify(|c| *c += 1).or_insert(1);
   Rc::from(format!("{base}#{occurrence}").as_str())
+}
+
+/// hands callback slots out during one render pass. the surface walker borrows two `Walk` fields
+/// disjointly, so this is a struct rather than a closure over the whole walk.
+pub(crate) struct SlotAlloc<'a, 'js> {
+  pub(crate) slots: &'a mut Vec<(u32, Rc<str>, Function<'js>)>,
+  pub(crate) next_slot: &'a mut u32,
+}
+
+impl<'js> SlotAlloc<'_, 'js> {
+  fn alloc(&mut self, row: &Rc<str>, f: Function<'js>) -> u32 {
+    let slot = *self.next_slot;
+    *self.next_slot += 1;
+    self.slots.push((slot, row.clone(), f));
+    slot
+  }
+}
+
+/// serializes the row-like leaves (the settings-page vocabulary) into their render JSON. shared by
+/// the settings page renderer and the surface tree walker, so both speak one element language.
+pub(crate) fn serialize_leaf<'js>(
+  ctx: &Ctx<'js>,
+  ty: &str,
+  obj: &Object<'js>,
+  out: &Object<'js>,
+  row: &Rc<str>,
+  jvm: Option<&Rc<crate::api::platform::jvm::JvmState>>,
+  retained: &mut Vec<Value<'js>>,
+  alloc: &mut SlotAlloc<'_, 'js>,
+) -> JsResult<()> {
+  match ty {
+    "native" => {
+      out.set("handle", obj.get::<_, i64>("handle")?)?;
+    }
+    "header" | "separator" => {
+      set_opt(out, "text", obj.get::<_, Option<String>>("text")?)?;
+      copy_text(out, obj, "text")?;
+    }
+    "check" => {
+      set_opt(out, "id", obj.get::<_, Option<String>>("id")?)?;
+      out.set("text", obj.get::<_, String>("text")?)?;
+      copy_icon(ctx, out, obj, ty, jvm, retained)?;
+      set_opt(out, "subtitle", obj.get::<_, Option<String>>("subtitle")?)?;
+      set_opt(out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
+      out.set("checked", obj.get::<_, bool>("checked")?)?;
+      out.set("onChange", alloc.alloc(row, obj.get::<_, Function>("onChange")?))?;
+      if let Some(f) = obj.get::<_, Option<Function>>("onClick")? {
+        out.set("onClick", alloc.alloc(row, f))?;
+      }
+      copy_secondary_click(out, obj, row, alloc)?;
+    }
+    "button" => {
+      set_opt(out, "id", obj.get::<_, Option<String>>("id")?)?;
+      out.set("text", obj.get::<_, String>("text")?)?;
+      copy_icon(ctx, out, obj, ty, jvm, retained)?;
+      set_opt(out, "subtitle", obj.get::<_, Option<String>>("subtitle")?)?;
+      set_opt(out, "value", obj.get::<_, Option<String>>("value")?)?;
+      set_opt(out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
+      for key in ["text", "subtitle", "value"] {
+        copy_text(out, obj, key)?;
+      }
+      out.set("danger", obj.get::<_, bool>("danger")?)?;
+      out.set("onClick", alloc.alloc(row, obj.get::<_, Function>("onClick")?))?;
+      copy_secondary_click(out, obj, row, alloc)?;
+    }
+    "select" => {
+      set_opt(out, "id", obj.get::<_, Option<String>>("id")?)?;
+      out.set("text", obj.get::<_, String>("text")?)?;
+      copy_icon(ctx, out, obj, ty, jvm, retained)?;
+      copy_text(out, obj, "text")?;
+      set_opt(out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
+      out.set("items", obj.get::<_, Array>("items")?)?;
+      out.set("selected", obj.get::<_, i32>("selected")?)?;
+      out.set("dialog", obj.get::<_, bool>("dialog")?)?;
+      out.set("onChange", alloc.alloc(row, obj.get::<_, Function>("onChange")?))?;
+      copy_secondary_click(out, obj, row, alloc)?;
+    }
+    "slider" => {
+      set_opt(out, "id", obj.get::<_, Option<String>>("id")?)?;
+      set_opt(out, "text", obj.get::<_, Option<String>>("text")?)?;
+      let min: f64 = obj.get("min")?;
+      let max: f64 = obj.get("max")?;
+      let step: f64 = obj.get("step")?;
+      out.set("min", min)?;
+      out.set("max", max)?;
+      out.set("step", step)?;
+      out.set("value", obj.get::<_, f64>("value")?)?;
+      set_opt(out, "default", obj.get::<_, Option<f64>>("default")?)?;
+      if let Some(label) = obj.get::<_, Option<Function>>("label")? {
+        check_slider_steps(ctx, min, max, step)?;
+        let labels = Array::new(ctx.clone())?;
+        for s in 0..slider_steps(min, max, step) {
+          let v = (min + s as f64 * step).min(max);
+          let text: rquickjs::Coerced<String> = label.call((v,))?;
+          labels.set(s, text.0)?;
+        }
+        out.set("labels", labels)?;
+      }
+      out.set("onChange", alloc.alloc(row, obj.get::<_, Function>("onChange")?))?;
+    }
+    other => {
+      let _ = other;
+    }
+  }
+  Ok(())
 }
 
 impl UiState {
@@ -576,12 +688,7 @@ impl UiState {
 
     let mut new_cbs: Vec<(u32, Rc<str>, Function<'js>)> = Vec::new();
     let mut retained_icon_values: Vec<Value<'js>> = Vec::new();
-    let mut alloc_slot = |row: &Rc<str>, f: Function<'js>| -> u32 {
-      let slot = next_slot;
-      next_slot += 1;
-      new_cbs.push((slot, row.clone(), f));
-      slot
-    };
+    let mut alloc_slot = SlotAlloc { slots: &mut new_cbs, next_slot: &mut next_slot };
 
     let out_items = Array::new(ctx.clone())?;
     let mut key_counts: HashMap<String, u32> = HashMap::new();
@@ -603,74 +710,8 @@ impl UiState {
       out.set("type", ty.as_str())?;
       out.set("key", row.as_ref())?;
       match ty.as_str() {
-        "native" => {
-          out.set("handle", obj.get::<_, i64>("handle")?)?;
-        }
-        "header" | "separator" => {
-          set_opt(&out, "text", obj.get::<_, Option<String>>("text")?)?;
-          copy_text(&out, obj, "text")?;
-        }
-        "check" => {
-          set_opt(&out, "id", obj.get::<_, Option<String>>("id")?)?;
-          out.set("text", obj.get::<_, String>("text")?)?;
-          copy_icon(ctx, &out, obj, &ty, self.jvm.as_ref(), &mut retained_icon_values)?;
-          set_opt(&out, "subtitle", obj.get::<_, Option<String>>("subtitle")?)?;
-          set_opt(&out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
-          out.set("checked", obj.get::<_, bool>("checked")?)?;
-          out.set("onChange", alloc_slot(&row, obj.get::<_, Function>("onChange")?))?;
-          if let Some(f) = obj.get::<_, Option<Function>>("onClick")? {
-            out.set("onClick", alloc_slot(&row, f))?;
-          }
-          copy_secondary_click(&out, obj, &row, &mut alloc_slot)?;
-        }
-        "button" => {
-          set_opt(&out, "id", obj.get::<_, Option<String>>("id")?)?;
-          out.set("text", obj.get::<_, String>("text")?)?;
-          copy_icon(ctx, &out, obj, &ty, self.jvm.as_ref(), &mut retained_icon_values)?;
-          set_opt(&out, "subtitle", obj.get::<_, Option<String>>("subtitle")?)?;
-          set_opt(&out, "value", obj.get::<_, Option<String>>("value")?)?;
-          set_opt(&out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
-          for key in ["text", "subtitle", "value"] {
-            copy_text(&out, obj, key)?;
-          }
-          out.set("danger", obj.get::<_, bool>("danger")?)?;
-          out.set("onClick", alloc_slot(&row, obj.get::<_, Function>("onClick")?))?;
-          copy_secondary_click(&out, obj, &row, &mut alloc_slot)?;
-        }
-        "select" => {
-          set_opt(&out, "id", obj.get::<_, Option<String>>("id")?)?;
-          out.set("text", obj.get::<_, String>("text")?)?;
-          copy_icon(ctx, &out, obj, &ty, self.jvm.as_ref(), &mut retained_icon_values)?;
-          copy_text(&out, obj, "text")?;
-          set_opt(&out, "multiline", obj.get::<_, Option<bool>>("multiline")?)?;
-          out.set("items", obj.get::<_, Array>("items")?)?;
-          out.set("selected", obj.get::<_, i32>("selected")?)?;
-          out.set("dialog", obj.get::<_, bool>("dialog")?)?;
-          out.set("onChange", alloc_slot(&row, obj.get::<_, Function>("onChange")?))?;
-          copy_secondary_click(&out, obj, &row, &mut alloc_slot)?;
-        }
-        "slider" => {
-          set_opt(&out, "id", obj.get::<_, Option<String>>("id")?)?;
-          set_opt(&out, "text", obj.get::<_, Option<String>>("text")?)?;
-          let min: f64 = obj.get("min")?;
-          let max: f64 = obj.get("max")?;
-          let step: f64 = obj.get("step")?;
-          out.set("min", min)?;
-          out.set("max", max)?;
-          out.set("step", step)?;
-          out.set("value", obj.get::<_, f64>("value")?)?;
-          set_opt(&out, "default", obj.get::<_, Option<f64>>("default")?)?;
-          if let Some(label) = obj.get::<_, Option<Function>>("label")? {
-            check_slider_steps(ctx, min, max, step)?;
-            let labels = Array::new(ctx.clone())?;
-            for s in 0..slider_steps(min, max, step) {
-              let v = (min + s as f64 * step).min(max);
-              let text: rquickjs::Coerced<String> = label.call((v,))?;
-              labels.set(s, text.0)?;
-            }
-            out.set("labels", labels)?;
-          }
-          out.set("onChange", alloc_slot(&row, obj.get::<_, Function>("onChange")?))?;
+        "native" | "header" | "separator" | "check" | "button" | "select" | "slider" => {
+          serialize_leaf(ctx, &ty, obj, &out, &row, self.jvm.as_ref(), &mut retained_icon_values, &mut alloc_slot)?;
         }
         other => {
           return Err(Exception::throw_type(ctx, &format!("settingsPage: unknown element type '{other}'")));
@@ -686,7 +727,7 @@ impl UiState {
       let bottom = Object::new(ctx.clone())?;
       bottom.set("key", BOTTOM_BUTTON_KEY)?;
       bottom.set("text", text)?;
-      bottom.set("onClick", alloc_slot(&Rc::from(BOTTOM_BUTTON_KEY), f))?;
+      bottom.set("onClick", alloc_slot.alloc(&Rc::from(BOTTOM_BUTTON_KEY), f))?;
       root.set("bottomButton", bottom)?;
     }
 
@@ -725,7 +766,8 @@ impl UiState {
 
   fn js_open_menu<'js>(&self, ctx: &Ctx<'js>, anchor: &MenuAnchor, items: Value<'js>) -> JsResult<()> {
     if let MenuAnchor::Row { page_id, .. } = anchor {
-      if !self.pages.borrow().contains_key(page_id) {
+      let live = self.pages.borrow().contains_key(page_id) || self.surfaces.borrow().contains_key(page_id);
+      if !live {
         return PluginErrorCode::HandleExpired.throw(ctx, "openMenu: the page this anchor came from has been disposed");
       }
     }
@@ -777,20 +819,29 @@ impl UiState {
 }
 
 impl UiState {
-  pub fn render(self: &Rc<Self>, context: &rquickjs::Context, page_id: i64) -> Option<String> {
-    if !self.pages.borrow().contains_key(&page_id) {
+  pub(crate) fn render(self: &Rc<Self>, context: &rquickjs::Context, page_id: i64) -> Option<String> {
+    let is_page = self.pages.borrow().contains_key(&page_id);
+    let is_surface = !is_page && self.surfaces.borrow().contains_key(&page_id);
+    if !is_page && !is_surface {
       (self.log)(&format!("ui: render({page_id}): no such page (already disposed?)"));
       return None;
     }
-    let out = enter_js(context, |ctx| match self.try_render(&ctx, page_id) {
-      Ok(json) => Some(json),
-      Err(rquickjs::Error::Exception) => {
-        (self.log)(&crate::fault(format_args!("ui: render failed: {}", format_exception(&ctx))));
-        None
-      }
-      Err(e) => {
-        (self.log)(&format!("ui: render failed: {e:?}"));
-        None
+    let out = enter_js(context, |ctx| {
+      let result = if is_page {
+        self.try_render(&ctx, page_id)
+      } else {
+        self.try_render_surface(&ctx, page_id)
+      };
+      match result {
+        Ok(json) => Some(json),
+        Err(rquickjs::Error::Exception) => {
+          (self.log)(&crate::fault(format_args!("ui: render failed: {}", format_exception(&ctx))));
+          None
+        }
+        Err(e) => {
+          (self.log)(&format!("ui: render failed: {e:?}"));
+          None
+        }
       }
     });
     pump_jobs(context, self.log.as_ref());
@@ -807,6 +858,11 @@ impl UiState {
         pages
           .get(&page_id)
           .and_then(|def| def.callbacks.borrow().get(&slot).map(|entry| (entry.func.clone(), entry.row.clone())))
+          .or_else(|| {
+            self.surfaces.borrow().get(&page_id).and_then(|def| {
+              def.callbacks.borrow().get(&slot).map(|entry| (entry.func.clone(), entry.row.clone()))
+            })
+          })
       };
       let Some((cb, row)) = found else { return };
       let f = match cb.restore(&ctx) {
@@ -865,13 +921,24 @@ impl UiState {
     enter_js(context, |ctx| {
       let (on_close, transient) = {
         let pages = self.pages.borrow();
-        let Some(def) = pages.get(&page_id) else {
-          return;
-        };
-        for (_, entry) in def.callbacks.borrow_mut().drain() {
-          let _ = entry.func.restore(&ctx);
+        match pages.get(&page_id) {
+          Some(def) => {
+            for (_, entry) in def.callbacks.borrow_mut().drain() {
+              let _ = entry.func.restore(&ctx);
+            }
+            (def.on_close.as_ref().cloned(), def.transient)
+          }
+          None => {
+            let surfaces = self.surfaces.borrow();
+            let Some(def) = surfaces.get(&page_id) else {
+              return;
+            };
+            for (_, entry) in def.callbacks.borrow_mut().drain() {
+              let _ = entry.func.restore(&ctx);
+            }
+            (def.on_close.as_ref().cloned(), def.transient)
+          }
         }
-        (def.on_close.as_ref().cloned(), def.transient)
       };
       if let Some(persistent) = on_close {
         match persistent.restore(&ctx) {
@@ -883,6 +950,7 @@ impl UiState {
       }
       if transient {
         self.dispose_page(&ctx, page_id);
+        self.dispose_surface(&ctx, page_id);
       }
     });
     pump_jobs(context, self.log.as_ref());
@@ -894,6 +962,8 @@ impl Dispose for UiState {
     enter_js(context, |_| {
       let pages = std::mem::take(&mut *self.pages.borrow_mut());
       drop(pages);
+      let surfaces = std::mem::take(&mut *self.surfaces.borrow_mut());
+      drop(surfaces);
       let menus = std::mem::take(&mut *self.menus.borrow_mut());
       drop(menus);
     });

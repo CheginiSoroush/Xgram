@@ -343,6 +343,8 @@ internal object DeviceMissing : CoreListener, UiListener, PlatformListener, Canv
 
     override fun uiOpenPage(pageId: Long) = throw UnsupportedOperationException("this suite has no ui")
 
+    override fun uiOpenSurface(surfaceId: Long) = throw UnsupportedOperationException("this suite has no ui")
+
     override fun uiOpenFragment(handle: Long) = throw UnsupportedOperationException("this suite has no ui")
 
     override fun uiOpenScreen(optionsJson: String) = throw UnsupportedOperationException("this suite has no ui")

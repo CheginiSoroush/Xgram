@@ -1825,6 +1825,138 @@ declare namespace xg {
       /** Close handler for the page */
       onClose?: () => void
     }): UIPage
+    /** A node in a surface tree: containers, leaves and the row elements shared with pages */
+    type UINode = UIElement
+
+    /** A full-screen plugin-authored page built from a nested element tree */
+    interface UISurface {
+      /** Push the surface onto the nav stack */
+      open(): void
+      /** Re-run content() and redraw */
+      invalidate(): void
+      /** Dispose the surface */
+      dispose(): void
+    }
+
+    /** Surface container: children stack vertically */
+    function column(options: {
+      id?: string
+      children: UINode[]
+      /** the root column scrolls the surface; nested ones ignore this */
+      scroll?: boolean
+      /** vertical gap between children, dp */
+      spacing?: number
+      /** spread along the parent row */
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /** Surface container: children line up horizontally */
+    function row(options: {
+      id?: string
+      children: UINode[]
+      /** vertical alignment of the children */
+      align?: 'top' | 'center' | 'bottom'
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /** Surface container: children overlap in z order */
+    function stack(options: {
+      id?: string
+      children: UINode[]
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /** Text node */
+    function text(options: {
+      id?: string
+      text: InputText
+      style?: 'title' | 'body' | 'caption' | 'mono'
+      /** font weight; 600 and up renders bold */
+      weight?: number
+      align?: 'start' | 'center' | 'end'
+      ellipsize?: boolean
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /**
+     * An image from the plugin's fs tree or an `xg://` icon
+     *
+     * **This stage reads fs paths and `xg://` icons only; http(s) sources arrive with the web stage.**
+     */
+    function image(options: {
+      id?: string
+      source: string
+      /** height, dp */
+      height?: number
+      /** width/height ratio */
+      aspect?: number
+      /** corner radius, dp */
+      corner?: number
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /** Progress node */
+    function progress(options: {
+      id?: string
+      indeterminate?: boolean
+      /** 0 to 1, determinate only */
+      value?: number
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /** An empty gap */
+    function spacer(options: {
+      id?: string
+      /** height, dp */
+      height: number
+    }): UINode
+
+    /** A hairline divider */
+    function divider(options?: {
+      id?: string
+    }): UINode
+
+    /**
+     * Define a full-screen declarative surface (the stage-a UI API; see
+     * sdk/docs/proposals/ui-api.md). The controlled-components model of settingsPage carries over:
+     * content() re-runs on invalidate, state stays plugin-side, elements are values.
+     *
+     * **Requires plugin-api 2** (a surface-aware engine; older apps refuse the install cleanly).
+     */
+    function surface(options: {
+      /** Surface title */
+      title: string
+      /**
+       * Disposes the surface when it closes, after {@link onClose} returns.
+       * Use for surfaces created on each open. Reopening a disposed surface throws `handle-expired`.
+       */
+      transient?: boolean
+      /** The tree rendered by the surface */
+      content: () => UINode
+      /** Nodes drawn above the content (side rails, FABs) */
+      overlays?: () => UINode[]
+      /** Bottom CTA button on the surface */
+      bottomButton?: {
+        /** Text of the button */
+        text: string
+        /** Click handler for the CTA */
+        onClick: (anchor: UIAnchor) => void
+      }
+      /** Close handler for the surface */
+      onClose?: () => void
+    }): UISurface
   }
 
   /** Register a UIPage as a plugin settings page */

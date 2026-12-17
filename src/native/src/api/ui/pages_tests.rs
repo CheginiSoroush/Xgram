@@ -25,6 +25,10 @@ impl UiHost for TestUiHost {
     self.opened_pages.borrow_mut().push(page_id);
     None
   }
+  fn ui_open_surface(&self, surface_id: i64) -> Option<String> {
+    self.opened_pages.borrow_mut().push(surface_id);
+    None
+  }
   fn ui_open_fragment(&self, handle: i64) -> Option<String> {
     self.opened_fragments.borrow_mut().push(handle);
     None

@@ -14,3 +14,4 @@ pub(crate) mod history;
 pub(crate) mod icons;
 pub(crate) mod pages;
 pub(crate) mod screens;
+pub(crate) mod surface;

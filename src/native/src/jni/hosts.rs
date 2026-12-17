@@ -378,6 +378,10 @@ impl UiHost for JniBridge {
     self.call_refusal("openPage", self.on_ui_open_page, &[Arg::Long(page_id)])
   }
 
+  fn ui_open_surface(&self, surface_id: i64) -> Option<String> {
+    self.call_refusal("openSurface", self.on_ui_open_surface, &[Arg::Long(surface_id)])
+  }
+
   fn ui_open_fragment(&self, handle: i64) -> Option<String> {
     self.call_refusal("openPage", self.on_ui_open_fragment, &[Arg::Long(handle)])
   }

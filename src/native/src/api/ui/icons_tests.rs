@@ -204,6 +204,9 @@ impl crate::api::ui::pages::UiHost for SilentUiHost {
   fn ui_open_page(&self, _: i64) -> Option<String> {
     None
   }
+  fn ui_open_surface(&self, _: i64) -> Option<String> {
+    None
+  }
   fn ui_open_screen(&self, _: &str) -> Option<String> {
     None
   }
