@@ -375,6 +375,22 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] انتشار: ۳ باندل در `plugins/` + catalog.json (**۴۲ ورودی**) با size+sha256 بایت‌دقیق + آپلود به ریلیز `plugins` (حذف catalog.json قبلی + آپلود ۴ دارایی) — **تأیید بایت‌به‌بایت ۴۲/۴۲ دارایی پس از آپلود (دانلود دور + sha256)**
 - [x] حساب تیرها بعد از بچ ۵: Tier A ۱۶/۱۶ + ذخیرهٔ A ۶ = **۲۲ پورت exteraGram** + ۱۷ باندل اولیه = ۴۲ ورودی کاتالوگ؛ Tier B باقی‌مانده: ۱۳ مورد (۸ UI/API-بلوکه، ۲ آدیت‌محور، ۳ کم‌ارزش) — بچ بعدی بعد از گزارش جداگانه
 
+#### بچ ۶ — بچ آخر Tier B (۲۰۲۶-۱۲-۱۷، با دستور «ادامه بده») — آدیت‌های آدیت‌محور + بستن کم‌ارزش‌ها
+
+- [x] انتخاب بچ: دو مورد آدیت‌محور باقی‌مانده (direct/premium و VideoMassageenchanted) + بستن سه کم‌ارزش طبق پیشنهاد قبلی
+- [x] سورس‌گیری با token مستقیم (بدون پلاگین GitHub): The-MoonTg-project/extera-plugins (direct.plugin 13.8KB + premium.plugin 2.6KB) + kifil228/VideoMassageenchanted (Roundenchanted، ۱۴۲۰ خط)
+- [x] آدیت §1.2:
+      - direct.plugin: پاک — شبکه فقط به ۵ میزبان فایل (androidfilehost/osdn/mediafire/drive/sourceforge) که ذات قابلیت است؛ بدون exec/تلمتری
+      - premium.plugin: پاک از نظر امنیتی ولی → **N (بومی)**: LOCAL_PREMIUM/LocalPremiumHelper خودمان همان قلاب isPremium را با پوشش کاملتر (پوشه/پین/ایموجی محلی، سوییچ در Schemas) دارد؛ سوییچ anti_delete سورس کد مرده است (هوک ثبت می‌کند ولی متد هندلر تعریف نشده)
+      - VideoMassageenchanted: پاک — صفر شبکه/exec/تلمتری؛ ۱۴۲۰ خط کار خالص Camera2
+- [x] **Round Enhancer** (`xgram.round-enhancer`): هستهٔ یکتا پورت شد — EIS/OIS (لرزش‌گیر الکترونیکی/نوری)، انتخاب مستقیم لنز فیزیکی (اولتراواید/تله‌فوتو/شناسهٔ دستی)، سوییچر زندهٔ لنز حین ضبط (میلهٔ دکمه با defineClass روی OnClickListener)، تبدیل برش به zoom ratio روی دوربین منطقی، HEVC با هشدار؛ رتانگت از استک دوربین قدیمی exteraGram 13.2.2 به استک جدید 13.4.6 (InstantCameraView2/RoundVideoSession)؛ پیش‌تنظیم کیفیت/بیت‌ریت پورت نشد چون بومی است (RoundVideoSettingsActivity + ROUND_AUDIO_BITRATE)
+- [x] **Direct Links** (`xgram.direct-links`): .direct [url] → لینک مستقیم/فهرست میرور از Google Drive (دو-مرحله‌ای با redirect:manual)، SourceForge (لیست میرور)، MediaFire، OSDN و AndroidFileHost (POST mirrors.otf.php)؛ خروجی md با لینک؛ **باگfix سورس**: تابع AFH در اصل تعریف شده ولی در دیسپچر سیم‌کشی نشده بود (هر لینک AFH به «not supported» می‌افتاد) → سیم‌کشی شد؛ دیالوگ پیشرفت → حذف (پاسخ در چت)
+- [x] کشف مهم: پورت round-enhancer در سشن قبلی در درخت کاری نوشیده شده ولی هرگز build/commit نشده بود — بازیابی، رفع یک خطای type (xg.HookContext → xg.xposed.MethodHookContext) و تکمیل شد
+- [x] زیرساخت بعد از wipe: sdk/cli دوباره build شد (با bun)؛ tl-names.txt از اسکیمای رسمی لایهٔ ۲۰۷ بازتولید (۷۰۶ متد + ۱۶۰ آپدیت — مطابق بچ ۵)؛ استاب android.tl.d.ts بازساختی شد؛ **typecheck کامل سبز روی ۳۵ پلاگین** (۳۴ باندل + shared)
+- [x] انتشار: ۲ باندل در `plugins/` + catalog.json (**۴۴ ورودی**) با size+sha256 بایت‌دقیق + آپلود به ریلیز `plugins` — **تأیید بایت‌به‌بایت ۴۴/۴۴ دارایی (دانلود دور + sha256)**
+- [x] بستن کم‌ارزش‌ها در انوینتوری: DevSettingIcons (ابزار توسعه‌دهنده)، Helios tdl (وابستگی باینری خارجی tdl)، ADB Lite (کنترل سیستم از چت — ریسک بالا) + Feel Rich (نمایش فیک محلی بدون اثر عملکردی؛ بومی نزدیک: LOCAL_PREMIUM/HIDE_PROFILE_BALANCE)
+- [x] حساب تیرها بعد از بچ ۶: **۲۴ پورت exteraGram** (بچ ۶: ۲) + ۱۷ باندل اولیه = **۴۴ ورودی کاتالوگ**؛ باقی‌مانده Tier B: ۶ مورد مسدود بر API جدید UI (UiTweaks، IOS-like selection، Better Search، ShareUI، Cursor Glide، Neon Loader) + ۴ معتل بررسی (bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools)
+
 
 ## چک‌پوینت ۲۰۲۶-۱۲-۱۶ (گزارش وضعیت به کاربر)
 
@@ -385,7 +401,7 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] سلامت بات: worker زنده (`xgram bot worker is live`)، getWebhookInfo بدون last_error و صفر pending update.
 - [x] یادآور روزانهٔ cron به درخواست صریح کاربر («منصرف شدم بیخیال») **حذف و لغو شد** —
       بازسازی در هر سشن آینده ممنوع (ثبت در todo/README.md و sandbox-recovery.md بخش ۹).
-- وضعیت پلاگین‌ها: بچ ۱-۵ push شده (۴۲ ورودی کاتالوگ plugins)؛ **باقی‌ماندهٔ Tier B: ۱۳ مورد** —
+- وضعیت پلاگین‌ها: بچ ۱-۶ push شده (**۴۴ ورودی کاتالوگ plugins**)؛ باقی‌ماندهٔ Tier B بعد از بچ ۶: ۶ مورد مسدود بر API جدید UI + ۴ معتل بررسی —
       ۸ مورد مسدود بر API جدید پلاگین (کانبان، وب‌تپ، پیکر چندتایی Music Uploader، فید عمودی video_feed —
       همه نیازمند طراحی API سطح اپ)، ۲ آدیت‌محور، ۳ کم‌ارزش (پیشنهاد: بسته‌شدن به‌عنوان N). تصمیم با کاربر.
 - استورها: بستهٔ استور و اعتراض از قبل آماده است؛ مراحل دستی آپلود (Play Protect appeal،

@@ -66,10 +66,10 @@
 | Reach Text (lyrics) | پلیر | **N** | synced lyrics در پلیر MD3 بومی |
 | Rounder (rounder) | رسانه | **N** | ارسال ویدیو راند بومی (گالری، زوم، ۶۰fps) |
 | Gift ID (gift_id) | متادیتا | **A** | نمایش شناسهٔ گیف در اطلاعات آن |
-| Feel Rich | ظاهری | **B** | ویرایش محلی موجودی ستاره — local premium ما را چک کنیم |
+| Feel Rich | ظاهری | **B→N (بومی/کازمتیک)** | بررسی شد: LOCAL_PREMIUM بومی نزدیک‌ترین معادل است؛ ویرایش «موجودی» فقط نمایش فیک محلی می‌سازد بدون هیچ اثر عملکردی — HIDE_PROFILE_BALANCE هم زاویهٔ حریم خصوصی را بومی پوشش می‌دهد؛ پورت ارزش ندارد |
 | Emoji Downloader | رسانه | **A** | ذخیرهٔ تکی ایموجی/استیکر با لانگ‌پرس (بومی ما فقط zip کل پک) |
 | testzalupa | تستی | **C** | پلاگین تست |
-| DevSettingIcons (devsettingicons) | توسعه | **B** | آیکون‌های R.drawable برای توسعه‌دهندهٔ پلاگین — برای پورترها مفید، نه کاربر |
+| DevSettingIcons (devsettingicons) | توسعه | **B→N (کم‌ارزش)** | آیکون‌های R.drawable برای توسعه‌دهندهٔ پلاگین — ابزار توسعه‌دهنده است نه قابلیت کاربر؛ بسته شد |
 
 ## ۲) مخزن‌های ایندکس‌دار `extera-plugins.json`
 
@@ -88,7 +88,7 @@
 | Bunker Proxy Publisher | Bunker | پروکسی | **C** | انتشار خودکار پروکسی؛ اشتراک پروکسی بومی داریم |
 | auto-otvet | 90Sawat | خودکار | **N** | Auto-Responder باندل‌شده داریم |
 | GiftVision | WizKids-cell | گیف | **B→N (بدون عملکرد)** | آدیت کامل سورس: فقط صفحات تنظیمات ثابت با متن ایموجی است — «Real NFTs are not displayed yet»؛ چیزی برای پورت نیست |
-| Helios 拾光 (vps_tdl_downloader) | Aoki222 | دانلود | **B** | دانلود VPS از طریق tdl — پاور یوزر، وابستگی خارجی |
+| Helios 拾光 (vps_tdl_downloader) | Aoki222 | دانلود | **B→N (کم‌ارزش)** | دانلود VPS از طریق tdl — نیازمند باینری خارجی tdl روی دستگاه؛ بسیار خاص (پاور یوزر)، دامنهٔ ریسک اجرای برون‌برنامه — بسته شد |
 | Mango SoundPad (soundpad_reloaded) | mango-plugins | رسانه | **A** | ساندبورد ۳۲ اسلات برای ویس/ویدیو‌نوت/تماس |
 | M²Gram | marwintg12-wq | ترکیبی | **B** | «تم‌ها، حریم خصوصی، ابزار پیام» — آدیت و جداسازی |
 | NEXUS TEST / Repo Counter / Repo Hello | تستی | — | **C** | پلاگین‌های تست |
@@ -98,7 +98,7 @@
 | پلاگین | منبع | دسته | حکم | توضیح |
 | --- | --- | --- | --- | --- |
 | Templates v5 | mr-Vestr/plugins (release) | پیام‌رسانی | **A** | نسخهٔ جدیدتر packit — همین را پورت کنیم |
-| ADB Lite | mr-Vestr/plugins | سیستم | **B** | کنترل ADB از چت — پاور یوزر |
+| ADB Lite | mr-Vestr/plugins | سیستم | **B→N (کم‌ارزش)** | کنترل ADB از چت — پاور یوزر؛ کنترل سیستم دستگاه از پیام تلگرام سطح ریسک بالایی دارد و ارزش عمومی ندارد — بسته شد |
 | Plugin creator | mr-Vestr | توسعه | **C** | مانند packit |
 | MusicPlus (.elyx) | hesCalledAJ | پلیر | **N** | پلیر MD3 خودمان غنی‌تر است |
 | tg_ws | d1str1butive | پروکسی | **N** | تونل websocket بومی داریم |
@@ -107,7 +107,7 @@
 | Olbanskiy Lang | MKultra6969 | شوخی | **C** | تبدیل متن به پادونکا — تزئینی |
 | Auto Forwarder | 0x11DFE (auto_forwarder.py) | خودکار | **N** | auto-forward rules بومی؛ ویژگی‌های خاصش را جدا گزارش کنیم |
 | LegacyGram | repinek | debloat | **N** | «حذف امکانات پولی» — debloat بومی؛ نگهداری متوقف شده |
-| direct.plugin / premium.plugin | The-MoonTg-project | نامشخص | **B** | توضیح ندارد — آدیت کد لازم |
+| direct.plugin / premium.plugin | The-MoonTg-project | نامشخص | **B→✅/N (بچ ۶)** | آدیت کامل هر دو: direct پاک (شبکه فقط به ۵ میزبان فایل — ذات قابلیت) و پورت شد (xgram.direct-links)؛ باگ سورس: تابع AFH تعریف شده ولی در دیسپچر سیم‌کشی نشده بود → در پورت اصلاح شد. premium → **N (بومی)**: LOCAL_PREMIUM/LocalPremiumHelper خودمان همان قلاب isPremium را بومی دارد + بسیار کامل‌تر (پوشه/پین/ایموجی)؛ سوییچ anti_delete سورس کد مرده است (هوک ثبت می‌کند ولی متد هندلر ندارد) |
 | charm_messages / whois_checker | Fussymarmot | متفرقه | **N** | whois = save user info بومی؛ charm تزئینی |
 | Hold 2x Anywhere | shiyu0806 | رسانه | **A** | نگه‌داشتن برای سرعت ۲x همه‌جا |
 | Empty Chats Fix | cafb985-dev | فیکس | **C** | فیکس موردی — بررسی می‌کنیم اگر رخداد داشتیم |
@@ -128,7 +128,7 @@
 | xf-topic-notifications | firestarter1996 | — | **C** | برای Nagram XF — کلاینت دیگر |
 | paranoia-security | WhoIS7-code | حریم خصوصی | **B** | ضد اجبار؛ با ghost/privacy بومی مقایسه و تنها بخش یکتا گزارش شود |
 | material-you | houp3r | تم | **B** | رنگ‌های M3 داینامیک — متریال ۳ ما بخشی را دارد |
-| VideoMassageenchanted | kifil228 | رسانه | **B** | بهبود ویدیو مسج — آدیت |
+| VideoMassageenchanted | kifil228 | رسانه | **B→✅ پورت شد (بچ ۶)** | آدیت کامل ۱۴۲۰ خط: پاک — صفر شبکه/exec/تلمتری. پورت شد (xgram.round-enhancer): EIS/OIS، انتخاب لنز فیزیکی مستقیم، سوییچر زندهٔ لنز حین ضبط (میلهٔ شناور با defineClass)، تبدیل برش به zoom ratio، HEVC؛ پیش‌تنظیم کیفیت تکراری با بومی بود (رزولوشن/بیت‌ریت ویدیو گرد بومی) و پورت نشد |
 | LiteGram | nonFeature | debloat | **N** | مانند LegacyGram |
 | MoonInfo-style ابزارهای اطلاعاتی | متفرقه | اطلاعاتی | **N** | about/«what's new» بومی |
 
@@ -178,13 +178,25 @@ keyword_ping، auto_replace، delete_from_gallery، GroupAutoTag، Prefixfy.
 حکم‌های جدید آدیت: **N** = Forwards (بومی `show_forwards_count`) و GiftVision (بدون عملکرد واقعی)؛
 **معطل API** = Music Uploader و video_feed (هر دو هسته‌شان UI سفارشی است).
 
-باقی‌مانده Tier B:
+**بچ ۶ — بچ آخر (۲۰۲۶-۱۲-۱۷، با دستور «ادامه بده»):** ✅ VideoMassageenchanted →
+`xgram.round-enhancer` (آدیت: پاک؛ EIS/OIS + لنز فیزیکی + سوییچر زندهٔ لنز + HEVC؛
+پیش‌تنظیم کیفیت = بومی) و ✅ direct.plugin → `xgram.direct-links`
+(آدیت: پاک، شبکه فقط به ۵ میزبان فایل؛ باگ سیم‌کشی نشدن AFH در سورس اصلاح شد)؛
+حکم‌های N: premium.plugin (**بومی** — LOCAL_PREMIUM خودمان کامل‌تر است؛
+anti_delete سورس کد مرده)، Feel Rich (نمایش فیک محلی بدون اثر عملکردی؛
+نزدیک‌ترین بومی LOCAL_PREMIUM و HIDE_PROFILE_BALANCE)، DevSettingIcons (ابزار
+توسعه‌دهنده)، Helios tdl (وابستگی باینری خارجی)، ADB Lite (کنترل سیستم از چت،
+ریسک بالا). کاتالوگ: **۴۴ ورودی**؛ تأیید بایت‌به‌بایت ۴۴/۴۴ دارایی.
 
-UiTweaks، IOS-like selection (افکت انتخاب)، Better Search، ShareUI، Cursor Glide،
-Neon Loader، Feel Rich، bot_account_router،
-ADB Lite، material-you، VideoMassageenchanted،
-paranoia-security، M²Gram و ocean_tools (جداسازی)، direct/premium (آدیت)،
-DevSettingIcons، Helios tdl.
+باقی‌مانده Tier B بعد از بچ ۶:
+
+- **مسدود بر API جدید UI (۶):** UiTweaks، IOS-like selection، Better Search،
+  ShareUI، Cursor Glide، Neon Loader
+- **معتل بررسی (۴):** bot_account_router (قابل بررسی با API اکانت)،
+  material-you (بومی متریال ۳ بخشی را دارد)، paranoia-security
+  (مقایسه با ghost/privacy بومی مانده)، M²Gram و ocean_tools (سوئیت‌های چندکاریه، جداسازی)
+
+همگی معلق بر «API جدید UI» یا تصمیم کاربر؛ تا آن موقع پورتی انجام نمی‌شود.
 
 ### Tier C — رد (فقط ثبت)
 

@@ -521,5 +521,45 @@ export default defineConfig({
         grants: ['interceptSendMessage', 'fetch(graphql.anilist.co)', 'fetch(img.anili.st)', 'fs', 'account.write(send)'],
       },
     },
+    'round-enhancer': {
+      entry: 'src/round-enhancer/index.ts',
+      manifest: {
+        name: 'Round Enhancer',
+        id: 'xgram.round-enhancer',
+        author: '@R1AACO (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://eye',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Round video camera power: EIS/OIS stabilization, direct physical lens selection (ultrawide, telephoto, manual ID) and a live lens switcher bar while recording',
+          fa: 'قدرت دوربین ویدیو گرد: لرزش‌گیر EIS/OIS، انتخاب مستقیم لنز فیزیکی (اولتراواید، تله‌فوتو، شناسهٔ دستی) و سوییچر زندهٔ لنز حین ضبط',
+        },
+        grants: ['unsafe.jvm', 'unsafe.xposed'],
+      },
+    },
+    'direct-links': {
+      entry: 'src/direct-links/index.ts',
+      manifest: {
+        name: 'Direct Links',
+        id: 'xgram.direct-links',
+        author: '@moonuserbot (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://link',
+        extra: { 'xg-tags': 'tools' },
+        description: {
+          en: 'Turns Google Drive, SourceForge, MediaFire, OSDN and AndroidFileHost page links into direct download links and mirror lists with the .direct command',
+          fa: 'با دستور direct. لینک صفحات Google Drive و SourceForge و MediaFire و OSDN و AndroidFileHost را به لینک مستقیم دانلود و فهرست میرور تبدیل می‌کند',
+        },
+        grants: [
+          'interceptSendMessage',
+          'fetch(androidfilehost.com)',
+          'fetch(drive.google.com)',
+          'fetch(sourceforge.net)',
+          'fetch(mediafire.com)',
+          'fetch(osdn.net)',
+          'account.write(send)',
+        ],
+      },
+    },
   },
 })

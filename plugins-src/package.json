@@ -9,7 +9,7 @@
   "devDependencies": {
     "@xgram/cli": "file:../sdk/cli",
     "typescript": "^5",
-    "@xgram/plugin-types": "file:../sdk/types"
+    "@xgram/plugin-types": "file:../sdk/plugin-types"
   },
   "overrides": {
     "@xgram/plugin-types": "file:../sdk/types"

@@ -6,7 +6,7 @@
       "name": "xgram-plugins-src",
       "devDependencies": {
         "@xgram/cli": "file:../sdk/cli",
-        "@xgram/plugin-types": "file:../sdk/types",
+        "@xgram/plugin-types": "file:../sdk/plugin-types",
         "typescript": "^5",
       },
     },
@@ -352,6 +352,8 @@
     "@fuman/node/@fuman/utils": ["@fuman/utils@0.0.21", "", {}, "sha512-2N5bPK18uGgZRans+ZQ33SE+xSGj4BZNnJbSUnGdH/i4ADTdz/ziC/16Qy3/Jqzbrwr21IpuKObnELp8DDfkDQ=="],
 
     "@rollup/pluginutils/estree-walker": ["estree-walker@2.0.2", "", {}, "sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w=="],
+
+    "@xgram/cli/@xgram/plugin-types": ["@xgram/plugin-types@file:../sdk/types", {}],
 
     "@xgram/cli/@xgram/plugin-types": ["@xgram/plugin-types@file:../sdk/types", {}],
 
