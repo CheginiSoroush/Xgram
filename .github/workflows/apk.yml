@@ -287,6 +287,41 @@ jobs:
         if: always()
         run: ccache -s -v
 
+      # The engine lib must carry its own sqlite: the 13.4.6 rebase once dropped both legs of the
+      # old monolith-sqlite mechanism (no export flag on libtmessages.49.so AND no DT_NEEDED on
+      # it), so shipped engines carried UND sqlite3_* nothing provided -> UnsatisfiedLinkError
+      # ("cannot locate symbol sqlite3_bind_null") at QuickJs.<clinit> -> safe mode HOST_ERROR,
+      # every plugin skipped. The engine bundles sqlite now, so two invariants hold: the .so has
+      # zero UND sqlite3_* refs, and the bundled amalgamation archive exists in the cargo target
+      # dir. (Defined sqlite3_* counts are expected 0 on the stripped release artifact: rustc
+      # keeps static-lib symbols local and the release profile strips the symtab.)
+      - name: Assert engine sqlite linkage
+        if: ${{ matrix.plugins }}
+        run: |
+          set -e
+          so=$(find . -name libxg_native.so -type f -printf '%s %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
+          if [ -z "$so" ]; then
+            echo "::error::no libxg_native.so found under the workspace"
+            exit 1
+          fi
+          echo "engine lib: $so ($(stat -c%s "$so") bytes)"
+          und=$(readelf --dyn-syms -W "$so" | awk '$7 == "UND" && $8 ~ /^sqlite3_/ {c++} END{print c+0}')
+          def=$(readelf --dyn-syms -W "$so" | awk '$7 != "UND" && $8 ~ /^sqlite3_/ {c++} END{print c+0}')
+          def_tab=$(readelf -sW "$so" 2>/dev/null | awk '$7 != "UND" && $8 ~ /^sqlite3_/ {c++} END{print c+0}')
+          echo "UND sqlite3_* symbols:               $und"
+          echo "DEFINED sqlite3_* symbols (.dynsym): $def"
+          echo "DEFINED sqlite3_* symbols (symtab):  $def_tab"
+          if [ "$und" -gt 0 ]; then
+            echo "::error::libxg_native.so has $und UND sqlite3_* symbols — nothing provides them at dlopen (UnsatisfiedLinkError: cannot locate symbol sqlite3_*)"
+            exit 1
+          fi
+          archive=$(find src/native/target -path '*libsqlite3-sys*/out/libsqlite3.a' -type f -printf '%s %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
+          if [ -z "$archive" ]; then
+            echo "::error::no bundled libsqlite3.a under src/native/target — the engine was linked without the bundled sqlite amalgamation"
+            exit 1
+          fi
+          echo "bundled sqlite archive: $archive ($(stat -c%s "$archive") bytes)"
+
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ env.ARTIFACT_NAME }}-unsigned-${{ matrix.name }}
