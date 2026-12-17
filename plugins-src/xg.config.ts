@@ -561,5 +561,25 @@ export default defineConfig({
         ],
       },
     },
+    'music-uploader': {
+      entry: 'src/music-uploader/index.ts',
+      manifest: {
+        name: 'Music Uploader',
+        id: 'xgram.music-uploader',
+        author: '@Kaktus_A (original), Xgram port',
+        version: '1.0.0',
+        icon: 'xg://star',
+        extra: { 'xg-tags': 'media' },
+        description: {
+          en: 'Sends the device music to a chat: a track picker with search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat',
+          fa: 'موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت',
+        },
+        grants: [
+          'unsafe.jvm',
+          'account.read(history, dialogs, peers, messages)',
+          'account.write(send, delete)',
+        ],
+      },
+    },
   },
 })

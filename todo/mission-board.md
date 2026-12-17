@@ -391,6 +391,15 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] بستن کم‌ارزش‌ها در انوینتوری: DevSettingIcons (ابزار توسعه‌دهنده)، Helios tdl (وابستگی باینری خارجی tdl)، ADB Lite (کنترل سیستم از چت — ریسک بالا) + Feel Rich (نمایش فیک محلی بدون اثر عملکردی؛ بومی نزدیک: LOCAL_PREMIUM/HIDE_PROFILE_BALANCE)
 - [x] حساب تیرها بعد از بچ ۶: **۲۴ پورت exteraGram** (بچ ۶: ۲) + ۱۷ باندل اولیه = **۴۴ ورودی کاتالوگ**؛ باقی‌مانده Tier B: ۶ مورد مسدود بر API جدید UI (UiTweaks، IOS-like selection، Better Search، ShareUI، Cursor Glide، Neon Loader) + ۴ معتل بررسی (bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools)
 
+#### بچ ۷ — نقض حکم «معطل API» با الگوی ترکیب‌ساز (۲۰۲۶-۱۲-۱۷، «نظر خودت چیه؟ اگه اره پس پردازش کن»)
+
+- [x] تصمیم مستقل (به درخواست نظر کاربر): ساختن API جدید سطح اپ (Rust pages.rs + Kotlin PluginSettingsActivity + TYPE bump) در این سشن قمار است — نه cargo و نه کامپایلر Kotlin/K محلی موجود است و CI فقط workflow_dispatch دستی دارد؛ کورکد Rust/Kotlin بدون حلقهٔ بازخورد محلی ریسک بالاست. مسیر درست: **الگوی ترکیب‌ساز** — همان عناصر اعلانی موجود (check/button/select/separator + bottomButton + selectPeers + iterHistory + sendMedia/deleteMessages) را به الگوهای سطح بالا ترکیب کن.
+- [x] اثبات مفهوم: **Music Uploader** (معطل از بچ ۵ با حکم «هستهٔ UX دیالوگ پیکر سفارشی») کاملاً با عناصر موجود ساخته شد — پیکر = صفحهٔ اعلانی: یک ردیف check به‌ازای هر ترک (عنوان/هنرمند/مدت)، فیلتر جستجو (prompt)، انتخاب همه، انتخابگر حالت ۴گانه، دکمهٔ چسبان پایین
+- [x] **Music Uploader** (`xgram.music-uploader`، ۲۵.۹KB): چهار حالت اصل ۱:۱ — ارسال ساده / پاک‌سازی موسیقی چت (deleteMessages با revoke) + ارسال / فقط جدید (اسکن iterHistory سقف ۲۰۰۰، مطابقت سایز-یا-نام فایل مثل اصل) / همگام‌سازی کامل (حذف اضافی‌ها + ارسال مفقودها)؛ اسکن MediaStore (fallback پیمایش FS Music/Download)، فرادادهٔ ۵۰۰ فایل اول با MediaMetadataRetriever؛ کاورها حذف (ردیف‌های اعلانی اسلات تصویر ندارند — ثبت‌شده)؛ انتخابگر چت پیش‌فرض = selectPeers به‌جای دیلیگیت DialogsActivity اصل
+- [x] زیرساخت: `xg check` سبز روی **۳۶ پلاگین**؛ typecheck کامل سبز (بار اول پاس شد)
+- [x] انتشار: ۱ باندل + catalog.json (**۴۵ ورودی**) — تأیید بایت‌به‌بایت **۴۵/۴۵ دارایی**
+- [x] جمع‌بندی API جدید: توصیه باقی می‌ماند ولی فقط برای خانوادهٔ وب‌ویو (Web Tabs، پلیر/ادیتور AniList) و غنی‌سازی عناصر (آواتار/چند-انتخاب نیتیو/درگ) — به‌عنوان ماموریت مستقل با حلقهٔ CI، نه توده‌ای در سشن بدون کامپایلر
+
 
 ## چک‌پوینت ۲۰۲۶-۱۲-۱۶ (گزارش وضعیت به کاربر)
 
@@ -401,7 +410,7 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] سلامت بات: worker زنده (`xgram bot worker is live`)، getWebhookInfo بدون last_error و صفر pending update.
 - [x] یادآور روزانهٔ cron به درخواست صریح کاربر («منصرف شدم بیخیال») **حذف و لغو شد** —
       بازسازی در هر سشن آینده ممنوع (ثبت در todo/README.md و sandbox-recovery.md بخش ۹).
-- وضعیت پلاگین‌ها: بچ ۱-۶ push شده (**۴۴ ورودی کاتالوگ plugins**)؛ باقی‌ماندهٔ Tier B بعد از بچ ۶: ۶ مورد مسدود بر API جدید UI + ۴ معتل بررسی —
+- وضعیت پلاگین‌ها: بچ ۱-۷ push شده (**۴۵ ورودی کاتالوگ plugins**)؛ باقی‌ماندهٔ Tier B بعد از بچ ۷: ۶ مورد مسدود بر API جدید UI + ۳ معتل بررسی + video_feed —
       ۸ مورد مسدود بر API جدید پلاگین (کانبان، وب‌تپ، پیکر چندتایی Music Uploader، فید عمودی video_feed —
       همه نیازمند طراحی API سطح اپ)، ۲ آدیت‌محور، ۳ کم‌ارزش (پیشنهاد: بسته‌شدن به‌عنوان N). تصمیم با کاربر.
 - استورها: بستهٔ استور و اعتراض از قبل آماده است؛ مراحل دستی آپلود (Play Protect appeal،
