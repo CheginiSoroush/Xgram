@@ -1962,6 +1962,7 @@
     <string name="XgPluginsRemoveConfirm">Remove this plugin along with all of its data? This cannot be undone.</string>
     <string name="XgPluginsRemoveTitle">Remove %s</string>
     <string name="XgPluginsReviewAllow">Allow</string>
+    <string name="XgPluginsGuide">Plugin guide</string>
     <string name="XgPluginsReviewPermissions">Review plugin permissions</string>
     <string name="XgPluginsReviewTitle">Allow these permissions?</string>
     <string name="XgPluginsSafeMode">Safe mode</string>

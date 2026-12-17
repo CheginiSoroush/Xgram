@@ -30,6 +30,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.messenger.Utilities
+import org.telegram.messenger.browser.Browser
 import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem
 import org.telegram.ui.ActionBar.AlertDialog
@@ -61,6 +62,7 @@ class PluginsActivity(private val hasMainTabs: Boolean = false) : SettingsPageAc
     private var compactItem: ActionBarMenuSubItem? = null
     private var removeAllItem: ActionBarMenuSubItem? = null
     private var reviewItem: ActionBarMenuSubItem? = null
+    private var guideItem: ActionBarMenuSubItem? = null
 
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.XgPlugins)
 
@@ -102,6 +104,11 @@ class PluginsActivity(private val hasMainTabs: Boolean = false) : SettingsPageAc
             LocaleController.getString(R.string.XgPluginsReviewPermissions),
         )
         updateReviewItem()
+        guideItem = otherItem.addSubItem(
+            MENU_GUIDE,
+            R.drawable.msg_help,
+            LocaleController.getString(R.string.XgPluginsGuide),
+        )
         removeAllItem = otherItem.addSubItem(
             MENU_REMOVE_ALL,
             R.drawable.msg_delete,
@@ -117,6 +124,13 @@ class PluginsActivity(private val hasMainTabs: Boolean = false) : SettingsPageAc
                     -1 -> if (!hasMainTabs) finishFragment()
                     MENU_COMPACT -> toggleCompactList()
                     MENU_REVIEW -> confirmReview()
+                    MENU_GUIDE -> {
+                        val url = if (LocaleController.getInstance().currentLocale?.language == "fa")
+                            "https://github.com/CheginiSoroush/Xgram/blob/main/docs/plugins-user-guide.fa.md"
+                        else
+                            "https://github.com/CheginiSoroush/Xgram/blob/main/docs/plugins-user-guide.md"
+                        Browser.openUrl(context ?: parentActivity ?: return, url)
+                    }
                     MENU_REMOVE_ALL -> confirmRemoveAll()
                 }
             }
@@ -438,6 +452,7 @@ class PluginsActivity(private val hasMainTabs: Boolean = false) : SettingsPageAc
         private const val MENU_COMPACT = 1
         private const val MENU_REMOVE_ALL = 2
         private const val MENU_REVIEW = 3
+        private const val MENU_GUIDE = 4
         private const val ITEM_BASE = 20000
         private const val REQ_LOAD = 31010
     }

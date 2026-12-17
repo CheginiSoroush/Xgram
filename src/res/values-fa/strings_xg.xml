@@ -1958,6 +1958,7 @@
     <string name="XgPluginsRemoveConfirm">این افزونه همراه با همهٔ داده‌هایش حذف شود؟ این کار قابل بازگشت نیست.</string>
     <string name="XgPluginsRemoveTitle">حذف %s</string>
     <string name="XgPluginsReviewAllow">اجازه دادن</string>
+    <string name="XgPluginsGuide">راهنمای افزونه‌ها</string>
     <string name="XgPluginsReviewPermissions">بررسی مجوزهای افزونه</string>
     <string name="XgPluginsReviewTitle">این مجوزها داده شوند؟</string>
     <string name="XgPluginsSafeMode">حالت ایمن</string>
