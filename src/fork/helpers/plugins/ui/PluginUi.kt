@@ -308,13 +308,20 @@ object PluginUi : SessionResource {
     /** the row's view may be recycled after a re-render, so a row off screen settles as dismissed */
     fun openMenu(session: PluginSession, menuId: Long, pageId: Long, anchorKey: String, itemsJson: String): String? =
         openMenu(session, menuId, itemsJson) { menu ->
-            val activity = openPages[PageKey(session, pageId)]?.lastOrNull()
+            // a page and a surface anchor the same way, but their union type would not satisfy
+            // makeOptions, so the fragment is typed explicitly and each side re-renders itself
+            val fragment: BaseFragment = openPages[PageKey(session, pageId)]?.lastOrNull()
                 ?: openSurfaces[PageKey(session, pageId)]?.lastOrNull()
-            val anchorView = activity?.anchorViewFor(anchorKey)
-            if (activity == null || anchorView == null || activity.parentActivity == null || !anchorView.isAttachedToWindow) {
+                ?: return@openMenu menu.settle(-1)
+            val anchorView = openPages[PageKey(session, pageId)]?.lastOrNull()?.anchorViewFor(anchorKey)
+                ?: openSurfaces[PageKey(session, pageId)]?.lastOrNull()?.anchorViewFor(anchorKey)
+            if (anchorView == null || fragment.parentActivity == null || !anchorView.isAttachedToWindow) {
                 return@openMenu menu.settle(-1)
             }
-            menu.fill(ItemOptions.makeOptions(activity, anchorView).setLongPressSelectionEnabled(false)) { activity.requestRender() }
+            menu.fill(ItemOptions.makeOptions(fragment, anchorView).setLongPressSelectionEnabled(false)) {
+                openPages[PageKey(session, pageId)]?.lastOrNull()?.requestRender()
+                openSurfaces[PageKey(session, pageId)]?.lastOrNull()?.requestRender()
+            }
                 .setOnDismiss { menu.settle(-1) }
                 .show()
         }

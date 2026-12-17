@@ -116,11 +116,11 @@ class PluginSurfaceActivity(
             orientation = LinearLayout.VERTICAL
             clipToPadding = false
         }
-        scroll.addView(contentContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
-        root.addView(scroll, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT))
+        scroll.addView(contentContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP))
+        root.addView(scroll, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
 
         overlayContainer = FrameLayout(context)
-        root.addView(overlayContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT))
+        root.addView(overlayContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
 
         fragmentView = root
         model?.let { maybeAttachBottomButton(it, root) }
@@ -269,7 +269,7 @@ class PluginSurfaceActivity(
         if (scroll) {
             // a scrollable column nests inside a scroller so it stays composable
             val scroller = ScrollView(context).apply { isVerticalScrollBarEnabled = false }
-            scroller.addView(column, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+            scroller.addView(column, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP))
             val params = linearParams(node, LayoutHelper.MATCH_PARENT, 0)
             val grow = node.json.optDouble("grow", 0.0)
             if (grow > 0) params.weight = grow.toFloat()
@@ -382,7 +382,7 @@ class PluginSurfaceActivity(
             view.clipToOutline = true
             view.outlineProvider = object : android.view.ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: android.graphics.Outline) {
-                    outline.setRoundRect(0, 0, view.width, view.height, dp(corner))
+                    outline.setRoundRect(0, 0, view.width, view.height, dp(corner).toFloat())
                 }
             }
         }
@@ -499,20 +499,15 @@ class PluginSurfaceActivity(
         val slot = node.slot("onChange")
         if (slot == 0) return
         val json = node.json
-        if (json.optBoolean("dialog", false)) {
-            val dialog = RadioDialogBuilder(context, resourceProvider)
-                .setTitle(json.formatted("text")?.toString() ?: "")
-                .setItems(options.map { RadioDialogBuilder.Item(it.text, it.subtitle) }, selected) { _, index ->
-                    if (index != selected) dispatch(slot, index.toString())
-                }
-                .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-                .create()
-            showDialog(dialog)
-        } else {
-            RadioItemOptions.show(this, anchor, options.map { it.text }, selected) { index ->
+        // a surface has no UniversalAdapter list, so selects always open the dialog
+        val dialog = RadioDialogBuilder(context, resourceProvider)
+            .setTitle(json.formatted("text")?.toString() ?: "")
+            .setItems(options.map { RadioDialogBuilder.Item(it.text, it.subtitle) }, selected) { _, index ->
                 if (index != selected) dispatch(slot, index.toString())
             }
-        }
+            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+            .create()
+        showDialog(dialog)
     }
 
     private fun buildSlider(node: Node, context: Context): View {
@@ -561,7 +556,7 @@ class PluginSurfaceActivity(
             textSize = 13f
             setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText))
             setPadding(dp(16.0), dp(10.0), dp(16.0), dp(10.0))
-            text = text
+            this.text = text
             layoutParams = linearParams(node, LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT)
         }
     }
