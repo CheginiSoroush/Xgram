@@ -450,3 +450,7 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] SDK: types واژگان سرفیس در common.d.ts (UINode/UISurface + ۹ کارخانه با ژست‌ها و grow) — درج تمیز ۱۳۲ خطی
 - [x] push با [release] → build release+tg → تست دستگاهی مرحلهٔ A
 - [ ] ماندهٔ مرحلهٔ A برای بچ بعد (روی موتور تأییدشدهٔ دستگاه): Music Uploader picker v2 (کاورها) + پاپ‌آپ AniList؛ سپس Stage B (pager/grid/drag → video_feed + کانبان)
+
+- [x] نتیجهٔ مرحلهٔ A: ران اول (50015512137) کامپایل Kotlin را شکست — ۱۰ خطا (union type صفحه/سرفیس در openMenu برخورد با makeOptions، createFrame دو-آرگومانه، setRoundRect float، سایه‌خوردن text در apply، RadioItemOptions نیازمند SettingsPageActivity)؛ ران دوم (50020827797 روی 46d6645) بعد از رفع هر ۱۰ خطا **سبز کامل**: Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه success
+- [x] **ریلیز live: v13.4.6-release.12** (versionCode 2026121710 > 1700 — ترتیب آپدیتر درست): xgram-arm64 + xgram-plugins-arm64 هر دو 2026121710؛ پست کانال «Upload to Telegram» success؛ Publish changelog to website skipped (مطابق روال، فال‌بک gh-pages جدا انجام می‌شود)
+- [x] تست دستگاهی مرحلهٔ A اکنون روی عهدهٔ کاربر: نصب release.12 از کانال و باز کردن پلاگینی که xg.ui.surface می‌سازد (پلاگین proof — Music Uploader v2 — در بچ بعدی می‌آید تا روی موتور تأییدشده ساخته شود)
