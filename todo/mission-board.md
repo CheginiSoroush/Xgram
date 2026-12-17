@@ -430,3 +430,13 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - رول‌آوت ۴ مرحله‌ای CI-محور: A) هستهٔ سرفیس (پیکر Music Uploader v2 + پاپ‌آپ AniList) → B) pager+drag (video_feed + Kanban) → C) وب‌ویو (Web Tabs + پلیر AniList) → D) هوک‌ها
 - اصول: مقادیر نه هندل، کامپوننت کنترل‌شده، JSON در مرز، رویداد گسسته (نه per-frame JS)، گرانت/کوتای صریح
 - پیاده‌سازی بعد از تایید این سند؛ هر مرحله = یک ماموریت مستقل با بیلد [release] برای تست روی دستگاه
+
+## بیلد و ریلز بچ ۴-۷ — تایید نهایی (۲۰۲۶-۱۲-۱۷)
+
+- [x] run 50000934335 روی sha 3cda008 سبز (۳۵ دقیقه، ccache گرم): Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه success
+- [x] **ریلیز live: v13.4.6-release.11** (versionCode 2026121700 > 2026121500 — ترتیب آپدیتر درست):
+      xgram-arm64-13.4.6-2026121700.apk (63.6MB) + xgram-plugins-arm64-13.4.6-2026121700.apk (66.4MB — با موتور پلاگین و ۴۵ پلاگین باندل‌شده)
+- [x] پست کانال «Upload to Telegram (CI channel + optional main channel)» success (release+tg)
+- [x] متغیرها بامپ شدند: XG_DAY_STATE=20261217:1، XG_TRACK_STATE=13.4.6 beta:8 release:11، LAST_RELEASE_SHA=3cda008
+- [x] فال‌بک استاتیک سایت gh-pages تازه شد (کامیت 567eb3c): tag/date/اسم فایل‌ها/سایز/نوت release.11 (اِن/فا)؛ Pages rebuild در جریان
+- [x] کاتالوگ plugins از قبل کامل بود — ۴۵/۴۵ دارایی بایت‌تایتیک؛ نیازی به APK تازه فقط برای نسخهٔ باندل‌شده بود (ریلیز plugins بازار درون‌برنامه‌ای مستقل از APK است)
