@@ -7,7 +7,7 @@ import com.xgram.helpers.plugins.PluginSession
 import com.xgram.core.plugins.PluginWire
 import org.json.JSONArray
 import org.json.JSONObject
-import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.ApplicationLoader
 import org.telegram.ui.LaunchActivity
 import java.io.File
 import java.util.concurrent.Executors
@@ -158,7 +158,7 @@ object PluginWeb {
     }
 
     private fun tabsFile(installId: String): File =
-        File(AndroidUtilities.applicationContext.filesDir, "xgram_plugin_web").apply { mkdirs() }
+        File(ApplicationLoader.applicationContext.filesDir, "xgram_plugin_web").apply { mkdirs() }
             .let { File(it, "tabs_$installId.json") }
 
     /** write-through: the engine re-registers on restart, so this file only serves future host ui */

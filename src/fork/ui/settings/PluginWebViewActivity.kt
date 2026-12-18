@@ -12,8 +12,8 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import com.xgram.core.plugins.PluginWire
 import com.xgram.helpers.plugins.PluginSession
+import android.view.Gravity
 import org.json.JSONObject
-import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.ActionBar.BaseFragment
@@ -77,7 +77,7 @@ class PluginWebViewActivity(
         web.webViewClient = BridgeClient()
         web.webChromeClient = WebChromeClient()
         web.loadUrl(url)
-        root.addView(web, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT))
+        root.addView(web, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
         fragmentView = root
         webView = web
         return root
@@ -122,12 +122,12 @@ class PluginWebViewActivity(
 
     private inner class BridgeClient : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            return handleUrl(request.url)
+            return handleUrl(view, request.url)
         }
 
         @Deprecated("Deprecated in Java")
         override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
-            return handleUrl(Uri.parse(url))
+            return handleUrl(view, Uri.parse(url))
         }
 
         override fun onPageFinished(view: WebView, finishedUrl: String) {
@@ -139,7 +139,7 @@ class PluginWebViewActivity(
             session.log.e("web", "load error: " + (error?.description?.toString() ?: "unknown"))
         }
 
-        private fun handleUrl(uri: Uri): Boolean = when (uri.scheme) {
+        private fun handleUrl(view: WebView, uri: Uri): Boolean = when (uri.scheme) {
             "xgbridge" -> {
                 handleBridgeUri(uri)
                 true
@@ -148,12 +148,8 @@ class PluginWebViewActivity(
             else -> {
                 // tel:, mailto:, tg:, market: … go to the system, never into this webview
                 try {
-                    AndroidUtilities.runOnUIThread {
-                        try {
-                            view.context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                        } catch (_: Exception) {
-                        }
-                    }
+                    val context = view.context
+                    context.startActivity(Intent(Intent.ACTION_VIEW, uri))
                 } catch (_: Exception) {
                 }
                 true
