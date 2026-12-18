@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram "Prism" — adaptive icon BACKGROUND layer (640x640).
+  Hand-written vector. Pairs with prism-adaptive-fg: deep-space
+  gradient, violet and cyan halos, glass sheen.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="bgTitle bgDesc">
+  <title id="bgTitle">Xgram Prism — adaptive icon background</title>
+  <desc id="bgDesc">Deep-space gradient with violet and cyan halos for the adaptive-icon background layer.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#0D0F1E"/>
+      <stop offset="0.55" stop-color="#12102A"/>
+      <stop offset="1"    stop-color="#1B0F2E"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="320" cy="294" r="397" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#8B5CF6" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="460" cy="154" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#glowViolet)"/>
+  <rect width="640" height="640" fill="url(#glowCyan)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H640 V222 L0,444 Z" fill="#FFFFFF" opacity="0.045"/>
+</svg>

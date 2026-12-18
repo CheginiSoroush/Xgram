@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — Candidate C "Ribbon X, plane head" (512x512). Hand-written vector.
+  Two smooth ribbons cross as an X; a white paper-plane head takes off
+  from the top-left tip, closest to the ancestor of the Prism mark.
+
+  Palette
+    background  #0B0E20 -> #131031 -> #1B0F38
+    ribbon A    #7CEBFA -> #22D3EE -> #8B5CF6  (upper) / #22C9E8 -> #0FB4CC -> #6D28D9 (lower)
+    ribbon B    #D8CBFF -> #9F7DFF  (upper) / #A78BFA -> #5B21B6 (lower)
+    plane head  #FFFFFF -> #E9E4FF  (upper) / #CFC2FF -> #F7F5FF (lower)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="candCTitle candCDesc">
+  <title id="candCTitle">Xgram Candidate C — ribbon X with plane head</title>
+  <desc id="candCDesc">Two ribbons crossing as an X with a paper-plane head taking off from the top-left tip.</desc>
+
+  <defs>
+    <!-- background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#0B0E20"/>
+      <stop offset="0.55" stop-color="#131031"/>
+      <stop offset="1"    stop-color="#1B0F38"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.40" r="0.62">
+      <stop offset="0"    stop-color="#8B5CF6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.24" cy="0.82" r="0.55">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ribbons -->
+    <linearGradient id="ribbonAUpper" gradientUnits="userSpaceOnUse" x1="137.2" y1="374.8" x2="374.8" y2="137.2">
+      <stop offset="0" stop-color="#7CEBFA"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="ribbonALower" gradientUnits="userSpaceOnUse" x1="137.2" y1="374.8" x2="374.8" y2="137.2">
+      <stop offset="0" stop-color="#22C9E8"/><stop offset="0.5" stop-color="#0FB4CC"/><stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="ribbonBUpper" gradientUnits="userSpaceOnUse" x1="374.8" y1="374.8" x2="137.2" y2="137.2">
+      <stop offset="0" stop-color="#D8CBFF"/><stop offset="1" stop-color="#9F7DFF"/>
+    </linearGradient>
+    <linearGradient id="ribbonBLower" gradientUnits="userSpaceOnUse" x1="374.8" y1="374.8" x2="137.2" y2="137.2">
+      <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+    <!-- plane head -->
+    <linearGradient id="headUpper" gradientUnits="userSpaceOnUse" x1="137.2" y1="137.2" x2="63.7" y2="63.7">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/>
+    </linearGradient>
+    <linearGradient id="headLower" gradientUnits="userSpaceOnUse" x1="137.2" y1="137.2" x2="63.7" y2="63.7">
+      <stop offset="0" stop-color="#CFC2FF"/><stop offset="1" stop-color="#F7F5FF"/>
+    </linearGradient>
+    <radialGradient id="coreLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"    stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#C4B5FD" stop-opacity="0.10"/>
+      <stop offset="1"    stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="markShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="16" flood-color="#04060F" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- background layers -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glowViolet)"/>
+  <rect width="512" height="512" fill="url(#glowCyan)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H512 V176 L0,330 Z" fill="#FFFFFF" opacity="0.045"/>
+
+  <!-- the mark -->
+  <g filter="url(#markShadow)">
+    <!-- ribbon A: lower-left -> upper-right -->
+    <path d="M137.2,374.8 L374.8,137.2 L356.4,118.8 L217.8,217.8 L118.8,356.4 Z" fill="url(#ribbonALower)"/>
+    <path d="M155.6,393.2 L294.2,294.2 L393.2,155.6 L374.8,137.2 L137.2,374.8 Z" fill="url(#ribbonAUpper)"/>
+    <!-- ribbon B: lower-right -> upper-left -->
+    <path d="M374.8,374.8 L137.2,137.2 L118.8,155.6 L217.8,294.2 L356.4,393.2 Z" fill="url(#ribbonBLower)" opacity="0.97"/>
+    <path d="M393.2,356.4 L294.2,217.8 L155.6,118.8 L137.2,137.2 L374.8,374.8 Z" fill="url(#ribbonBUpper)" opacity="0.97"/>
+    <!-- paper-plane head leaving the top-left tip -->
+    <path d="M146.4,128 L63.7,63.7 L116,158.4 L128,146.4 L91.6,91.6 Z" fill="url(#headLower)"/>
+    <path d="M158.4,116 L63.7,63.7 L146.4,128 Z" fill="url(#headUpper)"/>
+  </g>
+
+  <!-- core light at the crossing -->
+  <ellipse cx="256" cy="256" rx="118" ry="118" fill="url(#coreLight)"/>
+
+  <!-- sparkles -->
+  <circle cx="150" cy="118" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="120" cy="146" r="1.6" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="382" cy="356" r="2.2" fill="#FFFFFF" opacity="0.5"/>
+</svg>

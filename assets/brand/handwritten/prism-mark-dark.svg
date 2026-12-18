@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram "Prism" — bare mark for dark surfaces (640x640, transparent).
+  Hand-written vector. The mark at scale 1.7 with no background layer:
+  drop it onto any dark UI surface, splash or loading screen.
+
+  Palette
+    ribbon A    #4FE3C1 -> #22D3EE -> #8B5CF6
+    ribbon B    #A78BFA -> #C084FC -> #F472B6
+    plane       #FFFFFF -> #DCE4FF
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="markDarkTitle markDarkDesc">
+  <title id="markDarkTitle">Xgram Prism — mark on dark surfaces</title>
+  <desc id="markDarkDesc">The Prism mark alone, transparent background, sized for dark UI surfaces.</desc>
+
+  <defs>
+    <linearGradient id="ribbonA" x1="128" y1="128" x2="304" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#4FE3C1"/>
+      <stop offset="0.45" stop-color="#22D3EE"/>
+      <stop offset="1"    stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="128" y1="304" x2="296" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#A78BFA"/>
+      <stop offset="0.55" stop-color="#C084FC"/>
+      <stop offset="1"    stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE4FF"/>
+    </linearGradient>
+    <filter id="ribbonShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="7" stdDeviation="10" flood-color="#05060F" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- the mark at scale 1.7, centered by construction -->
+  <g transform="translate(-47.20,-47.20) scale(1.7)">
+    <path d="M128,128 Q226,138 304,304 Q142,230 128,128 Z" fill="url(#ribbonA)"/>
+    <path d="M128,304 Q224,288 304,128 Q144,208 128,304 Z" fill="url(#ribbonB)" filter="url(#ribbonShadow)"/>
+    <path d="M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" fill="url(#plane)"
+          transform="translate(303,125) rotate(-45) scale(2.2) translate(-23,-12)"/>
+  </g>
+</svg>
