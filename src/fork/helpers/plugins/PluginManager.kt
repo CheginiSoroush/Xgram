@@ -42,6 +42,7 @@ import com.xgram.helpers.plugins.tl.TlReflect
 import com.xgram.helpers.plugins.ui.PluginActions
 import com.xgram.helpers.plugins.ui.PluginAppVisibility
 import com.xgram.helpers.plugins.ui.PluginCanvas
+import com.xgram.helpers.plugins.ui.PluginWeb
 import com.xgram.helpers.plugins.ui.PluginFilePicker
 import com.xgram.helpers.plugins.ui.PluginChatHistory
 import com.xgram.helpers.plugins.ui.PluginDialogEntries
@@ -439,6 +440,7 @@ object PluginManager {
         PluginStore.persist(plugins)
         PluginActions.retainInstalls(PluginStore.installIds(plugins))
         PluginTranslation.retainInstalls(PluginStore.installIds(plugins))
+        PluginWeb.wipeTabs(plugin.id)
         republishOrder()
         stopUnmet()
         notifyChanged()

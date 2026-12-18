@@ -1807,6 +1807,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">می‌تواند مانع از ارسال اعلان‌های خود برنامه هنگام اجرای آن شود</string>
     <string name="XgPluginGrantOnUpdate">پایش به‌روزرسانی‌ها</string>
     <string name="XgPluginGrantOpenUrl">باز کردن پیوندها</string>
+    <string name="XgPluginGrantWebOpen">باز کردن صفحه‌های وب</string>
+    <string name="XgPluginGrantWebTabs">ثبت زبانه‌های وب</string>
+    <string name="XgPluginGrantWebBridge">تبادل پیام با نمای‌های وب</string>
+    <string name="XgPluginGrantWebScript">تزریق اسکریپت به صفحه‌های وب</string>
     <string name="XgPluginGrantSqlite">پایگاه داده</string>
     <string name="XgPluginGrantTakeout">نشست‌های برون‌بری داده</string>
     <string name="XgPluginGrantTakeoutInfo">پس از تأیید شما می‌تواند داده‌هایتان را بدون محدودیت‌های معمول نرخ برون‌بری کند</string>

@@ -215,6 +215,38 @@
       "description": "open a data-export session, which the user approves"
     },
     {
+      "name": "web.open",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantWebOpen",
+      "icon": "msg_link",
+      "description": "open browser pages inside the app; the page is an ordinary web view, with no app access"
+    },
+    {
+      "name": "web.tabs",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantWebTabs",
+      "icon": "msg_link",
+      "description": "register up to two persistent web tabs, which survive restarts until unregistered"
+    },
+    {
+      "name": "web.bridge",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantWebBridge",
+      "icon": "msg_language",
+      "description": "exchange messages with a plugin web view through the injected bridge"
+    },
+    {
+      "name": "web.script",
+      "scopes": "none",
+      "tier": "caution",
+      "title": "XgPluginGrantWebScript",
+      "icon": "xgram_code",
+      "description": "inject a script into the plugin's web pages on load; the script runs in the page's own context"
+    },
+    {
       "name": "unsafe.fs",
       "scopes": "none",
       "tier": "dangerous",

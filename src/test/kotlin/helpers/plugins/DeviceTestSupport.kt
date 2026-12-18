@@ -390,6 +390,13 @@ internal object DeviceMissing : CoreListener, UiListener, PlatformListener, Canv
     override fun actionUnregister(kind: Int, token: Int) = throw UnsupportedOperationException("this suite has no actions")
 
     override fun actionsRendered(renderId: Long, json: String?) = throw UnsupportedOperationException("this suite has no actions")
+
+    override fun uiWebOpen(handle: Long, optionsJson: String) = throw UnsupportedOperationException("this suite has no ui")
+    override fun uiWebClose(handle: Long) = throw UnsupportedOperationException("this suite has no ui")
+    override fun uiWebRegisterTab(tabId: Long, optionsJson: String) = throw UnsupportedOperationException("this suite has no ui")
+    override fun uiWebUnregisterTab(tabId: Long) = throw UnsupportedOperationException("this suite has no ui")
+    override fun uiWebOpenTab(tabId: Long) = throw UnsupportedOperationException("this suite has no ui")
+    override fun uiWebPostMessage(handle: Long, json: String) = throw UnsupportedOperationException("this suite has no ui")
 }
 
 fun createManifest(name: String, grants: List<String>): PluginManifest = PluginManifest(

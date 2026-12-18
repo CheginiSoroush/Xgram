@@ -1821,6 +1821,10 @@ Toca para personalizar…</string>
     <string name="XgPluginGrantNotificationsSuppressInfo">Puede impedir que la app publique sus propias notificaciones mientras está en ejecución</string>
     <string name="XgPluginGrantOnUpdate">Observar actualizaciones</string>
     <string name="XgPluginGrantOpenUrl">Abrir enlaces</string>
+    <string name="XgPluginGrantWebOpen">Abrir páginas web</string>
+    <string name="XgPluginGrantWebTabs">Registrar pestañas web</string>
+    <string name="XgPluginGrantWebBridge">Intercambiar mensajes con páginas web</string>
+    <string name="XgPluginGrantWebScript">Inyectar scripts en páginas web</string>
     <string name="XgPluginGrantSqlite">Base de datos</string>
     <string name="XgPluginGrantTakeout">Sesiones de exportación de datos</string>
     <string name="XgPluginGrantTakeoutInfo">Puede exportar tus datos sin los límites habituales, después de que lo apruebes</string>

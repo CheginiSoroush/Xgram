@@ -1822,6 +1822,10 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginGrantNotificationsSuppressInfo">Può impedire all\'app di pubblicare le proprie notifiche mentre è in esecuzione</string>
     <string name="XgPluginGrantOnUpdate">Osservare gli aggiornamenti</string>
     <string name="XgPluginGrantOpenUrl">Aprire i link</string>
+    <string name="XgPluginGrantWebOpen">Aprire pagine web</string>
+    <string name="XgPluginGrantWebTabs">Registrare schede web</string>
+    <string name="XgPluginGrantWebBridge">Scambiare messaggi con le pagine web</string>
+    <string name="XgPluginGrantWebScript">Iniettare script nelle pagine web</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Sessioni di esportazione dei dati</string>
     <string name="XgPluginGrantTakeoutInfo">Può esportare i tuoi dati senza i soliti limiti, dopo che lo approvi</string>

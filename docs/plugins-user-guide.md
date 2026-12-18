@@ -159,6 +159,7 @@ Send these in the message field:
 | **Account Unread Badge** | Per-account unread pills in the account switcher |
 | **Doc Viewer** | In-app PDF/DOCX/XLSX/text/code/archive viewer |
 | **Persian Typography** | Fixes outgoing Persian text: half-spaces, Arabic → Persian letters, punctuation spacing |
+| **Web Companion** | Stage-C web-API demo: browser page with a bridge button, a persistent web tab, and a message log |
 | **No Vibration** *(deprecated)* | Separate switches for haptics/vibration/notification vibration |
 | **Text animation** *(deprecated)* | Animated typing in the input |
 

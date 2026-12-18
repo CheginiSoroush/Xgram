@@ -1821,6 +1821,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">يمكنها منع التطبيق من إرسال إشعاراته الخاصة أثناء عمله</string>
     <string name="XgPluginGrantOnUpdate">مراقبة التحديثات</string>
     <string name="XgPluginGrantOpenUrl">فتح الروابط</string>
+    <string name="XgPluginGrantWebOpen">فتح صفحات الويب</string>
+    <string name="XgPluginGrantWebTabs">إنشاء علامات تبويب ويب</string>
+    <string name="XgPluginGrantWebBridge">تبادل الرسائل مع صفحات الويب</string>
+    <string name="XgPluginGrantWebScript">حقن نصوص برمجية في صفحات الويب</string>
     <string name="XgPluginGrantSqlite">قاعدة البيانات</string>
     <string name="XgPluginGrantTakeout">جلسات تصدير البيانات</string>
     <string name="XgPluginGrantTakeoutInfo">يمكنها تصدير بياناتك دون حدود المعدل المعتادة بعد موافقتك</string>

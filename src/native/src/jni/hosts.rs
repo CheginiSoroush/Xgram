@@ -26,6 +26,7 @@ use crate::api::ui::history::HistoryHost;
 use crate::api::ui::icons::IconHost;
 use crate::api::ui::pages::UiHost;
 use crate::api::ui::screens::ScreenHost;
+use crate::api::ui::web::WebHost;
 use crate::api::ui::{OP_BULLETIN, OP_CHOOSER, OP_DIALOG, OP_PROMPT};
 
 use super::bridge::{Arg, JniBridge};
@@ -424,6 +425,32 @@ impl UiHost for JniBridge {
       self.on_ui_open_text_entity_menu,
       &[Arg::Long(menu_id), Arg::Long(tap_id), Arg::Str(items_json)],
     )
+  }
+}
+
+impl WebHost for JniBridge {
+  fn web_open(&self, handle: i64, options_json: &str) -> Option<String> {
+    self.call_refusal("webOpen", self.on_ui_web_open, &[Arg::Long(handle), Arg::Str(options_json)])
+  }
+
+  fn web_close(&self, handle: i64) -> Option<String> {
+    self.call_refusal("webClose", self.on_ui_web_close, &[Arg::Long(handle)])
+  }
+
+  fn web_register_tab(&self, tab_id: i64, options_json: &str) -> Option<String> {
+    self.call_refusal("webRegisterTab", self.on_ui_web_register_tab, &[Arg::Long(tab_id), Arg::Str(options_json)])
+  }
+
+  fn web_unregister_tab(&self, tab_id: i64) -> Option<String> {
+    self.call_refusal("webUnregisterTab", self.on_ui_web_unregister_tab, &[Arg::Long(tab_id)])
+  }
+
+  fn web_open_tab(&self, tab_id: i64) -> Option<String> {
+    self.call_refusal("webOpenTab", self.on_ui_web_open_tab, &[Arg::Long(tab_id)])
+  }
+
+  fn web_post_message(&self, handle: i64, json: &str) -> Option<String> {
+    self.call_refusal("webPostMessage", self.on_ui_web_post_message, &[Arg::Long(handle), Arg::Str(json)])
   }
 }
 

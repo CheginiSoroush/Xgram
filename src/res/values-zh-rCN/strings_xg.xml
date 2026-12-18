@@ -1805,6 +1805,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">可在运行时阻止应用发布自己的通知</string>
     <string name="XgPluginGrantOnUpdate">监视更新</string>
     <string name="XgPluginGrantOpenUrl">打开链接</string>
+    <string name="XgPluginGrantWebOpen">打开网页</string>
+    <string name="XgPluginGrantWebTabs">注册网页标签页</string>
+    <string name="XgPluginGrantWebBridge">与网页视图交换消息</string>
+    <string name="XgPluginGrantWebScript">向网页注入脚本</string>
     <string name="XgPluginGrantSqlite">数据库</string>
     <string name="XgPluginGrantTakeout">数据导出会话</string>
     <string name="XgPluginGrantTakeoutInfo">经你批准后，可不受通常的速率限制导出数据</string>

@@ -1811,6 +1811,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Can stop the app posting its own notifications while it is running</string>
     <string name="XgPluginGrantOnUpdate">Watch updates</string>
     <string name="XgPluginGrantOpenUrl">Open links</string>
+    <string name="XgPluginGrantWebOpen">Open web pages</string>
+    <string name="XgPluginGrantWebTabs">Register web tabs</string>
+    <string name="XgPluginGrantWebBridge">Exchange messages with web views</string>
+    <string name="XgPluginGrantWebScript">Inject scripts into web pages</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Data export sessions</string>
     <string name="XgPluginGrantTakeoutInfo">Can export your data without the usual rate limits, after you approve it</string>

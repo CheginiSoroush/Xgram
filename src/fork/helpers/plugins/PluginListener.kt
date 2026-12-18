@@ -95,6 +95,25 @@ interface UiListener {
 
     /** answers [QuickJs.renderActions], null for a failed render. Called on the plugin queue, from inside the engine */
     fun actionsRendered(renderId: Long, json: String?)
+
+    // ---- xg.web (rust: web.rs) ----
+
+    /** opens a one-off browser page for the plugin; null, or a refusal wire */
+    fun uiWebOpen(handle: Long, optionsJson: String): String?
+
+    /** host-closes the plugin's open browser page; null */
+    fun uiWebClose(handle: Long): String?
+
+    /** registers/persists a tab; null, or a refusal wire */
+    fun uiWebRegisterTab(tabId: Long, optionsJson: String): String?
+
+    fun uiWebUnregisterTab(tabId: Long): String?
+
+    /** opens a registered tab's webview; null, or a refusal wire */
+    fun uiWebOpenTab(tabId: Long): String?
+
+    /** posts a message into a live webview; null, or a refusal wire */
+    fun uiWebPostMessage(handle: Long, json: String): String?
 }
 
 interface PlatformListener {

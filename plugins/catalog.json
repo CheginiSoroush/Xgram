@@ -1433,6 +1433,39 @@
     "size": 7270,
     "sha256": "55e80452446531820cc48cd6081364bceafdd18743c51740af8e7ec7d317fcf4"
    }
+  },
+  {
+   "id": "xgram.web-companion",
+   "slug": "web-companion",
+   "name": "Web Companion",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [
+    "web.open",
+    "web.tabs",
+    "web.bridge",
+    "web.script"
+   ],
+   "requires": [],
+   "tags": [
+    "demo",
+    "web"
+   ],
+   "icon": "xg://link",
+   "description": {
+    "en": "The stage-C web-API ship-proof demo: opens a browser page with an injected bridge button, registers a persistent web tab, and logs every message the page posts",
+    "fa": "نمونهٔ آزمایشی رابط وب مرحلهٔ C: صفحهٔ مرورگری با دکمهٔ پل تزریقی باز می‌کند، یک زبانهٔ وب ماندگار ثبت می‌کند و همهٔ پیام‌هایی که صفحه می‌فرستد را ثبت می‌کند"
+   },
+   "changelog": {
+    "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API"
+   },
+   "file": {
+    "name": "xgram-Web-Companion-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Web-Companion-1.0.0.xg.js",
+    "size": 8147,
+    "sha256": "d71465a9f0d100cad7a20d72e86ddcccd4f4719178b1a59ae84f09c8908b53bf"
+   }
   }
  ]
 }
