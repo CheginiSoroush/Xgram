@@ -1,0 +1,266 @@
+[
+  {
+    "logo": "prism-flagship",
+    "original": "/home/z/my-project/xgram-brand/prism-master.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-flagship.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-squircle",
+    "original": "/home/z/my-project/xgram-brand/prism-squircle-final.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-squircle.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-sunset",
+    "original": "/home/z/my-project/xgram-brand/prism-sunset-final.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-sunset.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-light",
+    "original": "/home/z/my-project/xgram-brand/prism-light-final.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-light.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-mono",
+    "original": "/home/z/my-project/xgram-brand/prism-mono.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-mono.svg",
+    "size": [
+      432,
+      432
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-mark-dark",
+    "original": "/home/z/my-project/xgram-brand/prism-mark-dark.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-mark-dark.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-mark-mono-black",
+    "original": "/home/z/my-project/xgram-brand/prism-mark-mono-black.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-mark-mono-black.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-mark-mono-white",
+    "original": "/home/z/my-project/xgram-brand/prism-mark-mono-white.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-mark-mono-white.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-adaptive-fg",
+    "original": "/home/z/my-project/xgram-brand/prism-fg-only.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-adaptive-fg.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "prism-adaptive-bg",
+    "original": "/home/z/my-project/xgram-brand/prism-bg-only.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/prism-adaptive-bg.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-a-crossed-planes",
+    "original": "scripts/brand/out/candA-crossed-planes.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-a-crossed-planes.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-b-origami-knot",
+    "original": "scripts/brand/out/candB-origami-x.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-b-origami-knot.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-b2-origami-connected",
+    "original": "scripts/brand/out/candB2-origami-connected.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-b2-origami-connected.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-b3-woven-x",
+    "original": "scripts/brand/out/candB3-woven-x.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-b3-woven-x.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-c-ribbon-plane-head",
+    "original": "scripts/brand/out/candC-ribbon-x-plane-head.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-c-ribbon-plane-head.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-c2-woven-plane-head",
+    "original": "scripts/brand/out/candC2-woven-x-plane-head.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-c2-woven-plane-head.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-d-woven-head",
+    "original": "scripts/brand/out/candD-woven-head.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-d-woven-head.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "candidate-e-pure-woven",
+    "original": "scripts/brand/out/candE-pure-woven.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/candidate-e-pure-woven.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "legacy-icon-x",
+    "original": "/home/z/Xgram/src/res/launcher/icon.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/legacy-icon-x.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "legacy-icon-x-mono",
+    "original": "/home/z/Xgram/src/res/launcher/icon-mono.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/legacy-icon-x-mono.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "legacy-icon-circle-x",
+    "original": "/home/z/Xgram/src/res/launcher/icon-old.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/legacy-icon-circle-x.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "legacy-icon-circle-x-mono",
+    "original": "/home/z/Xgram/src/res/launcher/icon-old-mono.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/legacy-icon-circle-x-mono.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "repo-logo",
+    "original": "/home/z/Xgram/assets/logo.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/repo-logo.svg",
+    "size": [
+      512,
+      512
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  },
+  {
+    "logo": "repo-banner",
+    "original": "/home/z/Xgram/assets/banner.svg",
+    "handwritten": "/home/z/my-project/xgram-brand/handwritten/repo-banner.svg",
+    "size": [
+      1280,
+      320
+    ],
+    "diff_pct": 0.0,
+    "max_channel_delta": 0
+  }
+]

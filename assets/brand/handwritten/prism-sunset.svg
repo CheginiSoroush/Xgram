@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram "Prism — Sunset" (full-bleed 640x640). Hand-written vector.
+  Same approved mark; palette moved to amber/orange/magenta over a
+  warm dusk background.
+
+  Palette
+    background  #1A0E14 -> #241018 -> #2B0F1E
+    rose glow   #F472B6      amber glow #FBBF24
+    ribbon A    #FDE68A -> #FB923C -> #C026D3
+    ribbon B    #F0ABFC -> #FB7185 -> #7C3AED
+    plane       #FFFFFF -> #DCE4FF, glow #FFFFFF
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="sunsetTitle sunsetDesc">
+  <title id="sunsetTitle">Xgram Prism — Sunset variant</title>
+  <desc id="sunsetDesc">The Prism mark in an amber-to-magenta sunset palette on a warm dusk gradient.</desc>
+
+  <defs>
+    <!-- background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#1A0E14"/>
+      <stop offset="0.55" stop-color="#241018"/>
+      <stop offset="1"    stop-color="#2B0F1E"/>
+    </linearGradient>
+    <radialGradient id="glowRose" cx="320" cy="294" r="397" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#F472B6" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#F472B6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="460" cy="154" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBBF24" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- mark -->
+    <linearGradient id="ribbonA" x1="128" y1="128" x2="304" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#FDE68A"/>
+      <stop offset="0.45" stop-color="#FB923C"/>
+      <stop offset="1"    stop-color="#C026D3"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="128" y1="304" x2="296" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#F0ABFC"/>
+      <stop offset="0.55" stop-color="#FB7185"/>
+      <stop offset="1"    stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="coreLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#C4B5FD" stop-opacity="0.10"/>
+      <stop offset="1"   stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE4FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="ribbonShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="7" stdDeviation="10" flood-color="#05060F" flood-opacity="0.55"/>
+    </filter>
+    <filter id="planeGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- background layers -->
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#glowRose)"/>
+  <rect width="640" height="640" fill="url(#glowAmber)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H640 V222 L0,444 Z" fill="#FFFFFF" opacity="0.045"/>
+
+  <!-- the mark, approved composition at scale 1.34 -->
+  <g transform="translate(30.56,30.56) scale(1.34)">
+    <g filter="url(#softGlow)" opacity="0.6">
+      <path d="M128,128 Q226,138 304,304 Q142,230 128,128 Z" fill="#FB923C"/>
+      <path d="M128,304 Q224,288 304,128 Q144,208 128,304 Z" fill="#FB7185"/>
+    </g>
+    <path d="M128,128 Q226,138 304,304 Q142,230 128,128 Z" fill="url(#ribbonA)"/>
+    <path d="M128,304 Q224,288 304,128 Q144,208 128,304 Z" fill="url(#ribbonB)" filter="url(#ribbonShadow)"/>
+    <ellipse cx="216" cy="216" rx="88" ry="88" fill="url(#coreLight)"/>
+    <g filter="url(#planeGlow)" opacity="0.85">
+      <path d="M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" fill="#FFFFFF"
+            transform="translate(303,125) rotate(-45) scale(2.2) translate(-23,-12)"/>
+    </g>
+    <path d="M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" fill="url(#plane)"
+          transform="translate(303,125) rotate(-45) scale(2.2) translate(-23,-12)"/>
+    <circle cx="146" cy="122" r="3"   fill="#FFFFFF" opacity="0.75"/>
+    <circle cx="122" cy="150" r="1.8" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="302" cy="296" r="2.4" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+</svg>

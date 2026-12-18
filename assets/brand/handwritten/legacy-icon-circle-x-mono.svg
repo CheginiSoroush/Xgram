@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — legacy launcher glyph "circle + X" monochrome (512x512).
+  Hand-written vector. Identical geometry to legacy-icon-circle-x;
+  shipped as the separate mono layer for themed launchers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" role="img" aria-labelledby="legacyOldMonoTitle legacyOldMonoDesc">
+  <title id="legacyOldMonoTitle">Xgram legacy launcher glyph — circle with X (monochrome layer)</title>
+  <desc id="legacyOldMonoDesc">Monochrome layer of the circle-X glyph for themed launchers.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17Z"/>
+    <path d="M8.8 8.8 15.2 15.2"/>
+    <path d="M15.2 8.8 8.8 15.2"/>
+  </g>
+</svg>

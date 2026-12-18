@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — legacy launcher glyph "X" (512x512, transparent). Hand-written vector.
+  The current default launcher glyph: two rounded strokes crossing as
+  an X, tinted by the system (white on the app's dark adaptive bg).
+  Stroke 2.3 / 24 grid, round caps and joins.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" role="img" aria-labelledby="legacyXTitle legacyXDesc">
+  <title id="legacyXTitle">Xgram legacy launcher glyph — X</title>
+  <desc id="legacyXDesc">Two rounded strokes crossing as an X; the current default launcher glyph.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+    <path d="M5 5 19 19"/>
+    <path d="M19 5 5 19"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — Candidate B2 "Origami X, connected folds" (512x512). Hand-written vector.
+  Two connected ribbons fold through the center; the upper facet of each
+  ribbon catches the light, the lower facet falls into shadow.
+
+  Palette
+    background  #0B0E20 -> #131031 -> #1B0F38
+    ribbon A    #8DF2E1 -> #22D3EE -> #7C3AED  (upper) / #2BC8DE -> #0FB4CC -> #5B21B6 (lower)
+    ribbon B    #E4DBFF -> #B9A0FF -> #8B5CF6  (upper) / #B9A0FF -> #8B5CF6 -> #5B21B6 (lower)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="candB2Title candB2Desc">
+  <title id="candB2Title">Xgram Candidate B2 — connected origami X</title>
+  <desc id="candBDesc">Two connected folded ribbons forming an X with lit upper facets and shadowed lower facets.</desc>
+
+  <defs>
+    <!-- background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#0B0E20"/>
+      <stop offset="0.55" stop-color="#131031"/>
+      <stop offset="1"    stop-color="#1B0F38"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.40" r="0.62">
+      <stop offset="0"    stop-color="#8B5CF6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.24" cy="0.82" r="0.55">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- folds -->
+    <linearGradient id="ribbonAUpper" gradientUnits="userSpaceOnUse" x1="124.5" y1="387.5" x2="387.5" y2="124.5">
+      <stop offset="0" stop-color="#8DF2E1"/><stop offset="0.55" stop-color="#22D3EE"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ribbonALower" gradientUnits="userSpaceOnUse" x1="124.5" y1="387.5" x2="387.5" y2="124.5">
+      <stop offset="0" stop-color="#2BC8DE"/><stop offset="0.55" stop-color="#0FB4CC"/><stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="ribbonBUpper" gradientUnits="userSpaceOnUse" x1="387.5" y1="387.5" x2="124.5" y2="124.5">
+      <stop offset="0" stop-color="#E4DBFF"/><stop offset="0.55" stop-color="#B9A0FF"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="ribbonBLower" gradientUnits="userSpaceOnUse" x1="387.5" y1="387.5" x2="124.5" y2="124.5">
+      <stop offset="0" stop-color="#B9A0FF"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+    <radialGradient id="coreLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"    stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#C4B5FD" stop-opacity="0.10"/>
+      <stop offset="1"    stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="markShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="16" flood-color="#04060F" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- background layers -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glowViolet)"/>
+  <rect width="512" height="512" fill="url(#glowCyan)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H512 V176 L0,330 Z" fill="#FFFFFF" opacity="0.045"/>
+
+  <!-- ribbon A: lower-left -> upper-right -->
+  <g filter="url(#markShadow)">
+    <path d="M124.5,387.5 L387.5,124.5 L379,116 L219.2,219.2 L116,379 Z" fill="url(#ribbonALower)"/>
+    <path d="M133,396 L292.8,292.8 L396,133 L387.5,124.5 L124.5,387.5 Z" fill="url(#ribbonAUpper)"/>
+    <!-- ribbon B: lower-right -> upper-left -->
+    <path d="M387.5,387.5 L124.5,124.5 L116,133 L219.2,292.8 L379,396 Z" fill="url(#ribbonBLower)" opacity="0.96"/>
+    <path d="M396,379 L292.8,219.2 L133,116 L124.5,124.5 L387.5,387.5 Z" fill="url(#ribbonBUpper)" opacity="0.96"/>
+  </g>
+
+  <!-- core light at the crossing -->
+  <ellipse cx="256" cy="256" rx="120" ry="120" fill="url(#coreLight)"/>
+
+  <!-- sparkles -->
+  <circle cx="150" cy="118" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="120" cy="146" r="1.6" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="382" cy="356" r="2.2" fill="#FFFFFF" opacity="0.5"/>
+</svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — legacy launcher glyph "X" monochrome (512x512, transparent).
+  Hand-written vector. Identical geometry to legacy-icon-x; shipped as
+  the separate mono layer for themed / system-tinted launchers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" role="img" aria-labelledby="legacyXMonoTitle legacyXMonoDesc">
+  <title id="legacyXMonoTitle">Xgram legacy launcher glyph — X (monochrome layer)</title>
+  <desc id="legacyXMonoDesc">Monochrome layer of the X launcher glyph for themed launchers.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+    <path d="M5 5 19 19"/>
+    <path d="M19 5 5 19"/>
+  </g>
+</svg>

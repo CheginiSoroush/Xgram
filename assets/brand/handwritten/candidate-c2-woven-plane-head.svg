@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram — Candidate C2 "Woven X, plane head" (512x512). Hand-written vector.
+  The woven X from Candidate B3 with a white paper-plane head taking
+  off from the top-right tip.
+
+  Palette
+    background  #0B0E20 -> #131031 -> #1B0F38
+    ribbon A    #E9E1FF -> #A78BFA  (upper) / #C4B0FF -> #7C3AED (lower)
+    ribbon B    #22C9E8 -> #67E8F9  (upper) / #0891B2 -> #22D3EE (lower)
+    plane head  #FFFFFF -> #F4F1FF  (upper) / #E4DCFF -> #CDBEFF (lower)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="candC2Title candC2Desc">
+  <title id="candC2Title">Xgram Candidate C2 — woven X with plane head</title>
+  <desc id="candC2Desc">Two ribbons weaving as an X with a paper-plane head leaving the top-right tip.</desc>
+
+  <defs>
+    <!-- background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#0B0E20"/>
+      <stop offset="0.55" stop-color="#131031"/>
+      <stop offset="1"    stop-color="#1B0F38"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.40" r="0.62">
+      <stop offset="0"    stop-color="#8B5CF6" stop-opacity="0.40"/>
+      <stop offset="0.55" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.24" cy="0.82" r="0.55">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ribbons -->
+    <linearGradient id="ribbonAUpper" gradientUnits="userSpaceOnUse" x1="140" y1="372" x2="372" y2="140">
+      <stop offset="0" stop-color="#E9E1FF"/><stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="ribbonALower" gradientUnits="userSpaceOnUse" x1="140" y1="372" x2="372" y2="140">
+      <stop offset="0" stop-color="#C4B0FF"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ribbonBUpper" gradientUnits="userSpaceOnUse" x1="377.6" y1="377.6" x2="134.4" y2="134.4">
+      <stop offset="0" stop-color="#22C9E8"/><stop offset="1" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="ribbonBLower" gradientUnits="userSpaceOnUse" x1="377.6" y1="377.6" x2="134.4" y2="134.4">
+      <stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <!-- plane head -->
+    <linearGradient id="headUpper" gradientUnits="userSpaceOnUse" x1="362.1" y1="149.9" x2="429.9" y2="82.1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F1FF"/>
+    </linearGradient>
+    <linearGradient id="headLower" gradientUnits="userSpaceOnUse" x1="362.1" y1="149.9" x2="429.9" y2="82.1">
+      <stop offset="0" stop-color="#E4DCFF"/><stop offset="1" stop-color="#CDBEFF"/>
+    </linearGradient>
+    <radialGradient id="coreLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"    stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#C4B5FD" stop-opacity="0.10"/>
+      <stop offset="1"    stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="markShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="16" flood-color="#04060F" flood-opacity="0.55"/>
+    </filter>
+    <!-- weave window: ribbon A over-passes ribbon B inside this rotated rect -->
+    <clipPath id="weaveWindow">
+      <rect x="27.5" y="-80" width="45" height="160" transform="translate(256,256) rotate(-135)"/>
+    </clipPath>
+  </defs>
+
+  <!-- background layers -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glowViolet)"/>
+  <rect width="512" height="512" fill="url(#glowCyan)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H512 V176 L0,330 Z" fill="#FFFFFF" opacity="0.045"/>
+
+  <!-- the mark -->
+  <g filter="url(#markShadow)">
+    <!-- ribbon A: lower-left -> upper-right -->
+    <path d="M140,372 L372,140 L355,123.1 L220.6,220.6 L123.1,355 Z" fill="url(#ribbonALower)"/>
+    <path d="M157,388.9 L291.4,291.4 L388.9,157 L372,140 L140,372 Z" fill="url(#ribbonAUpper)"/>
+    <!-- ribbon B: lower-right -> upper-left -->
+    <path d="M377.6,377.6 L134.4,134.4 L117.4,151.3 L220.6,291.4 L360.7,394.6 Z" fill="url(#ribbonBLower)"/>
+    <path d="M394.6,360.7 L291.4,220.6 L151.3,117.4 L134.4,134.4 L377.6,377.6 Z" fill="url(#ribbonBUpper)"/>
+    <g clip-path="url(#weaveWindow)">
+      <path d="M377.6,377.6 L134.4,134.4 L117.4,151.3 L220.6,291.4 L360.7,394.6 Z" fill="url(#ribbonBLower)"/>
+      <path d="M394.6,360.7 L291.4,220.6 L151.3,117.4 L134.4,134.4 L377.6,377.6 Z" fill="url(#ribbonBUpper)"/>
+    </g>
+    <!-- paper-plane head leaving the top-right tip -->
+    <path d="M353.6,141.4 L429.9,82.1 L383.3,171.1 L370.6,158.4 L400.1,111.9 Z" fill="url(#headLower)"/>
+    <path d="M340.9,128.7 L429.9,82.1 L353.6,141.4 Z" fill="url(#headUpper)"/>
+  </g>
+
+  <!-- core light at the crossing -->
+  <ellipse cx="256" cy="256" rx="118" ry="118" fill="url(#coreLight)"/>
+
+  <!-- sparkles -->
+  <circle cx="150" cy="118" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="120" cy="146" r="1.6" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="382" cy="356" r="2.2" fill="#FFFFFF" opacity="0.5"/>
+</svg>

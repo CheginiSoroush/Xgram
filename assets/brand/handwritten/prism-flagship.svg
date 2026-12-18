@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xgram "Prism" — flagship icon (full-bleed 640x640). Hand-written vector.
+  Two aurora ribbons cross to form the X; a paper plane takes off from
+  the tip of ribbon B over a deep-space gradient with glass sheen.
+
+  Palette
+    background  #0D0F1E -> #12102A -> #1B0F2E
+    violet glow #8B5CF6      cyan glow #22D3EE
+    ribbon A    #4FE3C1 -> #22D3EE -> #8B5CF6   (top-left  -> bottom-right)
+    ribbon B    #A78BFA -> #C084FC -> #F472B6   (bottom-left -> top-right)
+    plane       #FFFFFF -> #DCE4FF, glow #BFA8FF
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="prismTitle prismDesc">
+  <title id="prismTitle">Xgram Prism — flagship icon</title>
+  <desc id="prismDesc">Two aurora ribbons forming an X with a paper plane taking off, on a deep-space gradient.</desc>
+
+  <defs>
+    <!-- background: deep space -->
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#0D0F1E"/>
+      <stop offset="0.55" stop-color="#12102A"/>
+      <stop offset="1"    stop-color="#1B0F2E"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="320" cy="294" r="397" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#8B5CF6" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="1"    stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="460" cy="154" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- mark: ribbons, core light, plane -->
+    <linearGradient id="ribbonA" x1="128" y1="128" x2="304" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#4FE3C1"/>
+      <stop offset="0.45" stop-color="#22D3EE"/>
+      <stop offset="1"    stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="128" y1="304" x2="296" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#A78BFA"/>
+      <stop offset="0.55" stop-color="#C084FC"/>
+      <stop offset="1"    stop-color="#F472B6"/>
+    </linearGradient>
+    <radialGradient id="coreLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#C4B5FD" stop-opacity="0.10"/>
+      <stop offset="1"   stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE4FF"/>
+    </linearGradient>
+
+    <!-- effects -->
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="ribbonShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-5" dy="7" stdDeviation="10" flood-color="#05060F" flood-opacity="0.55"/>
+    </filter>
+    <filter id="planeGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- background layers -->
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#glowViolet)"/>
+  <rect width="640" height="640" fill="url(#glowCyan)"/>
+
+  <!-- glass sheen across the upper half -->
+  <path d="M0,0 H640 V222 L0,444 Z" fill="#FFFFFF" opacity="0.045"/>
+
+  <!-- the mark, approved composition at scale 1.34 (launcher safe zone) -->
+  <g transform="translate(30.56,30.56) scale(1.34)">
+    <!-- soft glow under the ribbons -->
+    <g filter="url(#softGlow)" opacity="0.6">
+      <path d="M128,128 Q226,138 304,304 Q142,230 128,128 Z" fill="#22D3EE"/>
+      <path d="M128,304 Q224,288 304,128 Q144,208 128,304 Z" fill="#C084FC"/>
+    </g>
+
+    <!-- ribbon A: top-left -> bottom-right -->
+    <path d="M128,128 Q226,138 304,304 Q142,230 128,128 Z" fill="url(#ribbonA)"/>
+
+    <!-- ribbon B: bottom-left -> top-right, trails into the plane -->
+    <path d="M128,304 Q224,288 304,128 Q144,208 128,304 Z" fill="url(#ribbonB)" filter="url(#ribbonShadow)"/>
+
+    <!-- core light where the ribbons cross -->
+    <ellipse cx="216" cy="216" rx="88" ry="88" fill="url(#coreLight)"/>
+
+    <!-- paper plane taking off from ribbon B -->
+    <g filter="url(#planeGlow)" opacity="0.85">
+      <path d="M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" fill="#BFA8FF"
+            transform="translate(303,125) rotate(-45) scale(2.2) translate(-23,-12)"/>
+    </g>
+    <path d="M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" fill="url(#plane)"
+          transform="translate(303,125) rotate(-45) scale(2.2) translate(-23,-12)"/>
+
+    <!-- sparkles -->
+    <circle cx="146" cy="122" r="3"   fill="#FFFFFF" opacity="0.75"/>
+    <circle cx="122" cy="150" r="1.8" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="302" cy="296" r="2.4" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+</svg>
