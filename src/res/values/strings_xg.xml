@@ -184,6 +184,7 @@
     <string name="XgAppIconDescOld">Where it all began</string>
     <string name="XgAppIconDescOrbit">A dish circled by a satellite</string>
     <string name="XgAppIconDescOsu">Low-poly hit-circle pink</string>
+    <string name="XgAppIconDescPrism">A paper plane crossing an aurora</string>
     <string name="XgAppIconDescRadar">Sweeping the airwaves</string>
     <string name="XgAppIconDescSunset">Dusk sky with a warm rim light</string>
     <string name="XgAppIconDescViolet">A nod to the project\'s roots</string>
@@ -203,6 +204,7 @@
     <string name="XgAppIconOldXgram">Old Xgram</string>
     <string name="XgAppIconOrbit">Orbit</string>
     <string name="XgAppIconOsu">osu!</string>
+    <string name="XgAppIconPrism">Prism</string>
     <string name="XgAppIconRadar">Radar</string>
     <string name="XgAppIconsConcepts">Concepts</string>
     <string name="XgAppIconsKeep">Keep current icon</string>
@@ -1944,6 +1946,7 @@
     <string name="XgPluginsFailedAtRuntime">Runtime error</string>
     <string name="XgPluginsFailedAtUnload">Unload error</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+    <string name="XgPluginsGuide">Plugin guide</string>
     <string name="XgPluginsInfo">Plugins are user-made scripts that extend the app. Only install plugins from sources you trust.</string>
     <string name="XgPluginsInstalled">Installed</string>
     <string name="XgPluginsLoadFromDisk">Load from file</string>
@@ -1962,7 +1965,6 @@
     <string name="XgPluginsRemoveConfirm">Remove this plugin along with all of its data? This cannot be undone.</string>
     <string name="XgPluginsRemoveTitle">Remove %s</string>
     <string name="XgPluginsReviewAllow">Allow</string>
-    <string name="XgPluginsGuide">Plugin guide</string>
     <string name="XgPluginsReviewPermissions">Review plugin permissions</string>
     <string name="XgPluginsReviewTitle">Allow these permissions?</string>
     <string name="XgPluginsSafeMode">Safe mode</string>

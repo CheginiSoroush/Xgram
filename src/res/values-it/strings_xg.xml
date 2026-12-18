@@ -184,6 +184,7 @@
     <string name="XgAppIconDescOld">Dove tutto è iniziato</string>
     <string name="XgAppIconDescOrbit">Un piatto circondato da un satellite</string>
     <string name="XgAppIconDescOsu">Rosa low-poly del cerchio da colpire</string>
+        <string name="XgAppIconDescPrism">Un aeroplano di carta che attraversa un’aurora</string>
     <string name="XgAppIconDescRadar">Scansione dell\'etere</string>
     <string name="XgAppIconDescSunset">Cielo al crepuscolo con una luce calda sui bordi</string>
     <string name="XgAppIconDescViolet">Un omaggio alle origini del progetto</string>
@@ -203,6 +204,7 @@
     <string name="XgAppIconOldXgram">Xgram vecchio</string>
     <string name="XgAppIconOrbit">Orbita</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">Prisma</string>
     <string name="XgAppIconRadar">Radar</string>
     <string name="XgAppIconsConcepts">Concept</string>
     <string name="XgAppIconsKeep">Mantieni l\'icona attuale</string>
@@ -1958,6 +1960,7 @@ Attivali nelle impostazioni per installare questo plugin</string>
     <string name="XgPluginsFailedAtRuntime">Errore di runtime</string>
     <string name="XgPluginsFailedAtUnload">Errore di rimozione</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">Guida ai plugin</string>
     <string name="XgPluginsInfo">I plugin sono script creati dagli utenti che estendono l\'app. Installa solo plugin da fonti di cui ti fidi.</string>
     <string name="XgPluginsInstalled">Installato</string>
     <string name="XgPluginsLoadFromDisk">Carica da file</string>

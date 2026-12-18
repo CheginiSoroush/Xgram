@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">حيث بدأ كل شيء</string>
     <string name="XgAppIconDescOrbit">طبق يدور حوله قمر صناعي</string>
     <string name="XgAppIconDescOsu">وردي دائرة الضربة بأسلوب لو-بولي</string>
+        <string name="XgAppIconDescPrism">طائرة ورقية تعبر الشفق القطبي</string>
     <string name="XgAppIconDescRadar">يمسح موجات الأثير</string>
     <string name="XgAppIconDescSunset">سماء الغسق بإضاءة حافة دافئة</string>
     <string name="XgAppIconDescViolet">تحية لجذور المشروع</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">Xgram القديمة</string>
     <string name="XgAppIconOrbit">مدار</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">منشور</string>
     <string name="XgAppIconRadar">الرادار</string>
     <string name="XgAppIconsConcepts">تصاميم مفاهيمية</string>
     <string name="XgAppIconsKeep">الإبقاء على الأيقونة الحالية</string>
@@ -1962,6 +1964,7 @@
     <string name="XgPluginsFailedAtRuntime">خطأ أثناء التشغيل</string>
     <string name="XgPluginsFailedAtUnload">خطأ في الإلغاء</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">دليل الإضافات</string>
     <string name="XgPluginsInfo">الإضافات سكربتات من صنع المستخدمين توسّع التطبيق. ثبّت الإضافات من مصادر تثق بها فقط.</string>
     <string name="XgPluginsInstalled">المثبتة</string>
     <string name="XgPluginsLoadFromDisk">تحميل من ملف</string>

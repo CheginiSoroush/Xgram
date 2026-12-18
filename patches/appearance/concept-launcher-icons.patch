@@ -22,7 +22,7 @@ index 0000000..0000000 100644
              android:icon="@mipmap/ic_launcher_old"
              android:roundIcon="@mipmap/ic_launcher_old"
              android:exported="true">
-@@ -186,6 +186,337 @@
+@@ -186,6 +186,352 @@
              <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
          </activity-alias>
  
@@ -357,6 +357,21 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +        </activity-alias>
 +
++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.PrismIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_concept_prism"
++            android:roundIcon="@mipmap/ic_launcher_concept_prism"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++        </activity-alias>
++
          <activity-alias
              android:enabled="false"
              android:name="org.telegram.messenger.VintageIcon"
@@ -377,7 +392,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
-@@ -31,11 +31,34 @@ public class LauncherIconController {
+@@ -31,11 +31,35 @@ public class LauncherIconController {
              pm.setComponentEnabledSetting(i.getComponentName(ctx), i == icon ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED :
                      PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
          }
@@ -409,6 +424,7 @@ index 0000000..0000000 100644
 +        OSU("OsuIcon", R.drawable.icon_bg_concept_osu, R.drawable.icon_foreground_blank, R.string.XgAppIconOsu, false, true),
 +        AMONG_US("AmongUsIcon", R.drawable.icon_bg_concept_amongus, R.drawable.icon_foreground_blank, R.string.XgAppIconAmongUs, false, true),
 +        CRIMSON("CrimsonIcon", R.drawable.icon_bg_concept_crimson, R.drawable.icon_foreground_blank, R.string.XgAppIconCrimson, false, true),
++        PRISM("PrismIcon", R.drawable.icon_bg_concept_prism, R.drawable.icon_foreground_blank, R.string.XgAppIconPrism, false, true),
          STOCK("StockIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, R.string.XgAppIconStock),
          VINTAGE("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, R.string.AppIconVintage),
          AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),

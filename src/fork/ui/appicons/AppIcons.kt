@@ -49,6 +49,7 @@ object AppIcons {
         LauncherIcon.OSU to R.string.XgAppIconDescOsu,
         LauncherIcon.AMONG_US to R.string.XgAppIconDescAmongUs,
         LauncherIcon.CRIMSON to R.string.XgAppIconDescCrimson,
+        LauncherIcon.PRISM to R.string.XgAppIconDescPrism,
     )
 
     private val authors = mapOf(

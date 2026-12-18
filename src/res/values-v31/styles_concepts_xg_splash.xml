@@ -64,4 +64,7 @@
     <style name="XgSplashConceptCrimson" parent="Theme.TMessages.Start">
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_crimson</item>
     </style>
+    <style name="XgSplashConceptPrism" parent="Theme.TMessages.Start">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/xg_splash_concept_prism</item>
+    </style>
 </resources>

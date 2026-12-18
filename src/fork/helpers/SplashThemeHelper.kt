@@ -56,6 +56,7 @@ object SplashThemeHelper {
             LauncherIcon.OSU -> R.style.XgSplashConceptOsu
             LauncherIcon.AMONG_US -> R.style.XgSplashConceptAmongUs
             LauncherIcon.CRIMSON -> R.style.XgSplashConceptCrimson
+            LauncherIcon.PRISM -> R.style.XgSplashConceptPrism
     }
 
     private fun monetTheme(mode: MonetHelper.ThemeMode, old: Boolean): Int = when (mode) {

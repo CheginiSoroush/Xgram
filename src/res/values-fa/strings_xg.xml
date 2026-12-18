@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">جایی که همه چیز شروع شد</string>
     <string name="XgAppIconDescOrbit">بشقابی که ماهواره‌ای دورش می‌چرخد</string>
     <string name="XgAppIconDescOsu">صورتی دایره ضربه به سبک لو-پلی</string>
+    <string name="XgAppIconDescPrism">هواپیمای کاغذی در گذر از شفق</string>
     <string name="XgAppIconDescRadar">جاروب کردن امواج رادیویی</string>
     <string name="XgAppIconDescSunset">آسمان غروب با نور حاشیه گرم</string>
     <string name="XgAppIconDescViolet">ادای احترامی به ریشه‌های پروژه</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">Xgram قدیمی</string>
     <string name="XgAppIconOrbit">مدار</string>
     <string name="XgAppIconOsu">osu!</string>
+    <string name="XgAppIconPrism">منشور</string>
     <string name="XgAppIconRadar">رادار</string>
     <string name="XgAppIconsConcepts">طرح‌های مفهومی</string>
     <string name="XgAppIconsKeep">حفظ آیکون فعلی</string>
@@ -1940,6 +1942,7 @@
     <string name="XgPluginsFailedAtRuntime">خطای اجرا</string>
     <string name="XgPluginsFailedAtUnload">خطای تخلیه</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+    <string name="XgPluginsGuide">راهنمای افزونه‌ها</string>
     <string name="XgPluginsInfo">افزونه‌ها اسکریپت‌های ساخته کاربران هستند که برنامه را گسترش می‌دهند. فقط از منابع مورد اعتماد افزونه نصب کنید.</string>
     <string name="XgPluginsInstalled">نصب‌شده</string>
     <string name="XgPluginsLoadFromDisk">بارگیری از فایل</string>
@@ -1958,7 +1961,6 @@
     <string name="XgPluginsRemoveConfirm">این افزونه همراه با همهٔ داده‌هایش حذف شود؟ این کار قابل بازگشت نیست.</string>
     <string name="XgPluginsRemoveTitle">حذف %s</string>
     <string name="XgPluginsReviewAllow">اجازه دادن</string>
-    <string name="XgPluginsGuide">راهنمای افزونه‌ها</string>
     <string name="XgPluginsReviewPermissions">بررسی مجوزهای افزونه</string>
     <string name="XgPluginsReviewTitle">این مجوزها داده شوند؟</string>
     <string name="XgPluginsSafeMode">حالت ایمن</string>

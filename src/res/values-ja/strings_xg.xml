@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">すべての始まり</string>
     <string name="XgAppIconDescOrbit">衛星が周回するディッシュ</string>
     <string name="XgAppIconDescOsu">ローポリのヒットサークルピンク</string>
+        <string name="XgAppIconDescPrism">オーロラを横切る紙飛行機</string>
     <string name="XgAppIconDescRadar">電波を掃引するレーダー</string>
     <string name="XgAppIconDescSunset">暖かなリムライトに照らされた夕暮れの空</string>
     <string name="XgAppIconDescViolet">プロジェクトのルーツへのオマージュ</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">旧 Xgram</string>
     <string name="XgAppIconOrbit">軌道</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">プリズム</string>
     <string name="XgAppIconRadar">レーダー</string>
     <string name="XgAppIconsConcepts">コンセプト</string>
     <string name="XgAppIconsKeep">現在のアイコンを維持</string>
@@ -1938,6 +1940,7 @@
     <string name="XgPluginsFailedAtRuntime">実行時エラー</string>
     <string name="XgPluginsFailedAtUnload">アンロードエラー</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">プラグインガイド</string>
     <string name="XgPluginsInfo">プラグインはアプリを拡張するユーザー作成のスクリプトです。信頼できる提供元のプラグインだけをインストールしてください。</string>
     <string name="XgPluginsInstalled">インストール済み</string>
     <string name="XgPluginsLoadFromDisk">ファイルから読み込む</string>

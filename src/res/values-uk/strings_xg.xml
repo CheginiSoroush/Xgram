@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">З чого все починалося</string>
     <string name="XgAppIconDescOrbit">Тарілка з супутником на орбіті</string>
     <string name="XgAppIconDescOsu">Рожевий low-poly hit-circle</string>
+        <string name="XgAppIconDescPrism">Паперовий літак, що перетинає полярне сяйво</string>
     <string name="XgAppIconDescRadar">Сканує ефір</string>
     <string name="XgAppIconDescSunset">Присмеркове небо й тепле світло</string>
     <string name="XgAppIconDescViolet">Відсилання до витоків проєкту</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">Старий Xgram</string>
     <string name="XgAppIconOrbit">Орбіта</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">Призма</string>
     <string name="XgAppIconRadar">Радар</string>
     <string name="XgAppIconsConcepts">Концепти</string>
     <string name="XgAppIconsKeep">Залишити поточну іконку</string>
@@ -1948,6 +1950,7 @@
     <string name="XgPluginsFailedAtRuntime">Помилка виконання</string>
     <string name="XgPluginsFailedAtUnload">Помилка вивантаження</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">Посібник із плагінами</string>
     <string name="XgPluginsInfo">Плагіни — це скрипти користувачів, що розширюють застосунок. Встановлюйте плагіни лише з джерел, яким довіряєте.</string>
     <string name="XgPluginsInstalled">Встановлені</string>
     <string name="XgPluginsLoadFromDisk">Завантажити з файлу</string>

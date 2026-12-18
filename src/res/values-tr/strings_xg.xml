@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">Her şeyin başladığı yer</string>
     <string name="XgAppIconDescOrbit">Bir uydunun çevresinde döndüğü çanak</string>
     <string name="XgAppIconDescOsu">Low-poly vuruş dairesi pembesi</string>
+        <string name="XgAppIconDescPrism">Aurora’yı geçen bir kâğıt uçak</string>
     <string name="XgAppIconDescRadar">Hava dalgalarını tarıyor</string>
     <string name="XgAppIconDescSunset">Sıcak kenar ışığıyla alacakaranlık gökyüzü</string>
     <string name="XgAppIconDescViolet">Projenin köklerine bir selam</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">Eski Xgram</string>
     <string name="XgAppIconOrbit">Yörünge</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">Prizma</string>
     <string name="XgAppIconRadar">Radar</string>
     <string name="XgAppIconsConcepts">Konseptler</string>
     <string name="XgAppIconsKeep">Geçerli simgeyi koru</string>
@@ -1941,6 +1943,7 @@
     <string name="XgPluginsFailedAtRuntime">Çalışma zamanı hatası</string>
     <string name="XgPluginsFailedAtUnload">Kaldırma hatası</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">Eklenti rehberi</string>
     <string name="XgPluginsInfo">Eklentiler, uygulamayı genişleten kullanıcı yapımı betiklerdir. Yalnızca güvendiğiniz kaynaklardan eklenti kurun.</string>
     <string name="XgPluginsInstalled">Yüklü</string>
     <string name="XgPluginsLoadFromDisk">Dosyadan yükle</string>

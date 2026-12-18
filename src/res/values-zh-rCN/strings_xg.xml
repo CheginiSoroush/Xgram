@@ -183,6 +183,7 @@
     <string name="XgAppIconDescOld">一切开始的地方</string>
     <string name="XgAppIconDescOrbit">被卫星环绕的碟形天线</string>
     <string name="XgAppIconDescOsu">低多边形打击圈粉色</string>
+        <string name="XgAppIconDescPrism">纸飞机穿越极光</string>
     <string name="XgAppIconDescRadar">扫描无线电波</string>
     <string name="XgAppIconDescSunset">带暖色轮廓光的暮色天空</string>
     <string name="XgAppIconDescViolet">向项目起源致敬</string>
@@ -202,6 +203,7 @@
     <string name="XgAppIconOldXgram">旧版 Xgram</string>
     <string name="XgAppIconOrbit">轨道</string>
     <string name="XgAppIconOsu">osu!</string>
+        <string name="XgAppIconPrism">棱镜</string>
     <string name="XgAppIconRadar">雷达</string>
     <string name="XgAppIconsConcepts">概念图标</string>
     <string name="XgAppIconsKeep">保留当前图标</string>
@@ -1938,6 +1940,7 @@
     <string name="XgPluginsFailedAtRuntime">运行时错误</string>
     <string name="XgPluginsFailedAtUnload">卸载错误</string>
     <string name="XgPluginsFailedFormat">%1$s: %2$s</string>
+        <string name="XgPluginsGuide">插件指南</string>
     <string name="XgPluginsInfo">插件是用户编写、用来扩展应用的脚本。请仅安装来自可信来源的插件。</string>
     <string name="XgPluginsInstalled">已安装</string>
     <string name="XgPluginsLoadFromDisk">从文件加载</string>
