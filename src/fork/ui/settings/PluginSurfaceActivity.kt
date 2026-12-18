@@ -539,13 +539,17 @@ class PluginSurfaceActivity(
 
                 override fun isLongPressDragEnabled(): Boolean = dragEnabled
 
+                // swipes are disabled (movement flags carry no swipe flags); the callback only drags
+                override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
+
                 override fun onMove(
                     recyclerView: RecyclerView,
                     viewHolder: RecyclerView.ViewHolder,
                     target: RecyclerView.ViewHolder,
                 ): Boolean {
-                    val from = viewHolder.bindingAdapterPosition
-                    val to = target.bindingAdapterPosition
+                    // adapterPosition (not bindingAdapterPosition): the bundled recyclerview predates 1.2
+                    val from = viewHolder.adapterPosition
+                    val to = target.adapterPosition
                     if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION || from == to) return false
                     if (dragFrom < 0) dragFrom = from
                     dragTo = to
