@@ -130,9 +130,13 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
 - [ ] **Stage D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
       selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
-- [ ] بدنهٔ ریلیز ۱۹ فقط متن کامیت brand را دارد نه Stage C را (پست کانال هم همین بود) — بدنه با API
-      اصلاح شد و مکانیزم «Release metadata» در apk.yml برای ریلیزهای بعدی چک شود
-- [ ] پوشهٔ `changelogs/` از `20261210.md` عقب بود — فایل‌های 20261217/20261218 در همین چک‌پوینت نوشته شدند
+- [x] بدنهٔ ریلیز ۱۹ فقط متن کامیت brand را داشت نه Stage C را — **دو ریشه و هر دو رفع شد**:
+      (۱) `'release'` داخل `SERVICE_AREAS` در `assets/release/lib.ts` بود و کامیت‌های فیچرِ `[release]`
+      را از فهرست نوت‌ها می‌انداخت (بدنهٔ release.14 هم به همین دلیل خالی بود) → حذف شد و prefix در
+      نمایش استریپ می‌شود؛ تست محلی: هر ۳ کامیت بازهٔ release.19 حالا خط می‌گیرند.
+      (۲) ترک `release` نوت را از `changelogs/<buildDate>.md` می‌خواند که از ۲۰۲۶-۱۲-۱۰ وجود نداشت
+      → فایل‌های 20261217/20261218 نوشته شدند (buildDate = تاریخ سادهٔ YYYYMMDD طبق version.ts).
+      بدنهٔ ریلیز ۱۹ هم با PATCH مستقیم API اصلاح شد (HTTP 200)
 - [ ] این چک‌پوینت در فرصت بعدی به `mission-board.md` منتقل/ادغام شود
 
 ---

@@ -78,8 +78,12 @@ export function nextTrack(prev: TrackState | null, base: string, track: Track): 
   return { ...start, [track]: start[track] + 1 }
 }
 
-/** Service areas say nothing to a reader of the beta list. */
-const SERVICE_AREAS = new Set(['docs', 'ci', 'build', 'merge', 'rebase', 'release'])
+/** Service areas say nothing to a reader of the beta list.
+ *  NOTE: `release` is deliberately NOT a service area — `[release]` commits are the feature
+ *  deliveries that trigger the pipeline (see release-on-push.yml), so their prefix is stripped
+ *  and the body is shown. Dropping them made e.g. the release.19 notes show only the brand
+ *  commit while the stage-C work stayed invisible. */
+const SERVICE_AREAS = new Set(['docs', 'ci', 'build', 'merge', 'rebase'])
 
 export interface Commit { sha: string, email?: string, message: string }
 
