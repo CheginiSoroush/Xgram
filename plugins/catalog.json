@@ -1377,6 +1377,62 @@
     "size": 32867,
     "sha256": "f120f4c47fd1d0c76b7235aa53b0e7994ea73f50a3e8518ebe0b1364569622ed"
    }
+  },
+  {
+   "id": "xgram.video-feed",
+   "slug": "video-feed",
+   "name": "Video Feed",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [],
+   "requires": [],
+   "tags": [
+    "demo",
+    "ui"
+   ],
+   "icon": "xg://play",
+   "description": {
+    "en": "A swipe feed of demo posts on the stage-B UI API: a snap pager of post cards with likes, plus a load-more activity log — no grants, pure showcase",
+    "fa": "فیدی از پست‌های نمونه روی رابط مرحلهٔ B: پیچ‌خور نرم از کارت‌های پست با پسند، به‌همراه گزارش فعالیت با بارگذاری پیوسته — بدون هیچ دسترسی"
+   },
+   "changelog": {
+    "en": "- first release: a snap pager of demo post cards (title page, hearts that stick, the feed grows when you settle on the last page)\n- the activity log screen exercises the root column's onLoadMore signal (80% trigger, once-a-second guard)\n- ship-proof port for the plugin UI API stage B (pager + onLoadMore); needs a recent app build with the stage-B renderer"
+   },
+   "file": {
+    "name": "xgram-Video-Feed-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Video-Feed-1.0.0.xg.js",
+    "size": 10651,
+    "sha256": "27d4132afde6f607b62d8b35fda2c39a1aad74a650f63efcbcfe922cc121b4b1"
+   }
+  },
+  {
+   "id": "xgram.kanban",
+   "slug": "kanban",
+   "name": "Kanban",
+   "author": "Xgram",
+   "version": "1.0.0",
+   "api": 1,
+   "grants": [],
+   "requires": [],
+   "tags": [
+    "demo",
+    "productivity"
+   ],
+   "icon": "xg://group",
+   "description": {
+    "en": "A 3-column kanban board on the stage-B UI API: cards live on a grid, long-press drag reorders them (within and across columns) and the board persists",
+    "fa": "برد کانبان سه‌ستونه روی رابط مرحلهٔ B: کارت‌ها روی شبکه‌اند، لمس طولانی و کشیدن آن‌ها را جابه‌جا می‌کند (درون و بین ستون‌ها) و برد می‌ماند"
+   },
+   "changelog": {
+    "en": "- first release: three columns × three cards on the stage-B grid node with column headers kept above\n- long-press drag with a visual lift; the terminal onReorder drop splices the in-plugin model and the board persists in plugin storage\n- ship-proof port for the plugin UI API stage B (grid + drag reorder); needs a recent app build with the stage-B renderer"
+   },
+   "file": {
+    "name": "xgram-Kanban-1.0.0.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Kanban-1.0.0.xg.js",
+    "size": 7270,
+    "sha256": "55e80452446531820cc48cd6081364bceafdd18743c51740af8e7ec7d317fcf4"
+   }
   }
  ]
 }

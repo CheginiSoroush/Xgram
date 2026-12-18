@@ -2,8 +2,10 @@ package com.xgram.ui.settings
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.os.SystemClock
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -14,6 +16,11 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.PagerSnapHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.xgram.helpers.plugins.EngineDispatch
 import com.xgram.helpers.plugins.PluginSession
 import com.xgram.helpers.plugins.io.PluginFs
@@ -33,6 +40,12 @@ import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.Switch
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView
 import java.io.File
+import java.util.Locale
+
+/** a load-more fires at most once per second, no matter how the fling settles (doc §3.5) */
+private const val LOAD_MORE_INTERVAL_MS = 1_000L
+/** a load-more fires once the viewport reaches ~80% of the content */
+private const val LOAD_MORE_TRIGGER = 0.8f
 
 /**
  * Host for a plugin-defined surface (`xg.ui.surface`; rust: `surface.rs`). The surface is a nested
@@ -79,6 +92,9 @@ class PluginSurfaceActivity(
     private var overlayContainer: FrameLayout? = null
     private var bottomButton: ButtonWithCounterView? = null
     private var stickyContainer: FrameLayout? = null
+    /** carries a full-screen pager root while the scroller stays hidden */
+    private var pagerHost: FrameLayout? = null
+    private var lastLoadMoreAt = 0L
 
     override fun onFragmentCreate(): Boolean {
         PluginUi.onSurfaceOpened(this)
@@ -118,6 +134,12 @@ class PluginSurfaceActivity(
         }
         scroll.addView(contentContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP))
         root.addView(scroll, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
+
+        // a full-screen pager root replaces the scroller; overlays keep drawing above this host
+        val pagerHost = FrameLayout(context)
+        pagerHost.visibility = View.GONE
+        root.addView(pagerHost, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
+        this.pagerHost = pagerHost
 
         overlayContainer = FrameLayout(context)
         root.addView(overlayContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
@@ -202,13 +224,64 @@ class PluginSurfaceActivity(
         container.removeAllViews()
         overlayContainer?.removeAllViews()
         val scroll = container.parent as? ScrollView
-        val scrollEnabled = model.root.json.optBoolean("scroll", true)
-        scroll?.isFillViewport = scrollEnabled
-        container.addView(buildNode(model.root, container))
+        val host = pagerHost
+        if (model.root.type == "pager" && host != null && scroll != null) {
+            // a full-screen pager replaces the scroller entirely
+            scroll.visibility = View.GONE
+            host.visibility = View.VISIBLE
+            host.removeAllViews()
+            host.addView(
+                buildNode(model.root, host),
+                LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP),
+            )
+        } else {
+            host?.visibility = View.GONE
+            host?.removeAllViews()
+            scroll?.visibility = View.VISIBLE
+            val scrollEnabled = model.root.json.optBoolean("scroll", true)
+            scroll?.isFillViewport = scrollEnabled
+            container.addView(buildNode(model.root, container))
+        }
         for (overlay in model.overlays) {
             overlayContainer?.addView(buildNode(overlay, overlayContainer ?: container))
         }
         updateListPadding()
+        attachRootLoadMore(model)
+    }
+
+    /** the root column's onLoadMore rides the activity scroller: ~80% of the content, once a second */
+    private fun attachRootLoadMore(model: Model) {
+        val scroll = contentContainer?.parent as? ScrollView ?: return
+        val slot = model.root.slot("onLoadMore")
+        if (slot == 0) {
+            scroll.setOnScrollChangeListener(null)
+            return
+        }
+        val container = contentContainer ?: return
+        scroll.setOnScrollChangeListener { v, _, _, _, _ ->
+            val contentHeight = container.height
+            if (contentHeight <= v.height) return@setOnScrollChangeListener
+            if ((v.scrollY + v.height).toFloat() / contentHeight < LOAD_MORE_TRIGGER) return@setOnScrollChangeListener
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastLoadMoreAt < LOAD_MORE_INTERVAL_MS) return@setOnScrollChangeListener
+            lastLoadMoreAt = now
+            dispatch(slot, "")
+        }
+    }
+
+    /** a bounded scrollable column reports its own load-more; the root one rides the activity scroller */
+    private fun bindLoadMore(scroller: ScrollView, node: Node, content: View) {
+        val slot = node.slot("onLoadMore")
+        if (slot == 0) return
+        scroller.setOnScrollChangeListener { v, _, _, _, _ ->
+            val contentHeight = content.height
+            if (contentHeight <= v.height) return@setOnScrollChangeListener
+            if ((v.scrollY + v.height).toFloat() / contentHeight < LOAD_MORE_TRIGGER) return@setOnScrollChangeListener
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastLoadMoreAt < LOAD_MORE_INTERVAL_MS) return@setOnScrollChangeListener
+            lastLoadMoreAt = now
+            dispatch(slot, "")
+        }
     }
 
     private fun updateListPadding() {
@@ -224,6 +297,8 @@ class PluginSurfaceActivity(
             "column" -> buildColumn(node, context)
             "row" -> buildRow(node, context)
             "stack" -> buildStack(node, context)
+            "pager" -> buildPager(node, context)
+            "grid" -> buildGrid(node, context)
             "text" -> buildText(node, context)
             "image" -> buildImage(node, context)
             "check" -> buildCheck(node, context)
@@ -262,6 +337,10 @@ class PluginSurfaceActivity(
             if (grow > 0) {
                 params.weight = grow.toFloat()
                 params.height = 0
+            } else if (child.type == "pager") {
+                // a pager fills the column's remaining space
+                params.weight = 1f
+                params.height = 0
             }
             column.addView(childView, params)
         }
@@ -270,9 +349,17 @@ class PluginSurfaceActivity(
             // a scrollable column nests inside a scroller so it stays composable
             val scroller = ScrollView(context).apply { isVerticalScrollBarEnabled = false }
             scroller.addView(column, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP))
+            bindLoadMore(scroller, node, column)
             val params = linearParams(node, LayoutHelper.MATCH_PARENT, 0)
             val grow = node.json.optDouble("grow", 0.0)
-            if (grow > 0) params.weight = grow.toFloat()
+            if (grow > 0) {
+                // weight spreads the scroller over the remaining space and keeps its scrolling bounded
+                params.weight = grow.toFloat()
+            } else {
+                // unweighted: wrap the content so the scroller expands and the page scroll carries it
+                // (a bare height 0 with no weight would collapse to an invisible surface)
+                params.height = LayoutHelper.WRAP_CONTENT
+            }
             scroller.layoutParams = params
             return scroller
         }
@@ -319,6 +406,179 @@ class PluginSurfaceActivity(
         }
         stack.layoutParams = linearParams(node, LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT)
         return stack
+    }
+
+    /**
+     * Horizontal snap pager: one RecyclerView page per child, each page built with the regular
+     * [buildNode]. `onPageChange` dispatches the settled page index (fires when the scroll goes
+     * idle, never during the drag). A pager fills its parent: weight 1 inside a column, match
+     * parent as a full-screen root.
+     */
+    private fun buildPager(node: Node, context: Context): View {
+        val pages = node.children
+        val initial = node.json.optInt("initialPage", 0).coerceIn(0, (pages.size - 1).coerceAtLeast(0))
+        val changeSlot = node.slot("onPageChange")
+        class PageHolder(val frame: FrameLayout) : RecyclerView.ViewHolder(frame)
+        val adapter = object : RecyclerView.Adapter<PageHolder>() {
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PageHolder {
+                val frame = FrameLayout(parent.context)
+                frame.layoutParams = RecyclerView.LayoutParams(
+                    RecyclerView.LayoutParams.MATCH_PARENT,
+                    RecyclerView.LayoutParams.MATCH_PARENT,
+                )
+                return PageHolder(frame)
+            }
+
+            override fun getItemCount(): Int = pages.size
+
+            override fun onBindViewHolder(holder: PageHolder, position: Int) {
+                holder.frame.removeAllViews()
+                val page = pages.getOrNull(position) ?: return
+                val view = buildNode(page, holder.frame)
+                holder.frame.addView(
+                    view,
+                    FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT),
+                )
+                holder.frame.contentDescription = String.format(Locale.US, "page %d of %d", position + 1, pages.size)
+            }
+        }
+        val recycler = RecyclerView(context)
+        recycler.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        recycler.adapter = adapter
+        recycler.overScrollMode = View.OVER_SCROLL_NEVER
+        val snap = PagerSnapHelper()
+        snap.attachToRecyclerView(recycler)
+        var settled = initial
+        if (changeSlot != 0) {
+            recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (newState != RecyclerView.SCROLL_STATE_IDLE) return
+                    val snapped = snap.findSnapView(recycler.layoutManager) ?: return
+                    val position = recycler.getChildAdapterPosition(snapped)
+                    if (position < 0 || position == settled) return
+                    settled = position
+                    dispatch(changeSlot, position.toString())
+                }
+            })
+        }
+        if (initial > 0) recycler.scrollToPosition(initial)
+        recycler.layoutParams = LinearLayout.LayoutParams(LayoutHelper.MATCH_PARENT, 0).apply {
+            weight = node.json.optDouble("grow", 0.0).takeIf { it > 0 }?.toFloat() ?: 1f
+        }
+        return recycler
+    }
+
+    /**
+     * Flat grid of [node] children; `dragEnabled` (or per-child `draggable`) turns on a
+     * long-press ItemTouchHelper drag with a visual lift, and `onReorder` dispatches
+     * `{from,to}` once after the drop - the plugin mutates its model and invalidates.
+     */
+    private fun buildGrid(node: Node, context: Context): View {
+        val columns = node.json.optInt("columns", 2).coerceIn(1, 6)
+        val spacing = dp(node.json.optDouble("spacing", 0.0))
+        val dragEnabled = node.json.optBoolean("dragEnabled", false)
+        val reorderSlot = node.slot("onReorder")
+        val items = ArrayList(node.children)
+        val anyDraggable = dragEnabled || items.any { it.json.optBoolean("draggable", false) }
+        class GridHolder(val frame: FrameLayout) : RecyclerView.ViewHolder(frame)
+        var touch: ItemTouchHelper? = null
+        val adapter = object : RecyclerView.Adapter<GridHolder>() {
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GridHolder {
+                val frame = FrameLayout(parent.context)
+                frame.layoutParams = RecyclerView.LayoutParams(
+                    RecyclerView.LayoutParams.MATCH_PARENT,
+                    RecyclerView.LayoutParams.WRAP_CONTENT,
+                )
+                return GridHolder(frame)
+            }
+
+            override fun getItemCount(): Int = items.size
+
+            override fun onBindViewHolder(holder: GridHolder, position: Int) {
+                holder.frame.removeAllViews()
+                val child = items.getOrNull(position) ?: return
+                val view = buildNode(child, holder.frame)
+                holder.frame.addView(
+                    view,
+                    FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT),
+                )
+                holder.frame.contentDescription = String.format(Locale.US, "item %d of %d", position + 1, items.size)
+                if (!dragEnabled && reorderSlot != 0 && child.json.optBoolean("draggable", false)) {
+                    holder.frame.setOnLongClickListener {
+                        touch?.startDrag(holder)
+                        true
+                    }
+                } else {
+                    holder.frame.setOnLongClickListener(null)
+                    holder.frame.isLongClickable = false
+                }
+            }
+        }
+        val recycler = RecyclerView(context)
+        recycler.layoutManager = GridLayoutManager(context, columns)
+        recycler.adapter = adapter
+        if (spacing > 0) {
+            val half = spacing / 2
+            recycler.setPadding(half, half, half, half)
+            recycler.clipToPadding = false
+            recycler.addItemDecoration(object : RecyclerView.ItemDecoration() {
+                override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+                    outRect.set(half, half, half, half)
+                }
+            })
+        }
+        if (reorderSlot != 0 && anyDraggable) {
+            var dragFrom = -1
+            var dragTo = -1
+            val callback = object : ItemTouchHelper.Callback() {
+                override fun getMovementFlags(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder): Int =
+                    makeMovementFlags(
+                        ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
+                        0,
+                    )
+
+                override fun isLongPressDragEnabled(): Boolean = dragEnabled
+
+                override fun onMove(
+                    recyclerView: RecyclerView,
+                    viewHolder: RecyclerView.ViewHolder,
+                    target: RecyclerView.ViewHolder,
+                ): Boolean {
+                    val from = viewHolder.bindingAdapterPosition
+                    val to = target.bindingAdapterPosition
+                    if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION || from == to) return false
+                    if (dragFrom < 0) dragFrom = from
+                    dragTo = to
+                    // remove+insert (not swap): the chain of incremental moves must accumulate to
+                    // exactly the splice(from,to) the plugin applies to its model
+                    items.add(to, items.removeAt(from))
+                    adapter.notifyItemMoved(from, to)
+                    return true
+                }
+
+                override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+                    if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null) {
+                        viewHolder.itemView.animate().scaleX(1.06f).scaleY(1.06f).alpha(0.85f).setDuration(120).start()
+                    }
+                    super.onSelectedChanged(viewHolder, actionState)
+                }
+
+                override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+                    super.clearView(recyclerView, viewHolder)
+                    viewHolder.itemView.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(120).start()
+                    if (dragFrom >= 0 && dragTo >= 0 && dragFrom != dragTo) {
+                        dispatch(reorderSlot, "{\"from\":$dragFrom,\"to\":$dragTo}")
+                    }
+                    dragFrom = -1
+                    dragTo = -1
+                }
+            }
+            val helper = ItemTouchHelper(callback)
+            helper.attachToRecyclerView(recycler)
+            touch = helper
+        }
+        recycler.layoutParams = linearParams(node, LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT)
+        return recycler
     }
 
     private fun buildText(node: Node, context: Context): TextView {

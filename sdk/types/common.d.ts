@@ -1846,8 +1846,17 @@ declare namespace xg {
       scroll?: boolean
       /** vertical gap between children, dp */
       spacing?: number
+      /**
+       * Fired when a scrollable column is scrolled to ~80% of its content.
+       * Fires at most once per second while the user keeps scrolling; add content and
+       * {@link UISurface.invalidate} to continue the list. Guard your own handler against
+       * duplicate fetches if you cannot append immediately.
+       */
+      onLoadMore?: (anchor: UIAnchor) => void
       /** spread along the parent row */
       grow?: number
+      /** opt this child into its parent grid's drag reorder */
+      draggable?: boolean
       onClick?: (anchor: UIAnchor) => void
       onLongPress?: (anchor: UIAnchor) => void
     }): UINode
@@ -1858,7 +1867,10 @@ declare namespace xg {
       children: UINode[]
       /** vertical alignment of the children */
       align?: 'top' | 'center' | 'bottom'
+      /** spread along the parent row */
       grow?: number
+      /** opt this child into its parent grid's drag reorder */
+      draggable?: boolean
       onClick?: (anchor: UIAnchor) => void
       onLongPress?: (anchor: UIAnchor) => void
     }): UINode
@@ -1867,6 +1879,55 @@ declare namespace xg {
     function stack(options: {
       id?: string
       children: UINode[]
+      grow?: number
+      /** opt this child into its parent grid's drag reorder */
+      draggable?: boolean
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /**
+     * Surface container: horizontally swipeable pages with snap. Each page is a node (typically
+     * a column) that fills the pager's viewport.
+     *
+     * The pager fills its parent (weight 1 inside a column, the full screen as the surface root).
+     * {@link onPageChange} fires with the settled page index once the swipe comes to rest -
+     * pass the index back as {@link initialPage} in your next render to keep the pager on it.
+     * At most 64 pages per pager.
+     */
+    function pager(options: {
+      id?: string
+      /** The pages of the pager, left to right */
+      pages: UINode[]
+      /** Page shown first; keep it equal to the last {@link onPageChange} index across re-renders */
+      initialPage?: number
+      /** Fires with the settled page index when the swipe comes to rest */
+      onPageChange?: (index: number, anchor: UIAnchor) => void
+      grow?: number
+      onClick?: (anchor: UIAnchor) => void
+      onLongPress?: (anchor: UIAnchor) => void
+    }): UINode
+
+    /**
+     * Surface container: a flat, evenly spaced grid (`columns` wide). Children fill the grid row
+     * by row; rows size to their tallest item.
+     *
+     * Drag reorder: set {@link dragEnabled} (every child becomes draggable) or mark children with
+     * `draggable: true` (drag by long-press). The host runs the drag visuals; the terminal
+     * {@link onReorder} event fires once after the drop with the from/to indexes of the moved
+     * child - update your model in that order and {@link UISurface.invalidate}.
+     */
+    function grid(options: {
+      id?: string
+      /** Column count, 1 to 6 */
+      columns: number
+      children: UINode[]
+      /** gap between items, dp */
+      spacing?: number
+      /** Long-press drag reorder for every child */
+      dragEnabled?: boolean
+      /** Fires once after a drop with the moved child's from/to indexes */
+      onReorder?: (move: { from: number; to: number }, anchor: UIAnchor) => void
       grow?: number
       onClick?: (anchor: UIAnchor) => void
       onLongPress?: (anchor: UIAnchor) => void

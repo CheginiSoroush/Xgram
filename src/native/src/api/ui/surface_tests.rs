@@ -317,3 +317,167 @@ fn a_page_and_a_surface_share_one_id_space_but_one_map_each() {
   let surface_id = eval_or_panic::<f64>(&ctx, &format!("globalThis.__surface3['{SURFACE_ID_KEY}']")) as i64;
   assert_ne!(page_id, surface_id, "one allocator, no collisions");
 }
+
+#[test]
+fn surface_grid_serializes_columns_and_the_reorder_slot() {
+  let (_rt, ctx, state, host, _logs) = setup();
+  ctx.with(|ctx| {
+    ctx
+      .eval::<(), _>(
+        r#"
+          globalThis.__state = { log: [] };
+          const s = globalThis.__state;
+          const surface = xg.ui.surface({
+            title: 'Board',
+            content: () => xg.ui.grid({
+              id: 'board',
+              columns: 3,
+              spacing: 8,
+              dragEnabled: true,
+              onReorder: move => { s.log.push(move.from + '>' + move.to); },
+              children: [
+                xg.ui.row({ id: 'c1', draggable: true, children: [xg.ui.text({ text: 'card 1' })] }),
+                xg.ui.row({ id: 'c2', children: [xg.ui.text({ text: 'card 2' })] }),
+                xg.ui.row({ id: 'c3', draggable: true, children: [xg.ui.text({ text: 'card 3' })] }),
+              ],
+            }),
+          });
+          surface.open();
+        "#,
+      )
+      .unwrap();
+  });
+  let id = *host.opened.borrow().last().unwrap();
+  let json = state.render(&ctx, id).unwrap_or_else(|| panic!("render failed"));
+  let root: serde_json::Value = serde_json::from_str(&json).expect("payload is json");
+  let grid = &root["root"];
+  assert_eq!(grid["type"], "grid");
+  assert_eq!(grid["columns"], 3);
+  assert_eq!(grid["spacing"], 8);
+  assert_eq!(grid["dragEnabled"], true);
+  let children = grid["children"].as_array().expect("children");
+  assert_eq!(children.len(), 3);
+  assert_eq!(children[0]["draggable"], true);
+  assert!(children[1].get("draggable").is_none());
+  assert_eq!(children[2]["draggable"], true);
+  let slot = grid["onReorder"].as_u64().expect("slot") as u32;
+  state.dispatch_event(&ctx, id, slot, r#"{"from":0,"to":2}"#);
+  let log: Vec<String> = eval_or_panic(&ctx, "globalThis.__state.log");
+  assert_eq!(log, vec!["0>2".to_string()]);
+}
+
+#[test]
+fn surface_column_on_load_more_dispatches_when_wired() {
+  let (_rt, ctx, state, host, _logs) = setup();
+  ctx.with(|ctx| {
+    ctx
+      .eval::<(), _>(
+        r#"
+          globalThis.__state = { log: [] };
+          const s = globalThis.__state;
+          const surface = xg.ui.surface({
+            title: 'List',
+            content: () => xg.ui.column({
+              id: 'root',
+              scroll: true,
+              onLoadMore: () => { s.log.push('more'); },
+              children: [xg.ui.text({ text: 'a' })],
+            }),
+          });
+          surface.open();
+        "#,
+      )
+      .unwrap();
+  });
+  let id = *host.opened.borrow().last().unwrap();
+  let json = state.render(&ctx, id).unwrap_or_else(|| panic!("render failed"));
+  let root: serde_json::Value = serde_json::from_str(&json).expect("payload is json");
+  assert_eq!(root["root"]["type"], "column");
+  let slot = root["root"]["onLoadMore"].as_u64().expect("slot") as u32;
+  state.dispatch_event(&ctx, id, slot, "");
+  let log: Vec<String> = eval_or_panic(&ctx, "globalThis.__state.log");
+  assert_eq!(log, vec!["more".to_string()]);
+  // a re-render hands out a fresh slot for the same callback; the stale slot no-ops
+  let json2 = state.render(&ctx, id).expect("second render");
+  let root2: serde_json::Value = serde_json::from_str(&json2).unwrap();
+  let slot2 = root2["root"]["onLoadMore"].as_u64().unwrap() as u32;
+  assert_ne!(slot, slot2, "slots advance across renders");
+  state.dispatch_event(&ctx, id, slot, "");
+  let log: Vec<String> = eval_or_panic(&ctx, "globalThis.__state.log");
+  assert_eq!(log.len(), 1, "stale slot stays silent");
+  state.dispatch_event(&ctx, id, slot2, "");
+  let log: Vec<String> = eval_or_panic(&ctx, "globalThis.__state.log");
+  assert_eq!(log, vec!["more".to_string(), "more".to_string()]);
+}
+
+#[test]
+fn surface_pager_and_grid_reject_bad_options() {
+  let (_rt, ctx, _state, _host, _logs) = setup();
+  ctx.with(|ctx| {
+    let checks: Vec<(&str, &str)> = vec![
+      ("no pages", "xg.ui.pager({})"),
+      (
+        "past the page cap",
+        "xg.ui.pager({ pages: Array.from({ length: 65 }, () => xg.ui.text({ text: 'x' })) })",
+      ),
+      ("initial out of range", "xg.ui.pager({ pages: [xg.ui.text({ text: 'x' })], initialPage: 3 })"),
+      ("negative initial", "xg.ui.pager({ pages: [xg.ui.text({ text: 'x' })], initialPage: -1 })"),
+      ("fractional initial", "xg.ui.pager({ pages: [xg.ui.text({ text: 'x' })], initialPage: 0.5 })"),
+      ("missing columns", "xg.ui.grid({ children: [] })"),
+      ("zero columns", "xg.ui.grid({ columns: 0, children: [] })"),
+      ("seven columns", "xg.ui.grid({ columns: 7, children: [] })"),
+      ("fractional columns", "xg.ui.grid({ columns: 2.5, children: [] })"),
+      ("negative spacing", "xg.ui.grid({ columns: 2, spacing: -1, children: [] })"),
+      ("no children", "xg.ui.grid({ columns: 2 })"),
+    ];
+    for (why, expr) in checks {
+      let threw = ctx
+        .eval::<bool, _>(format!("(() => {{ try {{ {expr} }} catch (e) {{ return true }} }})()"))
+        .unwrap();
+      assert!(threw, "{why} must fail at the factory");
+    }
+  });
+}
+
+#[test]
+fn surface_pager_events_reach_the_latest_slots() {
+  let (_rt, ctx, state, host, logs) = setup();
+  ctx.with(|ctx| {
+    ctx
+      .eval::<(), _>(
+        r#"
+          globalThis.__state = { log: [] };
+          const s = globalThis.__state;
+          const surface = xg.ui.surface({
+            title: 'Feed',
+            content: () => xg.ui.pager({
+              id: 'feed',
+              initialPage: 0,
+              onPageChange: index => { s.log.push('page-' + index); },
+              pages: [
+                xg.ui.column({ id: 'p0', children: [xg.ui.text({ text: 'intro' })] }),
+                xg.ui.column({ id: 'p1', children: [xg.ui.text({ text: 'one' })] }),
+                xg.ui.column({ id: 'p2', children: [xg.ui.text({ text: 'two' })] }),
+              ],
+            }),
+          });
+          surface.open();
+        "#,
+      )
+      .unwrap();
+  });
+  let id = *host.opened.borrow().last().unwrap();
+  let json = state.render(&ctx, id).unwrap_or_else(|| panic!("render failed: {:?}", logs.borrow()));
+  let root: serde_json::Value = serde_json::from_str(&json).expect("payload is json");
+  let pager = &root["root"];
+  assert_eq!(pager["type"], "pager");
+  assert_eq!(pager["initialPage"], 0);
+  let pages = pager["children"].as_array().expect("pages");
+  assert_eq!(pages.len(), 3);
+  assert_eq!(pages[0]["type"], "column");
+  assert_eq!(pages[0]["key"], "i:p0#1");
+  let slot = pager["onPageChange"].as_u64().expect("slot") as u32;
+  state.dispatch_event(&ctx, id, slot, "2");
+  let log: Vec<String> = eval_or_panic(&ctx, "globalThis.__state.log");
+  assert_eq!(log, vec!["page-2".to_string()]);
+}

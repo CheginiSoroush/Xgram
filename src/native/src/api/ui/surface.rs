@@ -19,6 +19,10 @@ const BOTTOM_BUTTON_KEY: &str = "b";
 /// a node past this count fails the render: a declarative tree stays quotable (doc §8)
 const MAX_NODES: usize = 2_000;
 const MAX_DEPTH: usize = 30;
+/// a pager stays a swipeable deck, not a lazy list: 64 pages is the doc's sensible cap
+const MAX_PAGER_PAGES: usize = 64;
+/// grid columns: 1..=6 keeps items readable on the narrowest phones
+const MAX_GRID_COLUMNS: f64 = 6.0;
 
 pub(crate) struct UiSurfaceDef {
   pub(crate) title: String,
@@ -59,7 +63,8 @@ fn set_opt<'js, T: rquickjs::IntoJs<'js>>(out: &Object<'js>, key: &str, value: O
 }
 
 /// `grow` spreads a child along the parent row (LinearLayout weight); gestures bind a tap/long-press
-/// slot. Both are legal on every node the surface vocabulary owns.
+/// slot and `draggable` opts a grid child into reorder. All are legal on every node the surface
+/// vocabulary owns.
 fn set_layout_and_gestures<'js>(
   ctx: &Ctx<'js>,
   ty: &str,
@@ -67,6 +72,7 @@ fn set_layout_and_gestures<'js>(
   out: &Object<'js>,
 ) -> JsResult<()> {
   set_opt(out, "grow", opt_num(ctx, opts, ty, "grow")?)?;
+  set_opt(out, "draggable", opt_bool(ctx, opts, ty, "draggable")?)?;
   set_opt(out, "onClick", opt_fn(ctx, opts, ty, "onClick")?)?;
   set_opt(out, "onLongPress", opt_fn(ctx, opts, ty, "onLongPress")?)?;
   Ok(())
@@ -88,6 +94,7 @@ fn container<'js>(ctx: &Ctx<'js>, ty: &str, opts: Object<'js>) -> JsResult<Objec
   if ty == "column" {
     set_opt(&out, "scroll", opt_bool(ctx, &opts, "column", "scroll")?)?;
     set_opt(&out, "spacing", opt_num(ctx, &opts, "column", "spacing")?)?;
+    set_opt(&out, "onLoadMore", opt_fn(ctx, &opts, "column", "onLoadMore")?)?;
     if let Some(selection) = opt_str(ctx, &opts, "column", "selection")? {
       if selection != "multiple" {
         return Err(Exception::throw_type(ctx, "column: 'selection' must be 'multiple'"));
@@ -122,6 +129,72 @@ pub fn install_surface<'js>(
   ui.set(
     "stack",
     Function::new(ctx.clone(), |ctx: Ctx<'js>, opts: Object<'js>| container(&ctx, "stack", opts))?,
+  )?;
+  ui.set(
+    "pager",
+    Function::new(ctx.clone(), |ctx: Ctx<'js>, opts: Object<'js>| {
+      let out = new_element(&ctx, "pager")?;
+      set_opt(&out, "id", opt_str(&ctx, &opts, "pager", "id")?)?;
+      set_layout_and_gestures(&ctx, "pager", &opts, &out)?;
+      let raw: Value = field(&ctx, &opts, "pager", "pages")?;
+      let arr = raw.as_array().ok_or_else(|| Exception::throw_type(&ctx, "pager: 'pages' must be an array"))?;
+      let pages = crate::utils::arguments::array_values(&ctx, arr, "pager: 'pages'")?;
+      if pages.len() > MAX_PAGER_PAGES {
+        return Err(Exception::throw_type(
+          &ctx,
+          &format!("pager: {} pages is past the {MAX_PAGER_PAGES} allowed", pages.len()),
+        ));
+      }
+      let children = Array::new(ctx.clone())?;
+      for (i, child) in pages.into_iter().enumerate() {
+        children.set(i, child)?;
+      }
+      out.set("children", children)?;
+      if let Some(initial) = opt_num(&ctx, &opts, "pager", "initialPage")? {
+        if !initial.is_finite() || initial.fract() != 0.0 || initial < 0.0 {
+          return Err(Exception::throw_type(&ctx, "pager: 'initialPage' must be a non-negative integer"));
+        }
+        let len = out.get::<_, Array>("children")?.len();
+        if initial >= len as f64 {
+          return Err(Exception::throw_type(&ctx, "pager: 'initialPage' must be inside the pages"));
+        }
+        out.set("initialPage", initial)?;
+      }
+      set_opt(&out, "onPageChange", opt_fn(&ctx, &opts, "pager", "onPageChange")?)?;
+      Ok::<_, rquickjs::Error>(out)
+    })?,
+  )?;
+  ui.set(
+    "grid",
+    Function::new(ctx.clone(), |ctx: Ctx<'js>, opts: Object<'js>| {
+      let out = new_element(&ctx, "grid")?;
+      set_opt(&out, "id", opt_str(&ctx, &opts, "grid", "id")?)?;
+      set_layout_and_gestures(&ctx, "grid", &opts, &out)?;
+      let columns = req_num(&ctx, &opts, "grid", "columns")?;
+      if !columns.is_finite() || columns.fract() != 0.0 || !(1.0..=MAX_GRID_COLUMNS).contains(&columns) {
+        return Err(Exception::throw_type(
+          &ctx,
+          &format!("grid: 'columns' must be an integer between 1 and {MAX_GRID_COLUMNS}"),
+        ));
+      }
+      out.set("columns", columns)?;
+      let raw: Value = field(&ctx, &opts, "grid", "children")?;
+      let arr = raw.as_array().ok_or_else(|| Exception::throw_type(&ctx, "grid: 'children' must be an array"))?;
+      let children = Array::new(ctx.clone())?;
+      for (i, child) in crate::utils::arguments::array_values(&ctx, &arr, "grid: 'children'")?.into_iter().enumerate() {
+        children.set(i, child)?;
+      }
+      out.set("children", children)?;
+      if let Some(spacing) = opt_num(&ctx, &opts, "grid", "spacing")? {
+        if !spacing.is_finite() || spacing < 0.0 || spacing > 4096.0 {
+          return Err(Exception::throw_type(&ctx, "grid: 'spacing' must be between 0 and 4096 (dp)"));
+        }
+        out.set("spacing", spacing)?;
+      }
+      set_opt(&out, "dragEnabled", opt_bool(&ctx, &opts, "grid", "dragEnabled")?)?;
+      set_opt(&out, "onReorder", opt_fn(&ctx, &opts, "grid", "onReorder")?)?;
+      Ok::<_, rquickjs::Error>(out)
+    })?,
   )?;
   ui.set(
     "text",
@@ -362,9 +435,46 @@ impl UiState {
           set_opt(&out, "scroll", obj.get::<_, Option<bool>>("scroll")?)?;
           set_opt(&out, "spacing", obj.get::<_, Option<f64>>("spacing")?)?;
           set_opt(&out, "selection", obj.get::<_, Option<String>>("selection")?)?;
+          if let Some(f) = obj.get::<_, Option<Function>>("onLoadMore")? {
+            out.set("onLoadMore", walk.alloc_slot(&row, f))?;
+          }
         }
         if ty == "row" {
           set_opt(&out, "align", obj.get::<_, Option<String>>("align")?)?;
+        }
+      }
+      "pager" => {
+        let children: Array = obj.get("children")?;
+        let out_children = Array::new(ctx.clone())?;
+        for (i, child) in children.iter::<Value>().enumerate() {
+          let child = child?;
+          let node = Self::walk_node(state, ctx, &child, depth + 1, walk)?;
+          set_opt(&node, "grow", child_num(&child, "grow")?)?;
+          set_opt(&node, "align", child_str(&child, "align")?)?;
+          out_children.set(i, node)?;
+        }
+        out.set("children", out_children)?;
+        set_opt(&out, "initialPage", obj.get::<_, Option<f64>>("initialPage")?)?;
+        if let Some(f) = obj.get::<_, Option<Function>>("onPageChange")? {
+          out.set("onPageChange", walk.alloc_slot(&row, f))?;
+        }
+      }
+      "grid" => {
+        let children: Array = obj.get("children")?;
+        let out_children = Array::new(ctx.clone())?;
+        for (i, child) in children.iter::<Value>().enumerate() {
+          let child = child?;
+          let node = Self::walk_node(state, ctx, &child, depth + 1, walk)?;
+          set_opt(&node, "grow", child_num(&child, "grow")?)?;
+          set_opt(&node, "draggable", child_bool(&child, "draggable")?)?;
+          out_children.set(i, node)?;
+        }
+        out.set("children", out_children)?;
+        out.set("columns", obj.get::<_, f64>("columns")?)?;
+        set_opt(&out, "spacing", obj.get::<_, Option<f64>>("spacing")?)?;
+        set_opt(&out, "dragEnabled", obj.get::<_, Option<bool>>("dragEnabled")?)?;
+        if let Some(f) = obj.get::<_, Option<Function>>("onReorder")? {
+          out.set("onReorder", walk.alloc_slot(&row, f))?;
         }
       }
       "image" => {
@@ -406,7 +516,7 @@ impl UiState {
     // surface-owned gestures on the leaf types too (pages leaves carry their own slots)
     if matches!(
       ty.as_str(),
-      "text" | "image" | "progress" | "spacer" | "divider" | "column" | "row" | "stack"
+      "text" | "image" | "progress" | "spacer" | "divider" | "column" | "row" | "stack" | "pager" | "grid"
     ) {
       if let Some(f) = obj.get::<_, Option<Function>>("onClick")? {
         out.set("onClick", walk.alloc_slot(&row, f))?;
@@ -509,6 +619,9 @@ fn child_str<'js>(value: &Value<'js>, key: &str) -> JsResult<Option<String>> {
   Ok(value.as_object().and_then(|o| o.get::<_, Option<String>>(key).ok().flatten()))
 }
 
+fn child_bool<'js>(value: &Value<'js>, key: &str) -> JsResult<Option<bool>> {
+  Ok(value.as_object().and_then(|o| o.get::<_, Option<bool>>(key).ok().flatten()))
+}
 
 #[cfg(test)]
 #[path = "surface_tests.rs"]

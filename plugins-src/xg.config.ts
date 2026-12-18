@@ -582,5 +582,35 @@ export default defineConfig({
         ],
       },
     },
+    'video-feed': {
+      entry: 'src/video-feed/index.ts',
+      manifest: {
+        name: 'Video Feed',
+        id: 'xgram.video-feed',
+        version: '1.0.0',
+        icon: 'xg://play',
+        extra: { 'xg-tags': 'demo ui' },
+        description: {
+          en: 'A swipe feed of demo posts on the stage-B UI API: a snap pager of post cards with likes, plus a load-more activity log — no grants, pure showcase',
+          fa: 'فیدی از پست‌های نمونه روی رابط مرحلهٔ B: پیچ‌خور نرم از کارت‌های پست با پسند، به‌همراه گزارش فعالیت با بارگذاری پیوسته — بدون هیچ دسترسی',
+        },
+        grants: [],
+      },
+    },
+    'kanban': {
+      entry: 'src/kanban/index.ts',
+      manifest: {
+        name: 'Kanban',
+        id: 'xgram.kanban',
+        version: '1.0.0',
+        icon: 'xg://group',
+        extra: { 'xg-tags': 'demo productivity' },
+        description: {
+          en: 'A 3-column kanban board on the stage-B UI API: cards live on a grid, long-press drag reorders them (within and across columns) and the board persists',
+          fa: 'برد کانبان سه‌ستونه روی رابط مرحلهٔ B: کارت‌ها روی شبکه‌اند، لمس طولانی و کشیدن آن‌ها را جابه‌جا می‌کند (درون و بین ستون‌ها) و برد می‌ماند',
+        },
+        grants: [],
+      },
+    },
   },
 })
