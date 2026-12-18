@@ -91,6 +91,11 @@ struct UiPageDef {
 }
 
 impl UiState {
+  /// web handles allocate from this same space, keeping page/surface/view/tab ids unique
+  pub(crate) fn next_id(&self) -> Rc<RequestIds> {
+    self.next_id.clone()
+  }
+
   fn dispose_page(&self, _ctx: &Ctx<'_>, page_id: i64) {
     let def = self.pages.borrow_mut().remove(&page_id);
     drop(def);
@@ -105,7 +110,7 @@ pub struct UiState {
   pub(crate) lifecycle: Rc<Lifecycle>,
   pub(crate) log: crate::Log,
   pub(crate) jvm: Option<Rc<crate::api::platform::jvm::JvmState>>,
-  pub(crate) next_id: RequestIds,
+  pub(crate) next_id: Rc<RequestIds>,
   pages: RefCell<HashMap<i64, UiPageDef>>,
   /// surfaces live in the same id space as pages (one allocator), so the JNI render/event/close
   /// entries serve both and the host opens the right activity by which map holds the id
@@ -274,7 +279,7 @@ pub fn install_ui<'js>(
     lifecycle,
     log,
     jvm,
-    next_id: RequestIds::default(),
+    next_id: Rc::new(RequestIds::default()),
     pages: RefCell::new(HashMap::new()),
     surfaces: RefCell::new(HashMap::new()),
     menus: RefCell::new(HashMap::new()),

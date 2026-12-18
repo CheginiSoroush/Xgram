@@ -1170,6 +1170,107 @@ declare namespace xg {
   }
 
   /**
+   * **Grants: `web.open` opens browser pages; `web.tabs` registers tabs; `web.bridge` exchanges
+   * messages with a web view; `web.script` injects a script into the page.**
+   *
+   * **Limits: 1 open browser page and 2 registered tabs per plugin; bridge messages are capped at
+   * 256 KiB; an injected script is capped at 64 KiB; tab metadata at 64 KiB.**
+   *
+   * A web view is an ordinary browser page: it loads https addresses with the app's own network
+   * stack, has no access to the app or the plugin sandbox, and non-web links (tel:, mailto:, tg:)
+   * hand off to the system. Plugin → page messages arrive as `xgWebMessage` DOM events
+   * (`event.detail`); page → plugin messages go through `xgWeb.postMessage(value)`.
+   */
+  namespace web {
+    /** an https address; the only scheme a web view accepts */
+    type WebUrl = string & { readonly __url: unique symbol }
+
+    /** where a tab may be pinned later; v1 stores it with the tab's metadata */
+    type WebTabScope = { type: 'global' }
+      | { type: 'bot', botId: number }
+      | { type: 'chat', dialogId: number }
+
+    /** a one-off browser page opened with {@link open} */
+    interface WebView {
+      /** the engine handle; also what [onMessage] answers under */
+      readonly __xgWebId: number
+      /**
+       * Sends a value into the page: the page receives an `xgWebMessage` DOM event whose
+       * `detail` holds the serialized value.
+       *
+       * @throws `handle-expired` when the view is gone, `quota-exceeded` past 256 KiB
+       */
+      postMessage(value: unknown): void
+      /** asks the host to close the page; [closed] settles once the host retires it */
+      close(): void
+      /** settles (with `undefined`) when the user or [close] closes the page */
+      readonly closed: Promise<void>
+    }
+
+    /** a persistent tab registered with {@link registerTab} */
+    interface WebTab {
+      /** the plugin-chosen key this tab was registered under */
+      readonly id: string
+      /** the engine handle */
+      readonly __xgWebId: number
+      /** opens the tab's webview now, with the bridge attached (the session is live) */
+      open(): void
+      /** sends a value into the tab's webview; the page gets an `xgWebMessage` event */
+      postMessage(value: unknown): void
+    }
+
+    /** a tab's stored metadata, as [tabs] reports it */
+    interface WebTabInfo {
+      readonly id: string
+      readonly title: string
+      readonly url: string
+    }
+
+    /**
+     * Opens a one-off browser page inside the app.
+     *
+     * **Grant: `web.open`.** One page per plugin; `onMessage` additionally needs `web.bridge`,
+     * `script` needs `web.script`.
+     */
+    function open(options: {
+      url: WebUrl | string
+      title?: string
+      /** receives the page's `xgWeb.postMessage` values; **grant: `web.bridge`** */
+      onMessage?: (message: unknown) => void
+      /** runs in the page's own context when the page loads; **grant: `web.script`** */
+      script?: string
+    }): WebView
+
+    /**
+     * Registers (or replaces) a persistent tab under `id`. Tabs survive restarts as metadata;
+     * the bridge only works while the plugin is running.
+     *
+     * **Grant: `web.tabs`.** Two tabs per plugin; `onMessage` additionally needs `web.bridge`,
+     * `script` needs `web.script`.
+     */
+    function registerTab(options: {
+      id: string
+      title: string
+      url: WebUrl | string
+      icon?: UIIcon | string
+      scope?: WebTabScope
+      onMessage?: (message: unknown) => void
+      script?: string
+    }): WebTab
+
+    /** removes a registered tab; **grant: `web.tabs`**
+     * @throws `not-found` when no such tab is registered */
+    function unregisterTab(id: string): void
+
+    /** the registered tabs' metadata; **grant: `web.tabs`** */
+    function tabs(): WebTabInfo[]
+
+    /** opens a registered tab; **grant: `web.tabs`**
+     * @throws `not-found` when no such tab is registered */
+    function openTab(id: string): void
+  }
+
+  /**
    * **Limits: 3 dialogs, prompts, choosers and file pickers open at once, across every plugin; one more
    * rejects with `quota-exceeded`. Bulletins and toasts do not count.**
    */

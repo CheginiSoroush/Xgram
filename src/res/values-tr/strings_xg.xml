@@ -1808,6 +1808,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Çalışırken uygulamanın kendi bildirimlerini göndermesini durdurabilir</string>
     <string name="XgPluginGrantOnUpdate">Güncellemeleri izleme</string>
     <string name="XgPluginGrantOpenUrl">Bağlantıları açma</string>
+    <string name="XgPluginGrantWebOpen">Web sayfaları açma</string>
+    <string name="XgPluginGrantWebTabs">Web sekmeleri kaydetme</string>
+    <string name="XgPluginGrantWebBridge">Web görünümleriyle mesaj alışverişi</string>
+    <string name="XgPluginGrantWebScript">Web sayfalarına komut dosyası ekleme</string>
     <string name="XgPluginGrantSqlite">Veritabanı</string>
     <string name="XgPluginGrantTakeout">Veri dışa aktarma oturumları</string>
     <string name="XgPluginGrantTakeoutInfo">Onayınızdan sonra verilerinizi normal hız sınırları olmadan dışa aktarabilir</string>

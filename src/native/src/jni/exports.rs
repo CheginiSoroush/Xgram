@@ -52,6 +52,7 @@ use crate::api::ui::dialog_entries::{install_dialog_entries, DialogEntryHost};
 use crate::api::ui::history::{install_history, HistoryHost};
 use crate::api::ui::icons::{install_icons, IconHost};
 use crate::api::ui::pages::{install_ui, UiHost};
+use crate::api::ui::web::{install_web, WebHost};
 use crate::api::ui::screens::{install_screens, ScreenHost};
 use crate::api::Globals;
 use crate::runtime::Dispose;
@@ -162,6 +163,10 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeCreate(
       let ui_host: Rc<dyn UiHost> = bridge.clone();
       let ui = install_part(&ctx, "xg.ui pages", log.as_ref(), |ctx, globals| {
         install_ui(&ctx, ui_host, lifecycle.clone(), log.clone(), jvm.clone(), &globals)
+      })?;
+      let web_host: Rc<dyn WebHost> = bridge.clone();
+      let web = install_part(&ctx, "xg.web", log.as_ref(), |ctx, globals| {
+        install_web(&ctx, web_host, grants.clone(), lifecycle.clone(), ui.next_id(), log.clone(), &globals)
       })?;
       let icon_host: Rc<dyn IconHost> = bridge.clone();
       install_part(&ctx, "xg.icons", log.as_ref(), |ctx, globals| {
@@ -343,6 +348,7 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeCreate(
         lifecycle_state,
         dialogs,
         ui,
+        web,
         screens,
         history,
         dialog_entries,
@@ -900,7 +906,12 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeUiEvent(
 ) {
   with_engine_env(&mut env, ptr, (), |env, engine| {
     let arg_json = jstring_to_string(env, &arg_json);
-    engine.ui.dispatch_event(&engine.ctx, page_id, slot as u32, &arg_json);
+    // web view/tab handles share the page id space: they own their ids outright
+    if engine.web.handles(page_id) {
+      engine.web.dispatch_message(&engine.ctx, page_id, slot as u32, &arg_json);
+    } else {
+      engine.ui.dispatch_event(&engine.ctx, page_id, slot as u32, &arg_json);
+    }
   })
 }
 
@@ -922,7 +933,14 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeUiPageClosed
   ptr: jlong,
   page_id: jlong,
 ) {
-  with_engine(ptr, (), |engine| engine.ui.close_page(&engine.ctx, page_id));
+  with_engine(ptr, (), |engine| {
+    // a web view closing resolves its `closed` promise; pages/surfaces keep their own path
+    if engine.web.view_handles(page_id) {
+      engine.web.view_closed(&engine.ctx, page_id);
+    } else {
+      engine.ui.close_page(&engine.ctx, page_id);
+    }
+  });
 }
 
 #[no_mangle]

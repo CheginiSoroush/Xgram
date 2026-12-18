@@ -304,3 +304,49 @@ The full API is described in the `d.ts` files, but a quick overview:
 
 `xg.ui.getCurrentScreen()` returns what the user is looking at, and `onScreenChanged` reports
 navigation with the whole back stack.
+
+## Web views
+
+`xg.web` opens browser pages inside the app and registers persistent tabs
+([proposal](proposals/ui-api.md) §4; rust: `api/ui/web.rs`, host: `PluginWebViewActivity`).
+Everything is https-only, runs through the app's own network stack, and the page has **no access
+to the app or the plugin sandbox** — there is no `addJavascriptInterface` and no file or content
+access anywhere in this family.
+
+**Grants:** `web.open` (browser pages), `web.tabs` (registering tabs), `web.bridge`
+(the message exchange), `web.script` (injecting a script). Limits: 1 open page, 2 registered
+tabs, 256 KiB bridge messages, 64 KiB scripts and tab metadata.
+
+```ts
+// one-off browser page
+const view = xg.web.open({
+  url: 'https://example.com/player',
+  title: 'Player',
+  onMessage: (msg) => console.log('page says', msg), // needs web.bridge
+})
+await view.closed            // resolves when the page is closed
+view.postMessage({seek: 30}) // the page gets an `xgWebMessage` DOM event (`event.detail`)
+
+// persistent tab (survives restarts as metadata; re-register to refresh it)
+const tab = xg.web.registerTab({
+  id: 'docs', title: 'Docs', url: 'https://example.com/docs',
+  scope: { type: 'bot', botId: 1234 },       // stored with the tab, host ui may pin it later
+  onMessage: (msg) => { ... },               // needs web.bridge
+  script: 'document.title = "Docs"',         // needs web.script; runs in the page's own context
+})
+tab.open()                  // opens the tab's webview with the bridge attached
+xg.web.tabs()               // registered metadata
+xg.web.unregisterTab('docs')
+```
+
+**The bridge.** The host injects a tiny script into every bridged page; it exposes exactly one
+function, `window.xgWeb.postMessage(value)`, which carries the value to the plugin over a
+canceled `xgbridge://` navigation tagged with a per-view token the page cannot guess. The page
+(or the plugin's `web.script`) receives plugin messages by listening for `xgWebMessage` DOM
+events. Because everything in the webview is untrusted page content, plugins must treat bridge
+messages exactly like `fetch` responses.
+
+**v1 scope notes.** The host tab strip (pinning tabs to bots/chats) is stage C.2 — tabs open via
+`tab.open()` / `openTab(id)` for now. Injected scripts run in the page's own context (they can
+read and change the page, like a userscript) — no isolation boundary yet, and none is needed for
+app security since no app object is reachable from webview JS.

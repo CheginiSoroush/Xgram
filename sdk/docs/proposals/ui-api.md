@@ -1,6 +1,6 @@
 # Plugin UI API — Design Proposal (surfaces, web views, view hooks)
 
-Status: **Stages A+B implemented** — stage A shipped the surfaces core: engine value factories (`surface.rs`) + host tree renderer (`PluginSurfaceActivity`), rust-tested and CI-compiled. Stage B (this one) adds the motion vocabulary on the same renderer: `pager` with snap + `onPageChange(index)` (fire-on-settle, ≤ 64 pages), `grid` (`columns` 1–6, `spacing`, long-press drag reorder via terminal `onReorder({from,to})`, per-child `draggable`), and `onLoadMore` on a scrollable column (~80% trigger, 1 s interval guard). 11 surface tests; suite 812 pass (3 pre-existing host-env failures); ship-proof rides the stage-B `[release]` build (video-feed + kanban ports). Stages C-D remain design-only. Date: 2026-12-18.
+Status: **Stages A+B+C(v1) implemented** — stage A shipped the surfaces core (engine factories + `PluginSurfaceActivity`), stage B the motion vocabulary (`pager`/`grid`/drag/`onLoadMore`). Stage C v1 ships `xg.web` open + tabs + bridge: `web.open`/`registerTab`/`unregisterTab`/`tabs`/`openTab` with per-function grants (`web.open`, `web.tabs`, `web.bridge`, `web.script`), a `PluginWebViewActivity` browser host (https-only, no file/content access, no `addJavascriptInterface`), a URL-channel bridge with per-view tokens (`xgWeb.postMessage` page→plugin, `xgWebMessage` DOM events plugin→page), host-persisted tab metadata, and 19 rust tests (suite 831 pass / 3 pre-existing host-env failures). Deliberate v1 deferrals: the host tab-strip UI (tabs open via `openTab`/`registerTab().open()`), bot/chat scope binding, and true script isolation (injected scripts run in page context — no app objects are reachable from any webview JS). Stage D remains design-only. Date: 2026-12-18.
 Owner: Xgram plugin platform. Discussion: the "UI API" mission locked behind the
 remaining Tier B plugin backlog.
 
@@ -285,7 +285,7 @@ covers one stage's tests.)
 | --- | --- | --- |
 | **A — surfaces core** | `surface/column/row/text/image/check/button/progress/overlays/toolbar/bottomButton`, gestures tap family, multi-select columns; Rust tests + `PluginSurfaceActivity` | Music Uploader picker v2 (covers, real multi-select) + AniList popup |
 | **B — motion (implemented)** | `pager` + snap, `grid`, drag & drop zones, `onLoadMore` | video_feed port + Telegram Kanban port |
-| **C — web** | `xg.web` open + tabs + bridge | Bot Web Tabs + Chat Web Tabs + AniList player/editor |
+| **C — web (v1 implemented)** | `xg.web` open + tabs + bridge | web-companion plugin (open + bridged tab + script echo); bot/chat strip UI is C.2 |
 | **D — view hooks** | selection/search/share/loader/cursor hooks + their native wiring | the remaining Tier B view-family ports, judged case by case |
 
 Stage A alone retires the largest block (pickers/popups) without touching WebView

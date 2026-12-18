@@ -1811,6 +1811,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Может не дать приложению публиковать собственные уведомления во время работы</string>
     <string name="XgPluginGrantOnUpdate">Наблюдение за обновлениями</string>
     <string name="XgPluginGrantOpenUrl">Открытие ссылок</string>
+    <string name="XgPluginGrantWebOpen">Открывать веб-страницы</string>
+    <string name="XgPluginGrantWebTabs">Создавать веб-вкладки</string>
+    <string name="XgPluginGrantWebBridge">Обмениваться сообщениями с веб-страницами</string>
+    <string name="XgPluginGrantWebScript">Внедрять скрипты в веб-страницы</string>
     <string name="XgPluginGrantSqlite">База данных</string>
     <string name="XgPluginGrantTakeout">Сеансы экспорта данных</string>
     <string name="XgPluginGrantTakeoutInfo">После вашего подтверждения может экспортировать данные без обычных ограничений частоты</string>

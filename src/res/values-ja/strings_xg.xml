@@ -1805,6 +1805,10 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">実行中にアプリ自身の通知を停止できます</string>
     <string name="XgPluginGrantOnUpdate">更新を監視</string>
     <string name="XgPluginGrantOpenUrl">リンクを開く</string>
+    <string name="XgPluginGrantWebOpen">ウェブページを開く</string>
+    <string name="XgPluginGrantWebTabs">ウェブタブを登録</string>
+    <string name="XgPluginGrantWebBridge">ウェブビューとメッセージをやり取り</string>
+    <string name="XgPluginGrantWebScript">ウェブページにスクリプトを注入</string>
     <string name="XgPluginGrantSqlite">データベース</string>
     <string name="XgPluginGrantTakeout">データエクスポートセッション</string>
     <string name="XgPluginGrantTakeoutInfo">承認後、通常のレート制限なしでデータをエクスポートできます</string>
