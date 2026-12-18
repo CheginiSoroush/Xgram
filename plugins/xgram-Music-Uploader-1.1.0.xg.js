@@ -2,13 +2,14 @@
 // @name         Music Uploader
 // @id           xgram.music-uploader
 // @author       @Kaktus_A (original), Xgram port
-// @version      1.0.0
-// @description  Sends the device music to a chat: a track picker with search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat
-// @description:fa موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت
+// @version      1.1.0
+// @description  Sends the device music to a chat: a track picker with cover art, search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat
+// @description:fa موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت
 // @icon         xg://star
 // @grant        unsafe.jvm
 // @grant        account.read(history, dialogs, peers, messages)
 // @grant        account.write(send, delete)
+// @grant        fs
 // @plugin-api   1
 // @platform     android
 // @xg-tags      media
@@ -87,6 +88,17 @@ var DEFAULT_CHAT_NAME = "defaultChatName";
 var META_CAP = 500;
 var SCAN_LIMIT = 2e3;
 var running = false;
+var SURFACE_API = typeof xg.ui.surface === "function";
+var COVER_DIR = "covers";
+var COVER_CAP = 250;
+function coverHash(path) {
+  let h = 2166136261;
+  for (let i = 0; i < path.length; i++) {
+    h ^= path.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
 function appContext() {
   return xg.jvm.cls("org.telegram.messenger.ApplicationLoader").getStaticField("applicationContext");
 }
@@ -190,6 +202,7 @@ async function scanTracks() {
   paths = Array.from(new Set(paths)).sort((a, b) => fileNameOf(a).toLowerCase().localeCompare(fileNameOf(b).toLowerCase()));
   const tracks = paths.map((path) => ({ path, title: baseName(path), artist: "", durationSec: 0 }));
   const cap = Math.min(tracks.length, META_CAP);
+  let coversDone = 0;
   if (cap > 0) {
     const Mmr = xg.jvm.cls("android.media.MediaMetadataRetriever");
     for (let i = 0; i < cap; i++) {
@@ -205,6 +218,23 @@ async function scanTracks() {
         if (typeof artist === "string" && artist !== "") tr.artist = artist;
         const ms = Number(durationMs);
         if (ms > 0) tr.durationSec = Math.round(ms / 1e3);
+        if (coversDone < COVER_CAP) {
+          const pic = mmr.call("getEmbeddedPicture");
+          if (pic instanceof Uint8Array && pic.length > 0) {
+            try {
+              try {
+                xg.fs.mkdir(COVER_DIR);
+              } catch {
+              }
+              const coverPath = `${COVER_DIR}/${coverHash(tr.path)}.jpg`;
+              xg.fs.write(coverPath, pic);
+              tr.cover = coverPath;
+              coversDone++;
+            } catch (coverError) {
+              console.warn("cover cache failed", coverError);
+            }
+          }
+        }
       } catch {
       } finally {
         try {
@@ -295,6 +325,176 @@ async function upload(peer, paths) {
   });
 }
 function openPicker(peer, chatName) {
+  if (SURFACE_API) {
+    openSurfacePicker(peer, chatName);
+  } else {
+    openLegacyPicker(peer, chatName);
+  }
+}
+function openSurfacePicker(peer, chatName) {
+  if (running) {
+    void xg.ui.bulletin({ text: t("busy"), icon: xg.icons.animation("error") }).catch(() => {
+    });
+    return;
+  }
+  running = true;
+  let tracks = [];
+  const selected = /* @__PURE__ */ new Set();
+  let selectAll = true;
+  let query = "";
+  let mode = 0;
+  let scanned = false;
+  let jobStarted = false;
+  const matchesQuery = (tr) => {
+    if (query === "") return true;
+    const q = query.toLowerCase();
+    return tr.title.toLowerCase().includes(q) || tr.artist.toLowerCase().includes(q) || fileNameOf(tr.path).toLowerCase().includes(q);
+  };
+  const trackRow = (tr) => {
+    const dur = fmtDuration(tr.durationSec);
+    const children = [];
+    if (tr.cover !== void 0 && tr.cover !== "") {
+      children.push(xg.ui.image({ source: tr.cover, height: 44, corner: 8 }));
+    }
+    const subtitle = dur === "" ? tr.artist : `${tr.artist}${tr.artist === "" ? "" : " — "}${dur}`;
+    children.push(xg.ui.column({
+      grow: 1,
+      spacing: 2,
+      children: [
+        xg.ui.text({ text: " " + tr.title, ellipsize: true }),
+        ...subtitle === "" ? [] : [xg.ui.text({ text: " " + subtitle, style: "caption", ellipsize: true })]
+      ]
+    }));
+    if (selected.has(tr.path)) {
+      children.push(xg.ui.text({ text: "✓ ", style: "title", weight: 600 }));
+    }
+    return xg.ui.row({
+      align: "center",
+      grow: 1,
+      onClick: () => {
+        if (selected.has(tr.path)) selected.delete(tr.path);
+        else selected.add(tr.path);
+        selectAll = filtered().every((x) => selected.has(x.path));
+        surface.invalidate();
+      },
+      children
+    });
+  };
+  const filtered = () => tracks.filter(matchesQuery);
+  const surface = xg.ui.surface({
+    title: t("title"),
+    transient: true,
+    content: () => {
+      if (!scanned) {
+        return xg.ui.column({
+          spacing: 14,
+          children: [
+            xg.ui.spacer({ height: 120 }),
+            xg.ui.progress({ indeterminate: true }),
+            xg.ui.text({ text: t("scanning"), style: "caption", align: "center" })
+          ]
+        });
+      }
+      const list = filtered();
+      const children = [
+        xg.ui.header(t("forChat").replace("{name}", chatName)),
+        xg.ui.separator(t("counts").replace("{n}", String(tracks.length)).replace("{k}", String(selected.size))),
+        xg.ui.select({
+          id: "mode",
+          text: t("mode"),
+          items: [
+            { text: "1", subtitle: t("mode0") },
+            { text: "2", subtitle: t("mode1") },
+            { text: "3", subtitle: t("mode2") },
+            { text: "4", subtitle: t("mode3") }
+          ],
+          selected: mode,
+          onChange: (index) => {
+            mode = index;
+          }
+        }),
+        xg.ui.button({
+          id: "search",
+          text: t("search"),
+          value: query === "" ? t("searchOff") : query,
+          icon: xg.icons.common("search"),
+          onClick: () => {
+            void (async () => {
+              const value = await xg.ui.prompt({
+                title: t("search"),
+                hint: t("searchHint"),
+                value: query
+              });
+              if (value === null) return;
+              query = value.trim();
+              surface.invalidate();
+            })();
+          }
+        }),
+        ...list.length > 0 ? [
+          xg.ui.button({
+            id: "select-all",
+            text: selectAll ? t("selectNone") : t("selectAll"),
+            onClick: () => {
+              selectAll = !selectAll;
+              selected.clear();
+              if (selectAll) for (const tr of list) selected.add(tr.path);
+              surface.invalidate();
+            }
+          }),
+          ...list.map(trackRow)
+        ] : [xg.ui.separator(query === "" ? t("noFiles") : t("noMatches"))]
+      ];
+      return xg.ui.column({ scroll: true, spacing: 6, children });
+    },
+    bottomButton: {
+      text: t("sendSelected"),
+      onClick: () => {
+        const chosen = tracks.filter((tr) => selected.has(tr.path)).map((tr) => tr.path);
+        if (chosen.length === 0) {
+          void xg.ui.bulletin({ text: t("nothingSelected"), icon: xg.icons.animation("error") }).catch(() => {
+          });
+          return;
+        }
+        jobStarted = true;
+        surface.dispose();
+        void (async () => {
+          try {
+            await runMode(peer, tracks.map((tr) => tr.path), mode, chosen);
+          } catch (error) {
+            console.warn("music uploader mode failed", error);
+          } finally {
+            running = false;
+          }
+        })();
+      }
+    },
+    onClose: () => {
+      if (!jobStarted) running = false;
+    }
+  });
+  surface.open();
+  void (async () => {
+    let scannedTracks = null;
+    try {
+      scannedTracks = await scanTracks();
+    } catch (error) {
+      console.warn("device scan failed", error);
+    }
+    tracks = scannedTracks ?? [];
+    scanned = true;
+    if (tracks.length === 0) {
+      surface.dispose();
+      void xg.ui.bulletin({ text: t("noFiles"), icon: xg.icons.animation("error") }).catch(() => {
+      });
+      running = false;
+      return;
+    }
+    for (const tr of tracks) selected.add(tr.path);
+    surface.invalidate();
+  })();
+}
+function openLegacyPicker(peer, chatName) {
   if (running) {
     void xg.ui.bulletin({ text: t("busy"), icon: xg.icons.animation("error") }).catch(() => {
     });

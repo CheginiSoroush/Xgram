@@ -6,8 +6,12 @@
 // Network hosts: graphql.anilist.co + shikimori.one (second engine), img.anili.st /
 // shikimori.io (covers), plus a GitHub-hosted genre/tag mapping (remote config). Port changes:
 // - The Shikimori engine is deferred (second GraphQL dialect + its own limiter); v1 keeps
-//   AniList only. The template editor, popup picker, chat preview factory and the player.html
-//   webview are deferred too — they need the deep custom-UI API (same class as Telegram Kanban).
+//   AniList only. The template editor, chat preview factory and the player.html webview are
+//   deferred too — they need the web stage of the UI API (same class as Telegram Kanban).
+// - v1.1.0: the popup picker ships on surface-capable engines (plugin UI API stage A):
+//   `.anime <query>` opens a full-screen declarative surface listing the top results with
+//   cached cover art; tapping a row sends that card. A settings toggle turns it off, and
+//   engines without the surface API keep the direct first-result behavior.
 // - The GitHub-hosted genre/tag mapping is not fetched at runtime; genres are shown verbatim.
 // - The browser User-Agent generator (md5 of the user id) is dropped; the engine sends its own UA.
 // - The 0.7 s / 85-per-minute limiter is kept as a 0.7 s minimum interval between searches.
@@ -47,6 +51,13 @@ const STRINGS: Strings = {
   days: { en: 'd', ru: 'д', fa: 'روز' },
   hours: { en: 'h', ru: 'ч', fa: 'ساعت' },
   minutesShort: { en: 'm', ru: 'м', fa: 'دقیقه' },
+  picker: { en: 'Result picker', ru: 'Выбор результата', fa: 'انتخابگر نتیجه' },
+  pickerSub: {
+    en: '.anime opens a picker with the top results (cover art, tap to send) instead of sending the first match; engines without the surface UI always send the first match',
+    ru: '.anime открывает выбор из топ-результатов (с обложками, тап — отправить) вместо отправки первого; движки без surface-UI всегда шлют первый результат',
+    fa: 'دستور anime. انتخابگری با نتایج برتر باز می‌کند (با کاور، با لمس ارسال می‌شود) به‌جای ارسال اولین نتیجه؛ موتورهای بدون رابط سطحی همیشه اولین نتیجه را می‌فرستند',
+  },
+  pickHint: { en: 'Tap a result to send its card', ru: 'Нажмите на результат, чтобы отправить карточку', fa: 'برای ارسال کارت، یک نتیجه را لمس کنید' },
 }
 
 const t = makeT(STRINGS)
@@ -88,8 +99,8 @@ const SEASON_LABEL: LabelTable = {
 
 const FLAGS: Record<string, string> = { JP: '🇯🇵', KR: '🇰🇷', CN: '🇰🇳', TW: '🇹🇼' }
 
-type Cfg = { cover: boolean; excludeAdult: boolean; showDescription: boolean }
-let cfg: Cfg = loadJson<Cfg>('xg-anilist', { cover: true, excludeAdult: true, showDescription: true })
+type Cfg = { cover: boolean; excludeAdult: boolean; showDescription: boolean; picker: boolean }
+let cfg: Cfg = loadJson<Cfg>('xg-anilist', { cover: true, excludeAdult: true, showDescription: true, picker: true })
 function saveCfg(): void {
   saveJson('xg-anilist', cfg)
 }
@@ -153,20 +164,151 @@ interface Media {
   trailer?: { id?: unknown; site?: unknown }
 }
 
-const SEARCH_QUERY = `query($search:String,$adult:Boolean){Page(perPage:1){media(search:$search,type:ANIME,sort:SEARCH_MATCH,isAdult:$adult){id idMal title{romaji english native userPreferred} format status episodes duration averageScore season seasonYear countryOfOrigin genres description(asHtml:false) coverImage{extraLarge large} studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} trailer{id site}}}}`
+const SURFACE_API = typeof (xg.ui as unknown as { surface?: unknown }).surface === 'function'
+const POPUP_RESULTS = 6
 
-async function searchAnime(query: string): Promise<Media | null> {
+const POPUP_QUERY = `query($search:String,$adult:Boolean){Page(perPage:${POPUP_RESULTS}){media(search:$search,type:ANIME,sort:SEARCH_MATCH,isAdult:$adult){id idMal title{romaji english native userPreferred} format status episodes duration averageScore season seasonYear countryOfOrigin genres description(asHtml:false) coverImage{extraLarge large} studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} trailer{id site}}}}`
+
+async function searchAnimeList(query: string): Promise<Media[]> {
   const variables = { search: query, adult: cfg.excludeAdult ? false : null }
   const response = await fetch(GRAPHQL_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ query: SEARCH_QUERY, variables }),
+    body: JSON.stringify({ query: POPUP_QUERY, variables }),
     timeout: 10000,
   })
   if (!response.ok) throw new Error(`http-${response.status}`)
   const data = (await response.json()) as { data?: { Page?: { media?: Media[] } } }
-  const media = data.data?.Page?.media ?? []
-  return media.length > 0 && media[0] ? media[0] : null
+  return data.data?.Page?.media ?? []
+}
+
+// --- result picker (stage-A surface) ---
+
+function metaLine(m: Media): string {
+  const score = Number(m.averageScore)
+  const parts: string[] = []
+  if (Number.isFinite(score) && score > 0) parts.push(`⭐ ${(score / 10).toFixed(1)}`)
+  const episodes = Number(m.episodes)
+  if (Number.isFinite(episodes) && episodes > 0) parts.push(`${episodes} ${t('episodes')}`)
+  const format = localeLabel(FORMAT_LABEL, m.format)
+  if (format !== '') parts.push(format)
+  const status = STATUS_LABEL[String(m.status ?? '')]
+  if (status) parts.push(status[lang] ?? status.en ?? '')
+  return parts.join(' · ')
+}
+
+function openResultPicker(
+  query: string,
+  send: (m: Media) => Promise<void>,
+): void {
+  const titleOf = (m: Media): string => {
+    const title = m.title ?? {}
+    const preferred = String(title.userPreferred ?? title.romaji ?? title.english ?? '?')
+    const native = String(title.native ?? '')
+    return native !== '' && native !== preferred ? `${preferred} · ${native}` : preferred
+  }
+
+  let results: Media[] | null = null
+  let errorText = ''
+  const covers = new Map<string, string>()
+
+  const surface = xg.ui.surface({
+    title: `${t('title')} — ${query}`.slice(0, 80),
+    transient: true,
+    content: () => {
+      if (errorText !== '') {
+        return xg.ui.column({
+          spacing: 10,
+          children: [
+            xg.ui.spacer({ height: 80 }),
+            xg.ui.text({ text: t('error').replace('{e}', errorText), align: 'center' }),
+            xg.ui.text({ text: t('pickHint'), style: 'caption', align: 'center' }),
+          ],
+        })
+      }
+      if (results === null) {
+        return xg.ui.column({
+          spacing: 14,
+          children: [
+            xg.ui.spacer({ height: 120 }),
+            xg.ui.progress({ indeterminate: true }),
+            xg.ui.text({ text: t('searching'), style: 'caption', align: 'center' }),
+          ],
+        })
+      }
+      if (results.length === 0) {
+        return xg.ui.column({
+          spacing: 10,
+          children: [xg.ui.spacer({ height: 80 }), xg.ui.text({ text: t('notFound'), align: 'center' })],
+        })
+      }
+      const rows = results.map(m => {
+        const id = String(m.id ?? 'x')
+        const cover = covers.get(id)
+        const children: xg.UIElement[] = []
+        if (cover !== undefined) {
+          children.push(xg.ui.image({ source: cover, height: 56, aspect: 0.68, corner: 10 }))
+        }
+        children.push(xg.ui.column({
+          grow: 1,
+          spacing: 3,
+          children: [
+            xg.ui.text({ text: ' ' + titleOf(m), ellipsize: true, weight: 600 }),
+            ...(metaLine(m) === '' ? [] : [xg.ui.text({ text: ' ' + metaLine(m), style: 'caption', ellipsize: true })]),
+          ],
+        }))
+        return xg.ui.row({
+          align: 'center',
+          grow: 1,
+          onClick: () => {
+            void (async () => {
+              surface.dispose()
+              try {
+                await send(m)
+              } catch (sendError) {
+                console.warn('anilist: send failed', sendError)
+                void xg.ui.bulletin({ text: t('error').replace('{e}', sendError instanceof Error ? sendError.message : String(sendError)), icon: xg.icons.animation('error') }).catch(() => {})
+              }
+            })()
+          },
+          children,
+        })
+      })
+      return xg.ui.column({
+        scroll: true,
+        spacing: 4,
+        children: [...rows, xg.ui.spacer({ height: 8 }), xg.ui.text({ text: t('pickHint'), style: 'caption', align: 'center' })],
+      })
+    },
+  })
+
+  surface.open()
+
+  void (async () => {
+    try {
+      results = await searchAnimeList(query)
+      surface.invalidate()
+      for (const m of results) {
+        const id = String(m.id ?? 'x')
+        const bytes = await fetchCoverBytes(m)
+        if (bytes !== null) {
+          try {
+            try { xg.fs.mkdir(COVER_DIR) } catch {}
+            const path = coverPath(m)
+            xg.fs.write(path, bytes)
+            covers.set(id, path)
+            surface.invalidate()
+          } catch (coverError) {
+            console.warn('anilist: popup cover cache failed', coverError)
+          }
+        }
+      }
+    } catch (searchError) {
+      console.warn('anilist: search failed', searchError)
+      errorText = searchError instanceof Error ? searchError.message : String(searchError)
+      surface.invalidate()
+    }
+  })()
 }
 
 // --- card ---
@@ -313,17 +455,24 @@ xg.interceptSendMessage({}, ctx => {
       }
 
       void xg.ui.bulletin({ text: t('searching'), icon: xg.icons.animation('info') })
-      const media = await searchAnime(query)
-      if (media === null) {
+      if (cfg.picker && SURFACE_API) {
+        // the picker runs its own search (and caches covers); the clicked
+        // result goes through sendCard below
+        openResultPicker(query, m => sendCard(m, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId))
+        return
+      }
+      const media = await searchAnimeList(query)
+      const first = media.length > 0 ? media[0] : null
+      if (first === null) {
         void xg.ui.bulletin({ text: t('notFound'), icon: xg.icons.animation('error') })
         return
       }
-      cache.set(query.toLowerCase(), media)
+      cache.set(query.toLowerCase(), first)
       if (cache.size > CACHE_MAX) {
-        const first = cache.keys().next()
-        if (!first.done) cache.delete(first.value)
+        const first2 = cache.keys().next()
+        if (!first2.done) cache.delete(first2.value)
       }
-      await sendCard(media, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId)
+      await sendCard(first, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId)
     } catch (error) {
       console.warn('anilist: search failed', error)
       const detail = error instanceof Error ? error.message : String(error)
@@ -345,6 +494,17 @@ const page = xg.ui.settingsPage({
       checked: cfg.cover,
       onChange: () => {
         cfg = { ...cfg, cover: !cfg.cover }
+        saveCfg()
+        page.invalidate()
+      },
+    }),
+    xg.ui.check({
+      text: t('picker'),
+      subtitle: t('pickerSub'),
+      icon: xg.icons.common('search'),
+      checked: cfg.picker,
+      onChange: () => {
+        cfg = { ...cfg, picker: !cfg.picker }
         saveCfg()
         page.invalidate()
       },

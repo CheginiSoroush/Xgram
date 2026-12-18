@@ -2,12 +2,13 @@
 // @name         AniList
 // @id           xgram.anilist
 // @author       @Islite (original), Xgram port
-// @version      1.0.0
-// @description  Searches AniList with the .anime command and sends an anime card: score, status, episodes, genres, studios, next airing, cover and link
-// @description:fa با دستور anime. در AniList جستجو می‌کند و کارت انیمه می‌فرستد: امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی، کاور و لینک
+// @version      1.1.0
+// @description  Searches AniList with the .anime command: a result picker with cover art (tap to send) or a direct card — score, status, episodes, genres, studios, next airing and link
+// @description:fa با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک
 // @icon         xg://star
 // @grant        interceptSendMessage
 // @grant        fetch(graphql.anilist.co)
+// @grant        fetch(s4.anilist.co)
 // @grant        fetch(img.anili.st)
 // @grant        fs
 // @grant        account.write(send)
@@ -78,7 +79,14 @@ var STRINGS = {
   epIn: { en: "EP {n} in {time}", ru: "ЭП {n} через {time}", fa: "قسمت {n} تا {time}" },
   days: { en: "d", ru: "д", fa: "روز" },
   hours: { en: "h", ru: "ч", fa: "ساعت" },
-  minutesShort: { en: "m", ru: "м", fa: "دقیقه" }
+  minutesShort: { en: "m", ru: "м", fa: "دقیقه" },
+  picker: { en: "Result picker", ru: "Выбор результата", fa: "انتخابگر نتیجه" },
+  pickerSub: {
+    en: ".anime opens a picker with the top results (cover art, tap to send) instead of sending the first match; engines without the surface UI always send the first match",
+    ru: ".anime открывает выбор из топ-результатов (с обложками, тап — отправить) вместо отправки первого; движки без surface-UI всегда шлют первый результат",
+    fa: "دستور anime. انتخابگری با نتایج برتر باز می‌کند (با کاور، با لمس ارسال می‌شود) به‌جای ارسال اولین نتیجه؛ موتورهای بدون رابط سطحی همیشه اولین نتیجه را می‌فرستند"
+  },
+  pickHint: { en: "Tap a result to send its card", ru: "Нажмите на результат, чтобы отправить карточку", fa: "برای ارسال کارت، یک نتیجه را لمس کنید" }
 };
 var t = makeT(STRINGS);
 var lang = appLang();
@@ -111,7 +119,7 @@ var SEASON_LABEL = {
   FALL: { en: "Fall", ru: "осень", fa: "پاییز" }
 };
 var FLAGS = { JP: "🇯🇵", KR: "🇰🇷", CN: "🇰🇳", TW: "🇹🇼" };
-var cfg = loadJson("xg-anilist", { cover: true, excludeAdult: true, showDescription: true });
+var cfg = loadJson("xg-anilist", { cover: true, excludeAdult: true, showDescription: true, picker: true });
 function saveCfg() {
   saveJson("xg-anilist", cfg);
 }
@@ -143,19 +151,142 @@ function countdown(unix) {
   if (days === 0 && minutes > 0) parts.push(`${minutes}${t("minutesShort")}`);
   return parts.join(" ") || "0" + t("minutesShort");
 }
-var SEARCH_QUERY = `query($search:String,$adult:Boolean){Page(perPage:1){media(search:$search,type:ANIME,sort:SEARCH_MATCH,isAdult:$adult){id idMal title{romaji english native userPreferred} format status episodes duration averageScore season seasonYear countryOfOrigin genres description(asHtml:false) coverImage{extraLarge large} studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} trailer{id site}}}}`;
-async function searchAnime(query) {
+var SURFACE_API = typeof xg.ui.surface === "function";
+var POPUP_RESULTS = 6;
+var POPUP_QUERY = `query($search:String,$adult:Boolean){Page(perPage:${POPUP_RESULTS}){media(search:$search,type:ANIME,sort:SEARCH_MATCH,isAdult:$adult){id idMal title{romaji english native userPreferred} format status episodes duration averageScore season seasonYear countryOfOrigin genres description(asHtml:false) coverImage{extraLarge large} studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} trailer{id site}}}}`;
+async function searchAnimeList(query) {
   const variables = { search: query, adult: cfg.excludeAdult ? false : null };
   const response = await fetch(GRAPHQL_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ query: SEARCH_QUERY, variables }),
+    body: JSON.stringify({ query: POPUP_QUERY, variables }),
     timeout: 1e4
   });
   if (!response.ok) throw new Error(`http-${response.status}`);
   const data = await response.json();
-  const media = data.data?.Page?.media ?? [];
-  return media.length > 0 && media[0] ? media[0] : null;
+  return data.data?.Page?.media ?? [];
+}
+function metaLine(m) {
+  const score = Number(m.averageScore);
+  const parts = [];
+  if (Number.isFinite(score) && score > 0) parts.push(`⭐ ${(score / 10).toFixed(1)}`);
+  const episodes = Number(m.episodes);
+  if (Number.isFinite(episodes) && episodes > 0) parts.push(`${episodes} ${t("episodes")}`);
+  const format = localeLabel(FORMAT_LABEL, m.format);
+  if (format !== "") parts.push(format);
+  const status = STATUS_LABEL[String(m.status ?? "")];
+  if (status) parts.push(status[lang] ?? status.en ?? "");
+  return parts.join(" · ");
+}
+function openResultPicker(query, send) {
+  const titleOf = (m) => {
+    const title = m.title ?? {};
+    const preferred = String(title.userPreferred ?? title.romaji ?? title.english ?? "?");
+    const native = String(title.native ?? "");
+    return native !== "" && native !== preferred ? `${preferred} · ${native}` : preferred;
+  };
+  let results = null;
+  let errorText = "";
+  const covers = /* @__PURE__ */ new Map();
+  const surface = xg.ui.surface({
+    title: `${t("title")} — ${query}`.slice(0, 80),
+    transient: true,
+    content: () => {
+      if (errorText !== "") {
+        return xg.ui.column({
+          spacing: 10,
+          children: [
+            xg.ui.spacer({ height: 80 }),
+            xg.ui.text({ text: t("error").replace("{e}", errorText), align: "center" }),
+            xg.ui.text({ text: t("pickHint"), style: "caption", align: "center" })
+          ]
+        });
+      }
+      if (results === null) {
+        return xg.ui.column({
+          spacing: 14,
+          children: [
+            xg.ui.spacer({ height: 120 }),
+            xg.ui.progress({ indeterminate: true }),
+            xg.ui.text({ text: t("searching"), style: "caption", align: "center" })
+          ]
+        });
+      }
+      if (results.length === 0) {
+        return xg.ui.column({
+          spacing: 10,
+          children: [xg.ui.spacer({ height: 80 }), xg.ui.text({ text: t("notFound"), align: "center" })]
+        });
+      }
+      const rows = results.map((m) => {
+        const id = String(m.id ?? "x");
+        const cover = covers.get(id);
+        const children = [];
+        if (cover !== void 0) {
+          children.push(xg.ui.image({ source: cover, height: 56, aspect: 0.68, corner: 10 }));
+        }
+        children.push(xg.ui.column({
+          grow: 1,
+          spacing: 3,
+          children: [
+            xg.ui.text({ text: " " + titleOf(m), ellipsize: true, weight: 600 }),
+            ...metaLine(m) === "" ? [] : [xg.ui.text({ text: " " + metaLine(m), style: "caption", ellipsize: true })]
+          ]
+        }));
+        return xg.ui.row({
+          align: "center",
+          grow: 1,
+          onClick: () => {
+            void (async () => {
+              surface.dispose();
+              try {
+                await send(m);
+              } catch (sendError) {
+                console.warn("anilist: send failed", sendError);
+                void xg.ui.bulletin({ text: t("error").replace("{e}", sendError instanceof Error ? sendError.message : String(sendError)), icon: xg.icons.animation("error") }).catch(() => {
+                });
+              }
+            })();
+          },
+          children
+        });
+      });
+      return xg.ui.column({
+        scroll: true,
+        spacing: 4,
+        children: [...rows, xg.ui.spacer({ height: 8 }), xg.ui.text({ text: t("pickHint"), style: "caption", align: "center" })]
+      });
+    }
+  });
+  surface.open();
+  void (async () => {
+    try {
+      results = await searchAnimeList(query);
+      surface.invalidate();
+      for (const m of results) {
+        const id = String(m.id ?? "x");
+        const bytes = await fetchCoverBytes(m);
+        if (bytes !== null) {
+          try {
+            try {
+              xg.fs.mkdir(COVER_DIR);
+            } catch {
+            }
+            const path = coverPath(m);
+            xg.fs.write(path, bytes);
+            covers.set(id, path);
+            surface.invalidate();
+          } catch (coverError) {
+            console.warn("anilist: popup cover cache failed", coverError);
+          }
+        }
+      }
+    } catch (searchError) {
+      console.warn("anilist: search failed", searchError);
+      errorText = searchError instanceof Error ? searchError.message : String(searchError);
+      surface.invalidate();
+    }
+  })();
 }
 function buildCardParts(m) {
   const title = m.title ?? {};
@@ -281,17 +412,22 @@ xg.interceptSendMessage({}, (ctx) => {
         return;
       }
       void xg.ui.bulletin({ text: t("searching"), icon: xg.icons.animation("info") });
-      const media = await searchAnime(query);
-      if (media === null) {
+      if (cfg.picker && SURFACE_API) {
+        openResultPicker(query, (m) => sendCard(m, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId));
+        return;
+      }
+      const media = await searchAnimeList(query);
+      const first = media.length > 0 ? media[0] : null;
+      if (first === null) {
         void xg.ui.bulletin({ text: t("notFound"), icon: xg.icons.animation("error") });
         return;
       }
-      cache.set(query.toLowerCase(), media);
+      cache.set(query.toLowerCase(), first);
       if (cache.size > CACHE_MAX) {
-        const first = cache.keys().next();
-        if (!first.done) cache.delete(first.value);
+        const first2 = cache.keys().next();
+        if (!first2.done) cache.delete(first2.value);
       }
-      await sendCard(media, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId);
+      await sendCard(first, ctx.message.peer, ctx.message.reply?.messageId ?? null, ctx.message.topicId);
     } catch (error) {
       console.warn("anilist: search failed", error);
       const detail = error instanceof Error ? error.message : String(error);
@@ -312,6 +448,17 @@ var page = xg.ui.settingsPage({
       checked: cfg.cover,
       onChange: () => {
         cfg = { ...cfg, cover: !cfg.cover };
+        saveCfg();
+        page.invalidate();
+      }
+    }),
+    xg.ui.check({
+      text: t("picker"),
+      subtitle: t("pickerSub"),
+      icon: xg.icons.common("search"),
+      checked: cfg.picker,
+      onChange: () => {
+        cfg = { ...cfg, picker: !cfg.picker };
         saveCfg();
         page.invalidate();
       }

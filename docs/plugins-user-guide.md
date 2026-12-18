@@ -113,7 +113,7 @@ On the Plugins screen:
 |---|---|---|
 | **Media Saver** | Batch-saves a chat's photos/videos/voices/docs to Saved Messages | Chat menu → Media Saver |
 | **Playlist Downloader** | Downloads every track in a chat in one tap | Chat menu |
-| **Music Uploader** | Sends device music: searchable picker, select-all, plain/clear-then-send/only-new/full-sync modes | Attach menu → music icon |
+| **Music Uploader** | Sends device music: full-screen picker with album covers, search, select-all, plain/clear-then-send/only-new/full-sync modes | Attach menu → music icon |
 | **Sticker Maker** | Turns any photo into a 512px sticker | Message ⋮ menu on a photo |
 | **Voice Changer** | Voice effects in voice notes, video notes and calls | Pick effect while recording |
 | **Round Enhancer** | Round-video camera power: stabilization, physical lens selection, live lens bar | While recording round video |
@@ -151,7 +151,7 @@ Send these in the message field:
 | Plugin | What it does |
 |---|---|
 | **exteraGit** | GitHub/GitLab search from the chat (`.git`) |
-| **AniList** | Anime search cards (`.anime`) |
+| **AniList** | Anime search: a result picker with the top 6 matches (poster art, tap to send) or a direct card (`.anime`) |
 | **2GIS** | 2GIS map and location previews |
 | **Yandex** | Yandex Cloud Translate + static maps (API key on the plugin page) |
 | **Calendar systems** | Hijri, Persian, Indian calendar dates |
