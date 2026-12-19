@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">تأیید پیش از ارسال گیف</string>
     <string name="XgConfirmSendSticker">تأیید پیش از ارسال استیکر</string>
     <string name="XgConfirmSendVoice">تأیید پیش از ارسال پیام صوتی</string>
+    <string name="XgConnectBest">اتصال به سریع‌ترین</string>
     <string name="XgConnectProxyImmediately">اتصال فوری</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">عکس پروفایل تغییر کرد</string>
@@ -2107,6 +2108,9 @@
     <string name="XgPushHeader">اعلان‌های فوری</string>
     <string name="XgQrLoginMessage">۱. تلگرام را روی گوشی خود باز کنید.\n۲. به تنظیمات ← دستگاه‌ها ← اتصال دستگاه دسکتاپ بروید.\n۳. گوشی را به سمت کد QR زیر بگیرید.</string>
     <string name="XgQrNotFoundInImage">هیچ کد QR در این تصویر پیدا نشد</string>
+    <string name="XgQualityGood">خوب</string>
+    <string name="XgQualityGreat">عالی</string>
+    <string name="XgQualityPoor">ضعیف</string>
     <string name="XgQuickReaction">واکنش سریع</string>
     <string name="XgQuietVoiceWhenLocked">پیام‌های صوتی بی‌صدا هنگام قفل</string>
     <string name="XgQuietVoiceWhenLockedInfo">تا وقتی گوشی قفل است، دکمه هدست، خودرو یا صفحه قفل نمی‌تواند پیام صوتی یا ویدیویی گرد را شروع، از سر بگیرد یا جلو ببرد. پیامی که از قبل پخش می‌شود تمام می‌شود.</string>
@@ -2588,6 +2592,8 @@
     <string name="XgV2RayActive">فعال</string>
     <string name="XgV2RayAdd">افزودن از لینک</string>
     <string name="XgV2RayAddHint">vmess:// یا vless:// یا trojan:// یا ss://</string>
+    <string name="XgV2RayAlreadyExists">این سرور از قبل در فهرست هست</string>
+    <string name="XgV2RayCopyAll">کپی همهٔ لینک سرورها</string>
     <string name="XgV2RayEditLink">ویرایش به‌صورت لینک</string>
     <string name="XgV2RayEmpty">هنوز سروری نیست. یکی از لینک vmess://، vless://، trojan:// یا ss:// اضافه کنید</string>
     <string name="XgV2RayInfo">تلگرام را از طریق سرور VMess، VLESS، تروجان یا Shadowsocks خودتان با یک پروکسی داخل برنامه عبور می‌دهد. تا وقتی روشن است جایگزین پروکسی شما می‌شود</string>

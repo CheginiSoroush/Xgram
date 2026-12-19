@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">Стікери</string>
     <string name="XgConfirmSendVoice">Голосові повідомлення</string>
+    <string name="XgConnectBest">Підключитися до найшвидшого</string>
     <string name="XgConnectProxyImmediately">Підключитися одразу</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">Фото профілю змінено</string>
@@ -2121,6 +2122,9 @@
     <string name="XgPushHeader">Push-сповіщення</string>
     <string name="XgQrLoginMessage">1. Відкрийте Telegram на телефоні.\n2. Налаштування → Пристрої → Прив\'язати пристрій.\n3. Спрямуйте камеру на цей QR-код.</string>
     <string name="XgQrNotFoundInImage">На цьому зображенні немає QR-коду</string>
+    <string name="XgQualityGood">добре</string>
+    <string name="XgQualityGreat">відмінно</string>
+    <string name="XgQualityPoor">погано</string>
     <string name="XgQuickReaction">Швидка реакція</string>
     <string name="XgQuietVoiceWhenLocked">Тихі голосові на заблокованому телефоні</string>
     <string name="XgQuietVoiceWhenLockedInfo">Поки телефон заблокований, кнопка гарнітури, авто чи екран блокування не можуть запустити, відновити чи перемкнути голосове або кругле повідомлення. Те, що вже грає, дограє до кінця.</string>
@@ -2602,6 +2606,8 @@
     <string name="XgV2RayActive">Активний</string>
     <string name="XgV2RayAdd">Додати з посилання</string>
     <string name="XgV2RayAddHint">vmess://, vless://, trojan:// або ss://</string>
+    <string name="XgV2RayAlreadyExists">Цей сервер уже є в списку</string>
+    <string name="XgV2RayCopyAll">Копіювати всі посилання серверів</string>
     <string name="XgV2RayEditLink">Змінити як посилання</string>
     <string name="XgV2RayEmpty">Серверів ще немає. Додайте один з посилання vmess://, vless://, trojan:// або ss://</string>
     <string name="XgV2RayInfo">Пускає Telegram через ваш сервер VMess, VLESS, Trojan або Shadowsocks через проксі всередині застосунку. Поки увімкнено, замінює ваш проксі</string>

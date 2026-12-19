@@ -509,6 +509,9 @@ object XgConfig {
     val PROXY_CONNECT_CHOICE = BoolItem("proxy_connect_choice", false)
 
     @JvmField
+    val PROXY_CONNECT_IMMEDIATE = BoolItem("proxy_connect_immediate", true)
+
+    @JvmField
     val PROXY_LINK_ALERT = BoolItem("proxy_link_alert", false)
 
     @JvmField

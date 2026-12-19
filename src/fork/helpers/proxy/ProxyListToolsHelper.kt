@@ -78,11 +78,12 @@ object ProxyListToolsHelper {
     fun createConnectImmediatelyCell(context: Context, addingNewProxy: Boolean, onChange: Utilities.Callback<Boolean>): View? {
         if (!XgConfig.PROXY_CONNECT_CHOICE.value || !addingNewProxy) return null
         return TextCheckCell(context).apply {
-            setTextAndCheck(LocaleController.getString(R.string.XgConnectProxyImmediately), true, false)
+            setTextAndCheck(LocaleController.getString(R.string.XgConnectProxyImmediately), XgConfig.PROXY_CONNECT_IMMEDIATE.value, false)
             background = Theme.getSelectorDrawable(true)
             setOnClickListener {
                 val checked = !isChecked
                 isChecked = checked
+                XgConfig.PROXY_CONNECT_IMMEDIATE.value = checked
                 onChange.run(checked)
             }
         }

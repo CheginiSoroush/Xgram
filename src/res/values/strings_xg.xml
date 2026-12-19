@@ -593,6 +593,7 @@
     <string name="XgConfirmSendGif">Confirm before sending GIFs</string>
     <string name="XgConfirmSendSticker">Confirm before sending stickers</string>
     <string name="XgConfirmSendVoice">Confirm before sending voice messages</string>
+    <string name="XgConnectBest">Connect to the fastest</string>
     <string name="XgConnectProxyImmediately">Connect immediately</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">Profile photo changed</string>
@@ -2111,6 +2112,9 @@
     <string name="XgPushHeader">Push notifications</string>
     <string name="XgQrLoginMessage">1. Open Telegram on your phone.\n2. Go to Settings → Devices → Link Desktop Device.\n3. Point your phone at the QR code below.</string>
     <string name="XgQrNotFoundInImage">No QR code found in this image</string>
+    <string name="XgQualityGood">good</string>
+    <string name="XgQualityGreat">excellent</string>
+    <string name="XgQualityPoor">poor</string>
     <string name="XgQuickReaction">Quick Reaction</string>
     <string name="XgQuietVoiceWhenLocked">Quiet voice messages when locked</string>
     <string name="XgQuietVoiceWhenLockedInfo">While the phone is locked, a headset button, car or lock screen control cannot start, resume or advance a voice or round video message. A message already playing finishes.</string>
@@ -2592,6 +2596,8 @@
     <string name="XgV2RayActive">Active</string>
     <string name="XgV2RayAdd">Add from link</string>
     <string name="XgV2RayAddHint">vmess:// or vless:// or trojan:// or ss://</string>
+    <string name="XgV2RayAlreadyExists">This server is already in the list</string>
+    <string name="XgV2RayCopyAll">Copy all server links</string>
     <string name="XgV2RayEditLink">Edit as link</string>
     <string name="XgV2RayEmpty">No servers yet. Add one from a vmess://, vless://, trojan:// or ss:// link</string>
     <string name="XgV2RayInfo">Routes Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy inside the app. Replaces your proxy while on</string>

@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">贴纸</string>
     <string name="XgConfirmSendVoice">语音消息</string>
+    <string name="XgConnectBest">连接到最快的</string>
     <string name="XgConnectProxyImmediately">立即连接</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">头像已更改</string>
@@ -2105,6 +2106,9 @@
     <string name="XgPushHeader">推送通知</string>
     <string name="XgQrLoginMessage">1. 在手机上打开 Telegram。\n2. 进入 设置 → 设备 → 链接桌面设备。\n3. 把手机对准下方的二维码。</string>
     <string name="XgQrNotFoundInImage">此图片中未找到二维码</string>
+    <string name="XgQualityGood">良好</string>
+    <string name="XgQualityGreat">极佳</string>
+    <string name="XgQualityPoor">较差</string>
     <string name="XgQuickReaction">快速回应</string>
     <string name="XgQuietVoiceWhenLocked">锁屏时静音语音消息</string>
     <string name="XgQuietVoiceWhenLockedInfo">手机锁定期间，耳机、车载或锁屏按钮无法开始、继续或快进语音或圆形视频消息。正在播放的消息会播完。</string>
@@ -2586,6 +2590,8 @@
     <string name="XgV2RayActive">使用中</string>
     <string name="XgV2RayAdd">从链接添加</string>
     <string name="XgV2RayAddHint">vmess://、vless://、trojan:// 或 ss://</string>
+    <string name="XgV2RayAlreadyExists">该服务器已在列表中</string>
+    <string name="XgV2RayCopyAll">复制全部服务器链接</string>
     <string name="XgV2RayEditLink">按链接编辑</string>
     <string name="XgV2RayEmpty">还没有服务器。请从 vmess://、vless://、trojan:// 或 ss:// 链接添加一个</string>
     <string name="XgV2RayInfo">通过应用内的代理，让 Telegram 经由你自己的 VMess、VLESS、Trojan 或 Shadowsocks 服务器。开启时会替代你的代理</string>

@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">Çıkartmalar</string>
     <string name="XgConfirmSendVoice">Sesli mesajlar</string>
+    <string name="XgConnectBest">En hızlısına bağlan</string>
     <string name="XgConnectProxyImmediately">Hemen bağlan</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">Profil fotoğrafı değişti</string>
@@ -2108,6 +2109,9 @@
     <string name="XgPushHeader">Anlık bildirimler</string>
     <string name="XgQrLoginMessage">1. Telefonunuzda Telegram\'ı açın.\n2. Ayarlar → Cihazlar → Masaüstü Cihazı Bağla bölümüne gidin.\n3. Telefonunuzu aşağıdaki QR koduna doğrultun.</string>
     <string name="XgQrNotFoundInImage">Bu görselde QR kodu bulunamadı</string>
+    <string name="XgQualityGood">iyi</string>
+    <string name="XgQualityGreat">mükemmel</string>
+    <string name="XgQualityPoor">kötü</string>
     <string name="XgQuickReaction">Hızlı Tepki</string>
     <string name="XgQuietVoiceWhenLocked">Kilitliyken sessiz sesli mesajlar</string>
     <string name="XgQuietVoiceWhenLockedInfo">Telefon kilitliyken kulaklık, araç veya kilit ekranı düğmesi bir sesli ya da yuvarlak video mesajını başlatamaz, sürdüremez veya ilerletemez. Oynayan mesaj biter.</string>
@@ -2589,6 +2593,8 @@
     <string name="XgV2RayActive">Etkin</string>
     <string name="XgV2RayAdd">Bağlantıdan ekle</string>
     <string name="XgV2RayAddHint">vmess://, vless://, trojan:// veya ss://</string>
+    <string name="XgV2RayAlreadyExists">Bu sunucu zaten listede</string>
+    <string name="XgV2RayCopyAll">Tüm sunucu bağlantılarını kopyala</string>
     <string name="XgV2RayEditLink">Bağlantı olarak düzenle</string>
     <string name="XgV2RayEmpty">Henüz sunucu yok. vmess://, vless://, trojan:// veya ss:// bağlantısından bir tane ekleyin</string>
     <string name="XgV2RayInfo">Telegram\'ı uygulamanın içindeki bir vekil sunucu üzerinden kendi VMess, VLESS, Trojan veya Shadowsocks sunucunuzdan geçirir. Açıyken vekil sunucunuzun yerine geçer</string>

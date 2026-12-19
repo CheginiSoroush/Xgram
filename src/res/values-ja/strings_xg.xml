@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">ステッカー</string>
     <string name="XgConfirmSendVoice">ボイスメッセージ</string>
+    <string name="XgConnectBest">最速のサーバーに接続</string>
     <string name="XgConnectProxyImmediately">すぐに接続</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">プロフィール写真が変更されました</string>
@@ -2105,6 +2106,9 @@
     <string name="XgPushHeader">プッシュ通知</string>
     <string name="XgQrLoginMessage">1. スマホで Telegram を開きます。\n2. 設定 → デバイス → デスクトップをリンクへ進みます。\n3. 下の QR コードにスマホを向けます。</string>
     <string name="XgQrNotFoundInImage">この画像に QR コードが見つかりません</string>
+    <string name="XgQualityGood">良好</string>
+    <string name="XgQualityGreat">最高</string>
+    <string name="XgQualityPoor">低速</string>
     <string name="XgQuickReaction">クイックリアクション</string>
     <string name="XgQuietVoiceWhenLocked">ロック中は音声メッセージを静かに</string>
     <string name="XgQuietVoiceWhenLockedInfo">電話がロックされている間は、ヘッドセット、車、ロック画面のボタンから音声メッセージや丸ビデオを開始、再開、進めることはできません。再生中のメッセージは最後まで再生されます。</string>
@@ -2586,6 +2590,8 @@
     <string name="XgV2RayActive">使用中</string>
     <string name="XgV2RayAdd">リンクから追加</string>
     <string name="XgV2RayAddHint">vmess://、vless://、trojan://、ss://</string>
+    <string name="XgV2RayAlreadyExists">このサーバーはすでにリストにあります</string>
+    <string name="XgV2RayCopyAll">すべてのサーバーリンクをコピー</string>
     <string name="XgV2RayEditLink">リンクとして編集</string>
     <string name="XgV2RayEmpty">サーバーはまだありません。vmess://、vless://、trojan://、ss:// のリンクから追加してください</string>
     <string name="XgV2RayInfo">アプリ内のプロキシ経由で、自分の VMess・VLESS・Trojan・Shadowsocks サーバーに Telegram を通します。有効な間は自分のプロキシの代わりになります</string>

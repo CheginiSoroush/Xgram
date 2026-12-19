@@ -110,6 +110,12 @@ object V2RayHelper {
     }
 
     @Synchronized
+    fun findSame(server: V2RayServer): V2RayServer? =
+        servers().firstOrNull {
+            it.kind == server.kind && it.host == server.host && it.port == server.port && it.secret == server.secret
+        }
+
+    @Synchronized
     fun remove(id: String) {
         val list = servers()
         list.removeAll { it.id == id }
@@ -118,6 +124,17 @@ object V2RayHelper {
             XgConfig.V2RAY_ACTIVE.value = list.firstOrNull()?.id ?: ""
         }
         restartIfRunning()
+    }
+
+    @Synchronized
+    fun replace(id: String, server: V2RayServer): Boolean {
+        val list = servers()
+        val index = list.indexOfFirst { it.id == id }
+        if (index < 0) return false
+        list[index] = server.copy(id = id)
+        store(list)
+        restartIfRunning()
+        return true
     }
 
     @Synchronized

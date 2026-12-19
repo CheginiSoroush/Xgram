@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">Стикеры</string>
     <string name="XgConfirmSendVoice">Голосовые сообщения</string>
+    <string name="XgConnectBest">Подключиться к самому быстрому</string>
     <string name="XgConnectProxyImmediately">Подключиться сразу</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">Фото профиля изменено</string>
@@ -2121,6 +2122,9 @@
     <string name="XgPushHeader">Push-уведомления</string>
     <string name="XgQrLoginMessage">1. Откройте Telegram на телефоне.\n2. Перейдите в Настройки → Устройства → Подключить десктоп.\n3. Наведите телефон на QR-код ниже.</string>
     <string name="XgQrNotFoundInImage">На этом изображении нет QR-кода</string>
+    <string name="XgQualityGood">хорошо</string>
+    <string name="XgQualityGreat">отлично</string>
+    <string name="XgQualityPoor">плохо</string>
     <string name="XgQuickReaction">Быстрая реакция</string>
     <string name="XgQuietVoiceWhenLocked">Тихие голосовые при блокировке</string>
     <string name="XgQuietVoiceWhenLockedInfo">Пока телефон заблокирован, кнопка гарнитуры, управление в машине или на экране блокировки не могут запустить, продолжить или перемотать голосовое сообщение или кружок. Уже играющее сообщение доиграет.</string>
@@ -2602,6 +2606,8 @@
     <string name="XgV2RayActive">Активный</string>
     <string name="XgV2RayAdd">Добавить из ссылки</string>
     <string name="XgV2RayAddHint">vmess://, vless://, trojan:// или ss://</string>
+    <string name="XgV2RayAlreadyExists">Этот сервер уже есть в списке</string>
+    <string name="XgV2RayCopyAll">Копировать все ссылки серверов</string>
     <string name="XgV2RayEditLink">Изменить как ссылку</string>
     <string name="XgV2RayEmpty">Серверов пока нет. Добавьте один из ссылки vmess://, vless://, trojan:// или ss://</string>
     <string name="XgV2RayInfo">Пускает Telegram через ваш сервер VMess, VLESS, Trojan или Shadowsocks через прокси внутри приложения. Пока включено, заменяет ваш прокси</string>

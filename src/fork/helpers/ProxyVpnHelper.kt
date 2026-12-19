@@ -7,6 +7,7 @@ import android.net.NetworkCapabilities
 import androidx.core.content.edit
 import com.xgram.XgConfig
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.SharedConfig
@@ -34,6 +35,7 @@ object ProxyVpnHelper {
     }
 
     fun reconcile() {
+        if (!XgConfig.AUTO_DISABLE_PROXY_ON_VPN.value && !XgConfig.PROXY_SUPPRESSED_BY_VPN.value) return
         AndroidUtilities.runOnUIThread { doReconcile() }
     }
 
@@ -60,6 +62,9 @@ object ProxyVpnHelper {
     private fun suppressProxy() {
         applying = true
         try {
+            prefs().edit {
+                putBoolean("calls_before", MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled_calls", false))
+            }
             MessagesController.getGlobalMainSettings().edit {
                 putBoolean("proxy_enabled", false)
                 putBoolean("proxy_enabled_calls", false)
@@ -76,9 +81,12 @@ object ProxyVpnHelper {
         applying = true
         try {
             XgConfig.PROXY_SUPPRESSED_BY_VPN.value = false
+            val callsBefore = prefs().getBoolean("calls_before", true)
+            prefs().edit { remove("calls_before") }
             val proxy = SharedConfig.currentProxy ?: return
             MessagesController.getGlobalMainSettings().edit {
                 putBoolean("proxy_enabled", true)
+                putBoolean("proxy_enabled_calls", callsBefore)
             }
             ConnectionsManager.setProxySettings(true, proxy.settings)
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged)
@@ -86,4 +94,7 @@ object ProxyVpnHelper {
             applying = false
         }
     }
+
+    private fun prefs() =
+        ApplicationLoader.applicationContext.getSharedPreferences("xgram_proxy_vpn", Context.MODE_PRIVATE)
 }

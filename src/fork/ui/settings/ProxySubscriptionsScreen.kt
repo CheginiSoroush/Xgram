@@ -55,6 +55,7 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
         } else {
             items.add(UItem.asButton(BUTTON_REFRESH, LocaleController.getString(R.string.XgProxySubRefresh), status))
         }
+        items.add(UItem.asButton(BUTTON_BEST, LocaleController.getString(R.string.XgConnectBest)))
         if (entries.isEmpty()) {
             items.add(UItem.asShadow(LocaleController.getString(R.string.XgProxySubEmpty)))
             return
@@ -94,6 +95,12 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
 
             item.id == BUTTON_FEEDS -> showFeedsDialog()
 
+            item.id == BUTTON_BEST -> {
+                val fastest = ProxySubscriptionsHelper.entries().minByOrNull { it.ms } ?: return
+                if (fastest.mt) connect(fastest) { ProxySubscriptionsHelper.connectMt(it) }
+                else connect(fastest) { ProxySubscriptionsHelper.connectV2(it) }
+            }
+
             item.id >= ROW_MT && item.id < ROW_V2 -> connect(shown.filter { it.mt }.getOrNull(item.id - ROW_MT)) {
                 ProxySubscriptionsHelper.connectMt(it)
             }
@@ -119,9 +126,14 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
 
     private fun pingLine(entry: Entry): String {
         val ms = LocaleController.formatString(R.string.XgProxySubPingFmt, entry.ms)
-        if (entry.mt) return ms
+        val quality = when {
+            entry.ms < 300 -> LocaleController.getString(R.string.XgQualityGreat)
+            entry.ms < 1000 -> LocaleController.getString(R.string.XgQualityGood)
+            else -> LocaleController.getString(R.string.XgQualityPoor)
+        }
+        if (entry.mt) return "$quality · $ms"
         val server = V2RayLinks.parse(entry.link)
-        return if (server == null) ms else V2RayLinks.describe(server) + " · " + ms
+        return if (server == null) quality + " · " + ms else V2RayLinks.describe(server) + " · " + quality + " · " + ms
     }
 
     private fun statusLine(): String? {
@@ -177,6 +189,7 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
         private const val BUTTON_AUTO = 1
         private const val BUTTON_REFRESH = 2
         private const val BUTTON_FEEDS = 3
+        private const val BUTTON_BEST = 4
         private const val ROW_MT = 1000
         private const val ROW_V2 = 2000
     }

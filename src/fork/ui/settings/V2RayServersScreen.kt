@@ -18,16 +18,20 @@ import org.telegram.ui.Components.UniversalAdapter
 
 class V2RayServersScreen : SettingsPageActivity() {
 
+    private val rowIds = ArrayList<String>()
+
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.XgV2RayServers)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         val servers = V2RayHelper.servers()
         val activeId = V2RayHelper.active()?.id
+        rowIds.clear()
         if (servers.isEmpty()) {
             items.add(UItem.asShadow(LocaleController.getString(R.string.XgV2RayEmpty)))
         } else {
             items.add(UItem.asHeader(LocaleController.getString(R.string.XgV2RayServers)))
             servers.forEachIndexed { index, server ->
+                rowIds.add(server.id)
                 items.add(
                     UItem.asButton(
                         SERVER_BASE + index,
@@ -40,6 +44,7 @@ class V2RayServersScreen : SettingsPageActivity() {
         }
         items.add(UItem.asButton(BUTTON_ADD, LocaleController.getString(R.string.XgV2RayAdd)))
         items.add(UItem.asButton(BUTTON_PASTE, LocaleController.getString(R.string.XgV2RayPaste)))
+        items.add(UItem.asButton(BUTTON_COPY_ALL, LocaleController.getString(R.string.XgV2RayCopyAll)))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -52,9 +57,18 @@ class V2RayServersScreen : SettingsPageActivity() {
                 if (text.isBlank()) return
                 showLinkDialog(text.trim())
             }
+            item.id == BUTTON_COPY_ALL -> {
+                val servers = V2RayHelper.servers()
+                if (servers.isEmpty()) return
+                val links = servers.joinToString("\n\n") { V2RayLinks.toLink(it) }
+                if (AndroidUtilities.addToClipboard(links) && AndroidUtilities.shouldShowClipboardToast()) {
+                    BulletinFactory.of(this).createCopyLinkBulletin().show()
+                }
+            }
 
             item.id >= SERVER_BASE -> {
-                val server = V2RayHelper.servers().getOrNull(item.id - SERVER_BASE) ?: return
+                val id = rowIds.getOrNull(item.id - SERVER_BASE)
+                val server = id?.let { wanted -> V2RayHelper.servers().firstOrNull { it.id == wanted } } ?: return
                 showServerOptions(server)
             }
         }
@@ -66,6 +80,14 @@ class V2RayServersScreen : SettingsPageActivity() {
     }
 
     private fun showLinkDialog(prefill: String) {
+        showLinkDialog(LocaleController.getString(R.string.XgV2RayAdd), prefill) { addFromLink(it) }
+    }
+
+    private fun showEditDialog(server: V2RayServer) {
+        showLinkDialog(LocaleController.getString(R.string.XgV2RayEditLink), V2RayLinks.toLink(server)) { saveEdit(server, it) }
+    }
+
+    private fun showLinkDialog(title: CharSequence, prefill: String, onSave: (String) -> Unit) {
         val ctx = context ?: return
         val input = EditTextBoldCursor(ctx).apply {
             background = Theme.createEditTextDrawable(ctx, true)
@@ -86,10 +108,10 @@ class V2RayServersScreen : SettingsPageActivity() {
         }
         showDialog(
             AlertDialog.Builder(ctx, resourceProvider)
-                .setTitle(LocaleController.getString(R.string.XgV2RayAdd))
+                .setTitle(title)
                 .setView(container)
                 .setPositiveButton(LocaleController.getString(R.string.Save)) { _, _ ->
-                    addFromLink(input.text.toString())
+                    onSave(input.text.toString())
                 }
                 .setNegativeButton(LocaleController.getString(R.string.Cancel)) { _, _ -> }
                 .create()
@@ -102,6 +124,10 @@ class V2RayServersScreen : SettingsPageActivity() {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayInvalidLink)).show()
             return
         }
+        if (V2RayHelper.findSame(server) != null) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayAlreadyExists)).show()
+            return
+        }
         if (!V2RayHelper.add(server)) {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayLimitReached)).show()
             return
@@ -109,36 +135,51 @@ class V2RayServersScreen : SettingsPageActivity() {
         refresh()
     }
 
+    private fun saveEdit(server: V2RayServer, text: String) {
+        val parsed = V2RayLinks.parseAny(text)
+        if (parsed == null) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayInvalidLink)).show()
+            return
+        }
+        val same = V2RayHelper.findSame(parsed)
+        if (same != null && same.id != server.id) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayAlreadyExists)).show()
+            return
+        }
+        if (!V2RayHelper.replace(server.id, parsed)) return
+        refresh()
+    }
+
     private fun showServerOptions(server: V2RayServer) {
-        val activeId = V2RayHelper.active()?.id
-        val items = ArrayList<CharSequence>()
-        val setActive = server.id != activeId
-        if (setActive) items.add(LocaleController.getString(R.string.XgV2RaySetActive))
-        items.add(LocaleController.getString(R.string.XgV2RayTest))
-        items.add(LocaleController.getString(R.string.XgV2RayEditLink))
-        items.add(LocaleController.getString(R.string.XgV2RayShare))
-        items.add(LocaleController.getString(R.string.Delete))
+        val actions = ArrayList<Int>()
+        if (server.id != V2RayHelper.active()?.id) actions.add(ACTION_SET_ACTIVE)
+        actions.add(ACTION_TEST)
+        actions.add(ACTION_EDIT)
+        actions.add(ACTION_SHARE)
+        actions.add(ACTION_DELETE)
+        val items = actions.map { action ->
+            when (action) {
+                ACTION_SET_ACTIVE -> LocaleController.getString(R.string.XgV2RaySetActive)
+                ACTION_TEST -> LocaleController.getString(R.string.XgV2RayTest)
+                ACTION_EDIT -> LocaleController.getString(R.string.XgV2RayEditLink)
+                ACTION_SHARE -> LocaleController.getString(R.string.XgV2RayShare)
+                else -> LocaleController.getString(R.string.Delete)
+            }
+        }
         val builder = AlertDialog.Builder(context)
         builder.setItems(items.toTypedArray()) { _, which ->
-            var at = 0
-            if (setActive && which == at++) {
-                V2RayHelper.setActive(server.id)
-                refresh()
-                return@setItems
-            }
-            when (items[which]) {
-                LocaleController.getString(R.string.XgV2RayTest) -> runTest(server)
-                LocaleController.getString(R.string.XgV2RayEditLink) -> {
-                    V2RayHelper.remove(server.id)
-                    showLinkDialog(V2RayLinks.toLink(server))
+            when (actions.getOrNull(which)) {
+                ACTION_SET_ACTIVE -> {
+                    V2RayHelper.setActive(server.id)
+                    refresh()
                 }
-
-                LocaleController.getString(R.string.XgV2RayShare) -> {
+                ACTION_TEST -> runTest(server)
+                ACTION_EDIT -> showEditDialog(server)
+                ACTION_SHARE -> {
                     AndroidUtilities.addToClipboard(V2RayLinks.toLink(server))
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.LinkCopied)).show()
                 }
-
-                LocaleController.getString(R.string.Delete) -> {
+                ACTION_DELETE -> {
                     V2RayHelper.remove(server.id)
                     refresh()
                 }
@@ -158,6 +199,7 @@ class V2RayServersScreen : SettingsPageActivity() {
                 LocaleController.getString(R.string.XgV2RayTestFailed)
             }
             AndroidUtilities.runOnUIThread {
+                if (parentActivity == null) return@runOnUIThread
                 bulletin.hide()
                 BulletinFactory.of(this)
                     .createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.XgV2RayTest), result)
@@ -174,5 +216,11 @@ class V2RayServersScreen : SettingsPageActivity() {
         private const val SERVER_BASE = 10
         private const val BUTTON_ADD = 1
         private const val BUTTON_PASTE = 2
+        private const val BUTTON_COPY_ALL = 3
+        private const val ACTION_SET_ACTIVE = 10
+        private const val ACTION_TEST = 11
+        private const val ACTION_EDIT = 12
+        private const val ACTION_SHARE = 13
+        private const val ACTION_DELETE = 14
     }
 }

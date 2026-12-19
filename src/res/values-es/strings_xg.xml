@@ -593,6 +593,7 @@ Esta acción no se puede deshacer.</string>
     <string name="XgConfirmSendGif">Confirmar antes de enviar GIFs</string>
     <string name="XgConfirmSendSticker">Confirmar antes de enviar stickers</string>
     <string name="XgConfirmSendVoice">Confirmar antes de enviar mensajes de voz</string>
+    <string name="XgConnectBest">Conectar con el más rápido</string>
     <string name="XgConnectProxyImmediately">Conectar de inmediato</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">Foto de perfil cambiada</string>
@@ -2129,6 +2130,9 @@ Aunque los concedas, un plugin todavía puede:</string>
 2. Ve a Ajustes → Dispositivos → Vincular dispositivo de escritorio.
 3. Apunta el teléfono al código QR de abajo.</string>
     <string name="XgQrNotFoundInImage">No se encontró ningún código QR en esta imagen</string>
+    <string name="XgQualityGood">bueno</string>
+    <string name="XgQualityGreat">excelente</string>
+    <string name="XgQualityPoor">malo</string>
     <string name="XgQuickReaction">Reacción rápida</string>
     <string name="XgQuietVoiceWhenLocked">Mensajes de voz silenciosos con el teléfono bloqueado</string>
     <string name="XgQuietVoiceWhenLockedInfo">Con el teléfono bloqueado, un botón de auriculares, del coche o de la pantalla de bloqueo no puede iniciar, reanudar ni avanzar un mensaje de voz o videomensaje. Un mensaje que ya se reproduce termina.</string>
@@ -2610,6 +2614,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgV2RayActive">Activo</string>
     <string name="XgV2RayAdd">Añadir desde enlace</string>
     <string name="XgV2RayAddHint">vmess://, vless://, trojan:// o ss://</string>
+    <string name="XgV2RayAlreadyExists">Este servidor ya está en la lista</string>
+    <string name="XgV2RayCopyAll">Copiar todos los enlaces de servidores</string>
     <string name="XgV2RayEditLink">Editar como enlace</string>
     <string name="XgV2RayEmpty">Aún no hay servidores. Añade uno desde un enlace vmess://, vless://, trojan:// o ss://</string>
     <string name="XgV2RayInfo">Pasa Telegram por tu servidor VMess, VLESS, Trojan o Shadowsocks mediante un proxy dentro de la aplicación. Sustituye tu proxy mientras está activado</string>

@@ -592,6 +592,7 @@
     <string name="XgConfirmSendGif">التأكيد قبل إرسال الصور المتحركة</string>
     <string name="XgConfirmSendSticker">التأكيد قبل إرسال الملصقات</string>
     <string name="XgConfirmSendVoice">التأكيد قبل إرسال الرسائل الصوتية</string>
+    <string name="XgConnectBest">الاتصال بالأسرع</string>
     <string name="XgConnectProxyImmediately">الاتصال فوراً</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>
     <string name="XgContactChangePhoto">تم تغيير صورة الملف الشخصي</string>
@@ -2141,6 +2142,9 @@
     <string name="XgPushHeader">إشعارات الدفع</string>
     <string name="XgQrLoginMessage">1. افتح Telegram على هاتفك.\n2. انتقل إلى الإعدادات ← الأجهزة ← ربط جهاز سطح المكتب.\n3. وجّه هاتفك نحو رمز QR أدناه.</string>
     <string name="XgQrNotFoundInImage">لم يُعثر على رمز QR في هذه الصورة</string>
+    <string name="XgQualityGood">جيد</string>
+    <string name="XgQualityGreat">ممتاز</string>
+    <string name="XgQualityPoor">ضعيف</string>
     <string name="XgQuickReaction">التفاعل السريع</string>
     <string name="XgQuietVoiceWhenLocked">رسائل صوتية هادئة عند القفل</string>
     <string name="XgQuietVoiceWhenLockedInfo">أثناء قفل الهاتف، لا يمكن لزر سماعة الرأس أو السيارة أو شاشة القفل بدء رسالة صوتية أو فيديو دائري أو استئنافها أو تقديمها. الرسالة التي تُشغَّل بالفعل تنتهي.</string>
@@ -2622,6 +2626,8 @@
     <string name="XgV2RayActive">نشط</string>
     <string name="XgV2RayAdd">إضافة من رابط</string>
     <string name="XgV2RayAddHint">vmess:// أو vless:// أو trojan:// أو ss://</string>
+    <string name="XgV2RayAlreadyExists">هذا الخادم موجود بالفعل في القائمة</string>
+    <string name="XgV2RayCopyAll">نسخ كل روابط الخوادم</string>
     <string name="XgV2RayEditLink">تعديل كرابط</string>
     <string name="XgV2RayEmpty">لا خوادم بعد. أضف واحداً من رابط vmess:// أو vless:// أو trojan:// أو ss://</string>
     <string name="XgV2RayInfo">يمر تيليجرام عبر خادم VMess أو VLESS أو تروجان أو Shadowsocks خاصك بواسطة وكيل داخل التطبيق. يحل محل وكيلك ما دام مفعلا</string>
