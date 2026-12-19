@@ -140,7 +140,8 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
 - [x] **انتشار: v13.4.6-release.20** (۲۰۲۶-۱۲-۱۹): ران اول (50478440083) با ۱۳ خطای کامپایل شکست — openTabByKey مرجع نشست بیرونی را گم کرده بود + در این کدبیس dp فقط float می‌گیرد (۱۰ فراخوانی) + پچ ChatActivity باید در فهرست استثناهای پلاگین‌لِس می‌بود؛ فیکس 3482f0d01 → ران دوم (50480353746) هر ۶ جاب سبز؛ هر دو APK (2026121900) + پست @Xgram_hub + بدنهٔ نوت از changelogs/20261219.md درست خوانده شد (اصلاح مکانیزم نوت‌ها کار می‌کند)؛ setup.ts حالا پلاگین‌فقط‌ها را در یک لیست نگه می‌دارد
 - [x] **Stage D** تحویل شد (۲۰۲۶-۱۲-۱۹، رکورد کامل §۱۱) — گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
       selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
-- [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
+- [x] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
+      (ممیزی شد — حکم‌ها: material-you/paranoia/M²Gram/ocean_tools ← N، bot_account_router ← منتظر سورس؛ ثبت در کامیت 41e7746 و mission-board)
 - [x] بدنهٔ ریلیز ۱۹ فقط متن کامیت brand را داشت نه Stage C را — **دو ریشه و هر دو رفع شد**:
       (۱) `'release'` داخل `SERVICE_AREAS` در `assets/release/lib.ts` بود و کامیت‌های فیچرِ `[release]`
       را از فهرست نوت‌ها می‌انداخت (بدنهٔ release.14 هم به همین دلیل خالی بود) → حذف شد و prefix در
