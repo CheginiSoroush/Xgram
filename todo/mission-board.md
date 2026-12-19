@@ -449,8 +449,25 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] Kotlin (`PluginSurfaceActivity`): رندرر درخت تم‌شده روی واژگان مشترک (column/row/stack/text/image/check/button/select/slider/header/separator/progress/spacer/divider/native)، منابع تصویر fs پلاگین (نمونه‌برداری‌شده) + xg://، ژست‌های tap/long-press، انکر منو با View.tag، دکمهٔ چسبان پایین با insets؛ PluginUi: رجیستری openSurfaces + مسیر invalidate/منو/detach
 - [x] SDK: types واژگان سرفیس در common.d.ts (UINode/UISurface + ۹ کارخانه با ژست‌ها و grow) — درج تمیز ۱۳۲ خطی
 - [x] push با [release] → build release+tg → تست دستگاهی مرحلهٔ A
-- [ ] ماندهٔ مرحلهٔ A برای بچ بعد (روی موتور تأییدشدهٔ دستگاه): Music Uploader picker v2 (کاورها) + پاپ‌آپ AniList؛ سپس Stage B (pager/grid/drag → video_feed + کانبان)
+- [x] ماندهٔ مرحلهٔ A تحویل شد: Music Uploader picker v2 (کاورها، جستجو، شمارش انتخاب) + پاپ‌آپ AniList در release.16 (کامیت c288aae)؛ سپس Stage B در release.17 و Stage C در release.19 — بخش بعدی را ببینید
 
 - [x] نتیجهٔ مرحلهٔ A: ران اول (50015512137) کامپایل Kotlin را شکست — ۱۰ خطا (union type صفحه/سرفیس در openMenu برخورد با makeOptions، createFrame دو-آرگومانه، setRoundRect float، سایه‌خوردن text در apply، RadioItemOptions نیازمند SettingsPageActivity)؛ ران دوم (50020827797 روی 46d6645) بعد از رفع هر ۱۰ خطا **سبز کامل**: Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه success
 - [x] **ریلیز live: v13.4.6-release.12** (versionCode 2026121710 > 1700 — ترتیب آپدیتر درست): xgram-arm64 + xgram-plugins-arm64 هر دو 2026121710؛ پست کانال «Upload to Telegram» success؛ Publish changelog to website skipped (مطابق روال، فال‌بک gh-pages جدا انجام می‌شود)
 - [x] تست دستگاهی مرحلهٔ A اکنون روی عهدهٔ کاربر: نصب release.12 از کانال و باز کردن پلاگینی که xg.ui.surface می‌سازد (پلاگین proof — Music Uploader v2 — در بچ بعدی می‌آید تا روی موتور تأییدشده ساخته شود)
+
+## Stage B و Stage C پیاده و منتشر شد — ریلیزهای 15 تا 19 (۲۰۲۶-۱۲-۱۸)
+
+> خلاصهٔ ادغام‌شده از چک‌پوینت کامل `todo/ui-api-stages.md` (نقشهٔ ریلیزهای 12-19، جزئیات فنی هر مرحله، چک‌لیست تست دستگاه ۸ موردی).
+
+- [x] release.15 (`4f7fc68`) — لوگوی Prism (ریبون-X شفق قطبی + هواپیمای کاغذی)
+- [x] release.16 (`c288aae`) — پورت‌های مرحلهٔ A: Music Uploader 1.1 + AniList 1.1 روی xg.ui.surface
+- [x] release.17 (`e749a15`/`e7634a1`) — مرحلهٔ B (حرکت): pager/grid/drag/onLoadMore؛ پلاگین‌های Video-Feed و Kanban
+- [x] release.18 (`ee5c5e5`) — فیکس ترکیب‌بندی آیکون Prism (ناحیهٔ امن لانچر ۶۳٪، بدون درز بوم، ماسک اسپلش)
+- [x] release.19 (`624883a`/`c01e6dd`) — مرحلهٔ C (وب — xg.web): صفحهٔ مرورگر فقط-https، تب دائمی ماندگار پس از ری‌استارت، پل پیام توکن‌دار دوسویه؛ ۴ گرانت web.open/web.tabs/web.bridge/web.script؛ پلاگین proof: Web Companion 1.0.0 — کاتالوگ به **۴۸ پلاگین** رسید
+- [x] تست دستگاهی مراحل B/C روی عهدهٔ کاربر: چک‌لیست ۸ موردی در `todo/ui-api-stages.md` §۹ (Video-Feed سوایپ، Kanban درگ، Web Companion باز کردن/پل/تب دائمی، واگذاری لینک غیر-http، پاک‌سازی تب با حذف افزونه، نمایش ۴ گرانت web.* در ۱۰ لوکیل)
+- [x] فیکس بدنهٔ ریلیز ۱۹: دو ریشه (فیلتر SERVICE_AREAS در assets/release/lib.ts + نبود changelog فایل 20261217/18) هر دو رفع شد؛ بدنه با PATCH مستقیم API اصلاح شد و مکانیزم metadata در کامیت 3885321 سیم‌کشی مجدد شد
+
+**ماندهٔ این ماموریت:**
+- [ ] **C.2**: UI نوار تب هاست (نمایش تب‌های دائمی وب افزونه‌ها در خود برنامه) + اتصال scope بات/چت برای xg.web
+- [ ] **مرحلهٔ D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
+- [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
