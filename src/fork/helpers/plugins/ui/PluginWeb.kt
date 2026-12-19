@@ -190,16 +190,19 @@ object PluginWeb {
     /** host ui open path: finds the live session owning this plugin tab and opens it bridged */
     fun openTabByKey(installId: String, tabKey: String) {
         mainHandler.post {
-            val hit = tabs.entries.asSequence()
+            val sessionHit = tabs.entries.asSequence()
                 .firstOrNull { it.key.plugin.id == installId }
-                ?.value
-                ?.entries
-                ?.firstOrNull { it.value.optString("tabKey") == tabKey }
-            if (hit != null) {
-                val (tabId, spec) = hit
-                val activity = PluginWebViewActivity(hit.key, tabId, spec.optString("url"), spec.optString("title"), spec, isTab = true)
-                openTabViews.getOrPut(hit.key) { HashMap() }[tabId] = activity
-                LaunchActivity.getSafeLastFragment()?.presentFragment(activity)
+            if (sessionHit != null) {
+                val session = sessionHit.key
+                val entry = sessionHit.value.entries.asSequence()
+                    .firstOrNull { it.value.optString("tabKey") == tabKey }
+                if (entry != null) {
+                    val tabId = entry.key
+                    val spec = entry.value
+                    val activity = PluginWebViewActivity(session, tabId, spec.optString("url"), spec.optString("title"), spec, isTab = true)
+                    openTabViews.getOrPut(session) { HashMap() }[tabId] = activity
+                    LaunchActivity.getSafeLastFragment()?.presentFragment(activity)
+                }
             }
         }
     }
