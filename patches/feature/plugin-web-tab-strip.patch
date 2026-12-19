@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 19 Dec 2026 13:30:00 +0000
+Subject: web tabs: C.2 host tab strip — chip row under the chat header for
+ xg.web persistent tabs (bot/chat scope pinning, tap opens via the live
+ session with the bridge attached)
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1193,6 +1193,7 @@
+     // xgram: swipe actions (ported from exteraGram's swipe system; stock swipe-to-reply
+     // stays untouched while the master toggle is off)
+     private com.xgram.ui.swipe.XgSwipeActionsHelper swipeActionsHelper;
++    private com.xgram.helpers.plugins.ui.WebTabStripHelper xgWebTabStripHelper;
+ 
+     private boolean xgSwipeActionsEnabled() {
+         return com.xgram.XgConfig.SWIPE_ACTIONS_ENABLED.getValue() && swipeActionsHelper != null;
+@@ -3669,6 +3670,7 @@
+         }
+         AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
+         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
++        if (xgWebTabStripHelper != null) xgWebTabStripHelper.destroy(); // [XG-WEB-TABS]
+         TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
+         getMessagesController().setSkipPeerDialogOnLoad(classGuid, false);
+         super.onFragmentDestroy();
+@@ -8457,6 +8459,8 @@
+             contentView.addView(hashtagSearchTabs, LayoutHelper.createFrameMarginPx(LayoutHelper.MATCH_PARENT, NonIslandHelper.chatElements() ? NonIslandHelper.FOLDERS_BAR_HEIGHT_DP : 50, Gravity.FILL_HORIZONTAL | Gravity.TOP, 0, NonIslandHelper.chatElements() ? 0 : -dp(5), 0, 0));
+         }
+         contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP));
++        xgWebTabStripHelper = new com.xgram.helpers.plugins.ui.WebTabStripHelper(this, topPanelLayout); // [XG-WEB-TABS] C.2 host tab strip
++        xgWebTabStripHelper.refresh();
+ 
+         contentView.addView(actionBar);
+ 
+@@ -32703,6 +32707,7 @@
+         checkShowBlur(false);
+         xg_updateMenuSlotAvatar();
+         com.xgram.helpers.chat.AttachMinimizeHelper.syncBadge(this);
++        if (xgWebTabStripHelper != null) xgWebTabStripHelper.refresh(); // [XG-WEB-TABS] rebuild strip from the live tab registry
+         activityResumeTime = System.currentTimeMillis();
+         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
+             // the chat was kept open (back stack, app in background): the bot's description is not pushed by the server

@@ -152,6 +152,58 @@ object PluginWeb {
         }
     }
 
+    /** a registered persistent tab as the host ui sees it (C.2 strip) */
+    data class LiveTab(
+        val session: PluginSession,
+        val tabId: Long,
+        val tabKey: String,
+        val title: String,
+        val url: String,
+        /** the serialized `scope` the engine stored, or null when the plugin left it unset */
+        val scope: String?,
+    )
+
+    /**
+     * snapshot of every registered tab across live sessions (ui thread; the engine re-registers
+     * on each boot, so this is the authoritative view for the host tab strip)
+     */
+    fun liveTabs(): List<LiveTab> {
+        if (Looper.myLooper() != Looper.getMainLooper()) return emptyList()
+        val out = ArrayList<LiveTab>()
+        for ((session, specs) in tabs) {
+            for ((tabId, spec) in specs) {
+                out.add(
+                    LiveTab(
+                        session = session,
+                        tabId = tabId,
+                        tabKey = spec.optString("tabKey"),
+                        title = spec.optString("title"),
+                        url = spec.optString("url"),
+                        scope = spec.optString("scope").takeIf { it.isNotEmpty() },
+                    )
+                )
+            }
+        }
+        return out
+    }
+
+    /** host ui open path: finds the live session owning this plugin tab and opens it bridged */
+    fun openTabByKey(installId: String, tabKey: String) {
+        mainHandler.post {
+            val hit = tabs.entries.asSequence()
+                .firstOrNull { it.key.plugin.id == installId }
+                ?.value
+                ?.entries
+                ?.firstOrNull { it.value.optString("tabKey") == tabKey }
+            if (hit != null) {
+                val (tabId, spec) = hit
+                val activity = PluginWebViewActivity(hit.key, tabId, spec.optString("url"), spec.optString("title"), spec, isTab = true)
+                openTabViews.getOrPut(hit.key) { HashMap() }[tabId] = activity
+                LaunchActivity.getSafeLastFragment()?.presentFragment(activity)
+            }
+        }
+    }
+
     /** the plugin was uninstalled: its persisted tabs die with it */
     fun wipeTabs(installId: String) {
         persistExecutor.execute { tabsFile(installId).delete() }

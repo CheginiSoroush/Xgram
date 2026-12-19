@@ -2023,6 +2023,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">ممنوحة مسبقًا</string>
     <string name="XgPluginUpdatePermissionsNone">هذا التحديث لا يطلب أي أذونات جديدة.</string>
     <string name="XgPluginUpdateTitle">تحديث الإضافة</string>
+    <string name="XgPluginWebTabStrip">تبات الويب</string>
     <string name="XgPolls">الاستطلاعات</string>
     <string name="XgPoweredByProvider">الترجمات مقدَّمة من %1$s.</string>
     <string name="XgPredictiveBack">الرجوع التنبؤي</string>

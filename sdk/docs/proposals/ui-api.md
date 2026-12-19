@@ -285,7 +285,7 @@ covers one stage's tests.)
 | --- | --- | --- |
 | **A — surfaces core** | `surface/column/row/text/image/check/button/progress/overlays/toolbar/bottomButton`, gestures tap family, multi-select columns; Rust tests + `PluginSurfaceActivity` | Music Uploader picker v2 (covers, real multi-select) + AniList popup |
 | **B — motion (implemented)** | `pager` + snap, `grid`, drag & drop zones, `onLoadMore` | video_feed port + Telegram Kanban port |
-| **C — web (v1 implemented)** | `xg.web` open + tabs + bridge | web-companion plugin (open + bridged tab + script echo); bot/chat strip UI is C.2 |
+| **C — web (implemented)** | `xg.web` open + tabs + bridge | web-companion plugin (open + bridged tab + script echo); host tab strip with bot/chat scope pinning shipped as C.2 |
 | **D — view hooks** | selection/search/share/loader/cursor hooks + their native wiring | the remaining Tier B view-family ports, judged case by case |
 
 Stage A alone retires the largest block (pickers/popups) without touching WebView

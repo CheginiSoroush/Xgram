@@ -2014,6 +2014,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgPluginUpdatePermissionsKeptTitle">Già concessi</string>
     <string name="XgPluginUpdatePermissionsNone">Questo aggiornamento non richiede nuovi permessi.</string>
     <string name="XgPluginUpdateTitle">Aggiorna plugin</string>
+    <string name="XgPluginWebTabStrip">Schede web</string>
     <string name="XgPolls">Sondaggi</string>
     <string name="XgPoweredByProvider">Traduzioni fornite da %1$s.</string>
     <string name="XgPredictiveBack">Indietro predittivo</string>

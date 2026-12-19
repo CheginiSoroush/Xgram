@@ -1991,6 +1991,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">已授予</string>
     <string name="XgPluginUpdatePermissionsNone">此更新不请求任何新权限。</string>
     <string name="XgPluginUpdateTitle">更新插件</string>
+    <string name="XgPluginWebTabStrip">网页标签</string>
     <string name="XgPolls">投票</string>
     <string name="XgPoweredByProvider">翻译由 %1$s 提供支持。</string>
     <string name="XgPredictiveBack">预测式返回</string>

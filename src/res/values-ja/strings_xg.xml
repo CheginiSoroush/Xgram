@@ -1991,6 +1991,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">付与済み</string>
     <string name="XgPluginUpdatePermissionsNone">この更新は新しい権限を要求しません。</string>
     <string name="XgPluginUpdateTitle">プラグインを更新</string>
+    <string name="XgPluginWebTabStrip">ウェブタブ</string>
     <string name="XgPolls">アンケート</string>
     <string name="XgPoweredByProvider">翻訳提供: %1$s</string>
     <string name="XgPredictiveBack">予測的「戻る」</string>

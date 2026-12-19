@@ -126,7 +126,11 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
 8. برگهٔ نصب: چهار گرانت web.* در هر ۱۰ لوکیل درست نمایش داده می‌شوند
 
 ## ۱۰. مانده‌ها و فالوآپ
-- [ ] **C.2**: UI نوار تب هاست + اتصال scope بات/چت برای xg.web
+- [x] **C.2** تحویل شد (۲۰۲۶-۱۲-۱۹): UI نوار تب هاست + اتصال scope بات/چت —
+      `PluginWeb` دو API تازه گرفت (`liveTabs()` رجیستری زندهٔ همهٔ نشست‌ها + `openTabByKey()` مسیر باز کردن از سمت هاست با پل وصل)؛
+      `WebTabStripHelper` ردیف چیپ زیر هدر چت (روی `topPanelLayout`) می‌سازد: scope بات/چت فقط در چت همان id، scope global/خالی همه‌جا؛
+      rebuild روی attach و هر onResume؛ پچ `feature/plugin-web-tab-strip.patch` (۵ خط ChatActivity: فیلد + attach بعد از topPanelLayout + refresh در onResume + destroy در onFragmentDestroy) عضو انتهای `series` — git apply + lint-patches سبز، check-translations ۰ مشکل، استرینگ a11y در ۱۰ لوکیل؛
+      بدون تغییر rust/SDK types (موتور scope را از قبل اعتبارسنجی و منتقل می‌کرد)؛ اسکریپت‌ها همان مرز v1 — هر آبجکت اپی از JS وب‌ویو دست‌نیافتنی
 - [ ] **Stage D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
       selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
