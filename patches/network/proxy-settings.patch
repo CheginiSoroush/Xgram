@@ -187,7 +187,7 @@ index 0000000..0000000 100644
      private ClipboardManager clipboardManager;
  
      private boolean addingNewProxy;
-+    private boolean xg_connectImmediately = true;
++    private boolean xg_connectImmediately = com.xgram.XgConfig.PROXY_CONNECT_IMMEDIATE.getValue();
  
      private SharedConfig.ProxyInfo currentProxyInfo;
  
