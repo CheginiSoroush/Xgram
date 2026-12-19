@@ -230,8 +230,8 @@ object PluginHooks : SessionResource {
             val layout = field.layout
             val line = layout.getLineForOffset(selStart)
             val x = layout.getPrimaryHorizontal(selStart) - field.scrollX
-            val top = layout.getLineTop(line) + field.extendedPaddingTop - field.scrollY
-            val bottom = layout.getLineBottom(line) + field.extendedPaddingTop - field.scrollY
+            val top = (layout.getLineTop(line) + field.extendedPaddingTop - field.scrollY).toFloat()
+            val bottom = (layout.getLineBottom(line) + field.extendedPaddingTop - field.scrollY).toFloat()
             val color = parseColor(specString(HOOK_CURSOR, "color")) ?: 0x9E7BFF
             glowPaint.color = color
             glowPaint.alpha = 56
@@ -245,10 +245,12 @@ object PluginHooks : SessionResource {
 
     private val glowPaint: Paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    private fun parseColor(raw: String): Int? = try {
-        android.graphics.Color.parseColor(raw)
-    } catch (_: Exception) {
-        null
+    private fun parseColor(raw: String?): Int? = raw?.let {
+        try {
+            android.graphics.Color.parseColor(it)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /** the engine is going away: retire everything this session owned */
