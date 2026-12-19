@@ -184,8 +184,12 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
   CI فقط `xg build` می‌زند نه `xg check`): `shared/util.ts` (`'title' in peer` برای narrowing
   یونیون tl) و `persian-typography` (transform جنریک با قید offset/length)؛
   lint-patches همان هشدارهای پایه؛ پس از این‌ها `xg check` کامل سبز (۳۸ پلاگین + typecheck)
-- انتشار: push با `[release]` → dispatch خودکار release+tg → **v13.4.6-release.21**
-  (versionCode 2026121910 — اسلات دوم امروز)؛ تست دستگاهی §۹ پایین: ۵ مورد هوک اضافه شد
+- انتشار: push با `[release]` → dispatch خودکار release+tg؛ ران اول (50523358118) لگ Build plugins
+  را با ۵ خطای کامپایل Kotlin در PluginHooks شکست (دقیقاً همان کلاس درس C.2: `parseColor` باید
+  `String?` می‌گرفت — رنگ spec مکان‌نما اختیاری است — و top/bottom درخشش باید `.toFloat()` می‌شدند
+  چون مختصات خط در این کدبیس Int است)؛ فیکس `0fc9929` → دیسپچ دستی (الگوی فیکس C.2) ران دوم
+  (50524990336) → **v13.4.6-release.21** (versionCode 2026121910 — اسلات دوم امروز)؛
+  تست دستگاهی §۹ پایین: ۵ مورد هوک اضافه شد
 
 ---
 *ثبت‌شده ۲۰۲۶-۱۲-۱۸ — push مستقیم با PAT طبق قانون طلایی ۳ (بدون gh CLI، بدون پلاگین)؛ کامیت‌های doc-only بدون برچسب ریلیز — تریگر CI نیستند.*
