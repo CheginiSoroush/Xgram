@@ -469,5 +469,11 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 
 **ماندهٔ این ماموریت:**
 - [x] **C.2** تحویل و منتشر شد — **v13.4.6-release.20** (۲۰۲۶-۱۲-۱۹، versionCode 2026121900): نوار تب هاست + scope بات/چت — چیپ‌ردیف زیر هدر چت از رجیستری زندهٔ `PluginWeb`، باز کردن با پل وصل از نشست زندهٔ افزونه؛ ران اول ۱۳ خطای کامپایل → فیکس 3482f0d01 → ران دوم سبز کامل؛ جزئیات در `todo/ui-api-stages.md` §۱۰
-- [ ] **مرحلهٔ D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
+- [x] **مرحلهٔ D** تحویل و منتشر شد — **v13.4.6-release.21** (۲۰۲۶-۱۲-۱۹، versionCode 2026121910):
+      `xg.ui.hooks` — پنج هوک هدفمند (onSelection/onSearchResults/registerShareHandler/onMediaLoader/onCursor)
+      با گرانت جدا، یک اسلات per هوک per پلاگین، spec اعلانی سخت‌گیرانه (کلید/استایل ناشناخته throw)،
+      تختیم ۳۰/ثانیهٔ مکان‌نما دوطرفه؛ رویدادها فقط «شکل» می‌برند نه محتوا؛ پنج پچ fork مینیمال gated؛
+      پلاگین proof: **Hooks Demo 1.0.0** — کاتالوگ **۴۹ پلاگین**؛ rust ۱۸ تست (سوئیت ۸۴۹ پاس)؛
+      `xg check` کامل سبز شد (۴ خطای تایپ pre-existing از d80330f رفع شد)؛ جزئیات در `todo/ui-api-stages.md` §۱۱؛
+      تست دستگاهی: §۹ آیتم‌های ۹-۱۲
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools

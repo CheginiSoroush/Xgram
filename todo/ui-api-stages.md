@@ -1,8 +1,7 @@
-# ماموریت «سطح بعدی پلتفرم» — سند UI API و مراحل A/B/C — چک‌پوینت ۲۰۲۶-۱۲-۱۸
+# ماموریت «سطح بعدی پلتفرم» — سند UI API و مراحل A/B/C/D — چک‌پوینت ۲۰۲۶-۱۲-۱۹
 
-این فایل حافظهٔ ماموریت UI API است. بخش‌های Stage B و C هرگز در `mission-board.md` ثبت نشدند
-(ثبتِ موقت در `PROJECT_STATE.md` خارج از ریپو رفته بود)؛ این فایل جای خالی را پر می‌کند و در
-فرصت بعد باید به برد اصلی منتقل/ادغام شود.
+این فایل حافظهٔ ماموریت UI API است. خلاصهٔ ادغام‌شدهٔ آن در `todo/mission-board.md` هست؛
+این فایل جزئیات فنی هر مرحله را نگه می‌دارد.
 
 ## نقشهٔ ریلیزهای این ماموریت (تأییدشده با API)
 
@@ -16,6 +15,8 @@
 | 17 | `e749a15` | Stage B — pager/grid/drag + Video-Feed و Kanban (با فیکس کامپایل) |
 | 18 | `ee5c5e5` | فیکس ترکیب‌بندی آیکون Prism (شکایت «صورتی غالب») |
 | 19 | `c01e6dd` | Stage C — xg.web + Web Companion (موتور `624883a` + فیکس کامپایل) |
+| 20 | `3482f0d` | C.2 — نوار تب هاست + scope بات/چت (ران اول ۱۳ خطا، فیکس، ران دوم سبز) |
+| 21 | این پوش | Stage D — xg.ui.hooks + Hooks Demo (رکورد در §۱۱) |
 
 APK برای نصب/تست دستگاه: **xgram-plugins-arm64** در هر ریلیز (موتور پلاگین داخلش است).
 
@@ -124,6 +125,11 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
 6. لینک غیر-http از وب‌ویو به سیستم واگذار می‌شود؛ بارگذاری فقط https
 7. حذف افزونه → تب دائمی‌اش پاک می‌شود
 8. برگهٔ نصب: چهار گرانت web.* در هر ۱۰ لوکیل درست نمایش داده می‌شوند
+**د — هوک‌ها (Stage D):**
+9. Hooks Demo: روشن/خاموش کردن هر هوک؛ انتخاب چندتایی در یک چت → لاگ active/count؛ جستجوی گلوبال → لاگ query/results
+10. لودر نئونی: با هوک لودر روشن، دانلود مدیا قوس رنگی + لیبل درصدی می‌گیرد
+11. درخشش مکان‌نما: با glow روشن، خط درخشان در فیلد ورودی چت روی caret می‌نشیند (تختیم ۳۰/ثانیه)
+12. برگهٔ نصب: پنج گرانت ui.hooks.* در هر ۱۰ لوکیل درست نمایش داده می‌شوند
 
 ## ۱۰. مانده‌ها و فالوآپ
 - [x] **C.2** تحویل شد (۲۰۲۶-۱۲-۱۹): UI نوار تب هاست + اتصال scope بات/چت —
@@ -132,7 +138,7 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
       rebuild روی attach و هر onResume؛ پچ `feature/plugin-web-tab-strip.patch` (۵ خط ChatActivity: فیلد + attach بعد از topPanelLayout + refresh در onResume + destroy در onFragmentDestroy) عضو انتهای `series` — git apply + lint-patches سبز، check-translations ۰ مشکل، استرینگ a11y در ۱۰ لوکیل؛
       بدون تغییر rust/SDK types (موتور scope را از قبل اعتبارسنجی و منتقل می‌کرد)؛ اسکریپت‌ها همان مرز v1 — هر آبجکت اپی از JS وب‌ویو دست‌نیافتنی
 - [x] **انتشار: v13.4.6-release.20** (۲۰۲۶-۱۲-۱۹): ران اول (50478440083) با ۱۳ خطای کامپایل شکست — openTabByKey مرجع نشست بیرونی را گم کرده بود + در این کدبیس dp فقط float می‌گیرد (۱۰ فراخوانی) + پچ ChatActivity باید در فهرست استثناهای پلاگین‌لِس می‌بود؛ فیکس 3482f0d01 → ران دوم (50480353746) هر ۶ جاب سبز؛ هر دو APK (2026121900) + پست @Xgram_hub + بدنهٔ نوت از changelogs/20261219.md درست خوانده شد (اصلاح مکانیزم نوت‌ها کار می‌کند)؛ setup.ts حالا پلاگین‌فقط‌ها را در یک لیست نگه می‌دارد
-- [ ] **Stage D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
+- [x] **Stage D** تحویل شد (۲۰۲۶-۱۲-۱۹، رکورد کامل §۱۱) — گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
       selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
 - [x] بدنهٔ ریلیز ۱۹ فقط متن کامیت brand را داشت نه Stage C را — **دو ریشه و هر دو رفع شد**:
@@ -142,7 +148,44 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
       (۲) ترک `release` نوت را از `changelogs/<buildDate>.md` می‌خواند که از ۲۰۲۶-۱۲-۱۰ وجود نداشت
       → فایل‌های 20261217/20261218 نوشته شدند (buildDate = تاریخ سادهٔ YYYYMMDD طبق version.ts).
       بدنهٔ ریلیز ۱۹ هم با PATCH مستقیم API اصلاح شد (HTTP 200)
-- [ ] این چک‌پوینت در فرصت بعدی به `mission-board.md` منتقل/ادغام شود
+- [x] این چک‌پوینت به `mission-board.md` ادغام شد (بخش Stage B/C آنجا خلاصه شده؛ Stage D رکورد §۱۱ این فایل + ردیف برد)
+
+## ۱۱. Stage D — xg.ui.hooks (هوک‌های view، ۲۰۲۶-۱۲-۱۹)
+- موتور `hooks.rs` (۳۶۷ خط): پنج هوک `HOOK_SELECTION/SEARCH/SHARE/LOADER/CURSOR`؛ گرانت تابع‌به‌تابع
+  (`ui.hooks.*` پنج‌گانه، tier neutral، scopes none)؛ **یک اسلات هندلر per هوک per پلاگین** —
+  ثبت مجدد جایگزین می‌کند؛ object برگشتی `setSpec`/`remove` با خطای `handle-expired` بعد از remove؛
+  اعتبارسنجی سخت‌گیرانهٔ spec اعلانی (کلید ناشناخته/استایل ناشناخته → TypeError، سقف ۳۲KB،
+  style مجاز loader: default/percent/neon، کلیدهای share: suppressStock، cursor: glow/color)؛
+  **تختیم ۳۰/ثانیهٔ مکان‌نما دوطرفه** (موتور CURSOR_MIN_INTERVAL_MS=33 + سمت هاست همان)؛
+  `dispatch_event` با گارد unloading + لاگ هندلر مفقود؛ dispose همهٔ اسلات‌ها را خالی می‌کند؛
+  ۱۸ تست (سوئیت کامل ۸۴۹ پاس / همان ۳ خطای محیطی pre-existing)؛ JNI: export جدید
+  `nativeUiHookEvent` + bridge `on_ui_hooks_set` (uiHooksSet(I,String)String) + HooksHost برای JniBridge
+- Kotlin `PluginHooks.kt` (۲۵۸ خط): رجیستری session→hook-kinds فقط main-thread؛ spec فعال per هوک
+  (جدیدترین ثبت برنده)؛ رویدادسازها JSON دستی امن (selection: active/count/dialogId؛ search:
+  query-quoted/scope global/results/done؛ share: kind/mime/hasText/fileCount/dialogId از اولین پیام؛
+  cursor: selStart/selEnd/x/y از Layout)؛ `suppressShareSheet()` گیت‌های spec؛ کمکی‌های لودر
+  (loaderColor/loaderPercentLabel/loaderNeon/loadingProgressPaint)؛ `drawCursorGlow` دو مستطیل
+  آلفا-پله‌ای در onDraw؛ detach session → retire
+- پنج پچ مینیمال عضو انتهای `series` (بخش xg.ui.hooks) — همه gated با `hasListeners` (سربار صفر
+  وقتی هوکی ثبت نشده): `ui-hooks-selection.patch` (ChatActivity: dispatch در آپدیت/خروج action mode)،
+  `ui-hooks-search.patch` (DialogsSearchAdapter: dispatch بعد از notifyDataSetChanged)،
+  `ui-hooks-share.patch` (ShareAlert: override show() برای suppressStock + dispatch در سازنده)،
+  `ui-hooks-loader.patch` (ChatMessageCell: تینت نئونی radialProgress + لیبل درصدی + paint تینت‌شده)،
+  `ui-hooks-cursor.patch` (EditTextEffects: dispatch روی selection change + drawCursorGlow در onDraw)؛
+  هر پنج‌تا در `pluginsOnlySeriesEntries` استثنا شدند (به PluginHooks وابسته‌اند)
+- SDK: types `xg.ui.hooks` در common.d.ts (LoaderSpec/CursorSpec/Hook + پنج تابع با داک کامل)؛
+  بخش «View hooks» در ui.md (جدول هوک/گرانت/پی‌لود/رسم + مثال)؛ grants.json +۵؛
+  generate-grants دوباره GrantCatalog.kt + GrantPresentations.kt را ساخت؛ استرینگ گرانت ×۱۰ لوکیل؛
+  check-translations ۰ مشکل؛ وضعیت proposal → **Stages A+B+C+D implemented**
+- پلاگین proof: **Hooks Demo 1.0.0** — toggle هر پنج هوک از صفحهٔ افزونه، لاگ ۲۰تایی روی سرفیس
+  Stage A، spec نئونی لودر + درخشش مکان‌نما؛ کاتالوگ ۴۸→**۴۹**؛ بیلد بایت‌به‌بایت با asset و
+  sha256 کاتالوگ یکسان (`e753dfac…`، 10457 بایت)
+- فیکس‌های تایپ pre-existing که `xg check` را سبز کردند (از کامیت قدیمی d80330f بی‌صدا بودند چون
+  CI فقط `xg build` می‌زند نه `xg check`): `shared/util.ts` (`'title' in peer` برای narrowing
+  یونیون tl) و `persian-typography` (transform جنریک با قید offset/length)؛
+  lint-patches همان هشدارهای پایه؛ پس از این‌ها `xg check` کامل سبز (۳۸ پلاگین + typecheck)
+- انتشار: push با `[release]` → dispatch خودکار release+tg → **v13.4.6-release.21**
+  (versionCode 2026121910 — اسلات دوم امروز)؛ تست دستگاهی §۹ پایین: ۵ مورد هوک اضافه شد
 
 ---
 *ثبت‌شده ۲۰۲۶-۱۲-۱۸ — push مستقیم با PAT طبق قانون طلایی ۳ (بدون gh CLI، بدون پلاگین)؛ کامیت‌های doc-only بدون برچسب ریلیز — تریگر CI نیستند.*
