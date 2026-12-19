@@ -131,6 +131,7 @@ Kanban 1.0.0، Web Companion 1.0.0 — همه با تأیید بایت‌به‌
       `WebTabStripHelper` ردیف چیپ زیر هدر چت (روی `topPanelLayout`) می‌سازد: scope بات/چت فقط در چت همان id، scope global/خالی همه‌جا؛
       rebuild روی attach و هر onResume؛ پچ `feature/plugin-web-tab-strip.patch` (۵ خط ChatActivity: فیلد + attach بعد از topPanelLayout + refresh در onResume + destroy در onFragmentDestroy) عضو انتهای `series` — git apply + lint-patches سبز، check-translations ۰ مشکل، استرینگ a11y در ۱۰ لوکیل؛
       بدون تغییر rust/SDK types (موتور scope را از قبل اعتبارسنجی و منتقل می‌کرد)؛ اسکریپت‌ها همان مرز v1 — هر آبجکت اپی از JS وب‌ویو دست‌نیافتنی
+- [x] **انتشار: v13.4.6-release.20** (۲۰۲۶-۱۲-۱۹): ران اول (50478440083) با ۱۳ خطای کامپایل شکست — openTabByKey مرجع نشست بیرونی را گم کرده بود + در این کدبیس dp فقط float می‌گیرد (۱۰ فراخوانی) + پچ ChatActivity باید در فهرست استثناهای پلاگین‌لِس می‌بود؛ فیکس 3482f0d01 → ران دوم (50480353746) هر ۶ جاب سبز؛ هر دو APK (2026121900) + پست @Xgram_hub + بدنهٔ نوت از changelogs/20261219.md درست خوانده شد (اصلاح مکانیزم نوت‌ها کار می‌کند)؛ setup.ts حالا پلاگین‌فقط‌ها را در یک لیست نگه می‌دارد
 - [ ] **Stage D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like
       selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools

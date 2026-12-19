@@ -468,6 +468,6 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] فیکس بدنهٔ ریلیز ۱۹: دو ریشه (فیلتر SERVICE_AREAS در assets/release/lib.ts + نبود changelog فایل 20261217/18) هر دو رفع شد؛ بدنه با PATCH مستقیم API اصلاح شد و مکانیزم metadata در کامیت 3885321 سیم‌کشی مجدد شد
 
 **ماندهٔ این ماموریت:**
-- [x] **C.2** تحویل شد (۲۰۲۶-۱۲-۱۹، با بیلد بعدی منتشر می‌شود): نوار تب هاست + scope بات/چت — چیپ‌ردیف زیر هدر چت از رجیستری زندهٔ `PluginWeb`، باز کردن با پل وصل از نشست زندهٔ افزونه؛ جزئیات در `todo/ui-api-stages.md` §۱۰
+- [x] **C.2** تحویل و منتشر شد — **v13.4.6-release.20** (۲۰۲۶-۱۲-۱۹، versionCode 2026121900): نوار تب هاست + scope بات/چت — چیپ‌ردیف زیر هدر چت از رجیستری زندهٔ `PluginWeb`، باز کردن با پل وصل از نشست زندهٔ افزونه؛ ران اول ۱۳ خطای کامپایل → فیکس 3482f0d01 → ران دوم سبز کامل؛ جزئیات در `todo/ui-api-stages.md` §۱۰
 - [ ] **مرحلهٔ D** (هوک‌های view) — طبق سند طرح؛ گشایندهٔ ۶ مورد Tier B مسدود (UiTweaks، IOS-like selection، Better Search، ShareUI، Cursor Glide، Neon Loader)
 - [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
