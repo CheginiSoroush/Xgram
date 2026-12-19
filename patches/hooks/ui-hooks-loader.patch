@@ -32,7 +32,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 +            str = String.format(Locale.US, "%2d%%", (int) (Math.min(1f, loadedSize / (float) totalSize) * 100));
 +            w = (int) Math.ceil(Theme.chat_infoPaint.measureText(str));
 +        }
-+        Paint xgLoaderPaint = com.xgram.helpers.plugins.ui.PluginHooks.loadingProgressPaint(); // [XG-HOOKS] null = stock paint
++        TextPaint xgLoaderPaint = com.xgram.helpers.plugins.ui.PluginHooks.loadingProgressPaint(); // [XG-HOOKS] null = stock paint
 +        loadingProgressLayout = new StaticLayout(str, xgLoaderPaint != null ? xgLoaderPaint : Theme.chat_infoPaint, w, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
      }
  

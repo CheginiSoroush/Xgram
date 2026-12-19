@@ -5,6 +5,7 @@ import android.graphics.Paint
 import android.os.Handler
 import android.os.Looper
 import android.text.TextUtils
+import android.text.TextPaint
 import android.widget.EditText
 import com.xgram.helpers.plugins.EngineDispatch
 import com.xgram.helpers.plugins.PluginSession
@@ -191,11 +192,12 @@ object PluginHooks : SessionResource {
         return spec.contains("\"style\":\"neon\"")
     }
 
-    /** a tinted copy of the media info paint when the neon spec is active, else null */
+    /** a tinted TextPaint copy of the media info paint when the neon spec is active, else null
+     *  (TextPaint, not Paint: the StaticLayout call site uses it in a ternary with chat_infoPaint) */
     @JvmStatic
-    fun loadingProgressPaint(): Paint? {
+    fun loadingProgressPaint(): TextPaint? {
         if (!loaderNeon()) return null
-        return Paint(Theme.chat_infoPaint).apply { color = loaderColor(Theme.getColor(Theme.key_chat_mediaInfoText)) }
+        return TextPaint(Theme.chat_infoPaint).apply { color = loaderColor(Theme.getColor(Theme.key_chat_mediaInfoText)) }
     }
 
     // ---- cursor (chat input caret) ----
