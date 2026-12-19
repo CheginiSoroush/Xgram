@@ -240,7 +240,10 @@ async function forceReimportPatches(seriesEntries: string[], commit: string) {
 }
 
 const commit = await readPinnedUpstreamCommit()
-const seriesEntries = (await readSeries()).filter(entry => !pluginless || entry !== 'feature/plugins.patch')
+// patches that touch classes excluded from the pluginless source set (helpers/plugins/**):
+// they must not land in the pluginless worktree or the java side cannot resolve them
+const pluginsOnlySeriesEntries = ['feature/plugins.patch', 'feature/plugin-web-tab-strip.patch']
+const seriesEntries = (await readSeries()).filter(entry => !pluginless || !pluginsOnlySeriesEntries.includes(entry))
 
 if (ci) {
   if (hasGitRepo(worktreeDir)) {

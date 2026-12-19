@@ -38,7 +38,7 @@ class WebTabStripHelper(
         row = LinearLayout(context)
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
-        row.setPadding(AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8), 0)
+        row.setPadding(AndroidUtilities.dp(8f), 0, AndroidUtilities.dp(8f), 0)
         strip = HorizontalScrollView(context)
         strip.addView(
             row,
@@ -98,15 +98,15 @@ class WebTabStripHelper(
             view.text = chip.title.ifEmpty { chip.url }
             view.setSingleLine(true)
             view.ellipsize = android.text.TextUtils.TruncateAt.END
-            view.maxWidth = AndroidUtilities.dp(180)
+            view.maxWidth = AndroidUtilities.dp(180f)
             view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14f)
             view.setTextColor(fg)
-            view.setPadding(AndroidUtilities.dp(14), 0, AndroidUtilities.dp(14), 0)
+            view.setPadding(AndroidUtilities.dp(14f), 0, AndroidUtilities.dp(14f), 0)
             view.gravity = Gravity.CENTER_VERTICAL
             view.isAllCaps = false
             val pill = GradientDrawable()
             pill.shape = GradientDrawable.RECTANGLE
-            pill.cornerRadius = AndroidUtilities.dp(14).toFloat()
+            pill.cornerRadius = AndroidUtilities.dp(14f).toFloat()
             pill.setColor(ColorUtils.setAlphaComponent(bg, 210))
             view.background = pill
             view.contentDescription = chip.title.ifEmpty { chip.url }
@@ -119,9 +119,9 @@ class WebTabStripHelper(
             }
             val lp = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                AndroidUtilities.dp(30)
+                AndroidUtilities.dp(30f)
             )
-            lp.setMargins(AndroidUtilities.dp(2), AndroidUtilities.dp(2), AndroidUtilities.dp(2), AndroidUtilities.dp(4))
+            lp.setMargins(AndroidUtilities.dp(2f), AndroidUtilities.dp(2f), AndroidUtilities.dp(2f), AndroidUtilities.dp(4f))
             row.addView(view, lp)
         }
     }
