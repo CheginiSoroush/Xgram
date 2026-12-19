@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 19 Dec 2026 17:40:00 +0000
+Subject: hooks: xg.ui.hooks cursor listener — dispatch caret moves and draw the
+ glow line per the declarative spec (stage D, 30/s throttled)
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java | 4 ++++
+ 1 file changed, 4 insertions(+), 0 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEffects.java
+@@ -104,6 +104,9 @@
+ 
+         this.selStart = selStart;
+         this.selEnd = selEnd;
++        if (com.xgram.helpers.plugins.ui.PluginHooks.hasListeners(com.xgram.helpers.plugins.ui.PluginHooks.HOOK_CURSOR)) { // [XG-HOOKS] stage D cursor events (host + engine throttle to 30/s)
++            com.xgram.helpers.plugins.ui.PluginHooks.onCursorEvent(this, selStart, selEnd);
++        }
+ 
+         checkSpoilerTimeout();
+     }
+@@ -380,6 +383,7 @@
+             }
+             canvas.restore();
+         }
++        com.xgram.helpers.plugins.ui.PluginHooks.drawCursorGlow(this, canvas); // [XG-HOOKS] stage D caret glow
+     }
+ 
+     public void updateAnimatedEmoji(boolean force) {

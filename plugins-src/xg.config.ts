@@ -612,5 +612,26 @@ export default defineConfig({
         grants: [],
       },
     },
+    'hooks-demo': {
+      entry: 'src/hooks-demo/index.ts',
+      manifest: {
+        name: 'Hooks Demo',
+        id: 'xgram.hooks-demo',
+        version: '1.0.0',
+        icon: 'xg://eyeOff',
+        extra: { 'xg-tags': 'demo hooks' },
+        description: {
+          en: 'The stage-D ship-proof demo: toggles each xg.ui.hooks view hook (selection, search, share, loader, cursor), logs every event into a browsable log, and draws host-side specs — neon media loader and caret glow',
+          fa: 'نمونهٔ آزمایشی مرحلهٔ D: هر هوک view (انتخاب، جستجو، اشتراک، لودر، مکان‌نما) را روشن/خاموش می‌کند، همهٔ رویدادها را در گزارشی مرورکردنی ثبت می‌کند و specهای سمت هاست را می‌کشد — لودر نئونی مدیا و درخشش مکان‌نما',
+        },
+        grants: [
+          'ui.hooks.selection',
+          'ui.hooks.search',
+          'ui.hooks.share',
+          'ui.hooks.loader',
+          'ui.hooks.cursor',
+        ],
+      },
+    },
   },
 })

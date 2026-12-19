@@ -1825,6 +1825,11 @@ Toca para personalizar…</string>
     <string name="XgPluginGrantWebTabs">Registrar pestañas web</string>
     <string name="XgPluginGrantWebBridge">Intercambiar mensajes con páginas web</string>
     <string name="XgPluginGrantWebScript">Inyectar scripts en páginas web</string>
+    <string name="XgPluginGrantHooksSelection">Observar los cambios de selección en chats</string>
+    <string name="XgPluginGrantHooksSearch">Observar los resultados de búsqueda</string>
+    <string name="XgPluginGrantHooksShare">Reemplazar la hoja de compartir</string>
+    <string name="XgPluginGrantHooksLoader">Estilizar las celdas de medios al cargar</string>
+    <string name="XgPluginGrantHooksCursor">Observar los gestos del cursor de texto</string>
     <string name="XgPluginGrantSqlite">Base de datos</string>
     <string name="XgPluginGrantTakeout">Sesiones de exportación de datos</string>
     <string name="XgPluginGrantTakeoutInfo">Puede exportar tus datos sin los límites habituales, después de que lo apruebes</string>

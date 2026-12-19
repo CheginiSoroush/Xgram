@@ -1811,6 +1811,11 @@
     <string name="XgPluginGrantWebTabs">ثبت زبانه‌های وب</string>
     <string name="XgPluginGrantWebBridge">تبادل پیام با نمای‌های وب</string>
     <string name="XgPluginGrantWebScript">تزریق اسکریپت به صفحه‌های وب</string>
+    <string name="XgPluginGrantHooksSelection">مراقب تغییرهای انتخاب چندتایی چت باشید</string>
+    <string name="XgPluginGrantHooksSearch">مراقب نتیجه‌های جستجو باشید</string>
+    <string name="XgPluginGrantHooksShare">جایگزینی برگهٔ اشتراک‌گذاری</string>
+    <string name="XgPluginGrantHooksLoader">سبک‌دهی سلول‌های مدیای در حال بارگذاری</string>
+    <string name="XgPluginGrantHooksCursor">مراقب ژست‌های مکان‌نمای متن باشید</string>
     <string name="XgPluginGrantSqlite">پایگاه داده</string>
     <string name="XgPluginGrantTakeout">نشست‌های برون‌بری داده</string>
     <string name="XgPluginGrantTakeoutInfo">پس از تأیید شما می‌تواند داده‌هایتان را بدون محدودیت‌های معمول نرخ برون‌بری کند</string>

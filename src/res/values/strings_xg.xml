@@ -1815,6 +1815,11 @@
     <string name="XgPluginGrantWebTabs">Register web tabs</string>
     <string name="XgPluginGrantWebBridge">Exchange messages with web views</string>
     <string name="XgPluginGrantWebScript">Inject scripts into web pages</string>
+    <string name="XgPluginGrantHooksSelection">Watch chat selection changes</string>
+    <string name="XgPluginGrantHooksSearch">Watch search results</string>
+    <string name="XgPluginGrantHooksShare">Replace the share sheet</string>
+    <string name="XgPluginGrantHooksLoader">Style loading media cells</string>
+    <string name="XgPluginGrantHooksCursor">Watch text-cursor gestures</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Data export sessions</string>
     <string name="XgPluginGrantTakeoutInfo">Can export your data without the usual rate limits, after you approve it</string>

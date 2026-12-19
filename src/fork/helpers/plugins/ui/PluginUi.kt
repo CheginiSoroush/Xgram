@@ -183,6 +183,8 @@ object PluginUi : SessionResource {
         override fun uiWebOpenTab(tabId: Long): String? = PluginWeb.webOpenTab(session, tabId)
 
         override fun uiWebPostMessage(handle: Long, json: String): String? = PluginWeb.webPostMessage(session, handle, json)
+
+        override fun uiHooksSet(hook: Int, specJson: String): String? = PluginHooks.set(session, hook, specJson)
     }
 
     fun onPageOpened(activity: PluginSettingsActivity) {
@@ -218,6 +220,7 @@ object PluginUi : SessionResource {
     /** the key goes before the fragment, so teardown does not notify the closed engine */
     override fun detach(session: PluginSession) {
         PluginWeb.detach(session)
+        PluginHooks.detach(session)
         AndroidUtilities.runOnUIThread {
             openPeerPickers.remove(session)?.toList()?.forEach { it.removeSelfFromStack() }
             val mine = openPages.filterKeys { it.session === session }

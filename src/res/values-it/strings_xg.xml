@@ -1826,6 +1826,11 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginGrantWebTabs">Registrare schede web</string>
     <string name="XgPluginGrantWebBridge">Scambiare messaggi con le pagine web</string>
     <string name="XgPluginGrantWebScript">Iniettare script nelle pagine web</string>
+    <string name="XgPluginGrantHooksSelection">Osservare le modifiche di selezione nelle chat</string>
+    <string name="XgPluginGrantHooksSearch">Osservare i risultati di ricerca</string>
+    <string name="XgPluginGrantHooksShare">Sostituire il pannello di condivisione</string>
+    <string name="XgPluginGrantHooksLoader">Personalizzare le celle dei media durante il caricamento</string>
+    <string name="XgPluginGrantHooksCursor">Osservare i gesti del cursore di testo</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Sessioni di esportazione dei dati</string>
     <string name="XgPluginGrantTakeoutInfo">Può esportare i tuoi dati senza i soliti limiti, dopo che lo approvi</string>

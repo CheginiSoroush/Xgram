@@ -168,6 +168,10 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeCreate(
       let web = install_part(&ctx, "xg.web", log.as_ref(), |ctx, globals| {
         install_web(&ctx, web_host, grants.clone(), lifecycle.clone(), ui.next_id(), log.clone(), &globals)
       })?;
+      let hooks_host: Rc<dyn crate::api::ui::hooks::HooksHost> = bridge.clone();
+      let hooks = install_part(&ctx, "xg.ui.hooks", log.as_ref(), |ctx, globals| {
+        crate::api::ui::hooks::install_hooks(&ctx, hooks_host, grants.clone(), lifecycle.clone(), log.clone(), &globals)
+      })?;
       let icon_host: Rc<dyn IconHost> = bridge.clone();
       install_part(&ctx, "xg.icons", log.as_ref(), |ctx, globals| {
         install_icons(&ctx, icon_host, jvm.clone(), &globals)
@@ -349,6 +353,7 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeCreate(
         dialogs,
         ui,
         web,
+        hooks,
         screens,
         history,
         dialog_entries,
@@ -924,6 +929,20 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeUiMenuClick(
   slot: jint,
 ) {
   with_engine(ptr, (), |engine| engine.ui.dispatch_menu_click(&engine.ctx, menu_id, slot));
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeUiHookEvent(
+  mut env: EnvUnowned,
+  _this: JObject,
+  ptr: jlong,
+  hook: jint,
+  json: JString,
+) {
+  with_engine_env(&mut env, ptr, (), |env, engine| {
+    let json = jstring_to_string(env, &json);
+    engine.hooks.dispatch_event(&engine.ctx, hook, &json);
+  })
 }
 
 #[no_mangle]

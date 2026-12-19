@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 19 Dec 2026 17:40:00 +0000
+Subject: hooks: xg.ui.hooks loader spec — percent-only label and neon arc tint
+ for downloading media (stage D, declarative)
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+@@ -12956,6 +12956,11 @@
+         }
+         radialProgress.setProgressColor(getThemedColor(Theme.key_chat_mediaProgress));
+         videoRadialProgress.setProgressColor(getThemedColor(Theme.key_chat_mediaProgress));
++        if (com.xgram.helpers.plugins.ui.PluginHooks.loaderNeon()) { // [XG-HOOKS] stage D loader: neon arc tint
++            int xgNeonColor = com.xgram.helpers.plugins.ui.PluginHooks.loaderColor(getThemedColor(Theme.key_chat_mediaProgress));
++            radialProgress.setProgressColor(xgNeonColor);
++            videoRadialProgress.setProgressColor(xgNeonColor);
++        }
+ 
+         imageDrawn = false;
+         radialProgress.setCircleCrossfadeColor(-1, 0.0f, 1.0f);
+@@ -15755,7 +15760,12 @@
+             }
+             w = (int) Math.ceil(Theme.chat_infoPaint.measureText(str));
+         }
+-        loadingProgressLayout = new StaticLayout(str, Theme.chat_infoPaint, w, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
++        if (com.xgram.helpers.plugins.ui.PluginHooks.loaderPercentLabel()) { // [XG-HOOKS] stage D loader: plain percent label
++            str = String.format(Locale.US, "%2d%%", (int) (Math.min(1f, loadedSize / (float) totalSize) * 100));
++            w = (int) Math.ceil(Theme.chat_infoPaint.measureText(str));
++        }
++        Paint xgLoaderPaint = com.xgram.helpers.plugins.ui.PluginHooks.loadingProgressPaint(); // [XG-HOOKS] null = stock paint
++        loadingProgressLayout = new StaticLayout(str, xgLoaderPaint != null ? xgLoaderPaint : Theme.chat_infoPaint, w, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+     }
+ 
+ 

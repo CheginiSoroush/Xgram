@@ -1812,6 +1812,11 @@
     <string name="XgPluginGrantWebTabs">Web sekmeleri kaydetme</string>
     <string name="XgPluginGrantWebBridge">Web görünümleriyle mesaj alışverişi</string>
     <string name="XgPluginGrantWebScript">Web sayfalarına komut dosyası ekleme</string>
+    <string name="XgPluginGrantHooksSelection">Sohbet seçim değişikliklerini izle</string>
+    <string name="XgPluginGrantHooksSearch">Arama sonuçlarını izle</string>
+    <string name="XgPluginGrantHooksShare">Paylaşım sayfasını değiştir</string>
+    <string name="XgPluginGrantHooksLoader">Yüklenen medya hücrelerini biçimlendir</string>
+    <string name="XgPluginGrantHooksCursor">Metin imleci hareketlerini izle</string>
     <string name="XgPluginGrantSqlite">Veritabanı</string>
     <string name="XgPluginGrantTakeout">Veri dışa aktarma oturumları</string>
     <string name="XgPluginGrantTakeoutInfo">Onayınızdan sonra verilerinizi normal hız sınırları olmadan dışa aktarabilir</string>

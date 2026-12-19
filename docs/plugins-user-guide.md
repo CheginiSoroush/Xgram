@@ -160,6 +160,7 @@ Send these in the message field:
 | **Doc Viewer** | In-app PDF/DOCX/XLSX/text/code/archive viewer |
 | **Persian Typography** | Fixes outgoing Persian text: half-spaces, Arabic → Persian letters, punctuation spacing |
 | **Web Companion** | Stage-C web-API demo: browser page with a bridge button, a persistent web tab, and a message log |
+| **Hooks Demo** | Stage-D view-hooks demo: selection, search, share, a neon media loader and a caret glow, with a browsable event log |
 | **No Vibration** *(deprecated)* | Separate switches for haptics/vibration/notification vibration |
 | **Text animation** *(deprecated)* | Animated typing in the input |
 

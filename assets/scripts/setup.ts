@@ -242,7 +242,10 @@ async function forceReimportPatches(seriesEntries: string[], commit: string) {
 const commit = await readPinnedUpstreamCommit()
 // patches that touch classes excluded from the pluginless source set (helpers/plugins/**):
 // they must not land in the pluginless worktree or the java side cannot resolve them
-const pluginsOnlySeriesEntries = ['feature/plugins.patch', 'feature/plugin-web-tab-strip.patch']
+const pluginsOnlySeriesEntries = ['feature/plugins.patch', 'feature/plugin-web-tab-strip.patch',
+  // stage D view hooks: the listeners call `PluginHooks` from helpers/plugins/** (xg.ui.hooks)
+  'hooks/ui-hooks-selection.patch', 'hooks/ui-hooks-search.patch', 'hooks/ui-hooks-share.patch',
+  'hooks/ui-hooks-loader.patch', 'hooks/ui-hooks-cursor.patch']
 const seriesEntries = (await readSeries()).filter(entry => !pluginless || !pluginsOnlySeriesEntries.includes(entry))
 
 if (ci) {

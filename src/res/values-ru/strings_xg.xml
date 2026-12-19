@@ -1815,6 +1815,11 @@
     <string name="XgPluginGrantWebTabs">Создавать веб-вкладки</string>
     <string name="XgPluginGrantWebBridge">Обмениваться сообщениями с веб-страницами</string>
     <string name="XgPluginGrantWebScript">Внедрять скрипты в веб-страницы</string>
+    <string name="XgPluginGrantHooksSelection">Отслеживать выделение в чатах</string>
+    <string name="XgPluginGrantHooksSearch">Отслеживать результаты поиска</string>
+    <string name="XgPluginGrantHooksShare">Заменить лист обмена</string>
+    <string name="XgPluginGrantHooksLoader">Оформлять загружающиеся ячейки медиа</string>
+    <string name="XgPluginGrantHooksCursor">Отслеживать жесты текстового курсора</string>
     <string name="XgPluginGrantSqlite">База данных</string>
     <string name="XgPluginGrantTakeout">Сеансы экспорта данных</string>
     <string name="XgPluginGrantTakeoutInfo">После вашего подтверждения может экспортировать данные без обычных ограничений частоты</string>

@@ -1,6 +1,6 @@
 # Plugin UI API — Design Proposal (surfaces, web views, view hooks)
 
-Status: **Stages A+B+C(v1) implemented** — stage A shipped the surfaces core (engine factories + `PluginSurfaceActivity`), stage B the motion vocabulary (`pager`/`grid`/drag/`onLoadMore`). Stage C v1 ships `xg.web` open + tabs + bridge: `web.open`/`registerTab`/`unregisterTab`/`tabs`/`openTab` with per-function grants (`web.open`, `web.tabs`, `web.bridge`, `web.script`), a `PluginWebViewActivity` browser host (https-only, no file/content access, no `addJavascriptInterface`), a URL-channel bridge with per-view tokens (`xgWeb.postMessage` page→plugin, `xgWebMessage` DOM events plugin→page), host-persisted tab metadata, and 19 rust tests (suite 831 pass / 3 pre-existing host-env failures). Deliberate v1 deferrals: the host tab-strip UI (tabs open via `openTab`/`registerTab().open()`), bot/chat scope binding, and true script isolation (injected scripts run in page context — no app objects are reachable from any webview JS). Stage D remains design-only. Date: 2026-12-18.
+Status: **Stages A+B+C+D implemented** — stage A shipped the surfaces core (engine factories + `PluginSurfaceActivity`), stage B the motion vocabulary (`pager`/`grid`/drag/`onLoadMore`). Stage C v1 shipped `xg.web` open + tabs + bridge with per-function grants and an https-only browser host; C.2 added the host tab strip with bot/chat scope pinning. Stage D ships `xg.ui.hooks`: five curated view hooks (`onSelection`, `onSearchResults`, `registerShareHandler`, `onMediaLoader`, `onCursor`) with per-hook grants (`ui.hooks.*`), one handler slot per plugin per hook, strict declarative-spec validation (unknown keys/styles throw), a single `hooksSet` host op, host-side drawing from specs (ios-style selection chrome, arc/percent/neon loaders, cursor glide), a 30/s cursor throttle enforced engine- and host-side, and the `nativeUiHookEvent` dispatch entry. UiTweaks-style deep theming stays out of scope. Date: 2026-12-19.
 Owner: Xgram plugin platform. Discussion: the "UI API" mission locked behind the
 remaining Tier B plugin backlog.
 
@@ -286,7 +286,7 @@ covers one stage's tests.)
 | **A — surfaces core** | `surface/column/row/text/image/check/button/progress/overlays/toolbar/bottomButton`, gestures tap family, multi-select columns; Rust tests + `PluginSurfaceActivity` | Music Uploader picker v2 (covers, real multi-select) + AniList popup |
 | **B — motion (implemented)** | `pager` + snap, `grid`, drag & drop zones, `onLoadMore` | video_feed port + Telegram Kanban port |
 | **C — web (implemented)** | `xg.web` open + tabs + bridge | web-companion plugin (open + bridged tab + script echo); host tab strip with bot/chat scope pinning shipped as C.2 |
-| **D — view hooks** | selection/search/share/loader/cursor hooks + their native wiring | the remaining Tier B view-family ports, judged case by case |
+| **D — view hooks (implemented)** | selection/search/share/loader/cursor hooks + their native wiring | the remaining Tier B view-family ports, judged case by case |
 
 Stage A alone retires the largest block (pickers/popups) without touching WebView
 or pager — the lowest-risk first step.

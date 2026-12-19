@@ -2119,6 +2119,87 @@ declare namespace xg {
       /** Close handler for the surface */
       onClose?: () => void
     }): UISurface
+
+    /**
+     * **View hooks: five curated interception points the app itself owns.** Not general Xposed
+     * (that is `unsafe.xposed`): every hook is a documented contract with one handler slot per
+     * plugin per hook, discrete events, and host-side drawing driven by a declarative spec —
+     * never per-frame JS. See the docs ("View hooks") for each hook's exact payload.
+     *
+     * Registration replaces the previous handler in the same slot; the returned hook object
+     * carries `setSpec` (update the declarative spec) and `remove`.
+     */
+    namespace hooks {
+      /** the declarative spec for the loader hook: how loading media cells look */
+      interface LoaderSpec {
+        /** `percent`: the cell's label shows just the %; `neon`: % label + progress arc tinted with `color` */
+        style?: 'default' | 'percent' | 'neon'
+        /** progress + label color, `#rrggbb` or `#aarrggbb` (applies with `neon`) */
+        color?: string
+      }
+
+      /** the declarative spec for the cursor hook: the caret glow the host draws */
+      interface CursorSpec {
+        /** draw a soft vertical glow line at the caret in the input field */
+        glow?: boolean
+        /** glow color, `#rrggbb` or `#aarrggbb` */
+        color?: string
+      }
+
+      /** the object every registration returns: tweak the spec later, or let the slot go */
+      interface Hook {
+        /** replaces the hook's declarative spec host-side; same validation as registration */
+        setSpec(spec: Record<string, unknown>): void
+        /** unregisters the handler and clears the spec; further calls throw `handle-expired` */
+        remove(): void
+      }
+
+      /**
+       * Chat multi-select events. The handler receives
+       * `{active, count, dialogId}` — `active` flips when selection mode opens or closes,
+       * `count` changes are batched; no message content ever crosses. Event-only in v1:
+       * the host's own selection chrome drawing is not plugin-configurable yet.
+       *
+       * **Grant: `ui.hooks.selection`.** One handler per plugin.
+       */
+      function onSelection(handler: (event: { active: boolean, count: number, dialogId: number }) => void): Hook
+
+      /**
+       * Search result metadata. The handler receives `{query, scope, results, done}` where
+       * `scope` is `'global' | 'local'`; v1 is informational — the list itself is not editable
+       * (render-time interception is a separate, future contract).
+       *
+       * **Grant: `ui.hooks.search`.**
+       */
+      function onSearchResults(handler: (event: { query: string, scope: 'global' | 'local', results: number, done: boolean }) => void): Hook
+
+      /**
+       * Replaces the outgoing share sheet. The handler receives
+       * `{kind, mime, hasText, fileCount, dialogId}` — what is being shared, not its content.
+       * While a handler is registered, the stock sheet stays put unless the spec says
+       * `suppressStock`; build your own UI with `ui.*` surfaces and complete the send through
+       * the send/action APIs, which keep their own grants.
+       *
+       * **Grant: `ui.hooks.share`.**
+       */
+      function registerShareHandler(handler: (event: { kind: string, mime: string, hasText: boolean, fileCount: number, dialogId: number }) => void, spec?: { suppressStock?: boolean }): Hook
+
+      /**
+       * Chooses how loading media cells look, from a declarative spec the host draws. No events.
+       *
+       * **Grant: `ui.hooks.loader`.**
+       */
+      function onMediaLoader(spec: LoaderSpec): Hook
+
+      /**
+       * Text-cursor events from the chat input field, throttled to 30/s. The handler receives
+       * `{selStart, selEnd, x, y}` — the caret span and its primary position, field-local px.
+       * Pair it with a `{glow: true}` spec to have the host draw a caret glow line.
+       *
+       * **Grant: `ui.hooks.cursor`.**
+       */
+      function onCursor(handler: (event: { selStart: number, selEnd: number, x: number, y: number }) => void, spec?: CursorSpec): Hook
+    }
   }
 
   /** Register a UIPage as a plugin settings page */

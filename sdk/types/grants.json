@@ -299,6 +299,46 @@
       "info": "XgPluginGrantUnsafeDisableApiFilteringInfo",
       "icon": "msg_block",
       "description": "lift the account-takeover filter, allowing account-critical api calls"
+    },
+    {
+      "name": "ui.hooks.selection",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantHooksSelection",
+      "icon": "msg_select_between_solar",
+      "description": "be told when a chat's multi-select opens, closes or changes"
+    },
+    {
+      "name": "ui.hooks.search",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantHooksSearch",
+      "icon": "msg_search",
+      "description": "be told what a search returns before the results render"
+    },
+    {
+      "name": "ui.hooks.share",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantHooksShare",
+      "icon": "msg_share_solar",
+      "description": "replace the app's share sheet with the plugin's own interface"
+    },
+    {
+      "name": "ui.hooks.loader",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantHooksLoader",
+      "icon": "msg_download",
+      "description": "choose how loading media cells look, from a declarative spec"
+    },
+    {
+      "name": "ui.hooks.cursor",
+      "scopes": "none",
+      "tier": "neutral",
+      "title": "XgPluginGrantHooksCursor",
+      "icon": "msg_edit",
+      "description": "watch text-cursor gestures and enable cursor glide"
     }
   ]
 }

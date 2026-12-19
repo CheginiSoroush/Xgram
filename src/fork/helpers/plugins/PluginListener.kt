@@ -114,6 +114,14 @@ interface UiListener {
 
     /** posts a message into a live webview; null, or a refusal wire */
     fun uiWebPostMessage(handle: Long, json: String): String?
+
+    // ---- xg.ui.hooks (rust: hooks.rs) ----
+
+    /**
+     * stores/clears a hook's declarative spec; [hook] keeps in sync with rust `hooks::HOOK_*`.
+     * An empty [specJson] clears the slot. null, or a refusal wire.
+     */
+    fun uiHooksSet(hook: Int, specJson: String): String?
 }
 
 interface PlatformListener {

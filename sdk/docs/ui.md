@@ -354,3 +354,43 @@ exactly like a plugin-initiated `tab.open()`. The strip reads the live registry 
 re-registers on every boot, and the strip rebuilds on each chat resume. Injected scripts run in
 the page's own context (they can read and change the page, like a userscript) — no isolation
 boundary yet, and none is needed for app security since no app object is reachable from webview JS.
+
+## View hooks
+
+`xg.ui.hooks` is the third UI API family: five curated interception points the app itself owns.
+They are **not** general Xposed (`unsafe.xposed` covers that) — each hook is a documented
+contract with its own grant, one handler slot per plugin per hook (re-registering replaces the
+handler), discrete events, and host-side drawing driven by a declarative spec. Specs are
+validated strictly: unknown keys or styles throw `TypeError`, so a plugin cannot guess at host
+internals. Registration returns a hook object with `setSpec(spec)` and `remove()`; removing
+settles the host slot. Everything a hook holds dies with the engine.
+
+| Hook | Grant | Event payload | Drawing |
+| --- | --- | --- | --- |
+| `onSelection` | `ui.hooks.selection` | `{active, count, dialogId}` — batched | none yet (event-only v1; the host's own selection chrome is not plugin-configurable yet) |
+| `onSearchResults` | `ui.hooks.search` | `{query, scope, results, done}` — metadata only | none (v1 is informational; editing the list is a separate future contract) |
+| `registerShareHandler` | `ui.hooks.share` | `{kind, mime, hasText, fileCount, dialogId}` — the shared thing's shape, never its content | `{suppressStock: true}` hides the stock sheet; the plugin shows its own surface and completes via the send APIs |
+| `onMediaLoader` | `ui.hooks.loader` | none (spec-only) | `{style: 'percent' \| 'neon', color}` — the cell's % label and the download arc tint |
+| `onCursor` | `ui.hooks.cursor` | `{selStart, selEnd, x, y}` — caret moves in the chat input, throttled to 30/s | `{glow: true, color}` — a soft vertical glow line at the caret |
+
+```js
+const selection = xg.ui.hooks.onSelection(
+  ({active, count, dialogId}) => console.log('selection', active, count),
+)
+
+xg.ui.hooks.onMediaLoader({style: 'neon', color: '#00e5a0'})
+
+xg.ui.hooks.onCursor(
+  ({selStart, selEnd, x, y}) => { /* caret moves, throttled to 30/s */ },
+  {glow: true, color: '#9e7bff'},
+)
+
+// later
+selection.remove()  // further setSpec/remove throws handle-expired
+```
+
+**What hooks can not do.** A hook never reads message content: selection carries ids and a
+count, share carries the payload's shape (kind/mime/counts), search carries the query's shape
+and a result count. Every hook's data limits charge the existing budgets (§ "Security model" of
+the UI API proposal), and a hook's registration is counted in the manifest's grant list shown
+at install time.

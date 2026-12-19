@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Fri, 19 Dec 2026 17:40:00 +0000
+Subject: hooks: xg.ui.hooks share listener — dispatch the share payload shape on
+ sheet open and honor suppressStock (stage D)
+
+---
+ TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java | 9 +++++++++
+ 1 file changed, 9 insertions(+), 0 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+@@ -404,6 +404,14 @@
+         return new ShareAlert(context, null, arrayList, text, null, channel, copyLink, null, fullScreen, false);
+     }
+ 
++    @Override
++    public void show() {
++        if (com.xgram.helpers.plugins.ui.PluginHooks.suppressShareSheet()) { // [XG-HOOKS] stage D share: the plugin's own surface replaces the sheet
++            return;
++        }
++        super.show();
++    }
++
+     public ShareAlert(final Context context, ArrayList<MessageObject> messages, final String text, boolean channel, final String copyLink, boolean fullScreen) {
+         this(context, messages, text, channel, copyLink, fullScreen, null);
+     }
+@@ -457,6 +465,7 @@
+ 
+         this.resourcesProvider = theme;
+         this.includeStory = includeStory;
++        com.xgram.helpers.plugins.ui.PluginHooks.onShareAlert(fragment, messages, text); // [XG-HOOKS] stage D share: the payload shape, never its content
+ 
+         parentActivity = AndroidUtilities.findActivity(context);
+ 

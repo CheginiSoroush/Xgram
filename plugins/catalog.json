@@ -1,1471 +1,1505 @@
 {
- "plugins": [
-  {
-   "id": "xgram.2gis",
-   "slug": "2gis",
-   "name": "2GIS",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "integrations"
-   ],
-   "icon": null,
-   "description": {
-    "en": "2GIS map and location previews"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-2GIS-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-2GIS-1.2.0.xg.js",
-    "size": 10480,
-    "sha256": "a12fcc546fb65fe0a8edbd28b11d15fe8062fe9373a4b394aa4519dcbb94818e"
-   }
-  },
-  {
-   "id": "xgram.advcalc",
-   "slug": "advcalc",
-   "name": "Advanced Calculator",
-   "author": "@shareui (@doctashare) (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(api.exchangerate-api.com)",
-    "clipboard.write"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://settings",
-   "description": {
-    "en": "Math from the .calc command with functions and constants, BMI, and currency conversion",
-    "fa": "محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز"
-   },
-   "changelog": {
-    "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin"
-   },
-   "file": {
-    "name": "xgram-Advanced-Calculator-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Advanced-Calculator-1.0.0.xg.js",
-    "size": 13930,
-    "sha256": "6dbe83802151708fec49a171b57a274e0d1cade0a67ce2cc80d5949bd208a224"
-   }
-  },
-  {
-   "id": "xgram.anti-revoke",
-   "slug": "anti-revoke",
-   "name": "Anti Revoke",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "onUpdate(new_message, delete_message)",
-    "account.read(peers, dialogs, messages)",
-    "account.write(send)",
-    "sqlite",
-    "clipboard.write"
-   ],
-   "requires": [],
-   "tags": [
-    "chat"
-   ],
-   "icon": "xg://eyeOff",
-   "description": {
-    "en": "Keeps a local copy of messages so deleted ones stay readable, with a history on the plugin page",
-    "fa": "از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین"
-   },
-   "changelog": {
-    "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever"
-   },
-   "file": {
-    "name": "xgram-Anti-Revoke-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.0.xg.js",
-    "size": 11965,
-    "sha256": "2fca2fabbcd9707d0db84cb8c59bf1e266635c574703c05b1c957883db7ae0e5"
-   }
-  },
-  {
-   "id": "xgram.auto-responder",
-   "slug": "auto-responder",
-   "name": "Auto Responder",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "onUpdate(new_message)",
-    "account.read(peers, dialogs)",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "chat"
-   ],
-   "icon": "xg://reply",
-   "description": {
-    "en": "Replies to incoming messages automatically, with keywords, per-chat cooldown and custom rules",
-    "fa": "به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی"
-   },
-   "changelog": {
-    "en": "- multiple rules with names, keywords, reply text and scope\n- scopes: all chats, private, groups, channels\n- per-chat cooldown so a chat never gets spammed\n- never replies to bots, Telegram service or your own messages"
-   },
-   "file": {
-    "name": "xgram-Auto-Responder-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Responder-1.0.0.xg.js",
-    "size": 10678,
-    "sha256": "f9ebd1cade1a149054364769d540eac348151ce77e4c464b7683916d5d4892dc"
-   }
-  },
-  {
-   "id": "xgram.calendar-systems",
-   "slug": "calendar-systems",
-   "name": "Calendar systems",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "ui"
-   ],
-   "icon": "xg://calendar",
-   "description": {
-    "en": "Show dates in the Hijri, Persian, Indian and other calendars"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
-   },
-   "file": {
-    "name": "xgram-Calendar-systems-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Calendar-systems-1.2.0.xg.js",
-    "size": 17442,
-    "sha256": "6963c0eda47769ae9c0a9a12e753acb4ce7273a2f5b7d4116e46a92eb21d1fac"
-   }
-  },
-  {
-   "id": "xgram.call-avatar",
-   "slug": "call-avatar",
-   "name": "Call avatar",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "calls",
-    "ui"
-   ],
-   "icon": "xg://photo",
-   "description": {
-    "en": "Full-screen caller photo instead of the circular avatar in voice calls"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
-   },
-   "file": {
-    "name": "xgram-Call-avatar-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Call-avatar-1.2.0.xg.js",
-    "size": 12948,
-    "sha256": "02539cb4471aca62935ddfbb85dee7d0a47d3202560705e51572aaabe6e5aa09"
-   }
-  },
-  {
-   "id": "xgram.chat-analytics",
-   "slug": "chat-analytics",
-   "name": "Chat Analytics",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "onUpdate(new_message)",
-    "account.read(history, dialogs, peers, messages)",
-    "sqlite"
-   ],
-   "requires": [],
-   "tags": [
-    "chat"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "Per-chat message statistics: totals, top senders, activity by hour and day, with optional history backfill",
-    "fa": "آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه"
-   },
-   "changelog": {
-    "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase"
-   },
-   "file": {
-    "name": "xgram-Chat-Analytics-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.0.xg.js",
-    "size": 10763,
-    "sha256": "4d9b3c81c4844e8131e7953fd759c90e524abb052a63586350f94b61823cd945"
-   }
-  },
-  {
-   "id": "xgram.custom-marks",
-   "slug": "custom-marks",
-   "name": "Custom marks",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "ui",
-    "chat"
-   ],
-   "icon": "xg://edit",
-   "description": {
-    "en": "Your own text for the \"edited\" and \"deleted\" marks on messages",
-    "uk": "Власний текст для міток «змінено» і «видалено» на повідомленнях",
-    "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
-   },
-   "changelog": {
-    "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks"
-   },
-   "file": {
-    "name": "xgram-Custom-marks-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Custom-marks-1.0.0.xg.js",
-    "size": 5329,
-    "sha256": "bb9ca9d6117e887f429816abbab31cc8c7134abdb7b64a4e36a5107648a4b7f4"
-   }
-  },
-  {
-   "id": "xgram.doc-viewer",
-   "slug": "doc-viewer",
-   "name": "Doc Viewer",
-   "author": "Daxo-Developer && @Daxo_OS (original), Xgram port",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed",
-    "clipboard.write"
-   ],
-   "requires": [],
-   "tags": [
-    "media",
-    "tools"
-   ],
-   "icon": "xg://document",
-   "description": {
-    "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-Doc-Viewer-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Doc-Viewer-1.2.0.xg.js",
-    "size": 144817,
-    "sha256": "aa6540d6ae405286959e50dd2a83cda75e7e6da03da24be04b2d5bdfcb815cc3"
-   }
-  },
-  {
-   "id": "xgram.media-saver",
-   "slug": "media-saver",
-   "name": "Media Saver",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "account.read(history, dialogs, peers, messages)",
-    "account.write(forward)"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://download",
-   "description": {
-    "en": "Collects photos, videos, voice notes and documents from a chat to your Saved Messages in batches",
-    "fa": "عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد"
-   },
-   "changelog": {
-    "en": "- pick media kind: photos, videos, voice and music, documents or everything\n- pick how many: 50, 200 or 500 items\n- forwards everything to Saved Messages in silent batches with progress toasts"
-   },
-   "file": {
-    "name": "xgram-Media-Saver-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Media-Saver-1.0.0.xg.js",
-    "size": 6414,
-    "sha256": "3adb347c9375e57041627f35b0142c65128ded9f2c8703657e5b88d9611526dc"
-   }
-  },
-  {
-   "id": "xgram.message-cleaner",
-   "slug": "message-cleaner",
-   "name": "Message Cleaner",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "account.read(history, dialogs, peers)",
-    "account.write(delete, read)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://delete",
-   "description": {
-    "en": "Bulk delete your own messages in any chat by amount or age, from the chat menu",
-    "fa": "حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت"
-   },
-   "changelog": {
-    "en": "- pick a scope: last 100/500 of your messages, the last 24 hours, 7 or 30 days, or everything\n- safety cap of 1000/3000/5000 messages per run\n- deletes in batches of 100 with progress and a final count"
-   },
-   "file": {
-    "name": "xgram-Message-Cleaner-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Message-Cleaner-1.0.0.xg.js",
-    "size": 6920,
-    "sha256": "92add312b156ae5d089bfb9dc3a44898d5c22f69921d48daf170b0a8716fad27"
-   }
-  },
-  {
-   "id": "xgram.no-vibration",
-   "slug": "no-vibration",
-   "name": "No Vibration",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://settings",
-   "description": {
-    "en": "Deprecated. Turns off haptics, vibration and notification vibration, each on its own switch",
-    "uk": "Застарілий. Вимикає тактильний відгук, вібрацію та вібрацію сповіщень, кожне окремим перемикачем",
-    "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-No-Vibration-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-No-Vibration-1.2.0.xg.js",
-    "size": 4757,
-    "sha256": "95fd78ecabc2bdb59f9dc14e935a1272a9ae3f6745bc42142a3126db688c485d"
-   }
-  },
-  {
-   "id": "xgram.persian-typography",
-   "slug": "persian-typography",
-   "name": "Persian Typography",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://edit",
-   "description": {
-    "en": "Fixes outgoing Persian text: half-spaces, Arabic to Persian letters, punctuation spacing and optional Persian digits",
-    "fa": "متن فارسی خروجی را اصلاح می‌کند: نیم‌فاصله، حروف عربی به فارسی، فاصله علائم نگارشی و ارقام فارسی اختیاری"
-   },
-   "changelog": {
-    "en": "- half-space fixes: میروم to می‌روم, کتاب ها to کتاب‌ها\n- Arabic ي/ك to Persian ی/ک\n- removes a stray space before punctuation\n- optional Latin to Persian digits, links and ids left alone\n- message formatting entities are remapped safely; live preview in the settings"
-   },
-   "file": {
-    "name": "xgram-Persian-Typography-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Persian-Typography-1.0.0.xg.js",
-    "size": 14826,
-    "sha256": "1679fb4480572e3a41f75d29a7d89b2048362be5269c7b0b198694853c7f06f4"
-   }
-  },
-  {
-   "id": "xgram.playlist-downloader",
-   "slug": "playlist-downloader",
-   "name": "Playlist Downloader",
-   "author": "@ameerchik6 (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "account.read(history, dialogs, peers, messages)"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://download",
-   "description": {
-    "en": "Downloads every music track in a chat in one tap, through the built-in downloader",
-    "fa": "همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند"
-   },
-   "changelog": {
-    "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts"
-   },
-   "file": {
-    "name": "xgram-Playlist-Downloader-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Playlist-Downloader-1.0.0.xg.js",
-    "size": 5132,
-    "sha256": "9f8fde9f98f4cebdb20e8a6985335735b40662446d9cd8c432b8fff585e2cbdc"
-   }
-  },
-  {
-   "id": "xgram.randomizer",
-   "slug": "randomizer",
-   "name": "Randomizer",
-   "author": "@Kaktusik_A & AI (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://refresh",
-   "description": {
-    "en": "Random numbers and choices from the .rand command: ranges, decimals, picks from a list",
-    "fa": "عدد و انتخاب تصادفی با دستور .rand: بازه‌ها، اعشار و انتخاب از لیست"
-   },
-   "changelog": {
-    "en": "- .rand 1-100 sends a random number from the range; decimal ranges keep their decimal places\n- .rand cat/dog/fox or .rand apple or banana pick from a list (یا works too)\n- a label before a double space prefixes the result: .rand Question  1-10\n- the command is intercepted — only the result is sent, replies and topics are kept\n- usage help on the plugin page"
-   },
-   "file": {
-    "name": "xgram-Randomizer-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Randomizer-1.0.0.xg.js",
-    "size": 7100,
-    "sha256": "7d354290b9d9b6f52cfd3ba24045ebf5211e00d0acebc44ff20870bbd4268275"
-   }
-  },
-  {
-   "id": "xgram.reg-date",
-   "slug": "reg-date",
-   "name": "Registration Date",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [],
-   "requires": [],
-   "tags": [
-    "chat",
-    "tools"
-   ],
-   "icon": "xg://settings",
-   "description": {
-    "en": "Deprecated. Estimated account registration date in the profile menu",
-    "uk": "Застарілий. Орієнтовна дата реєстрації акаунта в меню профілю",
-    "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0"
-   },
-   "file": {
-    "name": "xgram-Registration-Date-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Registration-Date-1.0.0.xg.js",
-    "size": 6191,
-    "sha256": "e0140b812558132182959400860a4e98f04e693048886a254f1eb442924b9bf9"
-   }
-  },
-  {
-   "id": "xgram.sticker-maker",
-   "slug": "sticker-maker",
-   "name": "Sticker Maker",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "account.read(messages, peers)",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://share",
-   "description": {
-    "en": "Turns any photo into a ready-to-send 512px sticker file from the message menu",
-    "fa": "هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند"
-   },
-   "changelog": {
-    "en": "- padded square with transparent edges or full square center crop\n- sends the png as a document to the chat or Saved Messages\n- forward it to @Stickers to build a pack"
-   },
-   "file": {
-    "name": "xgram-Sticker-Maker-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Sticker-Maker-1.0.0.xg.js",
-    "size": 5766,
-    "sha256": "4535a5de37daaa08d847efb8e7ac2977791bf9d7284c7a347eb2dad0a77031a4"
-   }
-  },
-  {
-   "id": "xgram.templates",
-   "slug": "templates",
-   "name": "Templates",
-   "author": "@mr_Vestr (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://copy",
-   "description": {
-    "en": "Reusable message templates: save any text you send often and send it to the current chat or any chats",
-    "fa": "قالب پیام قابل‌استفاده مجدد: هر متنی را که زیاد می‌فرستید ذخیره کنید و به چت فعلی یا هر چت دیگری بفرستید"
-   },
-   "changelog": {
-    "en": "- named templates with multi-line text; markdown survives sending\n- \"Send template\" in the chat menu picks one and sends it into the current chat and topic\n- the Templates page sends a template into any number of picked chats at once\n- rename, edit text and delete from each template's menu"
-   },
-   "file": {
-    "name": "xgram-Templates-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Templates-1.0.0.xg.js",
-    "size": 9783,
-    "sha256": "616489e39c4a830e1410dbf7defd452a21b6b8707b4077d9fe00fbf8f07e52f8"
-   }
-  },
-  {
-   "id": "xgram.text-animation",
-   "slug": "text-animation",
-   "name": "Text animation",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "ui",
-    "chat"
-   ],
-   "icon": "xg://edit",
-   "description": {
-    "en": "Deprecated. Animated typing and deleting in the message input"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-Text-animation-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
-    "size": 42572,
-    "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
-   }
-  },
-  {
-   "id": "xgram.timers",
-   "slug": "timers",
-   "name": "Timers & Stopwatches",
-   "author": "@Kaktusik_A & AI (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://bookmark",
-   "description": {
-    "en": "Timers and stopwatches from the chat menu or the .tm command, with optional chat notifications",
-    "fa": "تایمر و کرنومتر از منوی چت یا دستور .tm، با اعلام اختیاری در چت"
-   },
-   "changelog": {
-    "en": "- named timers (1h 5m 30s or plain seconds) and stopwatches, several at once\n- pause, resume, reset and delete per entry; finished timers count overtime\n- an optional per-entry switch posts a message into the chat it was started from, topics included\n- state survives app restarts; the manager opens from the chat menu or .tm"
-   },
-   "file": {
-    "name": "xgram-Timers-Stopwatches-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Timers-Stopwatches-1.0.0.xg.js",
-    "size": 11942,
-    "sha256": "243d504fc1b4fe55d388443583900c04da4baf2070d7426d0c3db014ef4bfc5e"
-   }
-  },
-  {
-   "id": "xgram.voice-changer",
-   "slug": "voice-changer",
-   "name": "Voice Changer",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media",
-    "calls"
-   ],
-   "icon": "xg://mute",
-   "description": {
-    "en": "Changes your voice in voice messages, video messages and calls",
-    "uk": "Змінює ваш голос у голосових, відеоповідомленнях і дзвінках",
-    "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-Voice-Changer-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Voice-Changer-1.2.0.xg.js",
-    "size": 12545,
-    "sha256": "1063631267253dad97db319a44e38597932fe3d98cb22ac83da03a48184f58c6"
-   }
-  },
-  {
-   "id": "xgram.yandex",
-   "slug": "yandex",
-   "name": "Yandex",
-   "author": "Xgram",
-   "version": "1.2.0",
-   "api": 1,
-   "grants": [
-    "fetch(translate.api.cloud.yandex.net)",
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "ai",
-    "integrations"
-   ],
-   "icon": null,
-   "description": {
-    "en": "Yandex Cloud Translate and Yandex static maps"
-   },
-   "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
-   },
-   "file": {
-    "name": "xgram-Yandex-1.2.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Yandex-1.2.0.xg.js",
-    "size": 9924,
-    "sha256": "11bca12d04fcad4a2ea6b59d37f16ba18e1bb4895a78d9bcc6d9cd2ffbfc42e3"
-   }
-  },
-  {
-   "id": "xgram.keyword-ping",
-   "slug": "keyword-ping",
-   "name": "Keyword Ping",
-   "author": "@piganet (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "onUpdate(new_message)",
-    "account.read(dialogs)"
-   ],
-   "requires": [],
-   "tags": [
-    "chat",
-    "tools"
-   ],
-   "icon": "xg://pin",
-   "description": {
-    "en": "Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat",
-    "fa": "به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت"
-   },
-   "changelog": {
-    "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping"
-   },
-   "file": {
-    "name": "xgram-Keyword-Ping-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.0.xg.js",
-    "size": 7893,
-    "sha256": "bdaab1ea40dd9f2d938ef2dde44e3b5edd9de576632709d597541f88895d16f9"
-   }
-  },
-  {
-   "id": "xgram.auto-replace",
-   "slug": "auto-replace",
-   "name": "Auto Replace",
-   "author": "@piganet (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://edit",
-   "description": {
-    "en": "Rewrites your outgoing text before it is sent, rule by rule: fix typos or expand abbreviations automatically",
-    "fa": "متن خروجی شما را پیش از ارسال قاعده‌به‌قاعده بازنویسی می‌کند: اصلاح غلط تایپی یا بازکردن مخفف‌ها به‌صورت خودکار"
-   },
-   "changelog": {
-    "en": "- rules run on every outgoing text, in order, case-sensitive: \"find => replace\" pairs\n- rules are added, edited and deleted on the plugin page (no multiline setting block needed)\n- replies, topics and media are kept; the replacement happens before sending"
-   },
-   "file": {
-    "name": "xgram-Auto-Replace-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Replace-1.0.0.xg.js",
-    "size": 7381,
-    "sha256": "bf2a7f7a3d505fb04b5a102cc942f6b87c8ae28c1584fdd6b5a19573fb597725"
-   }
-  },
-  {
-   "id": "xgram.text-styler",
-   "slug": "text-styler",
-   "name": "Text Styler",
-   "author": "@sadatirnen (Prefixfy, original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://edit",
-   "description": {
-    "en": "Sends any text in one of 30 Unicode styles through the .st command: bold, italic, monospace, gothic, circled, upside down and more",
-    "fa": "هر متنی را با دستور st. در یکی از ۳۰ استایل یونیکد می‌فرستد: بولد، ایتالیک، مونواسپیس، گوتیک، حلقوی، وارونه و بیشتر"
-   },
-   "changelog": {
-    "en": "- .st <text> sends the text in your default style; .st bold <text> picks a style inline\n- 30 Unicode styles from the original: bold, italic, bold italic, fancy, gothic, fraktur, double-struck, monospace, small caps, fullwidth, vaporwave, upside down, mirrored, alternating, leet, circled, squared, bubbles, super/subscript, morse, mixed, smiley and 7 decorated lines\n- .st alone opens the style picker and remembers your choice\n- non-ASCII text (emoji, Persian, CJK) passes through untouched"
-   },
-   "file": {
-    "name": "xgram-Text-Styler-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-Styler-1.0.0.xg.js",
-    "size": 15507,
-    "sha256": "2db0f1e2977aac56fb7d165b0a49d3c9dec8f8639a0c2a2202859456b7e917c1"
-   }
-  },
-  {
-   "id": "xgram.notes-vault",
-   "slug": "notes-vault",
-   "name": "Notes Vault",
-   "author": "@koresent (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "fetch(api.github.com)",
-    "clipboard.write"
-   ],
-   "requires": [],
-   "tags": [
-    "tools",
-    "productivity"
-   ],
-   "icon": "xg://bookmark",
-   "description": {
-    "en": "Markdown notes that live in your own GitHub repository: save any message into the vault and browse, copy or delete notes",
-    "fa": "یادداشت‌های مارک‌داوان که در مخزن گیت‌هاب خودتان زندگی می‌کنند: هر پیامی را در گنجینه ذخیره کنید و یادداشت‌ها را ببینید، کپی یا حذف کنید"
-   },
-   "changelog": {
-    "en": "- notes live in your own GitHub repository (Contents API); token, repo, branch and folder on the plugin page\n- \"Save to Notes Vault\" in the message menu stores the picked message text as a .md note\n- the vault page lists your notes and can copy, rename and delete them\n- new notes from text right on the page; the token stays on the device"
-   },
-   "file": {
-    "name": "xgram-Notes-Vault-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Notes-Vault-1.0.0.xg.js",
-    "size": 17134,
-    "sha256": "3796e92421d9fb7f74e366f6580a8b870a879363c9806ffa261b8d34f7c15206"
-   }
-  },
-  {
-   "id": "xgram.delete-from-gallery",
-   "slug": "delete-from-gallery",
-   "name": "Delete From Gallery",
-   "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://delete",
-   "description": {
-    "en": "Adds \"Delete from device\" and \"Send and delete\" to the attachment picker, so picked photos and videos leave the device gallery",
-    "fa": "دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود"
-   },
-   "changelog": {
-    "en": "- \"Delete from device\" in the attachment picker removes the picked photos/videos from the device gallery\n- \"Send and delete\" sends first, then deletes after a safe delay\n- Android 11+ asks via the standard system confirm dialog; below that it deletes directly with a file fallback\n- the original author-channel nag (remote config, subscription checks) is not ported"
-   },
-   "file": {
-    "name": "xgram-Delete-From-Gallery-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Delete-From-Gallery-1.0.0.xg.js",
-    "size": 10979,
-    "sha256": "87e0068a9cb31c163b8eef58e95825165eecba0d376af6722dadccc3d1c82134"
-   }
-  },
-  {
-   "id": "xgram.google-that",
-   "slug": "google-that",
-   "name": "GoogleThat+",
-   "author": "@shareui/@doctashare & @zwylair (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://search",
-   "description": {
-    "en": "Turns any query into a search-engine link with the .search command: Google, Bing, DuckDuckGo, Yandex and more",
-    "fa": "هر عبارتی را با دستور search. به لینک موتور جستجو تبدیل می‌کند: گوگل، بینگ، داک‌داک‌گو، یاندکس و بیشتر"
-   },
-   "changelog": {
-    "en": "- .search <query> replies with a search link on any of 8 engines\n- engine, command word and the click hint are configurable on the plugin page"
-   },
-   "file": {
-    "name": "xgram-GoogleThat-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GoogleThat-1.0.0.xg.js",
-    "size": 5530,
-    "sha256": "e4560839a31827fe8440be7f781180cf7efd09866f5b60fb812963a1344f3b6b"
-   }
-  },
-  {
-   "id": "xgram.extera-git",
-   "slug": "extera-git",
-   "name": "exteraGit",
-   "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(api.github.com)",
-    "fetch(gitlab.com)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://archive",
-   "description": {
-    "en": "Searches GitHub and GitLab right from the chat: repos, users, orgs and projects with stars, forks and licenses",
-    "fa": "گیت‌هاب و گیت‌لب را مستقیم از گفتگو جستجو می‌کند: مخزن، کاربر، سازمان و پروژه با ستاره، فورک و لایسنس"
-   },
-   "changelog": {
-    "en": "- exg gitsrc/gituser/gitorg search GitHub, glsrc/gluser/glgroup search GitLab\n- prefix and every command word are configurable; sorting, orgs/groups and license rows are switches"
-   },
-   "file": {
-    "name": "xgram-exteraGit-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraGit-1.0.0.xg.js",
-    "size": 21277,
-    "sha256": "af7fa5d7e6e02141dbca03f6fbe2b962d6bd70a6f9e78b764aca9cad9b510893"
-   }
-  },
-  {
-   "id": "xgram.mk-weather",
-   "slug": "mk-weather",
-   "name": "MK Weather",
-   "author": "@ffs_tmp_info (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(api.openweathermap.org)",
-    "fetch(ipwho.is)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key",
-    "fa": "آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد"
-   },
-   "changelog": {
-    "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch"
-   },
-   "file": {
-    "name": "xgram-MKWeather-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-MKWeather-1.0.0.xg.js",
-    "size": 10563,
-    "sha256": "8b14a681edbcfbf18822b958e58e53e37842e58ebe2e71a0a246536a6ae18ea7"
-   }
-  },
-  {
-   "id": "xgram.extera-fetch",
-   "slug": "extera-fetch",
-   "name": "exteraFetch",
-   "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "unsafe.jvm"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://info",
-   "description": {
-    "en": "Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details",
-    "fa": "با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه"
-   },
-   "changelog": {
-    "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check"
-   },
-   "file": {
-    "name": "xgram-exteraFetch-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraFetch-1.0.0.xg.js",
-    "size": 15954,
-    "sha256": "acbbce5cf46d3c999120aa27ec6e954ad3fc05c665f3e5047bf34d67612ff0c5"
-   }
-  },
-  {
-   "id": "xgram.group-auto-tag",
-   "slug": "group-auto-tag",
-   "name": "Group Auto Tag",
-   "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptRpc",
-    "unsafe.jvm",
-    "account.read(dialogs, peers)"
-   ],
-   "requires": [],
-   "tags": [
-    "chat",
-    "tools"
-   ],
-   "icon": "xg://group",
-   "description": {
-    "en": "Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions",
-    "fa": "برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها"
-   },
-   "changelog": {
-    "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters"
-   },
-   "file": {
-    "name": "xgram-GroupAutoTag-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GroupAutoTag-1.0.0.xg.js",
-    "size": 18127,
-    "sha256": "20f2c6ac8780ae918802e0e92f5d7f96f3f068805378da699e1ecfcd194657b8"
-   }
-  },
-  {
-   "id": "xgram.dkta",
-   "slug": "dkta",
-   "name": "Don't kill the download!",
-   "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media",
-    "tools"
-   ],
-   "icon": "xg://download",
-   "description": {
-    "en": "Keeps file downloads running in the background after you leave the chat",
-    "fa": "دانلود فایل‌ها را پس از خروج از چت در پس‌زمینه ادامه می‌دهد"
-   },
-   "changelog": {
-    "en": "- keeps the priority of running downloads instead of letting them yield when the chat closes\n- drops the automatic cancel that fired when you left the chat; explicit cancels still work\n- ported from the exteraGram plugin shareui_dkta (pure JVM hooks, no network)"
-   },
-   "file": {
-    "name": "xgram-Dont-kill-the-download-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Dont-kill-the-download-1.0.0.xg.js",
-    "size": 1551,
-    "sha256": "02827d4c2c952cc5ced3bf45d378b46273f00e5bac23273c9feb12e62c58a777"
-   }
-  },
-  {
-   "id": "xgram.account-unread-badge",
-   "slug": "account-unread-badge",
-   "name": "Account Unread Badge",
-   "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "ui"
-   ],
-   "icon": "xg://user",
-   "description": {
-    "en": "Shows each account’s unread count as a pill badge in the account switcher",
-    "fa": "تعداد خوانده‌نشدهٔ هر اکانت را به‌شکل بج در سوییچر اکانت‌ها نشان می‌دهد"
-   },
-   "changelog": {
-    "en": "- a small pill next to every account row shows its unread (non-muted) count\n- counts cap at 999+; muted chats are not counted\n- colors follow the current theme\n- ported from the exteraGram plugin shareui_accountunread"
-   },
-   "file": {
-    "name": "xgram-Account-Unread-Badge-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Account-Unread-Badge-1.0.0.xg.js",
-    "size": 3719,
-    "sha256": "9cb295b5eaa870c1749770afe502479f687654acc0c873a76fe1abec1edad77a"
-   }
-  },
-  {
-   "id": "xgram.gift-id",
-   "slug": "gift-id",
-   "name": "Gift ID",
-   "author": "@PESSDES_Plugins (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "Adds a copyable ID row to gift info and the send-gift sheet",
-    "fa": "یک ردیف شناسهٔ قابل کپی به اطلاعات هدیه و صفحهٔ ارسال هدیه می‌افزاید"
-   },
-   "changelog": {
-    "en": "- an ID row with a Copy action appears in the saved-gift info table and the send-gift sheet\n- works for regular and unique gifts\n- ported from the exteraGram plugin gift_id; the Russian-only label became en/ru/fa"
-   },
-   "file": {
-    "name": "xgram-Gift-ID-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Gift-ID-1.0.0.xg.js",
-    "size": 3894,
-    "sha256": "fb74fbba6914730c86ba0f82d7d204cdf0eaeec2e3f50ad9fdb6c1538545d624"
-   }
-  },
-  {
-   "id": "xgram.emoji-downloader",
-   "slug": "emoji-downloader",
-   "name": "Emoji Downloader",
-   "author": "@PESSDES_Plugins (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://share",
-   "description": {
-    "en": "Adds Download and Copy ID to the emoji/sticker long-press menu, so a single emoji or sticker can be saved to the device",
-    "fa": "دو گزینهٔ دانلود و کپی شناسه به منوی لمس طولانی ایموجی/استیکر می‌افزاید تا یک ایموجی یا استیکر تکی روی دستگاه ذخیره شود"
-   },
-   "changelog": {
-    "en": "- Download saves the picked emoji or sticker as a single file: videos and gifs go to the gallery, tgs to Downloads\n- Copy ID puts the document id on the clipboard\n- if the file is not cached yet it is queued and a bulletin tells you to open the sticker first\n- ported from the exteraGram plugin emoji_downloader"
-   },
-   "file": {
-    "name": "xgram-Emoji-Downloader-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Emoji-Downloader-1.0.0.xg.js",
-    "size": 7446,
-    "sha256": "6870fabf770054c20165bcf90ee838b3094c9b348ddfba20928c72804c769e92"
-   }
-  },
-  {
-   "id": "xgram.hold-2x",
-   "slug": "hold-2x",
-   "name": "Hold 2x Anywhere",
-   "author": "Muse (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://forward",
-   "description": {
-    "en": "Long-pressing anywhere on a video plays it forward at 2x; release restores normal speed, and long videos use the same speed control",
-    "fa": "لمس طولانی هر جای ویدیو آن را با سرعت ۲x به جلو پخش می‌کند؛ رها کردن سرعت عادی را برمی‌گرداند و ویدیوهای بلند هم همان کنترل سرعت را دارند"
-   },
-   "changelog": {
-    "en": "- hold anywhere on a video (not just the right side) for 2x fast-forward\n- long videos use the same speed control instead of the seek-by-seconds mode\n- zoomed media and clips under 8 s keep the stock behaviour\n- ported from the exteraGram plugin hold_2x_anywhere"
-   },
-   "file": {
-    "name": "xgram-Hold-2x-Anywhere-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Hold-2x-Anywhere-1.0.0.xg.js",
-    "size": 3221,
-    "sha256": "fd7f811671032cba926ed673699366e4e973fd69bb201adb22f60c1ed9e6b124"
-   }
-  },
-  {
-   "id": "xgram.download-eta",
-   "slug": "download-eta",
-   "name": "Download Speed & ETA",
-   "author": "@Nedomyzekant (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media",
-    "tools"
-   ],
-   "icon": "xg://refresh",
-   "description": {
-    "en": "Replaces the download subtitle under file names with percentage, smoothed speed and estimated time remaining",
-    "fa": "زیرنویس دانلود زیر نام فایل‌ها را با درصد، سرعت هموارشده و زمان باقی‌ماندهٔ تخمینی عوض می‌کند"
-   },
-   "changelog": {
-    "en": "- the download line becomes `25% • 3.2 MB/s • ~12s`: percentage, EMA-smoothed speed, remaining time\n- the label auto-fits the bubble width and ellipsizes when narrow\n- three switches on the plugin page: enable, speed, remaining time\n- ported from the exteraGram plugin download_eta (same EMA constants and fitting logic)"
-   },
-   "file": {
-    "name": "xgram-Download-Speed-ETA-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Download-Speed-ETA-1.0.0.xg.js",
-    "size": 12364,
-    "sha256": "f1dd97c2191a1eb50c1ca8712bfd478fac9869d4ca5530423e80d34333f97144"
-   }
-  },
-  {
-   "id": "xgram.mango-soundpad",
-   "slug": "mango-soundpad",
-   "name": "Mango SoundPad",
-   "author": "@Mango_mango_mango_mango (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed",
-    "unsafe.fs"
-   ],
-   "requires": [],
-   "tags": [
-    "media",
-    "tools"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "A 32-slot soundboard with a floating panel: sounds are mixed into the microphone so they are heard in voice notes, video notes and calls",
-    "fa": "ساند‌بورد ۳۲ اسلاتی با پنل شناور: صداها داخل میکروفون می‌ریزند تا در ویس، ویدیو‌نوت و تماس شنیده شوند"
-   },
-   "changelog": {
-    "en": "- 32 slots (4 pages of 8) assigned from the file picker; MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS decode through MediaCodec\n- sounds mix into the mic stream: 16 kHz voice-note path and 48 kHz call path, mixed in place with clamping\n- a floating panel (with the draw-over-apps permission) shows while recording or on a call; collapse bar, page flip and stop included\n- sounds are cached as PCM in the app cache dir; audio files live in the app audios dir\n- ported from the exteraGram plugin soundpad_reloaded; drag-to-move and the Downloads-folder sync are omitted"
-   },
-   "file": {
-    "name": "xgram-Mango-SoundPad-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Mango-SoundPad-1.0.0.xg.js",
-    "size": 31962,
-    "sha256": "f9cd044f358cfcfbdf1388ddfc5f4cdf8267ad75d42a4893d81903e786fdf10e"
-   }
-  },
-  {
-   "id": "xgram.modrinth-search",
-   "slug": "modrinth-search",
-   "name": "Modrinth Search",
-   "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(api.modrinth.com)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://search",
-   "description": {
-    "en": "Searches modrinth.com from the chat with the .srcmod/.srctp/.srcplug/.srcdata/.srcshd commands and sends the top hit as a card",
-    "fa": "با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد"
-   },
-   "changelog": {
-    "en": "- five commands, one per project type: mods, resource packs, plugins, datapacks, shaders\n- the top hit comes back as a card: title, author, downloads, description, download link\n- ported from the exteraGram plugin shareui_modrinth (same commands, same single-result limit)"
-   },
-   "file": {
-    "name": "xgram-Modrinth-Search-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Modrinth-Search-1.0.0.xg.js",
-    "size": 6828,
-    "sha256": "94d808a0a0f258561acb34a2b738abd36895b21b4909f5b2799c7cb46d1f86ba"
-   }
-  },
-  {
-   "id": "xgram.simple-photo-link",
-   "slug": "simple-photo-link",
-   "name": "Simple Photo Link",
-   "author": "@shrdevv/@doctashare (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(x0.at)",
-    "account.read(messages)",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools",
-    "media"
-   ],
-   "icon": "xg://share",
-   "description": {
-    "en": "Replies to a media message with .x0 to upload it to x0.at hosting and send the direct link here",
-    "fa": "با پاسخ دادن به پیام رسانه‌دار و ارسال x0. فایل در x0.at بارگذاری می‌شود و لینک مستقیمش همین‌جا می‌آید"
-   },
-   "changelog": {
-    "en": "- reply to any photo, video, GIF, document, voice or video note with .x0\n- the direct x0.at link comes back, optionally wrapped in a code block (toggle on the plugin page)\n- ported from the exteraGram plugin shareui_x0; the FileLoader polling loop is replaced by the app downloader"
-   },
-   "file": {
-    "name": "xgram-Simple-Photo-Link-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Simple-Photo-Link-1.0.0.xg.js",
-    "size": 9241,
-    "sha256": "462ba5d4dce3b632bc9cf51a7e1e64451942ef5bb32d7f0bd93a4599c13024e0"
-   }
-  },
-  {
-   "id": "xgram.anilist",
-   "slug": "anilist",
-   "name": "AniList",
-   "author": "@Islite (original), Xgram port",
-   "version": "1.1.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(graphql.anilist.co)",
-    "fetch(s4.anilist.co)",
-    "fetch(img.anili.st)",
-    "fs",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools",
-    "fun"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "Searches AniList with the .anime command: a result picker with cover art (tap to send) or a direct card — score, status, episodes, genres, studios, next airing and link",
-    "fa": "با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک"
-   },
-   "changelog": {
-    "en": "- .anime <query> now opens a full-screen result picker with the top 6 matches, poster art and a one-tap send (toggle: Result picker)\n- results without the surface UI (older builds) keep the direct first-match behavior\n- covers are cached per anime and the cover host grant covers the real CDN (s4.anilist.co)"
-   },
-   "file": {
-    "name": "xgram-AniList-1.1.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-AniList-1.1.0.xg.js",
-    "size": 21671,
-    "sha256": "f05d25b2a2db8b577e53094e680f2ab556a3860a5b1b89b8129ed7196bc5f2c2"
-   }
-  },
-  {
-   "id": "xgram.round-enhancer",
-   "slug": "round-enhancer",
-   "name": "Round Enhancer",
-   "author": "@R1AACO (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "unsafe.xposed"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://eye",
-   "description": {
-    "en": "Round video camera power: EIS/OIS stabilization, direct physical lens selection (ultrawide, telephoto, manual ID) and a live lens switcher bar while recording",
-    "fa": "قدرت دوربین ویدیو گرد: لرزش‌گیر EIS/OIS، انتخاب مستقیم لنز فیزیکی (اولتراواید، تله‌فوتو، شناسهٔ دستی) و سوییچر زندهٔ لنز حین ضبط"
-   },
-   "changelog": {
-    "en": "- Live lens switcher bar over the round video: switch physical cameras (ultrawide, telephoto, manual ID) while recording\n- EIS/OIS stabilization control, rear-only mode, crop-to-zoom-ratio conversion on the logical camera\n- HEVC option for round videos; camera list of the device shown in settings\n- quality presets are native in Xgram already (round video resolution/bitrate settings) and were not duplicated"
-   },
-   "file": {
-    "name": "xgram-Round-Enhancer-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Round-Enhancer-1.0.0.xg.js",
-    "size": 33679,
-    "sha256": "3a7c6960b78bc513029c606a2b5d9543a7d2d7e9c9498bbf732853f0b4970b80"
-   }
-  },
-  {
-   "id": "xgram.direct-links",
-   "slug": "direct-links",
-   "name": "Direct Links",
-   "author": "@moonuserbot (original), Xgram port",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "interceptSendMessage",
-    "fetch(androidfilehost.com)",
-    "fetch(drive.google.com)",
-    "fetch(sourceforge.net)",
-    "fetch(mediafire.com)",
-    "fetch(osdn.net)",
-    "account.write(send)"
-   ],
-   "requires": [],
-   "tags": [
-    "tools"
-   ],
-   "icon": "xg://link",
-   "description": {
-    "en": "Turns Google Drive, SourceForge, MediaFire, OSDN and AndroidFileHost page links into direct download links and mirror lists with the .direct command",
-    "fa": "با دستور direct. لینک صفحات Google Drive و SourceForge و MediaFire و OSDN و AndroidFileHost را به لینک مستقیم دانلود و فهرست میرور تبدیل می‌کند"
-   },
-   "changelog": {
-    "en": "- .direct <url> resolves direct download links and mirror lists from five file hosts\n- Google Drive public files, SourceForge mirror lists, MediaFire, OSDN and AndroidFileHost (the original left AFH unwired — fixed here)\n- localized output (en/ru/fa) and in-chat answer instead of the original progress dialog"
-   },
-   "file": {
-    "name": "xgram-Direct-Links-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Direct-Links-1.0.0.xg.js",
-    "size": 12530,
-    "sha256": "c83dffdbdbcb12e0367baf92a775a4e73e7081403bee3e22bdab46fc365693fe"
-   }
-  },
-  {
-   "id": "xgram.music-uploader",
-   "slug": "music-uploader",
-   "name": "Music Uploader",
-   "author": "@Kaktus_A (original), Xgram port",
-   "version": "1.1.0",
-   "api": 1,
-   "grants": [
-    "unsafe.jvm",
-    "account.read(history, dialogs, peers, messages)",
-    "account.write(send, delete)",
-    "fs"
-   ],
-   "requires": [],
-   "tags": [
-    "media"
-   ],
-   "icon": "xg://star",
-   "description": {
-    "en": "Sends the device music to a chat: a track picker with cover art, search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat",
-    "fa": "موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت"
-   },
-   "changelog": {
-    "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker"
-   },
-   "file": {
-    "name": "xgram-Music-Uploader-1.1.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.0.xg.js",
-    "size": 32867,
-    "sha256": "f120f4c47fd1d0c76b7235aa53b0e7994ea73f50a3e8518ebe0b1364569622ed"
-   }
-  },
-  {
-   "id": "xgram.video-feed",
-   "slug": "video-feed",
-   "name": "Video Feed",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [],
-   "requires": [],
-   "tags": [
-    "demo",
-    "ui"
-   ],
-   "icon": "xg://play",
-   "description": {
-    "en": "A swipe feed of demo posts on the stage-B UI API: a snap pager of post cards with likes, plus a load-more activity log — no grants, pure showcase",
-    "fa": "فیدی از پست‌های نمونه روی رابط مرحلهٔ B: پیچ‌خور نرم از کارت‌های پست با پسند، به‌همراه گزارش فعالیت با بارگذاری پیوسته — بدون هیچ دسترسی"
-   },
-   "changelog": {
-    "en": "- first release: a snap pager of demo post cards (title page, hearts that stick, the feed grows when you settle on the last page)\n- the activity log screen exercises the root column's onLoadMore signal (80% trigger, once-a-second guard)\n- ship-proof port for the plugin UI API stage B (pager + onLoadMore); needs a recent app build with the stage-B renderer"
-   },
-   "file": {
-    "name": "xgram-Video-Feed-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Video-Feed-1.0.0.xg.js",
-    "size": 10651,
-    "sha256": "27d4132afde6f607b62d8b35fda2c39a1aad74a650f63efcbcfe922cc121b4b1"
-   }
-  },
-  {
-   "id": "xgram.kanban",
-   "slug": "kanban",
-   "name": "Kanban",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [],
-   "requires": [],
-   "tags": [
-    "demo",
-    "productivity"
-   ],
-   "icon": "xg://group",
-   "description": {
-    "en": "A 3-column kanban board on the stage-B UI API: cards live on a grid, long-press drag reorders them (within and across columns) and the board persists",
-    "fa": "برد کانبان سه‌ستونه روی رابط مرحلهٔ B: کارت‌ها روی شبکه‌اند، لمس طولانی و کشیدن آن‌ها را جابه‌جا می‌کند (درون و بین ستون‌ها) و برد می‌ماند"
-   },
-   "changelog": {
-    "en": "- first release: three columns × three cards on the stage-B grid node with column headers kept above\n- long-press drag with a visual lift; the terminal onReorder drop splices the in-plugin model and the board persists in plugin storage\n- ship-proof port for the plugin UI API stage B (grid + drag reorder); needs a recent app build with the stage-B renderer"
-   },
-   "file": {
-    "name": "xgram-Kanban-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Kanban-1.0.0.xg.js",
-    "size": 7270,
-    "sha256": "55e80452446531820cc48cd6081364bceafdd18743c51740af8e7ec7d317fcf4"
-   }
-  },
-  {
-   "id": "xgram.web-companion",
-   "slug": "web-companion",
-   "name": "Web Companion",
-   "author": "Xgram",
-   "version": "1.0.0",
-   "api": 1,
-   "grants": [
-    "web.open",
-    "web.tabs",
-    "web.bridge",
-    "web.script"
-   ],
-   "requires": [],
-   "tags": [
-    "demo",
-    "web"
-   ],
-   "icon": "xg://link",
-   "description": {
-    "en": "The stage-C web-API ship-proof demo: opens a browser page with an injected bridge button, registers a persistent web tab, and logs every message the page posts",
-    "fa": "نمونهٔ آزمایشی رابط وب مرحلهٔ C: صفحهٔ مرورگری با دکمهٔ پل تزریقی باز می‌کند، یک زبانهٔ وب ماندگار ثبت می‌کند و همهٔ پیام‌هایی که صفحه می‌فرستد را ثبت می‌کند"
-   },
-   "changelog": {
-    "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API"
-   },
-   "file": {
-    "name": "xgram-Web-Companion-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Web-Companion-1.0.0.xg.js",
-    "size": 8147,
-    "sha256": "d71465a9f0d100cad7a20d72e86ddcccd4f4719178b1a59ae84f09c8908b53bf"
-   }
-  }
- ]
+  "plugins": [
+    {
+      "id": "xgram.2gis",
+      "slug": "2gis",
+      "name": "2GIS",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "integrations"
+      ],
+      "icon": null,
+      "description": {
+        "en": "2GIS map and location previews"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-2GIS-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-2GIS-1.2.0.xg.js",
+        "size": 10480,
+        "sha256": "a12fcc546fb65fe0a8edbd28b11d15fe8062fe9373a4b394aa4519dcbb94818e"
+      }
+    },
+    {
+      "id": "xgram.advcalc",
+      "slug": "advcalc",
+      "name": "Advanced Calculator",
+      "author": "@shareui (@doctashare) (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(api.exchangerate-api.com)",
+        "clipboard.write"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://settings",
+      "description": {
+        "en": "Math from the .calc command with functions and constants, BMI, and currency conversion",
+        "fa": "محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز"
+      },
+      "changelog": {
+        "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin"
+      },
+      "file": {
+        "name": "xgram-Advanced-Calculator-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Advanced-Calculator-1.0.0.xg.js",
+        "size": 13930,
+        "sha256": "6dbe83802151708fec49a171b57a274e0d1cade0a67ce2cc80d5949bd208a224"
+      }
+    },
+    {
+      "id": "xgram.anti-revoke",
+      "slug": "anti-revoke",
+      "name": "Anti Revoke",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "onUpdate(new_message, delete_message)",
+        "account.read(peers, dialogs, messages)",
+        "account.write(send)",
+        "sqlite",
+        "clipboard.write"
+      ],
+      "requires": [],
+      "tags": [
+        "chat"
+      ],
+      "icon": "xg://eyeOff",
+      "description": {
+        "en": "Keeps a local copy of messages so deleted ones stay readable, with a history on the plugin page",
+        "fa": "از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین"
+      },
+      "changelog": {
+        "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever"
+      },
+      "file": {
+        "name": "xgram-Anti-Revoke-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.0.xg.js",
+        "size": 11965,
+        "sha256": "2fca2fabbcd9707d0db84cb8c59bf1e266635c574703c05b1c957883db7ae0e5"
+      }
+    },
+    {
+      "id": "xgram.auto-responder",
+      "slug": "auto-responder",
+      "name": "Auto Responder",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "onUpdate(new_message)",
+        "account.read(peers, dialogs)",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "chat"
+      ],
+      "icon": "xg://reply",
+      "description": {
+        "en": "Replies to incoming messages automatically, with keywords, per-chat cooldown and custom rules",
+        "fa": "به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی"
+      },
+      "changelog": {
+        "en": "- multiple rules with names, keywords, reply text and scope\n- scopes: all chats, private, groups, channels\n- per-chat cooldown so a chat never gets spammed\n- never replies to bots, Telegram service or your own messages"
+      },
+      "file": {
+        "name": "xgram-Auto-Responder-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Responder-1.0.0.xg.js",
+        "size": 10678,
+        "sha256": "f9ebd1cade1a149054364769d540eac348151ce77e4c464b7683916d5d4892dc"
+      }
+    },
+    {
+      "id": "xgram.calendar-systems",
+      "slug": "calendar-systems",
+      "name": "Calendar systems",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "ui"
+      ],
+      "icon": "xg://calendar",
+      "description": {
+        "en": "Show dates in the Hijri, Persian, Indian and other calendars"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
+      },
+      "file": {
+        "name": "xgram-Calendar-systems-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Calendar-systems-1.2.0.xg.js",
+        "size": 17442,
+        "sha256": "6963c0eda47769ae9c0a9a12e753acb4ce7273a2f5b7d4116e46a92eb21d1fac"
+      }
+    },
+    {
+      "id": "xgram.call-avatar",
+      "slug": "call-avatar",
+      "name": "Call avatar",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "calls",
+        "ui"
+      ],
+      "icon": "xg://photo",
+      "description": {
+        "en": "Full-screen caller photo instead of the circular avatar in voice calls"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
+      },
+      "file": {
+        "name": "xgram-Call-avatar-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Call-avatar-1.2.0.xg.js",
+        "size": 12948,
+        "sha256": "02539cb4471aca62935ddfbb85dee7d0a47d3202560705e51572aaabe6e5aa09"
+      }
+    },
+    {
+      "id": "xgram.chat-analytics",
+      "slug": "chat-analytics",
+      "name": "Chat Analytics",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "onUpdate(new_message)",
+        "account.read(history, dialogs, peers, messages)",
+        "sqlite"
+      ],
+      "requires": [],
+      "tags": [
+        "chat"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "Per-chat message statistics: totals, top senders, activity by hour and day, with optional history backfill",
+        "fa": "آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه"
+      },
+      "changelog": {
+        "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase"
+      },
+      "file": {
+        "name": "xgram-Chat-Analytics-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.0.xg.js",
+        "size": 10763,
+        "sha256": "4d9b3c81c4844e8131e7953fd759c90e524abb052a63586350f94b61823cd945"
+      }
+    },
+    {
+      "id": "xgram.custom-marks",
+      "slug": "custom-marks",
+      "name": "Custom marks",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "ui",
+        "chat"
+      ],
+      "icon": "xg://edit",
+      "description": {
+        "en": "Your own text for the \"edited\" and \"deleted\" marks on messages",
+        "uk": "Власний текст для міток «змінено» і «видалено» на повідомленнях",
+        "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
+      },
+      "changelog": {
+        "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks"
+      },
+      "file": {
+        "name": "xgram-Custom-marks-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Custom-marks-1.0.0.xg.js",
+        "size": 5329,
+        "sha256": "bb9ca9d6117e887f429816abbab31cc8c7134abdb7b64a4e36a5107648a4b7f4"
+      }
+    },
+    {
+      "id": "xgram.doc-viewer",
+      "slug": "doc-viewer",
+      "name": "Doc Viewer",
+      "author": "Daxo-Developer && @Daxo_OS (original), Xgram port",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed",
+        "clipboard.write"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "tools"
+      ],
+      "icon": "xg://document",
+      "description": {
+        "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-Doc-Viewer-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Doc-Viewer-1.2.0.xg.js",
+        "size": 144817,
+        "sha256": "aa6540d6ae405286959e50dd2a83cda75e7e6da03da24be04b2d5bdfcb815cc3"
+      }
+    },
+    {
+      "id": "xgram.media-saver",
+      "slug": "media-saver",
+      "name": "Media Saver",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "account.read(history, dialogs, peers, messages)",
+        "account.write(forward)"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://download",
+      "description": {
+        "en": "Collects photos, videos, voice notes and documents from a chat to your Saved Messages in batches",
+        "fa": "عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد"
+      },
+      "changelog": {
+        "en": "- pick media kind: photos, videos, voice and music, documents or everything\n- pick how many: 50, 200 or 500 items\n- forwards everything to Saved Messages in silent batches with progress toasts"
+      },
+      "file": {
+        "name": "xgram-Media-Saver-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Media-Saver-1.0.0.xg.js",
+        "size": 6414,
+        "sha256": "3adb347c9375e57041627f35b0142c65128ded9f2c8703657e5b88d9611526dc"
+      }
+    },
+    {
+      "id": "xgram.message-cleaner",
+      "slug": "message-cleaner",
+      "name": "Message Cleaner",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "account.read(history, dialogs, peers)",
+        "account.write(delete, read)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://delete",
+      "description": {
+        "en": "Bulk delete your own messages in any chat by amount or age, from the chat menu",
+        "fa": "حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت"
+      },
+      "changelog": {
+        "en": "- pick a scope: last 100/500 of your messages, the last 24 hours, 7 or 30 days, or everything\n- safety cap of 1000/3000/5000 messages per run\n- deletes in batches of 100 with progress and a final count"
+      },
+      "file": {
+        "name": "xgram-Message-Cleaner-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Message-Cleaner-1.0.0.xg.js",
+        "size": 6920,
+        "sha256": "92add312b156ae5d089bfb9dc3a44898d5c22f69921d48daf170b0a8716fad27"
+      }
+    },
+    {
+      "id": "xgram.no-vibration",
+      "slug": "no-vibration",
+      "name": "No Vibration",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://settings",
+      "description": {
+        "en": "Deprecated. Turns off haptics, vibration and notification vibration, each on its own switch",
+        "uk": "Застарілий. Вимикає тактильний відгук, вібрацію та вібрацію сповіщень, кожне окремим перемикачем",
+        "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-No-Vibration-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-No-Vibration-1.2.0.xg.js",
+        "size": 4757,
+        "sha256": "95fd78ecabc2bdb59f9dc14e935a1272a9ae3f6745bc42142a3126db688c485d"
+      }
+    },
+    {
+      "id": "xgram.persian-typography",
+      "slug": "persian-typography",
+      "name": "Persian Typography",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://edit",
+      "description": {
+        "en": "Fixes outgoing Persian text: half-spaces, Arabic to Persian letters, punctuation spacing and optional Persian digits",
+        "fa": "متن فارسی خروجی را اصلاح می‌کند: نیم‌فاصله، حروف عربی به فارسی، فاصله علائم نگارشی و ارقام فارسی اختیاری"
+      },
+      "changelog": {
+        "en": "- half-space fixes: میروم to می‌روم, کتاب ها to کتاب‌ها\n- Arabic ي/ك to Persian ی/ک\n- removes a stray space before punctuation\n- optional Latin to Persian digits, links and ids left alone\n- message formatting entities are remapped safely; live preview in the settings"
+      },
+      "file": {
+        "name": "xgram-Persian-Typography-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Persian-Typography-1.0.0.xg.js",
+        "size": 14826,
+        "sha256": "1679fb4480572e3a41f75d29a7d89b2048362be5269c7b0b198694853c7f06f4"
+      }
+    },
+    {
+      "id": "xgram.playlist-downloader",
+      "slug": "playlist-downloader",
+      "name": "Playlist Downloader",
+      "author": "@ameerchik6 (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "account.read(history, dialogs, peers, messages)"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://download",
+      "description": {
+        "en": "Downloads every music track in a chat in one tap, through the built-in downloader",
+        "fa": "همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند"
+      },
+      "changelog": {
+        "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts"
+      },
+      "file": {
+        "name": "xgram-Playlist-Downloader-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Playlist-Downloader-1.0.0.xg.js",
+        "size": 5132,
+        "sha256": "9f8fde9f98f4cebdb20e8a6985335735b40662446d9cd8c432b8fff585e2cbdc"
+      }
+    },
+    {
+      "id": "xgram.randomizer",
+      "slug": "randomizer",
+      "name": "Randomizer",
+      "author": "@Kaktusik_A & AI (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://refresh",
+      "description": {
+        "en": "Random numbers and choices from the .rand command: ranges, decimals, picks from a list",
+        "fa": "عدد و انتخاب تصادفی با دستور .rand: بازه‌ها، اعشار و انتخاب از لیست"
+      },
+      "changelog": {
+        "en": "- .rand 1-100 sends a random number from the range; decimal ranges keep their decimal places\n- .rand cat/dog/fox or .rand apple or banana pick from a list (یا works too)\n- a label before a double space prefixes the result: .rand Question  1-10\n- the command is intercepted — only the result is sent, replies and topics are kept\n- usage help on the plugin page"
+      },
+      "file": {
+        "name": "xgram-Randomizer-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Randomizer-1.0.0.xg.js",
+        "size": 7100,
+        "sha256": "7d354290b9d9b6f52cfd3ba24045ebf5211e00d0acebc44ff20870bbd4268275"
+      }
+    },
+    {
+      "id": "xgram.reg-date",
+      "slug": "reg-date",
+      "name": "Registration Date",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [],
+      "requires": [],
+      "tags": [
+        "chat",
+        "tools"
+      ],
+      "icon": "xg://settings",
+      "description": {
+        "en": "Deprecated. Estimated account registration date in the profile menu",
+        "uk": "Застарілий. Орієнтовна дата реєстрації акаунта в меню профілю",
+        "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0"
+      },
+      "file": {
+        "name": "xgram-Registration-Date-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Registration-Date-1.0.0.xg.js",
+        "size": 6191,
+        "sha256": "e0140b812558132182959400860a4e98f04e693048886a254f1eb442924b9bf9"
+      }
+    },
+    {
+      "id": "xgram.sticker-maker",
+      "slug": "sticker-maker",
+      "name": "Sticker Maker",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "account.read(messages, peers)",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://share",
+      "description": {
+        "en": "Turns any photo into a ready-to-send 512px sticker file from the message menu",
+        "fa": "هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند"
+      },
+      "changelog": {
+        "en": "- padded square with transparent edges or full square center crop\n- sends the png as a document to the chat or Saved Messages\n- forward it to @Stickers to build a pack"
+      },
+      "file": {
+        "name": "xgram-Sticker-Maker-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Sticker-Maker-1.0.0.xg.js",
+        "size": 5766,
+        "sha256": "4535a5de37daaa08d847efb8e7ac2977791bf9d7284c7a347eb2dad0a77031a4"
+      }
+    },
+    {
+      "id": "xgram.templates",
+      "slug": "templates",
+      "name": "Templates",
+      "author": "@mr_Vestr (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://copy",
+      "description": {
+        "en": "Reusable message templates: save any text you send often and send it to the current chat or any chats",
+        "fa": "قالب پیام قابل‌استفاده مجدد: هر متنی را که زیاد می‌فرستید ذخیره کنید و به چت فعلی یا هر چت دیگری بفرستید"
+      },
+      "changelog": {
+        "en": "- named templates with multi-line text; markdown survives sending\n- \"Send template\" in the chat menu picks one and sends it into the current chat and topic\n- the Templates page sends a template into any number of picked chats at once\n- rename, edit text and delete from each template's menu"
+      },
+      "file": {
+        "name": "xgram-Templates-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Templates-1.0.0.xg.js",
+        "size": 9783,
+        "sha256": "616489e39c4a830e1410dbf7defd452a21b6b8707b4077d9fe00fbf8f07e52f8"
+      }
+    },
+    {
+      "id": "xgram.text-animation",
+      "slug": "text-animation",
+      "name": "Text animation",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "ui",
+        "chat"
+      ],
+      "icon": "xg://edit",
+      "description": {
+        "en": "Deprecated. Animated typing and deleting in the message input"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-Text-animation-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
+        "size": 42572,
+        "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
+      }
+    },
+    {
+      "id": "xgram.timers",
+      "slug": "timers",
+      "name": "Timers & Stopwatches",
+      "author": "@Kaktusik_A & AI (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://bookmark",
+      "description": {
+        "en": "Timers and stopwatches from the chat menu or the .tm command, with optional chat notifications",
+        "fa": "تایمر و کرنومتر از منوی چت یا دستور .tm، با اعلام اختیاری در چت"
+      },
+      "changelog": {
+        "en": "- named timers (1h 5m 30s or plain seconds) and stopwatches, several at once\n- pause, resume, reset and delete per entry; finished timers count overtime\n- an optional per-entry switch posts a message into the chat it was started from, topics included\n- state survives app restarts; the manager opens from the chat menu or .tm"
+      },
+      "file": {
+        "name": "xgram-Timers-Stopwatches-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Timers-Stopwatches-1.0.0.xg.js",
+        "size": 11942,
+        "sha256": "243d504fc1b4fe55d388443583900c04da4baf2070d7426d0c3db014ef4bfc5e"
+      }
+    },
+    {
+      "id": "xgram.voice-changer",
+      "slug": "voice-changer",
+      "name": "Voice Changer",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "calls"
+      ],
+      "icon": "xg://mute",
+      "description": {
+        "en": "Changes your voice in voice messages, video messages and calls",
+        "uk": "Змінює ваш голос у голосових, відеоповідомленнях і дзвінках",
+        "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-Voice-Changer-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Voice-Changer-1.2.0.xg.js",
+        "size": 12545,
+        "sha256": "1063631267253dad97db319a44e38597932fe3d98cb22ac83da03a48184f58c6"
+      }
+    },
+    {
+      "id": "xgram.yandex",
+      "slug": "yandex",
+      "name": "Yandex",
+      "author": "Xgram",
+      "version": "1.2.0",
+      "api": 1,
+      "grants": [
+        "fetch(translate.api.cloud.yandex.net)",
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "ai",
+        "integrations"
+      ],
+      "icon": null,
+      "description": {
+        "en": "Yandex Cloud Translate and Yandex static maps"
+      },
+      "changelog": {
+        "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+      },
+      "file": {
+        "name": "xgram-Yandex-1.2.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Yandex-1.2.0.xg.js",
+        "size": 9924,
+        "sha256": "11bca12d04fcad4a2ea6b59d37f16ba18e1bb4895a78d9bcc6d9cd2ffbfc42e3"
+      }
+    },
+    {
+      "id": "xgram.keyword-ping",
+      "slug": "keyword-ping",
+      "name": "Keyword Ping",
+      "author": "@piganet (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "onUpdate(new_message)",
+        "account.read(dialogs)"
+      ],
+      "requires": [],
+      "tags": [
+        "chat",
+        "tools"
+      ],
+      "icon": "xg://pin",
+      "description": {
+        "en": "Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat",
+        "fa": "به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت"
+      },
+      "changelog": {
+        "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping"
+      },
+      "file": {
+        "name": "xgram-Keyword-Ping-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.0.xg.js",
+        "size": 7893,
+        "sha256": "bdaab1ea40dd9f2d938ef2dde44e3b5edd9de576632709d597541f88895d16f9"
+      }
+    },
+    {
+      "id": "xgram.auto-replace",
+      "slug": "auto-replace",
+      "name": "Auto Replace",
+      "author": "@piganet (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://edit",
+      "description": {
+        "en": "Rewrites your outgoing text before it is sent, rule by rule: fix typos or expand abbreviations automatically",
+        "fa": "متن خروجی شما را پیش از ارسال قاعده‌به‌قاعده بازنویسی می‌کند: اصلاح غلط تایپی یا بازکردن مخفف‌ها به‌صورت خودکار"
+      },
+      "changelog": {
+        "en": "- rules run on every outgoing text, in order, case-sensitive: \"find => replace\" pairs\n- rules are added, edited and deleted on the plugin page (no multiline setting block needed)\n- replies, topics and media are kept; the replacement happens before sending"
+      },
+      "file": {
+        "name": "xgram-Auto-Replace-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Replace-1.0.0.xg.js",
+        "size": 7381,
+        "sha256": "bf2a7f7a3d505fb04b5a102cc942f6b87c8ae28c1584fdd6b5a19573fb597725"
+      }
+    },
+    {
+      "id": "xgram.text-styler",
+      "slug": "text-styler",
+      "name": "Text Styler",
+      "author": "@sadatirnen (Prefixfy, original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://edit",
+      "description": {
+        "en": "Sends any text in one of 30 Unicode styles through the .st command: bold, italic, monospace, gothic, circled, upside down and more",
+        "fa": "هر متنی را با دستور st. در یکی از ۳۰ استایل یونیکد می‌فرستد: بولد، ایتالیک، مونواسپیس، گوتیک، حلقوی، وارونه و بیشتر"
+      },
+      "changelog": {
+        "en": "- .st <text> sends the text in your default style; .st bold <text> picks a style inline\n- 30 Unicode styles from the original: bold, italic, bold italic, fancy, gothic, fraktur, double-struck, monospace, small caps, fullwidth, vaporwave, upside down, mirrored, alternating, leet, circled, squared, bubbles, super/subscript, morse, mixed, smiley and 7 decorated lines\n- .st alone opens the style picker and remembers your choice\n- non-ASCII text (emoji, Persian, CJK) passes through untouched"
+      },
+      "file": {
+        "name": "xgram-Text-Styler-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-Styler-1.0.0.xg.js",
+        "size": 15507,
+        "sha256": "2db0f1e2977aac56fb7d165b0a49d3c9dec8f8639a0c2a2202859456b7e917c1"
+      }
+    },
+    {
+      "id": "xgram.notes-vault",
+      "slug": "notes-vault",
+      "name": "Notes Vault",
+      "author": "@koresent (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "fetch(api.github.com)",
+        "clipboard.write"
+      ],
+      "requires": [],
+      "tags": [
+        "tools",
+        "productivity"
+      ],
+      "icon": "xg://bookmark",
+      "description": {
+        "en": "Markdown notes that live in your own GitHub repository: save any message into the vault and browse, copy or delete notes",
+        "fa": "یادداشت‌های مارک‌داوان که در مخزن گیت‌هاب خودتان زندگی می‌کنند: هر پیامی را در گنجینه ذخیره کنید و یادداشت‌ها را ببینید، کپی یا حذف کنید"
+      },
+      "changelog": {
+        "en": "- notes live in your own GitHub repository (Contents API); token, repo, branch and folder on the plugin page\n- \"Save to Notes Vault\" in the message menu stores the picked message text as a .md note\n- the vault page lists your notes and can copy, rename and delete them\n- new notes from text right on the page; the token stays on the device"
+      },
+      "file": {
+        "name": "xgram-Notes-Vault-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Notes-Vault-1.0.0.xg.js",
+        "size": 17134,
+        "sha256": "3796e92421d9fb7f74e366f6580a8b870a879363c9806ffa261b8d34f7c15206"
+      }
+    },
+    {
+      "id": "xgram.delete-from-gallery",
+      "slug": "delete-from-gallery",
+      "name": "Delete From Gallery",
+      "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://delete",
+      "description": {
+        "en": "Adds \"Delete from device\" and \"Send and delete\" to the attachment picker, so picked photos and videos leave the device gallery",
+        "fa": "دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود"
+      },
+      "changelog": {
+        "en": "- \"Delete from device\" in the attachment picker removes the picked photos/videos from the device gallery\n- \"Send and delete\" sends first, then deletes after a safe delay\n- Android 11+ asks via the standard system confirm dialog; below that it deletes directly with a file fallback\n- the original author-channel nag (remote config, subscription checks) is not ported"
+      },
+      "file": {
+        "name": "xgram-Delete-From-Gallery-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Delete-From-Gallery-1.0.0.xg.js",
+        "size": 10979,
+        "sha256": "87e0068a9cb31c163b8eef58e95825165eecba0d376af6722dadccc3d1c82134"
+      }
+    },
+    {
+      "id": "xgram.google-that",
+      "slug": "google-that",
+      "name": "GoogleThat+",
+      "author": "@shareui/@doctashare & @zwylair (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://search",
+      "description": {
+        "en": "Turns any query into a search-engine link with the .search command: Google, Bing, DuckDuckGo, Yandex and more",
+        "fa": "هر عبارتی را با دستور search. به لینک موتور جستجو تبدیل می‌کند: گوگل، بینگ، داک‌داک‌گو، یاندکس و بیشتر"
+      },
+      "changelog": {
+        "en": "- .search <query> replies with a search link on any of 8 engines\n- engine, command word and the click hint are configurable on the plugin page"
+      },
+      "file": {
+        "name": "xgram-GoogleThat-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GoogleThat-1.0.0.xg.js",
+        "size": 5530,
+        "sha256": "e4560839a31827fe8440be7f781180cf7efd09866f5b60fb812963a1344f3b6b"
+      }
+    },
+    {
+      "id": "xgram.extera-git",
+      "slug": "extera-git",
+      "name": "exteraGit",
+      "author": "@shareui/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(api.github.com)",
+        "fetch(gitlab.com)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://archive",
+      "description": {
+        "en": "Searches GitHub and GitLab right from the chat: repos, users, orgs and projects with stars, forks and licenses",
+        "fa": "گیت‌هاب و گیت‌لب را مستقیم از گفتگو جستجو می‌کند: مخزن، کاربر، سازمان و پروژه با ستاره، فورک و لایسنس"
+      },
+      "changelog": {
+        "en": "- exg gitsrc/gituser/gitorg search GitHub, glsrc/gluser/glgroup search GitLab\n- prefix and every command word are configurable; sorting, orgs/groups and license rows are switches"
+      },
+      "file": {
+        "name": "xgram-exteraGit-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraGit-1.0.0.xg.js",
+        "size": 21277,
+        "sha256": "af7fa5d7e6e02141dbca03f6fbe2b962d6bd70a6f9e78b764aca9cad9b510893"
+      }
+    },
+    {
+      "id": "xgram.mk-weather",
+      "slug": "mk-weather",
+      "name": "MK Weather",
+      "author": "@ffs_tmp_info (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(api.openweathermap.org)",
+        "fetch(ipwho.is)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key",
+        "fa": "آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد"
+      },
+      "changelog": {
+        "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch"
+      },
+      "file": {
+        "name": "xgram-MKWeather-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-MKWeather-1.0.0.xg.js",
+        "size": 10563,
+        "sha256": "8b14a681edbcfbf18822b958e58e53e37842e58ebe2e71a0a246536a6ae18ea7"
+      }
+    },
+    {
+      "id": "xgram.extera-fetch",
+      "slug": "extera-fetch",
+      "name": "exteraFetch",
+      "author": "@shareui/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "unsafe.jvm"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://info",
+      "description": {
+        "en": "Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details",
+        "fa": "با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه"
+      },
+      "changelog": {
+        "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check"
+      },
+      "file": {
+        "name": "xgram-exteraFetch-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraFetch-1.0.0.xg.js",
+        "size": 15954,
+        "sha256": "acbbce5cf46d3c999120aa27ec6e954ad3fc05c665f3e5047bf34d67612ff0c5"
+      }
+    },
+    {
+      "id": "xgram.group-auto-tag",
+      "slug": "group-auto-tag",
+      "name": "Group Auto Tag",
+      "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptRpc",
+        "unsafe.jvm",
+        "account.read(dialogs, peers)"
+      ],
+      "requires": [],
+      "tags": [
+        "chat",
+        "tools"
+      ],
+      "icon": "xg://group",
+      "description": {
+        "en": "Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions",
+        "fa": "برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها"
+      },
+      "changelog": {
+        "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters"
+      },
+      "file": {
+        "name": "xgram-GroupAutoTag-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GroupAutoTag-1.0.0.xg.js",
+        "size": 18127,
+        "sha256": "20f2c6ac8780ae918802e0e92f5d7f96f3f068805378da699e1ecfcd194657b8"
+      }
+    },
+    {
+      "id": "xgram.dkta",
+      "slug": "dkta",
+      "name": "Don't kill the download!",
+      "author": "@shareui/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "tools"
+      ],
+      "icon": "xg://download",
+      "description": {
+        "en": "Keeps file downloads running in the background after you leave the chat",
+        "fa": "دانلود فایل‌ها را پس از خروج از چت در پس‌زمینه ادامه می‌دهد"
+      },
+      "changelog": {
+        "en": "- keeps the priority of running downloads instead of letting them yield when the chat closes\n- drops the automatic cancel that fired when you left the chat; explicit cancels still work\n- ported from the exteraGram plugin shareui_dkta (pure JVM hooks, no network)"
+      },
+      "file": {
+        "name": "xgram-Dont-kill-the-download-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Dont-kill-the-download-1.0.0.xg.js",
+        "size": 1551,
+        "sha256": "02827d4c2c952cc5ced3bf45d378b46273f00e5bac23273c9feb12e62c58a777"
+      }
+    },
+    {
+      "id": "xgram.account-unread-badge",
+      "slug": "account-unread-badge",
+      "name": "Account Unread Badge",
+      "author": "@shareui/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "ui"
+      ],
+      "icon": "xg://user",
+      "description": {
+        "en": "Shows each account’s unread count as a pill badge in the account switcher",
+        "fa": "تعداد خوانده‌نشدهٔ هر اکانت را به‌شکل بج در سوییچر اکانت‌ها نشان می‌دهد"
+      },
+      "changelog": {
+        "en": "- a small pill next to every account row shows its unread (non-muted) count\n- counts cap at 999+; muted chats are not counted\n- colors follow the current theme\n- ported from the exteraGram plugin shareui_accountunread"
+      },
+      "file": {
+        "name": "xgram-Account-Unread-Badge-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Account-Unread-Badge-1.0.0.xg.js",
+        "size": 3719,
+        "sha256": "9cb295b5eaa870c1749770afe502479f687654acc0c873a76fe1abec1edad77a"
+      }
+    },
+    {
+      "id": "xgram.gift-id",
+      "slug": "gift-id",
+      "name": "Gift ID",
+      "author": "@PESSDES_Plugins (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "Adds a copyable ID row to gift info and the send-gift sheet",
+        "fa": "یک ردیف شناسهٔ قابل کپی به اطلاعات هدیه و صفحهٔ ارسال هدیه می‌افزاید"
+      },
+      "changelog": {
+        "en": "- an ID row with a Copy action appears in the saved-gift info table and the send-gift sheet\n- works for regular and unique gifts\n- ported from the exteraGram plugin gift_id; the Russian-only label became en/ru/fa"
+      },
+      "file": {
+        "name": "xgram-Gift-ID-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Gift-ID-1.0.0.xg.js",
+        "size": 3894,
+        "sha256": "fb74fbba6914730c86ba0f82d7d204cdf0eaeec2e3f50ad9fdb6c1538545d624"
+      }
+    },
+    {
+      "id": "xgram.emoji-downloader",
+      "slug": "emoji-downloader",
+      "name": "Emoji Downloader",
+      "author": "@PESSDES_Plugins (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://share",
+      "description": {
+        "en": "Adds Download and Copy ID to the emoji/sticker long-press menu, so a single emoji or sticker can be saved to the device",
+        "fa": "دو گزینهٔ دانلود و کپی شناسه به منوی لمس طولانی ایموجی/استیکر می‌افزاید تا یک ایموجی یا استیکر تکی روی دستگاه ذخیره شود"
+      },
+      "changelog": {
+        "en": "- Download saves the picked emoji or sticker as a single file: videos and gifs go to the gallery, tgs to Downloads\n- Copy ID puts the document id on the clipboard\n- if the file is not cached yet it is queued and a bulletin tells you to open the sticker first\n- ported from the exteraGram plugin emoji_downloader"
+      },
+      "file": {
+        "name": "xgram-Emoji-Downloader-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Emoji-Downloader-1.0.0.xg.js",
+        "size": 7446,
+        "sha256": "6870fabf770054c20165bcf90ee838b3094c9b348ddfba20928c72804c769e92"
+      }
+    },
+    {
+      "id": "xgram.hold-2x",
+      "slug": "hold-2x",
+      "name": "Hold 2x Anywhere",
+      "author": "Muse (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://forward",
+      "description": {
+        "en": "Long-pressing anywhere on a video plays it forward at 2x; release restores normal speed, and long videos use the same speed control",
+        "fa": "لمس طولانی هر جای ویدیو آن را با سرعت ۲x به جلو پخش می‌کند؛ رها کردن سرعت عادی را برمی‌گرداند و ویدیوهای بلند هم همان کنترل سرعت را دارند"
+      },
+      "changelog": {
+        "en": "- hold anywhere on a video (not just the right side) for 2x fast-forward\n- long videos use the same speed control instead of the seek-by-seconds mode\n- zoomed media and clips under 8 s keep the stock behaviour\n- ported from the exteraGram plugin hold_2x_anywhere"
+      },
+      "file": {
+        "name": "xgram-Hold-2x-Anywhere-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Hold-2x-Anywhere-1.0.0.xg.js",
+        "size": 3221,
+        "sha256": "fd7f811671032cba926ed673699366e4e973fd69bb201adb22f60c1ed9e6b124"
+      }
+    },
+    {
+      "id": "xgram.download-eta",
+      "slug": "download-eta",
+      "name": "Download Speed & ETA",
+      "author": "@Nedomyzekant (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "tools"
+      ],
+      "icon": "xg://refresh",
+      "description": {
+        "en": "Replaces the download subtitle under file names with percentage, smoothed speed and estimated time remaining",
+        "fa": "زیرنویس دانلود زیر نام فایل‌ها را با درصد، سرعت هموارشده و زمان باقی‌ماندهٔ تخمینی عوض می‌کند"
+      },
+      "changelog": {
+        "en": "- the download line becomes `25% • 3.2 MB/s • ~12s`: percentage, EMA-smoothed speed, remaining time\n- the label auto-fits the bubble width and ellipsizes when narrow\n- three switches on the plugin page: enable, speed, remaining time\n- ported from the exteraGram plugin download_eta (same EMA constants and fitting logic)"
+      },
+      "file": {
+        "name": "xgram-Download-Speed-ETA-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Download-Speed-ETA-1.0.0.xg.js",
+        "size": 12364,
+        "sha256": "f1dd97c2191a1eb50c1ca8712bfd478fac9869d4ca5530423e80d34333f97144"
+      }
+    },
+    {
+      "id": "xgram.mango-soundpad",
+      "slug": "mango-soundpad",
+      "name": "Mango SoundPad",
+      "author": "@Mango_mango_mango_mango (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed",
+        "unsafe.fs"
+      ],
+      "requires": [],
+      "tags": [
+        "media",
+        "tools"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "A 32-slot soundboard with a floating panel: sounds are mixed into the microphone so they are heard in voice notes, video notes and calls",
+        "fa": "ساند‌بورد ۳۲ اسلاتی با پنل شناور: صداها داخل میکروفون می‌ریزند تا در ویس، ویدیو‌نوت و تماس شنیده شوند"
+      },
+      "changelog": {
+        "en": "- 32 slots (4 pages of 8) assigned from the file picker; MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS decode through MediaCodec\n- sounds mix into the mic stream: 16 kHz voice-note path and 48 kHz call path, mixed in place with clamping\n- a floating panel (with the draw-over-apps permission) shows while recording or on a call; collapse bar, page flip and stop included\n- sounds are cached as PCM in the app cache dir; audio files live in the app audios dir\n- ported from the exteraGram plugin soundpad_reloaded; drag-to-move and the Downloads-folder sync are omitted"
+      },
+      "file": {
+        "name": "xgram-Mango-SoundPad-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Mango-SoundPad-1.0.0.xg.js",
+        "size": 31962,
+        "sha256": "f9cd044f358cfcfbdf1388ddfc5f4cdf8267ad75d42a4893d81903e786fdf10e"
+      }
+    },
+    {
+      "id": "xgram.modrinth-search",
+      "slug": "modrinth-search",
+      "name": "Modrinth Search",
+      "author": "@shareui/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(api.modrinth.com)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://search",
+      "description": {
+        "en": "Searches modrinth.com from the chat with the .srcmod/.srctp/.srcplug/.srcdata/.srcshd commands and sends the top hit as a card",
+        "fa": "با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد"
+      },
+      "changelog": {
+        "en": "- five commands, one per project type: mods, resource packs, plugins, datapacks, shaders\n- the top hit comes back as a card: title, author, downloads, description, download link\n- ported from the exteraGram plugin shareui_modrinth (same commands, same single-result limit)"
+      },
+      "file": {
+        "name": "xgram-Modrinth-Search-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Modrinth-Search-1.0.0.xg.js",
+        "size": 6828,
+        "sha256": "94d808a0a0f258561acb34a2b738abd36895b21b4909f5b2799c7cb46d1f86ba"
+      }
+    },
+    {
+      "id": "xgram.simple-photo-link",
+      "slug": "simple-photo-link",
+      "name": "Simple Photo Link",
+      "author": "@shrdevv/@doctashare (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(x0.at)",
+        "account.read(messages)",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools",
+        "media"
+      ],
+      "icon": "xg://share",
+      "description": {
+        "en": "Replies to a media message with .x0 to upload it to x0.at hosting and send the direct link here",
+        "fa": "با پاسخ دادن به پیام رسانه‌دار و ارسال x0. فایل در x0.at بارگذاری می‌شود و لینک مستقیمش همین‌جا می‌آید"
+      },
+      "changelog": {
+        "en": "- reply to any photo, video, GIF, document, voice or video note with .x0\n- the direct x0.at link comes back, optionally wrapped in a code block (toggle on the plugin page)\n- ported from the exteraGram plugin shareui_x0; the FileLoader polling loop is replaced by the app downloader"
+      },
+      "file": {
+        "name": "xgram-Simple-Photo-Link-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Simple-Photo-Link-1.0.0.xg.js",
+        "size": 9241,
+        "sha256": "462ba5d4dce3b632bc9cf51a7e1e64451942ef5bb32d7f0bd93a4599c13024e0"
+      }
+    },
+    {
+      "id": "xgram.anilist",
+      "slug": "anilist",
+      "name": "AniList",
+      "author": "@Islite (original), Xgram port",
+      "version": "1.1.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(graphql.anilist.co)",
+        "fetch(s4.anilist.co)",
+        "fetch(img.anili.st)",
+        "fs",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools",
+        "fun"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "Searches AniList with the .anime command: a result picker with cover art (tap to send) or a direct card — score, status, episodes, genres, studios, next airing and link",
+        "fa": "با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک"
+      },
+      "changelog": {
+        "en": "- .anime <query> now opens a full-screen result picker with the top 6 matches, poster art and a one-tap send (toggle: Result picker)\n- results without the surface UI (older builds) keep the direct first-match behavior\n- covers are cached per anime and the cover host grant covers the real CDN (s4.anilist.co)"
+      },
+      "file": {
+        "name": "xgram-AniList-1.1.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-AniList-1.1.0.xg.js",
+        "size": 21671,
+        "sha256": "f05d25b2a2db8b577e53094e680f2ab556a3860a5b1b89b8129ed7196bc5f2c2"
+      }
+    },
+    {
+      "id": "xgram.round-enhancer",
+      "slug": "round-enhancer",
+      "name": "Round Enhancer",
+      "author": "@R1AACO (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "unsafe.xposed"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://eye",
+      "description": {
+        "en": "Round video camera power: EIS/OIS stabilization, direct physical lens selection (ultrawide, telephoto, manual ID) and a live lens switcher bar while recording",
+        "fa": "قدرت دوربین ویدیو گرد: لرزش‌گیر EIS/OIS، انتخاب مستقیم لنز فیزیکی (اولتراواید، تله‌فوتو، شناسهٔ دستی) و سوییچر زندهٔ لنز حین ضبط"
+      },
+      "changelog": {
+        "en": "- Live lens switcher bar over the round video: switch physical cameras (ultrawide, telephoto, manual ID) while recording\n- EIS/OIS stabilization control, rear-only mode, crop-to-zoom-ratio conversion on the logical camera\n- HEVC option for round videos; camera list of the device shown in settings\n- quality presets are native in Xgram already (round video resolution/bitrate settings) and were not duplicated"
+      },
+      "file": {
+        "name": "xgram-Round-Enhancer-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Round-Enhancer-1.0.0.xg.js",
+        "size": 33679,
+        "sha256": "3a7c6960b78bc513029c606a2b5d9543a7d2d7e9c9498bbf732853f0b4970b80"
+      }
+    },
+    {
+      "id": "xgram.direct-links",
+      "slug": "direct-links",
+      "name": "Direct Links",
+      "author": "@moonuserbot (original), Xgram port",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "interceptSendMessage",
+        "fetch(androidfilehost.com)",
+        "fetch(drive.google.com)",
+        "fetch(sourceforge.net)",
+        "fetch(mediafire.com)",
+        "fetch(osdn.net)",
+        "account.write(send)"
+      ],
+      "requires": [],
+      "tags": [
+        "tools"
+      ],
+      "icon": "xg://link",
+      "description": {
+        "en": "Turns Google Drive, SourceForge, MediaFire, OSDN and AndroidFileHost page links into direct download links and mirror lists with the .direct command",
+        "fa": "با دستور direct. لینک صفحات Google Drive و SourceForge و MediaFire و OSDN و AndroidFileHost را به لینک مستقیم دانلود و فهرست میرور تبدیل می‌کند"
+      },
+      "changelog": {
+        "en": "- .direct <url> resolves direct download links and mirror lists from five file hosts\n- Google Drive public files, SourceForge mirror lists, MediaFire, OSDN and AndroidFileHost (the original left AFH unwired — fixed here)\n- localized output (en/ru/fa) and in-chat answer instead of the original progress dialog"
+      },
+      "file": {
+        "name": "xgram-Direct-Links-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Direct-Links-1.0.0.xg.js",
+        "size": 12530,
+        "sha256": "c83dffdbdbcb12e0367baf92a775a4e73e7081403bee3e22bdab46fc365693fe"
+      }
+    },
+    {
+      "id": "xgram.music-uploader",
+      "slug": "music-uploader",
+      "name": "Music Uploader",
+      "author": "@Kaktus_A (original), Xgram port",
+      "version": "1.1.0",
+      "api": 1,
+      "grants": [
+        "unsafe.jvm",
+        "account.read(history, dialogs, peers, messages)",
+        "account.write(send, delete)",
+        "fs"
+      ],
+      "requires": [],
+      "tags": [
+        "media"
+      ],
+      "icon": "xg://star",
+      "description": {
+        "en": "Sends the device music to a chat: a track picker with cover art, search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat",
+        "fa": "موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت"
+      },
+      "changelog": {
+        "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker"
+      },
+      "file": {
+        "name": "xgram-Music-Uploader-1.1.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.0.xg.js",
+        "size": 32867,
+        "sha256": "f120f4c47fd1d0c76b7235aa53b0e7994ea73f50a3e8518ebe0b1364569622ed"
+      }
+    },
+    {
+      "id": "xgram.video-feed",
+      "slug": "video-feed",
+      "name": "Video Feed",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [],
+      "requires": [],
+      "tags": [
+        "demo",
+        "ui"
+      ],
+      "icon": "xg://play",
+      "description": {
+        "en": "A swipe feed of demo posts on the stage-B UI API: a snap pager of post cards with likes, plus a load-more activity log — no grants, pure showcase",
+        "fa": "فیدی از پست‌های نمونه روی رابط مرحلهٔ B: پیچ‌خور نرم از کارت‌های پست با پسند، به‌همراه گزارش فعالیت با بارگذاری پیوسته — بدون هیچ دسترسی"
+      },
+      "changelog": {
+        "en": "- first release: a snap pager of demo post cards (title page, hearts that stick, the feed grows when you settle on the last page)\n- the activity log screen exercises the root column's onLoadMore signal (80% trigger, once-a-second guard)\n- ship-proof port for the plugin UI API stage B (pager + onLoadMore); needs a recent app build with the stage-B renderer"
+      },
+      "file": {
+        "name": "xgram-Video-Feed-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Video-Feed-1.0.0.xg.js",
+        "size": 10651,
+        "sha256": "27d4132afde6f607b62d8b35fda2c39a1aad74a650f63efcbcfe922cc121b4b1"
+      }
+    },
+    {
+      "id": "xgram.kanban",
+      "slug": "kanban",
+      "name": "Kanban",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [],
+      "requires": [],
+      "tags": [
+        "demo",
+        "productivity"
+      ],
+      "icon": "xg://group",
+      "description": {
+        "en": "A 3-column kanban board on the stage-B UI API: cards live on a grid, long-press drag reorders them (within and across columns) and the board persists",
+        "fa": "برد کانبان سه‌ستونه روی رابط مرحلهٔ B: کارت‌ها روی شبکه‌اند، لمس طولانی و کشیدن آن‌ها را جابه‌جا می‌کند (درون و بین ستون‌ها) و برد می‌ماند"
+      },
+      "changelog": {
+        "en": "- first release: three columns × three cards on the stage-B grid node with column headers kept above\n- long-press drag with a visual lift; the terminal onReorder drop splices the in-plugin model and the board persists in plugin storage\n- ship-proof port for the plugin UI API stage B (grid + drag reorder); needs a recent app build with the stage-B renderer"
+      },
+      "file": {
+        "name": "xgram-Kanban-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Kanban-1.0.0.xg.js",
+        "size": 7270,
+        "sha256": "55e80452446531820cc48cd6081364bceafdd18743c51740af8e7ec7d317fcf4"
+      }
+    },
+    {
+      "id": "xgram.web-companion",
+      "slug": "web-companion",
+      "name": "Web Companion",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "web.open",
+        "web.tabs",
+        "web.bridge",
+        "web.script"
+      ],
+      "requires": [],
+      "tags": [
+        "demo",
+        "web"
+      ],
+      "icon": "xg://link",
+      "description": {
+        "en": "The stage-C web-API ship-proof demo: opens a browser page with an injected bridge button, registers a persistent web tab, and logs every message the page posts",
+        "fa": "نمونهٔ آزمایشی رابط وب مرحلهٔ C: صفحهٔ مرورگری با دکمهٔ پل تزریقی باز می‌کند، یک زبانهٔ وب ماندگار ثبت می‌کند و همهٔ پیام‌هایی که صفحه می‌فرستد را ثبت می‌کند"
+      },
+      "changelog": {
+        "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API"
+      },
+      "file": {
+        "name": "xgram-Web-Companion-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Web-Companion-1.0.0.xg.js",
+        "size": 8147,
+        "sha256": "d71465a9f0d100cad7a20d72e86ddcccd4f4719178b1a59ae84f09c8908b53bf"
+      }
+    },
+    {
+      "id": "xgram.hooks-demo",
+      "slug": "hooks-demo",
+      "name": "Hooks Demo",
+      "author": "Xgram",
+      "version": "1.0.0",
+      "api": 1,
+      "grants": [
+        "ui.hooks.selection",
+        "ui.hooks.search",
+        "ui.hooks.share",
+        "ui.hooks.loader",
+        "ui.hooks.cursor"
+      ],
+      "requires": [],
+      "tags": [
+        "demo",
+        "hooks"
+      ],
+      "icon": "xg://eyeOff",
+      "description": {
+        "en": "The stage-D ship-proof demo: toggles each xg.ui.hooks view hook (selection, search, share, loader, cursor), logs every event into a browsable log, and draws host-side specs — neon media loader and caret glow",
+        "fa": "نمونهٔ آزمایشی مرحلهٔ D: هر هوک view (انتخاب، جستجو، اشتراک، لودر، مکان‌نما) را روشن/خاموش می‌کند، همهٔ رویدادها را در گزارشی مرورکردنی ثبت می‌کند و specهای سمت هاست را می‌کشد — لودر نئونی مدیا و درخشش مکان‌نما"
+      },
+      "changelog": {
+        "en": "- first release: toggle any of the five view hooks from the plugin page\n- every event lands in a 20-entry log rendered on a stage-A surface\n- the loader hook ships a neon spec (percent label + violet arc) and the cursor hook a caret glow line, both drawn host-side\n- share events show the payload shape; an optional toggle suppresses the stock share sheet"
+      },
+      "file": {
+        "name": "xgram-Hooks-Demo-1.0.0.xg.js",
+        "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Hooks-Demo-1.0.0.xg.js",
+        "size": 10457,
+        "sha256": "e753dfac0bf015b7ae7b22a614ac3f2b9c2b8efc34a6c95bc048e2770763b0a7"
+      }
+    }
+  ]
 }

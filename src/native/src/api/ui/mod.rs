@@ -11,6 +11,7 @@ pub(crate) mod dialog_entries;
 pub(crate) mod dialogs;
 pub(crate) mod files;
 pub(crate) mod history;
+pub(crate) mod hooks;
 pub(crate) mod icons;
 pub(crate) mod pages;
 pub(crate) mod screens;

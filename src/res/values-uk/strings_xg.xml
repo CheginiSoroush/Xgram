@@ -1815,6 +1815,11 @@
     <string name="XgPluginGrantWebTabs">Створювати веб-вкладки</string>
     <string name="XgPluginGrantWebBridge">Обмінюватися повідомленнями з веб-сторінками</string>
     <string name="XgPluginGrantWebScript">Впроваджувати скрипти у веб-сторінки</string>
+    <string name="XgPluginGrantHooksSelection">Відстежувати зміни виділення в чатах</string>
+    <string name="XgPluginGrantHooksSearch">Відстежувати результати пошуку</string>
+    <string name="XgPluginGrantHooksShare">Замінити панель обміну</string>
+    <string name="XgPluginGrantHooksLoader">Стилізувати клітинки медіа під час завантаження</string>
+    <string name="XgPluginGrantHooksCursor">Відстежувати жести текстового курсора</string>
     <string name="XgPluginGrantSqlite">База даних</string>
     <string name="XgPluginGrantTakeout">Сеанси експорту даних</string>
     <string name="XgPluginGrantTakeoutInfo">Може експортувати ваші дані без звичайних обмежень за частотою — після вашого підтвердження</string>

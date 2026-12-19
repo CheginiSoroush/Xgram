@@ -176,6 +176,8 @@ open class QuickJs {
 
     fun uiPageClosed(pageId: Long) = requireLive { nativeUiPageClosed(it, pageId) }
 
+    fun uiHookEvent(hook: Int, json: String) = requireLive { nativeUiHookEvent(it, hook, json) }
+
     /** answered exactly once through [UiListener.uiChatHistoryPage] */
     fun chatHistoryLoadMore(historyId: Long, requestId: Long, cursor: String, newer: Boolean) =
         requireLive { nativeChatHistoryLoadMore(it, historyId, requestId, cursor, newer) }
@@ -350,6 +352,8 @@ open class QuickJs {
     private external fun nativeUiEvent(ptr: Long, pageId: Long, slot: Int, argJson: String)
     private external fun nativeUiMenuClick(ptr: Long, menuId: Long, slot: Int)
     private external fun nativeUiPageClosed(ptr: Long, pageId: Long)
+
+    private external fun nativeUiHookEvent(ptr: Long, hook: Int, json: String)
     private external fun nativeChatHistoryLoadMore(ptr: Long, historyId: Long, requestId: Long, cursor: String, newer: Boolean)
     private external fun nativeChatHistoryLoadAround(ptr: Long, historyId: Long, requestId: Long, target: String)
     private external fun nativeChatHistoryClosed(ptr: Long, historyId: Long)

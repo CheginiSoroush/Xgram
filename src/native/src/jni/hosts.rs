@@ -454,6 +454,12 @@ impl WebHost for JniBridge {
   }
 }
 
+impl crate::api::ui::hooks::HooksHost for JniBridge {
+  fn hooks_set(&self, hook: i32, spec_json: &str) -> Option<String> {
+    self.call_refusal("hooksSet", self.on_ui_hooks_set, &[Arg::Int(hook), Arg::Str(spec_json)])
+  }
+}
+
 impl DialogEntryHost for JniBridge {
   fn dialog_entry_set(&self, token: u32, json: &str) -> Option<String> {
     self.call_refusal("addDialogEntry", self.on_ui_dialog_entry_set, &[Arg::Int(token as i32), Arg::Str(json)])

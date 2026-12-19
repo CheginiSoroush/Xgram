@@ -1809,6 +1809,11 @@
     <string name="XgPluginGrantWebTabs">注册网页标签页</string>
     <string name="XgPluginGrantWebBridge">与网页视图交换消息</string>
     <string name="XgPluginGrantWebScript">向网页注入脚本</string>
+    <string name="XgPluginGrantHooksSelection">监听聊天多选的变化</string>
+    <string name="XgPluginGrantHooksSearch">监听搜索结果</string>
+    <string name="XgPluginGrantHooksShare">替换分享面板</string>
+    <string name="XgPluginGrantHooksLoader">自定义媒体加载样式</string>
+    <string name="XgPluginGrantHooksCursor">监听文本光标手势</string>
     <string name="XgPluginGrantSqlite">数据库</string>
     <string name="XgPluginGrantTakeout">数据导出会话</string>
     <string name="XgPluginGrantTakeoutInfo">经你批准后，可不受通常的速率限制导出数据</string>

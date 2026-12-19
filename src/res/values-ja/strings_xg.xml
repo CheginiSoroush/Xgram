@@ -1809,6 +1809,11 @@
     <string name="XgPluginGrantWebTabs">ウェブタブを登録</string>
     <string name="XgPluginGrantWebBridge">ウェブビューとメッセージをやり取り</string>
     <string name="XgPluginGrantWebScript">ウェブページにスクリプトを注入</string>
+    <string name="XgPluginGrantHooksSelection">チャットの選択状態の変化を監視</string>
+    <string name="XgPluginGrantHooksSearch">検索結果を監視</string>
+    <string name="XgPluginGrantHooksShare">共有シートを置き換え</string>
+    <string name="XgPluginGrantHooksLoader">読み込み中のメディアの見た目を指定</string>
+    <string name="XgPluginGrantHooksCursor">テキストカーソルのジェスチャを監視</string>
     <string name="XgPluginGrantSqlite">データベース</string>
     <string name="XgPluginGrantTakeout">データエクスポートセッション</string>
     <string name="XgPluginGrantTakeoutInfo">承認後、通常のレート制限なしでデータをエクスポートできます</string>

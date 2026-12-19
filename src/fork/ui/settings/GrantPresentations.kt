@@ -35,6 +35,11 @@ internal val KNOWN_GRANTS: Map<String, GrantPresentation> = mapOf(
     "unsafe.xposed" to GrantPresentation(R.string.XgPluginGrantUnsafeXposed, R.drawable.msg_replace),
     "unsafe.notificationCenter" to GrantPresentation(R.string.XgPluginGrantUnsafeNotificationCenter, R.drawable.msg_notifications),
     "unsafe.disableApiFiltering" to GrantPresentation(R.string.XgPluginGrantUnsafeDisableApiFiltering, R.drawable.msg_block),
+    "ui.hooks.selection" to GrantPresentation(R.string.XgPluginGrantHooksSelection, R.drawable.msg_select_between_solar),
+    "ui.hooks.search" to GrantPresentation(R.string.XgPluginGrantHooksSearch, R.drawable.msg_search),
+    "ui.hooks.share" to GrantPresentation(R.string.XgPluginGrantHooksShare, R.drawable.msg_share_solar),
+    "ui.hooks.loader" to GrantPresentation(R.string.XgPluginGrantHooksLoader, R.drawable.msg_download),
+    "ui.hooks.cursor" to GrantPresentation(R.string.XgPluginGrantHooksCursor, R.drawable.msg_edit),
 )
 
 internal val GRANT_INFO: Map<String, Int> = mapOf(
