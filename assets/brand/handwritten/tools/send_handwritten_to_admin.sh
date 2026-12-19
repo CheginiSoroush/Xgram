@@ -1,7 +1,7 @@
 #!/bin/bash
 # Send the complete hand-written Xgram vector set to the admin via @xgramci_bot.
 set -e
-TOKEN="[REDACTED]"
+TOKEN="${TELEGRAM_BOT_TOKEN:-}"
 ADMIN="7891551301"
 API="https://api.telegram.org/bot$TOKEN"
 P="/home/z/my-project/xgram-brand/handwritten/_proof/photos"
