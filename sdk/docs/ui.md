@@ -346,7 +346,11 @@ canceled `xgbridge://` navigation tagged with a per-view token the page cannot g
 events. Because everything in the webview is untrusted page content, plugins must treat bridge
 messages exactly like `fetch` responses.
 
-**v1 scope notes.** The host tab strip (pinning tabs to bots/chats) is stage C.2 — tabs open via
-`tab.open()` / `openTab(id)` for now. Injected scripts run in the page's own context (they can
-read and change the page, like a userscript) — no isolation boundary yet, and none is needed for
-app security since no app object is reachable from webview JS.
+**Host tab strip (C.2, implemented).** The app shows a chip row under the chat header for every
+registered persistent tab: `scope: {type:'bot', botId}` pins the tab to that bot's chat,
+`{type:'chat', chatId}` to that chat, and a `global` (or unset) scope shows it in every chat.
+Tapping a chip opens the tab through the plugin's live session, so the bridge stays attached
+exactly like a plugin-initiated `tab.open()`. The strip reads the live registry — the engine
+re-registers on every boot, and the strip rebuilds on each chat resume. Injected scripts run in
+the page's own context (they can read and change the page, like a userscript) — no isolation
+boundary yet, and none is needed for app security since no app object is reachable from webview JS.

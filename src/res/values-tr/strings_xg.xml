@@ -1994,6 +1994,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Zaten verildi</string>
     <string name="XgPluginUpdatePermissionsNone">Bu güncelleme yeni izin istemiyor.</string>
     <string name="XgPluginUpdateTitle">Eklentiyi güncelle</string>
+    <string name="XgPluginWebTabStrip">Web sekmeleri</string>
     <string name="XgPolls">Anketler</string>
     <string name="XgPoweredByProvider">Çeviriler %1$s tarafından desteklenmektedir.</string>
     <string name="XgPredictiveBack">Tahmini geri hareketi</string>

@@ -1993,6 +1993,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">پیش‌تر داده شده</string>
     <string name="XgPluginUpdatePermissionsNone">این به‌روزرسانی مجوز جدیدی درخواست نمی‌کند.</string>
     <string name="XgPluginUpdateTitle">به‌روزرسانی افزونه</string>
+    <string name="XgPluginWebTabStrip">زبانه‌های وب</string>
     <string name="XgPolls">نظرسنجی‌ها</string>
     <string name="XgPoweredByProvider">ترجمه‌ها توسط %1$s انجام می‌شوند.</string>
     <string name="XgPredictiveBack">بازگشت پیش‌بینانه</string>

@@ -770,3 +770,4 @@ feature/unmute-chats-with-volume.patch
 feature/camera-qol.patch
 feature/glass-effects.patch
 feature/vosk-dependency.patch
+feature/plugin-web-tab-strip.patch

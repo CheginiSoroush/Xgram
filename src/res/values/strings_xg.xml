@@ -1997,6 +1997,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Already granted</string>
     <string name="XgPluginUpdatePermissionsNone">This update doesn\'t ask for any new permissions.</string>
     <string name="XgPluginUpdateTitle">Update plugin</string>
+    <string name="XgPluginWebTabStrip">Web tabs</string>
     <string name="XgPolls">Polls</string>
     <string name="XgPoweredByProvider">Translations are powered by %1$s.</string>
     <string name="XgPredictiveBack">Predictive back</string>

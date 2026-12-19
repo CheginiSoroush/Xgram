@@ -2005,6 +2005,7 @@
     <string name="XgPluginUpdatePermissionsKeptTitle">Уже видані</string>
     <string name="XgPluginUpdatePermissionsNone">Це оновлення не запитує нових дозволів.</string>
     <string name="XgPluginUpdateTitle">Оновлення плагіна</string>
+    <string name="XgPluginWebTabStrip">Веб-вкладки</string>
     <string name="XgPolls">Опитування</string>
     <string name="XgPoweredByProvider">Переклад виконано через %1$s.</string>
     <string name="XgPredictiveBack">Предиктивний жест «Назад»</string>
