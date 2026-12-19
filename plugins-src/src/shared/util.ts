@@ -34,7 +34,7 @@ export function dialogName(account: xg.Account, dialogId: number): string {
         const name = [peer.first_name, peer.last_name].filter(Boolean).join(' ').trim()
         if (name !== '') return name
       }
-      else if (typeof peer.title === 'string' && peer.title !== '') {
+      else if ('title' in peer && typeof peer.title === 'string' && peer.title !== '') {
         return peer.title
       }
     }

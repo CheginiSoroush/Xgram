@@ -253,20 +253,21 @@ export interface TransformOptions {
   digits: boolean
 }
 
-export interface TransformResult {
+export interface TransformResult<E = Record<string, unknown>> {
   text: string
-  entities: Record<string, unknown>[]
+  entities: E[]
 }
 
 /**
  * Apply the enabled rules to a message text and remap entity offsets.
  * Entities keep their formatting; ranges that would collapse get dropped.
+ * Generic over the entity shape — callers pass their own tl entities through untouched.
  */
-export function transform(
+export function transform<E extends { offset?: unknown, length?: unknown }>(
   input: string,
-  entities: Record<string, unknown>[],
+  entities: E[],
   opts: TransformOptions,
-): TransformResult {
+): TransformResult<E> {
   const groups: Edit[][] = []
   if (opts.arabic) groups.push(charEdits(input, ARABIC_TO_PERSIAN))
   if (opts.halfSpace) groups.push(halfSpaceEdits(input))
@@ -301,7 +302,7 @@ export function transform(
     return mapped
   }
 
-  const remapped: Record<string, unknown>[] = []
+  const remapped: E[] = []
   for (const entity of entities) {
     const offset = Number(entity.offset ?? 0)
     const length = Number(entity.length ?? 0)
@@ -338,7 +339,7 @@ xg.interceptSendMessage({ text: PERSIAN_CHAR }, ({ message }) => {
   const entities = Array.isArray(message.text?.entities) ? message.text.entities : []
   const result = transform(text, entities, options())
   if (result.text === text) return 'send'
-  message.text = { text: result.text, entities: result.entities as unknown as tl.TypeMessageEntity[] }
+  message.text = { text: result.text, entities: result.entities }
   return 'send'
 })
 
