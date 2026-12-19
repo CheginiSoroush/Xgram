@@ -476,4 +476,4 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
       پلاگین proof: **Hooks Demo 1.0.0** — کاتالوگ **۴۹ پلاگین**؛ rust ۱۸ تست (سوئیت ۸۴۹ پاس)؛
       `xg check` کامل سبز شد (۴ خطای تایپ pre-existing از d80330f رفع شد)؛ جزئیات در `todo/ui-api-stages.md` §۱۱؛
       تست دستگاهی: §۹ آیتم‌های ۹-۱۲
-- [ ] ۴ مورد Tier B منتظر بررسی: bot_account_router، material-you، paranoia-security، M²Gram/ocean_tools
+- [x] **۴ مورد Tier B آدیت شد** (۲۰۲۶-۱۲-۱۹، کلون و بررسی سورس): material-you → N (پایتونی، فقط پالت استاتیک)؛ paranoia-security → N (PySdk، توان‌های هاستی غیرقابل اکسپوز + هم‌پوشانی با ghost/paranoia بومی؛ دو میکرو-آیده ثبت شد)؛ M²Gram → N (بدون عملکرد — صفحهٔ تنظیمات بی‌منطق)؛ ocean_tools → N (فورک کامل کلاینت؛ پلاگینش دموی ping/calc/rev)؛ bot_account_router → معلق بر سورس (مخزن گیت‌هابی ندارد؛ مفهومش نیازمند API چند-اکانته) — رکورد کامل در `todo/plugins-inventory.md`؛ **صف Tier B خالی شد**
