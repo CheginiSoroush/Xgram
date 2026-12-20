@@ -520,3 +520,24 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - ماندهٔ ممیزی UI (deferred، راند بعد): decode async + LRU تصاویر سرفیس، sweep RTL ۶۲ سایت در ۳۰ فایل،
       contentDescription ردیف ActionRow، resync اسلایدر + persistence گروه‌های expandable،
       RadioDialogBuilder، cap تجمعی فایل‌پیکر پلاگین، latch webPostMessage، پروفایل مشترک WebView
+
+## راند ۲ UI — بهینه‌سازی‌های deferred منتشر شد (۲۰۲۶-۱۲-۲۰، اختیار کامل کاربر «پردازش کن»)
+- [x] چهار مورد از لیست deferred اجرا شد (کمیت 75ccc8d + فیکس import در 70217f3):
+      1) تصاویر سرفیس: decode از UI thread به استخر ۲کارگره + LruCache 32MB مشترک بین سرفیس‌ها +
+      رجیستری imageWaits تا هر نسل رندر بعد از فرود decode بیت‌مپ را بگیرد (in-flight dedup)
+      2) webPostMessage: میر thread-safe هندل‌های باز (openHandles) → پاسخ not-found آنی برای
+      هندل‌های مرده بدون latch ۳ ثانیه‌ای؛ نشست بدون میر هنوز latch می‌گیرد (webOpen();postMessage()
+      پشت‌سرهم سالم می‌ماند — ریسکی که در ریویو پیدا و خنثی شد)
+      3) فایل‌پیکر: cap تجمعی 1GB روی پوشهٔ picked هر افزونه + چک بین فایل‌های یک ران
+      4) ActionRow: contentDescription (label اختیاری + fallback از نام drawable)
+- [x] چنج‌لاگ ۲۰۲۶۱۲۲۰ با ۴ آیتم جدید در بخش fixed گسترش یافت؛ پارس lib.ts سالم (fa/en ۱۵+۵)؛
+      check-translations صفر مشکل؛ xgramchecker --res-only پاس
+- [x] ران اول (50624977713): پای plugins شکست — import جاافتادهٔ ConcurrentHashMap در PluginWeb
+      (فقط این فایل، ۸ خطا)؛ فیکس یک‌خطی در 70217f3 با [release]
+- [x] ران دوم (50627140462 attempt 1): پای plugins دوباره شکست — **429 Too Many Requests از Maven
+      Central** (زیرساختی، نه کد)؛ rerun-failed-jobs همان ران → attempt 2 سبز کامل
+- [x] **ریلیز live: v13.4.6-release.25** (versionCode 2026122020 > 2026122010): دو APK (63.6/67.0MB)؛
+      بدنه شامل همهٔ اصلاحات امروز؛ LAST_RELEASE_SHA=70217f34؛ XG_DAY_STATE=20261220:3
+- [x] deferred باقی‌مانده (راند بعد، نیازمند طراحی): sweep RTL ۶۲ سایت در ۳۰ فایل
+      (هات‌اسپات‌ها: LocalNameEditor/Md3Player*/MessageEditorFragment)، resync اسلایدر از کانفیگ +
+      persistence گروه‌های expandable، RadioDialogBuilder (dialog-per-click)، پروفایل مشترک WebView
