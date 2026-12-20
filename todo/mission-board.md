@@ -541,3 +541,32 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] deferred باقی‌مانده (راند بعد، نیازمند طراحی): sweep RTL ۶۲ سایت در ۳۰ فایل
       (هات‌اسپات‌ها: LocalNameEditor/Md3Player*/MessageEditorFragment)، resync اسلایدر از کانفیگ +
       persistence گروه‌های expandable، RadioDialogBuilder (dialog-per-click)، پروفایل مشترک WebView
+
+## راند ۳ UI — آخرین موارد deferred منتشر شد (۲۰۲۶-۱۲-۲۰، اختیار کامل کاربر «پردازش کن»)
+- [x] چهار مورد باقی‌ماندهٔ لیست deferred اجرا شد (کمیت 71740e6 + فیکس‌های 54cf1e7/184e09f):
+      1) اسلایدرهای SchemaPage: سل‌های کش‌شده در هر fill از کانفیگ resync می‌شوند (بازنشانی/ایمپورت/ردیف دیگر اکنون بازتاب می‌یابد)؛
+      در حین درگ گارد isDragging جدید SliderCell از درگیری با ژست زنده جلوگیری می‌کند
+      2) گروه‌های expandable: حالت باز/بسته با کلید پایدار `xg.expand.<schema-slug>.<group-slug>`
+      در prefs ذخیره می‌شود (idها per-instance تصادفی‌اند)؛ بازگردانی در ساخت صفحه و ذخیره روی toggle هدر — عمداً آیتم config خروجی‌پذیر نیست (وضعیت UI است)
+      3) RadioDialogBuilder: لیسنر کلیک اکنون همان دیالوگ نمایش‌داده‌شده را می‌گیرد (upstream Builder eager singleton می‌سازد؛
+      فراخوانی re-entrant create() داخل کلیک حذف شد — الگوی dialog-per-click رفع)
+      4) RTL راند سوم — ~۴۰ سایت واقعی در ۱۳ فایل آینه شد: هدر پروفایل دراور + ردیف‌های چنداکانته
+      (DrawerProfileCell/DrawerUserCell)، نوار بالای MessageEditorFragment + گرانویتی/padding فیلد متن،
+      LocalNameEditor (انکر پاپ‌آپ → START، مارجین‌های آواتار/ایموجی، گرانویتی ورودی)، Md3PlayerSheet/QueueSheet/BarView
+      (کولاپس/مور/کاور/متن‌ها/دکمه‌ها/duration)، InputDialog، RegexEditorCell، PluginConsentSheet (آیکون فیچر)،
+      پیش‌نمایش‌های MessageDesign/ChatHeader، بج و چک‌باکس DeleteProfilePhotosSheet، دکمهٔ بستن Wallet، آیکون فیلتر جست‌وجو،
+      هدر/پاپ‌آپ RecentChats، سمت بولتن BookmarksActivity (mimic چت: out در RTL چپ)
+- [x] پروفایل مشترک WebView بین پلاگین‌ها: بررسی شد، **عمداً انجام نشد** — کوکی‌ها/storage از قبل بین پلاگین‌ها مشترک‌اند
+      (WebView(context) با پروفایل پیش‌فرض اپ)؛ ایزوله‌سازی per-plugin نیازمند setDataDirectorySuffix قبل از ساخت اولین WebView
+      در کل process است (ریسک تداخل با WebViewهای upstream) و origin-scoping پل در راند ۱ انجام شده — تصمیم طراحی: رد با دلیل
+- [x] مورد رهاشدهٔ عمدی: InputBarPreviewCell (پیش‌نمایش نقش‌های چپ/راست را عمداً نشان می‌دهد)، FeedActivity/SearchFilterHelper
+      ItemOptions.setGravity (سمانتیک نامطمئن، بدون ریسک)، UpdateRowView/AppIconCell/TabsPillDrawer/ActionRow (no-op یا عمدی)
+- [x] چنج‌لاگ ۲۰۲۶۱۲۲۰ با ۴ آیتم fixed تازه گسترش یافت؛ پارس lib.ts سالم (fa/en ۱۴+۵)؛ check-translations صفر مشکل؛ xgramchecker --res-only پاس
+- [x] ران اول (50636466937): پای arm64 شکست — import جاافتادهٔ LocaleController در DrawerUserCell؛ فیکس در 54cf1e7
+- [x] ران دوم (50638003112): arm64 سبز ولی پای plugins شکست — PluginConsentSheet فقط member-import داشت
+      (`LocaleController.getString`) و رفرنس کلاس `LocaleController.isRTL` resolve نشد؛ فیکس در 184e09f با [release]
+- [x] ران سوم (50640132597): **سبز کامل** — Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه success
+- [x] **ریلیز live: v13.4.6-release.26** (versionCode 2026122030 > 2026122020 — ترتیب آپدیتر درست):
+      xgram-arm64 (63.6MB) + xgram-plugins-arm64 (67.0MB)؛ بدنه شامل بخش‌های New + Fixed؛ متغیرها: XG_DAY_STATE=20261220:4، XG_TRACK_STATE=release:26
+- [x] تست دستگاهی سمت کاربر: چرخش فارسی/عربی — دراور (هدر پروفایل + ردیف اکانت)، ویرایشگر پیام، نام محلی، پلیر M3، دیالوگ ورودی،
+      اسلایدرها پس از بازنشانی، باز/بستهٔ گروه‌ها پس از خروج-ورود، دیالوگ‌های رادیویی
