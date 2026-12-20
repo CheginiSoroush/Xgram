@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.os.SystemClock
 import android.text.TextUtils
+import android.util.LruCache
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -41,6 +42,8 @@ import org.telegram.ui.Components.Switch
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 
 /** a load-more fires at most once per second, no matter how the fling settles (doc §3.5) */
 private const val LOAD_MORE_INTERVAL_MS = 1_000L
@@ -63,6 +66,21 @@ class PluginSurfaceActivity(
     val session: PluginSession,
     val surfaceId: Long,
 ) : BaseFragment(), NotificationCenter.NotificationCenterDelegate {
+
+    companion object {
+        /** decoded plugin-file bitmaps, keyed by "path#w x h"; shared by every open surface */
+        private val imageCache = object : LruCache<String, android.graphics.Bitmap>(32 * 1024 * 1024) {
+            override fun sizeOf(key: String, value: android.graphics.Bitmap): Int = value.byteCount
+        }
+
+        /** decodes run off the ui thread; two workers feed a scrolling list without bursts */
+        private val decodePool = Executors.newFixedThreadPool(2) { r ->
+            Thread(r, "xg-surface-img").apply { isDaemon = true; priority = Thread.NORM_PRIORITY - 1 }
+        }
+
+        /** cache keys with a decode in flight, so re-renders never spawn duplicate work */
+        private val inFlightDecodes: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    }
 
     private class SelectOption(val text: String, val subtitle: String?)
 
@@ -96,6 +114,9 @@ class PluginSurfaceActivity(
     private var pagerHost: FrameLayout? = null
     private var lastLoadMoreAt = 0L
 
+    /** image views waiting on a decode, keyed by cache key (ui thread only) */
+    private val imageWaits = HashMap<String, MutableList<ImageView>>()
+
     override fun onFragmentCreate(): Boolean {
         PluginUi.onSurfaceOpened(this)
         NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.emojiLoaded)
@@ -110,6 +131,7 @@ class PluginSurfaceActivity(
     override fun onFragmentDestroy() {
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded)
         PluginUi.onSurfaceClosed(this)
+        imageWaits.clear()
         super.onFragmentDestroy()
     }
 
@@ -646,9 +668,33 @@ class PluginSurfaceActivity(
             if (drawable != null) view.setImageDrawable(drawable) else view.visibility = View.GONE
         } else {
             val file = pluginFile(source)
-            // xgram: plugin dims are untrusted; cap the decode target so huge requests still downsample
-            val bitmap = file?.let { decodeSampled(it, widthPx.coerceAtMost(2048), heightPx.coerceAtMost(2048)) }
-            if (bitmap != null) view.setImageBitmap(bitmap) else view.visibility = View.GONE
+            if (file != null) {
+                // xgram: plugin dims are untrusted, decodes are slow - cap the target, decode off
+                // the ui thread behind an LruCache, and rebind every view that waits once it lands
+                val reqW = widthPx.coerceAtMost(2048)
+                val reqH = heightPx.coerceAtMost(2048)
+                val cacheKey = "${file.absolutePath}#${reqW}x$reqH"
+                val cached = imageCache.get(cacheKey)
+                if (cached != null) {
+                    view.setImageBitmap(cached)
+                } else {
+                    view.visibility = View.GONE
+                    imageWaits.getOrPut(cacheKey) { mutableListOf() }.add(view)
+                    if (inFlightDecodes.add(cacheKey)) {
+                        decodePool.execute {
+                            val bitmap = try {
+                                decodeSampled(file, reqW, reqH)
+                            } catch (_: Throwable) {
+                                null
+                            }
+                            if (bitmap != null) imageCache.put(cacheKey, bitmap)
+                            AndroidUtilities.runOnUIThread { onImageDecoded(cacheKey) }
+                        }
+                    }
+                }
+            } else {
+                view.visibility = View.GONE
+            }
         }
         val corner = json.optDouble("corner", 0.0)
         if (corner > 0) {
@@ -901,6 +947,19 @@ class PluginSurfaceActivity(
         if (node.key == key) return node
         for (child in node.children) findNode(child, key)?.let { return it }
         return null
+    }
+
+    /** ui thread: a decode landed - rebind every live view that asked for this key */
+    private fun onImageDecoded(cacheKey: String) {
+        inFlightDecodes.remove(cacheKey)
+        val waiting = imageWaits.remove(cacheKey) ?: return
+        val bitmap = imageCache.get(cacheKey) ?: return
+        for (view in waiting) {
+            if (view.isAttachedToWindow) {
+                view.setImageBitmap(bitmap)
+                view.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun pluginFile(source: String): File? {

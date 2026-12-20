@@ -15,6 +15,7 @@ import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.CubicBezierInterpolator
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.ScaleStateListAnimator
+import java.util.Locale
 
 // xgram: port of exteraGram's ActionRow (GPLv3): a horizontal row of icon actions under the glass
 // message menu; enabled items come first, up to 4, evenly spread over the row.
@@ -35,6 +36,9 @@ class ActionRow(context: Context, resourcesProvider: Theme.ResourcesProvider?, i
         @JvmField var longAction: View.OnLongClickListener?
     ) {
         constructor(icon: Int, enabled: Boolean, action: View.OnClickListener) : this(icon, enabled, action, null)
+
+        /** optional spoken name; null falls back to a prettified drawable entry name */
+        @JvmField var label: String? = null
 
         override fun equals(o: Any?): Boolean {
             if (this === o) return true
@@ -117,6 +121,13 @@ class ActionRow(context: Context, resourcesProvider: Theme.ResourcesProvider?, i
             button.setOnLongClickListener(item.longAction)
         }
         button.tag = item
+        // xgram: icon-only rows must still be speakable; unknown drawables drop out of the a11y tree
+        val spoken = item.label ?: a11yLabel(context, item.icon)
+        if (spoken.isNotEmpty()) {
+            button.contentDescription = spoken
+        } else {
+            button.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
 
         button.alpha = 0f
         button.translationX = dp(12f).toFloat()
@@ -132,6 +143,18 @@ class ActionRow(context: Context, resourcesProvider: Theme.ResourcesProvider?, i
                 .setDuration(400L)
                 .start()
         }
+    }
+
+    /** "msg_user_remove" → "User remove": compile-safe fallback names for screen readers */
+    private fun a11yLabel(context: Context, @DrawableRes icon: Int): String {
+        val raw = try {
+            context.resources.getResourceEntryName(icon)
+        } catch (_: Exception) {
+            return ""
+        }
+        return raw.removePrefix("msg_")
+            .replace('_', ' ')
+            .replaceFirstChar { if (it.isLowerCase()) it.uppercase(Locale.getDefault()) else it.toString() }
     }
 
     fun isItemPresent(@DrawableRes iconResId: Int): Boolean {

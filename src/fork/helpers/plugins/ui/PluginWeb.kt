@@ -38,6 +38,19 @@ object PluginWeb {
     /** numeric tab id -> the register options the engine sent, kept while the session lives */
     private val tabs = HashMap<PluginSession, HashMap<Long, JSONObject>>()
 
+    /** thread-safe mirror of the open view handles per session (written on the ui thread),
+        so webPostMessage can answer not-found off-thread instead of holding the plugin
+        thread on a latch for up to 3s per call */
+    private val openHandles = ConcurrentHashMap<PluginSession, MutableSet<Long>>()
+
+    private fun mirrorAdd(session: PluginSession, handle: Long) {
+        openHandles.getOrPut(session) { ConcurrentHashMap.newKeySet() }.add(handle)
+    }
+
+    private fun mirrorDrop(session: PluginSession, handle: Long) {
+        openHandles[session]?.remove(handle)
+    }
+
     /** tab metadata files: one per install id, written off the ui thread, read nowhere at runtime (v1) */
     private val persistExecutor = Executors.newSingleThreadExecutor { r -> Thread(r, "xg-webtabs").apply { isDaemon = true } }
     private val persisting = AtomicBoolean(false)
@@ -61,6 +74,8 @@ object PluginWeb {
             if (!presented) {
                 openViews.remove(session)
                 com.xgram.helpers.plugins.PluginLog.HOST.e("web", "webOpen: presentFragment refused the fragment")
+            } else {
+                mirrorAdd(session, handle)
             }
         }
         return null
@@ -70,6 +85,7 @@ object PluginWeb {
         mainHandler.post {
             val activity = openViews.remove(session)
             if (activity != null && activity.handleId == handle) {
+                mirrorDrop(session, handle)
                 activity.removeSelfFromStack()
             }
         }
@@ -102,6 +118,7 @@ object PluginWeb {
             if (spec != null) {
                 val activity = PluginWebViewActivity(session, tabId, spec.optString("url"), spec.optString("title"), spec, isTab = true)
                 openTabViews.getOrPut(session) { HashMap() }[tabId] = activity
+                mirrorAdd(session, tabId)
                 LaunchActivity.getSafeLastFragment()?.presentFragment(activity)
             }
         }
@@ -110,6 +127,14 @@ object PluginWeb {
 
     /** the webview must be alive: a quick ui-thread round trip answers not-found otherwise */
     fun webPostMessage(session: PluginSession, handle: Long, json: String): String? {
+        // fast path: a handle that this session never had open (or has since closed) never earns
+        // a ui round trip, so dead-handle floods cannot hold the plugin thread on the latch.
+        // A session with no mirror yet may simply not have had its webOpen runnable run - take
+        // the latch there, so webOpen();webPostMessage() back-to-back still delivers.
+        val handles = openHandles[session]
+        if (handles != null && !handles.contains(handle)) {
+            return PluginWire.encodePluginError("not-found", "webPostMessage: that web view is not open")
+        }
         val latch = java.util.concurrent.CountDownLatch(1)
         val found = arrayOf<String?>(null)
         mainHandler.post {
@@ -138,6 +163,7 @@ object PluginWeb {
             } else {
                 openViews.remove(session)
             }
+            mirrorDrop(session, handle)
         }
         if (isTab) return
         EngineDispatch.scheduler.postRunnable {
@@ -161,6 +187,7 @@ object PluginWeb {
             oneOff?.removeSelfFromStack()
             openTabViews.remove(session)?.values?.forEach { it.removeSelfFromStack() }
             tabs.remove(session)
+            openHandles.remove(session)
         }
     }
 

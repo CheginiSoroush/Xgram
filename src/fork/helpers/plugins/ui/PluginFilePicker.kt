@@ -29,6 +29,9 @@ internal object PluginFilePicker : SessionResource {
 
     internal const val MAX_PICK_BYTES = 256L * 1024 * 1024
 
+    /** cumulative cap on one plugin's picked/ store: a repeated 256MB picker run must not eat storage forever */
+    internal const val MAX_PICKED_TOTAL_BYTES = 1L shl 30
+
     private const val COPY_CHUNK_BYTES = 256 * 1024
 
     /** stock passes the code through [NotificationCenter.onActivityResultReceived]; it must fit 16 bits */
@@ -175,9 +178,26 @@ internal object PluginFilePicker : SessionResource {
         if (!dir.isDirectory && !dir.mkdirs()) {
             return Picked(PluginWire.encodePluginError("internal", "pickFile: there is nowhere to copy the file to"))
         }
+        // xgram: the per-file cap alone lets repeated picks grow storage unbounded; the store itself
+        // carries a cumulative budget (already-picked bytes + this run's settled files)
+        var storeBytes = dir.listFiles()?.sumOf { it.length() } ?: 0L
+        if (storeBytes >= MAX_PICKED_TOTAL_BYTES) {
+            return Picked(PluginWire.encodePluginError(
+                "quota-exceeded",
+                "pickFile: the picked-files store is at its $MAX_PICKED_TOTAL_BYTES byte cap; delete some picked files first",
+            ))
+        }
         val copies = ArrayList<File>()
         val out = JSONArray()
         for (uri in wanted) {
+            // re-check between files: one pick may carry many files, the budget still holds
+            if (storeBytes >= MAX_PICKED_TOTAL_BYTES) {
+                for (copy in copies) copy.delete()
+                return Picked(PluginWire.encodePluginError(
+                    "quota-exceeded",
+                    "pickFile: the picked-files store reached its $MAX_PICKED_TOTAL_BYTES byte cap during this pick",
+                ))
+            }
             val target = File(dir, "picked-${System.nanoTime()}-${out.length()}")
             copies.add(target)
             val described = try {
@@ -195,6 +215,7 @@ internal object PluginFilePicker : SessionResource {
                 for (copy in copies) copy.delete()
                 return Picked(failure)
             }
+            storeBytes += target.length()
             out.put(
                 JSONObject()
                     .put("path", target.absolutePath)
