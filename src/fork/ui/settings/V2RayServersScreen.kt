@@ -227,7 +227,7 @@ class V2RayServersScreen : SettingsPageActivity() {
         }
         container.addView(
             ImageView(ctx).apply { setImageBitmap(bitmap) },
-            LayoutHelper.createLinear(AndroidUtilities.dp(280), AndroidUtilities.dp(280), Gravity.CENTER_HORIZONTAL, 0, 12, 0, 12),
+            LayoutHelper.createLinear(280, 280, Gravity.CENTER_HORIZONTAL, 0, 12, 0, 12),
         )
         container.addView(
             TextView(ctx).apply {

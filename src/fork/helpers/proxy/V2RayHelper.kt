@@ -176,15 +176,19 @@ object V2RayHelper {
             return now - at < STRIKE_COOLDOWN_MS
         }
         val first = active()
+        // Compare by id: active() re-parses when the stored list changed mid-call, so its result
+        // is not guaranteed to be the same instance as the one in [list] — matching by reference
+        // could then list the active server twice.
+        val firstId = first?.id
         val ordered = ArrayList<V2RayServer>(list.size)
         if (first != null && !failing(first)) ordered.add(first)
         for (server in list) {
-            if (server === first || failing(server)) continue
+            if (server.id == firstId || failing(server)) continue
             ordered.add(server)
         }
         if (first != null && failing(first)) ordered.add(first)
         for (server in list) {
-            if (server === first || !failing(server)) continue
+            if (server.id == firstId || !failing(server)) continue
             ordered.add(server)
         }
         return ordered

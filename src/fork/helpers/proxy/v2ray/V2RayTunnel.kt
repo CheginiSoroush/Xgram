@@ -820,6 +820,9 @@ internal object V2RayTunnel {
                         onResult?.invoke(server, t)
                         continue
                     }
+                    // Report at most one result per attempt: a client that hangs up right after
+                    // the open must not turn the success back into a strike on a healthy server.
+                    var reported = false
                     try {
                         wire.timeout(SETUP_MS)
                         val opened = open(server, wire, target, early)
@@ -827,13 +830,14 @@ internal object V2RayTunnel {
                         // Reads wait as long as it takes once the tunnel carries data.
                         wire.timeout(0)
                         onResult?.invoke(server, null)
+                        reported = true
                         output.write(SUCCESS)
                         output.flush()
                         relay(client, input, output, opened, wire)
                         return
                     } catch (t: Throwable) {
                         failure = t
-                        onResult?.invoke(server, t)
+                        if (!reported) onResult?.invoke(server, t)
                         closeQuietly(wire)
                     }
                 }
