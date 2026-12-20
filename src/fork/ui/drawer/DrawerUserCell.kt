@@ -49,12 +49,14 @@ class DrawerUserCell(context: Context) : FrameLayout(context), NotificationCente
 
     init {
         background = rowBackground
+        // xgram: account row was hard-anchored LTR — mirror leading/trailing for RTL
+        val rtl = LocaleController.isRTL
         avatarDrawable = AvatarDrawable()
         avatarDrawable.setTextSize(dp(20f))
 
         imageView = BackupImageView(context)
         imageView.setRoundRadius(dp(16f))
-        addView(imageView, LayoutHelper.createFrame(32, 32f, Gravity.LEFT or Gravity.TOP, 12f, 8f, 0f, 0f))
+        addView(imageView, LayoutHelper.createFrame(32, 32f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, if (rtl) 0f else 12f, 8f, if (rtl) 12f else 0f, 0f))
 
         textView = SimpleTextView(context)
         textView.setPadding(0, dp(4f), 0, dp(4f))
@@ -62,9 +64,9 @@ class DrawerUserCell(context: Context) : FrameLayout(context), NotificationCente
         textView.setTextSize(14)
         textView.setTypeface(AndroidUtilities.bold())
         textView.setMaxLines(1)
-        textView.setGravity(Gravity.LEFT or Gravity.CENTER_VERTICAL)
+        textView.setGravity((if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL)
         textView.setEllipsizeByGradient(24)
-        addView(textView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.LEFT or Gravity.CENTER_VERTICAL, 60f, 0f, 16f, 0f))
+        addView(textView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.CENTER_VERTICAL, if (rtl) 16f else 60f, 0f, if (rtl) 60f else 16f, 0f))
 
         botVerification = AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(textView, dp(18f))
         status = AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(textView, dp(20f))
@@ -75,7 +77,7 @@ class DrawerUserCell(context: Context) : FrameLayout(context), NotificationCente
         checkBox.setCheckScale(0.9f)
         checkBox.setInnerRadDiff(dp(1.5f))
         checkBox.setColorKeysOverrides(Theme.key_chats_unreadCounterText, Theme.key_chats_unreadCounter, Theme.key_chats_menuBackground)
-        addView(checkBox, LayoutHelper.createFrame(18, 18f, Gravity.LEFT or Gravity.TOP, 32f, 26f, 0f, 0f))
+        addView(checkBox, LayoutHelper.createFrame(18, 18f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, if (rtl) 0f else 32f, 26f, if (rtl) 32f else 0f, 0f))
 
         setWillNotDraw(false)
     }

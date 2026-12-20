@@ -446,8 +446,9 @@ class DeleteProfilePhotosSheet(
             setPadding(AndroidUtilities.dp(3f), AndroidUtilities.dp(3f), AndroidUtilities.dp(3f), AndroidUtilities.dp(3f))
             addView(imageView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT.toFloat()))
             addView(dimView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT.toFloat()))
-            addView(checkBox, LayoutHelper.createFrame(22, 22f, Gravity.TOP or Gravity.RIGHT, 0f, 4f, 4f, 0f))
-            addView(mainBadge, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.BOTTOM or Gravity.LEFT, 6f, 0f, 0f, 6f))
+            val rtl = LocaleController.isRTL
+            addView(checkBox, LayoutHelper.createFrame(22, 22f, Gravity.TOP or (if (rtl) Gravity.LEFT else Gravity.RIGHT), if (rtl) 4f else 0f, 4f, if (rtl) 0f else 4f, 0f))
+            addView(mainBadge, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.BOTTOM or (if (rtl) Gravity.RIGHT else Gravity.LEFT), if (rtl) 0f else 6f, 0f, if (rtl) 6f else 0f, 6f))
         }
 
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

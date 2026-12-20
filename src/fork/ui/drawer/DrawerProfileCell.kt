@@ -64,19 +64,21 @@ class DrawerProfileCell(
 
     init {
         setWillNotDraw(false)
+        // xgram: profile header was hard-anchored LTR — mirror leading/trailing for RTL
+        val rtl = LocaleController.isRTL
         accountRowView = View(context)
         accountRowView.setOnClickListener {
             onAccountsToggle()
         }
         applyBackground()
-        addView(accountRowView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 64f, Gravity.LEFT or Gravity.TOP, 0f, 4f, 0f, 0f))
+        addView(accountRowView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 64f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, 0f, 4f, 0f, 0f))
 
         avatarImageView = BackupImageView(context)
         avatarImageView.imageReceiver.setRoundRadius(AndroidUtilities.dp(20f))
         avatarImageView.setOnClickListener {
             DrawerHelper.openMyProfile(drawerLayoutContainer)
         }
-        addView(avatarImageView, LayoutHelper.createFrame(40, 40f, Gravity.LEFT or Gravity.TOP, 16f, 16f, 0f, 0f))
+        addView(avatarImageView, LayoutHelper.createFrame(40, 40f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, if (rtl) 0f else 16f, 16f, if (rtl) 16f else 0f, 0f))
 
         nameTextView = object : SimpleTextView(context) {
             override fun invalidate() {
@@ -101,12 +103,12 @@ class DrawerProfileCell(
         }
         nameTextView.setTextSize(16)
         nameTextView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM))
-        nameTextView.setGravity(Gravity.LEFT or Gravity.CENTER_VERTICAL)
+        nameTextView.setGravity((if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL)
         nameTextView.setEllipsizeByGradient(true)
         nameTextView.setRightDrawableOutside(true)
         addView(
             nameTextView,
-            LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 24f, Gravity.LEFT or Gravity.TOP, 68f, 13f, 52f, 0f)
+            LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 24f, Gravity.TOP, if (rtl) 52f else 68f, 13f, if (rtl) 68f else 52f, 0f)
         )
 
         phoneTextView = TextView(context)
@@ -114,16 +116,16 @@ class DrawerProfileCell(
         phoneTextView.setLines(1)
         phoneTextView.maxLines = 1
         phoneTextView.isSingleLine = true
-        phoneTextView.gravity = Gravity.LEFT
+        phoneTextView.gravity = if (rtl) Gravity.RIGHT else Gravity.LEFT
         addView(
             phoneTextView,
-            LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.LEFT or Gravity.TOP, 68f, 37f, 52f, 0f)
+            LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT.toFloat(), Gravity.TOP, if (rtl) 52f else 68f, 37f, if (rtl) 68f else 52f, 0f)
         )
 
         arrowView = ImageView(context)
         arrowView.scaleType = ImageView.ScaleType.CENTER
         arrowView.setImageResource(R.drawable.msg_expand)
-        addView(arrowView, LayoutHelper.createFrame(48, 48f, Gravity.RIGHT or Gravity.TOP, 0f, 12f, 4f, 0f))
+        addView(arrowView, LayoutHelper.createFrame(48, 48f, (if (rtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.TOP, if (rtl) 4f else 0f, 12f, if (rtl) 0f else 4f, 0f))
         setArrowState(false)
 
 

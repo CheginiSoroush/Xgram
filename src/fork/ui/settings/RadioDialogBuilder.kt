@@ -89,6 +89,11 @@ class RadioDialogBuilder(
 
     private fun buildItems() {
         container.removeAllViews()
+        // xgram: the upstream Builder eagerly creates its AlertDialog in the constructor, so
+        // builder.create() is the same instance that gets shown; capture it once here and pass
+        // that dialog to the click listener instead of re-calling create() inside the click
+        // (which read as a dialog-per-click and would break if a future Builder built lazily)
+        val dialog = builder.create()
         val dismiss = builder.dismissRunnable
         items.forEachIndexed { index, item ->
             val cell = RadioColorCell(builder.context, resourcesProvider)
@@ -109,7 +114,7 @@ class RadioDialogBuilder(
             )
             cell.setOnClickListener {
                 dismiss.run()
-                onClick?.invoke(create(), index)
+                onClick?.invoke(dialog, index)
             }
             container.addView(cell)
         }

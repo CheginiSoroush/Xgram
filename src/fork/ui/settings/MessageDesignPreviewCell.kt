@@ -52,7 +52,7 @@ class MessageDesignPreviewCell(context: Context, fragment: BaseFragment) :
         addView(
             stickerSender, 2,
             LayoutHelper.createLinear(
-                LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT, 52f, 4f, 0f, 0f
+                LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT, 52f, 4f, 0f, 0f
             )
         )
         val composer = LinearLayout(context).apply {

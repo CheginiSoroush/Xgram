@@ -62,6 +62,11 @@ class SliderCell(
         refresh()
     }
 
+    /** true while the user is actively dragging or mid snap-glide; callers resyncing from
+     *  config should skip while this is set so a live drag is not fought over */
+    val isDragging: Boolean
+        get() = seekBarView.isDraggingUser()
+
     private fun snap(v: Float): Float {
         val s = step ?: return v
         return min + Math.round((v - min) / s) * s
@@ -232,6 +237,8 @@ class SliderCell(
             seekBar.setProgress(progress)
             invalidate()
         }
+
+        fun isDraggingUser(): Boolean = seekBar.isDragging || snapDragging
 
         override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
             super.onSizeChanged(w, h, oldw, oldh)

@@ -66,6 +66,8 @@ class MessageEditorFragment(
     private var strip: View? = null
     private var trailing: ImageView? = null
     private var label: TextView? = null
+    // xgram: resolved once per construction; the fork mirrors its own custom layouts for RTL
+    private val rtl = LocaleController.isRTL
 
     override fun createView(context: Context): View {
         actionBar.setAddToContainer(false)
@@ -223,10 +225,11 @@ class MessageEditorFragment(
 
     private fun createTopBar(context: Context): View {
         val bar = FrameLayout(context)
+        // xgram: leading/trailing anchoring was physical (LEFT/RIGHT) — mirror the bar for RTL
         val back = circle(context, R.drawable.ic_ab_back).apply {
             setOnClickListener { if (onBackPressed(true)) finishFragment() }
         }
-        bar.addView(back, LayoutHelper.createFrame(56, 56f, Gravity.LEFT or Gravity.CENTER_VERTICAL, 8f, 0f, 0f, 0f))
+        bar.addView(back, LayoutHelper.createFrame(56, 56f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL, if (rtl) 0f else 8f, 0f, if (rtl) 8f else 0f, 0f))
 
         val title = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -249,13 +252,13 @@ class MessageEditorFragment(
                 text = LocaleController.formatPluralString("messages", items.size)
             })
         }
-        bar.addView(title, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 56f, Gravity.LEFT or Gravity.CENTER_VERTICAL, 68f, 0f, 0f, 0f))
+        bar.addView(title, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 56f, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL, if (rtl) 0f else 68f, 0f, if (rtl) 68f else 0f, 0f))
 
         val action = circle(context, if (expanded) R.drawable.xgram_eye else R.drawable.msg_send).apply {
             setOnClickListener { if (expanded) apply() else done() }
         }
         trailing = action
-        bar.addView(action, LayoutHelper.createFrame(56, 56f, Gravity.RIGHT or Gravity.CENTER_VERTICAL, 0f, 0f, 8f, 0f))
+        bar.addView(action, LayoutHelper.createFrame(56, 56f, (if (rtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL, if (rtl) 8f else 0f, 0f, if (rtl) 0f else 8f, 0f))
         return bar
     }
 
@@ -302,11 +305,12 @@ class MessageEditorFragment(
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             minLines = 1
             maxLines = 5
-            gravity = Gravity.LEFT or Gravity.TOP
+            gravity = Gravity.START or Gravity.TOP
             setCursorColor(Theme.getColor(Theme.key_chat_messagePanelCursor, resourceProvider))
             setCursorSize(dp(20f))
             setCursorWidth(1.5f)
-            setPadding(dp(16f), dp(8f), dp(8f), dp(12f))
+            // xgram: leading pad 16dp / trailing 8dp — mirror for RTL
+            if (rtl) setPadding(dp(8f), dp(8f), dp(16f), dp(12f)) else setPadding(dp(16f), dp(8f), dp(8f), dp(12f))
             setText(texts[selected])
             setSelection(text?.length ?: 0)
             addTextChangedListener(object : TextWatcher {

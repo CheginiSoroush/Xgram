@@ -227,8 +227,16 @@ fun schema(slug: String, titleRes: Int, iconRes: Int, build: SchemaBuilder.() ->
 class SchemaPageActivity(val schema: Schema = Schemas.CHATS) : SettingsPageActivity() {
     private val reorderSections = mutableListOf<Row.Reorder>()
     private val groups = HashMap<Int, ExpandableBoolGroup>().also { map ->
-        schema.rows.filterIsInstance<Row.Group>().forEach { map[it.id] = it.create(it.id) }
+        schema.rows.filterIsInstance<Row.Group>().forEach { row ->
+            val group = row.create(row.id)
+            // xgram: persist expansion across activity recreation — keyed by stable schema+group
+            // slugs (ids are per-instance random); UI state, deliberately not an exportable config item
+            group.expanded = XgConfig.prefs.getBoolean(expandStateKey(row), false)
+            map[row.id] = group
+        }
     }
+
+    private fun expandStateKey(row: Row.Group): String = "xg.expand." + schema.slug + "." + row.slug
 
     fun notifyAllAccounts(id: Int) = postNotificationForAllAccounts(id)
 
@@ -371,6 +379,12 @@ class SchemaPageActivity(val schema: Schema = Schemas.CHATS) : SettingsPageActiv
                         onReleased = row.onReleased?.let { f -> { _: Float -> f(this) } },
                     )
                 }
+                // xgram: the cell caches its initial value; resync from config on every fill so
+                // external changes (reset, import, another row/page touching the same key) show
+                // up — skipped mid-drag so a live gesture is not fought over
+                if (!cell.isDragging && cell.value != row.item.value.toFloat()) {
+                    cell.updateValue(row.item.value.toFloat())
+                }
                 cell.updateColors()
                 items.add(UItem.asCustom(row.id, cell))
             }
@@ -389,7 +403,13 @@ class SchemaPageActivity(val schema: Schema = Schemas.CHATS) : SettingsPageActiv
             if (group.handleClick(item, view) { opt ->
                     if (opt != null) row.onChange?.invoke(this, listOf(opt.config))
                     refresh()
-                }) return
+                }) {
+                // xgram: header toggle (sectionId == row.id) flips expanded — persist it
+                if (item.id == row.id) {
+                    XgConfig.prefs.edit().putBoolean(expandStateKey(row), group.expanded).apply()
+                }
+                return
+            }
         }
         val row = schema.rows.firstOrNull { it.id == item.id } ?: return
         when (row) {

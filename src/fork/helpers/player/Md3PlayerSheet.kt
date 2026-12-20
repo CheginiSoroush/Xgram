@@ -312,12 +312,12 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
         collapseButton.setImageDrawable(collapseIcon)
         collapseButton.contentDescription = str(R.string.Close)
         collapseButton.setOnClickListener { dismiss() }
-        header.addView(collapseButton, FrameLayout.LayoutParams(dp(48f), dp(48f), Gravity.LEFT or Gravity.CENTER_VERTICAL))
+        header.addView(collapseButton, FrameLayout.LayoutParams(dp(48f), dp(48f), (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL))
         moreButton.scaleType = ImageView.ScaleType.CENTER
         moreButton.setImageDrawable(moreIcon)
         moreButton.contentDescription = str(R.string.AccDescrMoreOptions)
         moreButton.setOnClickListener { showMenu(it) }
-        header.addView(moreButton, FrameLayout.LayoutParams(dp(48f), dp(48f), Gravity.RIGHT or Gravity.CENTER_VERTICAL))
+        header.addView(moreButton, FrameLayout.LayoutParams(dp(48f), dp(48f), (if (LocaleController.isRTL) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL))
         val headerCenter = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -450,7 +450,7 @@ class Md3PlayerSheet(context: Context, private val rp: Theme.ResourcesProvider?)
         timeRow.addView(timeNow, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         timeLeft.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13f)
         timeLeft.fontFeatureSettings = "tnum"
-        timeLeft.gravity = Gravity.RIGHT
+        timeLeft.gravity = if (LocaleController.isRTL) Gravity.LEFT else Gravity.RIGHT
         timeRow.addView(timeLeft, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         layout.addView(timeRow)
 

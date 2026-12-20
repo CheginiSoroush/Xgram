@@ -85,7 +85,7 @@ class ChatHeaderPreviewCell(context: Context, private val fragment: BaseFragment
             ?.takeIf { it.isNotBlank() } ?: LocaleController.getString(R.string.AppName))
         header.setSubtitle(if (XgConfig.HIDE_ACTION_BAR_STATUS.value) "" else LocaleController.getString(R.string.Online))
         bar.addView(header, 0, LayoutHelper.createFrame(
-            LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT.toFloat(), Gravity.TOP or Gravity.LEFT,
+            LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT.toFloat(), Gravity.TOP or (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT),
             52f, 0f, 52f, 0f,
         ))
         menu.bringToFront()

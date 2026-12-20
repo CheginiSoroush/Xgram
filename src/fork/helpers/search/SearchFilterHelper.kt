@@ -82,7 +82,8 @@ class SearchFilterHelper(
         }
         searchContainer.addView(
             b,
-            LayoutHelper.createFrame(44, 44f, Gravity.LEFT or Gravity.TOP, 0f, 0f, 0f, 0f),
+            // xgram: filter icon leads the search field — mirror for RTL
+            LayoutHelper.createFrame(44, 44f, (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, 0f, 0f, 0f, 0f),
         )
     }
 

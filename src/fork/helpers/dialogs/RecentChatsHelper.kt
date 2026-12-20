@@ -21,6 +21,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.Emoji
 import org.telegram.messenger.ImageLocation
+import org.telegram.messenger.LocaleController
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
@@ -214,7 +215,8 @@ object RecentChatsHelper {
             scrimPopupWindowRef.getAndSet(null)?.dismiss()
             fragment.presentFragment(RecentChatsActivity())
         }
-        headerView.addView(titleTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 24, Gravity.LEFT))
+        val headerRtl = LocaleController.isRTL
+        headerView.addView(titleTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 24, if (headerRtl) Gravity.RIGHT else Gravity.LEFT))
 
         val clearImageView = ImageView(context)
         clearImageView.scaleType = ImageView.ScaleType.CENTER
@@ -233,7 +235,7 @@ object RecentChatsHelper {
                 .makeRed(AlertDialog.BUTTON_POSITIVE)
                 .show()
         }
-        headerView.addView(clearImageView, LayoutHelper.createFrame(24, 24, Gravity.RIGHT or Gravity.CENTER_VERTICAL))
+        headerView.addView(clearImageView, LayoutHelper.createFrame(24, 24, (if (headerRtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL))
 
         headerView.setPadding(dp(9f), dp(8f), dp(8f), dp(8f))
         layout.addView(headerView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0f, 0f, 0f, 0f))
@@ -331,7 +333,8 @@ object RecentChatsHelper {
             popupX += location[0]
         }
         val popupY = anchor.bottom - backgroundPaddings.top - dp(8f)
-        scrimPopupWindow.showAtLocation(fragmentView, Gravity.LEFT or Gravity.TOP, popupX, popupY)
+        // xgram: the popup is pinned 8dp from the leading screen edge — mirror for RTL (tablet offset stays left-based)
+        scrimPopupWindow.showAtLocation(fragmentView, (if (LocaleController.isRTL && !AndroidUtilities.isTablet()) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP, popupX, popupY)
         scrimPopupWindow.dimBehind()
     }
 }

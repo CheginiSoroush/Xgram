@@ -82,7 +82,9 @@ object PluginConsentSheet {
         for (feature in features) {
             val cell = ExplainStarsSheet.FeatureCell(context, ExplainStarsSheet.FeatureCell.STYLE_SHEET, resourcesProvider)
             cell.set(feature.iconRes, getString(feature.titleRes), getString(feature.textRes))
-            cell.imageView.layoutParams = LayoutHelper.createLinear(24, 24, Gravity.TOP or Gravity.LEFT, 0, 6, 22, 0)
+            // xgram: icon leads with a 22dp trailing gap — mirror for RTL
+            val iconRtl = LocaleController.isRTL
+            cell.imageView.layoutParams = LayoutHelper.createLinear(24, 24, Gravity.TOP or (if (iconRtl) Gravity.RIGHT else Gravity.LEFT), if (iconRtl) 22 else 0, 6, if (iconRtl) 0 else 22, 0)
             content.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 10f, 0f, 10f, 0f))
         }
 

@@ -52,7 +52,9 @@ object LocalNameEditor {
         }
         layout.setSaveState(2)
         popup = SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(layout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT)
-        popup.showAsDropDown(anchor, 0, -(anchor.height - AndroidUtilities.dp(96f)), Gravity.TOP or Gravity.LEFT)
+        // xgram: anchor the popup at the leading edge — physical LEFT pinned it to the left in RTL;
+        // START resolves per locale so both sides align to the anchor's leading edge
+        popup.showAsDropDown(anchor, 0, -(anchor.height - AndroidUtilities.dp(96f)), Gravity.START or Gravity.TOP)
         popup.dimBehind()
     }
 
@@ -120,6 +122,7 @@ object LocalNameEditor {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
+        val rtl = LocaleController.isRTL
         val avatarView = BackupImageView(context).apply { setRoundRadius(AndroidUtilities.dp(28f)) }
         val avatarDrawable = AvatarDrawable()
         when (obj) {
@@ -127,7 +130,8 @@ object LocalNameEditor {
             is TLRPC.Chat -> avatarDrawable.setInfo(account, obj)
         }
         if (obj != null) avatarView.setForUserOrChat(obj, avatarDrawable)
-        header.addView(avatarView, LayoutHelper.createLinear(56, 56, Gravity.CENTER_VERTICAL, 24, 4, 12, 4))
+        // xgram: avatar leads with 24dp / trailing gap 12dp — mirror margins for RTL
+        header.addView(avatarView, LayoutHelper.createLinear(56, 56, Gravity.CENTER_VERTICAL, if (rtl) 12 else 24, 4, if (rtl) 24 else 12, 4))
 
         val actions = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         fun actionText(textRes: Int, onClick: () -> Unit) = TextView(context).apply {
@@ -174,7 +178,7 @@ object LocalNameEditor {
                     inputType = InputType.TYPE_CLASS_TEXT or if (f == F_USERNAME) InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS else InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
                     imeOptions = EditorInfo.IME_ACTION_NEXT
                 }
-                gravity = Gravity.LEFT or Gravity.TOP
+                gravity = (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP
                 setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, theme))
                 setCursorSize(AndroidUtilities.dp(20f))
                 setCursorWidth(1.5f)
@@ -209,7 +213,7 @@ object LocalNameEditor {
         }
         val emojiView = BackupImageView(context)
         emojiValue.toLongOrNull()?.takeIf { it > 0L }?.let { emojiView.setAnimatedEmojiDrawable(AnimatedEmojiDrawable(AnimatedEmojiDrawable.CACHE_TYPE_KEYBOARD, account, it)) }
-        emojiRow.addView(emojiView, LayoutHelper.createLinear(32, 32, Gravity.CENTER_VERTICAL, 24, 8, 12, 8))
+        emojiRow.addView(emojiView, LayoutHelper.createLinear(32, 32, Gravity.CENTER_VERTICAL, if (rtl) 12 else 24, 8, if (rtl) 24 else 12, 8))
         val emojiActions = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         emojiRow.addView(emojiActions, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT))
         container.addView(

@@ -38,13 +38,16 @@ class Md3PlayerBarView(
     private var current: MessageObject? = null
 
     init {
+        val rtl = LocaleController.isRTL
         val theme = Md3PlayerColors.fromSeed(Md3PlayerColors.fallbackSeed(resourcesProvider), Md3PlayerColors.isDark(resourcesProvider))
         background = Theme.getSelectorDrawable(false, resourcesProvider)
         setOnClickListener { onOpen() }
         contentDescription = LocaleController.getString(R.string.XgMd3PlayerOpen)
 
         cover.setRadius(dp(10f))
-        addView(cover, FrameLayout.LayoutParams(dp(36f), dp(36f), Gravity.LEFT or Gravity.CENTER_VERTICAL).apply { leftMargin = dp(12f) })
+        addView(cover, FrameLayout.LayoutParams(dp(36f), dp(36f), (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL).apply {
+            if (rtl) rightMargin = dp(12f) else leftMargin = dp(12f)
+        })
 
         val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
@@ -56,9 +59,9 @@ class Md3PlayerBarView(
         artistView.setSingleLine(true)
         artistView.ellipsize = TextUtils.TruncateAt.END
         texts.addView(artistView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(1f) })
-        addView(texts, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.LEFT or Gravity.CENTER_VERTICAL).apply {
-            leftMargin = dp(60f)
-            rightMargin = dp(6f + 40f * 3 + 4f)
+        addView(texts, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL).apply {
+            leftMargin = dp(if (rtl) 6f + 40f * 3 + 4f else 60f)
+            rightMargin = dp(if (rtl) 60f else 6f + 40f * 3 + 4f)
         })
 
         val buttons = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
@@ -74,7 +77,9 @@ class Md3PlayerBarView(
         closeButton.contentDescription = LocaleController.getString(R.string.AccDescrClosePlayer)
         closeButton.setOnClickListener { onClose() }
         buttons.addView(closeButton, LinearLayout.LayoutParams(dp(40f), dp(40f)))
-        addView(buttons, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, dp(40f), Gravity.RIGHT or Gravity.CENTER_VERTICAL).apply { rightMargin = dp(6f) })
+        addView(buttons, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, dp(40f), (if (rtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL).apply {
+            if (rtl) leftMargin = dp(6f) else rightMargin = dp(6f)
+        })
 
         val text = Theme.getColor(Theme.key_inappPlayerPerformer, resourcesProvider)
         val secondary = Theme.getColor(Theme.key_inappPlayerTitle, resourcesProvider)

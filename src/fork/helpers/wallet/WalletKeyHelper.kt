@@ -160,7 +160,7 @@ object WalletKeyHelper {
             contentDescription = LocaleController.getString(R.string.Close)
         }
         layout.addView(FrameLayout(context).apply {
-            addView(closeButton, LayoutHelper.createFrame(48, 48f, Gravity.LEFT or Gravity.CENTER_VERTICAL, 4f, -2f, 0f, 0f))
+            addView(closeButton, LayoutHelper.createFrame(48, 48f, (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL, if (LocaleController.isRTL) 0f else 4f, -2f, if (LocaleController.isRTL) 4f else 0f, 0f))
         }, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 56))
 
         val keyIcon = FrameLayout(context).apply {

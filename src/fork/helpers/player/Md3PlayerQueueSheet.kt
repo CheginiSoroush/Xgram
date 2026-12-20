@@ -268,12 +268,14 @@ class Md3PlayerQueueSheet(context: Context, private val colors: Md3PlayerColors,
         private var message: MessageObject? = null
 
         init {
+            val rtl = LocaleController.isRTL
             bg.cornerRadius = dp(20f).toFloat()
             background = bg
-            setPadding(dp(10f), 0, dp(14f), 0)
+            // xgram: leading 10dp / trailing 14dp padding — mirror for RTL
+            if (rtl) setPadding(dp(14f), 0, dp(10f), 0) else setPadding(dp(10f), 0, dp(14f), 0)
             cover.setRadius(dp(14f))
             cover.setColors(colors.primaryContainer, colors.onPrimaryContainer)
-            addView(cover, LayoutParams(dp(52f), dp(52f), Gravity.LEFT or Gravity.CENTER_VERTICAL))
+            addView(cover, LayoutParams(dp(52f), dp(52f), (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL))
             val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
             title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16f)
             title.typeface = AndroidUtilities.bold()
@@ -284,15 +286,15 @@ class Md3PlayerQueueSheet(context: Context, private val colors: Md3PlayerColors,
             artist.setSingleLine(true)
             artist.ellipsize = TextUtils.TruncateAt.END
             texts.addView(artist, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(2f) })
-            addView(texts, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.LEFT or Gravity.CENTER_VERTICAL).apply {
-                leftMargin = dp(66f)
-                rightMargin = dp(52f)
+            addView(texts, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, (if (rtl) Gravity.RIGHT else Gravity.LEFT) or Gravity.CENTER_VERTICAL).apply {
+                leftMargin = dp(if (rtl) 52f else 66f)
+                rightMargin = dp(if (rtl) 66f else 52f)
             })
             duration.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13f)
             duration.fontFeatureSettings = "tnum"
             duration.setTextColor(colors.onSurfaceVariant)
-            addView(duration, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.RIGHT or Gravity.CENTER_VERTICAL))
-            addView(equalizer, LayoutParams(dp(22f), dp(20f), Gravity.RIGHT or Gravity.CENTER_VERTICAL))
+            addView(duration, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, (if (rtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL))
+            addView(equalizer, LayoutParams(dp(22f), dp(20f), (if (rtl) Gravity.LEFT else Gravity.RIGHT) or Gravity.CENTER_VERTICAL))
         }
 
         fun bind(mo: MessageObject?) {

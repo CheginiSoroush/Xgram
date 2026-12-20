@@ -247,7 +247,8 @@ class BookmarksActivity(private val dialogId: Long) : BaseFragment() {
                 AndroidUtilities.addToClipboard(text)
                 BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.MessageCopied)).show()
             }
-            .setGravity(if (message.isOutOwner) Gravity.RIGHT else Gravity.LEFT)
+            // xgram: mimic chat bubble sides — out bubbles flip side in RTL
+            .setGravity(if (message.isOutOwner xor LocaleController.isRTL) Gravity.LEFT else Gravity.RIGHT)
             .show()
     }
 

@@ -71,7 +71,7 @@ fun showInputDialog(
             setSingleLine(true)
             imeOptions = EditorInfo.IME_ACTION_DONE
         }
-        gravity = Gravity.LEFT or Gravity.TOP
+        gravity = (if (LocaleController.isRTL) Gravity.RIGHT else Gravity.LEFT) or Gravity.TOP
         setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, theme))
         setCursorSize(AndroidUtilities.dp(20f))
         setCursorWidth(1.5f)
