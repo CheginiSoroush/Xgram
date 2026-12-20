@@ -507,3 +507,16 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
   RadioDialogBuilder (dialog-per-click)، cap تجمعی فایل‌پیکر پلاگین، latch 3 ثانیه‌ای webPostMessage،
   پروفایل مشترک WebView بین پلاگین‌ها
 
+
+## ریلیز ۲۴ — فیکس‌های ممیزی UI منتشر شد (۲۰۲۶-۱۲-۲۰، اختیار کامل کاربر)
+- [x] بازبینی مستقل سه فیکس کلیدی ممیزی قبل از انتشار: nullable-override `fillItems(UniversalAdapter?)`
+      با پلتفرم‌تایپ جاوا سازگار است (آپ‌استریم: `protected abstract void fillItems(ArrayList<UItem>, UniversalAdapter)`)؛
+      canonicalize تصویر سرفیس، rollback webOpen، restore DrawerThemeButton — همه سالم
+- [x] چنج‌لاگ ۲۰۲۶۱۲۲۰ بازساخت شد: `### fixed` (۶ آیتم UI) + `### new` (۵ آیتم پروکسی) — پارس با lib.ts مخزن تأیید (fa/en هرکدام ۶+۵)
+- [x] کمیت `[release]` روی `28bf15b` پوش شد → run 50612114846: Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه سبز
+- [x] **ریلیز live: v13.4.6-release.24** (versionCode 2026122010 > 2026122000 — ترتیب آپدیتر درست):
+      xgram-arm64 (63.6MB) + xgram-plugins-arm64 (67.0MB)؛ بدنه ریلیز شامل بخش New + Fixed
+- [x] متغیرها بامپ شدند: XG_DAY_STATE=20261220:2، XG_TRACK_STATE=release:24، LAST_RELEASE_SHA=28bf15b06
+- ماندهٔ ممیزی UI (deferred، راند بعد): decode async + LRU تصاویر سرفیس، sweep RTL ۶۲ سایت در ۳۰ فایل،
+      contentDescription ردیف ActionRow، resync اسلایدر + persistence گروه‌های expandable،
+      RadioDialogBuilder، cap تجمعی فایل‌پیکر پلاگین، latch webPostMessage، پروفایل مشترک WebView
