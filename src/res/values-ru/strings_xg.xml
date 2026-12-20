@@ -2618,6 +2618,8 @@
     <string name="XgV2RayServersInfo">Серверы добавляются из ссылок vmess://, vless://, trojan:// и ss://. Пока переключатель включён, активный сервер обслуживает всё приложение</string>
     <string name="XgV2RaySetActive">Сделать активным</string>
     <string name="XgV2RayShare">Поделиться ссылкой</string>
+    <string name="XgV2RayShowQr">Показать QR</string>
+    <string name="XgV2RayShowQrInfo">Наведите камеру другого телефона, чтобы добавить сервер</string>
     <string name="XgV2RayTest">Проверить</string>
     <string name="XgV2RayTestFailed">Не удалось</string>
     <string name="XgV2RayTesting">Проверка…</string>

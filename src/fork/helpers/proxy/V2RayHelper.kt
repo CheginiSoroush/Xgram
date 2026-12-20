@@ -1,5 +1,6 @@
 package com.xgram.helpers.proxy
 
+import android.os.SystemClock
 import com.xgram.XgConfig
 import com.xgram.helpers.proxy.v2ray.V2RayLinks
 import com.xgram.helpers.proxy.v2ray.V2RayServer
@@ -11,6 +12,7 @@ import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.utils.proxy.ProxySettings
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * V2Ray-style servers: runs a SOCKS5 proxy on localhost that carries Telegram through the active
@@ -53,7 +55,7 @@ object V2RayHelper {
         if (socks?.isRunning == true) return
         socks?.stop()
         socks = null
-        val server = V2RayTunnel.SocksServer { candidates() }
+        val server = V2RayTunnel.SocksServer({ candidates() }) { s, err -> noteResult(s, err == null) }
         try {
             XgConfig.V2RAY_PORT.value = server.start(XgConfig.V2RAY_PORT.value)
             socks = server
@@ -78,7 +80,13 @@ object V2RayHelper {
     // ---- servers -----------------------------------------------------------------------------------
 
     @Synchronized
-    fun servers(): MutableList<V2RayServer> = V2RayLinks.load(XgConfig.V2RAY_SERVERS.value)
+    fun servers(): MutableList<V2RayServer> {
+        val raw = XgConfig.V2RAY_SERVERS.value
+        cachedServers?.takeIf { it.first == raw }?.let { return it.second.toMutableList() }
+        val parsed = V2RayLinks.load(raw)
+        cachedServers = raw to parsed
+        return parsed.toMutableList()
+    }
 
     @Synchronized
     private fun store(list: List<V2RayServer>) {
@@ -86,6 +94,13 @@ object V2RayHelper {
     }
 
     @Volatile private var cachedActive: Pair<String, V2RayServer?>? = null
+    @Volatile private var cachedServers: Pair<String, List<V2RayServer>>? = null
+
+    /** When each server last failed to dial, in elapsedRealtime — the circuit breaker keeps a server
+     *  that just failed out of the front of the failover order so new connections stop paying its
+     *  connect timeout first. */
+    private val strikes = ConcurrentHashMap<String, Long>()
+    private const val STRIKE_COOLDOWN_MS = 30_000L
 
     @Synchronized
     fun active(): V2RayServer? {
@@ -150,12 +165,29 @@ object V2RayHelper {
         restartIfRunning()
     }
 
-    /** The active server first, then the rest — the tunnel dials down the list when one is down. */
+    /** The active server first — unless it just failed — then the rest, servers that failed
+     *  recently moved to the back so the tunnel tries a working one before their timeout. */
     private fun candidates(): List<V2RayServer> {
         val list = servers()
+        if (list.size < 2) return list
+        val now = SystemClock.elapsedRealtime()
+        fun failing(s: V2RayServer): Boolean {
+            val at = strikes[s.id] ?: return false
+            return now - at < STRIKE_COOLDOWN_MS
+        }
         val first = active()
-        if (first == null) return list
-        return listOf(first) + list.filter { it.id != first.id }
+        val ordered = ArrayList<V2RayServer>(list.size)
+        if (first != null && !failing(first)) ordered.add(first)
+        for (server in list) {
+            if (server === first || failing(server)) continue
+            ordered.add(server)
+        }
+        if (first != null && failing(first)) ordered.add(first)
+        for (server in list) {
+            if (server === first || !failing(server)) continue
+            ordered.add(server)
+        }
+        return ordered
     }
 
     @Synchronized
@@ -167,6 +199,21 @@ object V2RayHelper {
         // Also brings the server back up when it is enabled but down (failed bind, stale state),
         // so an active-server change always ends with a server that matches the toggle.
         if (XgConfig.V2RAY_ENABLED.value) start()
+    }
+
+    /** The tunnel reports how each dial attempt ended: a failure arms the breaker, a success
+     *  clears it — and when a failover server proved itself, it quietly becomes the active one
+     *  so the next connections dial the working server first, without a restart. */
+    @Synchronized
+    fun noteResult(server: V2RayServer, ok: Boolean) {
+        if (ok) {
+            strikes.remove(server.id)
+            if (server.id != XgConfig.V2RAY_ACTIVE.value && servers().any { it.id == server.id }) {
+                XgConfig.V2RAY_ACTIVE.value = server.id
+            }
+        } else {
+            strikes[server.id] = SystemClock.elapsedRealtime()
+        }
     }
 
     /** Times a connect through [server]; throws when it doesn't come up. */

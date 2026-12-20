@@ -1,18 +1,27 @@
 package com.xgram.ui.settings
 
+import android.graphics.Bitmap
 import android.text.InputType
+import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
 import com.xgram.helpers.proxy.V2RayHelper
 import com.xgram.helpers.proxy.v2ray.V2RayLinks
 import com.xgram.helpers.proxy.v2ray.V2RayServer
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.AlertDialog
+import org.telegram.ui.ActionBar.BottomSheet
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.EditTextBoldCursor
+import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 
@@ -156,6 +165,7 @@ class V2RayServersScreen : SettingsPageActivity() {
         actions.add(ACTION_TEST)
         actions.add(ACTION_EDIT)
         actions.add(ACTION_SHARE)
+        actions.add(ACTION_QR)
         actions.add(ACTION_DELETE)
         val items = actions.map { action ->
             when (action) {
@@ -163,6 +173,7 @@ class V2RayServersScreen : SettingsPageActivity() {
                 ACTION_TEST -> LocaleController.getString(R.string.XgV2RayTest)
                 ACTION_EDIT -> LocaleController.getString(R.string.XgV2RayEditLink)
                 ACTION_SHARE -> LocaleController.getString(R.string.XgV2RayShare)
+                ACTION_QR -> LocaleController.getString(R.string.XgV2RayShowQr)
                 else -> LocaleController.getString(R.string.Delete)
             }
         }
@@ -179,6 +190,7 @@ class V2RayServersScreen : SettingsPageActivity() {
                     AndroidUtilities.addToClipboard(V2RayLinks.toLink(server))
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.LinkCopied)).show()
                 }
+                ACTION_QR -> showQr(server)
                 ACTION_DELETE -> {
                     V2RayHelper.remove(server.id)
                     refresh()
@@ -186,6 +198,62 @@ class V2RayServersScreen : SettingsPageActivity() {
             }
         }
         showDialog(builder.create())
+    }
+
+    /** A QR of the server link that another phone can scan to add the same server. */
+    private fun showQr(server: V2RayServer) {
+        val ctx = context ?: return
+        val link = V2RayLinks.toLink(server)
+        val bitmap = try {
+            val matrix = QRCodeWriter().encode(link, BarcodeFormat.QR_CODE, 512, 512)
+            val width = matrix.width
+            val height = matrix.height
+            val pixels = IntArray(width * height)
+            for (y in 0 until height) {
+                val offset = y * width
+                for (x in 0 until width) {
+                    pixels[offset + x] = if (matrix.get(x, y)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+                }
+            }
+            Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
+        } catch (t: Throwable) {
+            FileLog.e(t)
+            return
+        }
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(AndroidUtilities.dp(20f), AndroidUtilities.dp(12f), AndroidUtilities.dp(20f), AndroidUtilities.dp(8f))
+        }
+        container.addView(
+            ImageView(ctx).apply { setImageBitmap(bitmap) },
+            LayoutHelper.createLinear(AndroidUtilities.dp(280), AndroidUtilities.dp(280), Gravity.CENTER_HORIZONTAL, 0, 12, 0, 12),
+        )
+        container.addView(
+            TextView(ctx).apply {
+                text = link
+                setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
+                textSize = 13f
+                gravity = Gravity.CENTER
+                setTextIsSelectable(true)
+            },
+            LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 6),
+        )
+        container.addView(
+            TextView(ctx).apply {
+                text = LocaleController.getString(R.string.XgV2RayShowQrInfo)
+                setTextColor(Theme.getColor(Theme.key_dialogTextGray3))
+                textSize = 12f
+                gravity = Gravity.CENTER
+            },
+            LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL),
+        )
+        showDialog(
+            BottomSheet.Builder(ctx)
+                .setTitle(LocaleController.getString(R.string.XgV2RayShowQr))
+                .setCustomView(container)
+                .create()
+        )
     }
 
     private fun runTest(server: V2RayServer) {
@@ -222,5 +290,6 @@ class V2RayServersScreen : SettingsPageActivity() {
         private const val ACTION_EDIT = 12
         private const val ACTION_SHARE = 13
         private const val ACTION_DELETE = 14
+        private const val ACTION_QR = 15
     }
 }

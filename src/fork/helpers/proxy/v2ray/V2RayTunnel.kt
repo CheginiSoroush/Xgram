@@ -743,7 +743,7 @@ internal object V2RayTunnel {
      * A SOCKS5 proxy on localhost that carries each connection through the server [provider]
      * names. Telegram's connection manager is pointed at it; nothing outside sees it.
      */
-    class SocksServer(private val provider: () -> List<V2RayServer>) {
+    class SocksServer(private val provider: () -> List<V2RayServer>, private val onResult: ((V2RayServer, Throwable?) -> Unit)? = null) {
         @Volatile private var server: ServerSocket? = null
         @Volatile var isRunning = false
             private set
@@ -817,6 +817,7 @@ internal object V2RayTunnel {
                         dial(server)
                     } catch (t: Throwable) {
                         failure = t
+                        onResult?.invoke(server, t)
                         continue
                     }
                     try {
@@ -825,12 +826,14 @@ internal object V2RayTunnel {
                         tunnel = opened
                         // Reads wait as long as it takes once the tunnel carries data.
                         wire.timeout(0)
+                        onResult?.invoke(server, null)
                         output.write(SUCCESS)
                         output.flush()
                         relay(client, input, output, opened, wire)
                         return
                     } catch (t: Throwable) {
                         failure = t
+                        onResult?.invoke(server, t)
                         closeQuietly(wire)
                     }
                 }

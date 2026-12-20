@@ -2627,6 +2627,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgV2RayServersInfo">I server si aggiungono da link vmess://, vless://, trojan:// e ss://. Finché l\'interruttore è attivo, il server attivo serve tutta l\'app</string>
     <string name="XgV2RaySetActive">Imposta come attivo</string>
     <string name="XgV2RayShare">Condividi link</string>
+    <string name="XgV2RayShowQr">Mostra QR</string>
+    <string name="XgV2RayShowQrInfo">Inquadralo con un altro telefono per aggiungere il server</string>
     <string name="XgV2RayTest">Prova</string>
     <string name="XgV2RayTestFailed">Non riuscito</string>
     <string name="XgV2RayTesting">Prova in corso…</string>

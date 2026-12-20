@@ -2626,6 +2626,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgV2RayServersInfo">Los servidores se añaden desde enlaces vmess://, vless://, trojan:// y ss://. Mientras el interruptor está activado, el servidor activo lleva toda la aplicación</string>
     <string name="XgV2RaySetActive">Establecer como activo</string>
     <string name="XgV2RayShare">Compartir enlace</string>
+    <string name="XgV2RayShowQr">Mostrar QR</string>
+    <string name="XgV2RayShowQrInfo">Escanea con otro teléfono para añadir el servidor</string>
     <string name="XgV2RayTest">Probar</string>
     <string name="XgV2RayTestFailed">Falló</string>
     <string name="XgV2RayTesting">Probando…</string>

@@ -23,6 +23,7 @@ import java.util.Locale
 class ProxySubscriptionsScreen : SettingsPageActivity() {
 
     private var shown: List<Entry> = emptyList()
+    private val describeCache = HashMap<String, String>()
 
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.XgProxySubscriptions)
 
@@ -124,6 +125,11 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
             .show()
     }
 
+    private fun describeOf(entry: Entry): String? = describeCache.getOrPut(entry.link) {
+        // getOrPut needs non-null values, so an unparseable link is cached as "" and mapped back to null
+        V2RayLinks.parse(entry.link)?.let(V2RayLinks::describe).orEmpty()
+    }.takeIf { it.isNotEmpty() }
+
     private fun pingLine(entry: Entry): String {
         val ms = LocaleController.formatString(R.string.XgProxySubPingFmt, entry.ms)
         val quality = when {
@@ -132,8 +138,8 @@ class ProxySubscriptionsScreen : SettingsPageActivity() {
             else -> LocaleController.getString(R.string.XgQualityPoor)
         }
         if (entry.mt) return "$quality · $ms"
-        val server = V2RayLinks.parse(entry.link)
-        return if (server == null) quality + " · " + ms else V2RayLinks.describe(server) + " · " + quality + " · " + ms
+        val described = describeOf(entry)
+        return if (described == null) quality + " · " + ms else described + " · " + quality + " · " + ms
     }
 
     private fun statusLine(): String? {

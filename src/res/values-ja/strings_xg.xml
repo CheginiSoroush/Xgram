@@ -2602,6 +2602,8 @@
     <string name="XgV2RayServersInfo">サーバーは vmess://、vless://、trojan://、ss:// のリンクから追加します。スイッチが有効な間は、使用中のサーバーがアプリ全体を担います</string>
     <string name="XgV2RaySetActive">使用中にする</string>
     <string name="XgV2RayShare">リンクを共有</string>
+    <string name="XgV2RayShowQr">QRコードを表示</string>
+    <string name="XgV2RayShowQrInfo">別のスマホで読み取るとサーバーを追加できます</string>
     <string name="XgV2RayTest">テスト</string>
     <string name="XgV2RayTestFailed">失敗しました</string>
     <string name="XgV2RayTesting">テスト中…</string>

@@ -201,7 +201,9 @@ object FreeProxiesHelper {
             if (info === current) continue
             SharedConfig.deleteProxy(info)
         }
+        val existing = SharedConfig.proxyList.mapTo(HashSet()) { it.settings.getLink() }
         for (settings in fastest) {
+            if (settings.getLink() in existing) continue
             SharedConfig.addProxy(SharedConfig.ProxyInfo(settings))
         }
         own.edit().putStringSet(OWN_KEY, links).apply()

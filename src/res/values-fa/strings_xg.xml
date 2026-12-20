@@ -2604,6 +2604,8 @@
     <string name="XgV2RayServersInfo">سرورها از لینک‌های vmess://، vless://، trojan:// و ss:// اضافه می‌شوند. تا وقتی کلید روشن است سرورِ فعال کل برنامه را حمل می‌کند</string>
     <string name="XgV2RaySetActive">تنظیم به‌عنوان فعال</string>
     <string name="XgV2RayShare">اشتراک‌گذاری لینک</string>
+    <string name="XgV2RayShowQr">نمایش کد QR</string>
+    <string name="XgV2RayShowQrInfo">از دوربین گوشی دیگر بخوانید تا سرور اضافه شود</string>
     <string name="XgV2RayTest">تست</string>
     <string name="XgV2RayTestFailed">ناموفق</string>
     <string name="XgV2RayTesting">در حال تست…</string>

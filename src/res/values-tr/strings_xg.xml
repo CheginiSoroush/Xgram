@@ -2605,6 +2605,8 @@
     <string name="XgV2RayServersInfo">Sunucular vmess://, vless://, trojan:// ve ss:// bağlantılarından eklenir. Anahtar açıkken etkin sunucu tüm uygulamayı taşır</string>
     <string name="XgV2RaySetActive">Etkin olarak ayarla</string>
     <string name="XgV2RayShare">Bağlantıyı paylaş</string>
+    <string name="XgV2RayShowQr">QR göster</string>
+    <string name="XgV2RayShowQrInfo">Sunucuyu eklemek için başka bir telefonla okutun</string>
     <string name="XgV2RayTest">Sına</string>
     <string name="XgV2RayTestFailed">Başarısız</string>
     <string name="XgV2RayTesting">Sınanıyor…</string>

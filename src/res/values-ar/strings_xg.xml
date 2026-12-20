@@ -2638,6 +2638,8 @@
     <string name="XgV2RayServersInfo">تضاف الخوادم من روابط vmess:// و vless:// و trojan:// و ss://. ما دام المفتاح مفعلا، الخادم النشط يحمل التطبيق كله</string>
     <string name="XgV2RaySetActive">تعيين كنشط</string>
     <string name="XgV2RayShare">مشاركة الرابط</string>
+    <string name="XgV2RayShowQr">إظهار رمز QR</string>
+    <string name="XgV2RayShowQrInfo">امسحه بكاميرا هاتف آخر لإضافة الخادم</string>
     <string name="XgV2RayTest">اختبار</string>
     <string name="XgV2RayTestFailed">فشل</string>
     <string name="XgV2RayTesting">جارٍ الاختبار…</string>

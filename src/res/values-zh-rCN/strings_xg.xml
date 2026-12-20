@@ -2602,6 +2602,8 @@
     <string name="XgV2RayServersInfo">服务器从 vmess://、vless://、trojan:// 和 ss:// 链接添加。开关开启时，使用中的服务器承载整个应用</string>
     <string name="XgV2RaySetActive">设为使用中</string>
     <string name="XgV2RayShare">分享链接</string>
+    <string name="XgV2RayShowQr">显示二维码</string>
+    <string name="XgV2RayShowQrInfo">用另一部手机扫码即可添加服务器</string>
     <string name="XgV2RayTest">测试</string>
     <string name="XgV2RayTestFailed">失败</string>
     <string name="XgV2RayTesting">测试中…</string>

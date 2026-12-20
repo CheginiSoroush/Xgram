@@ -2608,6 +2608,8 @@
     <string name="XgV2RayServersInfo">Servers are added from vmess://, vless://, trojan:// and ss:// links. The active one carries the whole app while the toggle is on</string>
     <string name="XgV2RaySetActive">Set as active</string>
     <string name="XgV2RayShare">Share link</string>
+    <string name="XgV2RayShowQr">Show QR</string>
+    <string name="XgV2RayShowQrInfo">Point another phone\'s camera at it to add the server</string>
     <string name="XgV2RayTest">Test</string>
     <string name="XgV2RayTestFailed">Failed</string>
     <string name="XgV2RayTesting">Testing…</string>

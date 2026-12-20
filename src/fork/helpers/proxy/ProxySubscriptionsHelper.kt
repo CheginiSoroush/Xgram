@@ -49,6 +49,7 @@ object ProxySubscriptionsHelper {
     private const val TCP_BUDGET_MS = 12_000L
     private const val MT_TCP_KEEP = 80
     private const val MT_CHECK_BUDGET_MS = 20_000L
+    private const val MT_CHECK_WAVE = 20
     private const val MT_KEEP = 40
     private const val MT_FALLBACK_MIN = 5
     private const val V2_TCP_KEEP = 40
@@ -373,20 +374,27 @@ object ProxySubscriptionsHelper {
         if (SystemClock.elapsedRealtime() >= deadline) {
             return reachable.take(MT_KEEP).map { (settings, ms) -> Entry(true, settings.getLink(), name(settings), ms.toInt()) }
         }
-        val latch = CountDownLatch(reachable.size)
+        // Real checks go out in waves so a big list never holds dozens of handshakes open at once.
         val checked = Collections.synchronizedList(ArrayList<Pair<ProxySettings, Long>>())
-        for ((settings, _) in reachable) {
-            try {
-                ConnectionsManager.getInstance(UserConfig.selectedAccount).checkProxy(settings) { time ->
-                    if (time > 0) checked.add(settings to time)
+        var index = 0
+        while (index < reachable.size && checked.size < MT_KEEP && SystemClock.elapsedRealtime() < deadline) {
+            val end = minOf(index + MT_CHECK_WAVE, reachable.size)
+            val latch = CountDownLatch(end - index)
+            for (i in index until end) {
+                val settings = reachable[i].first
+                try {
+                    ConnectionsManager.getInstance(UserConfig.selectedAccount).checkProxy(settings) { time ->
+                        if (time > 0) checked.add(settings to time)
+                        latch.countDown()
+                    }
+                } catch (t: Throwable) {
+                    FileLog.e(t)
                     latch.countDown()
                 }
-            } catch (t: Throwable) {
-                FileLog.e(t)
-                latch.countDown()
             }
+            latch.await(MT_CHECK_BUDGET_MS, TimeUnit.MILLISECONDS)
+            index = end
         }
-        latch.await(MT_CHECK_BUDGET_MS, TimeUnit.MILLISECONDS)
         val real = checked.sortedBy { it.second }.take(MT_KEEP)
         if (real.size >= MT_FALLBACK_MIN) {
             return real.map { (settings, ms) -> Entry(true, settings.getLink(), name(settings), ms.toInt()) }
