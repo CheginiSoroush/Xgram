@@ -65,7 +65,6 @@ class BookmarksActivity(private val dialogId: Long) : BaseFragment() {
                     found.add(message)
                 }
             }
-            android.util.Log.d("BookmarksActivity", "dialog=$dialogId ids=${ids.size} found=${found.size}")
             val missingUsers = ArrayList(userIds.filter { it > 0 && messagesController.getUser(it) == null }.distinct())
             val missingChats = chatIds.filter { it > 0 && messagesController.getChat(it) == null }.distinct()
             storage.storageQueue.postRunnable {
@@ -74,8 +73,7 @@ class BookmarksActivity(private val dialogId: Long) : BaseFragment() {
                 try {
                     if (missingUsers.isNotEmpty()) storage.getUsersInternal(missingUsers, users)
                     if (missingChats.isNotEmpty()) storage.getChatsInternal(missingChats.joinToString(","), chats)
-                } catch (e: Throwable) {
-                    android.util.Log.d("BookmarksActivity", "peers load failed", e)
+                } catch (_: Throwable) {
                 }
                 AndroidUtilities.runOnUIThread { showMessages(ids, found, users, chats) }
             }
@@ -94,12 +92,10 @@ class BookmarksActivity(private val dialogId: Long) : BaseFragment() {
                 obj.messageOwner.media?.ttl_seconds = 0
                 obj.forceAvatar = !obj.isOutOwner
                 built.add(obj)
-            } catch (e: Throwable) {
-                android.util.Log.d("BookmarksActivity", "message $id build failed", e)
+            } catch (_: Throwable) {
             }
         }
         built.sortBy { it.id }
-        android.util.Log.d("BookmarksActivity", "built=${built.size}")
         messages.clear()
         messages.addAll(built)
         loaded = true

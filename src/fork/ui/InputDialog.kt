@@ -111,14 +111,16 @@ fun showInputDialog(
             editText.requestFocus()
             AndroidUtilities.showKeyboard(editText)
         }
+        // Button is only available once shown; on deferred-show paths (showDelayed /
+        // fragment.showDialog queue) getButton would return null before show().
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setOnClickListener {
+            if (submit()) dialog.dismiss()
+        }
     }
     if (adaptive) {
         (dialog as AlertDialogDecor).showDelayed(250)
     } else {
         showDialog(dialog)
-    }
-    dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setOnClickListener {
-        if (submit()) dialog.dismiss()
     }
     return dialog
 }

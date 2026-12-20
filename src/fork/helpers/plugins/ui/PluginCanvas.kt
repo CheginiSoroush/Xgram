@@ -89,6 +89,9 @@ object PluginCanvas : SessionResource {
 
     internal const val MAX_DECODED_PIXELS = 16_000_000L
     internal const val MAX_FRAME_SIDE = 2048
+    /** surface caps: each side ≤ 2560, total pixels ≤ 2560x1440 (plugin-provided dims are untrusted) */
+    internal const val MAX_SURFACE_SIDE = 2560
+    internal const val MAX_SURFACE_PIXELS = 2560L * 1440L
 
     /** bounds-first decode with a pixel budget so a plugin asset cannot blow up the bitmap allocator */
     internal fun decodeBounded(path: String): Bitmap {
@@ -100,6 +103,15 @@ object PluginCanvas : SessionResource {
         val opts = BitmapFactory.Options().apply { inSampleSize = sample }
         return BitmapFactory.decodeFile(path, opts)
             ?: throw IllegalArgumentException("this is not an image the device can decode")
+    }
+
+    /** proportional downscale by the smallest factor that satisfies both surface caps; ints */
+    internal fun clampSurfaceDims(width: Int, height: Int): Pair<Int, Int> {
+        if (width <= 0 || height <= 0) return width to height
+        val sideFactor = maxOf(width.toFloat() / MAX_SURFACE_SIDE, height.toFloat() / MAX_SURFACE_SIDE)
+        val pixelFactor = Math.sqrt(width.toDouble() * height / MAX_SURFACE_PIXELS).toFloat()
+        val factor = maxOf(sideFactor, pixelFactor, 1f)
+        return (width / factor).toInt() to (height / factor).toInt()
     }
     private const val STYLE_CONIC = 3
     private const val STYLE_PATTERN = 4
@@ -206,8 +218,8 @@ object PluginCanvas : SessionResource {
         }
 
         private fun create(id: Long, reader: Reader): String {
-            val width = reader.i32()
-            val height = reader.i32()
+            // xgram: plugin dims are untrusted; clamp proportionally before allocating
+            val (width, height) = clampSurfaceDims(reader.i32(), reader.i32())
             canvases.remove(id)?.bitmap?.recycle()
             val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
             bitmap.eraseColor(0)
@@ -813,8 +825,8 @@ object PluginCanvas : SessionResource {
             val requestId = reader.i64()
             val mime = reader.text()
             if (mime != "video/mp4") refuse("invalid-argument", "canvas: '$mime' is not an encoding this device writes")
-            val width = reader.i32()
-            val height = reader.i32()
+            // xgram: the encoder surface uses raw plugin dims too, so clamp before opening it
+            val (clampedWidth, clampedHeight) = clampSurfaceDims(reader.i32(), reader.i32())
             val fps = reader.i32()
             val bitrate = reader.i64()
             val dir = encodedDir()
@@ -822,7 +834,7 @@ object PluginCanvas : SessionResource {
             submitOwned(
                 requestId,
                 work,
-                produce = { PluginVideoEncoder.open(work, output, width, height, fps, bitrate) },
+                produce = { PluginVideoEncoder.open(work, output, clampedWidth, clampedHeight, fps, bitrate) },
                 discard = PluginVideoEncoder::close,
             ) { encoder ->
                 encoders[id] = Pipeline(encoder)

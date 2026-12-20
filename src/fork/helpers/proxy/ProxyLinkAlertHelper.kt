@@ -122,7 +122,9 @@ object ProxyLinkAlertHelper {
                 dismiss.run()
             }
         }
-        actions.addView(saveButton, LinearLayout.LayoutParams(0, AndroidUtilities.dp(48f), 1f).apply { leftMargin = AndroidUtilities.dp(10f) })
+        actions.addView(saveButton, LinearLayout.LayoutParams(0, AndroidUtilities.dp(48f), 1f).apply {
+            if (LocaleController.isRTL) rightMargin = AndroidUtilities.dp(10f) else leftMargin = AndroidUtilities.dp(10f)
+        })
         content.addView(actions, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP or Gravity.FILL_HORIZONTAL, 14, 18, 14, 0))
 
         val connectButton = ButtonWithCounterView(activity, null).setRound().apply {

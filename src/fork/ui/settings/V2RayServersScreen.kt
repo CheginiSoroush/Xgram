@@ -218,6 +218,7 @@ class V2RayServersScreen : SettingsPageActivity() {
             Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
         } catch (t: Throwable) {
             FileLog.e(t)
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayQrFail)).show()
             return
         }
         val container = LinearLayout(ctx).apply {
@@ -226,7 +227,10 @@ class V2RayServersScreen : SettingsPageActivity() {
             setPadding(AndroidUtilities.dp(20f), AndroidUtilities.dp(12f), AndroidUtilities.dp(20f), AndroidUtilities.dp(8f))
         }
         container.addView(
-            ImageView(ctx).apply { setImageBitmap(bitmap) },
+            ImageView(ctx).apply {
+                setImageBitmap(bitmap)
+                contentDescription = LocaleController.getString(R.string.XgV2RayShowQr)
+            },
             LayoutHelper.createLinear(280, 280, Gravity.CENTER_HORIZONTAL, 0, 12, 0, 12),
         )
         container.addView(

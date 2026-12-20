@@ -273,7 +273,7 @@ object ProxySubscriptionsHelper {
                 } catch (_: Throwable) {
                     null
                 }
-                if (settings != null && settings.isValid()) {
+                if (settings != null && settings.isValid() && mt.size < V2_PARSE_CAP) {
                     mt[mtKey(settings)] = settings
                 }
                 continue
@@ -287,7 +287,7 @@ object ProxySubscriptionsHelper {
                     .setSecret(secret)
                     .setType(if (secret.isEmpty()) ProxySettings.Type.SOCKS5 else ProxySettings.Type.MTPROTO)
                     .build()
-                if (settings.isValid()) {
+                if (settings.isValid() && mt.size < V2_PARSE_CAP) {
                     mt[mtKey(settings)] = settings
                 }
                 continue

@@ -477,3 +477,33 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
       `xg check` کامل سبز شد (۴ خطای تایپ pre-existing از d80330f رفع شد)؛ جزئیات در `todo/ui-api-stages.md` §۱۱؛
       تست دستگاهی: §۹ آیتم‌های ۹-۱۲
 - [x] **۴ مورد Tier B آدیت شد** (۲۰۲۶-۱۲-۱۹، کلون و بررسی سورس): material-you → N (پایتونی، فقط پالت استاتیک)؛ paranoia-security → N (PySdk، توان‌های هاستی غیرقابل اکسپوز + هم‌پوشانی با ghost/paranoia بومی؛ دو میکرو-آیده ثبت شد)؛ M²Gram → N (بدون عملکرد — صفحهٔ تنظیمات بی‌منطق)؛ ocean_tools → N (فورک کامل کلاینت؛ پلاگینش دموی ping/calc/rev)؛ bot_account_router → معلق بر سورس (مخزن گیت‌هابی ندارد؛ مفهومش نیازمند API چند-اکانته) — رکورد کامل در `todo/plugins-inventory.md`؛ **صف Tier B خالی شد**
+
+## ممیزی UI فورک — ۲۰۲۶-۱۲-۲۰ (فرمان «بخش های ui رو بررسی کن»)
+
+- [x] پنج ریویوی موازی روی ~۱۲هزار LOC: خوشهٔ UI پروکسی / فریم‌ورک تنظیمات (Schema/SearchRegistry/سل‌ها) /
+      دراور + کامپوننت‌های عمومی + swipe/glass / منابع و i18n / سرفیس‌های UI پلاگین (release.12-21)
+- [x] منابع/i18n: **PASS** — ۲۶۸۴ کلید × ۱۰ لوکیل، صفر مشکل (check-translations + چک مستقل python)؛
+      icplaceholder دقیقاً 240×240؛ همهٔ رفرنس‌های splash/icon-pack/theme/attheme حل می‌شوند
+- [x] release.23 سبز و منتشر در همین روز: `v13.4.6-release.23` (versionCode 2026122000، دو APK، LAST_RELEASE_SHA=0dceb727)
+- جمع‌بندی یافته‌ها: **4 HIGH / 18 MEDIUM / 30+ LOW-INFO** — ۱۷ فایل + بوردر فیکس شد (کمیت جاری):
+  - HIGH ۱ — **جست‌وجوی تنظیمات**: صفحات detach هنگام collect به context/adapter نیاز داشتند و کل صفحات بزرگ
+    (CHATS/APPEARANCE/PRIVACY/BOTTOM_TABS + Additional) بی‌صدا از جست‌وجو می‌افتادند → guards در
+    SettingsSchema/Schemas/AdditionalSettingsActivity (collect حالا context-free است)
+  - HIGH ۲ — **بریج WebView پلاگین**: تزریق bridge/web.script روی هر صفحهٔ تمام‌شده بود؛ یک صفحهٔ ثالث
+    توکن معتبر می‌گرفت → origin-scoped به host اولیه
+  - HIGH ۳ — **سرفیس پلاگین**: ابعاد تصویر نامحدود → OOM روی UI thread + `File(root, source)` مطلق فرار از
+    sandbox → clamp 2048 + canonicalize داخل دایرکتوری پلاگین + rebuild گارد Throwable؛ ابعاد canvas/encoder هم cap شد
+  - HIGH ۴ — **DrawerThemeButton**: بعد از toggle تاریک→روشن برای کل نشست نامرئی می‌ماند → restore visibility
+  - MEDIUM/LOW: dedup ایمپورت پروکسی روی `getLink()` (قبلاً no-op بود)، حذف restart-storm تونل V2Ray
+    (فقط تونل مرده ری‌استارت می‌شود) + پریون strikes، InputDialog روی مسیر showDelayed دکمهٔ OK را نمی‌بست،
+    درگ عمودی روی GhostCell حالت شبح را toggle می‌کرد، RTL (margin دکمه‌ها، padding دوسطرها)،
+    a11y (Proxy cell، تصویر QR)، cap نقشهٔ MT، حذف Log.d بوک‌مارک‌ها، lifecycle پلاگین وب
+    (بستن webview یتیم + rollback quota)
+- [x] منابع: تایپوی `kvoipgroup_overlayAlertMutedByAdmin2` در ۸ attheme روز/روشن اصلاح شد؛
+      جابه‌جایی pre-existing بلوک XgPluginGrantHooks/Web در ۱۰ strings_xg.xml با اسکریپت sort خود مخزن (فقط ترتیب، محتوا همان)
+- آیتم‌های عمداً deferred (راند بعد، نیازمند طراحی): decode async + LRU تصاویر سرفیس، sweep RTL
+  ۶۲ سایتِ بدون گارد در ۳۰ فایل (هات‌اسپات‌ها: LocalNameEditor/Md3Player*/MessageEditorFragment)،
+  contentDescription ردیف ActionRow، resync اسلایدر از کانفیگ + persistence گروه‌های expandable،
+  RadioDialogBuilder (dialog-per-click)، cap تجمعی فایل‌پیکر پلاگین، latch 3 ثانیه‌ای webPostMessage،
+  پروفایل مشترک WebView بین پلاگین‌ها
+

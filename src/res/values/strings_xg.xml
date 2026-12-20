@@ -1803,6 +1803,11 @@
     <string name="XgPluginGrantFetch">Internet access</string>
     <string name="XgPluginGrantFilterMessages">Hide or change messages in chats</string>
     <string name="XgPluginGrantFs">File storage</string>
+    <string name="XgPluginGrantHooksCursor">Watch text-cursor gestures</string>
+    <string name="XgPluginGrantHooksLoader">Style loading media cells</string>
+    <string name="XgPluginGrantHooksSearch">Watch search results</string>
+    <string name="XgPluginGrantHooksSelection">Watch chat selection changes</string>
+    <string name="XgPluginGrantHooksShare">Replace the share sheet</string>
     <string name="XgPluginGrantInterceptRpc">Intercept API requests</string>
     <string name="XgPluginGrantInterceptSend">Intercept outgoing messages</string>
     <string name="XgPluginGrantInterceptUpdate">Intercept updates</string>
@@ -1812,15 +1817,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Can stop the app posting its own notifications while it is running</string>
     <string name="XgPluginGrantOnUpdate">Watch updates</string>
     <string name="XgPluginGrantOpenUrl">Open links</string>
-    <string name="XgPluginGrantWebOpen">Open web pages</string>
-    <string name="XgPluginGrantWebTabs">Register web tabs</string>
-    <string name="XgPluginGrantWebBridge">Exchange messages with web views</string>
-    <string name="XgPluginGrantWebScript">Inject scripts into web pages</string>
-    <string name="XgPluginGrantHooksSelection">Watch chat selection changes</string>
-    <string name="XgPluginGrantHooksSearch">Watch search results</string>
-    <string name="XgPluginGrantHooksShare">Replace the share sheet</string>
-    <string name="XgPluginGrantHooksLoader">Style loading media cells</string>
-    <string name="XgPluginGrantHooksCursor">Watch text-cursor gestures</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Data export sessions</string>
     <string name="XgPluginGrantTakeoutInfo">Can export your data without the usual rate limits, after you approve it</string>
@@ -1837,6 +1833,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">Watches and posts the app\'s internal events</string>
     <string name="XgPluginGrantUnsafeXposed">App code hooks</string>
     <string name="XgPluginGrantUnsafeXposedInfo">Can replace methods of the app, changing how any part of it behaves</string>
+    <string name="XgPluginGrantWebBridge">Exchange messages with web views</string>
+    <string name="XgPluginGrantWebOpen">Open web pages</string>
+    <string name="XgPluginGrantWebScript">Inject scripts into web pages</string>
+    <string name="XgPluginGrantWebTabs">Register web tabs</string>
     <string name="XgPluginInstall">Install</string>
     <string name="XgPluginInstalled">%1$s installed</string>
     <string name="XgPluginInstallEnable">Enable after installing</string>
@@ -2604,6 +2604,7 @@
     <string name="XgV2RayInvalidLink">Not a vmess, vless, trojan or ss link</string>
     <string name="XgV2RayLimitReached">Up to 100 servers</string>
     <string name="XgV2RayPaste">Paste from clipboard</string>
+    <string name="XgV2RayQrFail">Could not generate the QR code</string>
     <string name="XgV2RayServers">V2Ray servers</string>
     <string name="XgV2RayServersInfo">Servers are added from vmess://, vless://, trojan:// and ss:// links. The active one carries the whole app while the toggle is on</string>
     <string name="XgV2RaySetActive">Set as active</string>

@@ -1813,6 +1813,11 @@ Toca para personalizar…</string>
     <string name="XgPluginGrantFetch">Acceso a internet</string>
     <string name="XgPluginGrantFilterMessages">Ocultar o modificar mensajes en los chats</string>
     <string name="XgPluginGrantFs">Almacenamiento de archivos</string>
+    <string name="XgPluginGrantHooksCursor">Observar los gestos del cursor de texto</string>
+    <string name="XgPluginGrantHooksLoader">Estilizar las celdas de medios al cargar</string>
+    <string name="XgPluginGrantHooksSearch">Observar los resultados de búsqueda</string>
+    <string name="XgPluginGrantHooksSelection">Observar los cambios de selección en chats</string>
+    <string name="XgPluginGrantHooksShare">Reemplazar la hoja de compartir</string>
     <string name="XgPluginGrantInterceptRpc">Interceptar solicitudes a la API</string>
     <string name="XgPluginGrantInterceptSend">Interceptar mensajes salientes</string>
     <string name="XgPluginGrantInterceptUpdate">Interceptar actualizaciones</string>
@@ -1822,15 +1827,6 @@ Toca para personalizar…</string>
     <string name="XgPluginGrantNotificationsSuppressInfo">Puede impedir que la app publique sus propias notificaciones mientras está en ejecución</string>
     <string name="XgPluginGrantOnUpdate">Observar actualizaciones</string>
     <string name="XgPluginGrantOpenUrl">Abrir enlaces</string>
-    <string name="XgPluginGrantWebOpen">Abrir páginas web</string>
-    <string name="XgPluginGrantWebTabs">Registrar pestañas web</string>
-    <string name="XgPluginGrantWebBridge">Intercambiar mensajes con páginas web</string>
-    <string name="XgPluginGrantWebScript">Inyectar scripts en páginas web</string>
-    <string name="XgPluginGrantHooksSelection">Observar los cambios de selección en chats</string>
-    <string name="XgPluginGrantHooksSearch">Observar los resultados de búsqueda</string>
-    <string name="XgPluginGrantHooksShare">Reemplazar la hoja de compartir</string>
-    <string name="XgPluginGrantHooksLoader">Estilizar las celdas de medios al cargar</string>
-    <string name="XgPluginGrantHooksCursor">Observar los gestos del cursor de texto</string>
     <string name="XgPluginGrantSqlite">Base de datos</string>
     <string name="XgPluginGrantTakeout">Sesiones de exportación de datos</string>
     <string name="XgPluginGrantTakeoutInfo">Puede exportar tus datos sin los límites habituales, después de que lo apruebes</string>
@@ -1847,6 +1843,10 @@ Toca para personalizar…</string>
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">Observa y emite los eventos internos de la app</string>
     <string name="XgPluginGrantUnsafeXposed">Hooks en el código de la app</string>
     <string name="XgPluginGrantUnsafeXposedInfo">Puede reemplazar métodos de la app y cambiar el comportamiento de cualquier parte</string>
+    <string name="XgPluginGrantWebBridge">Intercambiar mensajes con páginas web</string>
+    <string name="XgPluginGrantWebOpen">Abrir páginas web</string>
+    <string name="XgPluginGrantWebScript">Inyectar scripts en páginas web</string>
+    <string name="XgPluginGrantWebTabs">Registrar pestañas web</string>
     <string name="XgPluginInstall">Instalar</string>
     <string name="XgPluginInstalled">%1$s instalado</string>
     <string name="XgPluginInstallEnable">Activar después de instalar</string>
@@ -2622,6 +2622,7 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgV2RayInvalidLink">No es un enlace vmess, vless, trojan ni ss</string>
     <string name="XgV2RayLimitReached">Hasta 100 servidores</string>
     <string name="XgV2RayPaste">Pegar del portapapeles</string>
+    <string name="XgV2RayQrFail">No se pudo generar el código QR</string>
     <string name="XgV2RayServers">Servidores V2Ray</string>
     <string name="XgV2RayServersInfo">Los servidores se añaden desde enlaces vmess://, vless://, trojan:// y ss://. Mientras el interruptor está activado, el servidor activo lleva toda la aplicación</string>
     <string name="XgV2RaySetActive">Establecer como activo</string>

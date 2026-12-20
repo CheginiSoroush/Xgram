@@ -1797,6 +1797,11 @@
     <string name="XgPluginGrantFetch">访问互联网</string>
     <string name="XgPluginGrantFilterMessages">隐藏或修改聊天中的消息</string>
     <string name="XgPluginGrantFs">文件存储</string>
+    <string name="XgPluginGrantHooksCursor">监听文本光标手势</string>
+    <string name="XgPluginGrantHooksLoader">自定义媒体加载样式</string>
+    <string name="XgPluginGrantHooksSearch">监听搜索结果</string>
+    <string name="XgPluginGrantHooksSelection">监听聊天多选的变化</string>
+    <string name="XgPluginGrantHooksShare">替换分享面板</string>
     <string name="XgPluginGrantInterceptRpc">拦截 API 请求</string>
     <string name="XgPluginGrantInterceptSend">拦截发出的消息</string>
     <string name="XgPluginGrantInterceptUpdate">拦截更新</string>
@@ -1806,15 +1811,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">可在运行时阻止应用发布自己的通知</string>
     <string name="XgPluginGrantOnUpdate">监视更新</string>
     <string name="XgPluginGrantOpenUrl">打开链接</string>
-    <string name="XgPluginGrantWebOpen">打开网页</string>
-    <string name="XgPluginGrantWebTabs">注册网页标签页</string>
-    <string name="XgPluginGrantWebBridge">与网页视图交换消息</string>
-    <string name="XgPluginGrantWebScript">向网页注入脚本</string>
-    <string name="XgPluginGrantHooksSelection">监听聊天多选的变化</string>
-    <string name="XgPluginGrantHooksSearch">监听搜索结果</string>
-    <string name="XgPluginGrantHooksShare">替换分享面板</string>
-    <string name="XgPluginGrantHooksLoader">自定义媒体加载样式</string>
-    <string name="XgPluginGrantHooksCursor">监听文本光标手势</string>
     <string name="XgPluginGrantSqlite">数据库</string>
     <string name="XgPluginGrantTakeout">数据导出会话</string>
     <string name="XgPluginGrantTakeoutInfo">经你批准后，可不受通常的速率限制导出数据</string>
@@ -1831,6 +1827,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">监视并发布应用的内部事件</string>
     <string name="XgPluginGrantUnsafeXposed">应用代码钩子</string>
     <string name="XgPluginGrantUnsafeXposedInfo">可替换应用的方法，改变应用任何部分的行为</string>
+    <string name="XgPluginGrantWebBridge">与网页视图交换消息</string>
+    <string name="XgPluginGrantWebOpen">打开网页</string>
+    <string name="XgPluginGrantWebScript">向网页注入脚本</string>
+    <string name="XgPluginGrantWebTabs">注册网页标签页</string>
     <string name="XgPluginInstall">安装</string>
     <string name="XgPluginInstalled">已安装 %1$s</string>
     <string name="XgPluginInstallEnable">安装后启用</string>
@@ -2598,6 +2598,7 @@
     <string name="XgV2RayInvalidLink">不是 vmess、vless、trojan 或 ss 链接</string>
     <string name="XgV2RayLimitReached">最多 100 个服务器</string>
     <string name="XgV2RayPaste">从剪贴板粘贴</string>
+    <string name="XgV2RayQrFail">无法生成二维码</string>
     <string name="XgV2RayServers">V2Ray 服务器</string>
     <string name="XgV2RayServersInfo">服务器从 vmess://、vless://、trojan:// 和 ss:// 链接添加。开关开启时，使用中的服务器承载整个应用</string>
     <string name="XgV2RaySetActive">设为使用中</string>

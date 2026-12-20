@@ -49,7 +49,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
     private var updateWrapper: UpdateLayoutWrapper? = null
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
-        items.add(UItem.asCustomShadow(XgSettingsHeader(context)))
+        context?.let { items.add(UItem.asCustomShadow(XgSettingsHeader(it))) }
         items.add(UItem.asShadow(null))
         items.add(
             UItem.asButton(
@@ -124,8 +124,8 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                     XgConfig.LOGS_REDACT.value,
                 )
             )
-            items.add(UItem.asCustom(getOrCreateLogsRow()))
-            items.add(UItem.asCustom(getOrCreateHeapRow()))
+            getOrCreateLogsRow()?.let { items.add(UItem.asCustom(it)) }
+            getOrCreateHeapRow()?.let { items.add(UItem.asCustom(it)) }
         }
         items.add(UItem.asShadow(null))
 
@@ -288,9 +288,9 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
     private var logsSizeText: TextView? = null
     private var logsSize: Long = -1L
 
-    private fun getOrCreateLogsRow(): View {
+    private fun getOrCreateLogsRow(): View? {
         logsRow?.let { return it }
-        val ctx = context!!
+        val ctx = context ?: return null
         val row = object : LinearLayout(ctx) {
             override fun dispatchDraw(canvas: Canvas) {
                 super.dispatchDraw(canvas)
@@ -375,9 +375,9 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
     private var heapRow: View? = null
     private var heapUsageText: TextView? = null
 
-    private fun getOrCreateHeapRow(): View {
+    private fun getOrCreateHeapRow(): View? {
         heapRow?.let { refreshHeapUsage(); return it }
-        val ctx = context!!
+        val ctx = context ?: return null
         val row = object : LinearLayout(ctx) {
             override fun dispatchDraw(canvas: Canvas) {
                 super.dispatchDraw(canvas)

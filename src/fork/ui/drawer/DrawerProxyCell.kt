@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
+import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.BackupImageView
 import org.telegram.ui.Components.LayoutHelper
@@ -42,6 +43,7 @@ class DrawerProxyCell(context: Context) : FrameLayout(context) {
         checkBox.setColors(Theme.key_switchTrack, Theme.key_switchTrackChecked, Theme.key_chats_menuBackground, Theme.key_chats_menuBackground)
         checkBox.isClickable = false
         checkBox.isFocusable = false
+        checkBox.contentDescription = LocaleController.getString(R.string.XgProxyPage)
 
         val startGravity = if (isRTL) Gravity.RIGHT else Gravity.LEFT
         val endGravity = if (isRTL) Gravity.LEFT else Gravity.RIGHT

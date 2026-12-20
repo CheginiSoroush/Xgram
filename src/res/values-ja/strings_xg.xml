@@ -1797,6 +1797,11 @@
     <string name="XgPluginGrantFetch">インターネットアクセス</string>
     <string name="XgPluginGrantFilterMessages">チャット内のメッセージを非表示・変更</string>
     <string name="XgPluginGrantFs">ファイルストレージ</string>
+    <string name="XgPluginGrantHooksCursor">テキストカーソルのジェスチャを監視</string>
+    <string name="XgPluginGrantHooksLoader">読み込み中のメディアの見た目を指定</string>
+    <string name="XgPluginGrantHooksSearch">検索結果を監視</string>
+    <string name="XgPluginGrantHooksSelection">チャットの選択状態の変化を監視</string>
+    <string name="XgPluginGrantHooksShare">共有シートを置き換え</string>
     <string name="XgPluginGrantInterceptRpc">API リクエストをインターセプト</string>
     <string name="XgPluginGrantInterceptSend">送信メッセージをインターセプト</string>
     <string name="XgPluginGrantInterceptUpdate">更新をインターセプト</string>
@@ -1806,15 +1811,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">実行中にアプリ自身の通知を停止できます</string>
     <string name="XgPluginGrantOnUpdate">更新を監視</string>
     <string name="XgPluginGrantOpenUrl">リンクを開く</string>
-    <string name="XgPluginGrantWebOpen">ウェブページを開く</string>
-    <string name="XgPluginGrantWebTabs">ウェブタブを登録</string>
-    <string name="XgPluginGrantWebBridge">ウェブビューとメッセージをやり取り</string>
-    <string name="XgPluginGrantWebScript">ウェブページにスクリプトを注入</string>
-    <string name="XgPluginGrantHooksSelection">チャットの選択状態の変化を監視</string>
-    <string name="XgPluginGrantHooksSearch">検索結果を監視</string>
-    <string name="XgPluginGrantHooksShare">共有シートを置き換え</string>
-    <string name="XgPluginGrantHooksLoader">読み込み中のメディアの見た目を指定</string>
-    <string name="XgPluginGrantHooksCursor">テキストカーソルのジェスチャを監視</string>
     <string name="XgPluginGrantSqlite">データベース</string>
     <string name="XgPluginGrantTakeout">データエクスポートセッション</string>
     <string name="XgPluginGrantTakeoutInfo">承認後、通常のレート制限なしでデータをエクスポートできます</string>
@@ -1831,6 +1827,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">アプリの内部イベントを監視および送信します</string>
     <string name="XgPluginGrantUnsafeXposed">アプリコードのフック</string>
     <string name="XgPluginGrantUnsafeXposedInfo">アプリのメソッドを置き換え、あらゆる部分の動作を変更できます</string>
+    <string name="XgPluginGrantWebBridge">ウェブビューとメッセージをやり取り</string>
+    <string name="XgPluginGrantWebOpen">ウェブページを開く</string>
+    <string name="XgPluginGrantWebScript">ウェブページにスクリプトを注入</string>
+    <string name="XgPluginGrantWebTabs">ウェブタブを登録</string>
     <string name="XgPluginInstall">インストール</string>
     <string name="XgPluginInstalled">%1$s をインストールしました</string>
     <string name="XgPluginInstallEnable">インストール後に有効化</string>
@@ -2598,6 +2598,7 @@
     <string name="XgV2RayInvalidLink">vmess、vless、trojan、ss のリンクではありません</string>
     <string name="XgV2RayLimitReached">サーバーは最大 100 件です</string>
     <string name="XgV2RayPaste">クリップボードから貼り付け</string>
+    <string name="XgV2RayQrFail">QRコードを生成できませんでした</string>
     <string name="XgV2RayServers">V2Ray サーバー</string>
     <string name="XgV2RayServersInfo">サーバーは vmess://、vless://、trojan://、ss:// のリンクから追加します。スイッチが有効な間は、使用中のサーバーがアプリ全体を担います</string>
     <string name="XgV2RaySetActive">使用中にする</string>

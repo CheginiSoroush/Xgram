@@ -19,10 +19,10 @@ object ProxyImportHelper {
         val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
 
         SharedConfig.loadProxyList()
-        val known = SharedConfig.proxyList.mapTo(HashSet()) { it.settings }
+        val known = SharedConfig.proxyList.mapTo(HashSet()) { it.settings.getLink() }
         val imported = text.lineSequence()
             .mapNotNull { ProxySettings.fromUri(Uri.parse(it.trim())) }
-            .filter { it.isValid && known.add(it) }
+            .filter { it.isValid && known.add(it.getLink()) }
             .map { SharedConfig.ProxyInfo(it) }
             .toList()
 

@@ -204,7 +204,10 @@ class PluginSurfaceActivity(
     /** UI thread. walks the live tree for the node a menu wants to anchor at */
     fun anchorViewFor(key: String): View? {
         val container = contentContainer ?: return null
-        return findViewByAnchor(container, key) ?: overlayContainer?.let { findViewByAnchor(it, key) }
+        return findViewByAnchor(container, key)
+            ?: overlayContainer?.let { findViewByAnchor(it, key) }
+            ?: pagerHost?.let { findViewByAnchor(it, key) }
+            ?: bottomButton?.takeIf { it.tag == key }
     }
 
     private fun findViewByAnchor(group: ViewGroup, key: String): View? {
@@ -219,34 +222,39 @@ class PluginSurfaceActivity(
 
     /** UI thread only: tears down and redraws the whole tree from the current model */
     private fun rebuild() {
-        val container = contentContainer ?: return
-        val model = model ?: return
-        container.removeAllViews()
-        overlayContainer?.removeAllViews()
-        val scroll = container.parent as? ScrollView
-        val host = pagerHost
-        if (model.root.type == "pager" && host != null && scroll != null) {
-            // a full-screen pager replaces the scroller entirely
-            scroll.visibility = View.GONE
-            host.visibility = View.VISIBLE
-            host.removeAllViews()
-            host.addView(
-                buildNode(model.root, host),
-                LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP),
-            )
-        } else {
-            host?.visibility = View.GONE
-            host?.removeAllViews()
-            scroll?.visibility = View.VISIBLE
-            val scrollEnabled = model.root.json.optBoolean("scroll", true)
-            scroll?.isFillViewport = scrollEnabled
-            container.addView(buildNode(model.root, container))
+        // xgram: a malformed plugin tree must never crash the host; keep whatever rendered last
+        try {
+            val container = contentContainer ?: return
+            val model = model ?: return
+            container.removeAllViews()
+            overlayContainer?.removeAllViews()
+            val scroll = container.parent as? ScrollView
+            val host = pagerHost
+            if (model.root.type == "pager" && host != null && scroll != null) {
+                // a full-screen pager replaces the scroller entirely
+                scroll.visibility = View.GONE
+                host.visibility = View.VISIBLE
+                host.removeAllViews()
+                host.addView(
+                    buildNode(model.root, host),
+                    LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP),
+                )
+            } else {
+                host?.visibility = View.GONE
+                host?.removeAllViews()
+                scroll?.visibility = View.VISIBLE
+                val scrollEnabled = model.root.json.optBoolean("scroll", true)
+                scroll?.isFillViewport = scrollEnabled
+                container.addView(buildNode(model.root, container))
+            }
+            for (overlay in model.overlays) {
+                overlayContainer?.addView(buildNode(overlay, overlayContainer ?: container))
+            }
+            updateListPadding()
+            attachRootLoadMore(model)
+        } catch (e: Throwable) {
+            android.util.Log.e("PluginSurface", "surface render failed", e)
         }
-        for (overlay in model.overlays) {
-            overlayContainer?.addView(buildNode(overlay, overlayContainer ?: container))
-        }
-        updateListPadding()
-        attachRootLoadMore(model)
     }
 
     /** the root column's onLoadMore rides the activity scroller: ~80% of the content, once a second */
@@ -638,7 +646,8 @@ class PluginSurfaceActivity(
             if (drawable != null) view.setImageDrawable(drawable) else view.visibility = View.GONE
         } else {
             val file = pluginFile(source)
-            val bitmap = file?.let { decodeSampled(it, widthPx, heightPx) }
+            // xgram: plugin dims are untrusted; cap the decode target so huge requests still downsample
+            val bitmap = file?.let { decodeSampled(it, widthPx.coerceAtMost(2048), heightPx.coerceAtMost(2048)) }
             if (bitmap != null) view.setImageBitmap(bitmap) else view.visibility = View.GONE
         }
         val corner = json.optDouble("corner", 0.0)
@@ -898,8 +907,18 @@ class PluginSurfaceActivity(
         if (source.isEmpty() || source.contains("..")) return null
         val root = PluginFs.dirFor(session.plugin.id)
         if (root.isEmpty()) return null
-        val file = File(root, source)
-        return if (file.exists() && file.isFile) file else null
+        // xgram: an absolute `source` swaps the parent out entirely; canonicalize and require it inside the root
+        val rootPath = try {
+            File(root).canonicalPath
+        } catch (_: Exception) {
+            return null
+        }
+        val file = try {
+            File(root, source).canonicalFile
+        } catch (_: Exception) {
+            return null
+        }
+        return if (file.path.startsWith(rootPath + File.separator) && file.exists() && file.isFile) file else null
     }
 
     private fun decodeSampled(file: File, reqWidth: Int, reqHeight: Int): android.graphics.Bitmap? {

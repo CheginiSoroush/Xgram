@@ -100,6 +100,7 @@ open class ButtonCellFactory : UItem.UItemFactory<PluginSettingCell>() {
         } else {
             cell.setTextAndValueAndIcon(item.text, item.textValue, ColorDrawable(Color.TRANSPARENT), divider)
             if (!PluginIcons.setIcon(cell.imageView, icon.spec, icon.engine)) {
+                PluginIcons.clearIcon(cell.imageView)
                 cell.setTextAndValue(item.text, item.textValue, sameRow, divider)
             }
         }
@@ -143,7 +144,8 @@ open class ButtonCellFactory : UItem.UItemFactory<PluginSettingCell>() {
             a.object2 == b.object2 &&
             a.red == b.red &&
             a.checked == b.checked &&
-            a.flags == b.flags
+            a.flags == b.flags &&
+            a.enabled == b.enabled
     }
 }
 

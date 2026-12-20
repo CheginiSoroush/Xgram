@@ -1799,6 +1799,11 @@
     <string name="XgPluginGrantFetch">دسترسی به اینترنت</string>
     <string name="XgPluginGrantFilterMessages">پنهان یا تغییر دادن پیام‌های گفتگو</string>
     <string name="XgPluginGrantFs">حافظهٔ فایل</string>
+    <string name="XgPluginGrantHooksCursor">مراقب ژست‌های مکان‌نمای متن باشید</string>
+    <string name="XgPluginGrantHooksLoader">سبک‌دهی سلول‌های مدیای در حال بارگذاری</string>
+    <string name="XgPluginGrantHooksSearch">مراقب نتیجه‌های جستجو باشید</string>
+    <string name="XgPluginGrantHooksSelection">مراقب تغییرهای انتخاب چندتایی چت باشید</string>
+    <string name="XgPluginGrantHooksShare">جایگزینی برگهٔ اشتراک‌گذاری</string>
     <string name="XgPluginGrantInterceptRpc">رهگیری درخواست‌های API</string>
     <string name="XgPluginGrantInterceptSend">رهگیری پیام‌های خروجی</string>
     <string name="XgPluginGrantInterceptUpdate">رهگیری به‌روزرسانی‌ها</string>
@@ -1808,15 +1813,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">می‌تواند مانع از ارسال اعلان‌های خود برنامه هنگام اجرای آن شود</string>
     <string name="XgPluginGrantOnUpdate">پایش به‌روزرسانی‌ها</string>
     <string name="XgPluginGrantOpenUrl">باز کردن پیوندها</string>
-    <string name="XgPluginGrantWebOpen">باز کردن صفحه‌های وب</string>
-    <string name="XgPluginGrantWebTabs">ثبت زبانه‌های وب</string>
-    <string name="XgPluginGrantWebBridge">تبادل پیام با نمای‌های وب</string>
-    <string name="XgPluginGrantWebScript">تزریق اسکریپت به صفحه‌های وب</string>
-    <string name="XgPluginGrantHooksSelection">مراقب تغییرهای انتخاب چندتایی چت باشید</string>
-    <string name="XgPluginGrantHooksSearch">مراقب نتیجه‌های جستجو باشید</string>
-    <string name="XgPluginGrantHooksShare">جایگزینی برگهٔ اشتراک‌گذاری</string>
-    <string name="XgPluginGrantHooksLoader">سبک‌دهی سلول‌های مدیای در حال بارگذاری</string>
-    <string name="XgPluginGrantHooksCursor">مراقب ژست‌های مکان‌نمای متن باشید</string>
     <string name="XgPluginGrantSqlite">پایگاه داده</string>
     <string name="XgPluginGrantTakeout">نشست‌های برون‌بری داده</string>
     <string name="XgPluginGrantTakeoutInfo">پس از تأیید شما می‌تواند داده‌هایتان را بدون محدودیت‌های معمول نرخ برون‌بری کند</string>
@@ -1833,6 +1829,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">رویدادهای داخلی برنامه را پایش و منتشر می‌کند</string>
     <string name="XgPluginGrantUnsafeXposed">قلاب‌های کد برنامه</string>
     <string name="XgPluginGrantUnsafeXposedInfo">می‌تواند متدهای برنامه را جایگزین کند و رفتار هر بخشی از آن را تغییر دهد</string>
+    <string name="XgPluginGrantWebBridge">تبادل پیام با نمای‌های وب</string>
+    <string name="XgPluginGrantWebOpen">باز کردن صفحه‌های وب</string>
+    <string name="XgPluginGrantWebScript">تزریق اسکریپت به صفحه‌های وب</string>
+    <string name="XgPluginGrantWebTabs">ثبت زبانه‌های وب</string>
     <string name="XgPluginInstall">نصب</string>
     <string name="XgPluginInstalled">%1$s نصب شد</string>
     <string name="XgPluginInstallEnable">فعال‌سازی پس از نصب</string>
@@ -2600,6 +2600,7 @@
     <string name="XgV2RayInvalidLink">لینک vmess، vless، تروجان یا ss نیست</string>
     <string name="XgV2RayLimitReached">تا ۱۰۰ سرور</string>
     <string name="XgV2RayPaste">چسباندن از کلیپ‌بورد</string>
+    <string name="XgV2RayQrFail">ساخت کد QR ممکن نشد</string>
     <string name="XgV2RayServers">سرورهای V2Ray</string>
     <string name="XgV2RayServersInfo">سرورها از لینک‌های vmess://، vless://، trojan:// و ss:// اضافه می‌شوند. تا وقتی کلید روشن است سرورِ فعال کل برنامه را حمل می‌کند</string>
     <string name="XgV2RaySetActive">تنظیم به‌عنوان فعال</string>

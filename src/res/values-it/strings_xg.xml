@@ -1814,6 +1814,11 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginGrantFetch">Accesso a internet</string>
     <string name="XgPluginGrantFilterMessages">Nascondi o modifica i messaggi nelle chat</string>
     <string name="XgPluginGrantFs">Archiviazione file</string>
+    <string name="XgPluginGrantHooksCursor">Osservare i gesti del cursore di testo</string>
+    <string name="XgPluginGrantHooksLoader">Personalizzare le celle dei media durante il caricamento</string>
+    <string name="XgPluginGrantHooksSearch">Osservare i risultati di ricerca</string>
+    <string name="XgPluginGrantHooksSelection">Osservare le modifiche di selezione nelle chat</string>
+    <string name="XgPluginGrantHooksShare">Sostituire il pannello di condivisione</string>
     <string name="XgPluginGrantInterceptRpc">Intercettare le richieste API</string>
     <string name="XgPluginGrantInterceptSend">Intercettare i messaggi in uscita</string>
     <string name="XgPluginGrantInterceptUpdate">Intercettare gli aggiornamenti</string>
@@ -1823,15 +1828,6 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginGrantNotificationsSuppressInfo">Può impedire all\'app di pubblicare le proprie notifiche mentre è in esecuzione</string>
     <string name="XgPluginGrantOnUpdate">Osservare gli aggiornamenti</string>
     <string name="XgPluginGrantOpenUrl">Aprire i link</string>
-    <string name="XgPluginGrantWebOpen">Aprire pagine web</string>
-    <string name="XgPluginGrantWebTabs">Registrare schede web</string>
-    <string name="XgPluginGrantWebBridge">Scambiare messaggi con le pagine web</string>
-    <string name="XgPluginGrantWebScript">Iniettare script nelle pagine web</string>
-    <string name="XgPluginGrantHooksSelection">Osservare le modifiche di selezione nelle chat</string>
-    <string name="XgPluginGrantHooksSearch">Osservare i risultati di ricerca</string>
-    <string name="XgPluginGrantHooksShare">Sostituire il pannello di condivisione</string>
-    <string name="XgPluginGrantHooksLoader">Personalizzare le celle dei media durante il caricamento</string>
-    <string name="XgPluginGrantHooksCursor">Osservare i gesti del cursore di testo</string>
     <string name="XgPluginGrantSqlite">Database</string>
     <string name="XgPluginGrantTakeout">Sessioni di esportazione dei dati</string>
     <string name="XgPluginGrantTakeoutInfo">Può esportare i tuoi dati senza i soliti limiti, dopo che lo approvi</string>
@@ -1848,6 +1844,10 @@ Probabilmente ci sono diversi difetti grafici, quindi tienilo presente.</string>
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">Osserva ed emette gli eventi interni dell\'app</string>
     <string name="XgPluginGrantUnsafeXposed">Hook nel codice dell\'app</string>
     <string name="XgPluginGrantUnsafeXposedInfo">Può sostituire i metodi dell\'app, cambiando il comportamento di qualsiasi parte</string>
+    <string name="XgPluginGrantWebBridge">Scambiare messaggi con le pagine web</string>
+    <string name="XgPluginGrantWebOpen">Aprire pagine web</string>
+    <string name="XgPluginGrantWebScript">Iniettare script nelle pagine web</string>
+    <string name="XgPluginGrantWebTabs">Registrare schede web</string>
     <string name="XgPluginInstall">Installa</string>
     <string name="XgPluginInstalled">%1$s installato</string>
     <string name="XgPluginInstallEnable">Attiva dopo l\'installazione</string>
@@ -2623,6 +2623,7 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgV2RayInvalidLink">Non è un link vmess, vless, trojan o ss</string>
     <string name="XgV2RayLimitReached">Fino a 100 server</string>
     <string name="XgV2RayPaste">Incolla dagli appunti</string>
+    <string name="XgV2RayQrFail">Impossibile generare il codice QR</string>
     <string name="XgV2RayServers">Server V2Ray</string>
     <string name="XgV2RayServersInfo">I server si aggiungono da link vmess://, vless://, trojan:// e ss://. Finché l\'interruttore è attivo, il server attivo serve tutta l\'app</string>
     <string name="XgV2RaySetActive">Imposta come attivo</string>

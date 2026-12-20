@@ -50,7 +50,18 @@ object PluginWeb {
             if (openViews.containsKey(session)) return@post
             val current = LaunchActivity.getSafeLastFragment() ?: return@post
             openViews[session] = activity
-            current.presentFragment(activity)
+            // a refused or failed present must free the quota slot again, or the next webOpen stalls
+            val presented = try {
+                current.presentFragment(activity)
+            } catch (t: Throwable) {
+                openViews.remove(session)
+                com.xgram.helpers.plugins.PluginLog.HOST.e("web", "webOpen: presentFragment threw", t)
+                return@post
+            }
+            if (!presented) {
+                openViews.remove(session)
+                com.xgram.helpers.plugins.PluginLog.HOST.e("web", "webOpen: presentFragment refused the fragment")
+            }
         }
         return null
     }
@@ -146,7 +157,8 @@ object PluginWeb {
     /** the engine is going away: retire everything this session owned */
     fun detach(session: PluginSession) {
         mainHandler.post {
-            openViews.remove(session)
+            val oneOff = openViews.remove(session)
+            oneOff?.removeSelfFromStack()
             openTabViews.remove(session)?.values?.forEach { it.removeSelfFromStack() }
             tabs.remove(session)
         }

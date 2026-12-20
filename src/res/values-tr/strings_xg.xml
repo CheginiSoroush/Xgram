@@ -1800,6 +1800,11 @@
     <string name="XgPluginGrantFetch">İnternet erişimi</string>
     <string name="XgPluginGrantFilterMessages">Sohbetlerdeki mesajları gizleme veya değiştirme</string>
     <string name="XgPluginGrantFs">Dosya depolama</string>
+    <string name="XgPluginGrantHooksCursor">Metin imleci hareketlerini izle</string>
+    <string name="XgPluginGrantHooksLoader">Yüklenen medya hücrelerini biçimlendir</string>
+    <string name="XgPluginGrantHooksSearch">Arama sonuçlarını izle</string>
+    <string name="XgPluginGrantHooksSelection">Sohbet seçim değişikliklerini izle</string>
+    <string name="XgPluginGrantHooksShare">Paylaşım sayfasını değiştir</string>
     <string name="XgPluginGrantInterceptRpc">API isteklerini yakalama</string>
     <string name="XgPluginGrantInterceptSend">Giden mesajları yakalama</string>
     <string name="XgPluginGrantInterceptUpdate">Güncellemeleri yakalama</string>
@@ -1809,15 +1814,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Çalışırken uygulamanın kendi bildirimlerini göndermesini durdurabilir</string>
     <string name="XgPluginGrantOnUpdate">Güncellemeleri izleme</string>
     <string name="XgPluginGrantOpenUrl">Bağlantıları açma</string>
-    <string name="XgPluginGrantWebOpen">Web sayfaları açma</string>
-    <string name="XgPluginGrantWebTabs">Web sekmeleri kaydetme</string>
-    <string name="XgPluginGrantWebBridge">Web görünümleriyle mesaj alışverişi</string>
-    <string name="XgPluginGrantWebScript">Web sayfalarına komut dosyası ekleme</string>
-    <string name="XgPluginGrantHooksSelection">Sohbet seçim değişikliklerini izle</string>
-    <string name="XgPluginGrantHooksSearch">Arama sonuçlarını izle</string>
-    <string name="XgPluginGrantHooksShare">Paylaşım sayfasını değiştir</string>
-    <string name="XgPluginGrantHooksLoader">Yüklenen medya hücrelerini biçimlendir</string>
-    <string name="XgPluginGrantHooksCursor">Metin imleci hareketlerini izle</string>
     <string name="XgPluginGrantSqlite">Veritabanı</string>
     <string name="XgPluginGrantTakeout">Veri dışa aktarma oturumları</string>
     <string name="XgPluginGrantTakeoutInfo">Onayınızdan sonra verilerinizi normal hız sınırları olmadan dışa aktarabilir</string>
@@ -1834,6 +1830,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">Uygulamanın dahili olaylarını izleyip yayımlar</string>
     <string name="XgPluginGrantUnsafeXposed">Uygulama kodu kancaları</string>
     <string name="XgPluginGrantUnsafeXposedInfo">Uygulama yöntemlerini değiştirerek herhangi bir bölümün davranışını değiştirebilir</string>
+    <string name="XgPluginGrantWebBridge">Web görünümleriyle mesaj alışverişi</string>
+    <string name="XgPluginGrantWebOpen">Web sayfaları açma</string>
+    <string name="XgPluginGrantWebScript">Web sayfalarına komut dosyası ekleme</string>
+    <string name="XgPluginGrantWebTabs">Web sekmeleri kaydetme</string>
     <string name="XgPluginInstall">Yükle</string>
     <string name="XgPluginInstalled">%1$s yüklendi</string>
     <string name="XgPluginInstallEnable">Yükledikten sonra etkinleştir</string>
@@ -2601,6 +2601,7 @@
     <string name="XgV2RayInvalidLink">Bu bir vmess, vless, trojan veya ss bağlantısı değil</string>
     <string name="XgV2RayLimitReached">En fazla 100 sunucu</string>
     <string name="XgV2RayPaste">Panodan yapıştır</string>
+    <string name="XgV2RayQrFail">QR kodu oluşturulamadı</string>
     <string name="XgV2RayServers">V2Ray sunucuları</string>
     <string name="XgV2RayServersInfo">Sunucular vmess://, vless://, trojan:// ve ss:// bağlantılarından eklenir. Anahtar açıkken etkin sunucu tüm uygulamayı taşır</string>
     <string name="XgV2RaySetActive">Etkin olarak ayarla</string>

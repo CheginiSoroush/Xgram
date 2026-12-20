@@ -138,6 +138,7 @@ object V2RayHelper {
         if (XgConfig.V2RAY_ACTIVE.value == id) {
             XgConfig.V2RAY_ACTIVE.value = list.firstOrNull()?.id ?: ""
         }
+        strikes.remove(id)
         restartIfRunning()
     }
 
@@ -148,6 +149,7 @@ object V2RayHelper {
         if (index < 0) return false
         list[index] = server.copy(id = id)
         store(list)
+        strikes.remove(id)
         restartIfRunning()
         return true
     }
@@ -196,12 +198,13 @@ object V2RayHelper {
 
     @Synchronized
     private fun restartIfRunning() {
-        if (socks?.isRunning == true) {
-            socks?.stop()
-            socks = null
-        }
-        // Also brings the server back up when it is enabled but down (failed bind, stale state),
-        // so an active-server change always ends with a server that matches the toggle.
+        // The tunnel re-reads candidates() on every dial, so a running one keeps serving the new
+        // list untouched; only a dead one (exists but no longer running) is brought back up,
+        // so a mutation still ends with a server that matches the toggle.
+        val server = socks ?: return
+        if (server.isRunning) return
+        server.stop()
+        socks = null
         if (XgConfig.V2RAY_ENABLED.value) start()
     }
 

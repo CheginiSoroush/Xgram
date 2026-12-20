@@ -32,7 +32,7 @@ class TwoLineEntryCell(context: Context) : LinearLayout(context) {
         // xgram: factory views get wrap_content from RecyclerView otherwise, which shrinks rows with short descriptions
         layoutParams = RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT)
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(22f), dp(10f), dp(18f), dp(10f))
+        setPaddingRelative(dp(22f), dp(10f), dp(18f), dp(10f))
         icon.setColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon))
         addView(icon, LayoutHelper.createLinear(24, 24, 0f, 0f, 18f, 0f))
         val texts = LinearLayout(context).apply { orientation = VERTICAL }

@@ -1803,6 +1803,11 @@
     <string name="XgPluginGrantFetch">Доступ в интернет</string>
     <string name="XgPluginGrantFilterMessages">Скрытие и изменение сообщений в чатах</string>
     <string name="XgPluginGrantFs">Хранилище файлов</string>
+    <string name="XgPluginGrantHooksCursor">Отслеживать жесты текстового курсора</string>
+    <string name="XgPluginGrantHooksLoader">Оформлять загружающиеся ячейки медиа</string>
+    <string name="XgPluginGrantHooksSearch">Отслеживать результаты поиска</string>
+    <string name="XgPluginGrantHooksSelection">Отслеживать выделение в чатах</string>
+    <string name="XgPluginGrantHooksShare">Заменить лист обмена</string>
     <string name="XgPluginGrantInterceptRpc">Перехват API-запросов</string>
     <string name="XgPluginGrantInterceptSend">Перехват исходящих сообщений</string>
     <string name="XgPluginGrantInterceptUpdate">Перехват обновлений</string>
@@ -1812,15 +1817,6 @@
     <string name="XgPluginGrantNotificationsSuppressInfo">Может не дать приложению публиковать собственные уведомления во время работы</string>
     <string name="XgPluginGrantOnUpdate">Наблюдение за обновлениями</string>
     <string name="XgPluginGrantOpenUrl">Открытие ссылок</string>
-    <string name="XgPluginGrantWebOpen">Открывать веб-страницы</string>
-    <string name="XgPluginGrantWebTabs">Создавать веб-вкладки</string>
-    <string name="XgPluginGrantWebBridge">Обмениваться сообщениями с веб-страницами</string>
-    <string name="XgPluginGrantWebScript">Внедрять скрипты в веб-страницы</string>
-    <string name="XgPluginGrantHooksSelection">Отслеживать выделение в чатах</string>
-    <string name="XgPluginGrantHooksSearch">Отслеживать результаты поиска</string>
-    <string name="XgPluginGrantHooksShare">Заменить лист обмена</string>
-    <string name="XgPluginGrantHooksLoader">Оформлять загружающиеся ячейки медиа</string>
-    <string name="XgPluginGrantHooksCursor">Отслеживать жесты текстового курсора</string>
     <string name="XgPluginGrantSqlite">База данных</string>
     <string name="XgPluginGrantTakeout">Сеансы экспорта данных</string>
     <string name="XgPluginGrantTakeoutInfo">После вашего подтверждения может экспортировать данные без обычных ограничений частоты</string>
@@ -1837,6 +1833,10 @@
     <string name="XgPluginGrantUnsafeNotificationCenterInfo">Наблюдает за внутренними событиями приложения и публикует их</string>
     <string name="XgPluginGrantUnsafeXposed">Хуки кода приложения</string>
     <string name="XgPluginGrantUnsafeXposedInfo">Может заменять методы приложения, меняя поведение любой его части</string>
+    <string name="XgPluginGrantWebBridge">Обмениваться сообщениями с веб-страницами</string>
+    <string name="XgPluginGrantWebOpen">Открывать веб-страницы</string>
+    <string name="XgPluginGrantWebScript">Внедрять скрипты в веб-страницы</string>
+    <string name="XgPluginGrantWebTabs">Создавать веб-вкладки</string>
     <string name="XgPluginInstall">Установить</string>
     <string name="XgPluginInstalled">%1$s установлен</string>
     <string name="XgPluginInstallEnable">Включить после установки</string>
@@ -2614,6 +2614,7 @@
     <string name="XgV2RayInvalidLink">Это не ссылка vmess, vless, trojan или ss</string>
     <string name="XgV2RayLimitReached">До 100 серверов</string>
     <string name="XgV2RayPaste">Вставить из буфера</string>
+    <string name="XgV2RayQrFail">Не удалось создать QR-код</string>
     <string name="XgV2RayServers">Серверы V2Ray</string>
     <string name="XgV2RayServersInfo">Серверы добавляются из ссылок vmess://, vless://, trojan:// и ss://. Пока переключатель включён, активный сервер обслуживает всё приложение</string>
     <string name="XgV2RaySetActive">Сделать активным</string>

@@ -634,7 +634,7 @@ object Schemas {
             )
             custom(
                 "strip-tracking-params-source", R.string.XgStripTrackingParamsSourceRow,
-                build = { page, id -> UItem.asCustom(id, trackingSourceRow(page, id)) },
+                build = { page, id -> trackingSourceRow(page, id)?.let { UItem.asCustom(id, it) } ?: UItem.asHeader(0, "") },
             )
         }
         section(R.string.XgBiometricConfirm, visible = { BiometricHelper.isSupported() }) {
@@ -1199,10 +1199,11 @@ object Schemas {
             )
             custom(
                 "animation-speed", R.string.XgAnimationSpeed,
-                build = { page, id ->
+                build = build@{ page, id ->
+                    val context = page.context ?: return@build UItem.asHeader(0, "")
                     val cell = page.remember(id) {
                         SliderCell(
-                            page.context!!, min = 0.5f, max = 3f,
+                            context, min = 0.5f, max = 3f,
                             defaultValue = XgConfig.ANIMATION_SPEED.default,
                             initialValue = if (XgConfig.ANIMATION_SPEED.value >= 3f) 3f else XgConfig.ANIMATION_SPEED.value,
                             step = 0.05f,
@@ -1387,8 +1388,9 @@ object Schemas {
             link(R.string.XgIconReplacement, R.drawable.xgram_icon_pack, value = { IconPackHelper.getActivePacksSummary() }, slug = "icon-replacement") { IconPacksActivity() }
             custom(
                 "notification-icon", R.string.XgNotificationIcon,
-                build = { page, id ->
-                    UItem.asCustom(page.remember(id) { NotificationIconCell(page.context!!) { page.showRestart() } }).also { it.id = id }
+                build = build@{ page, id ->
+                    val context = page.context ?: return@build UItem.asHeader(0, "")
+                    UItem.asCustom(page.remember(id) { NotificationIconCell(context) { page.showRestart() } }).also { it.id = id }
                 },
             )
         }
@@ -1474,8 +1476,9 @@ object Schemas {
         section {
             custom(
                 null, 0,
-                build = { page, _ ->
-                    UItem.asCustom(page.remember(AVATAR_PREVIEW_KEY) { AvatarCornerPreviewCell(page.context!!) }.also { it.updatePreview() })
+                build = build@{ page, _ ->
+                    val context = page.context ?: return@build UItem.asHeader(0, "")
+                    UItem.asCustom(page.remember(AVATAR_PREVIEW_KEY) { AvatarCornerPreviewCell(context) }.also { it.updatePreview() })
                 },
             )
             toggle(
@@ -1801,9 +1804,10 @@ object Schemas {
         return DoubleTapAction.fromValue(value, DoubleTapContext.CHANNEL).label()
     }
 
-    private fun trackingSourceRow(page: SchemaPageActivity, key: Int): TextDetailSettingsCell {
+    private fun trackingSourceRow(page: SchemaPageActivity, key: Int): TextDetailSettingsCell? {
+        val context = page.context ?: return null
         val cell = page.remember(key) {
-            TextDetailSettingsCell(page.context!!).also { c ->
+            TextDetailSettingsCell(context).also { c ->
                 c.setBackground(
                     Theme.createSelectorWithBackgroundDrawable(
                         Theme.getColor(Theme.key_windowBackgroundWhite),

@@ -43,6 +43,8 @@ class PluginWebViewActivity(
     private val bridgeToken: String? = if (options.optBoolean("bridge")) newToken() else null
     private val script: String? = options.optString("script").takeIf { it.isNotEmpty() }
     private var webView: WebView? = null
+    /** host of the page this fragment was opened with; the bridge only injects on this origin */
+    private var initialHost: String? = null
 
     override fun onFragmentCreate(): Boolean {
         return super.onFragmentCreate()
@@ -76,6 +78,8 @@ class PluginWebViewActivity(
         web.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
         web.webViewClient = BridgeClient()
         web.webChromeClient = WebChromeClient()
+        // xgram: bridge is origin-scoped
+        initialHost = Uri.parse(url).host
         web.loadUrl(url)
         root.addView(web, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP))
         fragmentView = root
@@ -131,8 +135,13 @@ class PluginWebViewActivity(
         }
 
         override fun onPageFinished(view: WebView, finishedUrl: String) {
-            injectBridge(view)
-            script?.let { view.evaluateJavascript(it, null) }
+            // only the origin the fragment was opened with gets the bridge; third-party pages get nothing
+            val host = Uri.parse(finishedUrl).host
+            val initial = initialHost
+            if (host != null && initial != null && host.equals(initial, ignoreCase = true)) {
+                injectBridge(view)
+                script?.let { view.evaluateJavascript(it, null) }
+            }
         }
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest?, error: WebResourceError?) {

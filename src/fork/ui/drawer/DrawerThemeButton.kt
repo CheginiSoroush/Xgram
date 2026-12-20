@@ -231,6 +231,9 @@ class DrawerThemeButton(
 
     override fun didReceivedNotification(id: Int, account: Int, vararg args: Any?) {
         if (id == NotificationCenter.needSetDayNightTheme) {
+            // dark→light toggle hides the button before the theme snapshot; restore it here,
+            // otherwise onDraw is skipped while INVISIBLE and the pending crossfade never runs.
+            visibility = VISIBLE
             currentIconColor = null
             invalidate()
         }
