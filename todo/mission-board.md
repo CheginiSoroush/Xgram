@@ -611,3 +611,10 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
   * openTlViewer: ارسال TL خام به schema.jppgr.am — نیازمند تصمیم رضایت کاربر
   * GhostHelper: اعمال overrideهای per-chat برای readMessageContents (فقط mid در درخواست است)
   * EgressPolicy/GrantCatalog: fetch با host لیتقال IPv6 هرگز grantable نیست (fail-closed؛ فقط پیام خطای گمراه‌کننده)
+- [x] ران ۵۰۶۵۰۴۷۵۹۱۳: سبز کامل از اولین تلاش — Prepare/Build arm64/Build plugins/Sign/Release metadata/Upload همه success
+- [x] **ریلیز live: v13.4.6-release.27** (versionCode 2026122040 > 2026122030 — ترتیب آپدیتر درست):
+      xgram-arm64-13.4.6-2026122040.apk (63.6MB) + xgram-plugins-arm64-13.4.6-2026122040.apk (67.0MB)؛
+      بدنه شامل بخش‌های New + Fixed؛ متغیرها: XG_DAY_STATE=20261220:5، XG_TRACK_STATE=13.4.6 beta:8 release:27، LAST_RELEASE_SHA=c4d9692a
+- [x] تست دستگاهی سمت کاربر پیشنهادی: ویرایش یک پیام بلند در گزارش مدیریت (مقایسهٔ درشت)، نصب افزونه از پست ریپو،
+      حذف مدل ترنسکریپشن حین تبدیل پیام صوتی، خاموش‌کردن پروکسی حین VPN و بعد قطع VPN، همگام‌سازی دستی+خودکار ابری،
+      نصب به‌روزرسانی درون‌برنامه‌ای و خروج از صفحه حین انتظار تأیید
