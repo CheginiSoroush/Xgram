@@ -51,7 +51,10 @@ object UsageScanner {
         for (m in CALL_SITE.findAll(code)) {
             val member = m.groupValues[1]
             if (UNGRANTED_PREFIXES.any { member == it || member.startsWith("$it.") }) continue
+            // xgram: the namespace fallback keys every clipboard call to clipboard.write; a plugin
+            // that only reads got flagged as writing. Reads resolve to their own grant first.
             val grantName = API_TO_GRANT[member]
+                ?: member.takeIf { it.startsWith("clipboard.read") }?.let { "clipboard.read" }
                 ?: API_TO_GRANT[member.substringBefore('.')]
                 ?: member.takeIf { GrantCatalog.findEntry(it) != null }
             if (grantName != null) {

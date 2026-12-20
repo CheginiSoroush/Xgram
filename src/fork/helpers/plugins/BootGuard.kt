@@ -65,7 +65,12 @@ class BootGuard(
         if (exit != null) previousExit = "${exit.reason}/${exit.status} ${exit.description.orEmpty()}".trim()
         reason = when {
             File(dir, FORCED).exists() -> Reason.FORCED
-            started && !isQuietExit(exit) -> Reason.CRASHED
+            // xgram: below API 30 there is no ApplicationExitInfo (lastExit() is always null), so
+            // !isQuietExit(null) classified every routine process death (swipe from recents, package
+            // update, OOM kill of heavy top-level code) as a plugin crash and disabled all plugins
+            // for the whole boot. Null exit info now counts as quiet: real crashes still trip the
+            // CRASHES counter via recordCrash() and the CRASH_LOOP branch below.
+            started && exit != null && !isQuietExit(exit) -> Reason.CRASHED
             readCrashes() >= CRASH_LIMIT -> Reason.CRASH_LOOP
             else -> {
                 File(dir, STARTING).delete()

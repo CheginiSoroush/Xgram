@@ -107,6 +107,9 @@ object UnifiedPushHelper {
         }
     }
 
+    // xgram: written from Utilities.globalQueue (onEndpoint) and read from the ui thread
+    // (setGateway) — without @Volatile setGateway could miss the latest endpoint
+    @Volatile
     private var lastEndpoint: String? = null
 
     fun getGateway(): String = XgConfig.UNIFIED_PUSH_GATEWAY.value.trim()

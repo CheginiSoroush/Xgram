@@ -5,6 +5,7 @@ import android.os.Looper
 import com.xgram.core.plugins.DispatchScheduler
 import com.xgram.core.plugins.PluginRefusal
 import com.xgram.core.plugins.PluginWire
+import org.telegram.messenger.FileLog
 import java.util.concurrent.SynchronousQueue
 
 /**
@@ -27,7 +28,14 @@ internal object EngineDispatch {
                     Looper.loop()
                     return@Thread
                 } catch (e: Throwable) {
-                    PluginManager.onEngineThreadError(e)
+                    // xgram: an error thrown BY the handler used to escape the loop and kill the
+                    // xgPlugins thread — every plugin, timer and fetch delivery went silently dead
+                    // for the rest of the process. The handler is guarded like the loop is.
+                    try {
+                        PluginManager.onEngineThreadError(e)
+                    } catch (handlerError: Throwable) {
+                        runCatching { FileLog.e("xgPlugins error handler failed", handlerError) }
+                    }
                 }
             }
         }, "xgPlugins", STACK_BYTES)

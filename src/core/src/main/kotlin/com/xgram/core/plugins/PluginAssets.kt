@@ -49,6 +49,15 @@ object PluginAssetsParser {
         fun finish() {
             val current = name ?: return
             if (chars % 4 == 1L) throw PluginAssetsException("asset $current: truncated base64")
+            // xgram: accept/parse is not the decoder. Shapes like "AB=", "A==" or a padding char
+            // split across lines pass the char-count checks yet Base64.getMimeDecoder() rejects
+            // them at extract time — the plugin installs fine and then never starts with a cryptic
+            // "wrong 4-byte ending unit". Validate with the very decoder that will run later.
+            try {
+                Base64.getMimeDecoder().decode(source.substring(dataStart, dataEnd).toByteArray(Charsets.US_ASCII))
+            } catch (e: IllegalArgumentException) {
+                throw PluginAssetsException("asset $current: invalid base64 (${e.message ?: "decoder refused"})")
+            }
             assets.add(PluginAsset(current, mime, dataStart, dataEnd, chars * 3 / 4 - padding))
         }
 

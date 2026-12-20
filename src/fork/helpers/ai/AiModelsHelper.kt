@@ -14,8 +14,13 @@ object AiModelsHelper {
     fun fetchGeminiModels(apiKey: String, callback: (Result<List<String>>) -> Unit) {
         Utilities.globalQueue.postRunnable {
             val result = runCatching {
-                val url = "https://generativelanguage.googleapis.com/v1beta/models?key=$apiKey&pageSize=200"
-                val (code, resp) = Http.request(url, connectTimeout = 15_000, readTimeout = 15_000)
+                // xgram: the key used to ride in the URL query; the header keeps it out of any
+                // URI that an HTTP-layer log or exception rendering might print
+                val (code, resp) = Http.request(
+                    "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                    headers = mapOf("x-goog-api-key" to apiKey),
+                    connectTimeout = 15_000, readTimeout = 15_000,
+                )
                 if (code !in 200..299) {
                     val msg = try { JSONObject(resp).getJSONObject("error").optString("message", resp) } catch (_: Exception) { resp }
                     throw IOException("Gemini API error ($code): ${msg.take(300)}")

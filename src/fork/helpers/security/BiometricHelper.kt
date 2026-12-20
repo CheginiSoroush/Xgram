@@ -79,7 +79,11 @@ object BiometricHelper {
         try {
             prompt.authenticate(builder.build())
         } catch (e: Exception) {
+            // xgram: when authenticate() throws (second prompt on the same activity, transient
+            // hardware state) neither callback ever runs, and every gate(..., onCancel) caller —
+            // e.g. the archive lock — stays blocked forever. The failure IS a cancel.
             FileLog.e(e)
+            onCancel?.run()
         }
     }
 }

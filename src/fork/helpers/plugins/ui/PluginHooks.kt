@@ -131,13 +131,10 @@ object PluginHooks : SessionResource {
         dispatch(HOOK_SEARCH, "{\"query\":$quoted,\"scope\":\"global\",\"results\":$results,\"done\":$done}")
     }
 
-    private fun JSONObject_quote(value: String): String {
-        val json = org.json.JSONObject()
-        return json.put("v", value).toString().let { s ->
-            // `{"v":"..."}` minus the wrapper: a correct json string literal for any input
-            s.substring(5, s.length - 2).let { body -> "\"$body\"" }
-        }
-    }
+    // xgram: the old slice-5/-2 trick dropped the value's closing quote and re-wrapped it, so every
+    // payload was invalid json and the rust side silently dropped the whole event. quote() is the
+    // platform quoter: a correct json string literal for any input, including lone surrogates.
+    private fun JSONObject_quote(value: String): String = org.json.JSONObject.quote(value)
 
     // ---- share (ShareAlert) ----
 

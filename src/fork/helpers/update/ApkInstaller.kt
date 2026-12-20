@@ -155,8 +155,13 @@ object ApkInstaller {
 
     private fun registerStatusReceiver(activity: Activity, onDone: Runnable): InstallReceiver {
         val receiver = InstallReceiver(activity, ApplicationLoader.getApplicationId(), onDone)
+        // xgram: the receiver used to register on the activity context and only unregistered when a
+        // status broadcast finally arrived — a session parked in the pending-user-action dialog
+        // (minutes to hours) kept the destroyed activity and its view tree alive the whole time.
+        // The app context scopes the same delivery: the intent is package-targeted and
+        // RECEIVER_NOT_EXPORTED, so nothing else can reach it.
         ContextCompat.registerReceiver(
-            activity, receiver, IntentFilter(ACTION), ContextCompat.RECEIVER_NOT_EXPORTED,
+            ApplicationLoader.applicationContext, receiver, IntentFilter(ACTION), ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         return receiver
     }

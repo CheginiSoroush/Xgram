@@ -112,7 +112,10 @@ object CensorshipHelper {
 
     private fun secretHex(): String {
         val stored = XgConfig.ANTICENSOR_WS_SECRET.value
-        if (stored.length == 32) return stored
+        // xgram: length alone accepted any 32-char value; a corrupted or foreign pref then blew up
+        // hexToBytes with NumberFormatException inside startTunnel(), which preInit runs during app
+        // start — a startup crash loop. Only a real hex secret passes; anything else regenerates.
+        if (stored.length == 32 && stored.none { Character.digit(it, 16) < 0 }) return stored
         val fresh = Obfuscated2.randomSecret().joinToString("") { "%02x".format(it) }
         XgConfig.ANTICENSOR_WS_SECRET.value = fresh
         return fresh

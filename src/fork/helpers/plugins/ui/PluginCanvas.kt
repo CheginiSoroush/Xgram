@@ -92,6 +92,9 @@ object PluginCanvas : SessionResource {
     /** surface caps: each side ≤ 2560, total pixels ≤ 2560x1440 (plugin-provided dims are untrusted) */
     internal const val MAX_SURFACE_SIDE = 2560
     internal const val MAX_SURFACE_PIXELS = 2560L * 1440L
+    // xgram: command-buffer counts are untrusted; allocation happens before any bound check otherwise
+    private const val MAX_GRADIENT_STOPS = 256
+    private const val MAX_DASH_COUNT = 1024
 
     /** bounds-first decode with a pixel budget so a plugin asset cannot blow up the bitmap allocator */
     internal fun decodeBounded(path: String): Bitmap {
@@ -1010,7 +1013,11 @@ object PluginCanvas : SessionResource {
                         else -> 3
                     }
                     for (i in 0 until count) spec.coords[i] = f()
+                    // xgram: n arrives from the plugin's command buffer; allocating from an
+                    // unvalidated count (up to 2^31) commits multi-GB before the canvas-level
+                    // catch can see the OOM. Sane gradients have a few stops.
                     val n = i32()
+                    if (n < 0 || n > MAX_GRADIENT_STOPS) refuse("invalid-argument", "canvas: $n gradient stops is out of range")
                     val stops = ArrayList<Pair<Float, Int>>(n)
                     for (i in 0 until n) stops.add(Pair(f(), i32()))
                     spec.stops = stops
@@ -1025,7 +1032,9 @@ object PluginCanvas : SessionResource {
             val join = u8()
             val miter = f()
             val dashOffset = f()
+            // xgram: same unvalidated-count hazard as the gradient stops above
             val n = i32()
+            if (n < 0 || n > MAX_DASH_COUNT) refuse("invalid-argument", "canvas: $n dash entries is out of range")
             val dash = FloatArray(n)
             for (i in 0 until n) dash[i] = f()
             return StrokeSpec(width, cap, join, miter, dashOffset, dash)

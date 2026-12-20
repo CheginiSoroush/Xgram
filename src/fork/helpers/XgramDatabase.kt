@@ -1,6 +1,7 @@
 package com.xgram.helpers
 
 import org.telegram.SQLite.SQLiteDatabase
+import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesStorage
 
 // xgram: bump VERSION after any change; new columns go last, nullable or with a constant default; a changed index takes a new name and the old one goes to REMOVED_INDEXES
@@ -86,7 +87,17 @@ object XgramDatabase {
             val existing = columnNames(db, table)
             definitions
                 .filter { !it.startsWith("PRIMARY KEY") && it.substringBefore(' ') !in existing }
-                .forEach { db.exec("ALTER TABLE $table ADD COLUMN $it") }
+                .forEach { def ->
+                    // xgram: sqlite rejects ADD COLUMN for NOT NULL without DEFAULT. Nothing in the
+                    // current schema trips this, but one future definition that violates the file's
+                    // own "nullable or constant default" rule would throw on every launch and brick
+                    // MessagesStorage open for every upgrading user. Skip and log instead.
+                    try {
+                        db.exec("ALTER TABLE $table ADD COLUMN $def")
+                    } catch (e: Exception) {
+                        FileLog.e("xg db: cannot add column $def to $table", e)
+                    }
+                }
         }
         INDEXES.forEach { db.exec("CREATE INDEX IF NOT EXISTS $it") }
         REMOVED_TABLES.forEach { db.exec("DROP TABLE IF EXISTS $it") }

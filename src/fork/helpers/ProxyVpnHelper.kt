@@ -64,6 +64,7 @@ object ProxyVpnHelper {
         try {
             prefs().edit {
                 putBoolean("calls_before", MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled_calls", false))
+                putBoolean("enabled_before", MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled", false))
             }
             MessagesController.getGlobalMainSettings().edit {
                 putBoolean("proxy_enabled", false)
@@ -82,13 +83,16 @@ object ProxyVpnHelper {
         try {
             XgConfig.PROXY_SUPPRESSED_BY_VPN.value = false
             val callsBefore = prefs().getBoolean("calls_before", true)
-            prefs().edit { remove("calls_before") }
+            // xgram: the pre-suppression proxy_enabled used to be hardcoded back to true, so a
+            // proxy the user switched OFF while a VPN was up came back to life on VPN-down.
+            val enabledBefore = prefs().getBoolean("enabled_before", false)
+            prefs().edit { remove("calls_before"); remove("enabled_before") }
             val proxy = SharedConfig.currentProxy ?: return
             MessagesController.getGlobalMainSettings().edit {
-                putBoolean("proxy_enabled", true)
-                putBoolean("proxy_enabled_calls", callsBefore)
+                putBoolean("proxy_enabled", enabledBefore)
+                putBoolean("proxy_enabled_calls", if (enabledBefore) callsBefore else false)
             }
-            ConnectionsManager.setProxySettings(true, proxy.settings)
+            ConnectionsManager.setProxySettings(enabledBefore, if (enabledBefore) proxy.settings else null)
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged)
         } finally {
             applying = false

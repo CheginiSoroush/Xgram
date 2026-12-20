@@ -139,10 +139,21 @@ object WordDiff {
 
     private class TokenOp(val kind: DiffKind, val aIdx: Int, val bIdx: Int, val count: Int)
 
+    // xgram: the trace below holds one v-copy per edit-distance step, so memory is O((n+m)^2).
+    // A 4096-char message of dissimilar text would commit ~500MB before OOM. Past the budget,
+    // fall back to a coarse whole-block DEL+INS — the pipeline above tolerates coarse ops.
+    private const val MYERS_WORK_BUDGET = 1024
+
     private inline fun myersGeneric(n: Int, m: Int, eq: (Int, Int) -> Boolean): List<TokenOp> {
         if (n == 0 && m == 0) return emptyList()
         if (n == 0) return listOf(TokenOp(DiffKind.INSERT, 0, 0, m))
         if (m == 0) return listOf(TokenOp(DiffKind.DELETE, 0, 0, n))
+        if (n + m > MYERS_WORK_BUDGET) {
+            return buildList {
+                add(TokenOp(DiffKind.DELETE, 0, 0, n))
+                add(TokenOp(DiffKind.INSERT, 0, 0, m))
+            }
+        }
 
         val max = n + m
         val v = IntArray(2 * max + 1)

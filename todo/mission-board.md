@@ -570,3 +570,44 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
       xgram-arm64 (63.6MB) + xgram-plugins-arm64 (67.0MB)؛ بدنه شامل بخش‌های New + Fixed؛ متغیرها: XG_DAY_STATE=20261220:4، XG_TRACK_STATE=release:26
 - [x] تست دستگاهی سمت کاربر: چرخش فارسی/عربی — دراور (هدر پروفایل + ردیف اکانت)، ویرایشگر پیام، نام محلی، پلیر M3، دیالوگ ورودی،
       اسلایدرها پس از بازنشانی، باز/بستهٔ گروه‌ها پس از خروج-ورود، دیالوگ‌های رادیویی
+
+## راند ۴ — ممیزی بخش‌های غیر-UI (۲۰۲۶-۱۲-۲۰، فرمان کاربر «بخش های دیگه هم بررسی کن» + اختیار کامل)
+دامنه: چهار عامل ممیزی موازی روی هستهٔ امنیت پلاگین (src/core)، helpers امنیت/پروکسی، داده/آپدیت/چرخهٔ حیات، و پل افزونه‌ها/AI — در مجموع ~۵۵ هزار خط کاتلین ممیزی‌نشدهٔ بعد از سه راند UI. یافته‌ها پیش از فیکس، سطر‌به‌سطر توسط خود ربات راستی‌آزمایی شد.
+- [x] **مثبت کاذب مهم کشف شد**: ادعای «KDF ویمس خراب است» (سطح HIGH عامل ممیزی) با سورس رسمی v2fly (aead/kdf.go، consts.go، authid.go) و شبیه‌سازی JS هر دو الگوریتم روی ۷ ورودی رد شد — ساختار زنجیرهٔ HMAC تودرتو و همهٔ ثابت‌های نمک (از جمله `Key_Length` با آندرلاین که در v2fly رسمی وجود دارد) درست‌اند؛ «فیکس» آن VMess را می‌شکست. مستند شد تا راند بعد دوباره ادعا نشود.
+- [x] ۲۲ فیکس تأییدشده در ۲۲ فایل (کمیت فعلی):
+  1) WordDiff: بودجهٔ کار Myers (1024 توکن) + fallback درشت — OOM ~۵۰۰MB روی ویرایش پیام بزرگ در گزارش مدیریت
+  2) PluginHooks.onSearchResults: JSON نقل‌قول خراب (همیشه invalid → هوک جست‌وجوی افزونه هرگز نمی‌گرفت)
+  3) PluginSends.Pipeline: snapshot زنجیره هنگام ساخت (index drift در ثبت/حذف/ترتیب حین ارسال)
+  4) PluginRepos.downloadSource: سقف 8MB (اسناد چند گیگابایتی OOM می‌کردند)
+  5) BootGuard: خروج null روی API<30 = quiet (هر مرگ پردازه همهٔ افزونه‌ها را برای کل بوت خاموش می‌کرد)
+  6) VoskTranscriber: activeUses/evictedModels — حذف مدل حین ترنسکریپشن دیگر UAF نیتیو نمی‌دهد
+  7) Http.request: خواندن بدنه محدود به 8MB (فید مخرب/خراب OOM می‌داد؛ ۳ عامل مستقل همین را یافته بودند)
+  8) BiometricHelper.gate: شکست authenticate() اکنون onCancel می‌گیرد (قفل بایگانی برای همیشه گیر می‌کرد)
+  9) ProxyVpnHelper: enabled_before ذخیره/بازیابی — پروکسیِ خاموش‌شدهٔ کاربر با VPN-down زنده نمی‌شود
+  10) CensorshipHelper.secretHex: اعتبارسنجی hex (pref خراب = کرش استارتاپ از hexToBytes)
+  11) CrashReporter.deleteCrashLog: ریست کش crashState (کرش فانتوم)
+  12) UnifiedPushHelper.lastEndpoint: @Volatile (نوشتن از globalQueue، خواندن از UI)
+  13) UrlCleanerHelper.handleContextMenuPaste: coerceIn مرزهای selection (selectionEnd=-1 → IOOBE)
+  14) XgramDatabase.sync: گارد try/catch روی هر ALTER (تعریف NOT NULL آینده اپ را در استارتاپ می‌شکست)
+  15) CloudSettingsHelper.syncToCloud: گارد syncInFlight برای مسیر دستی (پاک‌سازی چانک‌های نسل دیگر → بازیابی خراب)
+  16) EngineDispatch: گارد روی onEngineThreadError (خطای هندلر رشتهٔ xgPlugins را برای همیشه می‌کشت)
+  17) PluginCanvas.Reader: سقف gradient stops (256) و dash (1024) — تخصیص از شمارندهٔ کنترل‌نشدهٔ افزونه
+  18) PluginAssets.finish: اعتبارسنجی با خود MimeDecoder (شکل‌هایی مثل AB= نصب می‌شدند و هرگز اجرا نمی‌شدند؛ رفتار decoder روی JVM آزمایش شد)
+  19) UsageScanner: نقشهٔ grant برای xg.clipboard.read* → clipboard.read (آگهی نصب اشتباه)
+  20) AiModelsHelper: کلید Gemini از query به هدر x-goog-api-key
+  21) PluginWeb: حذف پرچم مردهٔ persisting
+  22) ApkInstaller.registerStatusReceiver: ثبت روی applicationContext (نشتی Activity طول ماندن دیالوگ تأیید نصب)
+- [x] اعتبارسنجی: پارس چنج‌لاگ (fa/en هرکدام ۲۸ fixed + ۵ new)، check-translations صفر مشکل (۹ لوکال، ۲۶۸۴ کلید)، xgramchecker --res-only پاس، check-plugin-syntax پاس
+- [x] چنج‌لاگ ۲۰۲۶۱۲۲۰ با ۱۴ آیتم fixed تازه گسترش یافت (fa/en متقارن)
+- deferred (ثبت برای راند بعدی — نیازمند تصمیم محصول یا طراحی):
+  * allowInsecure از لینک‌های سابسکریپشن: سیاست (حذف بی‌سروصدا یا پرامپت تأیید کاربر) — تصمیم UX لازم
+  * TimedProfileMedia.counts: اسکن کامل جدول messages_v2 روی storageQueue — نیازمند طراحی شمارندهٔ پایدار یا پنجره‌بندی (سمنتیک شمارش‌ها عوض می‌شود)
+  * SecretHash: PBKDF2 + مقایسهٔ زمان-ثابت — نیازمند مهاجرت هش‌های موجود
+  * LogRedactor: الگوهای userinfo (vless/trojan/ss) و secretهای ۱۶-hex
+  * PresenceHelper: پاک‌سازی state حساب خروج‌کرده
+  * PluginSentFiles: پاک‌سازی entries/observer در مسیر خطای ارسال
+  * UpdateHelper: شمارندهٔ نسل برای inflight (استایل کهنه در پنجرهٔ ۶۰ثانیه‌ای flag را پاک می‌کند)
+  * PluginStore.load: خواندن همگام همهٔ افزونه‌ها در استارتاپ main-thread → انتقال به globalQueue
+  * openTlViewer: ارسال TL خام به schema.jppgr.am — نیازمند تصمیم رضایت کاربر
+  * GhostHelper: اعمال overrideهای per-chat برای readMessageContents (فقط mid در درخواست است)
+  * EgressPolicy/GrantCatalog: fetch با host لیتقال IPv6 هرگز grantable نیست (fail-closed؛ فقط پیام خطای گمراه‌کننده)

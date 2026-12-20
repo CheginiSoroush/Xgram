@@ -45,14 +45,7 @@ object CloudSettingsHelper {
         if (!XgConfig.CLOUD_SYNC_AUTO.value) return@Runnable
         val account = resolveAccount(XgConfig.CLOUD_SYNC_ACCOUNT_ID.value)
         if (account < 0) return@Runnable
-        if (syncInFlight) {
-            dirtyDuringSync = true
-            return@Runnable
-        }
-        syncInFlight = true
-        dirtyDuringSync = false
         syncToCloud(account) { _, _ ->
-            syncInFlight = false
             if (dirtyDuringSync) {
                 dirtyDuringSync = false
                 onSettingsChanged()
@@ -80,23 +73,46 @@ object CloudSettingsHelper {
         AndroidUtilities.runOnUIThread(pendingAutoSync, AUTO_SYNC_DEBOUNCE_MS)
     }
 
+    // xgram: the in-flight guard used to live only in the auto path, so a manual sync (settings
+    // screen button) could start while an auto sync was mid-flight; whoever committed first ran
+    // cleanupStaleChunks and deleted the other generation's not-yet-committed chunks — every later
+    // restore failed with "missing chunk" until a fresh sync repopulated them. The guard lives
+    // here now and covers both callers; a rejected caller marks dirty so the auto path re-syncs.
+    // syncInFlight is ui-thread confined: every read/write below happens inside runOnUIThread.
     fun syncToCloud(account: Int, callback: (Boolean, String?) -> Unit) {
-        Utilities.globalQueue.postRunnable {
-            val payload = try {
-                gzipBase64Encode(SettingsBackupHelper.export())
-            } catch (e: Exception) {
-                AndroidUtilities.runOnUIThread { callback(false, e.message) }
-                return@postRunnable
+        AndroidUtilities.runOnUIThread {
+            if (syncInFlight) {
+                dirtyDuringSync = true
+                callback(false, "sync already in progress")
+                return@runOnUIThread
             }
-            AndroidUtilities.runOnUIThread {
-                val numChunks = (payload.length + MAX_CHUNK_CHARS - 1) / MAX_CHUNK_CHARS
-                if (numChunks > MAX_SYNC_CHUNKS) {
-                    callback(false, "backup too large")
-                    return@runOnUIThread
+            syncInFlight = true
+            Utilities.globalQueue.postRunnable {
+                val payload = try {
+                    gzipBase64Encode(SettingsBackupHelper.export())
+                } catch (e: Exception) {
+                    finishSync()
+                    AndroidUtilities.runOnUIThread { callback(false, e.message) }
+                    return@postRunnable
                 }
-                syncChunk(account, payload, newSyncId(), 0, numChunks, callback)
+                AndroidUtilities.runOnUIThread {
+                    val numChunks = (payload.length + MAX_CHUNK_CHARS - 1) / MAX_CHUNK_CHARS
+                    if (numChunks > MAX_SYNC_CHUNKS) {
+                        finishSync()
+                        callback(false, "backup too large")
+                        return@runOnUIThread
+                    }
+                    syncChunk(account, payload, newSyncId(), 0, numChunks) { ok, error ->
+                        finishSync()
+                        callback(ok, error)
+                    }
+                }
             }
         }
+    }
+
+    private fun finishSync() {
+        AndroidUtilities.runOnUIThread { syncInFlight = false }
     }
 
     private fun newSyncId(): String = (0..Int.MAX_VALUE).random().toString(16)

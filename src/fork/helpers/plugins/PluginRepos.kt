@@ -43,6 +43,10 @@ object PluginRepos {
     private const val HEADER_CHUNK = 4096
     private const val HEADER_MAX = 64 * 1024
     private const val SOURCE_CHUNK = 512 * 1024
+    // xgram: same cap as the market installer. The old code downloaded the whole document no matter
+    // its size — a repo channel post can carry a 2-4GB file and the heap accumulator (plus the
+    // second copy in toString) would OOM the process mid-install.
+    private const val SOURCE_MAX = 8 * 1024 * 1024
     private const val HEADER_END = "==/XgPlugin=="
     private val USERNAME = Regex("""^(?:(?:https?://)?(?:t|telegram)\.me/|tg://resolve\?domain=|@)?([A-Za-z0-9_]{4,32})/?$""")
 
@@ -201,8 +205,10 @@ object PluginRepos {
 
     fun downloadSource(account: Int, post: PluginRepoPost, callback: (String?) -> Unit) {
         Utilities.globalQueue.postRunnable {
-            fetch(account, post, post.document, SOURCE_CHUNK, ByteArrayOutputStream(), { false }) { bytes ->
-                AndroidUtilities.runOnUIThread { callback(bytes?.toString(Charsets.UTF_8)) }
+            val out = ByteArrayOutputStream()
+            fetch(account, post, post.document, SOURCE_CHUNK, out, { it.size() >= SOURCE_MAX }) { bytes ->
+                // past the cap the loop stops mid-file: what we hold is a truncated source, refuse it
+                AndroidUtilities.runOnUIThread { callback(bytes?.takeIf { it.size < SOURCE_MAX }?.toString(Charsets.UTF_8)) }
             }
         }
     }

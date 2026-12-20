@@ -12,7 +12,6 @@ import org.telegram.ui.LaunchActivity
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Host for `xg.web` (rust: `web.rs`): one-off browser pages and persistent plugin tabs.
@@ -54,7 +53,6 @@ object PluginWeb {
 
     /** tab metadata files: one per install id, written off the ui thread, read nowhere at runtime (v1) */
     private val persistExecutor = Executors.newSingleThreadExecutor { r -> Thread(r, "xg-webtabs").apply { isDaemon = true } }
-    private val persisting = AtomicBoolean(false)
 
     /** plugin thread; hops to the ui thread for the registry and the fragment */
     fun webOpen(session: PluginSession, handle: Long, optionsJson: String): String? {
@@ -273,7 +271,6 @@ object PluginWeb {
                 )
             }
         }
-        persisting.set(true)
         persistExecutor.execute {
             try {
                 val file = tabsFile(installId)
@@ -285,8 +282,6 @@ object PluginWeb {
                 }
             } catch (e: Exception) {
                 com.xgram.helpers.plugins.PluginLog.HOST.e("webtabs", "persist failed for $installId", e)
-            } finally {
-                persisting.set(false)
             }
         }
     }

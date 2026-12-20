@@ -76,6 +76,12 @@ object PluginSends : SessionResource {
         var items: List<Item>,
         val kinds: List<String?>,
         val done: (Outcome) -> Unit,
+        // xgram: the applicable stages as of the pipeline's creation. advance() used to re-read the
+        // live interceptor list with an offset index, so a register/detach/order refresh while a
+        // send was parked awaiting a verdict re-aligned the offset: a stage ran twice or got skipped.
+        // Sibling dispatchers (PluginRpc/PluginUpdates) snapshot their chains — same contract here.
+        // Stage membership stays lazy: applies() is only evaluated inside advance().
+        val stages: List<Interceptor>,
     ) {
         val deadline = DispatchDeadline(EngineDispatch.scheduler, BUDGET_MS) { expire(this) }
         var index = 0
@@ -138,7 +144,7 @@ object PluginSends : SessionResource {
         val started = items.mapIndexed { at, json -> Item(json, at) }
         if (!mayIntercept(uploaded, createProbe(account, message, started, kinds))) return false
         EngineDispatch.scheduler.postRunnable {
-            val pipeline = Pipeline(account, uploaded, message, started, kinds, done)
+            val pipeline = Pipeline(account, uploaded, message, started, kinds, done, interceptors.filter { it.uploaded == uploaded })
             pipeline.deadline.resume()
             advance(pipeline)
         }
@@ -225,7 +231,7 @@ object PluginSends : SessionResource {
     }
 
     private fun advance(pipeline: Pipeline) {
-        val stages = interceptors.filter { it.uploaded == pipeline.uploaded }
+        val stages = pipeline.stages
         val probe = createProbe(pipeline.account, pipeline.message, pipeline.items, pipeline.kinds)
         val next = stages.drop(pipeline.index).indexOfFirst { it.applies(pipeline.uploaded, probe) }
         if (next < 0) return finish(pipeline, Outcome.Send(pipeline.message, pipeline.items))

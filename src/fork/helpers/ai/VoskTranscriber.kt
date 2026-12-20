@@ -19,6 +19,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
@@ -29,6 +30,14 @@ object VoskTranscriber {
 
     // xgram: guards concurrent downloads of the same language
     private val activeDownloads = ConcurrentHashMap<String, Boolean>()
+
+    // xgram: models are native objects — closing one while a recognizer on another thread is
+    // mid-acceptWaveForm is a native use-after-free (SIGSEGV). delete() used to close the shared
+    // cached model with no coordination with the worker pool. activeUses counts per-language
+    // transcriptions; delete() only closes a model nobody is using, otherwise parks it in
+    // evictedModels for its last user to close (in the finally below).
+    private val activeUses = ConcurrentHashMap<String, AtomicInteger>()
+    private val evictedModels = ConcurrentHashMap<String, Model>()
 
     // xgram: dedicated thread pool, same pattern as TranscribeHelper
     private val worker: ExecutorService = Executors.newFixedThreadPool(2) { r ->
@@ -61,18 +70,32 @@ object VoskTranscriber {
             LibVosk.setLogLevel(LogLevel.WARNINGS)
             // xgram: container rate is logged for diagnostics only; PcmInputStream normalizes to 16k mono
             FileLog.d("VoskTranscriber transcribe ${file.name} lang=$lang containerRate=${VoskPcmConverter.detectSampleRate(file.absolutePath)}")
-            val model = obtainModel(lang, File(VoskModels.modelsDir(), lang)) ?: return null
-            val recognizer = Recognizer(model, SAMPLE_RATE)
-            var stream: SpeechStreamService? = null
-            var pcm: VoskPcmConverter.PcmInputStream? = null
+            // xgram: take the use BEFORE the model leaves the cache — delete() may run any time
+            // between obtainModel and Recognizer(); with the use already registered it defers the
+            // close instead of freeing a model that is about to be recognized against
+            activeUses.computeIfAbsent(lang) { AtomicInteger(0) }.incrementAndGet()
             try {
-                pcm = VoskPcmConverter.PcmInputStream(file.absolutePath, true)
-                stream = SpeechStreamService(recognizer, pcm, SAMPLE_RATE)
-                return awaitResult(recognizer, stream, pcm)
+                val model = obtainModel(lang, File(VoskModels.modelsDir(), lang)) ?: return null
+                val recognizer = Recognizer(model, SAMPLE_RATE)
+                var stream: SpeechStreamService? = null
+                var pcm: VoskPcmConverter.PcmInputStream? = null
+                try {
+                    pcm = VoskPcmConverter.PcmInputStream(file.absolutePath, true)
+                    stream = SpeechStreamService(recognizer, pcm, SAMPLE_RATE)
+                    return awaitResult(recognizer, stream, pcm)
+                } finally {
+                    runCatching { stream?.stop() }
+                    runCatching { recognizer.close() }
+                    runCatching { pcm?.close() }
+                }
             } finally {
-                runCatching { stream?.stop() }
-                runCatching { recognizer.close() }
-                runCatching { pcm?.close() }
+                val holder = activeUses[lang]
+                val remaining = holder?.decrementAndGet() ?: 0
+                if (holder != null && remaining <= 0) activeUses.remove(lang, holder)
+                if (remaining <= 0) {
+                    // a model evicted by delete() is closed by its last user; a cached one stays
+                    evictedModels.remove(lang)?.let { runCatching { it.close() } }
+                }
             }
         } catch (e: Throwable) {
             FileLog.e("VoskTranscriber transcribe failed", e)
@@ -105,8 +128,13 @@ object VoskTranscriber {
     @JvmStatic
     fun delete(lang: String) {
         try {
+            // xgram: closing a model a recognizer is still using is a native use-after-free. If
+            // transcriptions of this language are in flight, the evicted model is parked for the
+            // last one to close; otherwise it is freed right away. Either way the files go now —
+            // unlink keeps open handles valid and no new recognizer can load the missing model.
             loadedModels.remove(lang)?.let { model ->
-                runCatching { model.close() }.onFailure { FileLog.e(it) }
+                val uses = activeUses[lang]?.get() ?: 0
+                if (uses > 0) evictedModels[lang] = model else runCatching { model.close() }
             }
             val dir = File(VoskModels.modelsDir(), lang)
             if (dir.exists()) {

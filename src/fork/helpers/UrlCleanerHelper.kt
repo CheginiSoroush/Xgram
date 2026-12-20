@@ -276,7 +276,9 @@ object UrlCleanerHelper {
             val raw = clip.getItemAt(0).coerceToText(ctx) ?: return false
             val text = editText.text ?: return false
             val start = maxOf(0, editText.selectionStart)
-            val end = minOf(text.length, editText.selectionEnd)
+            // xgram: selectionEnd can be -1 (no selection) — minOf(len, -1) left end < start and the
+            // direct replace() below threw IOOBE, silently disabling paste-cleanup for that paste
+            val end = editText.selectionEnd.coerceIn(start, text.length)
             if (insertResolvingRedirects(editText, raw, start, end)) return true
             val cleaned = cleanText(raw) ?: return false
             if (cleaned === raw) return false

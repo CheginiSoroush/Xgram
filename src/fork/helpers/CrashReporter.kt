@@ -251,6 +251,9 @@ object CrashReporter {
     fun deleteCrashLog() {
         getLogFile().delete()
         getHeapDumpFile().delete()
+        // xgram: the isCrashed() stat cache must not outlive the log it describes, or a "Discard"
+        // in the report sheet leaves a phantom crash cached until process death
+        crashState = 0
     }
 
     fun maybeShowReportSheet(activity: LaunchActivity) {
