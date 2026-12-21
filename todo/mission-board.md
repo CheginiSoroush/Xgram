@@ -618,3 +618,26 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] تست دستگاهی سمت کاربر پیشنهادی: ویرایش یک پیام بلند در گزارش مدیریت (مقایسهٔ درشت)، نصب افزونه از پست ریپو،
       حذف مدل ترنسکریپشن حین تبدیل پیام صوتی، خاموش‌کردن پروکسی حین VPN و بعد قطع VPN، همگام‌سازی دستی+خودکار ابری،
       نصب به‌روزرسانی درون‌برنامه‌ای و خروج از صفحه حین انتظار تأیید
+
+## راند ۵ — ممیزی اقلام deferred راند ۴ (۲۰۲۶-۱۲-۲۱، فرمان کاربر «هرکاری لازمه بکن. پردازش کن» + اختیار کامل)
+دامنه: هر ۱۱ آیتم deferred ثبت‌شده در انتهای راند ۴ با چهار عامل ممیزی موازی در کد واقعی راستی‌آزمایی شد — هر ۱۱ تأیید شدند (دو مورد با شرح دقیق‌تر از ادعای اولیه).
+- [x] فیکس‌های تأییدشده در کمیت 16f3408d (۳۰ فایل، +566/−86):
+  1) TimedProfileMedia.counts: کش ۳۰ثانیه‌ای + API invalidate (اسکن کامل messages_v2 روی storageQueue دیگر هر باز شدن تب رسانه‌ها تکرار نمی‌شود)
+  2) SecretHash: PBKDF2WithHmacSHA256 (۱۲۰k) + مقایسهٔ زمان-ثابت MessageDigest.isEqual + مهاجرت شفاف هش‌های legacy در اولین verify موفق (پارانویا/پس‌کد بدون هیچ اقدام کاربر آپگرید می‌شوند)
+  3) SearchTopAction: verify کد خروج پارانویا به globalQueue رفت — PBKDF2 دیگر روی main thread در تایپ اجرا نمی‌شود
+  4) PresenceHelper: گارد isClientActivated در poll/onStatusUpdate/record (حساب خروج‌کرده دیگر تایمر یتیم ۴۵ثانیه‌ای با auth مرده نمی‌فرستد) + load در onAuthSuccess برای re-login
+  5) GhostHelper: رجیستری mid→dialog با prune تایپ‌دار + رزولوشن per-chat در مسیر readMessageContents — overrideهای per-chat حالا روی رسیدهای خوانده‌شدن خصوصی هم اعمال می‌شوند (rule محافظه‌کار: ساپرس اگر هر dialog شناخته‌شده ساپرس کند)
+  6) پچ one-time-peek: noteReadContentsDialog در markMessageContentAsRead (اعمال پچ روی کل سری ۷۷۸ پچ با git apply --check روی کلون آپ‌استریم پین‌شدهٔ 4a0740d سبز — 778/778)
+  7) PluginSentFiles: observer روی messagesDeleted هم — فایل پیام ناموفقی که کاربر حذف می‌کند دیگر تا پایان نشست می‌ماند (messageSendError عمداً دست‌نخورده: نگه‌داشتن برای retry سمنتیک stock است — ادعای اولیهٔ ممیزی «cleanup روی مسیر خطا» دقیق نبود و رد شد)
+  8) PluginManager/PluginStore: preload بوت به globalQueue رفت + sweepOrphans به cacheClearQueue + dir.list دوم روی main حذف + ensureLoaded با lazy-await (قرارداد mutate-on-main و بودجهٔ ۵۰۰ms حفظ شد؛ یک deadlock بالقوه در handoff حین پیاده‌سازی کشف و رفع شد)
+  9) EgressPolicy+grants.rs: پیام صادقانه برای IP literal (fail-closed همان، فقط پیام گمراه‌کنندهٔ «fetch(2001:db8::1)» اصلاح شد؛ سیاست grantable کردن IPv6 به راند بعد — نیازمند regen کاتالوگ)
+  10) allowInsecure V2Ray: تصمیم UX = پرامپت تأیید در مسیر دستی (addFromLink/saveEdit) + بج «بدون تأیید TLS» مرکزی در describe؛ refresh خودکار بدون دیالوگ ماند (اتصال تپ-محور است)؛ حذف بی‌سروصدا رد شد (کاربر مشروع self-signed می‌شکند)؛ parseUri مرده حذف شد
+  11) UpdateHelper: شمارندهٔ نسل inflight — چک کهنه دیگر inflight-flag/صف/callbackهای نسل جدید را نمی‌شکند و بک‌آف ۳۰دقیقه‌ای را قفل نمی‌کند؛ clearPending هم گارد نسل گرفت (باگ ثانویه که در ریویو کشف شد)
+  12) LogRedactor: ۵ rule anchored جدید (vless/trojan/ss userinfo + ۱۶-hex کنار کلیدواژه + positional MTProto) — bare-hex موجود عمداً گشاد نشده؛ CrashReporter بدنهٔ گزارش کرش را هم از رداکتور عبور می‌دهد
+  13) openTlViewer: رضایت سه‌حالتی (pref tl_viewer_consent، exportable=false؛ پیش‌فرض ASK → دیالوگ همیشه/یک‌بار/هرگز) — نکتهٔ ممیزی: داده در fragment منتقل می‌شود نه HTTP body؛ نگرانی واقعی = اتکای صامت به دامنهٔ شخص ثالث + دسترسی JS آن origin به دامپ کامل TL
+- [x] اعتبارسنجی: xgramchecker --res-only پاس؛ check-translations صفر مشکل (۹ لوکال، ۲۶۹۲ کلید، ۸ کلید جدید × ۱۰ فایل)؛ check-plugin-syntax پاس؛ پارس چنج‌لاگ متقارن (fa/en هرکدام ۴۰ fixed + ۵ new)
+- [x] ران ۵۰۷۴۶۵۶۱۴۵۷: سبز کامل از اولین تلاش (~۲۰ دقیقه) — Release on push + Build APK هر دو success
+- [x] **ریلیز live: v13.4.6-release.28** (versionCode 2026122100 > 2026122040 — روز UTC عوض شد و slot ریست؛ ترتیب آپدیتر درست):
+      xgram-arm64-13.4.6-2026122100.apk (63.6MB) + xgram-plugins-arm64-13.4.6-2026122100.apk (67.1MB)؛ متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261221:1، XG_TRACK_STATE=release:28، LAST_RELEASE_SHA=16f3408d
+- [x] تست دستگاهی سمت کاربر پیشنهادی: ورود پس‌کد (اولین ورود بعد از آپدیت = مهاجرت خودکار؛ کمی طول‌تر از قبل طبیعی است)، تایپ در جست‌وجوی سراسری با کد خروج پارانویا فعال، بازکردن تب رسانه‌های یک چت شلوغ، حالت شبح per-chat روی پیام صوتی خصوصی، افزودن سرور v2ray با لینک allowInsecure=1 (پرامپت)، اولین استفاده از Details/Show JSON (دیالوگ رضایت نمایشگر TL)، نصب افزونه و رفرش صفحهٔ افزونه‌ها در استارتاپ سرد
+- deferred برای راندهای بعد: سیاست grantable کردن IPv6 literal (grants.json regen + تست native)، فراخواننده‌های TimedProfileMedia.invalidate از مسیرهای delete/send، یکدست‌سازی addCounts در سه نقطهٔ post پچ timed-profile-media (نوسان badge بین cache/server)، re-check در sweepOrphans (پنجرهٔ میلی‌ثانیه‌ای بین apply و sweep)، نکتهٔ UpdateHelper.CHANGELOG_SECTION که فقط uk|en را می‌شناسد (uk احتمالاً تایپوی fa)، یکبارگذاری results از چک کهنه در فاز performSearch (destructiveترین حالت بسته شد)
