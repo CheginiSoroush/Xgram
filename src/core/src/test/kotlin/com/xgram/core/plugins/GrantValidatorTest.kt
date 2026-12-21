@@ -102,8 +102,22 @@ class GrantValidatorTest {
     }
 
     @Test
+    fun fetch_accepts_canonical_address_literals_but_rejects_spelling_that_could_never_match() {
+        assertEquals(emptyList<String>(), GrantValidator.validateGrants(listOf("fetch(2001:db8::1,::1,::ffff:1.2.3.4)")))
+        assertEquals(emptyList<String>(), GrantValidator.validateGrants(listOf("fetch(2001:0db8:0:0:0:0:0:1)")))
+        // the catalog pattern admits loose hex/colon/dot shapes, so a canonicality check names them here
+        for (scope in listOf("babe.cafe:8080", "1:2:3:4:5:6:7:8:9", ":::", "::ffff:01.2.3.4")) {
+            assertEquals(
+                listOf("'$scope' is not a valid address literal in @grant fetch"),
+                GrantValidator.validateGrants(listOf("fetch($scope)")),
+                scope,
+            )
+        }
+    }
+
+    @Test
     fun fetch_refuses_a_scope_that_is_not_a_host_name() {
-        for (scope in listOf("https://example.com", "example.com/path", "example.com:443", "*.example.com", "-a.com")) {
+        for (scope in listOf("https://example.com", "example.com/path", "example.com:443", "*.example.com", "-a.com", "fe80::1%25eth0")) {
             assertEquals(
                 scope,
                 listOf("'" + scope + "' is not a domain in @grant fetch"),

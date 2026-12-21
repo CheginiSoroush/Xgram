@@ -1,12 +1,23 @@
 package com.xgram.helpers.plugins.io
 
 import com.xgram.core.plugins.PluginInstalls
+import android.os.SystemClock
 import java.io.File
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.Utilities
 
 internal object PluginPaths {
     private const val TRASH = "xg_plugins_trash"
+
+    // wall clock anchored to elapsedRealtime at first use, so NTP jumps cannot make fresh dirs look old;
+    // every root below is created through mkdirs/extract, so a dir modified after process start was made
+    // by this process and must not be swept even if its id missed the caller's set (dev push racing the
+    // sweep between its registry read and its listing). Orphans from a previous run predate the anchor
+    private val BOOT_WALL_MILLIS = System.currentTimeMillis()
+    private val BOOT_ELAPSED_MILLIS = SystemClock.elapsedRealtime()
+
+    private fun processStartWallMillis(): Long =
+        BOOT_WALL_MILLIS + (SystemClock.elapsedRealtime() - BOOT_ELAPSED_MILLIS)
 
     fun scopedDir(installId: String, resolveDir: (String) -> File?): String {
         require(PluginInstalls.isValidId(installId)) { "malformed install id" }
@@ -36,6 +47,7 @@ internal object PluginPaths {
         for (entry in entries) {
             val id = parseDeclaredId(entry.name)?.takeIf(PluginInstalls::isValidId) ?: continue
             if (id in live) continue
+            if (entry.lastModified() >= processStartWallMillis()) continue
             if (!trash.isDirectory && !trash.mkdirs()) return
             entry.renameTo(File(trash, PluginInstalls.mintId()))
         }

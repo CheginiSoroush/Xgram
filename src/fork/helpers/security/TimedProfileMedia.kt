@@ -74,10 +74,25 @@ object TimedProfileMedia {
         return result
     }
 
-    // xgram: call when the underlying messages change (e.g. after delete/send) to drop the 30s cache early
+    // xgram: call when the underlying messages change (e.g. after delete) to drop the 30s cache early
     @JvmStatic
     fun invalidate(account: Int, dialogId: Long) {
         countCache.remove("$account:$dialogId")
+    }
+
+    // xgram: receive hook — an incoming timed media row changes the preserved set once it lands, so the
+    // 30s cache must not outlive it. Cheap scan over the batch; only incoming timed media shift the count
+    @JvmStatic
+    fun maybeInvalidate(account: Int, messages: List<TLRPC.Message>?) {
+        if (messages.isNullOrEmpty()) return
+        for (message in messages) {
+            if (message.out || (MessageObject.getMedia(message)?.ttl_seconds ?: 0) == 0) continue
+            val dialogId = MessageObject.getDialogId(message)
+            if (dialogId != 0L && enabled(dialogId, 0L)) {
+                invalidate(account, dialogId)
+                break
+            }
+        }
     }
 
     @JvmStatic

@@ -332,7 +332,7 @@ object GrantCatalog {
     )
 
     private val BY_NAME: Map<String, Entry> = ENTRIES.associateBy { it.name }
-    private val DOMAIN = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*")
+    private val DOMAIN = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*|(?=[0-9A-Fa-f:.]{2,45}\$)(?=[0-9A-Fa-f.]*:)[0-9A-Fa-f:.]{1,45}")
     private val FS_SIZE = Regex("(\\d+)(kb|mb|gb)", RegexOption.IGNORE_CASE)
     private val TAKEOVER_METHODS: Set<String> = setOf(
         "account.getPasskeys",

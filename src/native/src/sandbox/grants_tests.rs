@@ -37,6 +37,13 @@ fn scope_matching_is_exact_suffix_or_prefix_by_mode() {
     ("Example.com", "api.EXAMPLE.com", MATCH_DOMAIN, true),
     ("example.com", "badexample.com", MATCH_DOMAIN, false),
     ("example.com", "example.com.evil.org", MATCH_DOMAIN, false),
+    // an address literal target is exact-only: the suffix rule would let a domain-shaped scope like
+    // `2.3.4` cover `::ffff:1.2.3.4`, whose tail is literally `.2.3.4`. A scope whose spelling differs
+    // from the canonical target never matches here - host-side canonicalization equalizes them first
+    ("2001:db8::1", "2001:db8::1", MATCH_DOMAIN, true),
+    ("2001:DB8::1", "2001:db8::1", MATCH_DOMAIN, true),
+    ("::1", "::2", MATCH_DOMAIN, false),
+    ("2.3.4", "::ffff:1.2.3.4", MATCH_DOMAIN, false),
     ("*", "java.io.File", MATCH_NAMESPACE, true),
     ("java.lang.*", "java.lang.String", MATCH_NAMESPACE, true),
     ("java.lang.*", "java.lang.reflect.Method", MATCH_NAMESPACE, true),

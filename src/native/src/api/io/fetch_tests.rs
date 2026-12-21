@@ -283,6 +283,14 @@ fn an_ipv6_literal_keeps_its_brackets_out_of_the_name() {
 }
 
 #[test]
+fn a_canonical_scope_targets_an_ipv6_literal_however_it_is_spelled() {
+  let f = setup(Some("fetch(2001:db8::1)"));
+  start(&f, "fetch('http://[2001:DB8:0:0:0:0:0:1]/x')");
+  assert_eq!(out(&f), "null", "'[2001:DB8:0:0:0:0:0:1]' was refused");
+  assert!(!f.host.sent.borrow().is_empty(), "the granted fetch never reached the host");
+}
+
+#[test]
 fn an_unscoped_grant_reaches_any_host() {
   let f = setup(Some("fetch"));
   start(&f, "fetch('https://anything.example/x')");

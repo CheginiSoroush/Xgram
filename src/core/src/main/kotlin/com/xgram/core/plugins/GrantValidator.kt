@@ -29,7 +29,10 @@ object GrantValidator {
         ScopeKind.LIST ->
             if (scope in entry.values) null else "unknown ${entry.name} scope '$scope'"
         ScopeKind.DOMAIN ->
-            if (GrantCatalog.isDomain(scope)) null else "'$scope' is not a domain in @grant ${entry.name}"
+            if (!GrantCatalog.isDomain(scope)) "'$scope' is not a domain in @grant ${entry.name}"
+            else if (scope.contains(':') && EgressPolicy.canonicalIpv6(scope) == null)
+                "'$scope' is not a valid address literal in @grant ${entry.name}"
+            else null
         ScopeKind.FS_SIZE ->
             if (GrantCatalog.fsSizeMatch(scope) != null) null else "invalid ${entry.name} scope '$scope' (expected e.g. '200mb')"
         ScopeKind.RPC_METHOD -> when {

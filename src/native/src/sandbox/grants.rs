@@ -17,14 +17,7 @@ pub trait GrantHost {
       return Ok(());
     }
     let token = grant_token(name, target);
-    // a domain scope compares host names, so it can never match an ip literal: "missing grant" would
-    // send the author hunting for a scope the catalog does not have
-    let message = match target {
-      Some(target) if mode == MATCH_DOMAIN && target.contains(':') => format!(
-        "{token} cannot target the ip literal '{target}'; it needs an unscoped grant or a named host"
-      ),
-      _ => format!("missing grant: {token}"),
-    };
+    let message = format!("missing grant: {token}");
     let grant: &str = &token;
     PluginErrorCode::NotGranted(grant).throw(ctx, &message)
   }
@@ -99,7 +92,16 @@ fn scope_matches(scope: &str, target: &str, mode: i32) -> bool {
   let scope_lower = scope.to_ascii_lowercase();
   let target_lower = target.to_ascii_lowercase();
   match mode {
-    MATCH_DOMAIN => target_lower == scope_lower || target_lower.ends_with(&format!(".{scope_lower}")),
+    MATCH_DOMAIN => {
+      if target_lower.contains(':') {
+        // an ipv6 literal target compares exactly: the suffix rule would let a domain-shaped scope
+        // like `2.3.4` cover `::ffff:1.2.3.4`, whose tail is literally `.2.3.4`. Scopes arrive
+        // canonicalized host-side, so canonical spellings of the same address compare equal
+        target_lower == scope_lower
+      } else {
+        target_lower == scope_lower || target_lower.ends_with(&format!(".{scope_lower}"))
+      }
+    }
     MATCH_NAMESPACE if scope == "*" => true,
     MATCH_NAMESPACE => match scope.strip_suffix(".*") {
       Some(prefix) => target.starts_with(&format!("{prefix}.")),

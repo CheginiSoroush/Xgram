@@ -45,6 +45,10 @@ class PluginPermissions private constructor(private val grants: List<Grant>) {
                 .split(',')
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
+                // an address literal scope is stored canonical: native targets arrive as std's
+                // `Ipv6Addr` form, and a padded spelling would be a grantable-but-never-matching token.
+                // Garbage that fails to canonicalize is kept raw so the install-time validator names it
+                .map { scope -> if (scope.contains(':')) EgressPolicy.canonicalIpv6(scope) ?: scope else scope }
             return Grant(name, scopes)
         }
 
@@ -61,8 +65,14 @@ class PluginPermissions private constructor(private val grants: List<Grant>) {
 
         private fun scopeMatches(scope: String, target: String, match: ScopeMatch): Boolean = when (match) {
             ScopeMatch.EXACT -> scope == target
-            ScopeMatch.DOMAIN -> target.equals(scope, ignoreCase = true) ||
-                target.endsWith(".$scope", ignoreCase = true)
+            ScopeMatch.DOMAIN -> if (target.contains(':')) {
+                // an address literal target matches exactly: the suffix rule would let a domain-shaped
+                // scope like `2.3.4` cover `::ffff:1.2.3.4`, whose last characters are literally `.2.3.4`
+                target.equals(scope, ignoreCase = true)
+            } else {
+                target.equals(scope, ignoreCase = true) ||
+                    target.endsWith(".$scope", ignoreCase = true)
+            }
             ScopeMatch.NAMESPACE -> when {
                 scope == "*" -> true
                 scope.endsWith(".*") -> target.startsWith(scope.dropLast(1))

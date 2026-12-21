@@ -463,6 +463,13 @@ object UpdateHelper {
             return
         }
         val (msg, info) = match
+        // xgram: mirror of the guard above for the positive branch — a superseded check must not
+        // apply its snapshot once into the current generation (downgrading a newer pending update,
+        // resurrecting a cleared one, or clobbering pendingBetaUpdate); only answer its own caller
+        if (generation != inflightGeneration) {
+            finish(generation, callback, CheckResult.Error("check superseded"))
+            return
+        }
         val isBeta = isBetaPost(msg)
         val updateObj = applyUpdate(msg, info, currentVerCode, isBeta)
         if (!isBeta && !hasOwnChangelog(msg, updateObj)) {
@@ -638,13 +645,16 @@ object UpdateHelper {
     }
 
     private val CHANGELOG_COMMENT = Regex("""<!--[\s\S]*?-->""")
-    private val CHANGELOG_SECTION = Regex("""^##\s+(uk|en)\s*$""", RegexOption.IGNORE_CASE)
+    // the release CI emits exactly two sections per file (assets/release/lib.ts renderChangelog): ## fa then ## en
+    private val CHANGELOG_SECTION = Regex("""^##\s+(fa|en)\s*$""", RegexOption.IGNORE_CASE)
     private val CHANGELOG_BULLET = Regex("""^\s*[-*•–]\s+(.*\S)\s*$""")
     private val CHANGELOG_LINK = Regex("""\[([^\]]+)]\([^)]*\)""")
 
-    // `## uk` and `## en` bullet lists; a [label](url) link keeps only its label
+    // `## fa` and `## en` bullet lists; a [label](url) link keeps only its label.
+    // locale-select instead of concatenating: today's effective behavior is a single section, and a
+    // naive both-sections output would surface Persian bullets to every non-Persian user as a regression
     private fun parseChangelog(raw: String): String? {
-        val sections = mapOf("uk" to mutableListOf<String>(), "en" to mutableListOf<String>())
+        val sections = mapOf("fa" to mutableListOf<String>(), "en" to mutableListOf<String>())
         var current: MutableList<String>? = null
         for (line in raw.replace(CHANGELOG_COMMENT, "").lines()) {
             val section = CHANGELOG_SECTION.find(line)
@@ -655,15 +665,13 @@ object UpdateHelper {
             val bullet = CHANGELOG_BULLET.find(line)?.groupValues?.get(1) ?: continue
             current?.add("• " + bullet.replace(CHANGELOG_LINK, "\$1"))
         }
-        val uk = sections.getValue("uk")
+        val fa = sections.getValue("fa")
         val en = sections.getValue("en")
-        if (uk.isEmpty() && en.isEmpty()) return null
+        if (fa.isEmpty() && en.isEmpty()) return null
+        val picked = if (LocaleController.getInstance().currentLocale?.language == "fa" && fa.isNotEmpty()) fa else en
         return buildString {
-            if (uk.isNotEmpty()) append("🇺🇦 UK:\n").append(uk.joinToString("\n"))
-            if (en.isNotEmpty()) {
-                if (isNotEmpty()) append("\n\n")
-                append("🇺🇸 EN:\n").append(en.joinToString("\n"))
-            }
+            if (picked === fa) append("🇮🇷 FA:\n") else append("🇺🇸 EN:\n")
+            append(picked.joinToString("\n"))
         }
     }
 

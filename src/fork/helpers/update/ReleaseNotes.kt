@@ -17,7 +17,8 @@ object ReleaseNotes {
 
     private val FILE_RE = Regex("""^(\d{4})(\d{2})(\d{2})\.md$""")
     private val COMMENT_RE = Regex("""<!--[\s\S]*?-->""")
-    private val SECTION_RE = Regex("""^##\s+(uk|en)\s*$""", RegexOption.IGNORE_CASE)
+    // the changelog corpus (and the release CI) emit only `## fa` / `## en` sections
+    private val SECTION_RE = Regex("""^##\s+(fa|en)\s*$""", RegexOption.IGNORE_CASE)
     private val GROUP_RE = Regex("""^###\s+.+$""")
     private val BULLET_RE = Regex("""^\s*-\s+(.*\S)\s*$""")
     private val LINK_RE = Regex("""\[([^\]]+)]\([^)]*\)""")
@@ -53,7 +54,7 @@ object ReleaseNotes {
     }
 
     private fun currentLang(): String =
-        if (LocaleController.getInstance().currentLocale?.language == "uk") "uk" else "en"
+        if (LocaleController.getInstance().currentLocale?.language == "fa") "fa" else "en"
 
     private fun fetch(lang: String): List<Release>? {
         val list = Http.request(

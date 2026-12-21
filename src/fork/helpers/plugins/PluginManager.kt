@@ -99,6 +99,11 @@ object PluginManager {
     @Volatile
     private var snapshot: List<Plugin> = emptyList()
 
+    /** cache-clear queue readers (boot orphan sweep) cannot touch the ui-thread registry; same projection
+     *  pattern as [snapshot], extended to install ids — republished on every id-changing mutation */
+    @Volatile
+    private var installIds: Set<String> = emptySet()
+
     private val guard = BootGuard()
 
     val safeMode: Boolean get() = guard.safeMode
@@ -217,8 +222,8 @@ object PluginManager {
         republishOrder()
         preloaded = true
         notifyChanged()
-        // the sweep only trashes ids outside `live`, and everything that can start during boot comes from
-        // the store, so posting it keeps the old before-any-plugin-starts guarantee for boot plugins
+        // the sweep re-reads the published install ids at sweep time (see sweepOrphans), so installs that
+        // land after this snapshot are protected too; posting it keeps the before-any-plugin-starts guarantee
         if (stored.plugins != null) {
             val live = PluginStore.installIds(plugins)
             Utilities.cacheClearQueue.postRunnable { sweepOrphans(live) }
@@ -234,17 +239,22 @@ object PluginManager {
         }
     }
 
-    /** boot schedules this on the cache-clear queue with a `live` snapshot; it only trashes ids outside it */
+    /** boot schedules this on the cache-clear queue with the apply-time `live` snapshot; it only trashes ids outside it */
     private fun sweepOrphans(live: Set<String>) {
-        PluginFs.sweepOrphans(live)
-        PluginAssetFiles.sweepOrphans(live)
-        PluginLocalStorage.sweepOrphans(live)
-        PluginSqlite.sweepOrphans(live)
-        PluginJvm.sweepOrphans(live)
+        // re-read at sweep time: cache-clear work can queue-jump the sweep by minutes, and an install that
+        // landed in between (dev push, user import) publishes its id here before any start can create its
+        // dirs — so a fresh id must never be swept by the stale snapshot. A live scratch session keeps its
+        // fixed all-zero id, which a minted id can never collide with; without a session it stays sweepable
+        val current = live + installIds + (if (scratch != null) setOf(SCRATCH_ID) else emptySet())
+        PluginFs.sweepOrphans(current)
+        PluginAssetFiles.sweepOrphans(current)
+        PluginLocalStorage.sweepOrphans(current)
+        PluginSqlite.sweepOrphans(current)
+        PluginJvm.sweepOrphans(current)
         PluginPaths.emptyTrash()
-        PluginActions.retainInstalls(live)
-        PluginTranslation.retainInstalls(live)
-        PluginNotifications.sweepOrphans(live)
+        PluginActions.retainInstalls(current)
+        PluginTranslation.retainInstalls(current)
+        PluginNotifications.sweepOrphans(current)
     }
 
     fun isEngineEnabled(): Boolean = XgConfig.PLUGINS_ENABLED.value
@@ -540,6 +550,7 @@ object PluginManager {
 
     /** chain order is plugin-list order per `common.d.ts` */
     private fun republishOrder() {
+        installIds = PluginStore.installIds(plugins)
         snapshot = plugins.toList()
         PluginRpc.refreshChainOrder()
         PluginSends.refreshOrder()
