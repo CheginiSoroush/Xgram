@@ -54,7 +54,9 @@ export const initCmd = defineCommand({
       // crutch for npm that strips .gitignore
       rename: name => name === 'gitignore' ? '.gitignore' : name,
       substitute: body => body
-        .replace(/__AUTHOR__/g, args.author)
+        // the template interpolates into a single-quoted string — escape for that context, or
+        // an author like `O'Brien` terminates the string and breaks the generated config
+        .replace(/__AUTHOR__/g, args.author.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))
         .replace(/__ID__/g, `${slugify(args.author) || 'plugin'}.hello`),
     })
 

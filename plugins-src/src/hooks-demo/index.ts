@@ -109,15 +109,26 @@ function specFor(hook: HookName): Record<string, unknown> | undefined {
   return undefined
 }
 
-function registrationName(hook: HookName): string {
-  return hook === 'share' ? 'registerShareHandler' : `on${hook[0].toUpperCase()}${hook.slice(1)}`
+// explicit engine names — the naive `on${Capitalize}` mapping produced `onSearch`/`onLoader`,
+// which do not exist (engine: onSearchResults, onMediaLoader), so toggling either threw TypeError
+const REGISTRATION_NAME: Record<HookName, string> = {
+  selection: 'onSelection',
+  search: 'onSearchResults',
+  share: 'registerShareHandler',
+  loader: 'onMediaLoader',
+  cursor: 'onCursor',
 }
 
 function registerHook(hook: HookName): void {
   if (!HOOKS) return
-  const handler = (event: unknown) => onEvent(hook, event)
+  const register = HOOKS[REGISTRATION_NAME[hook]]
+  if (typeof register !== 'function') return
   const spec = specFor(hook)
-  const registration = spec === undefined ? HOOKS[registrationName(hook)]!(handler) : HOOKS[registrationName(hook)]!(handler, spec)
+  // onMediaLoader is spec-only (the host draws the neon loader from the spec); every other
+  // hook takes the event handler first
+  const registration = hook === 'loader'
+    ? register(spec)
+    : register((event: unknown) => onEvent(hook, event), spec)
   live[hook] = registration
 }
 

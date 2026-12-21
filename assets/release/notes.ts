@@ -40,7 +40,9 @@ function markdown(s: Sections[Lang], lang: Lang, links: boolean): string {
   return used.map(g => `**${GROUP_TITLE[lang][g]}**\n${s[g].map(b => `- ${text(b)}`).join('\n')}`).join('\n\n')
 }
 
-const card = (bullets: string[]) => ({ headline: '', highlights: [], fixes: bullets.slice(0, 8).map(b => stripLinks(b).replace(/[*_`]/g, '').slice(0, 80)) })
+// codepoint-aware cut (Array.from splits astral pairs): a UTF-16 slice mid-surrogate would ship a
+// replacement character to the site card
+const card = (bullets: string[]) => ({ headline: '', highlights: [], fixes: bullets.slice(0, 8).map(b => Array.from(stripLinks(b).replace(/[*_`]/g, '')).slice(0, 80).join('')) })
 
 let sections = track === 'release' ? await readChangelog() : null
 if (track === 'release' && !sections) {

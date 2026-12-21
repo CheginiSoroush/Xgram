@@ -297,7 +297,7 @@ function buildCtorIdTable(raw: JavaClass[], serializable: TlClass[]): CtorIdRow[
       const parent = resolve(cur.container, cur.superName)
       if (!parent || seen.has(parent)) break
       seen.add(parent)
-      const target = byContainerName.get(`${parent.container} ${parent.name}`)
+      const target = byContainerName.get(`${parent.container}\x00${parent.name}`)
       if (target) ids.get(target.tlName!)!.add(id)
       cur = parent
     }
@@ -911,8 +911,9 @@ export async function generateTl(int53CandidatesFile?: string): Promise<boolean>
     '',
   )
 
+  const stamp = await readStamp()
   const out = [
-    makeHeader(await readStamp()),
+    makeHeader(stamp),
     '',
     'declare namespace tl {',
     ...renderTree(main, '  '),
@@ -1001,6 +1002,26 @@ export async function generateTl(int53CandidatesFile?: string): Promise<boolean>
   const unmatched = serializable.filter(c => !c.schema)
   step(`${serializable.length - unmatched.length}/${serializable.length} constructors matched a layer dump; ${overrides.size} need a name override, ${unmatched.length} fall back to the prefix rule`)
   step(`${serializable.length} constructors, ${kept.length - serializable.length} unions, ${rpcReturns.length} methods`)
+
+  // xgram: stale or partial schema dumps regenerate a silently shrunken vocabulary — plugins
+  // would then validate grants against names that no longer exist. Fail loudly instead.
+  const layerNumber = Number(stamp.layer)
+  if (!Number.isInteger(layerNumber)) {
+    throw new Error(`generate-tl: TLRPC LAYER is not a number (${stamp.layer}) — worktree sources are missing or stale`)
+  }
+  // no layer pin: the vocabulary legitimately moves with the worktree (TLRPC.LAYER is 237 now,
+  // it was 207 before). what keeps the dumps from silently shrinking is the floors below, which
+  // both generations clear (207: 706 methods/160 updates, 237: 912/182).
+  if (rpcReturns.length < 700) {
+    throw new Error(`generate-tl: only ${rpcReturns.length} rpc methods parsed (expected ≥700, layer 207 has 706) — the dumps are stale or partial`)
+  }
+  const updateCount = [...new Set(ctorIdRows.filter(row => row.kind === 'u').map(row => row.name))].length
+  if (updateCount < 150) {
+    throw new Error(`generate-tl: only ${updateCount} update types parsed (expected ≥150, layer 207 has 160) — the dumps are stale or partial`)
+  }
+  if (serializable.length < 2000) {
+    throw new Error(`generate-tl: only ${serializable.length} wire-serializable constructors parsed (expected ≥2000) — the dumps are stale or partial`)
+  }
   return typingsChanged || tablesChanged || namesChanged
 }
 

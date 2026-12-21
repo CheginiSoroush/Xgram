@@ -6,8 +6,8 @@
 // @description  Bulk delete your own messages in any chat by amount or age, from the chat menu
 // @description:fa حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت
 // @icon         xg://delete
-// @grant        account.read(history, dialogs, peers)
-// @grant        account.write(delete, read)
+// @grant        account.read(history)
+// @grant        account.write(delete)
 // @plugin-api   1
 // @platform     android
 // @xg-tags      tools

@@ -20,7 +20,7 @@ export default defineConfig({
         },
         grants: [
           'onUpdate(new_message, delete_message)',
-          'account.read(peers, dialogs, messages)',
+          'account.read(peers, messages)',
           'account.write(send)',
           'sqlite',
           'clipboard.write',
@@ -54,7 +54,7 @@ export default defineConfig({
           en: 'Bulk delete your own messages in any chat by amount or age, from the chat menu',
           fa: 'حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت',
         },
-        grants: ['account.read(history, dialogs, peers)', 'account.write(delete, read)'],
+        grants: ['account.read(history)', 'account.write(delete)'],
       },
     },
     'media-saver': {
@@ -69,7 +69,7 @@ export default defineConfig({
           en: 'Collects photos, videos, voice notes and documents from a chat to your Saved Messages in batches',
           fa: 'عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد',
         },
-        grants: ['account.read(history, dialogs, peers, messages)', 'account.write(forward)'],
+        grants: ['account.read(history)', 'account.write(forward)'],
       },
     },
     'auto-responder': {
@@ -84,7 +84,7 @@ export default defineConfig({
           en: 'Replies to incoming messages automatically, with keywords, per-chat cooldown and custom rules',
           fa: 'به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی',
         },
-        grants: ['onUpdate(new_message)', 'account.read(peers, dialogs)', 'account.write(send)'],
+        grants: ['onUpdate(new_message)', 'account.read(peers)', 'account.write(send)'],
       },
     },
     'chat-analytics': {
@@ -101,7 +101,7 @@ export default defineConfig({
         },
         grants: [
           'onUpdate(new_message)',
-          'account.read(history, dialogs, peers, messages)',
+          'account.read(history, peers)',
           'sqlite',
         ],
       },
@@ -118,7 +118,7 @@ export default defineConfig({
           en: 'Turns any photo into a ready-to-send 512px sticker file from the message menu',
           fa: 'هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند',
         },
-        grants: ['account.read(messages, peers)', 'account.write(send)'],
+        grants: ['account.read(messages)', 'account.write(send)'],
       },
     },
     'randomizer': {

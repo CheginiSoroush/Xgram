@@ -22,8 +22,13 @@ function resolveFromProject(root: string, specifier: string): string {
   const require = createRequire(pathToFileURL(join(root, 'package.json')))
   try {
     return require.resolve(specifier)
-  } catch {
-    throw new CliError(`cannot find ${PACKAGE} in ${root} - install it with \`pnpm add -D ${PACKAGE}\``)
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code ?? 'error'
+    if (specifier !== PACKAGE) {
+      // a subpath like '@xgram/plugin-types/tl-names.txt' is generated, not shipped
+      throw new CliError(`cannot resolve '${specifier}' from ${PACKAGE} (code ${code}) — if this is tl-names.txt, regenerate it from the Telegram schema (assets/scripts/generate-tl.ts)`)
+    }
+    throw new CliError(`cannot find ${PACKAGE} in ${root} (code ${code}) - install it with \`bun add -D ${PACKAGE}\``)
   }
 }
 

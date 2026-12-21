@@ -122,14 +122,19 @@ function specFor(hook) {
   if (hook === "cursor") return { glow: true, color: "#9e7bff" };
   return void 0;
 }
-function registrationName(hook) {
-  return hook === "share" ? "registerShareHandler" : `on${hook[0].toUpperCase()}${hook.slice(1)}`;
-}
+var REGISTRATION_NAME = {
+  selection: "onSelection",
+  search: "onSearchResults",
+  share: "registerShareHandler",
+  loader: "onMediaLoader",
+  cursor: "onCursor"
+};
 function registerHook(hook) {
   if (!HOOKS) return;
-  const handler = (event) => onEvent(hook, event);
+  const register = HOOKS[REGISTRATION_NAME[hook]];
+  if (typeof register !== "function") return;
   const spec = specFor(hook);
-  const registration = spec === void 0 ? HOOKS[registrationName(hook)](handler) : HOOKS[registrationName(hook)](handler, spec);
+  const registration = hook === "loader" ? register(spec) : register((event) => onEvent(hook, event), spec);
   live[hook] = registration;
 }
 function setHook(hook, on) {

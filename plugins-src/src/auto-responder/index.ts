@@ -29,6 +29,7 @@ const STRINGS: Strings = {
   ruleMenuDelete: { en: 'Delete rule', fa: 'حذف قانون' },
   deleteConfirm: { en: 'Delete this rule?', fa: 'این قانون حذف شود؟' },
   deleted: { en: 'Rule deleted', fa: 'قانون حذف شد' },
+  cancel: { en: 'Cancel', fa: 'لغو' },
   offTag: { en: 'off', fa: 'خاموش' },
   onTag: { en: 'on', fa: 'روشن' },
   anyKeyword: { en: 'any message', fa: 'هر پیامی' },

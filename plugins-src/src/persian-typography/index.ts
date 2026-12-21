@@ -215,21 +215,31 @@ function punctuationEdits(text: string): Edit[] {
   return edits
 }
 
-/** Latin digits to Persian digits, skipping anything that looks like a link, handle, id or time. */
+/** Latin digits to Persian digits, skipping anything that looks like a link, handle, id, time or phone-like group. */
 function digitEdits(text: string): Edit[] {
   const edits: Edit[] = []
-  let i = 0
-  while (i < text.length) {
-    if (/[0-9]/.test(text[i]!)) {
-      const prev = text[i - 1] ?? ' '
-      const next = text[i + 1] ?? ' '
-      if (!/[A-Za-z@._\-/:+]/.test(`${prev}${next}`)) {
-        edits.push({ start: i, end: i + 1, replacement: DIGIT_MAP[Number(text[i])]! })
-      }
-      while (i < text.length && /[0-9]/.test(text[i]!)) i++
-    }
-    else {
-      i++
+  const run = /[0-9]+/g
+  let m: RegExpExecArray | null
+  while ((m = run.exec(text)) !== null) {
+    const start = m.index
+    const end = start + m[0].length
+    const before = start > 0 ? text[start - 1]! : ' '
+    const after = end < text.length ? text[end]! : ' '
+    if (/[A-Za-z@._\-/:+]/.test(`${before}${after}`)) continue
+    // phone-like groups ("0912 345 6789"): a space gap into another digit run means the run is
+    // part of a spaced number, not prose — converting only the neighbour-checked digits split
+    // such groups into half-converted numbers
+    let back = start - 1
+    while (back >= 0 && text[back] === ' ') back--
+    let fwd = end
+    while (fwd < text.length && text[fwd] === ' ') fwd++
+    const gapBefore = back >= 0 && back !== start - 1
+    const gapAfter = fwd < text.length && fwd !== end
+    const acrossBack = back >= 0 ? text[back]! : ' '
+    const acrossFwd = fwd < text.length ? text[fwd]! : ' '
+    if ((gapBefore && /[0-9]/.test(acrossBack)) || (gapAfter && /[0-9]/.test(acrossFwd))) continue
+    for (let j = start; j < end; j++) {
+      edits.push({ start: j, end: j + 1, replacement: DIGIT_MAP[Number(text[j])]! })
     }
   }
   return edits
@@ -289,8 +299,10 @@ export function transform<E extends { offset?: unknown, length?: unknown }>(
     let mapped = index
     for (const edit of edits) {
       if (index > edit.start && index < edit.end) {
-        // inside a replaced range: land on the end of the replacement
-        return edit.start + edit.replacement.length
+        // inside a replaced range: land on the end of the replacement, keeping the deltas
+        // of the earlier edits already accumulated into `mapped` (dropping them mis-offsets
+        // an entity boundary that sits inside a later edit after an earlier length change)
+        return mapped + (edit.start + edit.replacement.length - index)
       }
       if (index >= edit.end) {
         mapped += edit.replacement.length - (edit.end - edit.start)

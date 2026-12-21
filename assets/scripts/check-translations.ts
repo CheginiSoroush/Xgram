@@ -78,13 +78,36 @@ async function parse(file: string): Promise<Strings> {
 const placeholders = (v: string) => (v.match(/%(?:\d+\$)?[sdf]/g) ?? []).map(p => p.replace(/^%\d+\$/, '%')).sort().join(' ')
 
 const base = await parse(join(resDir, 'values/strings_xg.xml'))
+let problems = 0
 const locales = new Map<string, Strings>()
+const localelessDirs: string[] = []
+// A `values-<iso>` dir is a locale candidate when every qualifier component looks like a
+// language tag (2-3 letter code, `r<region>` or BCP-47 `b+…`) — platform qualifier dirs like
+// values-night / values-v31 never carry translations and are not locales, so their absence
+// of strings_xg.xml is normal and must not count as a dropped locale.
+const localeShaped = (iso: string) =>
+  iso.split('-').every(q => /^[a-z]{2,3}$/.test(q) || /^r[A-Z]{2}$/.test(q) || q.startsWith('b+'))
 for (const e of await fs.readdir(resDir, { withFileTypes: true })) {
   const iso = e.name.match(/^values-(.+)$/)?.[1]
-  if (!iso || !e.isDirectory()) continue
+  if (!iso || !e.isDirectory() || !localeShaped(iso)) continue
   try {
     locales.set(iso, await parse(join(resDir, e.name, 'strings_xg.xml')))
-  } catch {}
+  } catch {
+    // a values-<iso> dir without a parseable strings_xg.xml would otherwise silently shrink
+    // the locale matrix — an accidental deletion or rename would pass with fewer checks
+    localelessDirs.push(iso)
+  }
+}
+for (const iso of localelessDirs) {
+  console.error(`check-translations: values-${iso} has no parseable strings_xg.xml — locale dropped from the matrix`)
+  problems++
+}
+const PINNED_LOCALES = ['ru', 'uk', 'ja', 'zh-rCN', 'tr', 'ar', 'fa', 'es', 'it']
+for (const pinned of PINNED_LOCALES) {
+  if (!locales.has(pinned)) {
+    console.error(`check-translations: pinned locale values-${pinned} is missing from the matrix`)
+    problems++
+  }
 }
 const isoList = [...locales.keys()].filter(iso => !only.size || only.has(iso)).sort()
 if (!isoList.length) {
@@ -98,17 +121,18 @@ const baseStems = new Set(keys.map(stem))
 // a value that no locale translates is a brand name or a code, not a missing translation
 const sharedEverywhere = (key: string) => [...locales.values()].every(l => !l.values.has(key) || l.values.get(key) === base.values.get(key))
 
-let problems = 0
 for (const iso of isoList) {
   const l = locales.get(iso)!
   const lines: string[] = []
   if (l.broken) lines.push('broken       unbalanced <string> tags or no </resources>')
 
-  const localeStems = new Set([...l.values.keys()].map(stem))
   for (const key of keys) {
     const value = l.values.get(key)
     if (value === undefined) {
-      if (!(PLURAL.test(key) && localeStems.has(stem(key)))) lines.push(`missing      ${key}`)
+      // a non-`other` plural form is optional only when the stem's `_other` exists — it is the
+      // fallback category the runtime uses for unmatched plural rules, so it must never be absent
+      const optionalPlural = PLURAL.test(key) && !key.endsWith('_other') && l.values.has(`${stem(key)}_other`)
+      if (!optionalPlural) lines.push(`missing      ${key}`)
       continue
     }
     const en = base.values.get(key)!

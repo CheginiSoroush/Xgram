@@ -92,15 +92,26 @@ export interface MainPost {
 export function mainPost(info: PostInfo, notes: Sections, downloadUrl: string, extra: string, maxChars = 3800): MainPost {
   const head = html`<b>Xgram ${info.base} · ${info.label}</b> — <a href="${downloadUrl}">Download</a>`
   const tags = html`${TAG.release} · @${MAIN_HANDLE} · 🤖 <a href="https://t.me/${BOT_HANDLE}">@${BOT_HANDLE}</a>`
-  const main = rich(englishNoteLines(notes, true).join('\n'))
   const note = extra ? html`${esc(extra)}` : null
 
-  const whole = join([head, note, main, tags], '\n\n')
-  if (whole.text.length <= maxChars) return { first: whole, reply: null }
-  return {
-    first: whole,
-    reply: null,
+  // legacy text path: the whole message must fit Telegram's 4096-char limit. Drop note lines
+  // from the end until it does (an ellipsis marks the cut); previously this branch looked
+  // handled but returned the oversized post unchanged, which throws at send time — after the
+  // CI-channel album had already uploaded.
+  const lines = englishNoteLines(notes, true)
+  let includeNote = note !== null
+  let noteLines = lines
+  let whole = join([head, includeNote ? note : null, rich(noteLines.join('\n')), tags], '\n\n')
+  while (whole.text.length > maxChars && noteLines.length > 0) {
+    noteLines = noteLines.slice(0, -1)
+    const cut = noteLines.length === 0 ? '…' : `${noteLines.join('\n')}\n…`
+    whole = join([head, includeNote ? note : null, rich(cut), tags], '\n\n')
   }
+  if (whole.text.length > maxChars && includeNote) {
+    includeNote = false
+    whole = join([head, rich(lines.length ? `${lines.join('\n')}\n…` : '…'), tags], '\n\n')
+  }
+  return { first: whole, reply: null }
 }
 
 export const RICH_LIMIT = 32000

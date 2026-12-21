@@ -133,7 +133,9 @@ async function checkResourceFiles(): Promise<number> {
         problems++
       }
     }
-    const opens = (content.match(/<string\b/g) ?? []).length
+    // `<string(?![-\w])` — a plain `\b` before `-` also matches `<string-array` opens,
+    // which have no matching `</string>` close and would flag any arrays file as unbalanced
+    const opens = (content.match(/<string(?![-\w])/g) ?? []).length
     const closes = (content.match(/<\/string>/g) ?? []).length
     if (opens !== closes) {
       console.log(`  ${rel}  unbalanced <string> tags (${opens} open, ${closes} close)`)

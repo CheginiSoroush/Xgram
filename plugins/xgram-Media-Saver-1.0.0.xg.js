@@ -6,7 +6,7 @@
 // @description  Collects photos, videos, voice notes and documents from a chat to your Saved Messages in batches
 // @description:fa عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد
 // @icon         xg://download
-// @grant        account.read(history, dialogs, peers, messages)
+// @grant        account.read(history)
 // @grant        account.write(forward)
 // @plugin-api   1
 // @platform     android

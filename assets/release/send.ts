@@ -40,8 +40,10 @@ for (const { file } of [...info.apkFiles, info.pluginsApk, info.pluginsArm7Apk].
 const apiId = Number(process.env.TELEGRAM_API_ID)
 const apiHash = process.env.TELEGRAM_API_HASH
 const botToken = process.env.TELEGRAM_BOT_TOKEN
-const channelCI = process.env.TELEGRAM_CI_CHANNEL ?? process.env.TELEGRAM_CHANNEL ?? 'xgramci'
-const channelMain = process.env.TELEGRAM_MAIN_CHANNEL ?? 'xgramapp'
+// `||` (not `??`) — CI maps repo vars verbatim, so an unset variable arrives as '' and would
+// defeat a `??` fallback, sending to an empty peer and throwing after the APK upload
+const channelCI = process.env.TELEGRAM_CI_CHANNEL || process.env.TELEGRAM_CHANNEL || 'xgramci'
+const channelMain = process.env.TELEGRAM_MAIN_CHANNEL || 'xgramapp'
 if (!apiId || !apiHash || !botToken) {
   console.warn('send: TELEGRAM_API_ID / TELEGRAM_API_HASH / TELEGRAM_BOT_TOKEN are not set, skipping the channel posts (the GitHub release is unaffected)')
   process.exit(0)
@@ -95,7 +97,19 @@ async function publishRich(post: PostInfo, files: string[]) {
     ? apks.map(a => ({ ...a, url: `https://github.com/${info.repo}/releases/download/${post.tag}/${a.file}` }))
     : []
   const main = richMainPost(post, notes, apkLinks, process.env.RELEASE_EXTRA?.trim() ?? '')
-  await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main } })
+  // retry the (cheap) main send: a transient failure here would leave the CI channel already
+  // posted, and a rerun of the workflow double-posts that album
+  let mainSent = false
+  for (let attempt = 1; attempt <= 3 && !mainSent; attempt++) {
+    try {
+      await tg.sendRichMessage(channelMain, { content: { type: 'markdown', content: main } })
+      mainSent = true
+    } catch (err) {
+      if (attempt === 3) throw err
+      console.warn(`main channel send failed (attempt ${attempt}): ${err instanceof Error ? err.message : err} — retrying in 10s`)
+      await new Promise(resolve => setTimeout(resolve, 10_000))
+    }
+  }
 }
 
 try {

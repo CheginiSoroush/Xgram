@@ -7,7 +7,7 @@
 // @description:fa به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی
 // @icon         xg://reply
 // @grant        onUpdate(new_message)
-// @grant        account.read(peers, dialogs)
+// @grant        account.read(peers)
 // @grant        account.write(send)
 // @plugin-api   1
 // @platform     android
@@ -77,6 +77,7 @@ var STRINGS = {
   ruleMenuDelete: { en: "Delete rule", fa: "حذف قانون" },
   deleteConfirm: { en: "Delete this rule?", fa: "این قانون حذف شود؟" },
   deleted: { en: "Rule deleted", fa: "قانون حذف شد" },
+  cancel: { en: "Cancel", fa: "لغو" },
   offTag: { en: "off", fa: "خاموش" },
   onTag: { en: "on", fa: "روشن" },
   anyKeyword: { en: "any message", fa: "هر پیامی" },

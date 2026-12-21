@@ -7,7 +7,6 @@
 // @icon         xg://document
 // @grant        unsafe.jvm
 // @grant        unsafe.xposed
-// @grant        clipboard.write
 // @plugin-api   1
 // @platform     android
 // @xg-tags  media tools
@@ -1673,7 +1672,7 @@ function formatRows(rows, pad) {
 }
 function csvTable(text, ext) {
   text = text.replace(/\r\n?/g, "\n");
-  const candidates = [",", ";", "	", "|"];
+  const candidates = [",", ";", "       ", "|"];
   const counts = [0, 0, 0, 0];
   let quoted = false;
   let started = false;
@@ -1693,7 +1692,7 @@ function csvTable(text, ext) {
       }
     }
   }
-  let delim = "	";
+  let delim = " ";
   if (!["tsv", "tab"].includes(ext.toLowerCase())) {
     const best = Math.max(...counts);
     if (best === 0) return null;
@@ -2015,7 +2014,7 @@ function docxDoc(path) {
   function inline(node) {
     if (["del", "instrText", "delText"].includes(node.name)) return "";
     if (node.name === "t") return nodeText(node);
-    if (node.name === "tab") return "	";
+    if (node.name === "tab") return "   ";
     if (node.name === "br" || node.name === "cr") return "\n";
     if (node.name === "noBreakHyphen") return "‑";
     return node.children.map((c) => typeof c === "string" ? "" : inline(c)).join("");
@@ -2179,7 +2178,7 @@ function odfDoc(path) {
   };
   function inline(node) {
     if (node.name === "s") return " ".repeat(repeat(node, "c", 1e3));
-    if (node.name === "tab") return "	";
+    if (node.name === "tab") return "   ";
     if (node.name === "line-break") return "\n";
     if (["annotation", "tracked-changes", "binary-data"].includes(node.name)) return "";
     return node.children.map((c) => typeof c === "string" ? c : inline(c)).join("");
@@ -2285,7 +2284,7 @@ function rtfDoc(path) {
         if (!state.skip) out.push(String.fromCharCode((n + 65536) % 65536));
         fallback = state.uc;
       } else {
-        const symbols = { par: "\n", line: "\n", tab: "	", cell: "	", row: "\n", emdash: "—", endash: "–", bullet: "•", lquote: "‘", rquote: "’", ldblquote: "“", rdblquote: "”" };
+        const symbols = { par: "\n", line: "\n", tab: " ", cell: "      ", row: "\n", emdash: "—", endash: "–", bullet: "•", lquote: "‘", rquote: "’", ldblquote: "“", rdblquote: "”" };
         if (symbols[key]) emit(symbols[key]);
       }
     }

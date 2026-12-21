@@ -152,6 +152,19 @@ function getNetLineCounts(delta: PatchDelta): LineCounts {
   return { added, deleted }
 }
 
+/** Re-keys exact content counts by normalized content, so re-indentation stops hiding matches. */
+function normalizeKeyedCounts(counts: Map<string, number>) {
+  const out = new Map<string, number>()
+  for (const [key, count] of counts) {
+    const sep = key.indexOf('\0')
+    const file = key.slice(0, sep)
+    const content = key.slice(sep + 1)
+    const nkey = `${file}\0${normalizeLine(content)}`
+    out.set(nkey, (out.get(nkey) ?? 0) + count)
+  }
+  return out
+}
+
 function containsCounts(actual: Map<string, number>, expected: Map<string, number>) {
   for (const [key, count] of expected) {
     if ((actual.get(key) ?? 0) < count) return false
@@ -309,21 +322,27 @@ for (let patchIndex = 0; patchIndex < patches.length; patchIndex++) {
   deltas.push(delta)
 }
 
-const netCounts = deltas.map(getNetLineCounts)
+// reversion matching runs on normalized content: a revert that re-adds the earlier patch's
+// deleted lines re-indented is still a reversion. The exact-content cancellation inside
+// getNetLineCounts is untouched — normalizing there would let a patch's own delete+add of a
+// re-indented line cancel out and mask a genuine reversion.
+const netNormCounts = deltas.map(delta => {
+  const { added, deleted } = getNetLineCounts(delta)
+  return { added: normalizeKeyedCounts(added), deleted: normalizeKeyedCounts(deleted) }
+})
 const reversions: Reversion[] = []
 const reversionPairs = new Set<string>()
 
 for (let laterIndex = 1; laterIndex < deltas.length; laterIndex++) {
   const later = deltas[laterIndex]
-  const laterCounts = netCounts[laterIndex]
+  const laterNorm = netNormCounts[laterIndex]
 
   for (let earlierIndex = 0; earlierIndex < laterIndex; earlierIndex++) {
     const earlier = deltas[earlierIndex]
-    const earlierCounts = netCounts[earlierIndex]
-    const changedLines = countValues(earlierCounts.added) + countValues(earlierCounts.deleted)
+    const changedLines = countValues(netNormCounts[earlierIndex].added) + countValues(netNormCounts[earlierIndex].deleted)
     if (changedLines === 0) continue
-    if (!containsCounts(laterCounts.deleted, earlierCounts.added)) continue
-    if (!containsCounts(laterCounts.added, earlierCounts.deleted)) continue
+    if (!containsCounts(laterNorm.deleted, netNormCounts[earlierIndex].added)) continue
+    if (!containsCounts(laterNorm.added, netNormCounts[earlierIndex].deleted)) continue
 
     reversions.push({
       earlier: earlier.patch,

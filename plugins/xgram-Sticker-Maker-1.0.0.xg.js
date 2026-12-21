@@ -6,7 +6,7 @@
 // @description  Turns any photo into a ready-to-send 512px sticker file from the message menu
 // @description:fa هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند
 // @icon         xg://share
-// @grant        account.read(messages, peers)
+// @grant        account.read(messages)
 // @grant        account.write(send)
 // @plugin-api   1
 // @platform     android

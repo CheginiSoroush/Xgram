@@ -2,6 +2,7 @@
 import type { CatalogGrant, Vocabulary } from './catalog.js'
 import * as v from 'valibot'
 import { oneLineString } from './schema.js'
+import { CliError } from './log.js'
 
 export const ManifestSchema = v.strictObject({
   /** shown everywhere the plugin is named; the only required field */
@@ -49,6 +50,21 @@ export const ManifestSchema = v.strictObject({
   )),
 }, issue => (issue.expected === 'never' ? 'Unknown key' : `Expected an object but received ${issue.received}`)) satisfies v.GenericSchema<xg.Manifest>
 export type Manifest = v.InferInput<typeof ManifestSchema>
+
+/**
+ * Directive keys the renderer emits from structured manifest fields (or that the app gives
+ * security meaning to). An `extra` key with one of these names would render as that directive
+ * verbatim — `extra: { grant: 'unsafe.jvm' }` would ship a real grant that no validation ever
+ * saw. Reserved keys must go through their structured field instead.
+ */
+const RESERVED_DIRECTIVES = new Set(['name', 'id', 'author', 'version', 'icon', 'grant', 'plugin-api', 'platform', 'description'])
+
+/** Returns the reserved directive an extra key would inject, or null when it is safe to render. */
+export function reservedExtraDirective(key: string): string | null {
+  const normalized = key.trim().toLowerCase()
+  if (normalized === 'description' || normalized.startsWith('description:')) return 'description'
+  return RESERVED_DIRECTIVES.has(normalized) ? normalized : null
+}
 
 /** one layer of a manifest: the config's defaults, a plugin's config, or the entry's inline export */
 export const PartialManifestSchema = v.partial(ManifestSchema)
@@ -121,6 +137,10 @@ export function renderManifestHeader(manifest: Manifest, defaultPluginApi: numbe
   lines.push(directive('platform', platform))
 
   for (const [key, value] of Object.entries(extra)) {
+    const reserved = reservedExtraDirective(key)
+    if (reserved !== null) {
+      throw new CliError(`'${key}' in extra would render as an @${reserved} directive; set it through its structured manifest field instead`)
+    }
     for (const one of Array.isArray(value) ? value : [value]) lines.push(directive(key, one))
   }
 
@@ -145,6 +165,39 @@ export function parseGrant(token: string): Grant | null {
   const inner = t.slice(open + 1, t.length - 1)
   if (inner.split(',').every(part => part.trim() === '')) return null
   return { name, scopes: inner.split(',').map(s => s.trim()).filter(s => s !== '') }
+}
+
+/** Matches `PluginManifestParser.splitTopLevelCommas`: commas not inside `(...)` separate grants. */
+function splitTopLevelCommas(s: string): string[] {
+  const out: string[] = []
+  let current = ''
+  let depth = 0
+  for (const c of s) {
+    if (c === '(') depth++
+    else if (c === ')') { if (depth > 0) depth-- }
+    if (c === ',' && depth === 0) { out.push(current); current = '' }
+    else current += c
+  }
+  out.push(current)
+  return out
+}
+
+/**
+ * Flattens rendered `@grant` lines into grant tokens the way the app does: each line is
+ * split on top-level commas first, then each token is trimmed/deduplicated (`none` dropped).
+ * Without this, `grants: ['fetch(a.com), fetch(b.com)']` is valid to the app but the CLI
+ * parsed it as one malformed grant.
+ */
+function flattenGrantTokens(tokens: string[]): string[] {
+  const out: string[] = []
+  for (const token of tokens) {
+    for (const part of splitTopLevelCommas(token)) {
+      const trimmed = part.trim()
+      if (trimmed === '' || trimmed.toLowerCase() === 'none') continue
+      if (!out.includes(trimmed)) out.push(trimmed)
+    }
+  }
+  return out
 }
 
 function isTakeoverMethod(name: string, vocabulary: Vocabulary): boolean {
@@ -184,7 +237,8 @@ function validateScope(
 }
 
 /** Matches `GrantValidator.validateGrants`, including all errors that reject installation. */
-export function validateGrants(tokens: string[], vocabulary: Vocabulary): string[] {
+export function validateGrants(rawTokens: string[], vocabulary: Vocabulary): string[] {
+  const tokens = flattenGrantTokens(rawTokens)
   const problems: string[] = []
   const bypassesFilter = tokens.some(token => parseGrant(token)?.name === 'unsafe.disableApiFiltering')
 
@@ -217,11 +271,22 @@ export function createManifestSchema(vocabulary: Vocabulary) {
     ManifestSchema,
     v.rawCheck<Manifest>(({ dataset, addIssue }) => {
       if (!dataset.typed) return
-      const { grants = [], pluginApi } = dataset.value
+      const { grants = [], pluginApi, platform, extra } = dataset.value
 
       for (const problem of validateGrants(grants, vocabulary)) addIssue({ message: problem })
       if (pluginApi !== undefined && pluginApi > vocabulary.catalog.pluginApi) {
         addIssue({ message: `@plugin-api ${pluginApi} is newer than the installed types (${vocabulary.catalog.pluginApi}); the app would refuse to run it` })
+      }
+      if (platform !== undefined && platform.trim().toLowerCase() !== 'android') {
+        addIssue({ message: `@platform ${platform} — the app only installs 'android' plugins` })
+      }
+      if (extra !== undefined) {
+        for (const key of Object.keys(extra)) {
+          const reserved = reservedExtraDirective(key)
+          if (reserved !== null) {
+            addIssue({ message: `'${key}' in extra would render as an @${reserved} directive; set it through its structured manifest field instead` })
+          }
+        }
       }
     }),
   )
@@ -242,7 +307,7 @@ export function collectManifestWarnings(manifest: Manifest, vocabulary: Vocabula
   }
   // the app ignores an unknown grant name rather than refusing, so a typo here costs the plugin
   // the whole api it meant to ask for, silently, at runtime
-  for (const token of manifest.grants ?? []) {
+  for (const token of flattenGrantTokens(manifest.grants ?? [])) {
     const grant = parseGrant(token)
     if (grant && !vocabulary.byName.has(grant.name)) {
       warnings.push(`'${grant.name}' is not a grant this api level knows; it will be ignored`)

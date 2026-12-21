@@ -69,7 +69,7 @@
       "api": 1,
       "grants": [
         "onUpdate(new_message, delete_message)",
-        "account.read(peers, dialogs, messages)",
+        "account.read(peers, messages)",
         "account.write(send)",
         "sqlite",
         "clipboard.write"
@@ -89,8 +89,8 @@
       "file": {
         "name": "xgram-Anti-Revoke-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.0.xg.js",
-        "size": 11965,
-        "sha256": "2fca2fabbcd9707d0db84cb8c59bf1e266635c574703c05b1c957883db7ae0e5"
+        "size": 11975,
+        "sha256": "3eccfa63e567dad4793f06c3264d2cec1ffe5aed11f5bfe454c90a54ce8c79be"
       }
     },
     {
@@ -102,7 +102,7 @@
       "api": 1,
       "grants": [
         "onUpdate(new_message)",
-        "account.read(peers, dialogs)",
+        "account.read(peers)",
         "account.write(send)"
       ],
       "requires": [],
@@ -120,8 +120,8 @@
       "file": {
         "name": "xgram-Auto-Responder-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Responder-1.0.0.xg.js",
-        "size": 10678,
-        "sha256": "f9ebd1cade1a149054364769d540eac348151ce77e4c464b7683916d5d4892dc"
+        "size": 10711,
+        "sha256": "de4a5dcf60589aa397d75e47a5218ea3c9077391751ff1f2145a62ac84f22b34"
       }
     },
     {
@@ -192,7 +192,7 @@
       "api": 1,
       "grants": [
         "onUpdate(new_message)",
-        "account.read(history, dialogs, peers, messages)",
+        "account.read(history, peers)",
         "sqlite"
       ],
       "requires": [],
@@ -211,7 +211,7 @@
         "name": "xgram-Chat-Analytics-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.0.xg.js",
         "size": 10763,
-        "sha256": "4d9b3c81c4844e8131e7953fd759c90e524abb052a63586350f94b61823cd945"
+        "sha256": "03351e2f7ca131b0bb66729a62ea4124069f9562071ceac2627b860f76192c98"
       }
     },
     {
@@ -255,8 +255,7 @@
       "api": 1,
       "grants": [
         "unsafe.jvm",
-        "unsafe.xposed",
-        "clipboard.write"
+        "unsafe.xposed"
       ],
       "requires": [],
       "tags": [
@@ -273,8 +272,8 @@
       "file": {
         "name": "xgram-Doc-Viewer-1.2.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Doc-Viewer-1.2.0.xg.js",
-        "size": 144817,
-        "sha256": "aa6540d6ae405286959e50dd2a83cda75e7e6da03da24be04b2d5bdfcb815cc3"
+        "size": 144799,
+        "sha256": "b2ffb037af3c0d74aa22d9b87e8c16d04a020da950b9b6d8091c2119fdf4234a"
       }
     },
     {
@@ -285,7 +284,7 @@
       "version": "1.0.0",
       "api": 1,
       "grants": [
-        "account.read(history, dialogs, peers, messages)",
+        "account.read(history)",
         "account.write(forward)"
       ],
       "requires": [],
@@ -303,8 +302,8 @@
       "file": {
         "name": "xgram-Media-Saver-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Media-Saver-1.0.0.xg.js",
-        "size": 6414,
-        "sha256": "3adb347c9375e57041627f35b0142c65128ded9f2c8703657e5b88d9611526dc"
+        "size": 6388,
+        "sha256": "da610d0e4126c1eb4132b4921d7f9c1a7b42128079583a0ef7b3e0b4241fa282"
       }
     },
     {
@@ -315,8 +314,8 @@
       "version": "1.0.0",
       "api": 1,
       "grants": [
-        "account.read(history, dialogs, peers)",
-        "account.write(delete, read)"
+        "account.read(history)",
+        "account.write(delete)"
       ],
       "requires": [],
       "tags": [
@@ -333,8 +332,8 @@
       "file": {
         "name": "xgram-Message-Cleaner-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Message-Cleaner-1.0.0.xg.js",
-        "size": 6920,
-        "sha256": "92add312b156ae5d089bfb9dc3a44898d5c22f69921d48daf170b0a8716fad27"
+        "size": 6898,
+        "sha256": "cc982dc92496383482f7bc127a0e435653874232405755f8795e9d71983875a3"
       }
     },
     {
@@ -393,8 +392,8 @@
       "file": {
         "name": "xgram-Persian-Typography-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Persian-Typography-1.0.0.xg.js",
-        "size": 14826,
-        "sha256": "1679fb4480572e3a41f75d29a7d89b2048362be5269c7b0b198694853c7f06f4"
+        "size": 15369,
+        "sha256": "f46a09925f53356721de6f40d1dc68d0e2baabe0e7fe8f785da5ab35f2afb7c7"
       }
     },
     {
@@ -492,7 +491,7 @@
       "version": "1.0.0",
       "api": 1,
       "grants": [
-        "account.read(messages, peers)",
+        "account.read(messages)",
         "account.write(send)"
       ],
       "requires": [],
@@ -510,8 +509,8 @@
       "file": {
         "name": "xgram-Sticker-Maker-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Sticker-Maker-1.0.0.xg.js",
-        "size": 5766,
-        "sha256": "4535a5de37daaa08d847efb8e7ac2977791bf9d7284c7a347eb2dad0a77031a4"
+        "size": 5759,
+        "sha256": "1c5d7259bada658826c3447b0421b617c8d8d835848d51a629e695feee4a5b9d"
       }
     },
     {
@@ -569,8 +568,8 @@
       "file": {
         "name": "xgram-Text-animation-1.2.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-animation-1.2.0.xg.js",
-        "size": 42572,
-        "sha256": "44fc19cb50d5c1b088f311107d2afdb702915b00eaacce36ece8fbfad0984ade"
+        "size": 42698,
+        "sha256": "6c3973e67b52f28e80f5f46dfb83303f19b0138ecf8a378e3e91abbbc28684eb"
       }
     },
     {
@@ -693,8 +692,8 @@
       "file": {
         "name": "xgram-Keyword-Ping-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.0.xg.js",
-        "size": 7893,
-        "sha256": "bdaab1ea40dd9f2d938ef2dde44e3b5edd9de576632709d597541f88895d16f9"
+        "size": 7912,
+        "sha256": "cedc1e2839a43c39b1d3c1dc28809f820b2643ad4c666e8457dae16790b4a76d"
       }
     },
     {
@@ -722,8 +721,8 @@
       "file": {
         "name": "xgram-Auto-Replace-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Auto-Replace-1.0.0.xg.js",
-        "size": 7381,
-        "sha256": "bf2a7f7a3d505fb04b5a102cc942f6b87c8ae28c1584fdd6b5a19573fb597725"
+        "size": 7358,
+        "sha256": "7df86c8e7666c5f435434d30de4e3ca458fc87aa39baaa6fe1fcc6e65a7e724b"
       }
     },
     {
@@ -751,8 +750,8 @@
       "file": {
         "name": "xgram-Text-Styler-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Text-Styler-1.0.0.xg.js",
-        "size": 15507,
-        "sha256": "2db0f1e2977aac56fb7d165b0a49d3c9dec8f8639a0c2a2202859456b7e917c1"
+        "size": 15517,
+        "sha256": "5ae30ad938a8b6e137c9fa0d7f76c86494843b9b1c16385d7238209231484c84"
       }
     },
     {
@@ -1497,8 +1496,8 @@
       "file": {
         "name": "xgram-Hooks-Demo-1.0.0.xg.js",
         "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Hooks-Demo-1.0.0.xg.js",
-        "size": 10457,
-        "sha256": "e753dfac0bf015b7ae7b22a614ac3f2b9c2b8efc34a6c95bc048e2770763b0a7"
+        "size": 10516,
+        "sha256": "6c6ddc8647b6dae38807aca4185ad5c756edb17c3f214738e1ed734dc301fe64"
       }
     }
   ]

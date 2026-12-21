@@ -997,10 +997,10 @@ function startLoop(view, vid, st) {
     try {
       if (view.call("getWindowToken") === null) {
         st.running = false;
-        st.glyphs.clear();
-        st.ghosts.length = 0;
-        st.particles.length = 0;
         removeHiddenSpans(view, st);
+        // fully release the detached view: without this, `states`/`viewHandles` keep one entry
+        // (and a strong reference to the dead view + its TextWatcher) per EditText ever seen
+        releaseView(vid);
         return;
       }
     } catch (_) {

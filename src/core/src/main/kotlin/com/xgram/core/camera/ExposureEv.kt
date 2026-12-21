@@ -9,7 +9,11 @@ object ExposureEv {
     fun evToSteps(ev: Float, stepNumerator: Int, stepDenominator: Int, minStep: Int, maxStep: Int): Int {
         if (stepNumerator <= 0 || stepDenominator <= 0) return 0
         val steps = ev.toDouble() * stepDenominator / stepNumerator
-        return roundHalfAwayFromZero(steps).coerceIn(minStep, maxStep)
+        // order the bounds: a contract-violating HAL reporting minStep > maxStep would otherwise
+        // throw IllegalArgumentException from coerceIn while the camera is opening
+        val lo = minOf(minStep, maxStep)
+        val hi = maxOf(minStep, maxStep)
+        return roundHalfAwayFromZero(steps).coerceIn(lo, hi)
     }
 
     @JvmStatic

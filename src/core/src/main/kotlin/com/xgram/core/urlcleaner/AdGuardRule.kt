@@ -137,6 +137,9 @@ internal object AdGuardRuleParser {
     private fun parseParamSpec(spec: String?): ParamMatcher? {
         if (spec == null) return ParamMatcher.All
         if (spec.startsWith("~")) {
+            // bare `~` negation is invalid in AdGuard (inverted-nothing would remove every
+            // parameter) — reject the whole rule the way AdGuard does
+            if (spec.length == 1) return null
             val inner = parseParamSpec(spec.substring(1)) ?: return null
             if (inner is ParamMatcher.All) return null
             return ParamMatcher.Inverted(inner)

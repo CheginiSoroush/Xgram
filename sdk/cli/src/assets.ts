@@ -73,7 +73,13 @@ export function bundleAssets(): EsbuildPlugin {
         const extension = extname(args.path)
         const hash = createHash('sha256').update(data).digest('hex').slice(0, 8)
         const name = encodeURI(`${basename(args.path, extension)}-${hash}${extension}`).replaceAll('*', '%2A')
-        assets.set(name, { mime: MIME_TYPES[extension.slice(1).toLowerCase()], data })
+        // a dotfile like `.png` passes the filter but `extname('.png')` is '' — the mime lookup
+        // would emit `undefined` into the asset footer, which the app's parser refuses at install
+        const mime = MIME_TYPES[extension.slice(1).toLowerCase()]
+        if (mime === undefined) {
+          throw new Error(`unsupported asset type: ${basename(args.path)} — no MIME mapping for the '${extension || '(none)'}' extension`)
+        }
+        assets.set(name, { mime, data })
         return {
           contents: `export default xg.assets.get(${JSON.stringify(name)})`,
           loader: 'js',

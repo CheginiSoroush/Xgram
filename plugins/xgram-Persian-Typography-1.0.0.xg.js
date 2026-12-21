@@ -354,17 +354,25 @@ function punctuationEdits(text) {
 }
 function digitEdits(text) {
   const edits = [];
-  let i = 0;
-  while (i < text.length) {
-    if (/[0-9]/.test(text[i])) {
-      const prev = text[i - 1] ?? " ";
-      const next = text[i + 1] ?? " ";
-      if (!/[A-Za-z@._\-/:+]/.test(`${prev}${next}`)) {
-        edits.push({ start: i, end: i + 1, replacement: DIGIT_MAP[Number(text[i])] });
-      }
-      while (i < text.length && /[0-9]/.test(text[i])) i++;
-    } else {
-      i++;
+  const run = /[0-9]+/g;
+  let m;
+  while ((m = run.exec(text)) !== null) {
+    const start = m.index;
+    const end = start + m[0].length;
+    const before = start > 0 ? text[start - 1] : " ";
+    const after = end < text.length ? text[end] : " ";
+    if (/[A-Za-z@._\-/:+]/.test(`${before}${after}`)) continue;
+    let back = start - 1;
+    while (back >= 0 && text[back] === " ") back--;
+    let fwd = end;
+    while (fwd < text.length && text[fwd] === " ") fwd++;
+    const gapBefore = back >= 0 && back !== start - 1;
+    const gapAfter = fwd < text.length && fwd !== end;
+    const acrossBack = back >= 0 ? text[back] : " ";
+    const acrossFwd = fwd < text.length ? text[fwd] : " ";
+    if (gapBefore && /[0-9]/.test(acrossBack) || gapAfter && /[0-9]/.test(acrossFwd)) continue;
+    for (let j = start; j < end; j++) {
+      edits.push({ start: j, end: j + 1, replacement: DIGIT_MAP[Number(text[j])] });
     }
   }
   return edits;
@@ -394,7 +402,7 @@ function transform(input, entities, opts) {
     let mapped = index;
     for (const edit of edits) {
       if (index > edit.start && index < edit.end) {
-        return edit.start + edit.replacement.length;
+        return mapped + (edit.start + edit.replacement.length - index);
       }
       if (index >= edit.end) {
         mapped += edit.replacement.length - (edit.end - edit.start);

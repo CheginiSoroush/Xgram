@@ -7,7 +7,7 @@
 // @description:fa آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه
 // @icon         xg://star
 // @grant        onUpdate(new_message)
-// @grant        account.read(history, dialogs, peers, messages)
+// @grant        account.read(history, peers)
 // @grant        sqlite
 // @plugin-api   1
 // @platform     android
@@ -37,7 +37,7 @@ function dialogName(account, dialogId) {
       if (peer._ === "user") {
         const name = [peer.first_name, peer.last_name].filter(Boolean).join(" ").trim();
         if (name !== "") return name;
-      } else if (typeof peer.title === "string" && peer.title !== "") {
+      } else if ("title" in peer && typeof peer.title === "string" && peer.title !== "") {
         return peer.title;
       }
     }

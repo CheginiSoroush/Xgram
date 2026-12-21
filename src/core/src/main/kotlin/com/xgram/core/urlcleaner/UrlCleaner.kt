@@ -98,7 +98,13 @@ internal class ParsedUrl private constructor(
             val path = if (pathStart < 0) "" else authAndPath.substring(pathStart)
 
             val hostPort = authority.substringAfterLast('@')
-            val host = hostPort.substringBefore(':')
+            // an IPv6 literal like [::1]:8080 — substringBefore(':') would mangle it to '[',
+            // so every host/domain-scoped rule silently stopped matching these URLs
+            val host = if (hostPort.startsWith("[") && hostPort.contains(']')) {
+                hostPort.substringBefore(']').removePrefix("[").lowercase()
+            } else {
+                hostPort.substringBefore(':')
+            }
             if (host.isEmpty()) return null
 
             return ParsedUrl(
