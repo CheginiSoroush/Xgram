@@ -111,6 +111,29 @@ fn a_refused_dot_dot_write_lands_nothing_outside() {
 }
 
 #[test]
+fn removing_the_plugin_root_itself_is_refused() {
+  let f = scoped("rm-root");
+  catch_error_code(&f, "xg.fs.write('kept.txt', new Uint8Array([7]))");
+  // '.' and every spelling that resolves back onto the root are refused, not silently allowed
+  // to recurse the whole directory away (regression: the old guard compared component shapes
+  // that canonicalize never produces, so `rm('.', {recursive:true})` wiped plugin data)
+  assert_eq!(
+    caught(&f, "xg.fs.rm('.', {recursive: true})"),
+    "TypeError|rm: the plugin's own directory cannot be removed"
+  );
+  assert_eq!(
+    caught(&f, "xg.fs.rm('sub/..', {recursive: true})"),
+    "TypeError|rm: the plugin's own directory cannot be removed"
+  );
+  assert!(f.dir.path().join("kept.txt").exists(), "the plugin's files must survive both attempts");
+  // a real subdirectory removal keeps working
+  catch_error_code(&f, "xg.fs.mkdir('sub')");
+  catch_error_code(&f, "xg.fs.write('sub/inner.txt', new Uint8Array([1]))");
+  catch_error_code(&f, "xg.fs.rm('sub', {recursive: true})");
+  assert!(!f.dir.path().join("sub").exists());
+}
+
+#[test]
 fn a_symlink_out_of_the_directory_is_refused_after_it_resolves() {
   let f = scoped("symlink");
   // a plugin can plant this itself: a link is a file it is allowed to create

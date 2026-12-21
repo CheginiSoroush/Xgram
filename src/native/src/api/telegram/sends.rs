@@ -7,7 +7,7 @@ use rquickjs::function::Opt;
 use rquickjs::{Ctx, Exception, Function, Object, Persistent, Result as JsResult, Value};
 
 use super::{Abandon, RpcState, UpdateDispatchState};
-use crate::api::error::{self, describe_js_error, error_value_to_string, format_thrown};
+use crate::api::error::{self, describe_js_error, error_value_to_string, format_thrown, PluginErrorCode};
 use crate::api::telegram::account::dispatch_account;
 use crate::api::telegram::filters::read_regex;
 use crate::api::tl::proxy;
@@ -20,6 +20,8 @@ use crate::utils::regexp::{self, Regexp};
 
 const SEND_PRELUDE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/send_message.qbc"));
 const SEND_GRANT: &str = "interceptSendMessage";
+/// xgram: mirrors the filter/text-entity rule caps; see there for why the JS heap ceiling is not enough
+const SEND_MIDDLEWARE_LIMIT: usize = 512;
 pub(crate) const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
 pub(crate) const PEER_TYPES: &[&str] = &["user", "group", "broadcast"];
 pub(crate) const MEDIA_KINDS: &[&str] = &[
@@ -105,6 +107,13 @@ impl RpcState {
           None => return Err(Exception::throw_type(ctx, "interceptSendMessage is not installed")),
         };
         let middleware: Function = wrap.call((callback,))?;
+        // xgram: a middleware that registers a pattern keeps compiled regexp bytecode on the native
+        // heap the QuickJS ceiling never sees, and every outgoing send walks the whole chain
+        let held = state.send_fns.len();
+        if held >= SEND_MIDDLEWARE_LIMIT {
+          return PluginErrorCode::QuotaExceeded(held as i64, SEND_MIDDLEWARE_LIMIT as i64)
+            .throw(ctx, &format!("{SEND_GRANT}: this plugin may hold at most {SEND_MIDDLEWARE_LIMIT} send middlewares"));
+        }
         let callback_id = state.send_fns.alloc();
         if let Some(pattern) = pattern {
           state.send_patterns.update(|patterns| drop(patterns.insert(callback_id, pattern)));

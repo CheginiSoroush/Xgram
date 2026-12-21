@@ -705,3 +705,35 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] اعتبارسنجی: `xg check` با typecheck کامل سبز (۳۸/۳۸)، node --check هر ۴۹ باندل پاس، کاتالوگ ۴۹/۴۹ OK، check-translations صفر (۹ لوکال، ۲۶۹۲ کلید)، xgramchecker --res-only پاس، lint-patches بیس‌لاین دقیق (۲+۱۳۷)
 - [x] تست دستگاهی سمت کاربر پیشنهادی: منوی لمس طولانی ایموجی (دانلود واقعاً دانلود می‌کند)، `.weather` و `.srcmod` (ارسال کارت)، آپلود موسیقی از Music Uploader، «ارسال و حذف» با ویدیوی بزرگ روی شبکهٔ کند (فایل بعد از پایان آپلود حذف می‌شود)، دانلود پلی‌لیست (فایل‌ها در پوشهٔ صداها)، rename نوت بزرگ در Notes Vault (خطای صریح به‌جای خالی‌شدن)، غیرفعال‌کردن Mango SoundPad حین نمایش پنل (پنل محو می‌شود)، `.st` تنها (دستور به چت نمی‌رود)
 - [x] کمیت و پوش **بدون تگ `[release]`** — dispatch ریلیز بعدی با فرمان کاربر
+
+## راند ۹ — ممیزی sandbox نیتیو Rust + زیرساخت هوک fork + بازچک drift بات (۲۰۲۶-۱۲-۲۱، فرمان کاربر «بخش های دیگه هم بررسی کن» + اختیار کامل)
+دامنه: بزرگ‌ترین بخشِ تاکنون ممیزی‌نشده — سندباکس نیتیو Rust (src/native، ~۳۳هزار خط: sandbox/runtime/utils + همهٔ سطح‌های api و jni و preludeهای JS + کریت tgtext؛ فقط grants.rs و fetch_tests.rs قبلاً در راند ۶ ممیزی شده بودند) با ۳ عامل موازی + عامل چهارم برای زیرساخت هوک fork (XgHooks/XgConfig/ConfigSanitizer/SearchRegistry/fork-app — هرگز مستقیم ممیزی نشده بود) + عامل پنجم برای بازچک drift بات/ورکر نسبت به حکم فاز ۶. هر یافته پیش از فیکس سطربه‌سطر راستی‌آزمایی شد؛ ۴ ادعای جزئی رد یا تعویق شد.
+- [x] **۱۰ فیکس sandbox نیتیو (۲۳ فایل، شامل تست رگرسیون fs)**:
+  1) سقف قواعد (HIGH): بایت‌کد regex کامپایل‌شده روی heap بومیِ خارج از سقف ۳۲MB JS است و هیچ سقفی نداشت — RULE_LIMIT=512 برای filterMessages/registerTextEntity/interceptSendMessage + MATCHERS_LIMIT=512 در هر فراخوانی + MAX_PATTERN_BYTES=8KB روی هر الگو در Regexp::new
+  2) ددلاین ورود (MED): در with_engine/nativeEvaluate/nativeEvaluateInspected ددلاین قبل از انتظارِ بدون‌سقف lease مسلح می‌شد — ورودی گرسنه با بودجهٔ منقضی اولین دستورش را اجرا می‌کرد و ضربهٔ بودجه (۳ ضربه = fault افزونه) برای افزونهٔ بی‌گناه جمع می‌شد؛ مسلح‌سازی بعد از گرفتن lease منتقل شد (هم‌الگوی نقاط jvm/xposed)
+  3) فرار کامپایل از بودجهٔ نوبت (MED): lre_compile کار نیتیو بدون‌وقفه است و interrupt فقط داخل JS تفسیرشده می‌گیرد — چک is_past_deadline میان matcherها در read_matchers
+  4) گارد ریشهٔ fs (MED-UNCERTAIN→تأیید): is_root شاخهٔ Confined شکل کامپوننتی all-CurDir را چک می‌کرد که cap-std هرگز تولید نمی‌کند (canonicalize مطلق برمی‌گرداند) → گارد مرده و `fs.rm('.', {recursive:true})` کل پوشهٔ دادهٔ افزونه را پاک می‌کرد؛ حالا مقایسهٔ کانونی target با کانونیِ "." + تست رگرسیون fs_tests
+  5) canvas arc flattening (HIGH): append_iter با tolerance=0.1/spectral_norm برای شعاع/اسکیل غول‌آسا میلیون‌ها المان در کار نیتیو غیرقابل‌وقفه تولید می‌کرد → MAX_FLATTENED_ELEMENTS=16384 با قطع تمیز
+  6) canvas save() (MED): پشتهٔ state بدون سقف و بدون شارژ روی heap بومی → SAVE_STACK_LIMIT=256 با QuotaExceeded
+  7) canvas setLineDash (MED): بی‌سقف Rust-side در حالی که Kotlin سقف ۱۰۲۴ دارد و هر stroke کل dash را در استریم فرمان بازنویسی می‌کند → MAX_DASH_COUNT=1024 هم‌تراز هاست
+  8) سقف entity (MED): read_entities بی‌سقف بود و html::unparse به ازای هر entity یک فریم نیتیو می‌رفت (پشتهٔ JS از آن بی‌خبر؛ ~۲۰هزار entity → SIGSEGV کل اپ) → MAX_ENTITIES=1024 + سقف 4096 برای template parts/subs + برش entityهای بازنویسی فیلتر به طول utf-16 متن (بیمهٔ مسیر رندر استوک)
+  9) crypto.getRandomValues (LOW): سقف ۶۵۵۳۶ فقط JS-side بود و با override prototype length دور زده می‌شد → enforcement بومی + ترتیب درست چک immutable در Headers (append/set/delete)
+  10) تعویق مستندشده: settle نشدن promise بدنهٔ fetch وقتی head شکست می‌خورد (اثر کاربری صفر امروز؛ فیکسش ریسک نوسان unhandled-rejection دارد) + registerTranslationProvider بدون گرانت کاتالوگ (مسیرش با انتخاب صریح کاربر میان‌گیری می‌شود — تصمیم طراحی) + Host thread-local هر رشتهٔ اپ (اطلاعاتی، سقف‌دار با تعداد رشته)
+- [x] **۵ فیکس زیرساخت fork (۴ فایل)**:
+  1) ایمپورت/بازیابی ابری دیگر سانیتایزر را دور می‌زد — ConfigSanitizer.loadAll بعد از حلقهٔ item.load در SettingsBackupHelper.apply اجرا می‌شود (مقدار صادراتی animation_speed=0 → durationScale ابدی → UI منجمد؛ Infinity → شکستن AnimatedFloat)
+  2) syncAnimationSpeed مقادیر ≤0/non-finite را به default برمی‌گرداند (اسلایدر عمداً 9999f را برای «Instant» می‌نویسد — فقط دامنهٔ خراب گارد شد، نه سقف بالا)
+  3) bootStep: هر گام preInit/init جداگانه try/catch شد (حادثهٔ pref خراب ۲۰۲۶۱۲۲۰ دیگر تکرارپذیر نیست؛ postRunnableهای globalQueue هم پوشش داده شدند — throw در رشتهٔ handler = مرگ پروسه)
+  4) نشت Activity: popup در showUpdateAppPopup با setOnDismissListener پاک می‌شود (Application طول عمر پروسه دارد)
+  5) SearchRegistry: نقشه‌های collected به ConcurrentHashMap و putIfAbsent (اولین صفحه می‌برد؛ mapping قطعی؛ ریسک رشته‌ نامعلوم هم بسته شد)
+  6) تعویق مستندشده: shift نشدن entityها در گام‌های ۲/۲.۵ parseChangelog — در هر دو مسیر واقعی (بدنهٔ GitHub = entity خالی، پیام CI = بدون الگوی ###) همزمانی الگو+entity رخ نمی‌دهد؛ فیکسش ریسک رگرسیون دارد
+- [x] **۶ فیکس بات/ورکر (۶ فایل)**:
+  1) bot/post.ts: لاگ کهنهٔ upload-era روی `res.ok` می‌خواست و بعد از انجام side-effectها با TypeError می‌مرد (exit 1 → retry اسکریپتی = دوبار پست)
+  2) worker.js /preview: `const text` بازنویسی می‌شد → TypeError همیشه (همیشه asset هست) و handleUpdate بلعیدنش می‌کرد → let
+  3) worker.js webhook: بدون WEBHOOK_SECRET fail-open بود → fail-closed (بدون secret هیچ POST پردازش نمی‌شود)
+  4) my_chat_member در هر دو پورت: فقط بلوکِ چت خصوصی و از خود کاربر → markBlocked (قبلاً ادمینِ گروهی که بات را حذف می‌کرد block می‌شد)
+  5) isadmin پورت fly حالا meta admin_id را هم می‌خواند (ادعای /admin دیگر مرده نیست)؛ sendDocumentFile مرده حذف؛ متن راهنمای /apk با رفتار links-only هماهنگ؛ buildReleaseText(rel, false) آرگومان کهنه حذف شد
+  6) api.ts: اتمام تلاش‌ها روی 429 دیگر «network failure» عمومی نمی‌دهد (TgError(429) با retry_after)؛ پیش‌فرض XG_NO_AUTOPOST به fail-safe تغییر کرد (فقط XG_NO_AUTOPOST=0 پست خودکار؛ هم‌تراز ورکر و CI)
+- [x] راستی‌آزمایی مستقل: باقی‌ماندهٔ هر ۵ عامل «checked and clean» ثبت شد — برابری کامل گرانت‌ها Rust↔Kotlin، همهٔ نقاط ورود JS-visible گارد دارند، lifecycle registry/PendingTable کامل، هیچ unwrap/panic روی دادهٔ افزونه در دامنه، fetch سه‌لایه (prelude→Rust→Kotlin) هم‌جهت fail-closed
+- [x] اعتبارسنجی: پارس چنج‌لاگ با lib.ts مخزن (fa/en هرکدام ۳۰ fixed — متقارن)، check-translations صفر مشکل (۹ لوکال، ۲۶۹۲ کلید)، xgramchecker --res-only پاس (exit 0 قبل/بعد یکسان)، check-plugin-syntax پاس (شامل preludeهای JS ویرایش‌شده)، lint-patches بیس‌لاین دقیق (۲+۱۳۷)، node --check worker.js و transpile باندل بات پاس
+- [x] کمیت و پوش **بدون تگ `[release]`** — dispatch ریلیز release.31 فقط با فرمان کاربر (توجه: cargo در سندباکس نیست؛ فیکس‌های Rust با بازبینی دستی سطربه‌سطر تأیید شدند و cargo check/test باید در CI/سندباکس تجهیز‌دار اجرا شود)
+- تست دستگاهی سمت کاربر پیشنهادی: نصب افزونه با فیلتر/regExp عادی (رفتار بدون تغییر)، تغییر سرعت انیمیشن (اسلایدر Instant = فوری مثل قبل)، ایمپورت تنظیمات + بازیابی ابری سالم (بدون تغییر)، دیالوگ به‌روزرسانی را باز و بسته کن (حافظه)، لمس طولانی روی ردیف تنظیمات → Copy Link (صفحهٔ درست)

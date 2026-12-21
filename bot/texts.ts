@@ -175,7 +175,7 @@ export const ADMIN_HELP = `🛠 Admin commands
  • /remind — run the membership reminder sweep now
  • /post &lt;text&gt; — publish an update post to the channel
  • /release — publish the latest GitHub release to the channel
- • /apk — upload the latest release APK files to the channel
+ • /apk — post the latest release APK download links to the channel
  • /preview — same post, but only to you
  • /setcard &lt;number|off&gt; — set or remove the card shown in /support
  • /payments — recent Stars payments

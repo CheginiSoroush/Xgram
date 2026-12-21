@@ -5,6 +5,12 @@ const KIND_MARKDOWN: i32 = 0;
 const KIND_HTML: i32 = 1;
 const KIND_HTML_RAW: i32 = 2;
 
+/// xgram: bounds the native recursion in `tgtext::html::unparse` (one frame per entity) and the
+/// re-materialized vectors; real messages carry a handful of entities
+const MAX_ENTITIES: usize = 1024;
+/// xgram: template parts and interpolated values are re-materialized Rust-side too
+const MAX_TEMPLATE_ITEMS: usize = 4096;
+
 pub fn install_text<'js>(ctx: &Ctx<'js>) -> JsResult<Object<'js>> {
   let natives = Object::new(ctx.clone())?;
 
@@ -62,6 +68,9 @@ fn read_parts<'js>(ctx: &Ctx<'js>, value: &Value<'js>) -> JsResult<Vec<String>> 
   let Some(array) = value.as_array() else {
     return Err(Exception::throw_type(ctx, "parse: expected template parts"));
   };
+  if array.len()? > MAX_TEMPLATE_ITEMS {
+    return Err(Exception::throw_type(ctx, "parse: too many template parts"));
+  }
   let mut parts = Vec::with_capacity(array.len());
   for item in array.iter::<Value>() {
     let item = item?;
@@ -77,7 +86,10 @@ fn read_subs<'js>(ctx: &Ctx<'js>, value: &Value<'js>) -> JsResult<Vec<Sub>> {
   let Some(array) = value.as_array() else {
     return Err(Exception::throw_type(ctx, "parse: expected interpolated values"));
   };
-  let mut subs = Vec::with_capacity(array.len());
+  if array.len()? > MAX_TEMPLATE_ITEMS {
+    return Err(Exception::throw_type(ctx, "parse: too many interpolated values"));
+  }
+  let mut subs = Vec::new();
   for item in array.iter::<Value>() {
     let item = item?;
     if item.is_null() || item.is_undefined() {
@@ -108,6 +120,12 @@ pub(crate) fn read_entities<'js>(ctx: &Ctx<'js>, value: &Value<'js>) -> JsResult
   let Some(array) = value.as_array() else {
     return Err(Exception::throw_type(ctx, "entities must be an array"));
   };
+  // xgram: unparse walks the entities recursively on the native stack — the JS stack limit only
+  // guards interpreted JS, not this recursion — and every consumer re-materializes the vector.
+  // Real messages carry a handful of entities; the cap keeps pathological input bounded.
+  if array.len()? > MAX_ENTITIES {
+    return Err(Exception::throw_type(ctx, &format!("entities: at most {MAX_ENTITIES} entities")));
+  }
   let mut entities = Vec::with_capacity(array.len());
   for item in array.iter::<Value>() {
     entities.push(read_entity(ctx, &item?)?);

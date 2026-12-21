@@ -29,6 +29,13 @@ pub const MAX_DIMENSION: i32 = 8192;
 
 pub const MAX_GRADIENT_STOPS: usize = 256;
 
+/// xgram: mirrors the Kotlin host cap (`PluginCanvas.MAX_DASH_COUNT`) — see `setLineDash`
+pub(crate) const MAX_DASH_COUNT: usize = 1024;
+
+/// xgram: mirrors the browser save-state depth (1024), tightened — each entry is a Rust-heap
+/// clone the QuickJS ceiling never sees
+const SAVE_STACK_LIMIT: usize = 256;
+
 pub const MAX_SOURCE_BYTES: u64 = BUILD_LIMIT_BYTES;
 
 const FLUSH_AT_BYTES: usize = 1024 * 1024;

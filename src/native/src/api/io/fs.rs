@@ -2,7 +2,7 @@ use std::cell::Cell;
 use std::ffi::OsStr;
 use std::fs;
 use std::io::Write;
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use cap_std::ambient_authority;
@@ -201,9 +201,15 @@ impl Target<'_> {
 
   fn is_root(&self) -> bool {
     match self {
-      Target::Confined { dir, path, .. } => {
-        dir.canonicalize(path).is_ok_and(|canonical| canonical.components().all(|c| c == Component::CurDir))
-      }
+      // xgram: convention-proof — the target is the root iff its canonical form equals the
+      // canonical form of the base directory itself. Comparing against a component pattern
+      // (all CurDir) broke whenever cap-std's canonicalize returned absolute paths, which it
+      // does: `rm('.', {recursive:true})` then wiped the plugin's whole directory while the
+      // intended guard stayed dead code.
+      Target::Confined { dir, path, .. } => match dir.canonicalize(path) {
+        Ok(canonical) => dir.canonicalize(".").is_ok_and(|root| root == canonical),
+        Err(_) => false,
+      },
       Target::Ambient(_) => false,
     }
   }

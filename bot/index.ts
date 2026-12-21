@@ -7,7 +7,10 @@ import {
 import { checkReleases, fetchRelease, postRelease, buildReleaseText, buildDownloadLinksText, releaseKeyboard, fmtSize, md2html } from './release'
 
 const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
-const isadmin = (id: number) => ADMIN_ID > 0 && id === ADMIN_ID
+// xgram: /admin stores a claim in meta so the worker port honors it; the fly port must honor it
+// too, otherwise the claim is a dead write and the user is told they became an admin without
+// ever being one
+const isadmin = (id: number) => (ADMIN_ID > 0 && id === ADMIN_ID) || Number(getMeta('admin_id') || 0) === id
 
 // never let a stray rejection or exception kill the whole bot — log and keep polling
 process.on('uncaughtException', (e) => console.log('[crash-guard] uncaughtException:', e?.stack || e))
@@ -56,7 +59,7 @@ async function sendUpdates(chatId: number) {
     await sendMessage(chatId, `🆕 I cannot reach the releases feed right now — check the <a href="https://github.com/CheginiSoroush/Xgram/releases">releases page</a> directly.`)
     return
   }
-  await sendMessage(chatId, buildReleaseText(rel, false))
+  await sendMessage(chatId, buildReleaseText(rel))
 }
 
 function supportCard() {
@@ -453,10 +456,16 @@ async function handleUpdate(u: any) {
     }
     else if (u.callback_query) await onCallback(u.callback_query)
     else if (u.my_chat_member) {
-      const s = u.my_chat_member.new_chat_member.status
-      const uid = u.my_chat_member.from.id
-      if (s === 'kicked') markBlocked(uid)
-      if (s === 'member') markBlocked(uid, false)
+      const mcm = u.my_chat_member
+      const s = mcm.new_chat_member.status
+      // xgram: only a private-chat block means the user blocked the bot themselves. In a group,
+      // `from` is the acting admin — marking them blocked would silently exclude an innocent
+      // user from broadcasts/reminders
+      if (mcm.chat.type === 'private' && mcm.new_chat_member.user.id === mcm.from.id) {
+        const uid = mcm.from.id
+        if (s === 'kicked') markBlocked(uid)
+        if (s === 'member') markBlocked(uid, false)
+      }
     }
   } catch (e) {
     console.log('[update] handler error:', (e as Error).message)

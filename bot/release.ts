@@ -160,8 +160,9 @@ export async function checkReleases(notifyAdmin?: (m: string) => Promise<unknown
   if (rel.tag === seen) return
   // CI (apk.yml -> send.ts) posts releases to the channel itself since the
   // TELEGRAM_* secrets were configured. The watcher only notifies the admin
-  // unless XG_NO_AUTOPOST is unset — flip it off to fall back to bot posting.
-  if (process.env.XG_NO_AUTOPOST === '1') {
+  // unless XG_NO_AUTOPOST=0 opts back into bot posting — the fail-safe default
+  // matches the cloudflare port and keeps the bot from ever double-posting over CI.
+  if (process.env.XG_NO_AUTOPOST !== '0') {
     setMeta('last_release_tag', rel.tag)
     console.log(`[watcher] new release ${rel.tag} — CI posts it, auto-post disabled`)
     notifyAdmin?.(`🚀 New release ${rel.tag} is out (CI posts it to ${CHANNEL}).`)

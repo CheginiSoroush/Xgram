@@ -17,6 +17,9 @@ pub trait RandomHost {
 
 const PRELUDE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/globals.qbc"));
 
+/// xgram: the web `crypto.getRandomValues` ceiling, enforced natively (see `random_fill`)
+const MAX_RANDOM_BYTES: usize = 65536;
+
 const REQUIRED_INTRINSICS: [&str; 8] =
   ["atob", "btoa", "DOMException", "performance", "queueMicrotask", "Proxy", "Reflect", "WeakRef"];
 
@@ -91,6 +94,12 @@ fn random_fill<'js>(ctx: &Ctx<'js>, host: &dyn RandomHost, array: Value<'js>) ->
     return Err(Exception::throw_type(ctx, "getRandomValues: expected a Uint8Array"));
   };
 
+  // xgram: the 65536-byte web ceiling is also enforced in the prelude, but only via the
+  // array's own `length` — a prototype override could hide the real size from JS while the
+  // native side allocates and fills the full buffer. Enforced natively too.
+  if typed.len() > MAX_RANDOM_BYTES {
+    return Err(Exception::throw_type(ctx, "getRandomValues: at most 65536 bytes at a time"));
+  }
   let mut bytes = vec![0u8; typed.len()];
   if !host.random_bytes(&mut bytes) {
     return Err(Exception::throw_message(ctx, "getRandomValues: the host has no randomness to give"));

@@ -56,7 +56,12 @@ class ApplicationLoaderImpl : BaseApplicationLoaderImpl() {
     override fun showUpdateAppPopup(context: Context, update: TLRPC.TL_help_appUpdate, account: Int): Boolean {
         if (popup?.isShowing == true) return true
         try {
-            popup = UpdateAppAlertDialog(context, update, account).also { it.show() }
+            // xgram: ApplicationLoaderImpl lives as long as the process — a dismissed dialog kept
+            // here pinned the Activity it was shown from for the whole session
+            popup = UpdateAppAlertDialog(context, update, account).also {
+                it.setOnDismissListener { dialog -> if (dialog === popup) popup = null }
+                it.show()
+            }
         } catch (e: Exception) {
             FileLog.e(e)
         }

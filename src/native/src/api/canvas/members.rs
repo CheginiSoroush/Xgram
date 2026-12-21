@@ -143,6 +143,13 @@ impl<'js> CanvasHandle {
 impl<'js> Context2d {
   fn save(&self, ctx: Ctx<'js>) -> JsResult<()> {
     self.live(&ctx)?;
+    // xgram: each saved state is a Rust-heap clone the QuickJS ceiling never sees; browsers cap
+    // this at 1024 entries, we keep it tighter — real drawings nest a handful deep
+    let depth = self.stack.borrow().len();
+    if depth >= SAVE_STACK_LIMIT {
+      return PluginErrorCode::QuotaExceeded(depth as i64, SAVE_STACK_LIMIT as i64)
+        .throw(&ctx, &format!("canvas: at most {SAVE_STACK_LIMIT} nested save() states"));
+    }
     let state = self.state.borrow().clone();
     self.stack.borrow_mut().push(state);
     self.surface.record(&ctx, |out| out.u8(CMD_SAVE))
@@ -384,6 +391,12 @@ impl<'js> Context2d {
         return Ok(());
       }
       dash.push(value);
+    }
+    // xgram: parity with the Kotlin host cap — the dash is replayed into the command stream on
+    // every stroke, so a pathological length is churn on every frame
+    if dash.len() > MAX_DASH_COUNT {
+      return PluginErrorCode::QuotaExceeded(dash.len() as i64, MAX_DASH_COUNT as i64)
+        .throw(&ctx, &format!("setLineDash: at most {MAX_DASH_COUNT} segments"));
     }
     if dash.len() % 2 == 1 {
       dash.extend_from_within(..);

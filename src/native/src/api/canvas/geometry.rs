@@ -6,6 +6,13 @@ const COLLINEAR_EPSILON: f64 = 1e-12;
 const SINGULAR_EPSILON: f64 = 1e-12;
 const ARC_TOLERANCE_PX: f64 = 0.1;
 
+/// xgram: kurbo's flattening grows without bound as tolerance/radius -> 0 (a huge radius, or a
+/// huge canvas scale), and the flatten loop is pure native work the turn-budget interrupt cannot
+/// preempt while the path heap is invisible to the QuickJS allocator. One arc may not take more
+/// than this many elements; absurd geometries simply truncate (they render identically at any
+/// sane zoom anyway).
+const MAX_FLATTENED_ELEMENTS: usize = 16_384;
+
 pub fn invert(m: Affine) -> Option<Affine> {
   let det = m.determinant();
   if !det.is_finite() || det.abs() < SINGULAR_EPSILON {
@@ -188,8 +195,13 @@ impl Path {
   }
 
   fn append_arc(&mut self, m: Affine, arc: Arc) {
+    let mut pushed = 0usize;
     for el in arc.append_iter(ARC_TOLERANCE_PX / m.spectral_norm()) {
+      if pushed >= MAX_FLATTENED_ELEMENTS {
+        break;
+      }
       self.0.push(m * el);
+      pushed += 1;
     }
   }
 }

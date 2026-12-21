@@ -50,18 +50,31 @@ import org.telegram.ui.LauncherIconController
 
 
 object XgHooks {
+    // xgram: preInit/init run from Application.attach before any UI — a throw here is a boot crash
+    // loop with no recovery (the 20261220 anti-censorship pref incident). One broken helper must
+    // cost only itself, so every boot step is isolated.
+    private fun bootStep(tag: String, step: () -> Unit) {
+        try {
+            step()
+        } catch (t: Throwable) {
+            android.util.Log.e("XgHooks", "boot step '$tag' failed", t)
+        }
+    }
+
     @JvmStatic
     fun preInit(context: Context) {
         CrashReporter.install()
-        XgConfig.load(context)
+        bootStep("config load") { XgConfig.load(context) }
         // xgram: isTablet is read from AndroidUtilities' static block before the config exists, so re-apply it after loading
-        TabletModeHelper.sync()
-        AndroidUtilities.xg_resetTabletCache()
-        CrashReporter.collectNativeExit(context)
-        com.xgram.helpers.proxy.CensorshipHelper.init()
-        com.xgram.helpers.proxy.V2RayHelper.init()
-        com.xgram.helpers.proxy.FreeProxiesHelper.init()
-        com.xgram.helpers.proxy.ProxySubscriptionsHelper.init()
+        bootStep("tablet mode") {
+            TabletModeHelper.sync()
+            AndroidUtilities.xg_resetTabletCache()
+        }
+        bootStep("native exit sweep") { CrashReporter.collectNativeExit(context) }
+        bootStep("censorship") { com.xgram.helpers.proxy.CensorshipHelper.init() }
+        bootStep("v2ray") { com.xgram.helpers.proxy.V2RayHelper.init() }
+        bootStep("free proxies") { com.xgram.helpers.proxy.FreeProxiesHelper.init() }
+        bootStep("proxy subscriptions") { com.xgram.helpers.proxy.ProxySubscriptionsHelper.init() }
     }
 
     /**
@@ -70,32 +83,44 @@ object XgHooks {
      */
     @JvmStatic
     fun init(context: Context) {
-        FontHelper.init(context)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            FontHelper.installGlobal()
+        bootStep("fonts") {
+            FontHelper.init(context)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                FontHelper.installGlobal()
+            }
         }
-        syncDoubleTapDelay()
-        syncAnimationSpeed()
-        syncChatInputRowHeight()
-        com.xgram.helpers.archive.ArchiveScope.init()
-        (context.applicationContext as? android.app.Application)?.let { com.xgram.helpers.MemoryTrimHelper.init(it) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            MonetHelper.registerOverlayChangeReceiver(context)
-            MonetHelper.registerThemeReloadReceiver(context)
+        bootStep("layout sync") {
+            syncDoubleTapDelay()
+            syncAnimationSpeed()
+            syncChatInputRowHeight()
+        }
+        bootStep("archive scopes") { com.xgram.helpers.archive.ArchiveScope.init() }
+        bootStep("memory trim") {
+            (context.applicationContext as? android.app.Application)?.let { com.xgram.helpers.MemoryTrimHelper.init(it) }
+        }
+        bootStep("monet") {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MonetHelper.registerOverlayChangeReceiver(context)
+                MonetHelper.registerThemeReloadReceiver(context)
+            }
         }
         Utilities.globalQueue.postRunnable {
-            UpdateHelper.clearPendingIfInstalled()
-            ApkInstaller.dismissInstalledNotification()
+            bootStep("update sweep") {
+                UpdateHelper.clearPendingIfInstalled()
+                ApkInstaller.dismissInstalledNotification()
+            }
         }
         Utilities.globalQueue.postRunnable {
-            CloudSettingsHelper.attachAutoSyncListener()
-            ProxyVpnHelper.init(context)
-            UrlCleanerHelper.preload()
+            bootStep("cloud and proxy init") {
+                CloudSettingsHelper.attachAutoSyncListener()
+                ProxyVpnHelper.init(context)
+                UrlCleanerHelper.preload()
+            }
         }
-        com.xgram.helpers.download.BatchDownloadQueue.resumeIfNeeded()
-        if (BuildConfig.XG_BUILD_TYPE == "debug") SearchRegistry.verifySlugs()
+        bootStep("batch downloads") { com.xgram.helpers.download.BatchDownloadQueue.resumeIfNeeded() }
+        if (BuildConfig.XG_BUILD_TYPE == "debug") bootStep("slug check") { SearchRegistry.verifySlugs() }
         // #if PLUGINS
-        PluginManager.init(context)
+        bootStep("plugins") { PluginManager.init(context) }
         // #endif
     }
 
@@ -185,12 +210,17 @@ object XgHooks {
     @JvmStatic
     fun syncAnimationSpeed() {
         try {
+            // xgram: the slider legitimately writes 9999f for "instant", but an imported/corrupt
+            // value of 0 or a non-finite float would set an infinite/zero duration scale and
+            // break every AnimatedFloat — fall back to the default instead
+            val speed = XgConfig.ANIMATION_SPEED.value
+            val safe = if (speed.isFinite() && speed > 0f) speed else XgConfig.ANIMATION_SPEED.default
             Class.forName("android.animation.ValueAnimator")
                 .getMethod("setDurationScale", Float::class.javaPrimitiveType)
-                .invoke(null, systemAnimatorScale() / XgConfig.ANIMATION_SPEED.value)
+                .invoke(null, systemAnimatorScale() / safe)
+            AnimatedFloat.xg_multiplier = safe
         } catch (_: Throwable) {
         }
-        AnimatedFloat.xg_multiplier = XgConfig.ANIMATION_SPEED.value
     }
 
     @JvmStatic

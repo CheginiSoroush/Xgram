@@ -135,9 +135,12 @@ object SearchRegistry {
         }
     }
 
-    // xgram: collected (auto-discovered) targets, populated lazily during settings search
-    private val collectedTargets: MutableMap<String, Target> = mutableMapOf()
-    private val collectedItemIdToSlug: MutableMap<Int, String> = mutableMapOf()
+    // xgram: collected (auto-discovered) targets, populated lazily during settings search.
+    // ConcurrentHashMap: search-array building may run off-main (the maps are read back from the
+    // copy-link flow), and a plain HashMap race is cheap insurance away. putIfAbsent gives a
+    // deterministic first-page-wins mapping for cross-page id collisions.
+    private val collectedTargets: MutableMap<String, Target> = java.util.concurrent.ConcurrentHashMap()
+    private val collectedItemIdToSlug: MutableMap<Int, String> = java.util.concurrent.ConcurrentHashMap()
 
     fun deepLinkForItemId(itemId: Int): String? =
         (slugByItemId[itemId] ?: collectedItemIdToSlug[itemId])?.let { linkFor(it) }
@@ -203,8 +206,8 @@ object SearchRegistry {
                     if (targetBySlug.containsKey(slug)) continue
                     seenIds.add(id)
                     val synthetic = Entry(slug, itemId = id)
-                    collectedTargets[slug] = Target(page, synthetic)
-                    collectedItemIdToSlug[id] = slug
+                    collectedTargets.putIfAbsent(slug, Target(page, synthetic))
+                    collectedItemIdToSlug.putIfAbsent(id, slug)
                     extra.add(
                         ProfileActivity.SearchAdapter.SearchResult(
                             guidFor(slug),

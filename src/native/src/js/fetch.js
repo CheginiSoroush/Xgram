@@ -77,14 +77,14 @@
     }
 
     append(name, value) {
-      const entry = [natives.headerName(name), natives.headerValue(value)]
       this.#checkMutable()
+      const entry = [natives.headerName(name), natives.headerValue(value)]
       this.#list.push(entry)
     }
 
     delete(name) {
-      const key = natives.headerName(name)
       this.#checkMutable()
+      const key = natives.headerName(name)
       this.#list = this.#list.filter(([other]) => other !== key)
     }
 
@@ -103,9 +103,9 @@
     }
 
     set(name, value) {
+      this.#checkMutable()
       const key = natives.headerName(name)
       const normalized = natives.headerValue(value)
-      this.#checkMutable()
       const index = this.#list.findIndex(([other]) => other === key)
       if (index === -1) {
         this.#list.push([key, normalized])

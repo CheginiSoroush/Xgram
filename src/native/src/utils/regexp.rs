@@ -127,8 +127,17 @@ struct Compiled {
 }
 
 impl Regexp {
+  /// xgram: the compiled bytecode and the retained `/source/` string both scale with the pattern —
+  /// native memory the QuickJS heap ceiling never sees, and `lre_compile` work the turn-budget
+  /// interrupt (which only fires inside interpreted JS) cannot preempt. Sane patterns are far
+  /// below this.
+  pub(crate) const MAX_PATTERN_BYTES: usize = 8192;
+
   /// `flags` as `RegExp.prototype.flags` spells them; `d` and `g` mean nothing here
   pub(crate) fn new(source: &str, flags: &str) -> Result<Regexp, String> {
+    if source.len() > Self::MAX_PATTERN_BYTES {
+      return Err(format!("pattern may be at most {} bytes", Self::MAX_PATTERN_BYTES));
+    }
     let mut re_flags = 0;
     for flag in flags.chars() {
       re_flags |= match flag {

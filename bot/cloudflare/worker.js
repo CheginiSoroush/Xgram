@@ -634,7 +634,9 @@ async function adminPreview(chatId) {
     await sendMessage(chatId, '⚠️ Could not fetch the latest release.')
     return
   }
-  const text = buildReleaseText(rel).replace(`@${CHANNEL().replace('@', '')}`, '(preview — channel line removed from the private message)')
+  // xgram: `const text` reassigned below crashed /preview with a TypeError whenever the release
+  // had APK assets — i.e. always — and handleUpdate swallowed it, so the admin just got silence
+  let text = buildReleaseText(rel).replace(`@${CHANNEL().replace('@', '')}`, '(preview — channel line removed from the private message)')
   if (rel.assets.length) {
     text += `\n\n<b>Files on the release</b>\n` + rel.assets.map((a) => ` • ${esc(a.name)} — ${fmtSize(a.size)}`).join('\n')
   }
@@ -918,10 +920,15 @@ async function handleUpdate(u) {
     } else if (u.callback_query) {
       await onCallback(u.callback_query)
     } else if (u.my_chat_member) {
-      const s = u.my_chat_member.new_chat_member.status
-      const uid = u.my_chat_member.from.id
-      if (s === 'kicked') await markBlocked(uid)
-      if (s === 'member') await markBlocked(uid, false)
+      const mcm = u.my_chat_member
+      const s = mcm.new_chat_member.status
+      // xgram: only a private-chat block means the user blocked the bot themselves; in a group
+      // `from` is the acting admin and must not be marked blocked (matches the fly port)
+      if (mcm.chat.type === 'private' && mcm.new_chat_member.user.id === mcm.from.id) {
+        const uid = mcm.from.id
+        if (s === 'kicked') await markBlocked(uid)
+        if (s === 'member') await markBlocked(uid, false)
+      }
     }
   } catch (e) {
     console.log('[update] handler error:', e.message)
@@ -1003,9 +1010,11 @@ export default {
     }
     if (request.method !== 'POST') return new Response('method not allowed', { status: 405 })
 
-    // webhook authenticity: Telegram echoes the secret_token we pass to setWebhook
+    // webhook authenticity: Telegram echoes the secret_token we pass to setWebhook.
+    // xgram: fail closed — without a configured secret any internet POST would be processed as
+    // a Telegram update (forged blocks, KV pollution, feedback spam)
     const secret = _env.WEBHOOK_SECRET
-    if (secret && request.headers.get('x-telegram-bot-api-secret-token') !== secret) {
+    if (!secret || request.headers.get('x-telegram-bot-api-secret-token') !== secret) {
       return new Response('forbidden', { status: 403 })
     }
 

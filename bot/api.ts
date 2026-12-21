@@ -12,13 +12,15 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function call(method: string, init: RequestInit): Promise<any> {
   let lastErr: unknown
+  let rateLimited = 0
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(`${API()}/${method}`, init)
       const data: any = await res.json()
       if (data.ok) return data.result
       if (data.error_code === 429) {
-        await sleep((data.parameters?.retry_after ?? 3) * 1000)
+        rateLimited = data.parameters?.retry_after ?? 3
+        await sleep(rateLimited * 1000)
         continue
       }
       throw new TgError(data.error_code ?? 500, data.description ?? 'unknown error')
@@ -28,6 +30,10 @@ async function call(method: string, init: RequestInit): Promise<any> {
       await sleep(1500 * (attempt + 1))
     }
   }
+  // xgram: exhausting the attempts on 429s used to fall through to a generic
+  // 'network failure', so callers branching on TgError codes (broadcast backoff,
+  // 403 handling) lost the real reason — surface a 429 TgError instead
+  if (rateLimited > 0) throw new TgError(429, `rate limited (retry after ${rateLimited}s)`)
   throw lastErr ?? new Error('network failure')
 }
 
@@ -37,17 +43,6 @@ export function tg(method: string, params: Record<string, unknown> = {}) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(params),
   })
-}
-
-export function sendDocumentFile(chat: string | number, buf: ArrayBuffer, filename: string, caption?: string, parseMode = 'HTML') {
-  const form = new FormData()
-  form.append('chat_id', String(chat))
-  if (caption) {
-    form.append('caption', caption)
-    form.append('parse_mode', parseMode)
-  }
-  form.append('document', new Blob([buf]), filename)
-  return call('sendDocument', { method: 'POST', body: form })
 }
 
 export function kb(rows: Array<Array<{ text: string; callback_data?: string; url?: string }>>) {

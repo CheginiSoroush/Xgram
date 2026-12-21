@@ -11,7 +11,7 @@ use rquickjs::{Array, Ctx, Exception, Function, Object, Persistent, Result as Js
 use serde_json::{json, Map, Value as Json};
 
 use super::filters::{read_matcher, read_regex, Matcher, Probe, NEEDS_ANY};
-use crate::api::error::{self, call_callback, describe_js_error, format_thrown};
+use crate::api::error::{self, call_callback, describe_js_error, format_thrown, PluginErrorCode};
 use crate::api::telegram::account::{dispatch_account, AccountState};
 use crate::api::tl::proxy::json_parse_tl;
 use crate::api::ui::pages::{MenuAnchor, UiState};
@@ -60,6 +60,11 @@ pub(crate) struct TextEntities {
   rules: RwLock<Arc<Vec<Rule>>>,
   log: crate::Log,
 }
+
+/// xgram: compiled regexp bytecode lives on the native heap outside the QuickJS allocator, so the
+/// JS heap ceiling never bounds it — and these rules are matched for every rendered text on app
+/// threads. Mirrors the filter rule cap.
+const RULE_LIMIT: usize = 512;
 
 impl TextEntities {
   /// `{ token, start, end }` in registration order, offsets in utf-16 units, with the expanded
@@ -238,6 +243,12 @@ impl TextEntityState {
       return Err(Exception::throw_type(ctx, &format!("{WHAT}: secondaryCallback needs a callback, not a url")));
     }
 
+    // xgram: the compiled matchers below are native heap the QuickJS ceiling never sees
+    let held = self.entities.rules.read().unwrap_or_else(|e| e.into_inner()).len();
+    if held >= RULE_LIMIT {
+      return PluginErrorCode::QuotaExceeded(held as i64, RULE_LIMIT as i64)
+        .throw(ctx, &format!("{WHAT}: this plugin may hold at most {RULE_LIMIT} text entity rules"));
+    }
     let token = self.callbacks.alloc();
     if let Some(callback) = callback {
       self.callbacks.register(ctx, token, callback);

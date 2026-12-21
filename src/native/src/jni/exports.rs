@@ -416,9 +416,15 @@ fn with_engine_env<'local, T: Copy>(
 }
 
 fn with_engine<T>(ptr: jlong, fallback: T, f: impl FnOnce(&Engine) -> T) -> T {
-  let _deadline = arm(ENTRY_DEADLINE_MS);
+  // xgram: the deadline is armed only after the engine lease is acquired. `enter_engine(ptr, None)`
+  // waits unbounded for the lease; arming before that wait let a starved entry run its first JS
+  // statement with an already-expired deadline — an instant budget strike counted against the
+  // plugin (three strikes fault it), purely because another entry held the lease longer.
   match enter_engine(ptr, None) {
-    Some(engine) => f(&engine),
+    Some(engine) => {
+      let _deadline = arm(ENTRY_DEADLINE_MS);
+      f(&engine)
+    }
     None => fallback,
   }
 }
@@ -1607,10 +1613,11 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeEvaluate(
   filename: JString,
 ) -> jstring {
   in_env(&mut env, std::ptr::null_mut(), |env| {
-    let _deadline = arm(EVAL_DEADLINE_MS);
+    // armed after the lease, for the same reason as `with_engine` above
     let Some(engine) = enter_engine(ptr, None) else {
       return std::ptr::null_mut();
     };
+    let _deadline = arm(EVAL_DEADLINE_MS);
     let code = jstring_to_string(env, &code).into_bytes();
     let filename = jstring_to_string(env, &filename);
 
@@ -1665,10 +1672,11 @@ pub extern "system" fn Java_com_xgram_helpers_plugins_QuickJs_nativeEvaluateInsp
         clear_exception(env);
       });
     });
-    let _deadline = arm(EVAL_DEADLINE_MS);
+    // armed after the lease, for the same reason as `with_engine` above
     let Some(engine) = enter_engine(ptr, None) else {
       return;
     };
+    let _deadline = arm(EVAL_DEADLINE_MS);
     let code = jstring_to_string(env, &code).into_bytes();
     enter_js(&engine.ctx, |ctx| evaluate_inspected(&ctx, code, reply));
     engine.pump();

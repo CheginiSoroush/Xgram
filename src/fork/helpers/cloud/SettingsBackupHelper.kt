@@ -4,6 +4,7 @@ import com.xgram.helpers.XgPrefs
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.xgram.XgConfig
+import com.xgram.ConfigSanitizer
 import com.xgram.ui.settings.SettingsImportConfirmSheet
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
@@ -175,6 +176,10 @@ object SettingsBackupHelper {
                 }
             }
             for (item in XgConfig.items) item.load(XgConfig.prefs)
+            // xgram: the startup sanitizer only runs in XgConfig.load; an imported value lands here
+            // straight from JSON, so a corrupt backup (e.g. animation_speed = 0 or a non-finite
+            // float) would otherwise drive animations with Infinity/NaN for the whole session
+            ConfigSanitizer.loadAll(XgConfig.prefs, XgConfig.items)
             XgConfig.migrateDialogsFab()
 
             val sub = root.optJSONObject("stock")?.optJSONObject(STOCK_PREF_NAME) ?: return applied

@@ -7,14 +7,14 @@ use rquickjs::{Ctx, Exception, Function, Object, Result as JsResult, Value};
 use tgtext::TextWithEntities;
 
 use super::rpc::sends::{read_name, read_one_or_many, MAX_SAFE_INTEGER, MEDIA_KINDS, PEER_TYPES};
-use crate::api::error::{describe_js_error, report_callback_error};
+use crate::api::error::{describe_js_error, report_callback_error, PluginErrorCode};
 use crate::api::telegram::account::{dispatch_account, AccountState};
 use crate::api::tl::proxy::json_parse_tl;
 use crate::api::tl::text::{read_entities, read_entities_json, text_to_js};
 use crate::runtime::{enter_js, pump_jobs};
 use crate::sandbox::grants::{GrantHost, MATCH_EXACT};
 use crate::sandbox::registry::{make_disposer, noop_disposer, CallbackRegistry, Lifecycle};
-use crate::utils::arguments::stringify_json;
+use crate::utils::arguments::{array_len, stringify_json};
 use crate::utils::qjs::qjs_is_regexp;
 use crate::utils::regexp::{self, Regexp};
 
@@ -22,6 +22,14 @@ const WHAT: &str = "filterMessages";
 /// the app holds incoming messages back while it waits for verdicts, so each one must come quickly
 pub(crate) const FILTER_DEADLINE_MS: u64 = 50;
 const FILTER_KEYS: &[&str] = &["text", "html", "buttons", "sender", "peer", "media", "forward"];
+/// xgram: compiled regexp bytecode lives on the native heap outside the QuickJS allocator, so the
+/// JS heap ceiling never bounds it. Rules are also matched on app threads for every message, so a
+/// plugin must not accumulate thousands of them.
+const RULE_LIMIT: usize = 512;
+/// xgram: `lre_compile` is unbounded native work that the turn-budget interrupt (which only fires
+/// inside interpreted JS) cannot preempt — the read loop checks the deadline between matchers so
+/// one call cannot hold the engine thread for minutes compiling pathological patterns.
+const MATCHERS_LIMIT: usize = 512;
 
 /// bits of [FilterHost::message_filters_changed]: what the app has to read off a message for the
 /// plugin's rules to see it
@@ -255,6 +263,12 @@ impl FilterState {
     if let Some(callback) = callback {
       self.callbacks.register(ctx, token, callback);
     }
+    // xgram: the compiled matchers below are native heap the QuickJS ceiling never sees
+    let held = self.rules.rules.read().unwrap_or_else(|e| e.into_inner()).len();
+    if held + matchers.len() > RULE_LIMIT {
+      return PluginErrorCode::QuotaExceeded((held + matchers.len()) as i64, RULE_LIMIT as i64)
+        .throw(ctx, &format!("{WHAT}: this plugin may hold at most {RULE_LIMIT} filter rules"));
+    }
     let (needs, _) = self.rules.update(|rules| {
       rules.extend(matchers.into_iter().map(|matcher| Rule {
         group: token,
@@ -356,13 +370,29 @@ fn read_verdict<'js>(ctx: &Ctx<'js>, value: Value<'js>) -> JsResult<Verdict> {
   } else {
     let rewrite = rewrite.as_object().ok_or_else(invalid)?;
     let text: Value = rewrite.get("text")?;
-    TextWithEntities {
-      text: text
-        .as_string()
-        .ok_or_else(|| Exception::throw_type(ctx, "rewrite.text must be a string"))?
-        .to_string()?,
-      entities: read_entities(ctx, &rewrite.get("entities")?)?,
-    }
+    let text = text
+      .as_string()
+      .ok_or_else(|| Exception::throw_type(ctx, "rewrite.text must be a string"))?
+      .to_string()?;
+    let mut entities = read_entities(ctx, &rewrite.get("entities")?)?;
+    // xgram: the app hands rewrite entities to stock entity rendering. tgtext clamps internally,
+    // but the serialized verdict also reaches paths that do not — clip here so an entity can never
+    // point past the text it rewrites.
+    let max = text.encode_utf16().count() as i64;
+    entities.retain_mut(|entity| {
+      let offset = entity.offset.max(0);
+      if offset >= max {
+        return false;
+      }
+      let length = (entity.length.max(0)).min(max - offset);
+      if length <= 0 {
+        return false;
+      }
+      entity.offset = offset;
+      entity.length = length;
+      true
+    });
+    TextWithEntities { text, entities }
   };
   Ok(Verdict::Rewrite(stringify_json(
     ctx,
@@ -378,7 +408,18 @@ fn read_matchers<'js>(ctx: &Ctx<'js>, filter: &Value<'js>) -> JsResult<Vec<Match
   if filters.is_empty() {
     return Err(Exception::throw_type(ctx, &format!("{WHAT}: the filter list must not be empty")));
   }
-  filters.iter::<Value>().map(|filter| read_matcher(ctx, WHAT, &filter?)).collect()
+  let len = array_len(ctx, filters, WHAT)?;
+  if len > MATCHERS_LIMIT {
+    return Err(Exception::throw_type(ctx, &format!("{WHAT}: at most {MATCHERS_LIMIT} filters in one call")));
+  }
+  let mut matchers = Vec::with_capacity(len);
+  for filter in filters.iter::<Value>() {
+    if crate::sandbox::limits::is_past_deadline() {
+      return Err(Exception::throw_type(ctx, &format!("{WHAT}: the filter read ran out of time")));
+    }
+    matchers.push(read_matcher(ctx, WHAT, &filter?)?);
+  }
+  Ok(matchers)
 }
 
 /// unknown keys are refused: a misspelled field would otherwise widen the rule to every message
