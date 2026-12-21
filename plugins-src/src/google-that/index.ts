@@ -69,8 +69,8 @@ xg.interceptSendMessage({}, ctx => {
   const engine = ENGINES[engineIndex()]
   const url = engine.url + encodeURIComponent(query)
   const parts = [
-    xg.utils.md`*${t('query')}:* \`${query}\``,
-    xg.utils.md`*${t('engine')}:* ${engine.name}`,
+    xg.utils.md`**${t('query')}:** \`${query}\``,
+    xg.utils.md`**${t('engine')}:** ${engine.name}`,
     xg.utils.md`[${t('result')}](${url})${suffixOn() ? t('click') : ''}`,
   ]
   ctx.message.text = xg.utils.joinTextWithEntities(parts, '\n')

@@ -6,8 +6,8 @@
 // - Media lookup goes through the account API (getMessages + downloadMedia) instead of raw
 //   FileLoader polling: cache hit via getMessageFile, otherwise the app downloader handles it.
 // - The multipart body is assembled by hand (no FormData dependency) from the downloaded bytes.
-// - The engine's per-request fetch cap (32 MB) replaces the original's 30 s socket timeout as
-//   the practical size limit; larger files fail with a clear bulletin.
+// - The 16 MB arrayBuffer read cap replaces the original's 30 s socket timeout as
+//   the practical size limit; larger files fail with a clear size-check bulletin.
 // - ru/en locales become en/ru/fa driven by the app language; the "mono format" setting is kept.
 
 import { loadJson, makeT, saveJson, type Strings } from '../shared/util.js'
@@ -28,7 +28,7 @@ const STRINGS: Strings = {
   failed: { en: 'Upload failed: {e}', ru: 'Ошибка загрузки: {e}', fa: 'بارگذاری ناموفق بود: {e}' },
   connection: { en: 'Could not connect to x0.at — check your internet', ru: 'Не удалось подключиться к x0.at — проверьте интернет', fa: 'اتصال به x0.at ممکن نشد — اینترنت را بررسی کنید' },
   timeout: { en: 'Request to x0.at timed out — try again', ru: 'Запрос к x0.at превысил время ожидания — попробуйте ещё', fa: 'درخواست به x0.at زمان زیادی برد — دوباره تلاش کنید' },
-  tooBig: { en: 'The file exceeds the engine request limit (32 MB)', ru: 'Файл больше лимита запроса движка (32 МБ)', fa: 'حجم فایل از سقف درخواست موتور (۳۲ مگابایت) بیشتر است' },
+  tooBig: { en: 'The file exceeds the upload limit (16 MB)', ru: 'Файл больше лимита загрузки (16 МБ)', fa: 'حجم فایل از سقف آپلود (۱۶ مگابایت) بیشتر است' },
   yourLink: { en: 'Your link:', ru: 'Ваша ссылка:', fa: 'لینک شما:' },
   sent: { en: 'Link sent', ru: 'Ссылка отправлена', fa: 'لینک ارسال شد' },
 }
@@ -64,9 +64,11 @@ function multipartBody(bytes: Uint8Array, fileName: string): { body: Uint8Array;
 
 async function uploadFile(message: xg.Message): Promise<string> {
   const file = await xg.account().downloadMedia(message)
+  // the engine caps one arrayBuffer read at 16 MB — check the size first so over-limit
+  // files get the too-big bulletin instead of a raw engine error
+  if (file.size > 16 * 1024 * 1024) throw new Error('too-big')
   const buffer = await file.arrayBuffer()
   const bytes = new Uint8Array(buffer)
-  if (bytes.length > 32 * 1024 * 1024) throw new Error('too-big')
   const fileName = (file.name && file.name !== '') ? file.name : `media-${message.id}`
   const { body, contentType } = multipartBody(bytes, fileName)
   const response = await fetch(X0_URL, {

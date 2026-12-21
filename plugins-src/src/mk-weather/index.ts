@@ -142,13 +142,15 @@ async function fetchWeatherCard(city: string, key: string): Promise<string> {
 xg.interceptSendMessage({}, ctx => {
   const text = ctx.message.text.text.trim()
   const lower = text.toLowerCase()
-  const isKey = lower.startsWith('.weatherkey ')
+  // .weatherkey must be matched before the .weather prefix, otherwise the key command
+  // (with or without a trailing space) is swallowed by the weather lookup
+  const isKey = lower.startsWith('.weatherkey') && (lower.length === 11 || /\s/.test(lower.slice(11)))
   const isWeather = lower.startsWith('.weather') || lower.startsWith('.погода')
   if (!isKey && !isWeather) return 'send'
   const replyTo = ctx.message.reply?.messageId
 
   if (isKey) {
-    const key = text.slice('.weatherkey '.length).trim()
+    const key = lower.length === 11 ? '' : text.slice('.weatherkey'.length).trim()
     if (key === '') {
       void xg.ui.bulletin({ text: t('keyEmpty'), icon: xg.icons.animation('error') })
     } else {

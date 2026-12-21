@@ -236,6 +236,9 @@ async function scanTracks(): Promise<Track[]> {
     for (let i = 0; i < cap; i++) {
       const tr = tracks[i]
       let mmr: any = null
+      // yield between files: hundreds of MediaMetadataRetriever calls in one turn would blow
+      // the engine's turn-time budget and get the scan killed mid-way
+      if (i > 0 && i % 25 === 0) await new Promise<void>(resolve => setTimeout(resolve, 0))
       try {
         mmr = new Mmr()
         mmr.call('setDataSource', tr.path)
@@ -383,6 +386,7 @@ function openSurfacePicker(peer: number, chatName: string): void {
   let mode = 0
   let scanned = false
   let jobStarted = false
+  let closed = false
 
   const matchesQuery = (tr: Track): boolean => {
     if (query === '') return true
@@ -513,6 +517,7 @@ function openSurfacePicker(peer: number, chatName: string): void {
       },
     },
     onClose: () => {
+      closed = true
       if (!jobStarted) running = false
     },
   })
@@ -528,6 +533,12 @@ function openSurfacePicker(peer: number, chatName: string): void {
     }
     tracks = scannedTracks ?? []
     scanned = true
+    // the user may have closed the surface while the scan was running: touching a disposed
+    // surface throws handle-expired outside any catch
+    if (closed) {
+      running = false
+      return
+    }
     if (tracks.length === 0) {
       surface.dispose()
       void xg.ui.bulletin({ text: t('noFiles'), icon: xg.icons.animation('error') }).catch(() => {})
@@ -554,6 +565,7 @@ function openLegacyPicker(peer: number, chatName: string): void {
   let mode = 0
   let scanned = false
   let jobStarted = false
+  let pageClosed = false
 
   const matchesQuery = (tr: Track): boolean => {
     if (query === '') return true
@@ -656,6 +668,7 @@ function openLegacyPicker(peer: number, chatName: string): void {
       },
     },
     onClose: () => {
+      pageClosed = true
       if (!jobStarted) running = false
     },
   })
@@ -671,6 +684,11 @@ function openLegacyPicker(peer: number, chatName: string): void {
     }
     tracks = scannedTracks ?? []
     scanned = true
+    // the user may have left the page while the scan was running
+    if (pageClosed) {
+      running = false
+      return
+    }
     if (tracks.length === 0) {
       page.dispose()
       void xg.ui.bulletin({ text: t('noFiles'), icon: xg.icons.animation('error') }).catch(() => {})

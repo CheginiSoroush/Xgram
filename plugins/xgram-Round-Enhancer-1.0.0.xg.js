@@ -652,6 +652,10 @@ try {
     after(ctx) {
       const view = ctx.thisObject;
       if (view === null) return;
+      if (currentView !== view) {
+        currentView = null;
+        barButtons = [];
+      }
       currentView = view;
       if (!cfg.liveSwitcher) return;
       runOnUi(() => buildBar(view));
@@ -660,6 +664,10 @@ try {
 } catch (error) {
   console.warn("round-enhancer: camera view hook unavailable", error);
 }
+xg.onUnload(() => {
+  currentView = null;
+  barButtons = [];
+});
 try {
   const CreateVideoFormat = MediaFormatCls.getDeclaredMethod("createVideoFormat(Ljava/lang/String;II)Landroid/media/MediaFormat;");
   xg.xposed.hookMethod(CreateVideoFormat, {

@@ -167,13 +167,15 @@ async function createTimer() {
     return;
   }
   const list = entries();
+  const chat = currentChat;
+  currentChat = null;
   list.push({
     id: `t-${Date.now()}`,
     kind: "timer",
     name: name.trim() === "" ? String(list.length + 1) : name.trim(),
-    notifyChat: currentChat !== null,
-    dialogId: currentChat?.dialogId ?? null,
-    topicId: currentChat?.topicId ?? null,
+    notifyChat: chat !== null,
+    dialogId: chat?.dialogId ?? null,
+    topicId: chat?.topicId ?? null,
     running: true,
     finished: false,
     elapsedMs: 0,
@@ -263,9 +265,9 @@ var page = xg.ui.settingsPage({
                 const fresh = entries().find((item) => item.id === entry.id);
                 if (fresh === void 0) return;
                 fresh.notifyChat = !fresh.notifyChat;
-                if (fresh.notifyChat && currentChat !== null) {
-                  fresh.dialogId = currentChat.dialogId;
-                  fresh.topicId = currentChat.topicId;
+                if (!fresh.notifyChat) {
+                  fresh.dialogId = null;
+                  fresh.topicId = null;
                 }
                 saveEntries(entries().map((item) => item.id === fresh.id ? fresh : item));
                 page.invalidate();

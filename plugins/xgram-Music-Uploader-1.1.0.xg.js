@@ -9,7 +9,7 @@
 // @grant        unsafe.jvm
 // @grant        account.read(history, dialogs, peers, messages)
 // @grant        account.write(send, delete)
-// @grant        fs
+// @grant        unsafe.fs
 // @plugin-api   1
 // @platform     android
 // @xg-tags      media
@@ -208,6 +208,7 @@ async function scanTracks() {
     for (let i = 0; i < cap; i++) {
       const tr = tracks[i];
       let mmr = null;
+      if (i > 0 && i % 25 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
       try {
         mmr = new Mmr();
         mmr.call("setDataSource", tr.path);
@@ -345,6 +346,7 @@ function openSurfacePicker(peer, chatName) {
   let mode = 0;
   let scanned = false;
   let jobStarted = false;
+  let closed = false;
   const matchesQuery = (tr) => {
     if (query === "") return true;
     const q = query.toLowerCase();
@@ -470,6 +472,7 @@ function openSurfacePicker(peer, chatName) {
       }
     },
     onClose: () => {
+      closed = true;
       if (!jobStarted) running = false;
     }
   });
@@ -483,6 +486,10 @@ function openSurfacePicker(peer, chatName) {
     }
     tracks = scannedTracks ?? [];
     scanned = true;
+    if (closed) {
+      running = false;
+      return;
+    }
     if (tracks.length === 0) {
       surface.dispose();
       void xg.ui.bulletin({ text: t("noFiles"), icon: xg.icons.animation("error") }).catch(() => {
@@ -508,6 +515,7 @@ function openLegacyPicker(peer, chatName) {
   let mode = 0;
   let scanned = false;
   let jobStarted = false;
+  let pageClosed = false;
   const matchesQuery = (tr) => {
     if (query === "") return true;
     const q = query.toLowerCase();
@@ -609,6 +617,7 @@ function openLegacyPicker(peer, chatName) {
       }
     },
     onClose: () => {
+      pageClosed = true;
       if (!jobStarted) running = false;
     }
   });
@@ -622,6 +631,10 @@ function openLegacyPicker(peer, chatName) {
     }
     tracks = scannedTracks ?? [];
     scanned = true;
+    if (pageClosed) {
+      running = false;
+      return;
+    }
     if (tracks.length === 0) {
       page.dispose();
       void xg.ui.bulletin({ text: t("noFiles"), icon: xg.icons.animation("error") }).catch(() => {

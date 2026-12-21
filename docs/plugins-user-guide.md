@@ -160,6 +160,8 @@ Send these in the message field:
 | **Doc Viewer** | In-app PDF/DOCX/XLSX/text/code/archive viewer |
 | **Persian Typography** | Fixes outgoing Persian text: half-spaces, Arabic → Persian letters, punctuation spacing |
 | **Web Companion** | Stage-C web-API demo: browser page with a bridge button, a persistent web tab, and a message log |
+| **Video Feed** | Stage-B motion demo: a snap pager of post cards (likes on tap, feed grows at the end) plus an infinite scroll log |
+| **Kanban** | Stage-B drag demo: a 3-column board with native drag-and-drop that survives restarts |
 | **Hooks Demo** | Stage-D view-hooks demo: selection, search, share, a neon media loader and a caret glow, with a browsable event log |
 | **No Vibration** *(deprecated)* | Separate switches for haptics/vibration/notification vibration |
 | **Text animation** *(deprecated)* | Animated typing in the input |
@@ -226,4 +228,4 @@ Send these in the message field:
 
 **Do plugins survive app updates?** Yes.
 
-**Where to report problems?** [t.me/xgramapp](https://t.me/xgramapp) or [GitHub issues](https://github.com/CheginiSoroush/Xgram/issues) — include the plugin name and app version.
+**Where to report problems?** [GitHub issues](https://github.com/CheginiSoroush/Xgram/issues) — include the plugin name and app version.

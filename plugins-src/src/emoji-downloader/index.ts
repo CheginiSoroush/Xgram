@@ -40,17 +40,21 @@ const DIRECTORY_PICTURES = 0
 const DIRECTORY_VIDEO = 1
 const DIRECTORY_DOWNLOADS = 2
 
-// One listener class; the action it runs is swapped per menu item through `currentAction`.
-let currentAction: (() => void) | null = null
+// One listener class; the action it runs is captured per instance through an int index into
+// `actions` (a shared module variable here would be overwritten by the second menu item and
+// both rows would run the copy-id action).
+const actions: Array<() => void> = []
 
 const ClickListener = xg.jvm.defineClass({
   interfaces: [OnClickListener],
+  fields: { actionIndex: 'int' },
   methods: {
     onClick: {
       params: ['android.view.View'],
       returns: 'void',
-      body() {
-        if (currentAction !== null) currentAction()
+      body(self) {
+        const action = actions[Number(self.getField('actionIndex'))]
+        if (action !== undefined) action()
       },
     },
   },
@@ -146,9 +150,11 @@ function addMenuItem(menu: JavaObject, viewer: JavaObject, document: JavaObject,
     provider = viewer.getField('resourcesProvider')
   } catch {
   }
-  currentAction = action
+  actions.push(action)
+  const listener = new ClickListener()
+  listener.setField('actionIndex', actions.length - 1)
   const item = ActionBarMenuItem.callStatic('addItem', menu, iconId(viewer, iconRes), title, false, provider)
-  item.call('setOnClickListener', new ClickListener())
+  item.call('setOnClickListener', listener)
 }
 
 // The anonymous Runnable ContentPreviewViewer posts to show the long-press menu; running

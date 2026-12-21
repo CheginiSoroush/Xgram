@@ -182,7 +182,7 @@ export default defineConfig({
           en: 'Downloads every music track in a chat in one tap, through the built-in downloader',
           fa: 'همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند',
         },
-        grants: ['account.read(history, dialogs, peers, messages)'],
+        grants: ['account.read(history, dialogs, peers, messages)', 'unsafe.fs'],
       },
     },
     'templates': {
@@ -214,7 +214,7 @@ export default defineConfig({
           en: 'Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat',
           fa: 'به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت',
         },
-        grants: ['onUpdate(new_message)', 'account.read(dialogs)'],
+        grants: ['onUpdate(new_message)', 'account.read(dialogs, peers)'],
       },
     },
     'auto-replace': {
@@ -326,7 +326,7 @@ export default defineConfig({
           en: 'Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key',
           fa: 'آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد',
         },
-        grants: ['interceptSendMessage', 'fetch(api.openweathermap.org)', 'fetch(ipwho.is)'],
+        grants: ['interceptSendMessage', 'account.write(send)', 'fetch(api.openweathermap.org)', 'fetch(ipwho.is)'],
       },
     },
     'extera-fetch': {
@@ -342,7 +342,7 @@ export default defineConfig({
           en: 'Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details',
           fa: 'با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه',
         },
-        grants: ['interceptSendMessage', 'unsafe.jvm'],
+        grants: ['interceptSendMessage', 'account.read(self)', 'account.write(send)', 'unsafe.jvm'],
       },
     },
     'group-auto-tag': {
@@ -486,7 +486,7 @@ export default defineConfig({
           en: 'Searches modrinth.com from the chat with the .srcmod/.srctp/.srcplug/.srcdata/.srcshd commands and sends the top hit as a card',
           fa: 'با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد',
         },
-        grants: ['interceptSendMessage', 'fetch(api.modrinth.com)'],
+        grants: ['interceptSendMessage', 'account.write(send)', 'fetch(api.modrinth.com)'],
       },
     },
     'simple-photo-link': {
@@ -578,7 +578,7 @@ export default defineConfig({
           'unsafe.jvm',
           'account.read(history, dialogs, peers, messages)',
           'account.write(send, delete)',
-          'fs',
+          'unsafe.fs',
         ],
       },
     },

@@ -7,6 +7,7 @@
 // @description:fa آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد
 // @icon         xg://star
 // @grant        interceptSendMessage
+// @grant        account.write(send)
 // @grant        fetch(api.openweathermap.org)
 // @grant        fetch(ipwho.is)
 // @plugin-api   1
@@ -143,12 +144,12 @@ async function fetchWeatherCard(city, key) {
 xg.interceptSendMessage({}, (ctx) => {
   const text = ctx.message.text.text.trim();
   const lower = text.toLowerCase();
-  const isKey = lower.startsWith(".weatherkey ");
+  const isKey = lower.startsWith(".weatherkey") && (lower.length === 11 || /\s/.test(lower.slice(11)));
   const isWeather = lower.startsWith(".weather") || lower.startsWith(".погода");
   if (!isKey && !isWeather) return "send";
   const replyTo = ctx.message.reply?.messageId;
   if (isKey) {
-    const key = text.slice(".weatherkey ".length).trim();
+    const key = lower.length === 11 ? "" : text.slice(".weatherkey".length).trim();
     if (key === "") {
       void xg.ui.bulletin({ text: t("keyEmpty"), icon: xg.icons.animation("error") });
     } else {

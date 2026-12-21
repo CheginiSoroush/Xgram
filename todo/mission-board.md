@@ -673,3 +673,35 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] ران ۵۰۸۰۴۶۲۶۹۲۰ (پس از dispatch ران ۵۰۸۰۴۶۰۱۵۲۶): سبز کامل — **ریلیز live: v13.4.6-release.30** (versionCode 2026122120 > 2026122110): xgram-arm64 (66.7MB) + xgram-plugins-arm64 (70.3MB)؛ متغیرها توسط CI بامپ شد
 - [x] نکتهٔ زیرساخت: شل سشن اصلی وسط راند از کار افتاد — مراحل بیلد/انتشار با زیرعامل‌ها اجرا و هر گام مستقل راستی‌آزمایی شد
 - deferred برای راندهای بعد: توازن لایهٔ TL (TLRPC آپ‌استریم ۲۳۷، سرویس رسمی اسکیما فقط تا ۲۲۵ می‌دهد، tl-names سندباکس ۲۰۷ — پین گارد حذف شد و فقط کف شمارش‌ها ماند؛ regen واقعی نیازمند worktree)، ترتیب ورودی‌های catalog.json کانونی نیست، xg verify به CI وصل نیست، آینهٔ UsageScanner در CLI (چک گرانت-مصرف در CI)، سورس web-companion در plugins-src نیست (باندل-تنها)، کف‌های مطلق گارد generate-tل بعد از بامپ آپ‌استریم بازبینی شود
+
+## راند ۸ — ممیزی پلاگین‌های سوردار باقی‌مانده + دارایی‌های غیر-پلاگین (۲۰۲۶-۱۲-۲۱، فرمان کاربر «بخش های دیگه هم بررسی کن» + اختیار کامل)
+دامنه: هر ۳۵ سورسِ پلاگینِ خارج از دامنهٔ راند ۷ (۳۸ سورس − ۳ موردِ ممیزی‌شده) با دو عامل ممیزی موازی در برابر قرارداد SDK راستی‌آزمایی شد + عامل سوم برای drift باندل/کاتالوگ + عامل چهارم برای docs/fastlane/workflows/changelogs. قبل از هر فیکس، یافته در کد واقعی بازبینی مستقل شد؛ یک ادعای عامل ممیزی (خرابی bot/fly.toml) فالس-پوزیتیو grep بود و رد شد، یک ادعای دیگر (google-that «درست») خلاف کد بود و همان الگو فیکس شد.
+- [x] **۲۶ باندل بازسازی و کاتالوگ همگام شد** (sha256/size/grants) — تأیید ۴۹/۴۹ کاتالوگ و drift صفر برای ۱۲ مورد دست‌نخورده؛ فیکس‌های اصلی:
+  1) emoji-downloader (HIGH): هر دو ردیف منو آخرین اکشن را اجرا می‌کردند — `currentAction` global توسط آیتم دوم بازنویسی می‌شد؛ اکشن حالا per-instance با فیلد int-index
+  2) گرانت‌های گمشده که مسیر اصلی پلاگین را مرده بود: mk-weather و modrinth-search بدون `account.write(send)` (sendMessage پرتاب می‌شد و با پیام گمراه‌کنندهٔ «network error» بلعیده می‌شد)، music-uploader بدون `unsafe.fs` (مسیرهای MediaStore رد می‌شد → «Sent 0, failed N» همیشه)، extera-fetch بدون `account.read(self)` و `account.write(send)`، keyword-ping بدون `account.read(peers)` (اسم چت هرگز رزولو نمی‌شد)، playlist-downloader بدون `unsafe.fs`
+  3) playlist-downloader (MED): فایل دانلودشده دور ریخته می‌شد (blob store، GC) — حالا downloadMediaToFile → fs.write به `android.getMediaDir('audios')` با نام امن‌شده از attributes
+  4) notes-vault (MED): rename نوت >1MB محتوا را با `""` بازنویسی می‌کرد (Contents API `encoding:none` برمی‌گرداند) — getNote حالا خطای صریح می‌دهد
+  5) کارت‌های markdown که به‌صورت متن خام می‌رفتند: extera-fetch (bold + escape `_`)، extera-git (`.text` همهٔ entities لینک را می‌ریخت + ستاره‌های تک در interpolation)، anilist (لینک‌های کپشن)، templates (`**markdown**` وعدهٔ UI)، advcalc (BMI)، google-that، direct-links (ستاره‌های تک) — همه با `md()`/`joinTextWithEntities` به TextWithEntities درست رسیدند؛ ستاره‌های تک (`*x:*`) که پارسر mtcute نمی‌شناسد به `**` تبدیل شد
+  6) delete-from-gallery (MED): حذف پس از تایمر ثابت با آپلود مسابقه می‌رفت (ویدیوی بزرگ روی شبکهٔ کند) — polling وضعیت استوک `isUploadingMessageIdDialog/isSendingMessageIdDialog` از ChatActivity.getDialogId (هر سه در آپ‌استریم پین‌شده تأیید)؛ fallback به تایمر قدیمی اگر state خوانا نبود
+  7) chat-analytics (MED): retention unset → `Number(null)=0` → «Forever» و prune ناپ — حالا unset = 90 (اختیار صریح Forever حفظ)
+  8) timers (MED): currentChat stale باعث می‌شد «Timer finished» به چتی بی‌ربط برود — binding حالا یک‌بار مصرف است؛ toggle هم دیگر از مقدار کهنه استفاده نمی‌کند
+  9) simple-photo-link (MED): چک ۳۲MB بعد از `arrayBuffer()` بود (سقف خواندن ۱۶MB) — چک اندازه اول + پیام درست + متن‌ها به ۱۶MB
+  10) mk-weather: `.weatherkey` بدون فاصله انتهایی توسط پیشوند `.weather` بلعیده می‌شد — ترتیب تطبیق درست شد
+  11) music-uploader: ۵۰۰ فراخوان همگام MediaMetadataRetriever در یک turn (بودجهٔ turn) — yield هر ۲۵ فایل؛ dispose سطح بسته‌شده (handle-expired) با فلگ closed/pageClosed گارد شد
+  12) mango-soundpad: پنل overlay بعد از غیرفعال‌سازی پلاگین روی صفحه می‌ماند — `xg.onUnload` → hide
+  13) text-styler: `.st` بدون آرگومان خود دستور را به چت می‌فرستد — حالا drop (هر دو مسیر پیکر)
+  14) anilist: `.animelist/.animation` هم ق联 می‌شد — الگوی `/^(?:\.anime|\.аниме)(?:\s|$)/`
+  15) direct-links: regex حرص‌بخار چند URL را یکی می‌کرد — `/https?:\/\/\S+/g`
+  16) round-enhancer: currentView/barButtons هرگز پاک نمی‌شد (نشتی view tree) — clear بین سازنده‌ها + onUnload
+  17) video-feed: invalidate سطح بسته‌شده در تایمر ۲۵۰ms — فلگ closed
+  18) download-eta: نشتی بی‌کران cellKeys — سقف ۲۵۶ با evict همزمان با stats
+  19) media-saver: اسکن iterHistory بدون try/catch (ردای unhandled)؛ message-cleaner: حلقهٔ حذف بدون هندل خطا (خلاصهٔ نهایی هیچ‌وقت نمی‌آمد) — هر دو فیکس شد
+  20) randomizer: بازهٔ نامعتبر مثل «1-10 extra» به‌عنوان انتخاب echo می‌شد — حالا پیام invalid
+  21) advcalc: `√(expr)` advertised ولی پشتیبانی نمی‌شد؛ notation علمی (1e9) توسط validator رد می‌شد؛ `.calc\t` ارسال خام می‌شد
+- [x] عامل drift: هر ۳۸ سورس rebuild و با باندل کامیت‌شده بایت‌به‌بایت مقایسه شد — قبل از فیکس ۳۸/۳۸ MATCH (باندل‌های کهنهٔ باقی‌مانده صفر)، کاتالوگ ۴۹/۴۹ (sha/size/grants/header) و صفر orphan دوطرفه؛ ۱۱ باندل-تنها هر سه چک (نام هوک، null-safety، نشتی listener) پاس
+- [x] دارایی‌های غیر-پلاگین: docs/README.md — لینک دامنهٔ مردهٔ xgram.app به Pages زندهٔ 200 بازگشت، ۵ ردیف SKILL.md ناموجود به ۲ ردیف واقعی scripts/ رسید؛ راهنمای کاربر (en+fa) — دو ردیف جاافتادهٔ Video Feed/Kanban اضافه و هندل پشتیبانی placeholder (`t.me/xgramapp` طبق apk.yml) به GitHub issues؛ fastlane — `title.txt` + `changelogs/2026122120.txt` (۴۶۷/۵۰۰ کاراکتر از release.30) اضافه، تناقض لایسنس GPL-2.0↔MIT اصلاح، هدینگ markdown حذف؛ README — ادعای بی‌پشتوانهٔ «new in the latest release» به «recently added» رسید (آن ۵ قابلیت هیچ‌وقت در چنج‌لاگی نیامده بود)
+- [x] workflows/changelogs: تمیز — بدون مسیر مرده، بدون drift versionCode بین apk.yml و version.ts، هر ۱۵ چنج‌لاگ fa/en متقارن با پارسر مخزن
+- [x] رد شد پس از راستی‌آزمایی: «خرابی [mounts] در bot/fly.toml» — فایل TOML سالم است؛ ادعا فالس-پوزیتیو grep بود
+- [x] اعتبارسنجی: `xg check` با typecheck کامل سبز (۳۸/۳۸)، node --check هر ۴۹ باندل پاس، کاتالوگ ۴۹/۴۹ OK، check-translations صفر (۹ لوکال، ۲۶۹۲ کلید)، xgramchecker --res-only پاس، lint-patches بیس‌لاین دقیق (۲+۱۳۷)
+- [x] تست دستگاهی سمت کاربر پیشنهادی: منوی لمس طولانی ایموجی (دانلود واقعاً دانلود می‌کند)، `.weather` و `.srcmod` (ارسال کارت)، آپلود موسیقی از Music Uploader، «ارسال و حذف» با ویدیوی بزرگ روی شبکهٔ کند (فایل بعد از پایان آپلود حذف می‌شود)، دانلود پلی‌لیست (فایل‌ها در پوشهٔ صداها)، rename نوت بزرگ در Notes Vault (خطای صریح به‌جای خالی‌شدن)، غیرفعال‌کردن Mango SoundPad حین نمایش پنل (پنل محو می‌شود)، `.st` تنها (دستور به چت نمی‌رود)
+- [x] کمیت و پوش **بدون تگ `[release]`** — dispatch ریلیز بعدی با فرمان کاربر

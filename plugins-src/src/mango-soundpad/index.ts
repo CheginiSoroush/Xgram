@@ -884,4 +884,10 @@ const page = xg.ui.settingsPage({
 
 xg.registerSettings(page)
 
+// the overlay panel is added through raw WindowManager calls the engine cannot clean up:
+// hide it explicitly, or it stays on screen after the plugin is disabled/uninstalled
+xg.onUnload(() => {
+  panel.hide()
+})
+
 console.log('mango-soundpad ready')

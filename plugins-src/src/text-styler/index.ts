@@ -367,16 +367,17 @@ xg.interceptSendMessage({ text: COMMAND }, async ({ message }): Promise<'send' |
   const keys = Object.keys(LABELS) as StyleKey[]
 
   // `.st` with no argument: open the picker and remember the choice as the default.
+  // the command itself must never reach the chat, whichever way the picker closes
   if (rest === '') {
     const index = await xg.ui.chooser({
       title: t('pick'),
       items: keys.map(key => ({ text: LABELS[key] })),
     })
-    if (index === null) return 'send'
+    if (index === null) return 'drop'
     const key = keys[index] ?? DEFAULT_STYLE
     saveJson(SET_DEFAULT, key)
     void xg.ui.bulletin({ text: t('saved').replace('{s}', LABELS[key]), icon: xg.icons.animation('success') }).catch(() => {})
-    return 'send'
+    return 'drop'
   }
 
   // `.st <style> <text>` when the first word names a style; otherwise the default style on all of it.

@@ -171,6 +171,7 @@ function openLog(): void {
 
   let count = 0
   let loading = false
+  let logClosed = false
 
   const surface = xg.ui.surface({
     title: t('logTitle'),
@@ -193,6 +194,7 @@ function openLog(): void {
           if (loading || count >= LOG_CAP) return
           loading = true
           setTimeout(() => {
+            if (logClosed) return
             count = Math.min(count + LOG_CHUNK, LOG_CAP)
             loading = false
             surface.invalidate()
@@ -200,6 +202,10 @@ function openLog(): void {
         },
         children,
       })
+    },
+    onClose: () => {
+      // the 250 ms timer must not invalidate a surface the user already closed
+      logClosed = true
     },
   })
 

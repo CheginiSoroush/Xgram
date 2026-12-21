@@ -726,6 +726,11 @@ try {
     after(ctx) {
       const view = ctx.thisObject as JavaObject | null
       if (view === null) return
+      // drop the previous recorder's view tree before holding a new one, and sweep on unload
+      if (currentView !== view) {
+        currentView = null
+        barButtons = []
+      }
       currentView = view
       if (!cfg.liveSwitcher) return
       runOnUi(() => buildBar(view))
@@ -734,6 +739,11 @@ try {
 } catch (error) {
   console.warn('round-enhancer: camera view hook unavailable', error)
 }
+
+xg.onUnload(() => {
+  currentView = null
+  barButtons = []
+})
 
 // --- hook 7: HEVC for round videos ---
 

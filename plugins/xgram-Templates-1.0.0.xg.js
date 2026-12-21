@@ -91,7 +91,7 @@ async function sendToPeers(template, peers, options) {
   let failure = null;
   for (const peer of peers) {
     try {
-      await xg.account().sendMessage(peer, template.text, { silent, topicId });
+      await xg.account().sendMessage(peer, xg.utils.md(template.text), { silent, topicId });
       ok++;
     } catch (error) {
       failure = String(error).slice(0, 80);

@@ -52,15 +52,17 @@ var OnClickListener = xg.jvm.cls("android.view.View$OnClickListener");
 var DIRECTORY_PICTURES = 0;
 var DIRECTORY_VIDEO = 1;
 var DIRECTORY_DOWNLOADS = 2;
-var currentAction = null;
+var actions = [];
 var ClickListener = xg.jvm.defineClass({
   interfaces: [OnClickListener],
+  fields: { actionIndex: "int" },
   methods: {
     onClick: {
       params: ["android.view.View"],
       returns: "void",
-      body() {
-        if (currentAction !== null) currentAction();
+      body(self) {
+        const action = actions[Number(self.getField("actionIndex"))];
+        if (action !== void 0) action();
       }
     }
   }
@@ -145,9 +147,11 @@ function addMenuItem(menu, viewer, document, title, iconRes, action) {
     provider = viewer.getField("resourcesProvider");
   } catch {
   }
-  currentAction = action;
+  actions.push(action);
+  const listener = new ClickListener();
+  listener.setField("actionIndex", actions.length - 1);
   const item = ActionBarMenuItem.callStatic("addItem", menu, iconId(viewer, iconRes), title, false, provider);
-  item.call("setOnClickListener", new ClickListener());
+  item.call("setOnClickListener", listener);
 }
 xg.xposed.hookMethod(PreviewRunnable.getDeclaredMethod("run()V"), {
   after(ctx) {

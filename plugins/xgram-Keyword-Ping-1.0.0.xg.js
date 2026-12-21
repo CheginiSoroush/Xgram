@@ -7,7 +7,7 @@
 // @description:fa به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت
 // @icon         xg://pin
 // @grant        onUpdate(new_message)
-// @grant        account.read(dialogs)
+// @grant        account.read(dialogs, peers)
 // @plugin-api   1
 // @platform     android
 // @xg-tags      chat tools

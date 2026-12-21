@@ -351,10 +351,10 @@ function collectInfo(account: xg.Account): InfoRow[] {
   return rows
 }
 
-function formatCard(rows: InfoRow[]): string {
-  const lines = ['*exteraFetch*']
-  for (const row of rows) lines.push(`${row.label}: ${row.value.replace(/_/g, '\\_')}`)
-  return lines.join('\n')
+function formatCard(rows: InfoRow[]): TextWithEntities {
+  const parts: InputText[] = [xg.utils.md('**exteraFetch**')]
+  for (const row of rows) parts.push(`${row.label}: ${row.value}`)
+  return xg.utils.joinTextWithEntities(parts, '\n')
 }
 
 // thread count lives on the /proc/<pid>/status "Threads:" line
@@ -381,15 +381,19 @@ xg.interceptSendMessage({}, ctx => {
   if (text !== CMD && !text.startsWith(CMD + ' ')) return 'send'
 
   void (async () => {
-    const rows = collectInfo(ctx.account)
-    const threads = readThreadCount()
-    if (threads !== null) rows.push({ key: 'cpu', label: 'threads', value: threads })
-    const card = formatCard(rows)
-    const replyTo = ctx.message.reply?.messageId
-    await ctx.account.sendMessage(ctx.message.peer, card, {
-      replyToMessageId: replyTo,
-      topicId: ctx.message.topicId ?? undefined,
-    })
+    try {
+      const rows = collectInfo(ctx.account)
+      const threads = readThreadCount()
+      if (threads !== null) rows.push({ key: 'cpu', label: 'threads', value: threads })
+      const card = formatCard(rows)
+      const replyTo = ctx.message.reply?.messageId
+      await ctx.account.sendMessage(ctx.message.peer, card, {
+        replyToMessageId: replyTo,
+        topicId: ctx.message.topicId ?? undefined,
+      })
+    } catch (error) {
+      void xg.ui.bulletin({ text: `extera-fetch: ${String(error)}`, icon: xg.icons.animation('error') }).catch(() => {})
+    }
   })()
   return 'drop'
 })

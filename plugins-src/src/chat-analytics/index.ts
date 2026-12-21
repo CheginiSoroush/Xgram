@@ -72,8 +72,10 @@ function backfillLimit(): number {
 }
 
 function retentionDays(): number {
-  const raw = Number(localStorage.getItem(SET_RETENTION))
-  return raw === 0 || raw === 30 || raw === 365 ? raw : 90
+  // an unset key must default to 90: Number(null) is 0, which is the explicit "Forever" value
+  const raw = localStorage.getItem(SET_RETENTION)
+  const days = raw === null ? 90 : Number(raw)
+  return days === 0 || days === 30 || days === 365 ? days : 90
 }
 
 function prune(): void {

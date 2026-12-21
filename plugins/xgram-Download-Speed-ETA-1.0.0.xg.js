@@ -168,7 +168,7 @@ function keyForCell(cell) {
     if (doc !== null) {
       const name = FileLoader.callStatic("getDocumentFileName", doc);
       if (typeof name === "string" && name !== "") {
-        cellKeys.set(cid, name);
+        setCellKey(cid, name);
         return name;
       }
       return `doc:${String(doc.getField("id"))}`;
@@ -176,6 +176,12 @@ function keyForCell(cell) {
   } catch {
   }
   return `cell:${cid}`;
+}
+function setCellKey(cid, name) {
+  cellKeys.set(cid, name);
+  if (cellKeys.size > 256) {
+    for (const [key] of [...cellKeys.entries()].slice(0, 128)) cellKeys.delete(key);
+  }
 }
 function trackProgress(key, downloaded, total) {
   const now = Date.now() / 1e3;
@@ -226,7 +232,7 @@ xg.xposed.hookAllOverloads(ChatMessageCell, "onProgressDownload", {
     const total = Number(ctx.args[2]);
     if (!(total > 0)) return;
     const key = fileName !== "" ? fileName : keyForCell(cell);
-    cellKeys.set(identityOf(cell), key);
+    setCellKey(identityOf(cell), key);
     trackProgress(key, downloaded, total);
   }
 });

@@ -112,8 +112,9 @@ function backfillLimit() {
   return raw === 500 || raw === 5e3 ? raw : 2e3;
 }
 function retentionDays() {
-  const raw = Number(localStorage.getItem(SET_RETENTION));
-  return raw === 0 || raw === 30 || raw === 365 ? raw : 90;
+  const raw = localStorage.getItem(SET_RETENTION);
+  const days = raw === null ? 90 : Number(raw);
+  return days === 0 || days === 30 || days === 365 ? days : 90;
 }
 function prune() {
   const days = retentionDays();

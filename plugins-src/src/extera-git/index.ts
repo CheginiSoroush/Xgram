@@ -173,9 +173,9 @@ async function githubRepoCard(query: string): Promise<Segment[]> {
     '\n',
     `${owner.type === 'Organization' ? t('organization') : t('author')}: `,
     { label: str(owner.login), url: str(owner.html_url) },
-    `\n*${t('lastUpdate')}:* ${fmtDate(repo.updated_at)}\n*${t('stars')}:* ${num(repo.stargazers_count)}★\n*${t('forks')}:* ${num(repo.forks_count)}\n*${t('issues')}:* ${num(repo.open_issues_count)}`,
+    `\n${t('lastUpdate')}: ${fmtDate(repo.updated_at)}\n${t('stars')}: ${num(repo.stargazers_count)}★\n${t('forks')}: ${num(repo.forks_count)}\n${t('issues')}: ${num(repo.open_issues_count)}`,
   ]
-  if (bool(SET_GH_LICENSE, true)) segments.push(`\n*${t('license')}:* ${licenseName}`)
+  if (bool(SET_GH_LICENSE, true)) segments.push(`\n${t('license')}: ${licenseName}`)
   return segments
 }
 
@@ -197,7 +197,7 @@ async function githubUserCard(query: string): Promise<Segment[]> {
     const orgs = await getJson(`${GITHUB_API}/users/${encodeURIComponent(login)}/orgs`, GH_HEADERS)
     const orgList = asArray(orgs.json) as Record<string, unknown>[]
     if (orgs.status === 200 && orgList.length > 0) {
-      segments.push(`*${t('orgsList')}:*\n`)
+      segments.push(`${t('orgsList')}:\n`)
       for (const org of orgList) {
         const orgName = str(org.login)
         if (orgName === '') continue
@@ -206,7 +206,7 @@ async function githubUserCard(query: string): Promise<Segment[]> {
       segments.push('\n')
     }
   }
-  segments.push(`*${t('reposList')}:*\n`)
+  segments.push(`${t('reposList')}:\n`)
   const sortStars = sortIndex(SET_GH_SORT) === 1
   const repos = sortStars
     ? await getJson(`${GITHUB_API}/search/repositories?q=${encodeURIComponent('user:' + login)}&sort=stars&order=desc&per_page=5`, GH_HEADERS)
@@ -232,16 +232,16 @@ async function githubOrgCard(query: string): Promise<Segment[]> {
   ]
   const desc = str(data.description)
   if (desc !== '') segments.push(`> ${desc}\n\n`)
-  segments.push(`*${t('publicRepos')}:* ${num(data.public_repos)}\n`)
+  segments.push(`${t('publicRepos')}: ${num(data.public_repos)}\n`)
   const location = str(data.location)
-  if (location !== '') segments.push(`*${t('location')}:* ${location}\n`)
-  if (data.followers !== undefined && data.followers !== null) segments.push(`*${t('followers')}:* ${num(data.followers)}\n`)
+  if (location !== '') segments.push(`${t('location')}: ${location}\n`)
+  if (data.followers !== undefined && data.followers !== null) segments.push(`${t('followers')}: ${num(data.followers)}\n`)
   const email = str(data.email)
-  if (email !== '') segments.push(`*${t('mail')}:* ${email}\n`)
+  if (email !== '') segments.push(`${t('mail')}: ${email}\n`)
   const blog = str(data.blog)
   if (blog !== '') {
     const url = blog.startsWith('http') ? blog : `http://${blog}`
-    segments.push(`*${t('blog')}:* `, { label: 'link', url }, '\n')
+    segments.push(`${t('blog')}: `, { label: 'link', url }, '\n')
   }
   const sortStars = sortIndex(SET_GH_SORT) === 1
   const repos = sortStars
@@ -251,7 +251,7 @@ async function githubOrgCard(query: string): Promise<Segment[]> {
     ? asArray((repos.json as { items?: unknown[] } | null)?.items) as Record<string, unknown>[]
     : asArray(repos.json) as Record<string, unknown>[]
   if (repos.status === 200 && repoList.length > 0) {
-    segments.push(`\n*${t('topRepos')}:*\n`)
+    segments.push(`\n${t('topRepos')}:\n`)
     for (const repo of repoList) segments.push(...repoBlock(repo))
   }
   return segments
@@ -268,13 +268,13 @@ async function gitlabProjectCard(query: string): Promise<Segment[]> {
   const project = list[0]
   const segments: Segment[] = [
     { label: str(project.name_with_namespace), url: str(project.web_url) },
-    `\n*${t('stars')}:* ${num(project.star_count)}★\n*${t('forks')}:* ${num(project.forks_count)}\n*${t('lastActivity')}:* ${fmtDate(project.last_activity_at)}`,
+    `\n${t('stars')}: ${num(project.star_count)}★\n${t('forks')}: ${num(project.forks_count)}\n${t('lastActivity')}: ${fmtDate(project.last_activity_at)}`,
   ]
   const desc = str(project.description)
-  if (desc !== '') segments.push(`\n*${t('description')}:* ${desc.trim()}`)
+  if (desc !== '') segments.push(`\n${t('description')}: ${desc.trim()}`)
   const license = (project.license ?? null) as Record<string, unknown> | null
   if (bool(SET_GL_LICENSE, true) && license && str(license.name) !== '') {
-    segments.push(`\n*${t('license')}:* ${str(license.name)}`)
+    segments.push(`\n${t('license')}: ${str(license.name)}`)
   }
   return segments
 }
@@ -295,7 +295,7 @@ async function gitlabUserCard(query: string): Promise<Segment[]> {
     const groups = await getJson(`${GITLAB_API}/users/${userId}/groups?per_page=5`, GL_HEADERS)
     const groupList = asArray(groups.json) as Record<string, unknown>[]
     if (groups.status === 200 && groupList.length > 0) {
-      segments.push(`*${t('groupsList')}:*\n`)
+      segments.push(`${t('groupsList')}:\n`)
       for (const group of groupList) {
         const name = str(group.name)
         if (name === '') continue
@@ -305,7 +305,7 @@ async function gitlabUserCard(query: string): Promise<Segment[]> {
       segments.push('\n')
     }
   }
-  segments.push(`*${t('projectsList')}:*\n`)
+  segments.push(`${t('projectsList')}:\n`)
   const sortStars = sortIndex(SET_GL_SORT) === 1
   const projects = await getJson(
     `${GITLAB_API}/users/${userId}/projects?per_page=5&order_by=${sortStars ? 'star_count' : 'updated_at'}&sort=desc`,
@@ -336,7 +336,7 @@ async function gitlabGroupCard(query: string): Promise<Segment[]> {
   ]
   const desc = str(group.description)
   if (desc !== '') segments.push(`> ${desc.trim()}\n\n`)
-  segments.push(`*${t('projectsList')}:*\n`)
+  segments.push(`${t('projectsList')}:\n`)
   const projects = await getJson(`${GITLAB_API}/groups/${num(group.id)}/projects?per_page=5&sort=desc`, GL_HEADERS)
   const projectList = asArray(projects.json) as Record<string, unknown>[]
   if (projects.status === 200 && projectList.length > 0) {
@@ -354,7 +354,7 @@ async function gitlabGroupCard(query: string): Promise<Segment[]> {
 
 // ── command dispatch ────────────────────────────────────────────────────────
 
-function mdText(segments: Segment[]): string {
+function mdText(segments: Segment[]): TextWithEntities {
   const parts: InputText[] = []
   for (const segment of segments) {
     if (typeof segment === 'string') {
@@ -364,7 +364,8 @@ function mdText(segments: Segment[]): string {
       parts.push(xg.utils.md`[${segment.label}](${segment.url})`)
     }
   }
-  return xg.utils.joinTextWithEntities(parts, '').text
+  // keep the entities: returning `.text` here discarded every link built above
+  return xg.utils.joinTextWithEntities(parts, '')
 }
 
 async function searchCard(kind: string, query: string): Promise<Segment[]> {

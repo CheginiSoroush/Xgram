@@ -7,6 +7,8 @@
 // @description:fa با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه
 // @icon         xg://info
 // @grant        interceptSendMessage
+// @grant        account.read(self)
+// @grant        account.write(send)
 // @grant        unsafe.jvm
 // @plugin-api   1
 // @platform     android
@@ -354,9 +356,9 @@ function collectInfo(account) {
   return rows;
 }
 function formatCard(rows) {
-  const lines = ["*exteraFetch*"];
-  for (const row of rows) lines.push(`${row.label}: ${row.value.replace(/_/g, "\\_")}`);
-  return lines.join("\n");
+  const parts = [xg.utils.md("**exteraFetch**")];
+  for (const row of rows) parts.push(`${row.label}: ${row.value}`);
+  return xg.utils.joinTextWithEntities(parts, "\n");
 }
 function readThreadCount() {
   try {
@@ -379,15 +381,20 @@ xg.interceptSendMessage({}, (ctx) => {
   const text = ctx.message.text.text.trim().toLowerCase();
   if (text !== CMD && !text.startsWith(CMD + " ")) return "send";
   void (async () => {
-    const rows = collectInfo(ctx.account);
-    const threads = readThreadCount();
-    if (threads !== null) rows.push({ key: "cpu", label: "threads", value: threads });
-    const card = formatCard(rows);
-    const replyTo = ctx.message.reply?.messageId;
-    await ctx.account.sendMessage(ctx.message.peer, card, {
-      replyToMessageId: replyTo,
-      topicId: ctx.message.topicId ?? void 0
-    });
+    try {
+      const rows = collectInfo(ctx.account);
+      const threads = readThreadCount();
+      if (threads !== null) rows.push({ key: "cpu", label: "threads", value: threads });
+      const card = formatCard(rows);
+      const replyTo = ctx.message.reply?.messageId;
+      await ctx.account.sendMessage(ctx.message.peer, card, {
+        replyToMessageId: replyTo,
+        topicId: ctx.message.topicId ?? void 0
+      });
+    } catch (error) {
+      void xg.ui.bulletin({ text: `extera-fetch: ${String(error)}`, icon: xg.icons.animation("error") }).catch(() => {
+      });
+    }
   })();
   return "drop";
 });

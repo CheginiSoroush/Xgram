@@ -7,6 +7,7 @@
 // @description:fa با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد
 // @icon         xg://search
 // @grant        interceptSendMessage
+// @grant        account.write(send)
 // @grant        fetch(api.modrinth.com)
 // @plugin-api   1
 // @platform     android

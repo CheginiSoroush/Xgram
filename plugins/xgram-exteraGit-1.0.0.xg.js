@@ -170,13 +170,13 @@ async function githubRepoCard(query) {
     `${owner.type === "Organization" ? t("organization") : t("author")}: `,
     { label: str(owner.login), url: str(owner.html_url) },
     `
-*${t("lastUpdate")}:* ${fmtDate(repo.updated_at)}
-*${t("stars")}:* ${num(repo.stargazers_count)}★
-*${t("forks")}:* ${num(repo.forks_count)}
-*${t("issues")}:* ${num(repo.open_issues_count)}`
+${t("lastUpdate")}: ${fmtDate(repo.updated_at)}
+${t("stars")}: ${num(repo.stargazers_count)}★
+${t("forks")}: ${num(repo.forks_count)}
+${t("issues")}: ${num(repo.open_issues_count)}`
   ];
   if (bool(SET_GH_LICENSE, true)) segments.push(`
-*${t("license")}:* ${licenseName}`);
+${t("license")}: ${licenseName}`);
   return segments;
 }
 async function githubUserCard(query) {
@@ -199,7 +199,7 @@ async function githubUserCard(query) {
     const orgs = await getJson(`${GITHUB_API}/users/${encodeURIComponent(login)}/orgs`, GH_HEADERS);
     const orgList = asArray(orgs.json);
     if (orgs.status === 200 && orgList.length > 0) {
-      segments.push(`*${t("orgsList")}:*
+      segments.push(`${t("orgsList")}:
 `);
       for (const org of orgList) {
         const orgName = str(org.login);
@@ -209,7 +209,7 @@ async function githubUserCard(query) {
       segments.push("\n");
     }
   }
-  segments.push(`*${t("reposList")}:*
+  segments.push(`${t("reposList")}:
 `);
   const sortStars = sortIndex(SET_GH_SORT) === 1;
   const repos = sortStars ? await getJson(`${GITHUB_API}/search/repositories?q=${encodeURIComponent("user:" + login)}&sort=stars&order=desc&per_page=5`, GH_HEADERS) : await getJson(`${GITHUB_API}/users/${encodeURIComponent(login)}/repos?per_page=5&sort=updated`, GH_HEADERS);
@@ -234,27 +234,27 @@ async function githubOrgCard(query) {
   if (desc !== "") segments.push(`> ${desc}
 
 `);
-  segments.push(`*${t("publicRepos")}:* ${num(data.public_repos)}
+  segments.push(`${t("publicRepos")}: ${num(data.public_repos)}
 `);
   const location = str(data.location);
-  if (location !== "") segments.push(`*${t("location")}:* ${location}
+  if (location !== "") segments.push(`${t("location")}: ${location}
 `);
-  if (data.followers !== void 0 && data.followers !== null) segments.push(`*${t("followers")}:* ${num(data.followers)}
+  if (data.followers !== void 0 && data.followers !== null) segments.push(`${t("followers")}: ${num(data.followers)}
 `);
   const email = str(data.email);
-  if (email !== "") segments.push(`*${t("mail")}:* ${email}
+  if (email !== "") segments.push(`${t("mail")}: ${email}
 `);
   const blog = str(data.blog);
   if (blog !== "") {
     const url = blog.startsWith("http") ? blog : `http://${blog}`;
-    segments.push(`*${t("blog")}:* `, { label: "link", url }, "\n");
+    segments.push(`${t("blog")}: `, { label: "link", url }, "\n");
   }
   const sortStars = sortIndex(SET_GH_SORT) === 1;
   const repos = sortStars ? await getJson(`${GITHUB_API}/search/repositories?q=${encodeURIComponent("org:" + query)}&sort=stars&order=desc&per_page=5`, GH_HEADERS) : await getJson(`${GITHUB_API}/orgs/${encodeURIComponent(query)}/repos?per_page=5&sort=updated`, GH_HEADERS);
   const repoList = sortStars ? asArray(repos.json?.items) : asArray(repos.json);
   if (repos.status === 200 && repoList.length > 0) {
     segments.push(`
-*${t("topRepos")}:*
+${t("topRepos")}:
 `);
     for (const repo of repoList) segments.push(...repoBlock(repo));
   }
@@ -270,17 +270,17 @@ async function gitlabProjectCard(query) {
   const segments = [
     { label: str(project.name_with_namespace), url: str(project.web_url) },
     `
-*${t("stars")}:* ${num(project.star_count)}★
-*${t("forks")}:* ${num(project.forks_count)}
-*${t("lastActivity")}:* ${fmtDate(project.last_activity_at)}`
+${t("stars")}: ${num(project.star_count)}★
+${t("forks")}: ${num(project.forks_count)}
+${t("lastActivity")}: ${fmtDate(project.last_activity_at)}`
   ];
   const desc = str(project.description);
   if (desc !== "") segments.push(`
-*${t("description")}:* ${desc.trim()}`);
+${t("description")}: ${desc.trim()}`);
   const license = project.license ?? null;
   if (bool(SET_GL_LICENSE, true) && license && str(license.name) !== "") {
     segments.push(`
-*${t("license")}:* ${str(license.name)}`);
+${t("license")}: ${str(license.name)}`);
   }
   return segments;
 }
@@ -302,7 +302,7 @@ async function gitlabUserCard(query) {
     const groups = await getJson(`${GITLAB_API}/users/${userId}/groups?per_page=5`, GL_HEADERS);
     const groupList = asArray(groups.json);
     if (groups.status === 200 && groupList.length > 0) {
-      segments.push(`*${t("groupsList")}:*
+      segments.push(`${t("groupsList")}:
 `);
       for (const group of groupList) {
         const name = str(group.name);
@@ -313,7 +313,7 @@ async function gitlabUserCard(query) {
       segments.push("\n");
     }
   }
-  segments.push(`*${t("projectsList")}:*
+  segments.push(`${t("projectsList")}:
 `);
   const sortStars = sortIndex(SET_GL_SORT) === 1;
   const projects = await getJson(
@@ -348,7 +348,7 @@ async function gitlabGroupCard(query) {
   if (desc !== "") segments.push(`> ${desc.trim()}
 
 `);
-  segments.push(`*${t("projectsList")}:*
+  segments.push(`${t("projectsList")}:
 `);
   const projects = await getJson(`${GITLAB_API}/groups/${num(group.id)}/projects?per_page=5&sort=desc`, GL_HEADERS);
   const projectList = asArray(projects.json);
@@ -376,7 +376,7 @@ function mdText(segments) {
       parts.push(xg.utils.md`[${segment.label}](${segment.url})`);
     }
   }
-  return xg.utils.joinTextWithEntities(parts, "").text;
+  return xg.utils.joinTextWithEntities(parts, "");
 }
 async function searchCard(kind, query) {
   switch (kind) {

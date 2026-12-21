@@ -32,6 +32,7 @@ const SEND_ID = 102
 const REQUEST_CODE = 9310
 
 const PhotoLayout = xg.jvm.cls('org.telegram.ui.Components.ChatAttachAlertPhotoLayout')
+const SendMessagesHelper = xg.jvm.cls('org.telegram.messenger.SendMessagesHelper')
 const RDrawable = xg.jvm.cls('org.telegram.messenger.R$drawable')
 const Images = xg.jvm.cls('android.provider.MediaStore$Images$Media')
 const Video = xg.jvm.cls('android.provider.MediaStore$Video$Media')
@@ -157,6 +158,45 @@ function deleteMedia(activity: JavaObject | null, uris: JavaObject, entries: Jav
   }
 }
 
+// "send and delete" used to delete after a fixed timer, which races the upload — a large
+// video on a slow network lost its source file mid-send. Poll the stock per-dialog
+// upload/send state (SendMessagesHelper.isUploadingMessageIdDialog / isSendingMessageIdDialog,
+// both public in the pinned upstream) via the picker's ChatActivity, and delete only once the
+// dialog has nothing in flight. If the state cannot be read, fall back to the old timer.
+const DELETE_AFTER_SEND_MAX_POLLS = 30
+
+function scheduleDeleteAfterSend(activity: JavaObject | null, uris: JavaObject, valid: JavaObject[], initialDelay: number): void {
+  const pollState = (): boolean | null => {
+    try {
+      const dialogId = activity?.call('getDialogId')
+      if (typeof dialogId !== 'number') return null
+      const helper = SendMessagesHelper.callStatic('getInstance')
+      const uploading = Number(helper.call('isUploadingMessageIdDialog', dialogId)) > 0
+      const sending = Number(helper.call('isSendingMessageIdDialog', dialogId)) > 0
+      return uploading || sending
+    } catch {
+      return null
+    }
+  }
+  let polls = 0
+  const tick = (delay: number): void => {
+    setTimeout(() => {
+      const busy = pollState()
+      if (busy === true && polls < DELETE_AFTER_SEND_MAX_POLLS) {
+        polls++
+        tick(2000)
+        return
+      }
+      try {
+        deleteMedia(activity, uris, valid)
+      } catch (error) {
+        console.warn('delete-from-gallery: delayed delete failed', error)
+      }
+    }, delay)
+  }
+  tick(initialDelay)
+}
+
 function performAction(layout: JavaObject, alert: JavaObject, sendFirst: boolean): void {
   const now = Date.now()
   if (now - lastAction < 800) return
@@ -217,13 +257,7 @@ function performAction(layout: JavaObject, alert: JavaObject, sendFirst: boolean
     }
     const hasVideo = valid.some(entry => entry.getField('isVideo'))
     const delay = hasVideo ? 4500 : 2500
-    setTimeout(() => {
-      try {
-        deleteMedia(activity, uris, valid)
-      } catch (error) {
-        console.warn('delete-from-gallery: delayed delete failed', error)
-      }
-    }, delay)
+    scheduleDeleteAfterSend(activity, uris, valid, delay)
   } else {
     try {
       layout.call('clearSelectedPhotos')

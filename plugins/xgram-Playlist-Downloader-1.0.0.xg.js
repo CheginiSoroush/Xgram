@@ -7,6 +7,7 @@
 // @description:fa همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند
 // @icon         xg://download
 // @grant        account.read(history, dialogs, peers, messages)
+// @grant        unsafe.fs
 // @plugin-api   1
 // @platform     android
 // @xg-tags      media
@@ -46,6 +47,22 @@ var STRINGS = {
 var t = makeT(STRINGS);
 var SCAN_LIMIT = 2e3;
 var running = false;
+function trackFileName(track) {
+  const attributes = track.document?.attributes ?? [];
+  for (const attribute of attributes) {
+    if (attribute._ === "documentAttributeFilename" && typeof attribute.file_name === "string" && attribute.file_name !== "") {
+      return sanitizeName(attribute.file_name);
+    }
+    if (attribute._ === "documentAttributeAudio" && typeof attribute.title === "string" && attribute.title !== "") {
+      const performer = typeof attribute.performer === "string" ? attribute.performer : "";
+      return sanitizeName(`${performer !== "" ? `${performer} - ` : ""}${attribute.title}.mp3`);
+    }
+  }
+  return `track-${track.id}.mp3`;
+}
+function sanitizeName(name) {
+  return name.replace(/[/\\\x00-\x1f]/g, "_").slice(0, 120);
+}
 async function run(dialogId) {
   if (running) {
     void xg.ui.bulletin({ text: t("alreadyRunning"), icon: xg.icons.animation("error") });
@@ -72,10 +89,20 @@ async function run(dialogId) {
     if (answer !== "positive") return;
     let done = 0;
     let failed = 0;
+    const mediaDir = (() => {
+      try {
+        return xg.android.getMediaDir("audios");
+      } catch {
+        return null;
+      }
+    })();
     for (const track of tracks) {
       done++;
       try {
-        await account.downloadMedia(track);
+        if (mediaDir === null) throw new Error("no media dir");
+        const { path } = await account.downloadMediaToFile(track);
+        const bytes = xg.fs.read(path);
+        xg.fs.write(`${mediaDir}/${trackFileName(track)}`, bytes);
       } catch (error) {
         failed++;
         console.warn("playlist download failed", error);

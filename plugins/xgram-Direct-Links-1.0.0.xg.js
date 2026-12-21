@@ -58,7 +58,7 @@ var STRINGS = {
 };
 var t = makeT(STRINGS);
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3";
-var linksRe = /https?:\/\/.*\.\S+/g;
+var linksRe = /https?:\/\/\S+/g;
 function firstMatch(re, text) {
   const m = re.exec(text);
   return m === null ? null : m[1] ?? m[0];
@@ -141,7 +141,7 @@ async function sourceforge(url) {
   }
   const list = mirrors.slice(1);
   const fileName = filePath.split("/").filter(Boolean).slice(-1)[0] ?? "";
-  const parts = [xg.utils.md`*${t("mirrorsFor")} __${decodeURIComponent(fileName)}__:*\n`];
+  const parts = [xg.utils.md`**${t("mirrorsFor")} __${decodeURIComponent(fileName)}__:**\n`];
   for (const mirror of list) {
     const paren = /\(([^)]+)\)/.exec(mirror.name);
     const name = paren?.[1] ?? mirror.id;
@@ -170,7 +170,7 @@ async function osdn(url) {
   if (downloadPath === null) return xg.utils.md`\`${t("osdnNoPath")}\``;
   const directLink = decodeURIComponent(base + downloadPath.replace(/&amp;/g, "&"));
   const fileName = decodeURIComponent(directLink.split("/").slice(-1)[0] ?? "");
-  const parts = [xg.utils.md`*${t("mirrorsFor")} __${fileName}__:*\n`];
+  const parts = [xg.utils.md`**${t("mirrorsFor")} __${fileName}__:**\n`];
   const mirrorRe = /<input[^>]*type="radio"[^>]*value="([^"]+)"[^>]*>/g;
   let m;
   while ((m = mirrorRe.exec(html)) !== null) {

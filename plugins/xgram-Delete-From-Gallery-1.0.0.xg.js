@@ -48,6 +48,7 @@ var DELETE_ID = 101;
 var SEND_ID = 102;
 var REQUEST_CODE = 9310;
 var PhotoLayout = xg.jvm.cls("org.telegram.ui.Components.ChatAttachAlertPhotoLayout");
+var SendMessagesHelper = xg.jvm.cls("org.telegram.messenger.SendMessagesHelper");
 var RDrawable = xg.jvm.cls("org.telegram.messenger.R$drawable");
 var Images = xg.jvm.cls("android.provider.MediaStore$Images$Media");
 var Video = xg.jvm.cls("android.provider.MediaStore$Video$Media");
@@ -158,6 +159,38 @@ function deleteMedia(activity, uris, entries) {
     bulletin(t("failed"), "error");
   }
 }
+var DELETE_AFTER_SEND_MAX_POLLS = 30;
+function scheduleDeleteAfterSend(activity, uris, valid, initialDelay) {
+  const pollState = () => {
+    try {
+      const dialogId = activity?.call("getDialogId");
+      if (typeof dialogId !== "number") return null;
+      const helper = SendMessagesHelper.callStatic("getInstance");
+      const uploading = Number(helper.call("isUploadingMessageIdDialog", dialogId)) > 0;
+      const sending = Number(helper.call("isSendingMessageIdDialog", dialogId)) > 0;
+      return uploading || sending;
+    } catch {
+      return null;
+    }
+  };
+  let polls = 0;
+  const tick = (delay) => {
+    setTimeout(() => {
+      const busy = pollState();
+      if (busy === true && polls < DELETE_AFTER_SEND_MAX_POLLS) {
+        polls++;
+        tick(2e3);
+        return;
+      }
+      try {
+        deleteMedia(activity, uris, valid);
+      } catch (error) {
+        console.warn("delete-from-gallery: delayed delete failed", error);
+      }
+    }, delay);
+  };
+  tick(initialDelay);
+}
 function performAction(layout, alert, sendFirst) {
   const now = Date.now();
   if (now - lastAction < 800) return;
@@ -214,13 +247,7 @@ function performAction(layout, alert, sendFirst) {
     }
     const hasVideo = valid.some((entry) => entry.getField("isVideo"));
     const delay = hasVideo ? 4500 : 2500;
-    setTimeout(() => {
-      try {
-        deleteMedia(activity, uris, valid);
-      } catch (error) {
-        console.warn("delete-from-gallery: delayed delete failed", error);
-      }
-    }, delay);
+    scheduleDeleteAfterSend(activity, uris, valid, delay);
   } else {
     try {
       layout.call("clearSelectedPhotos");

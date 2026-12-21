@@ -166,13 +166,18 @@ async function createTimer(): Promise<void> {
     return
   }
   const list = entries()
+  // the chat binding from a chat action / .tm applies once, to this entry only — keeping it
+  // in module state made entries created later (from the plugin list) silently notify a
+  // chat the user opened hours ago
+  const chat = currentChat
+  currentChat = null
   list.push({
     id: `t-${Date.now()}`,
     kind: 'timer',
     name: name.trim() === '' ? String(list.length + 1) : name.trim(),
-    notifyChat: currentChat !== null,
-    dialogId: currentChat?.dialogId ?? null,
-    topicId: currentChat?.topicId ?? null,
+    notifyChat: chat !== null,
+    dialogId: chat?.dialogId ?? null,
+    topicId: chat?.topicId ?? null,
     running: true,
     finished: false,
     elapsedMs: 0,
@@ -266,9 +271,10 @@ const page = xg.ui.settingsPage({
                 const fresh = entries().find(item => item.id === entry.id)
                 if (fresh === undefined) return
                 fresh.notifyChat = !fresh.notifyChat
-                if (fresh.notifyChat && currentChat !== null) {
-                  fresh.dialogId = currentChat.dialogId
-                  fresh.topicId = currentChat.topicId
+                if (!fresh.notifyChat) {
+                  // unbinding clears the chat; rebinding happens by creating a new entry from a chat action
+                  fresh.dialogId = null
+                  fresh.topicId = null
                 }
                 saveEntries(entries().map(item => item.id === fresh.id ? fresh : item))
                 page.invalidate()

@@ -78,6 +78,7 @@ var STRINGS = {
   deleted: { en: "Deleted", ru: "Удалено", fa: "حذف شد" },
   renamed: { en: "Renamed", ru: "Переименовано", fa: "نام عوض شد" },
   listFailed: { en: "Could not list notes: {e}", ru: "Не удалось получить список: {e}", fa: "دریافت فهرست نشد: {e}" },
+  tooLarge: { en: "This note is larger than 1 MB — GitHub only returns big files through git, not the web API", ru: "Заметка больше 1 МБ — GitHub отдаёт большие файлы только через git, не через веб-API", fa: "این یادداشت بزرگ‌تر از ۱ مگابایت است — گیت‌هاب فایل‌های بزرگ را فقط از طریق گیت برمی‌گرداند، نه وب‌API" },
   saveFailed: { en: "Could not save: {e}", ru: "Не удалось сохранить: {e}", fa: "ذخیره نشد: {e}" },
   deleteFailed: { en: "Could not delete: {e}", ru: "Не удалось удалить: {e}", fa: "حذف نشد: {e}" },
   noText: { en: "The selected messages have no text to save", ru: "В выбранных сообщениях нет текста", fa: "پیام‌های انتخاب‌شده متنی برای ذخیره ندارند" },
@@ -134,7 +135,10 @@ async function getNote(path) {
   });
   if (!response.ok) throw new Error(errorText(response.status, t("listFailed")));
   const data = await response.json();
-  const content = data.encoding === "base64" ? new TextDecoder().decode(xg.utils.fromBase64(data.content.replace(/\s/g, ""))) : data.content;
+  if (data.encoding !== "base64" || data.content === "") {
+    throw new Error(errorText(0, t("tooLarge")));
+  }
+  const content = new TextDecoder().decode(xg.utils.fromBase64(data.content.replace(/\s/g, "")));
   return { content, sha: data.sha };
 }
 async function putNote(name, content, sha) {

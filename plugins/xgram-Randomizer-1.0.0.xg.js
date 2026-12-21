@@ -113,7 +113,9 @@ xg.interceptSendMessage({ text: /^(?:\.rand|\.ранд)(?:\s|$)/i }, (ctx) => {
   const { label, spec } = parseInput(args);
   let result = "";
   if (RANGE.test(spec)) result = pickRange(spec);
-  if (result === "") result = pickChoices(spec);
+  if (result === "") {
+    result = /\d\s*-\s*\d/.test(spec) ? "" : pickChoices(spec);
+  }
   const out = result === "" ? t("invalid") : label === "" ? t("result").replace("{v}", result) : t("resultLabel").replace("{l}", label).replace("{v}", result);
   ctx.message.text = out;
   return "send";

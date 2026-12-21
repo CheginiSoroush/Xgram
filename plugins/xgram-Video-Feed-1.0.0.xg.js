@@ -172,6 +172,7 @@ function openLog() {
   }
   let count = 0;
   let loading = false;
+  let logClosed = false;
   const surface = xg.ui.surface({
     title: t("logTitle"),
     transient: true,
@@ -192,6 +193,7 @@ function openLog() {
           if (loading || count >= LOG_CAP) return;
           loading = true;
           setTimeout(() => {
+            if (logClosed) return;
             count = Math.min(count + LOG_CHUNK, LOG_CAP);
             loading = false;
             surface.invalidate();
@@ -199,6 +201,9 @@ function openLog() {
         },
         children
       });
+    },
+    onClose: () => {
+      logClosed = true;
     }
   });
   surface.open();

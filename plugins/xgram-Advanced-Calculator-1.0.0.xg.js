@@ -44,7 +44,7 @@ var STRINGS = {
   notValid: { en: "Not a valid expression", ru: "Не является математическим выражением", fa: "عبارت ریاضی معتبری نیست" },
   bmiUsage: { en: "Syntax: .calcbmi weight(kg) height(cm)", ru: "Синтаксис: .calcbmi вес(кг) рост(см)", fa: "نحو: وزن(کیلوگرم) و قد(سانتی‌متر) با .calcbmi" },
   bmiWhole: { en: "Weight and height must be whole numbers", ru: "Вес и рост должны быть целыми числами", fa: "وزن و قد باید عدد صحیح باشند" },
-  bmiResult: { en: "Your BMI: *{b}*\nHeight: *{h}*cm\nWeight: *{w}*kg", ru: "Ваш ИМТ: *{b}*\nРост: *{h}*см\nВес: *{w}*кг", fa: "BMI شما: *{b}*\nقد: *{h}* سانتی‌متر\nوزن: *{w}* کیلوگرم" },
+  bmiResult: { en: "Your BMI: **{b}**\nHeight: *{h}*cm\nWeight: *{w}*kg", ru: "Ваш ИМТ: **{b}**\nРост: *{h}*см\nВес: *{w}*кг", fa: "BMI شما: **{b}**\nقد: *{h}* سانتی‌متر\nوزن: *{w}* کیلوگرم" },
   bmiError: { en: "BMI error", ru: "Ошибка BMI", fa: "خطای BMI" },
   rateNotFound: { en: "Exchange rate not found", ru: "Курс не найден", fa: "نرخ ارز پیدا نشد" },
   rateError: { en: "Currency API error", ru: "Ошибка API валют", fa: "خطای سرویس نرخ ارز" },
@@ -91,6 +91,7 @@ var SUPERSCRIPTS = {
 function preprocess(raw) {
   let expr = raw;
   for (const [char, value] of Object.entries(FRACTIONS)) expr = expr.replaceAll(char, value);
+  expr = expr.replace(/√\s*\(/g, "sqrt(");
   expr = expr.replace(/√\s*(\d+(?:\.\d*)?)/g, "sqrt($1)");
   expr = expr.replaceAll("**", "^").replaceAll("^", "**").replaceAll("×", "*").replaceAll("÷", "/");
   expr = expr.replace(/(\d):(\d)/g, "$1/$2").replace(/,/g, ".");
@@ -107,7 +108,7 @@ function isValidExpression(raw) {
   const hasSpecial = /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/.test(text);
   const currency = /^\d+(?:\.\d+)?\s+[a-z]{3}\s+to\s+[a-z]{3}$/i.test(text);
   if (currency) return true;
-  const cleaned = text.replace(IDENT, "").replace(/\b[a-z]{3}\s+to\s+[a-z]{3}\b/gi, "");
+  const cleaned = text.replace(IDENT, "").replace(/\b[a-z]{3}\s+to\s+[a-z]{3}\b/gi, "").replace(/\d+\.?\d*e[+-]?\d+/gi, "");
   const badLetters = /[a-z]/i.test(cleaned);
   return (hasOperator || hasIdent || hasSpecial) && !badLetters;
 }
@@ -336,10 +337,10 @@ xg.interceptSendMessage({ text: /^\.calc(?:bmi)?(?:\s|$)/i }, async (ctx) => {
       return "drop";
     }
     const value = Math.round(weight / (height / 100) ** 2 * 100) / 100;
-    ctx.message.text = t("bmiResult").replace("{b}", String(value)).replace("{h}", String(height)).replace("{w}", String(weight));
+    ctx.message.text = xg.utils.md(t("bmiResult").replace("{b}", String(value)).replace("{h}", String(height)).replace("{w}", String(weight)));
     return "send";
   }
-  if (lower !== CMD_CALC && !lower.startsWith(CMD_CALC + " ")) return "send";
+  if (lower !== CMD_CALC && !/^\s/.test(lower.slice(CMD_CALC.length))) return "send";
   const expression = trimmed.slice(CMD_CALC.length).trim();
   if (expression === "") {
     void xg.ui.bulletin({ text: t("enterExpression"), icon: HELP_ICON() });
@@ -362,7 +363,7 @@ xg.interceptSendMessage({ text: /^\.calc(?:bmi)?(?:\s|$)/i }, async (ctx) => {
     } else {
       ctx.message.text = xg.utils.joinTextWithEntities([
         xg.utils.md`\`${expression}\` = `,
-        xg.utils.md`*${formatted}*`
+        xg.utils.md`**${formatted}**`
       ]);
     }
     return "send";

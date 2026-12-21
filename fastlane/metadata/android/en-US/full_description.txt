@@ -1,5 +1,3 @@
-# Xgram
-
 Xgram is a free and open-source messaging client built as an stgit patchset on top of the official Telegram for Android app (GPL-2.0 fork), adding a large set of community-requested features. Most options live under Settings > Xgram.
 
 Highlights:
@@ -14,6 +12,6 @@ Highlights:
 - Enhanced downloads, HD photos, camera and player tweaks, round videos, bookmarks, export
 - UnifiedPush notifications, plugin market, smaller APK, debloated premium noise
 
-Xgram credits the original Telegram for Android project and its contributors. All sources are published in this repository under the GNU GPL-2.0 license.
+Xgram credits the original Telegram for Android project and its contributors. The patchset is published under the MIT license; Xgram is built on GPL-2.0 Telegram for Android.
 
 Get the latest build from GitHub Releases, or add this repository to Obtainium to receive every update automatically.

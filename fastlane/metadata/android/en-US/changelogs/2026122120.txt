@@ -1,0 +1,6 @@
+- The in-app updater now reads the Persian changelog; What's New no longer errors for Ukrainian users
+- A late response from a superseded update check can no longer corrupt the pending-update state
+- fetch grants accept exact IPv6 addresses (fetch(2001:db8::1))
+- Timed profile media deletion refreshes the media-tab badge right away
+- Installing a plugin during the boot sweep no longer removes its files
+- 13 plugin bundles rebuilt; CLI grant-injection hole closed

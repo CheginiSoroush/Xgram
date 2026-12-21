@@ -29,6 +29,7 @@ const STRINGS: Strings = {
   cancel: { en: 'Cancel', fa: 'لغو' },
   working: { en: 'Deleting… %d done', fa: 'در حال حذف… %d انجام شد' },
   done: { en: 'Deleted %d messages', fa: '%d پیام حذف شد' },
+  partial: { en: 'Deleted %d, %d failed — try again', fa: '%d حذف شد، %d ناموفق — دوباره تلاش کنید' },
   noneFound: { en: 'No messages of yours found in that range', fa: 'در آن بازه پیامی از شما پیدا نشد' },
   cancelled: { en: 'Cancelled', fa: 'لغو شد' },
   scanning: { en: 'Scanning… %d messages seen', fa: 'بررسی… %d پیام دیده شد' },
@@ -99,21 +100,31 @@ async function runClean(dialogId: number, scopeIndex: number): Promise<void> {
   }
 
   let deleted = 0
+  let failed = 0
   let batch: number[] = []
+  const deleteBatch = async () => {
+    try {
+      await account.deleteMessages(dialogId, batch, { revoke: true })
+      deleted += batch.length
+    } catch (error) {
+      // a mid-run RPC error must not abort the whole sweep silently
+      console.warn('message-cleaner batch failed', error)
+      failed += batch.length
+    }
+    batch = []
+  }
   for (const id of ids) {
     batch.push(id)
     if (batch.length >= 100) {
-      await account.deleteMessages(dialogId, batch, { revoke: true })
-      deleted += batch.length
-      batch = []
+      await deleteBatch()
       xg.ui.toast(t('working').replace('%d', String(deleted)))
     }
   }
   if (batch.length > 0) {
-    await account.deleteMessages(dialogId, batch, { revoke: true })
-    deleted += batch.length
+    await deleteBatch()
   }
-  xg.ui.toast(t('done').replace('%d', String(deleted)))
+  if (failed > 0) xg.ui.toast(t('partial').replace('%d', String(deleted)).replace('%d', String(failed)))
+  else xg.ui.toast(t('done').replace('%d', String(deleted)))
 }
 
 const SCOPES = ['scope100', 'scope500', 'scopeDay', 'scopeWeek', 'scopeMonth', 'scopeAll']

@@ -153,7 +153,7 @@ function keyForCell(cell: JavaObject): string {
     if (doc !== null) {
       const name = FileLoader.callStatic('getDocumentFileName', doc)
       if (typeof name === 'string' && name !== '') {
-        cellKeys.set(cid, name)
+        setCellKey(cid, name)
         return name
       }
       return `doc:${String(doc.getField('id'))}`
@@ -161,6 +161,15 @@ function keyForCell(cell: JavaObject): string {
   } catch {
   }
   return `cell:${cid}`
+}
+
+// cellKeys maps cell identities to names and must not grow unbounded while the user scrolls
+// media-heavy chats; evict the oldest half alongside the stats cap
+function setCellKey(cid: number, name: string): void {
+  cellKeys.set(cid, name)
+  if (cellKeys.size > 256) {
+    for (const [key] of [...cellKeys.entries()].slice(0, 128)) cellKeys.delete(key)
+  }
 }
 
 function trackProgress(key: string, downloaded: number, total: number): void {
@@ -220,7 +229,7 @@ xg.xposed.hookAllOverloads(ChatMessageCell, 'onProgressDownload', {
     const total = Number(ctx.args[2])
     if (!(total > 0)) return
     const key = fileName !== '' ? fileName : keyForCell(cell)
-    cellKeys.set(identityOf(cell), key)
+    setCellKey(identityOf(cell), key)
     trackProgress(key, downloaded, total)
   },
 })

@@ -58,6 +58,7 @@ var STRINGS = {
   noneFound: { en: "No media of that kind found here", fa: "در این چت رسانه‌ای از این نوع پیدا نشد" },
   cancelled: { en: "Cancelled", fa: "لغو شد" },
   failed: { en: "Some items failed: %d", fa: "برخی موارد ناموفق بود: %d" },
+  scanFailed: { en: "Could not read the chat history, try again", fa: "خواندن تاریخچهٔ چت ممکن نشد، دوباره تلاش کنید" },
   savedTag: { en: "Saved with Media Saver", fa: "ذخیره‌شده با ذخیره‌ساز رسانه" }
 };
 var t = makeT(STRINGS);
@@ -75,12 +76,18 @@ async function runSave(dialogId, typeIndex, rangeIndex) {
   const spec = TYPE_SPECS[TYPES[typeIndex]];
   const limit = RANGES[rangeIndex];
   const ids = [];
-  for await (const message of account.iterHistory(dialogId, { limit: 1e4 })) {
-    if (message.isService) continue;
-    if (message.mediaType !== null && spec.mediaTypes.includes(message.mediaType)) {
-      ids.push(message.id);
-      if (ids.length >= limit) break;
+  try {
+    for await (const message of account.iterHistory(dialogId, { limit: 1e4 })) {
+      if (message.isService) continue;
+      if (message.mediaType !== null && spec.mediaTypes.includes(message.mediaType)) {
+        ids.push(message.id);
+        if (ids.length >= limit) break;
+      }
     }
+  } catch (error) {
+    console.warn("media-saver scan failed", error);
+    xg.ui.toast(t("scanFailed"));
+    return;
   }
   if (ids.length === 0) {
     xg.ui.toast(t("noneFound"));

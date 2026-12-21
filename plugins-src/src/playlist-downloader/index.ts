@@ -27,6 +27,26 @@ const SCAN_LIMIT = 2000
 
 let running = false
 
+// file name for a downloaded track: TL document attributes carry the original name or
+// audio title/performer; fall back to the message id. Sanitized against path separators.
+function trackFileName(track: xg.Message): string {
+  const attributes = (track.document as { attributes?: unknown[] } | null)?.attributes ?? []
+  for (const attribute of attributes as Record<string, unknown>[]) {
+    if (attribute._ === 'documentAttributeFilename' && typeof attribute.file_name === 'string' && attribute.file_name !== '') {
+      return sanitizeName(attribute.file_name)
+    }
+    if (attribute._ === 'documentAttributeAudio' && typeof attribute.title === 'string' && attribute.title !== '') {
+      const performer = typeof attribute.performer === 'string' ? attribute.performer : ''
+      return sanitizeName(`${performer !== '' ? `${performer} - ` : ''}${attribute.title}.mp3`)
+    }
+  }
+  return `track-${track.id}.mp3`
+}
+
+function sanitizeName(name: string): string {
+  return name.replace(/[/\\\x00-\x1f]/g, '_').slice(0, 120)
+}
+
 async function run(dialogId: number): Promise<void> {
   if (running) {
     void xg.ui.bulletin({ text: t('alreadyRunning'), icon: xg.icons.animation('error') })
@@ -54,10 +74,16 @@ async function run(dialogId: number): Promise<void> {
 
     let done = 0
     let failed = 0
+    const mediaDir = (() => { try { return xg.android.getMediaDir('audios') } catch { return null } })()
     for (const track of tracks) {
       done++
       try {
-        await account.downloadMedia(track)
+        if (mediaDir === null) throw new Error('no media dir')
+        // downloading without saving goes to the plugin blob store and is garbage-collected:
+        // stage the file, then write it into the app's audios dir where the user sees it
+        const { path } = await account.downloadMediaToFile(track)
+        const bytes = xg.fs.read(path) as Uint8Array
+        xg.fs.write(`${mediaDir}/${trackFileName(track)}`, bytes)
       } catch (error) {
         failed++
         console.warn('playlist download failed', error)

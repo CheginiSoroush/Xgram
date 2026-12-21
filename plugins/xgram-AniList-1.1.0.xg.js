@@ -337,11 +337,14 @@ function buildCardParts(m) {
 }
 function cardText(m, captionLimit) {
   const p = buildCardParts(m);
-  const base = [p.titleLine, ...p.metaLines, p.linkLine].join("\n");
+  const base = xg.utils.joinTextWithEntities(
+    [p.titleLine, ...p.metaLines, xg.utils.md(p.linkLine)],
+    "\n"
+  );
   if (p.description === "") return base;
-  const budget = (captionLimit ? 1024 : 4096) - base.length - 2;
+  const budget = (captionLimit ? 1024 : 4096) - base.text.length - 2;
   if (budget < 40) return base;
-  return base + "\n\n" + truncate(p.description, Math.min(budget, 900));
+  return xg.utils.joinTextWithEntities([base, "\n\n" + truncate(p.description, Math.min(budget, 900))], "");
 }
 function coverPath(m) {
   return `${COVER_DIR}/${String(m.id ?? "x")}.jpg`;
@@ -387,7 +390,7 @@ async function sendCard(m, peer, replyTo, topicId) {
     topicId: topicId ?? void 0
   });
 }
-xg.interceptSendMessage({}, (ctx) => {
+xg.interceptSendMessage({ text: /^(?:\.anime|\.аниме)(?:\s|$)/i }, (ctx) => {
   const text = ctx.message.text.text.trim();
   const lower = text.toLowerCase();
   const isAnime = lower.startsWith(".anime") || lower.startsWith(".аниме");

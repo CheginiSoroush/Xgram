@@ -22,10 +22,7 @@ everything Xgram adds lives in **Settings → Xgram**, grouped into pages.
 | --- | --- |
 | [all features](../FEATURES.md) | every Xgram feature |
 | [removed features](removed.md) | what was removed and why |
-| [build guide](https://xgram.app/build) | prerequisites, setup, and signing |
+| [build guide](https://cheginisoroush.github.io/Xgram/) | prerequisites, setup, and signing |
 | [plugin sdk](../sdk/docs/README.md) | plugin api and authoring |
-| [translation](skills/translation/SKILL.md) | audit locale strings and add a language |
-| [craft](skills/craft/SKILL.md) | bugfixes and small features |
-| [rebase](skills/rebase/SKILL.md) | moving the patch stack to a new upstream release |
-| [leaks](skills/leaks/SKILL.md) | heap dump memory leak analysis |
-| [merge](skills/merge/SKILL.md) | pulling changes from the fork and rebuilding the stack |
+| [rebase](scripts/rebase/) | moving the patch stack to a new upstream release |
+| [leaks](scripts/leaks/) | heap dump memory leak analysis |

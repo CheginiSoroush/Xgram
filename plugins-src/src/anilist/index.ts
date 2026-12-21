@@ -369,13 +369,18 @@ function buildCardParts(m: Media): { titleLine: string; metaLines: string[]; lin
   }
 }
 
-function cardText(m: Media, captionLimit: boolean): string {
+function cardText(m: Media, captionLimit: boolean): TextWithEntities {
   const p = buildCardParts(m)
-  const base = [p.titleLine, ...p.metaLines, p.linkLine].join('\n')
+  // the link line is the only part with markup: parse it so the links carry entities,
+  // everything else stays plain so API-sourced text is never accidentally parsed
+  const base = xg.utils.joinTextWithEntities(
+    [p.titleLine, ...p.metaLines, xg.utils.md(p.linkLine)],
+    '\n',
+  )
   if (p.description === '') return base
-  const budget = (captionLimit ? 1024 : 4096) - base.length - 2
+  const budget = (captionLimit ? 1024 : 4096) - base.text.length - 2
   if (budget < 40) return base
-  return base + '\n\n' + truncate(p.description, Math.min(budget, 900))
+  return xg.utils.joinTextWithEntities([base, '\n\n' + truncate(p.description, Math.min(budget, 900))], '')
 }
 
 // --- cover + send ---
@@ -426,7 +431,7 @@ async function sendCard(m: Media, peer: number, replyTo: number | null, topicId:
 
 // --- command ---
 
-xg.interceptSendMessage({}, ctx => {
+xg.interceptSendMessage({ text: /^(?:\.anime|\.аниме)(?:\s|$)/i }, ctx => {
   const text = ctx.message.text.text.trim()
   const lower = text.toLowerCase()
   const isAnime = lower.startsWith('.anime') || lower.startsWith('.аниме')

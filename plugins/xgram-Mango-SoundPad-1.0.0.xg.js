@@ -829,4 +829,7 @@ var page = xg.ui.settingsPage({
   }
 });
 xg.registerSettings(page);
+xg.onUnload(() => {
+  panel.hide();
+});
 console.log("mango-soundpad ready");

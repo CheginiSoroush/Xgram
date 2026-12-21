@@ -66,7 +66,7 @@ var STRINGS = {
   failed: { en: "Upload failed: {e}", ru: "Ошибка загрузки: {e}", fa: "بارگذاری ناموفق بود: {e}" },
   connection: { en: "Could not connect to x0.at — check your internet", ru: "Не удалось подключиться к x0.at — проверьте интернет", fa: "اتصال به x0.at ممکن نشد — اینترنت را بررسی کنید" },
   timeout: { en: "Request to x0.at timed out — try again", ru: "Запрос к x0.at превысил время ожидания — попробуйте ещё", fa: "درخواست به x0.at زمان زیادی برد — دوباره تلاش کنید" },
-  tooBig: { en: "The file exceeds the engine request limit (32 MB)", ru: "Файл больше лимита запроса движка (32 МБ)", fa: "حجم فایل از سقف درخواست موتور (۳۲ مگابایت) بیشتر است" },
+  tooBig: { en: "The file exceeds the upload limit (16 MB)", ru: "Файл больше лимита загрузки (16 МБ)", fa: "حجم فایل از سقف آپلود (۱۶ مگابایت) بیشتر است" },
   yourLink: { en: "Your link:", ru: "Ваша ссылка:", fa: "لینک شما:" },
   sent: { en: "Link sent", ru: "Ссылка отправлена", fa: "لینک ارسال شد" }
 };
@@ -102,9 +102,9 @@ Content-Type: application/octet-stream\r
 }
 async function uploadFile(message) {
   const file = await xg.account().downloadMedia(message);
+  if (file.size > 16 * 1024 * 1024) throw new Error("too-big");
   const buffer = await file.arrayBuffer();
   const bytes = new Uint8Array(buffer);
-  if (bytes.length > 32 * 1024 * 1024) throw new Error("too-big");
   const fileName = file.name && file.name !== "" ? file.name : `media-${message.id}`;
   const { body, contentType } = multipartBody(bytes, fileName);
   const response = await fetch(X0_URL, {

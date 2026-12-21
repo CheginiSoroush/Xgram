@@ -100,7 +100,11 @@ xg.interceptSendMessage({ text: /^(?:\.rand|\.ранд)(?:\s|$)/i }, ctx => {
   const { label, spec } = parseInput(args)
   let result = ''
   if (RANGE.test(spec)) result = pickRange(spec)
-  if (result === '') result = pickChoices(spec)
+  if (result === '') {
+    // a range-looking spec that pickRange rejected (e.g. "1-10 extra") must surface the
+    // invalid-input message, not be echoed back as a single bogus choice
+    result = /\d\s*-\s*\d/.test(spec) ? '' : pickChoices(spec)
+  }
   const out = result === ''
     ? t('invalid')
     : label === ''
