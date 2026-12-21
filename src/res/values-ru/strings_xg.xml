@@ -2488,6 +2488,11 @@
     <string name="XgTitleTextFolder">Название папки</string>
     <string name="XgTitleTextOverrideArchive">Применить также к архиву</string>
     <string name="XgTitleTextOverrideArchiveInfo">Использовать тот же текст заголовка на экране архива вместо стандартного «Архивные чаты»</string>
+    <string name="XgTlViewerAlways">Всегда разрешать</string>
+    <string name="XgTlViewerConsentMessage">Необработанный Telegram-объект этого элемента откроется в веб-просмотрщике на schema.jppgr.am, который загружается из интернета. Продолжить?</string>
+    <string name="XgTlViewerDisabled">Просмотрщик TL отключён в настройках</string>
+    <string name="XgTlViewerNever">Никогда</string>
+    <string name="XgTlViewerOnce">Только один раз</string>
     <string name="XgTranslateAutoDetectLang">Учитывать DNT в меню сообщения</string>
     <string name="XgTranslateAutoDetectLangInfo">Определение языка на устройстве для сообщений, не распознанных Telegram. Может немного замедлить меню.</string>
     <string name="XgTranslateAutoFallback">Переключать провайдера при блокировке</string>
@@ -2611,6 +2616,9 @@
     <string name="XgV2RayEditLink">Изменить как ссылку</string>
     <string name="XgV2RayEmpty">Серверов пока нет. Добавьте один из ссылки vmess://, vless://, trojan:// или ss://</string>
     <string name="XgV2RayInfo">Пускает Telegram через ваш сервер VMess, VLESS, Trojan или Shadowsocks через прокси внутри приложения. Пока включено, заменяет ваш прокси</string>
+    <string name="XgV2RayInsecureBadge">непроверённый TLS</string>
+    <string name="XgV2RayInsecureMessage">Этот сервер просит отключить проверку TLS-сертификата. Соединение на пути может быть перехвачено или подменено. Всё равно добавить?</string>
+    <string name="XgV2RayInsecureTitle">Небезопасный сервер</string>
     <string name="XgV2RayInvalidLink">Это не ссылка vmess, vless, trojan или ss</string>
     <string name="XgV2RayLimitReached">До 100 серверов</string>
     <string name="XgV2RayPaste">Вставить из буфера</string>

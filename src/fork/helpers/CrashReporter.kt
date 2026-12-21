@@ -85,13 +85,13 @@ object CrashReporter {
                 ApplicationExitInfo.REASON_ANR -> describeAnr(exit)
                 else -> return
             }
-            getLogFile().writeText(buildString {
+            getLogFile().writeText(LogRedactor.redact(buildString {
                 append(SystemInfo.build())
                 append("Exited ").append(Instant.ofEpochMilli(exit.timestamp))
                 append(", importance ").append(exit.importance)
                 append(", pss ").append(exit.pss).append("K, rss ").append(exit.rss).append("K")
                 append("\n\n").append(details)
-            })
+            }))
         } catch (e: Throwable) {
             FileLog.e(e)
         }
@@ -356,7 +356,9 @@ object CrashReporter {
                         append(tail)
                     }
                 }
-                getLogFile().writeText(body)
+                // xgram: the report can embed FileLog tails and tombstones — run it through the redactor
+                // so proxy/logon credentials never land on disk inside the crash report
+                getLogFile().writeText(LogRedactor.redact(body))
             } catch (_: Throwable) {
             }
             if (e is OutOfMemoryError && BuildVars.LOGS_ENABLED) {

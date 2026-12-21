@@ -2496,6 +2496,11 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgTitleTextFolder">Nombre de la carpeta</string>
     <string name="XgTitleTextOverrideArchive">Aplicar también al archivo</string>
     <string name="XgTitleTextOverrideArchiveInfo">Usar el mismo texto de título en la pantalla de archivo en lugar de \"Chats archivados\"</string>
+    <string name="XgTlViewerAlways">Permitir siempre</string>
+    <string name="XgTlViewerConsentMessage">El objeto Telegram sin procesar de este elemento se abrirá en un visor web alojado en schema.jppgr.am, que se carga desde internet. ¿Continuar?</string>
+    <string name="XgTlViewerDisabled">El visor TL está desactivado en los ajustes</string>
+    <string name="XgTlViewerNever">Nunca</string>
+    <string name="XgTlViewerOnce">Solo una vez</string>
     <string name="XgTranslateAutoDetectLang">Detectar idioma para el menú de mensajes</string>
     <string name="XgTranslateAutoDetectLangInfo">Detección de idioma en el dispositivo para mensajes que Telegram no ha identificado.</string>
     <string name="XgTranslateAutoFallback">Cambiar proveedor si está bloqueado</string>
@@ -2619,6 +2624,9 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="XgV2RayEditLink">Editar como enlace</string>
     <string name="XgV2RayEmpty">Aún no hay servidores. Añade uno desde un enlace vmess://, vless://, trojan:// o ss://</string>
     <string name="XgV2RayInfo">Pasa Telegram por tu servidor VMess, VLESS, Trojan o Shadowsocks mediante un proxy dentro de la aplicación. Sustituye tu proxy mientras está activado</string>
+    <string name="XgV2RayInsecureBadge">TLS sin verificar</string>
+    <string name="XgV2RayInsecureMessage">Este servidor pide desactivar la verificación del certificado TLS. La conexión puede ser interceptada o suplantada en el camino. ¿Añadirlo de todos modos?</string>
+    <string name="XgV2RayInsecureTitle">Servidor inseguro</string>
     <string name="XgV2RayInvalidLink">No es un enlace vmess, vless, trojan ni ss</string>
     <string name="XgV2RayLimitReached">Hasta 100 servidores</string>
     <string name="XgV2RayPaste">Pegar del portapapeles</string>

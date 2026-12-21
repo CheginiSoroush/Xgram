@@ -2472,6 +2472,11 @@
     <string name="XgTitleTextFolder">フォルダ名</string>
     <string name="XgTitleTextOverrideArchive">アーカイブにも適用</string>
     <string name="XgTitleTextOverrideArchiveInfo">アーカイブ画面でも、デフォルトの「アーカイブ済みチャット」の代わりに同じタイトルテキストを使用します</string>
+    <string name="XgTlViewerAlways">常に許可</string>
+    <string name="XgTlViewerConsentMessage">この項目の生のTelegramオブジェクトは、インターネットから読み込まれるschema.jppgr.amでホストされるウェブビューアーで開きます。続行しますか？</string>
+    <string name="XgTlViewerDisabled">TLビューアーは設定で無効になっています</string>
+    <string name="XgTlViewerNever">許可しない</string>
+    <string name="XgTlViewerOnce">今回のみ</string>
     <string name="XgTranslateAutoDetectLang">メッセージメニューで DNT を尊重</string>
     <string name="XgTranslateAutoDetectLangInfo">メッセージの言語が DNT リストに含まれる場合、その言語は自動検出され、メニュー項目は非表示になります。\nこれによりメニューを開く動作がやや遅くなることがあります。</string>
     <string name="XgTranslateAutoFallback">ブロック時にプロバイダーを切り替える</string>
@@ -2595,6 +2600,9 @@
     <string name="XgV2RayEditLink">リンクとして編集</string>
     <string name="XgV2RayEmpty">サーバーはまだありません。vmess://、vless://、trojan://、ss:// のリンクから追加してください</string>
     <string name="XgV2RayInfo">アプリ内のプロキシ経由で、自分の VMess・VLESS・Trojan・Shadowsocks サーバーに Telegram を通します。有効な間は自分のプロキシの代わりになります</string>
+    <string name="XgV2RayInsecureBadge">TLS未検証</string>
+    <string name="XgV2RayInsecureMessage">このサーバーはTLS証明書の検証を無効にするよう要求しています。経路の途中で接続が盗聴や偽装されるおそれがあります。それでも追加しますか？</string>
+    <string name="XgV2RayInsecureTitle">安全でないサーバー</string>
     <string name="XgV2RayInvalidLink">vmess、vless、trojan、ss のリンクではありません</string>
     <string name="XgV2RayLimitReached">サーバーは最大 100 件です</string>
     <string name="XgV2RayPaste">クリップボードから貼り付け</string>

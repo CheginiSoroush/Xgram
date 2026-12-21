@@ -22,13 +22,19 @@ object PluginStore {
     /** a file that failed to load this boot must still be persisted */
     private var unloaded: List<PluginInstall> = emptyList()
 
-    /** null is not "no plugins": persisted state is kept and missing installs must not be treated as gone */
-    fun load(): List<Plugin>? {
+    /** what [load] read: `plugins` null means the store dir could not be listed and the persisted installs are kept */
+    class Loaded(val plugins: List<Plugin>?, val unloaded: List<PluginInstall>)
+
+    /**
+     * Reads and reconciles every stored plugin, so it belongs off the ui thread: the boot preload runs it on
+     * `Utilities.globalQueue` and hands the result to the ui thread, which applies it with [applyLoaded].
+     * PluginManager's engine-off sync path is the only ui-thread caller.
+     */
+    fun load(): Loaded {
         val files = dir.list()
         if (files == null) {
             PluginLog.HOST.e("store", "could not list $dir; keeping the persisted installs and skipping plugins")
-            unloaded = readPersisted()
-            return null
+            return Loaded(null, readPersisted())
         }
         val installs = PluginInstalls.reconcile(readPersisted(), files.asList())
         val loaded = ArrayList<Plugin>()
@@ -55,8 +61,12 @@ object PluginStore {
             )
         }
         // fixing it later must not land it on a fresh id and empty store
-        unloaded = installs.filter { install -> loaded.none { it.id == install.id } }
-        return loaded
+        return Loaded(loaded, installs.filter { install -> loaded.none { it.id == install.id } })
+    }
+
+    /** ui thread: a load result becomes the store's state, so persist keeps the installs that failed to load */
+    fun applyLoaded(loaded: Loaded) {
+        unloaded = loaded.unloaded
     }
 
     fun installIds(plugins: List<Plugin>): Set<String> =

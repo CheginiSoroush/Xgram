@@ -1,5 +1,6 @@
 package com.xgram.helpers.security
 
+import android.os.SystemClock
 import org.telegram.messenger.DialogObject
 import org.telegram.messenger.FileLoader
 import org.telegram.messenger.FileLog
@@ -8,8 +9,15 @@ import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
+import java.util.concurrent.ConcurrentHashMap
 
 object TimedProfileMedia {
+    private const val COUNTS_TTL_MS = 30_000L
+
+    // xgram: counts() is a full messages_v2 scan per dialog, but stock re-queries it for every
+    // media-counts load; a short-lived cache keeps repeated calls off the storage queue
+    private val countCache = ConcurrentHashMap<String, Pair<IntArray, Long>>()
+
     @JvmStatic
     fun enabled(dialogId: Long, topicId: Long) =
         topicId == 0L && DialogObject.isUserDialog(dialogId) && SelfDestructHelper.shouldPreserveMedia(dialogId)
@@ -50,13 +58,26 @@ object TimedProfileMedia {
     @JvmStatic
     fun counts(account: Int, dialogId: Long, topicId: Long): IntArray? {
         if (!enabled(dialogId, topicId)) return null
+        val key = "$account:$dialogId"
+        val cached = countCache[key]
+        val now = SystemClock.elapsedRealtime()
+        if (cached != null && now - cached.second < COUNTS_TTL_MS) return cached.first.copyOf()
         val messages = read(account, dialogId, 1, Int.MAX_VALUE)
         val videos = messages.count { MessageObject.isVideoMessage(it) }
-        return IntArray(MediaDataController.MEDIA_TYPES_COUNT).apply {
+        val result = IntArray(MediaDataController.MEDIA_TYPES_COUNT).apply {
             this[MediaDataController.MEDIA_PHOTOVIDEO] = messages.size
             this[MediaDataController.MEDIA_PHOTOS_ONLY] = messages.size - videos
             this[MediaDataController.MEDIA_VIDEOS_ONLY] = videos
         }
+        // store a defensive copy so a mutated return value can never poison the cache
+        countCache[key] = result.copyOf() to now
+        return result
+    }
+
+    // xgram: call when the underlying messages change (e.g. after delete/send) to drop the 30s cache early
+    @JvmStatic
+    fun invalidate(account: Int, dialogId: Long) {
+        countCache.remove("$account:$dialogId")
     }
 
     @JvmStatic

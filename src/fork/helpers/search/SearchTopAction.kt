@@ -7,6 +7,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.R
 import org.telegram.messenger.UserObject
+import org.telegram.messenger.Utilities
 import org.telegram.messenger.browser.Browser
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
@@ -91,7 +92,13 @@ sealed class SearchTopAction {
         @JvmStatic
         fun parse(query: String?, account: Int, onPeerLoaded: Consumer<SearchTopAction>): SearchTopAction? {
             if (query.isNullOrEmpty()) return null
-            if (ParanoiaHelper.matchesExitCode(query)) return ExitParanoia()
+            // xgram: matchesExitCode is a PBKDF2 pass now, so the verify must not sit on the main thread
+            // during every search-text change; when it matches, the exit action is delivered through the
+            // same async consumer as peer resolution (findPeerById)
+            Utilities.globalQueue.postRunnable {
+                if (!ParanoiaHelper.matchesExitCode(query)) return@postRunnable
+                AndroidUtilities.runOnUIThread { onPeerLoaded.accept(ExitParanoia()) }
+            }
             if (com.xgram.XgConfig.OPEN_BY_USER_ID.value) {
                 UserIdOpenHelper.parseUserId(query)?.let { return UserId(it) }
             }

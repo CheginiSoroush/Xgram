@@ -3,7 +3,8 @@ package com.xgram.helpers.proxy.v2ray
 import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URI
+import org.telegram.messenger.LocaleController
+import org.telegram.messenger.R
 import java.net.URLDecoder
 import java.util.UUID
 
@@ -387,9 +388,11 @@ internal object V2RayLinks {
             if (server.ws) append(if (isEmpty()) "ws" else "+ws")
             if (isEmpty()) append("tcp")
         }
-        return "${server.kind} · $security · ${server.host}:${server.port}"
+        val label = "${server.kind} · $security · ${server.host}:${server.port}"
+        // the link asked to skip TLS certificate checks: keep that visible wherever the server is listed
+        if (server.allowInsecure) {
+            return label + " · " + LocaleController.getString(R.string.XgV2RayInsecureBadge)
+        }
+        return label
     }
-
-    /** Parses a server from a tg://socks or https link handed over by Telegram's own share sheet, when it is one of ours. */
-    fun parseUri(uri: URI): V2RayServer? = parse(uri.toString())
 }

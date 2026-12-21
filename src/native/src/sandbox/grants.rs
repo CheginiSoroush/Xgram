@@ -17,11 +17,16 @@ pub trait GrantHost {
       return Ok(());
     }
     let token = grant_token(name, target);
-    {
-      let message: &str = &format!("missing grant: {token}");
-      let grant: &str = &token;
-      PluginErrorCode::NotGranted(grant).throw(ctx, message)
-    }
+    // a domain scope compares host names, so it can never match an ip literal: "missing grant" would
+    // send the author hunting for a scope the catalog does not have
+    let message = match target {
+      Some(target) if mode == MATCH_DOMAIN && target.contains(':') => format!(
+        "{token} cannot target the ip literal '{target}'; it needs an unscoped grant or a named host"
+      ),
+      _ => format!("missing grant: {token}"),
+    };
+    let grant: &str = &token;
+    PluginErrorCode::NotGranted(grant).throw(ctx, &message)
   }
 }
 

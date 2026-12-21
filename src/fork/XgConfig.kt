@@ -1330,6 +1330,19 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     @JvmField
     val DISABLE_BROWSER_SWIPE_COLLAPSE = BoolItem("disable_browser_swipe_collapse", true)
 
+    // whether the raw TL object viewer (schema.jppgr.am, loaded from the internet) may open: asked
+    // per use by default. consent, not a preference, so it is never carried over by an import
+    class TlViewerConsentItem : IntItem("tl_viewer_consent", ASK, exportable = false) {
+        companion object {
+            const val ASK = 0
+            const val ALLOW = 1
+            const val NEVER = 2
+        }
+    }
+
+    @JvmField
+    val TL_VIEWER_CONSENT = TlViewerConsentItem()
+
     @JvmField
     val CONFIRM_REACTION_NON_MEMBER = BoolItem("confirm_reaction_non_member", false)
 

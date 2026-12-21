@@ -2474,6 +2474,11 @@
     <string name="XgTitleTextFolder">نام پوشه</string>
     <string name="XgTitleTextOverrideArchive">برای آرشیو هم اعمال شود</string>
     <string name="XgTitleTextOverrideArchiveInfo">همین متن عنوان در صفحه آرشیو هم به‌جای «گفتگوهای بایگانی‌شده» پیش‌فرض استفاده شود</string>
+    <string name="XgTlViewerAlways">همیشه اجازه بده</string>
+    <string name="XgTlViewerConsentMessage">شیء خام تلگرامِ این آیتم در نمایشگر وبِ میزبانی‌شده در schema.jppgr.am باز می‌شود که از اینترنت بارگذاری می‌شود. ادامه می‌دهید؟</string>
+    <string name="XgTlViewerDisabled">نمایشگر TL در تنظیمات غیرفعال است</string>
+    <string name="XgTlViewerNever">هرگز</string>
+    <string name="XgTlViewerOnce">فقط همین بار</string>
     <string name="XgTranslateAutoDetectLang">تشخیص زبان برای منوی پیام</string>
     <string name="XgTranslateAutoDetectLangInfo">تشخیص زبان روی دستگاه برای پیام‌هایی که تلگرام زبانشان را تشخیص نداده است. ممکن است منو را کمی کند کند.</string>
     <string name="XgTranslateAutoFallback">تغییر ارائه‌دهنده هنگام مسدود شدن</string>
@@ -2597,6 +2602,9 @@
     <string name="XgV2RayEditLink">ویرایش به‌صورت لینک</string>
     <string name="XgV2RayEmpty">هنوز سروری نیست. یکی از لینک vmess://، vless://، trojan:// یا ss:// اضافه کنید</string>
     <string name="XgV2RayInfo">تلگرام را از طریق سرور VMess، VLESS، تروجان یا Shadowsocks خودتان با یک پروکسی داخل برنامه عبور می‌دهد. تا وقتی روشن است جایگزین پروکسی شما می‌شود</string>
+    <string name="XgV2RayInsecureBadge">بدون تأیید TLS</string>
+    <string name="XgV2RayInsecureMessage">این سرور خاموش‌کردن تأیید گواهی TLS را درخواست می‌کند. اتصال در مسیر می‌تواند شنود یا جعل شود. با این حال اضافه شود؟</string>
+    <string name="XgV2RayInsecureTitle">سرور ناامن</string>
     <string name="XgV2RayInvalidLink">لینک vmess، vless، تروجان یا ss نیست</string>
     <string name="XgV2RayLimitReached">تا ۱۰۰ سرور</string>
     <string name="XgV2RayPaste">چسباندن از کلیپ‌بورد</string>

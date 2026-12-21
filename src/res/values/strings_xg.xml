@@ -2478,6 +2478,11 @@
     <string name="XgTitleTextFolder">Folder name</string>
     <string name="XgTitleTextOverrideArchive">Also apply to archive</string>
     <string name="XgTitleTextOverrideArchiveInfo">Use the same title text on the archive screen instead of the default \"Archived Chats\"</string>
+    <string name="XgTlViewerAlways">Always allow</string>
+    <string name="XgTlViewerConsentMessage">The raw Telegram object of this item will open in a web viewer hosted at schema.jppgr.am, which is loaded from the internet. Continue?</string>
+    <string name="XgTlViewerDisabled">TL viewer is disabled in settings</string>
+    <string name="XgTlViewerNever">Never</string>
+    <string name="XgTlViewerOnce">Just once</string>
     <string name="XgTranslateAutoDetectLang">Detect language for the message menu</string>
     <string name="XgTranslateAutoDetectLangInfo">On-device language detection for messages Telegram hasn\'t identified. May slow the menu slightly.</string>
     <string name="XgTranslateAutoFallback">Switch provider when blocked</string>
@@ -2601,6 +2606,9 @@
     <string name="XgV2RayEditLink">Edit as link</string>
     <string name="XgV2RayEmpty">No servers yet. Add one from a vmess://, vless://, trojan:// or ss:// link</string>
     <string name="XgV2RayInfo">Routes Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy inside the app. Replaces your proxy while on</string>
+    <string name="XgV2RayInsecureBadge">unverified TLS</string>
+    <string name="XgV2RayInsecureMessage">This server asks to disable TLS certificate verification. The connection can be intercepted or spoofed on the path. Add it anyway?</string>
+    <string name="XgV2RayInsecureTitle">Insecure server</string>
     <string name="XgV2RayInvalidLink">Not a vmess, vless, trojan or ss link</string>
     <string name="XgV2RayLimitReached">Up to 100 servers</string>
     <string name="XgV2RayPaste">Paste from clipboard</string>

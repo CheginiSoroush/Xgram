@@ -247,6 +247,7 @@ object XgHooks {
     @JvmStatic
     fun onAuthSuccess(account: Int) {
         PasscodeHelper.removeForAccount(account)
+        com.xgram.helpers.security.PresenceHelper.load(account)
         com.xgram.helpers.accounts.BotAccountHelper.ensurePolling()
     }
 

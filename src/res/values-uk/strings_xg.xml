@@ -2488,6 +2488,11 @@
     <string name="XgTitleTextFolder">Назва папки</string>
     <string name="XgTitleTextOverrideArchive">Застосувати й до архіву</string>
     <string name="XgTitleTextOverrideArchiveInfo">Використовувати той самий текст заголовка на екрані архіву замість стандартного «Архівні чати»</string>
+    <string name="XgTlViewerAlways">Завжди дозволяти</string>
+    <string name="XgTlViewerConsentMessage">Необроблений Telegram-об\'єкт цього елемента відкриється у веб-переглядачі на schema.jppgr.am, який завантажується з інтернету. Продовжити?</string>
+    <string name="XgTlViewerDisabled">Переглядач TL вимкнено в налаштуваннях</string>
+    <string name="XgTlViewerNever">Ніколи</string>
+    <string name="XgTlViewerOnce">Тільки один раз</string>
     <string name="XgTranslateAutoDetectLang">Визначати мову для меню повідомлення</string>
     <string name="XgTranslateAutoDetectLangInfo">Визначення мови на пристрої для повідомлень, які Telegram ще не розпізнав. Може трохи сповільнити меню.</string>
     <string name="XgTranslateAutoFallback">Перемикати провайдера при блокуванні</string>
@@ -2611,6 +2616,9 @@
     <string name="XgV2RayEditLink">Змінити як посилання</string>
     <string name="XgV2RayEmpty">Серверів ще немає. Додайте один з посилання vmess://, vless://, trojan:// або ss://</string>
     <string name="XgV2RayInfo">Пускає Telegram через ваш сервер VMess, VLESS, Trojan або Shadowsocks через проксі всередині застосунку. Поки увімкнено, замінює ваш проксі</string>
+    <string name="XgV2RayInsecureBadge">неперевірений TLS</string>
+    <string name="XgV2RayInsecureMessage">Цей сервер просить вимкнути перевірку TLS-сертифіката. З\'єднання на шляху може бути перехоплено або підроблено. Усе одно додати?</string>
+    <string name="XgV2RayInsecureTitle">Небезпечний сервер</string>
     <string name="XgV2RayInvalidLink">Це не посилання vmess, vless, trojan або ss</string>
     <string name="XgV2RayLimitReached">До 100 серверів</string>
     <string name="XgV2RayPaste">Вставити з буфера</string>

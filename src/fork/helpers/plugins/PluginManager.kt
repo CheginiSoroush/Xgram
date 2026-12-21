@@ -60,6 +60,7 @@ import org.telegram.messenger.LocaleController.formatString
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
+import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.LaunchActivity
@@ -106,7 +107,23 @@ object PluginManager {
 
     private var booted = false
     private var lateLoaded = false
+
+    /** a store load has been started (the boot preload, or the engine-off sync path), so a second call waits instead of reading again */
     private var loaded = false
+
+    /** a load result was applied on the ui thread; only the ui thread writes it, so a plain volatile read is enough */
+    @Volatile
+    private var preloaded = false
+
+    /** counted when the boot preload hands over its load result; a ui thread waits at most [BootCohort.EARLY_BUDGET_MILLIS] on it */
+    private val preloadLatch = CountDownLatch(1)
+
+    /** counted when the early boot pass finishes, so update processing starts after the registrations */
+    private val bootPassLatch = CountDownLatch(1)
+
+    /** the boot preload hands its load result here; the ui thread takes and applies it exactly once */
+    private var handedOff: PluginStore.Loaded? = null
+
     private var hosting = false
 
     /** read first by every stock hook, so a disabled engine costs one volatile read */
@@ -126,7 +143,7 @@ object PluginManager {
         startHosting(context)
     }
 
-    /** with the engine off, registers no observers and does not read the plugin directory */
+    /** with the engine off, registers no observers and reads no plugin directory on the calling thread */
     private fun startHosting(context: Context) {
         if (hosting) return
         hosting = true
@@ -135,22 +152,89 @@ object PluginManager {
         watchLanguage()
         PluginBlobs.scheduleSweep()
         PluginTransfers.scheduleSweep()
-        ensureLoaded()
+        preloadAsync()
         PluginDevServer.sync(context)
     }
 
     /** the plugins page needs this with the engine disabled too */
     fun ensureLoaded() {
-        if (loaded) return
-        loaded = true
-        val stored = PluginStore.load()
-        plugins.addAll(stored.orEmpty())
-        PluginStore.persist(plugins)
-        republishOrder()
-        if (stored != null) sweepOrphans(PluginStore.installIds(plugins))
+        val waiting: Boolean
+        synchronized(this) {
+            if (preloaded) return
+            waiting = loaded
+            // a load has been started, so a second call waits instead of reading again
+            loaded = true
+        }
+        if (waiting) {
+            // the boot preload has not applied yet: wait within the budget, then run with what is applied.
+            // not under the monitor above, or the preload could not hand its result over to count the latch
+            takePreloadResult(SystemClock.uptimeMillis() + BootCohort.EARLY_BUDGET_MILLIS)
+                ?.let { applyLoad(it, postPass = true) }
+            return
+        }
+        // the engine is off and no preload was started: the old synchronous read, since nothing will start from it
+        applyLoad(PluginStore.load(), postPass = false)
     }
 
-    /** runs before any plugin can start, so no engine is creating a store meanwhile */
+    /**
+     * The old boot read and reconciled every stored plugin on the ui thread inside [startHosting]. The read
+     * now runs on [Utilities.globalQueue]; the result is handed to the ui thread, which applies it and posts
+     * the early pass, and the orphan sweep runs on [Utilities.cacheClearQueue] like the other boot sweeps.
+     */
+    private fun preloadAsync() {
+        synchronized(this) {
+            if (loaded) return
+            loaded = true
+        }
+        Utilities.globalQueue.postRunnable {
+            // PluginStore.load reads and reconciles every stored plugin: background only
+            val stored = PluginStore.load()
+            synchronized(this) { handedOff = stored }
+            preloadLatch.countDown()
+            // if no one took the result within the boot budget, applying it here still registers the plugins
+            AndroidUtilities.runOnUIThread { applyHandedOffLoad() }
+        }
+    }
+
+    /** ui thread: applies the handed-off load result exactly once, then registers what boots early */
+    private fun applyHandedOffLoad() {
+        val stored = synchronized(this) { handedOff.also { handedOff = null } } ?: return
+        applyLoad(stored, postPass = true)
+    }
+
+    /** ui thread: waits for the boot preload to hand over its result within the boot budget; null on timeout */
+    private fun takePreloadResult(deadline: Long): PluginStore.Loaded? {
+        val wait = deadline - SystemClock.uptimeMillis()
+        if (wait > 0 && !preloadLatch.await(wait, TimeUnit.MILLISECONDS)) return null
+        return synchronized(this) { handedOff.also { handedOff = null } }
+    }
+
+    /** ui thread: applies a store load. `postPass` is true for the boot preload's result, whose pass follows the apply */
+    private fun applyLoad(stored: PluginStore.Loaded, postPass: Boolean) {
+        PluginStore.applyLoaded(stored)
+        plugins.addAll(stored.plugins.orEmpty())
+        PluginStore.persist(plugins)
+        republishOrder()
+        preloaded = true
+        notifyChanged()
+        // the sweep only trashes ids outside `live`, and everything that can start during boot comes from
+        // the store, so posting it keeps the old before-any-plugin-starts guarantee for boot plugins
+        if (stored.plugins != null) {
+            val live = PluginStore.installIds(plugins)
+            Utilities.cacheClearQueue.postRunnable { sweepOrphans(live) }
+        }
+        if (postPass) {
+            EngineDispatch.scheduler.postRunnable {
+                try {
+                    runPass { it.enabled && BootCohort.bootsEarly(PluginPermissions.parse(it.manifest.grants)) }
+                } finally {
+                    bootPassLatch.countDown()
+                }
+            }
+        }
+    }
+
+    /** boot schedules this on the cache-clear queue with a `live` snapshot; it only trashes ids outside it */
     private fun sweepOrphans(live: Set<String>) {
         PluginFs.sweepOrphans(live)
         PluginAssetFiles.sweepOrphans(live)
@@ -189,17 +273,15 @@ object PluginManager {
         if (booted || ApplicationLoader.applicationContext == null) return
         booted = true
         if (!isEngineEnabled()) return
-        // xgram: no installs means nothing to register, so skip the main-thread wait entirely
-        if (PluginStore.dir.list().isNullOrEmpty()) return
-        val loaded = CountDownLatch(1)
-        EngineDispatch.scheduler.postRunnable {
-            try {
-                runPass { it.enabled && BootCohort.bootsEarly(PluginPermissions.parse(it.manifest.grants)) }
-            } finally {
-                loaded.countDown()
-            }
-        }
-        loaded.await(BootCohort.EARLY_BUDGET_MILLIS, TimeUnit.MILLISECONDS)
+        // xgram: the store is no longer read or listed on the ui thread. Within the budget this thread takes
+        // the preload's result, applies it, and waits for the early pass, so update processing still starts
+        // after the registrations. A load that outlasts the budget is applied by the preload itself, which
+        // posts the pass whenever it lands.
+        val deadline = SystemClock.uptimeMillis() + BootCohort.EARLY_BUDGET_MILLIS
+        if (!preloaded) takePreloadResult(deadline)?.let { applyLoad(it, postPass = true) }
+        if (!preloaded) return
+        val wait = deadline - SystemClock.uptimeMillis()
+        if (wait > 0) bootPassLatch.await(wait, TimeUnit.MILLISECONDS)
     }
 
     fun onAppInteractive() {
@@ -261,6 +343,8 @@ object PluginManager {
         ApplicationLoader.applicationContext?.let { ShortcutHelper.sync(it) }
         if (enabled) ApplicationLoader.applicationContext?.let { startHosting(it) }
         if (enabled && !safeMode) {
+            // xgram: the store may still be preloading in the background, so start from what is applied
+            ensureLoaded()
             for (plugin in plugins) if (plugin.enabled) {
                 plugin.failure = null
                 run(plugin)

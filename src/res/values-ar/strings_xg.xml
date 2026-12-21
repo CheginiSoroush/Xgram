@@ -2508,6 +2508,11 @@
     <string name="XgTitleTextFolder">اسم المجلد</string>
     <string name="XgTitleTextOverrideArchive">تطبيقه على الأرشيف أيضاً</string>
     <string name="XgTitleTextOverrideArchiveInfo">استخدام نص العنوان نفسه في شاشة الأرشيف بدلاً من \"المحادثات المؤرشفة\" الافتراضي</string>
+    <string name="XgTlViewerAlways">السماح دائمًا</string>
+    <string name="XgTlViewerConsentMessage">سيُفتح كائن تلجرام الخام لهذا العنصر في عارض ويب مُستضاف على schema.jppgr.am، يُحمَّل من الإنترنت. هل تريد المتابعة؟</string>
+    <string name="XgTlViewerDisabled">عارض TL معطّل في الإعدادات</string>
+    <string name="XgTlViewerNever">أبدًا</string>
+    <string name="XgTlViewerOnce">مرة واحدة فقط</string>
     <string name="XgTranslateAutoDetectLang">اكتشاف اللغة لقائمة الرسالة</string>
     <string name="XgTranslateAutoDetectLangInfo">اكتشاف اللغة على الجهاز للرسائل التي لم يحدد Telegram لغتها. قد يبطئ القائمة قليلاً.</string>
     <string name="XgTranslateAutoFallback">تبديل المزوّد عند الحظر</string>
@@ -2631,6 +2636,9 @@
     <string name="XgV2RayEditLink">تعديل كرابط</string>
     <string name="XgV2RayEmpty">لا خوادم بعد. أضف واحداً من رابط vmess:// أو vless:// أو trojan:// أو ss://</string>
     <string name="XgV2RayInfo">يمر تيليجرام عبر خادم VMess أو VLESS أو تروجان أو Shadowsocks خاصك بواسطة وكيل داخل التطبيق. يحل محل وكيلك ما دام مفعلا</string>
+    <string name="XgV2RayInsecureBadge">TLS غير موثّق</string>
+    <string name="XgV2RayInsecureMessage">يطلب هذا الخادم تعطيل التحقق من شهادة TLS. يمكن اعتراض الاتصال أو تزويره على المسار. هل تريد إضافته على أي حال؟</string>
+    <string name="XgV2RayInsecureTitle">خادم غير آمن</string>
     <string name="XgV2RayInvalidLink">ليس رابط vmess أو vless أو تروجان أو ss</string>
     <string name="XgV2RayLimitReached">حتى 100 خادم</string>
     <string name="XgV2RayPaste">لصق من الحافظة</string>

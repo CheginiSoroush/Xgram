@@ -2475,6 +2475,11 @@
     <string name="XgTitleTextFolder">Klasör adı</string>
     <string name="XgTitleTextOverrideArchive">Arşive de uygula</string>
     <string name="XgTitleTextOverrideArchiveInfo">Arşiv ekranında varsayılan \"Arşivlenmiş Sohbetler\" yerine aynı başlık metnini kullan</string>
+    <string name="XgTlViewerAlways">Her zaman izin ver</string>
+    <string name="XgTlViewerConsentMessage">Bu öğenin ham Telegram nesnesi, internetten yüklenen schema.jppgr.am üzerinde barındırılan bir web görüntüleyicide açılacak. Devam edilsin mi?</string>
+    <string name="XgTlViewerDisabled">TL görüntüleyici ayarlarda devre dışı</string>
+    <string name="XgTlViewerNever">Asla</string>
+    <string name="XgTlViewerOnce">Yalnızca bir kez</string>
     <string name="XgTranslateAutoDetectLang">Mesaj menüsünde Çevirme listesine uy</string>
     <string name="XgTranslateAutoDetectLangInfo">Mesaj dili Çevirme (DNT) listesindeyse dili otomatik algılanır ve menü ögesi gizlenir.\nBu, menünün biraz daha yavaş açılmasına neden olabilir.</string>
     <string name="XgTranslateAutoFallback">Engellenince sağlayıcı değiştir</string>
@@ -2598,6 +2603,9 @@
     <string name="XgV2RayEditLink">Bağlantı olarak düzenle</string>
     <string name="XgV2RayEmpty">Henüz sunucu yok. vmess://, vless://, trojan:// veya ss:// bağlantısından bir tane ekleyin</string>
     <string name="XgV2RayInfo">Telegram\'ı uygulamanın içindeki bir vekil sunucu üzerinden kendi VMess, VLESS, Trojan veya Shadowsocks sunucunuzdan geçirir. Açıyken vekil sunucunuzun yerine geçer</string>
+    <string name="XgV2RayInsecureBadge">doğrulanmamış TLS</string>
+    <string name="XgV2RayInsecureMessage">Bu sunucu, TLS sertifika doğrulamasını devre dışı bırakmayı istiyor. Bağlantı yol üzerinde dinlenebilir veya taklit edilebilir. Yine de eklensin mi?</string>
+    <string name="XgV2RayInsecureTitle">Güvensiz sunucu</string>
     <string name="XgV2RayInvalidLink">Bu bir vmess, vless, trojan veya ss bağlantısı değil</string>
     <string name="XgV2RayLimitReached">En fazla 100 sunucu</string>
     <string name="XgV2RayPaste">Panodan yapıştır</string>

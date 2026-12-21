@@ -1,13 +1,18 @@
 package com.xgram.helpers
 
+import android.content.DialogInterface
 import android.text.TextUtils
 import android.util.Base64
+import android.widget.Toast
+import com.xgram.XgConfig
+import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.tgnet.OutputSerializedData
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.LaunchActivity
 import org.telegram.ui.bots.BotWebViewSheet
@@ -33,6 +38,40 @@ object WebAppHelper {
 
     @JvmStatic
     fun openTlViewer(fragment: BaseFragment, obj: TLObject) {
+        // the viewer loads schema.jppgr.am from the internet, so opening it is gated by consent:
+        // ask once, always allow, or never (XgConfig.TL_VIEWER_CONSENT)
+        when (XgConfig.TL_VIEWER_CONSENT.value) {
+            XgConfig.TlViewerConsentItem.NEVER -> {
+                Toast.makeText(
+                    ApplicationLoader.applicationContext,
+                    LocaleController.getString(R.string.XgTlViewerDisabled),
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+            XgConfig.TlViewerConsentItem.ALLOW -> openTlViewerInternal(fragment, obj)
+            else -> {
+                val context = fragment.parentActivity ?: return
+                fragment.showDialog(
+                    AlertDialog.Builder(context)
+                        .setTitle(LocaleController.getString(R.string.XgShowJson))
+                        .setMessage(LocaleController.getString(R.string.XgTlViewerConsentMessage))
+                        .setPositiveButton(LocaleController.getString(R.string.XgTlViewerAlways)) { _: DialogInterface, _: Int ->
+                            XgConfig.TL_VIEWER_CONSENT.value = XgConfig.TlViewerConsentItem.ALLOW
+                            openTlViewerInternal(fragment, obj)
+                        }
+                        .setNeutralButton(LocaleController.getString(R.string.XgTlViewerOnce)) { _: DialogInterface, _: Int ->
+                            openTlViewerInternal(fragment, obj)
+                        }
+                        .setNegativeButton(LocaleController.getString(R.string.XgTlViewerNever)) { _: DialogInterface, _: Int ->
+                            XgConfig.TL_VIEWER_CONSENT.value = XgConfig.TlViewerConsentItem.NEVER
+                        }
+                        .create()
+                )
+            }
+        }
+    }
+
+    private fun openTlViewerInternal(fragment: BaseFragment, obj: TLObject) {
         var serialized = ""
         try {
             val data = XgUtils.CleanSerializedData(obj.getObjectSize());
@@ -43,6 +82,7 @@ object WebAppHelper {
         } catch (e: Exception) {
             FileLog.e(e)
         }
+        // an empty serialization falls through silently on purpose: the viewer page has nothing to render
         if (TextUtils.isEmpty(serialized)) {
             return
         }

@@ -4,29 +4,28 @@ Date: Mon, 21 Sep 2026 12:52:34 +0300
 Subject: burn once-view media after saving a copy
 
 ---
- .../main/java/org/telegram/messenger/MessagesController.java | 3 +++
+ .../main/java/org/telegram/messenger/MessagesController.java | 4 ++++
  .../src/main/java/org/telegram/ui/ChatActivity.java          | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -12650,6 +12650,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12851,4 +12851,8 @@ public class MessagesController extends BaseController implements NotificationCe
          if (messageObject.scheduled) {
              return;
          }
 +        if (com.xgram.helpers.security.SelfDestructHelper.shouldSkipViewed(messageObject)) {
 +            return;
 +        }
++        com.xgram.helpers.security.GhostHelper.noteReadContentsDialog(messageObject.getId(), messageObject.getDialogId());
          ArrayList<Integer> arrayList = new ArrayList<>();
-         if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
-             FileLog.d("XgMn mark content read did=" + messageObject.getDialogId() + " mid=" + messageObject.getId() + " mentioned=" + messageObject.messageOwner.mentioned + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -16758,6 +16758,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -17309,6 +17309,9 @@ public class ChatActivity extends BaseFragment implements
          if (messageObject == null || messageObject.isOut() || !messageObject.isSecretMedia() || messageObject.messageOwner.destroyTime != 0 || messageObject.messageOwner.ttl <= 0) {
              return null;
          }
@@ -36,7 +35,7 @@ index 0000000..0000000 100644
          if (com.xgram.helpers.security.SelfDestructHelper.shouldAllowMediaViewRead(dialog_id, messageObject)) {
              com.xgram.helpers.security.GhostHelper.allowReadContents(messageObject.getId());
          }
-@@ -16791,7 +16794,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -17342,7 +17345,7 @@ public class ChatActivity extends BaseFragment implements
              return null;
          }
          if (com.xgram.helpers.security.SelfDestructHelper.shouldPreserveMedia(dialog_id)) {

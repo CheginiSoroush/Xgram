@@ -2497,6 +2497,11 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgTitleTextFolder">Nome della cartella</string>
     <string name="XgTitleTextOverrideArchive">Applica anche all\'archivio</string>
     <string name="XgTitleTextOverrideArchiveInfo">Usa lo stesso testo del titolo nella schermata dell\'archivio invece di \"Chat archiviate\"</string>
+    <string name="XgTlViewerAlways">Consenti sempre</string>
+    <string name="XgTlViewerConsentMessage">L\'oggetto Telegram non elaborato di questo elemento si aprirà in un visualizzatore web ospitato su schema.jppgr.am, caricato da internet. Continuare?</string>
+    <string name="XgTlViewerDisabled">Il visualizzatore TL è disattivato nelle impostazioni</string>
+    <string name="XgTlViewerNever">Mai</string>
+    <string name="XgTlViewerOnce">Solo una volta</string>
     <string name="XgTranslateAutoDetectLang">Rileva la lingua per il menu dei messaggi</string>
     <string name="XgTranslateAutoDetectLangInfo">Rilevamento della lingua sul dispositivo per i messaggi che Telegram non ha identificato. Può rallentare leggermente il menu.</string>
     <string name="XgTranslateAutoFallback">Cambia fornitore se bloccato</string>
@@ -2620,6 +2625,9 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="XgV2RayEditLink">Modifica come link</string>
     <string name="XgV2RayEmpty">Ancora nessun server. Aggiungine uno da un link vmess://, vless://, trojan:// o ss://</string>
     <string name="XgV2RayInfo">Instrada Telegram attraverso il tuo server VMess, VLESS, Trojan o Shadowsocks tramite un proxy dentro l\'app. Sostituisce il tuo proxy finché è attivo</string>
+    <string name="XgV2RayInsecureBadge">TLS non verificato</string>
+    <string name="XgV2RayInsecureMessage">Questo server chiede di disattivare la verifica del certificato TLS. La connessione può essere intercettata o falsificata lungo il percorso. Aggiungerlo comunque?</string>
+    <string name="XgV2RayInsecureTitle">Server non sicuro</string>
     <string name="XgV2RayInvalidLink">Non è un link vmess, vless, trojan o ss</string>
     <string name="XgV2RayLimitReached">Fino a 100 server</string>
     <string name="XgV2RayPaste">Incolla dagli appunti</string>

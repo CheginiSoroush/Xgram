@@ -31,6 +31,13 @@ object LogRedactor {
         Rule("hex", Regex("""\b[0-9a-fA-F]{32,}\b""")),
         Rule("user", Regex("""(?<![\w@.])@[A-Za-z][A-Za-z0-9_]{4,31}\b""")),
         Rule("link", Regex("""(?i)\bt\.me/(?:\+|joinchat/)?([\w-]{5,})"""), 1),
+        // xgram: proxy credentials — vmess and legacy ss (base64 userinfo) are out of scope: their
+        // payload is a whole blob, not a delimited secret, so matching it safely needs a parser
+        Rule("vless", Regex("""(?i)\bvless://([^@\s/?#]{8,})@"""), 1),
+        Rule("trojan", Regex("""(?i)\btrojan://([^@\s/?#]{4,})@"""), 1),
+        Rule("ss", Regex("""(?i)\bss://[^@\s/?#]+@""")),
+        Rule("secret", Regex("""(?i)\b(?:secret|pass(?:word)?)\b["']?\s*[:=]?\s*["']?([0-9a-f]{16})\b"""), 1),
+        Rule("secret", Regex("""\b\d{1,3}(?:\.\d{1,3}){3}:\d{2,5}@([0-9a-f]{16,34})\b"""), 1),
     )
 
     private fun enabled(): Boolean = runCatching { XgConfig.LOGS_REDACT.value }.getOrDefault(true)

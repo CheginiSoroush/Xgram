@@ -8,6 +8,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
+import org.telegram.messenger.UserConfig
 import org.telegram.messenger.UserObject
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_update
@@ -44,6 +45,11 @@ object PresenceHelper {
     }
 
     private fun poll(account: Int) {
+        // xgram: a logged-out account must not keep its timer, watchers or cached statuses alive
+        if (!UserConfig.getInstance(account).isClientActivated) {
+            purgeAccount(account)
+            return
+        }
         val users = getWatchedUsers(account)
         if (users.isEmpty()) {
             synchronized(polling) { polling.remove(account) }
@@ -59,7 +65,16 @@ object PresenceHelper {
         AndroidUtilities.runOnUIThread({ poll(account) }, POLL_MS)
     }
 
+    // xgram: drop every trace of a logged-out account so re-login (onAuthSuccess -> load) starts clean;
+    // returning without reschedule lets the self-rescheduling timer die
+    private fun purgeAccount(account: Int) {
+        synchronized(watched) { watched.remove(account) }
+        synchronized(lastType) { lastType.keys.removeAll { it.first == account } }
+        synchronized(polling) { polling.remove(account) }
+    }
+
     private fun noteStatus(account: Int, userId: Long) {
+        if (!UserConfig.getInstance(account).isClientActivated) return
         val type = statusTypeOf(MessagesController.getInstance(account).getUser(userId)?.status)
         val previous = synchronized(lastType) { lastType.put(account to userId, type) }
         if (previous != null && previous != type) record(account, userId, type)
@@ -98,6 +113,7 @@ object PresenceHelper {
 
     @JvmStatic
     fun onStatusUpdate(update: TL_update.TL_updateUserStatus, account: Int) {
+        if (!UserConfig.getInstance(account).isClientActivated) return
         if (!isWatched(account, update.user_id)) return
         val statusType = statusTypeOf(update.status)
         synchronized(lastType) { lastType[account to update.user_id] = statusType }
@@ -105,6 +121,7 @@ object PresenceHelper {
     }
 
     private fun record(account: Int, userId: Long, statusType: String) {
+        if (!UserConfig.getInstance(account).isClientActivated) return
         val nowSeconds = (System.currentTimeMillis() / 1000L).toInt()
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {

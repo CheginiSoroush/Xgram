@@ -82,6 +82,8 @@ object UpdateHelper {
     @Volatile
     private var inflightSince = 0L
     @Volatile
+    private var inflightGeneration = 0
+    @Volatile
     private var lastResolveFailureMs = 0L
     private val queuedCallbacks = ArrayList<(CheckResult) -> Unit>()
 
@@ -306,34 +308,43 @@ object UpdateHelper {
         }
         inflight = true
         inflightSince = now
+        // xgram: generation guards against a late finishing of an expired check leaking into the next one
+        val generation = ++inflightGeneration
         MessagesController.getInstance(account).userNameResolver.resolve(USERNAME) { peerId ->
             if (peerId == null || peerId == 0L || peerId == Long.MAX_VALUE) {
-                lastResolveFailureMs = System.currentTimeMillis()
-                finish(callback, CheckResult.Error("resolve failed"))
+                if (generation == inflightGeneration) {
+                    lastResolveFailureMs = System.currentTimeMillis()
+                }
+                finish(generation, callback, CheckResult.Error("resolve failed"))
+                return@resolve
+            }
+            if (generation != inflightGeneration) {
+                // xgram: this check was superseded by a newer one — report to its own caller only
+                finish(generation, callback, CheckResult.Error("check superseded"))
                 return@resolve
             }
             lastResolveFailureMs = 0L
             resolvedChannelId = -peerId
-            performSearch(account, peerId, callback)
+            performSearch(account, peerId, generation, callback)
         }
     }
 
-    private fun performSearch(account: Int, peerId: Long, callback: ((CheckResult) -> Unit)?) {
+    private fun performSearch(account: Int, peerId: Long, generation: Int, callback: ((CheckResult) -> Unit)?) {
         searchByTag(account, peerId, "#release") { releaseMessages, err ->
             if (err != null) {
-                finish(callback, CheckResult.Error(err))
+                finish(generation, callback, CheckResult.Error(err))
                 return@searchByTag
             }
             if (!XgConfig.UPDATES_INCLUDE_BETA.value) {
-                resolveBestUpdate(releaseMessages, callback)
+                resolveBestUpdate(releaseMessages, generation, callback)
                 return@searchByTag
             }
             searchByTag(account, peerId, "#prerelease") { betaMessages, betaErr ->
                 if (betaErr != null) {
-                    finish(callback, CheckResult.Error(betaErr))
+                    finish(generation, callback, CheckResult.Error(betaErr))
                     return@searchByTag
                 }
-                resolveBestUpdate(releaseMessages + betaMessages, callback)
+                resolveBestUpdate(releaseMessages + betaMessages, generation, callback)
             }
         }
     }
@@ -440,13 +451,15 @@ object UpdateHelper {
         }
     }
 
-    private fun resolveBestUpdate(candidates: List<TLRPC.Message>, callback: ((CheckResult) -> Unit)?) {
+    private fun resolveBestUpdate(candidates: List<TLRPC.Message>, generation: Int, callback: ((CheckResult) -> Unit)?) {
         val match = candidates.mapNotNull { msg -> extractApkInfo(msg)?.let { msg to it } }
             .maxByOrNull { it.second.verCode }
         val currentVerCode = currentVersionCode()
         if (match == null || match.second.verCode <= currentVerCode) {
-            clearPending()
-            finish(callback, CheckResult.UpToDate)
+            // xgram: only the current generation may wipe the pending state — a superseded check that
+            // found nothing must not erase what a newer check just applied
+            if (generation == inflightGeneration) clearPending()
+            finish(generation, callback, CheckResult.UpToDate)
             return
         }
         val (msg, info) = match
@@ -454,10 +467,10 @@ object UpdateHelper {
         val updateObj = applyUpdate(msg, info, currentVerCode, isBeta)
         if (!isBeta && !hasOwnChangelog(msg, updateObj)) {
             fetchChangelog(info, updateObj) {
-                finish(callback, CheckResult.Updated(updateObj))
+                finish(generation, callback, CheckResult.Updated(updateObj))
             }
         } else {
-            finish(callback, CheckResult.Updated(updateObj))
+            finish(generation, callback, CheckResult.Updated(updateObj))
         }
     }
 
@@ -736,17 +749,24 @@ object UpdateHelper {
         return out
     }
 
-    private fun finish(callback: ((CheckResult) -> Unit)?, result: CheckResult) {
-        inflight = false
-        if (result is CheckResult.UpToDate || result is CheckResult.Updated) {
-            XgConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
+    private fun finish(generation: Int, callback: ((CheckResult) -> Unit)?, result: CheckResult) {
+        // xgram: only the current generation may clear inflight, drain the queued callbacks and touch
+        // global state; a late finish of a superseded check just answers its own caller
+        val current = generation == inflightGeneration
+        if (current) {
+            inflight = false
+            if (result is CheckResult.UpToDate || result is CheckResult.Updated) {
+                XgConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
+            }
         }
         callback?.invoke(result)
-        val queued = synchronized(queuedCallbacks) {
-            if (queuedCallbacks.isEmpty()) null
-            else ArrayList(queuedCallbacks).also { queuedCallbacks.clear() }
+        if (current) {
+            val queued = synchronized(queuedCallbacks) {
+                if (queuedCallbacks.isEmpty()) null
+                else ArrayList(queuedCallbacks).also { queuedCallbacks.clear() }
+            }
+            queued?.forEach { it.invoke(result) }
         }
-        queued?.forEach { it.invoke(result) }
     }
 
     @Suppress("DEPRECATION")

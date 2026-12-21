@@ -29,6 +29,15 @@ object EgressPolicy {
         val host = parseHost(url)
             ?: return refuse("invalid-argument", "fetch: '$url' is not an http(s) url this api will follow")
         if (!permissions.allows("fetch", host, ScopeMatch.DOMAIN)) {
+            // an ip literal can never match a domain scope, so "missing grant" would offer a token the
+            // catalog rejects; the honest message names the host and the two shapes that do work
+            if (host.contains(':')) {
+                return refuse(
+                    "not-granted",
+                    "fetch: '$host' is an ip literal and a scoped fetch grant cannot target it; " +
+                        "the plugin needs an unscoped fetch grant or a named host",
+                )
+            }
             return refuse("not-granted", "missing grant: fetch($host)", grant = "fetch($host)")
         }
         return null

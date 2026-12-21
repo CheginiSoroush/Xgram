@@ -2472,6 +2472,11 @@
     <string name="XgTitleTextFolder">文件夹名称</string>
     <string name="XgTitleTextOverrideArchive">同时应用于归档</string>
     <string name="XgTitleTextOverrideArchiveInfo">在归档界面使用相同的标题文本，而非默认的\"已归档聊天\"</string>
+    <string name="XgTlViewerAlways">始终允许</string>
+    <string name="XgTlViewerConsentMessage">此条目的 Telegram 原始对象将在托管于 schema.jppgr.am 的网页查看器中打开，该页面从互联网加载。要继续吗？</string>
+    <string name="XgTlViewerDisabled">TL 查看器已在设置中停用</string>
+    <string name="XgTlViewerNever">从不</string>
+    <string name="XgTlViewerOnce">仅此一次</string>
     <string name="XgTranslateAutoDetectLang">在消息菜单中遵循「不翻译」列表</string>
     <string name="XgTranslateAutoDetectLangInfo">当消息语言在「不翻译」列表中时，会自动检测其语言并隐藏该菜单项。\n这可能会让菜单打开得稍慢一些。</string>
     <string name="XgTranslateAutoFallback">被屏蔽时切换提供商</string>
@@ -2595,6 +2600,9 @@
     <string name="XgV2RayEditLink">按链接编辑</string>
     <string name="XgV2RayEmpty">还没有服务器。请从 vmess://、vless://、trojan:// 或 ss:// 链接添加一个</string>
     <string name="XgV2RayInfo">通过应用内的代理，让 Telegram 经由你自己的 VMess、VLESS、Trojan 或 Shadowsocks 服务器。开启时会替代你的代理</string>
+    <string name="XgV2RayInsecureBadge">TLS 未验证</string>
+    <string name="XgV2RayInsecureMessage">此服务器要求禁用 TLS 证书验证。连接在途中可能被窃听或伪造。仍要添加吗？</string>
+    <string name="XgV2RayInsecureTitle">不安全的服务器</string>
     <string name="XgV2RayInvalidLink">不是 vmess、vless、trojan 或 ss 链接</string>
     <string name="XgV2RayLimitReached">最多 100 个服务器</string>
     <string name="XgV2RayPaste">从剪贴板粘贴</string>

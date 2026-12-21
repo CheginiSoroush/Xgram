@@ -137,11 +137,10 @@ class V2RayServersScreen : SettingsPageActivity() {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayAlreadyExists)).show()
             return
         }
-        if (!V2RayHelper.add(server)) {
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayLimitReached)).show()
-            return
+        confirmInsecureThen(server) {
+            if (V2RayHelper.add(server)) refresh()
+            else BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayLimitReached)).show()
         }
-        refresh()
     }
 
     private fun saveEdit(server: V2RayServer, text: String) {
@@ -155,8 +154,26 @@ class V2RayServersScreen : SettingsPageActivity() {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayAlreadyExists)).show()
             return
         }
-        if (!V2RayHelper.replace(server.id, parsed)) return
-        refresh()
+        confirmInsecureThen(parsed) {
+            if (V2RayHelper.replace(server.id, parsed)) refresh()
+        }
+    }
+
+    /** Insecure links ask to skip TLS certificate verification, so adding one is confirmed here rather than silently honored; ordinary links apply right away. */
+    private fun confirmInsecureThen(server: V2RayServer, apply: () -> Unit) {
+        if (!server.allowInsecure) {
+            apply()
+            return
+        }
+        val ctx = context ?: return
+        showDialog(
+            AlertDialog.Builder(ctx, resourceProvider)
+                .setTitle(LocaleController.getString(R.string.XgV2RayInsecureTitle))
+                .setMessage(LocaleController.getString(R.string.XgV2RayInsecureMessage))
+                .setPositiveButton(LocaleController.getString(R.string.Continue)) { _, _ -> apply() }
+                .setNegativeButton(LocaleController.getString(R.string.Cancel)) { _, _ -> }
+                .create()
+        )
     }
 
     private fun showServerOptions(server: V2RayServer) {

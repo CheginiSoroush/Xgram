@@ -61,6 +61,34 @@ object GhostHelper {
         allowedReadContents[mid] = now
     }
 
+    // xgram: TL_messages_readMessageContents carries only message ids with no peer, so per-chat
+    // read overrides cannot resolve a dialog from the request alone. markMessageContentAsRead
+    // notes the dialog of every mid it marks here, right before the read receipt goes out
+    private val readContentsDialogs = ConcurrentHashMap<Int, Long>()
+    private val readContentsDialogsAt = ConcurrentHashMap<Int, Long>()
+
+    @JvmStatic
+    fun noteReadContentsDialog(mid: Int, dialogId: Long) {
+        if (mid == 0 || dialogId == 0L) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (readContentsDialogs.size > 32) {
+            readContentsDialogsAt.entries.removeAll {
+                val stale = now - it.value > 60_000L
+                if (stale) readContentsDialogs.remove(it.key)
+                stale
+            }
+        }
+        readContentsDialogs[mid] = dialogId
+        readContentsDialogsAt[mid] = now
+    }
+
+    // xgram: mirrors the 60s freshness window of allowedReadContents
+    private fun readContentsDialogFor(mid: Int, now: Long): Long? {
+        val dialogId = readContentsDialogs[mid] ?: return null
+        val at = readContentsDialogsAt[mid] ?: return null
+        return if (now - at < 60_000L) dialogId else null
+    }
+
     @JvmStatic
     fun isGhostActive(): Boolean = XgConfig.GHOST_MODE_ENABLED.value
 
@@ -490,6 +518,18 @@ object GhostHelper {
                 }
                 if (mediaView) {
                     false
+                } else if (request is TLRPC.TL_messages_readMessageContents && ids.isNotEmpty()) {
+                    // xgram: the private variant has no peer, so extractDialogId returns 0L and the
+                    // per-chat overrides were silently ignored. Resolve each mid's dialog from the
+                    // markMessageContentAsRead registry: any known dialog that suppresses takes the
+                    // whole request down, when none of the known ones does the receipt passes, and
+                    // with nothing resolved the old 0L behaviour stays
+                    val known = ids.mapNotNull { readContentsDialogFor(it, now) }.distinct()
+                    if (known.isEmpty()) {
+                        shouldSuppress(dialogId, SuppressKind.VOICE_READ)
+                    } else {
+                        known.any { shouldSuppress(it, SuppressKind.VOICE_READ) }
+                    }
                 } else {
                     shouldSuppress(dialogId, SuppressKind.VOICE_READ)
                 }
