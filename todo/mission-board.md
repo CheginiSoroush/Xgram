@@ -744,4 +744,9 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] کشف بحرانی: HEAD راند ۹ کامپایل نمی‌شد — سه `array.len()?` نامعتبر در src/api/tl/text.rs (سقف‌های template/entity هرگز بیلد نمی‌شدند)
 - [x] فیکس‌ها در کمیت f5b3538: text.rs (bیلد-breaker)، fs.rs گارد ریشه با نرمال‌سازی واژگانی (canonicalize برای مسیرهایی که سگمنت میانی‌شان وجود ندارد از کار می‌افتاد — بازوی Ambient هم)، sqlite.rs خطاهای prepare → کد «sqlite» با errcode/errstr، فیکسچرهای کهنهٔ oracle/آفست utf-16؛ cargo test 920/920 سبز
 - [x] چنج‌لاگ: changelogs/20261222.md (بولت‌های راند ۹ منتقل + بولت‌های راند ۸ که هرگز ثبت نشده بودند) — fa/en هرکدام ۲۰ متقارن؛ 20261221.md حالا دقیقاً محتوای اعلامی release.28-30؛ fastlane 2026122200.txt
-- [ ] کمیت [release] → dispatch release.31 (versionCode 2026122200) — ران در جریان
+- [x] کمیت [release] 16cd4b4 → dispatch release.31 — **ران 51036259202 سبز کامل از اولین تلاش** (Prepare/Build plugins/Build arm64/Sign/Release metadata/Upload همه success):
+      **ریلیز live: v13.4.6-release.31** (versionCode 2026122200 > 2026122120 — ترتیب آپدیتر درست):
+      xgram-arm64-13.4.6-2026122200.apk (63.7MB) + xgram-plugins-arm64-13.4.6-2026122200.apk (67.1MB)؛ بدنهٔ ریلیز بولت‌های en از چنج‌لاگ روز را دارد
+- [x] متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261222:1، XG_TRACK_STATE=13.4.6 beta:8 release:31، LAST_RELEASE_SHA=16cd4b4
+- تست دستگاهی سمت کاربر پیشنهادی: نصب افزونه‌ای که fs.rm('.', {recursive:true}) صدا می‌زند (خطای صریح، فایل‌ها سالم می‌مانند)، افزونه با خطای SQL در prepare (کد sqlite با errcode)، منوی لمس طولانی Emoji Downloader، دانلود پلی‌لیست (فایل‌ها در پوشهٔ صداها)، تغییر نام نوت بزرگ در Notes Vault (خطای صریح)، دیالوگ به‌روزرسانی فارسی (بولت‌های راند ۸+۹)
+- یادداشت ابزار: rustup + libclang در سندباکس باقی می‌ماند (~/.cargo + پکیج pip) — راندهای بعدی می‌توانند cargo test/cargo fmt بگیرند؛ دستور آماده: export LIBCLANG_PATH=~/.venv/lib/python3.12/site-packages/clang/native && export BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/gcc/x86_64-linux-gnu/14/include" (بعد از ریست سندباکس باید vendor دوباره وندور شود: crates.io rquickjs-sys-0.14.0 sha cee271d0... + patches-native/rquickjs-sys-security.patch)
