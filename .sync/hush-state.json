@@ -1,251 +1,252 @@
 {
   "upstream": "SysAdminDoc/HushTelegram",
-  "sha": "f312e720da4581b55a2195ff949cf49ce612cd86",
-  "version": "v0.0.27",
-  "syncedAt": "2026-12-01T09:04:22Z",
+  "sha": "c7467abdedec2f5f0a77e9e5efdc1950376c9702",
+  "version": "v0.0.29",
+  "syncedAt": "2026-12-22T15:29:04.220Z",
+  "fpVersion": 2,
   "patches": {
     "AMOLED black": {
-      "fingerprint": "12359be2c5a1266b4418e23be5dab0dd82c210b4b941b6bd047f57de343e485e"
+      "fingerprint": "119cbacc145b9c8a73c6bb7f8411db81aac6828a60576edb75966695420199a2"
     },
     "Add Repeat to the message menu": {
-      "fingerprint": "d968e53728bcf6e137fa637347b4e73806b47bff84d96993c683841cc29ffbb9"
+      "fingerprint": "ea927db7aa8d1a2216358341884d03c570a95356f46101b6bfa18327ddbe4e29"
     },
     "Allow chat blur on slower phones": {
-      "fingerprint": "4abd78f2ccd2b87082b3cc5672a388b89328b2a97dca2e444adf23a55b045b8a"
+      "fingerprint": "ac6eac09015fca0b66e899f0da8da21ac414f2d8f91dc228478b91a753088228"
     },
     "Ask before sending a sticker": {
-      "fingerprint": "94c09b05d5d7321433e756e97f1b8bb8e9efe256697808107978d5bb808a79d4"
+      "fingerprint": "727c196b29b1f15fb2e480824685bb0bad51136b184f16716ce4485f3f30878b"
     },
     "Auto-forwarding rules": {
-      "fingerprint": "a1218701de2db264059497695806aeaa3aced9d8edbced42cf550c11d2bf094f"
+      "fingerprint": "268f10deffd1d455b0346fcd1e0c39758ff4bf0f2638c1a5a2e77758030407fc"
     },
     "Black and white launch logo": {
-      "fingerprint": "3e5dc138d635bb329654d94655d0ab30f4671c1ba01bef395ec36974303f5158"
+      "fingerprint": "ed7393e0003e3ac8219a5742ef49aa98ed715abcbc18f002d6c744fa6d013ff9"
     },
     "Bot token sign-in": {
-      "fingerprint": "e63566621039f3bd1255a313d34796f7f57f7aceadbeac71e0c28dce0ffc0b3d"
+      "fingerprint": "37b2cccfb87eb8b28b69b8cd2c8b7aa7c87771ce0e4233b148b7b2104d67b61a"
     },
     "Bypass channel restrictions": {
-      "fingerprint": "6d2c1c51ac35bd26079153c9c982ddd3d32a405dcd6927a1da4f0f6ad30bf00c"
+      "fingerprint": "559b607a0024f170425f9ec3cd9c7c25ab8e949710a1584ced6eef3d2a8273c9"
     },
     "Bypass integrity check": {
-      "fingerprint": "8925f82c09978ab61c4bf4d6c9187b7ef34fa944cb24e068f39afd4584e81084"
+      "fingerprint": "94cac134bf9fc267c30caf100a55c5ed6e4b50669f3cb7891a7b015c2b533007"
     },
     "Change sticker size": {
-      "fingerprint": "89f5b0c20a037e8b0aca4d8264959baa0dd183287bb3ad40c19143881e23b8d4"
+      "fingerprint": "6563536eb74654d5cd39c6c43b5d10c7cff327f96e3bf6b67652897268c22524"
     },
     "Chat preview buttons": {
-      "fingerprint": "03a318c753eb1b03ff90cdc10ab77d185ef2f02ce6dd74c4f2170cc57872bcce"
+      "fingerprint": "fd15e674a0702288543bd57c3807d974e7fb3e876e828d20068aa1d8f5d06ebd"
     },
     "Disable analytics": {
-      "fingerprint": "a15732f7ce9d8700c42195f7e19273c70a1aa7a364635e889ba77e849cb35375"
+      "fingerprint": "dd7db3e3226f501ec30f6a70f99172c5cc8f0dfec9f7f720b91e3b4c1febe775"
     },
     "Disable call debug upload": {
-      "fingerprint": "373ca886d1937145bec039e101e942227d1113e3496d2f81949430b0212d860c"
+      "fingerprint": "d14b3631f9068f6f83df0acedde2e930017244c70140cbe134ba217039d6bf94"
     },
     "Disable chat swipe actions": {
-      "fingerprint": "bc47562e8bf1129dd1bb543b981652c4a33d3092b1009644865c99ce22bb559b"
+      "fingerprint": "454789ae320211d8d44519269bd83f7f4f805324e9fc636ea5980869b570f722"
     },
     "Disable double-tap reactions": {
-      "fingerprint": "ace6479d9ebcf55e44b7b958f23ea0aa5dca046d434146f53d5d9da8743ca7ca"
+      "fingerprint": "0cbfd637c5625b0223021698496904f5bb299e6a09558aad8ec801c31d4396c3"
     },
     "Disable draft link previews": {
-      "fingerprint": "5c99fd36d8ffd567ecea7c632217193c065de47218cae3af211d6751fd70d9eb"
+      "fingerprint": "f574c37d1295ef0d203d433751c6bac80e1afd43bd447cbc9ff101e6e7d36a03"
     },
     "Disable pull to archive": {
-      "fingerprint": "6454ecf0290ababd0913bb42144d0be6e29a1529db43c454dec731148f4256e3"
+      "fingerprint": "6c4794f421602ada65515efc5867d626c10aabbd29957e4bd072133b5cb6eb51"
     },
     "Disable pull to next channel": {
-      "fingerprint": "460ccbc08971e51812c5729f6967c20a9739b5ed2c388286365a938df20ddc68"
+      "fingerprint": "7366e22235db9737850e7d4612ffcc666236efa1b017fdd3495f17714ba7d6ea"
     },
     "Disable update checks": {
-      "fingerprint": "b4481c63f6a6a7e8c9b3d202e8b6d034d7c379c89cacb31f977e884a1be5454e"
+      "fingerprint": "c32c77b35b9521473db50b3b5635bac6d9ea6cf5fa5b09c8d8675ee343708bc1"
     },
     "Exact numbers": {
-      "fingerprint": "60788bef38a18742ea1b6ba750276a2702a471edaee8035be28271315daad6d2"
+      "fingerprint": "e8092e3fd414ecbf50b19a32beb18c09798e1dd592ab82567f213449dcf2094c"
     },
     "Faster downloads": {
-      "fingerprint": "931d343deaac20ba6de2896b7476e8c7761220753aac08f24a0258e848e3ba80"
+      "fingerprint": "70a2eb91b84b6394a365da4cb18b1d388229b2e08fa7b44a908c31edc126c366"
     },
     "Folders by chat type": {
-      "fingerprint": "f170f3a3e706da273bc8ae8a7bfa7ce02304a12db534bf396bf597c74e0d703f"
+      "fingerprint": "9791168586421dd0d1811dd3fe74f35cd2ba4967f6da227988b939bde0795bf8"
     },
     "Free proxies": {
-      "fingerprint": "624b18b05e240dd43c5b92d89d192ed8b9e18a30a2b8fb590275858763d50fd6"
+      "fingerprint": "15eedce01d6207879b1f35801964f9531c7fa736e5ea55a9ed53ce71deb2f2db"
     },
     "Gallery camera on tap": {
-      "fingerprint": "f26a452b79265bbe4b449911f01288fdfdca719e677f4cf99cf4b4235872d3d1"
+      "fingerprint": "093f7e46ed6a77c0cdd60e85103be2c0b91befc84d3abf151bea859a63d807cf"
     },
     "Hide Contacts tab": {
-      "fingerprint": "ac5f14389ada4db12b17289c7a08415ed55e2f57c75ec5cce37236a0ff27e557"
+      "fingerprint": "f6b8a12e427a6c1d29dfcf6fe785b08b5e10f496942ed122b076722ac95c0f36"
     },
     "Hide Premium, gifts and Stars": {
-      "fingerprint": "c0015e7a468a244a3188f1d9908d4180c598d3b797bd505fce43148098f6e1d4"
+      "fingerprint": "a5011246749e73ea8a5833f189dcfa2cc7bf7828f79cd5cdc14b8122fd645b8f"
     },
     "Hide Send as button": {
-      "fingerprint": "a7bad24cdd185073fef919fa0881c731c38a368de341f6b1a2fd213d05cfeabf"
+      "fingerprint": "6560872f066c4b8c7081a88294af818a07f584b2978489efade34333e1d5c9f1"
     },
     "Hide Stories": {
-      "fingerprint": "477d608ed91884ac0f1804a6e86c84e3f6ea3a9f62cf8e8f746f9ee75763373f"
+      "fingerprint": "cb206c1512ab802cb5924d611bb728bda91c24d980fbf475f8319c6077c285c8"
     },
     "Hide Telegram Features and Invite Friends": {
-      "fingerprint": "b31d72cd6d2db4ba33d0b95115decb25abada26872b3b36c0155d3b4869c6631"
+      "fingerprint": "757cb03ecce75a2eebfab4b4ed7c286f5b8df820b6ae90d84e0d4677230430c4"
     },
     "Hide ads": {
-      "fingerprint": "e866dcc56917d94e92fa71beb611966a2f0c0321bde0bcecdc031b9aa5295bb9"
+      "fingerprint": "6968cb49235a95e571a5f375ca4a367c638f2357a19e4cc9644c6b76d5687341"
     },
     "Hide blocked users in groups": {
-      "fingerprint": "750c7449305abdd04be74867506d4b793378fa9d0712f8fe9386c29f6a1e37ea"
+      "fingerprint": "bb131277f1a91dd12634a241c8d74447a0e8939f7de270dd9f31f5c3d3f73596"
     },
     "Hide channel bar buttons": {
-      "fingerprint": "03b4729b67cf65abd09728ce1eda1d7f9df941deea2abf94cd7b00bb6d882d96"
+      "fingerprint": "61cf5f3612ad101452e8d13ecb1610fe511a3fb9d5a72ea2d3dcf7bdecea1a92"
     },
     "Hide contacts on Telegram": {
-      "fingerprint": "bfe4e76cb771b0e5704dd89f04a741620cc818d8ab6e9aab05b5f10a305e20ec"
+      "fingerprint": "77260f8e0c22fffa842cbebb08b1be2b67c7488cec394e4b0fad51bd18bd9325"
     },
     "Hide folder tab counters": {
-      "fingerprint": "3eaf08de988eef4e48475c00c79b0128910e220d34d06f8b79813c3f4d40785f"
+      "fingerprint": "4e0f7c1d4d3f0dbfddddda9f38a6dca118def88a7348573a8d95ec728d0ec893"
     },
     "Hide gallery camera tile": {
-      "fingerprint": "1d352b70422cb5ebcfbad51ce2062da142f5976191ff2b50287165a46e70afe5"
+      "fingerprint": "41f0d9411730c5125d653b2882b1ed5f56619ff9c9681751365a2cec9360f866"
     },
     "Hide greeting stickers": {
-      "fingerprint": "959b3b4e7476af4a118de3cef50e9916634a2c14767dfd622606891682ca1cc0"
+      "fingerprint": "4bbbabf9f107aa9441545e847d4c580181e978a7559a61f513fcb0b0108f7f8a"
     },
     "Hide keyboard on scroll": {
-      "fingerprint": "ff9a2387f39629129b4e3aaae4b2f71117e5628b00870a4cea8e2fdd00e01efe"
+      "fingerprint": "146ba023bd006d854d163318218a5ec2fef1c93e94fb20fc6ceaf4e699582f5e"
     },
     "Hide messages by keyword": {
-      "fingerprint": "19dc749bf3352e6ae6271ffa4019a34d1a35ce066da550a004047b795a6ec141"
+      "fingerprint": "d9020a3ec586557ede4971f5cc7e8077b939718ce78eccd8dae21dbef95a590d"
     },
     "Hide phone number": {
-      "fingerprint": "ad22decc686ffcebaa55aa372c0ff58da9094bd26e090f654c5de9b67e70387a"
+      "fingerprint": "aec39642486f814ab0ce84302c24d52d4bf5d5ae4d9732fe98b0fa8cf5162fa2"
     },
     "Hide popular apps": {
-      "fingerprint": "a871a273628944a9525575dcd4f1e083003b331cda7158186f26f3e6d303aa64"
+      "fingerprint": "130b1d5726b3e380f0f1161f94bb8fdc67bdee42342d323b1403a6a1acae950c"
     },
     "Hide promotional banners": {
-      "fingerprint": "71a896b4e9fa9285f8f048fb71c9dac321e0c413f549f1e936418c3048f06301"
+      "fingerprint": "9e2cc68018d52aa4016eed9870604c7672135b08c0edcea637373d4045559f33"
     },
     "Hide recommendations": {
-      "fingerprint": "9e2030a49a8793f6c016f14c0c118384301403acebd9c2175112170c7e3a9733"
+      "fingerprint": "3dcc797e8ba476ac2de7a9bf59abe05b537e42f8cd2dd4c81216059e55efd3f0"
     },
     "Hide sender names when forwarding": {
-      "fingerprint": "ebe443896f21d80e2c4f374b5a52f2cc65b536c933d2a56b2c4fb199f3bcb629"
+      "fingerprint": "b0f0f807d40a2c03bffde46f6801ae6cbb6891fac562d40fb9ce7135f4f68eae"
     },
     "Hide sponsored proxy channel": {
-      "fingerprint": "090198925ab1e038830965229b9ab6e9eb46744edde3e9a118a1316e0a61f6e8"
+      "fingerprint": "d7d0c08cccb0f5af71f8452e5c036a24aeb31b129fbe823ba7824a59f2273847"
     },
     "Hide time on stickers": {
-      "fingerprint": "a688526181099f5d058494a347f536fd320cba88ff6bb6ed1c73986d9e1c4bd2"
+      "fingerprint": "a12d99416cc173cd28c53cbd05de06396de73cbf7e0f6133d7a3aaa38e895bcb"
     },
     "Hide translate bar": {
-      "fingerprint": "81e5959afeda7df6fb9d8fb4a4f7baeb566f749e94633a580b66d1856004bb2e"
+      "fingerprint": "528ed2519ce724c9b5091cabc895e608386f5d4d8400458f7fe6cc2b1fdcc049"
     },
     "Holiday look all year": {
-      "fingerprint": "41b8a1b64036c57aad4b43ac39a282e4f2cda87702165ef6ba81a982651619a4"
+      "fingerprint": "eb054ec9fe676e519d4ae66b62e667c280a341e10802458f7ba87641ae26cd27"
     },
     "HushTelegram icon and name": {
-      "fingerprint": "4565a9d7a567eb32e6dbcf667cfaa9f8983bdb463ad463707327fb71edbbf980"
+      "fingerprint": "ef5c8aab747873009d7f22cd49b107ad6be2eef0eb054f3ae2a47685112eb52e"
     },
     "HushTelegram settings": {
-      "fingerprint": "ccfddd30c566a2b6e362e3a072a55a04bd1933ba03524aec4bf123bd632b3d28"
+      "fingerprint": "f2c19447a04de9154ab48c2390c559f406409f6630a13badda2dbba7efd88ff2"
     },
     "Ignore mentions in muted chats": {
-      "fingerprint": "e659d7ec7a0ef5c621fad44c80f24611529afe4299720989acbed278e29283ca"
+      "fingerprint": "64219bfc77982a4aa04bf793c698ab3441cb370f790840bdcd3a1f2073e5b403"
     },
     "Keep captions with their photos": {
-      "fingerprint": "fba0af07486fe61780b44b83e50cd210f8996f43835959d57ce3ddee464877c8"
+      "fingerprint": "3f7649797b0bcc8e8ef30a533d4cb7e3feb41fe5fce227c3362126232569af14"
     },
     "Keep deleted messages": {
-      "fingerprint": "c521a37cf3f2ed6663c64c1debee684048866d0de94f627ddb1f7ea13944d513"
+      "fingerprint": "29465830c4f12bbcf91729e0a1a17cbfc4c0b4aa2d5beb29aaaa2476037ae23e"
     },
     "Keep videos muted on volume keys": {
-      "fingerprint": "ea76dc678d1048cfdcaa0680c3b3ec8995258dbb3e7eb2b167edcfdbd3f7c055"
+      "fingerprint": "4e6e27e22417cd422ee1958df5cd13a2bd8909c52cccfa3f09806e98499b585d"
     },
     "Lyrics and song dates": {
-      "fingerprint": "66ab96a59f3acc65de094d5cda5849afea34c4ba9ae9f71079fba39ff41b9ffa"
+      "fingerprint": "d2ad4e47c9d81b0b78976c2f35ab85e519a4b048c41307abb2c8db24ee985956"
     },
     "Message times with seconds": {
-      "fingerprint": "1c1ce83d2643d5cc904cac5cce401922830a4205d8554d40dd4517d107cc2164"
+      "fingerprint": "16079c50629a9a86113cb8660f690af8377b665a01d9a3aac284ef2f8833c28a"
     },
     "My messages": {
-      "fingerprint": "af0580539afd22c09945cbbb2de3b4ef441115300e37471847c9d73f95942403"
+      "fingerprint": "3690bc43c6a77a81615486d64e238cf8134a1c2eb2f73258d3592f2b7b2c9921"
     },
     "Never send an uncropped photo": {
-      "fingerprint": "1b18c028ef8a7b77daec9a887194ca8b8ee3c1ebc82b7ec0e5e784c80bf0955a"
+      "fingerprint": "ff5675b58909987d422ec5ac0b5ca7a0694fad87b5d793ba753d526dbfe798e6"
     },
     "Open links externally": {
-      "fingerprint": "64e764160e2d355c0f2144473b3a9b4986e4be809f2cf3c23af84739b9d86dab"
+      "fingerprint": "9b7058006cabfb8d080374353acc104f164e594554e0d0e4010727b4381618cd"
     },
     "Play voice messages one at a time": {
-      "fingerprint": "8f7da4e5fc86c9f822d491c27eb73ce17fee39c6d4cccd742ce2e421c1f77d73"
+      "fingerprint": "53306fc304a07211fe78781b5220d13e740ac29d6e12ff76513ff7d4a36916ef"
     },
     "Proxy in the chat list menu": {
-      "fingerprint": "f10a2b19ac8cbe6b74015ccbe2629fd46ca424ddcf9b68846c48aeabcc9e7f37"
+      "fingerprint": "37303fb2979b40d10d673eb13c443e2a8ac3a71c3660b2fba6217121f785ca7a"
     },
     "Quiet contacts nag": {
-      "fingerprint": "89fdf842d5aed9b5ec562a7270b7f95d5ac97c0a18540744045f9ebea6d28150"
+      "fingerprint": "0dee502903ff32ddb6b484c7d66f33f937abfa9ab071cc90592afb6c30b7d403"
     },
     "Repair Firebase push registration": {
-      "fingerprint": "53a3709f070fef391c355a4ab51daddba97e6c4bf4af87b34caf4c0bd70e729a"
+      "fingerprint": "e0a8defaa3e245a57692f43eae385147e532c1b2306eb16a64dfdf6e4d06d1ca"
     },
     "Reveal spoilers": {
-      "fingerprint": "06dd7166f896ff6cd6cfd87106afa017393db70dea80742b413a3a4ade2a7257"
+      "fingerprint": "a4ef8fa32a4b5c8b1e8a44d4826bf8946681056a2180b74c72a274e1253ff814"
     },
     "Save downloaded files": {
-      "fingerprint": "742566a9cfb84c5ac4d9ffc048ba4d1317c5243dd734b36542bde8eab44f4952"
+      "fingerprint": "be68681257096b762b5bf65ea2f399fae69bd9b0e09a3a4f90f4bf63e099a7b8"
     },
     "Show user and chat IDs": {
-      "fingerprint": "88d0c7594de11c9d4fa28679dcb371de8a9aec9038cbc85f36a0191428bee989"
+      "fingerprint": "3d71683f12d074a2e1c2431ec695aa6bccbd2c7922600eb6514ad219e893d51d"
     },
     "Silence people outside your contacts": {
-      "fingerprint": "72e0728a7a778a940bedd1b591dbf7a7b9491820ce1525b7ae811e413640c3e9"
+      "fingerprint": "3b0e663b2f36354d2ccbc34ca3429d4323f970e82f053c881aada8ce1650ba56"
     },
     "Start the camera on the rear lens": {
-      "fingerprint": "a0490a3b1f87b9249499b9939ab9da1ad58ba9ded3bca76bd19ad1b097df1b57"
+      "fingerprint": "2151703efe46be58e47a69d09b4a4a568ec22caddfba5668d762d8465bd744b2"
     },
     "Strip link tracking": {
-      "fingerprint": "0cec1eafa5ac7bbc5ead2fb42b0764b4f8086289ed34d6907f45aedcc414a906"
+      "fingerprint": "a7a6ad9752faf2015d7c367a80ea32cbc19de71eb53ff395b05037f4cc89283c"
     },
     "Suppress screenshot notification": {
-      "fingerprint": "ab484fdcd975cbc8c27610d5da0886835058193ee2840869fb14430bc2139a3c"
+      "fingerprint": "8c137dff998c7482cc23667932dc3ee9df5c0c31e44e737059f08d04d89507fe"
     },
     "Swipe back on profiles": {
-      "fingerprint": "3995631982355dce79567416362182adbc034ccd8ed3fb013a653839442de956"
+      "fingerprint": "69c674521733178d6a8d0123986f7d22118efb3e73c740d433943628732e175b"
     },
     "Test server sign-in": {
-      "fingerprint": "5d68edb3567aa16e4c321547f8d181f66c90bcedf4a27c3619af2900a03496ee"
+      "fingerprint": "7c79f9df58c095b0757c9d0975cf9572f37629e34f1d7aab91996861fbb684c0"
     },
     "Text direction": {
-      "fingerprint": "0766757767b1c801d1ad8ab40edfe7010e52865986851f42cc001326a4787f50"
+      "fingerprint": "bc7e037d9728e563fe0e03b8857b0dd03e75b94f18de762eba5e0e76d3903f0e"
     },
     "Translate with an outside service": {
-      "fingerprint": "552835065b641bd197ae850cfb067df37653969d89b648b723c9ce6dd873d03a"
+      "fingerprint": "34656f8ac8c4334ed58651c04c96841abb21a6c338160c22400c9bef9f7c27ff"
     },
     "Turn off haptic feedback": {
-      "fingerprint": "5ad674980ce5411f1b719c203856ca1061191e0eb0c9b9af5913442828734534"
+      "fingerprint": "f4c3ecb6ccc548d6220c846f96dd3842461e2484b55035bc335957c27d577136"
     },
     "Turn off reaction effects": {
-      "fingerprint": "6bf91a3b5e97120120b2a46830dd3ff49b6911e02cbc6a1b55a3edcf65c57351"
+      "fingerprint": "9843c17dd69b565b5ed63718c66780340da922496340dfc6780cbd8f2eb69518"
     },
     "UnifiedPush notifications": {
-      "fingerprint": "dd4c7105a4b009885ab86c951e0a2c5c793bc9e7f30c5c58288d3fd73f1a3488"
+      "fingerprint": "3ed03f262cf5518cfabf30e833839540c275b6b7f0c1c8b89f0956ba5863e2d2"
     },
     "Use normal paste": {
-      "fingerprint": "16e1a0ec3a572ab941d30e75511904707161497d7355392327f1d5f49dbae9f0"
+      "fingerprint": "170195fc357c1e0c68cf8f33c9de7265735036a19654d37b96701b1891cc0e9f"
     },
     "Use registered Maps API key": {
-      "fingerprint": "35ed93b8e72d0e241a02136dd706d2575f99ed0a284f121359d12a3bec1e29c2"
+      "fingerprint": "3c34f6a94d43b70e7d12c833940c64f759e9b68dae083f765e361c7983c22eac"
     },
     "Use registered Telegram API credentials": {
-      "fingerprint": "66ad022394eeb047b26ed69c7b4ba039f89b1cfe0d445ad3bad599157dcb7587"
+      "fingerprint": "3f81710b552b7c67abeaf57a562de42a91f3c49ed6de211b9d01d5f2cfeabcea"
     },
     "Use system font": {
-      "fingerprint": "f8b30fa9dfbf4115b8737374040bc1ed09ed6216100b6ccd0d7697867ae931d2"
+      "fingerprint": "d991ba3094b9adfb33ef5342a55bc9f7864bcad2069ea95700b4a3aa04aaf667"
     },
     "Voice messages in the music player": {
-      "fingerprint": "3e18a92fde61480a58b66dc805d726d2c0f0896f0e4e38f7da5947d4efd82255"
+      "fingerprint": "4f5167b83918e7382b896e9d117c2c07589ae2a9d1417eacebcffc372b74a3aa"
     }
   }
 }

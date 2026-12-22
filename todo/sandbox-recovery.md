@@ -46,7 +46,7 @@ git -C /home/z/Xgram log origin/main..main --oneline         # باید خالی
 ```bash
 # pristine pin را دوباره بساز (چون /tmp بعد از ریست خالی است):
 rm -rf /tmp/tg-upstream
-git clone --no-checkout https://github.com/DrKLO/Telegram.git /tmp/tg-upstream
+git clone --no-checkout https://github.com/TelegramMessenger/Telegram-Android.git /tmp/tg-upstream
 git -C /tmp/tg-upstream checkout 4a0740dc
 
 # اعمال ترتیبی با فیلتر کامنت‌ها:
@@ -96,7 +96,7 @@ git reset --hard && git clean -fd
 ## ۹) یادآوری دائمی (cron) — **لغو شد (۲۰۲۶-۱۲-۱۶)**
 - تسک روزانهٔ «Xgram mission check — todo folder reminder» به درخواست صریح کاربر حذف شد؛
   **بازسازی بعد از ریست سندباکس ممنوع** (خواستهٔ پایدار کاربر: «منصرف شدم بیخیال»).
-- تنها تسک cron باقی‌مانده: «Xgram upstream sync check» هر ۳ روز (چک DrKLO/Telegram master
+- تنها تسک cron باقی‌مانده: «Xgram upstream sync check» هر ۳ روز (چک TelegramMessenger/Telegram-Android master
   با curl؛ اگر چیزی جدید بود فقط گزارش فارسی و توصیه؛ بدون push و build بدون دستور کاربر).
 - اگر کاربر بعداً خواست یادآور برگردد: name=«Xgram mission check — todo folder reminder»،
   schedule=`kind=cron`, `expr=0 0 9 * * ?`, `tz=Asia/Tehran`، `payload.kind=agentTurn`؛

@@ -9,11 +9,30 @@
  *   bun assets/scripts/sync-hush.ts --check   # report only, write nothing
  *
  * What it does when upstream moved:
- *   1. updates .sync/hush-state.json (known head sha + per-patch fingerprints)
+ *   1. updates .sync/hush-state.json (latest release tag sha + per-patch fingerprints)
  *   2. updates patches/hush/hush-map.json (new upstream patches become "pending",
  *      content changes flag existing entries with needsReview)
  *   3. writes .sync/last-change.md, a human-readable changelog of the diff
  *   4. on CI (GITHUB_OUTPUT set) publishes step outputs for the workflow
+ *
+ * Tracking model (reworked 2026-12-22, audit round 11):
+ *   - the ledger tracks the latest RELEASE TAG, not master HEAD. Master churn
+ *     between releases (metadata rewrites, added-then-removed dev patches,
+ *     v0.0.30 prep) must not churn the porting ledger; a release is upstream's
+ *     own checkpoint.
+ *   - a fingerprint hashes the port-relevant metadata: description, category,
+ *     dependencies, and the user-facing options (key/title/description/values).
+ *     Morphe build internals (option type labels, required/default flags) are
+ *     deliberately excluded — they churn on every patcher bump without touching
+ *     the feature surface (v0.0.28/29 evidence: only "kotlin.String" ->
+ *     "java.lang.String" reflection labels + a required flag moved). Version
+ *     bumps inside compatiblePackages/compatibility are excluded too: they go
+ *     81/81 on every base move and carry no porting signal beyond the release
+ *     version we already record.
+ *   - a version/sha move with ZERO patch diffs still updates the ledger and
+ *     emits changed=true. The old logic skipped exactly that case, which froze
+ *     the ledger at v0.0.27 for ten days of daily green runs (bug found and
+ *     fixed 2026-12-22).
  */
 
 import fs from 'node:fs'
@@ -37,6 +56,7 @@ interface UpstreamPatch {
   description?: string
   category?: string
   dependencies?: string[]
+  options?: unknown[]
   [key: string]: unknown
 }
 
@@ -54,8 +74,16 @@ interface SyncState {
   sha: string
   version: string
   syncedAt: string
+  fpVersion?: number
   patches: Record<string, StatePatch>
 }
+
+/**
+ * Bump when fingerprintOf changes shape. A state written by an older scheme
+ * cannot be diffed against the new one — the first run re-baselines silently
+ * (no needsReview flags) instead of flagging scheme noise as content changes.
+ */
+const FP_VERSION = 2
 
 interface MapEntry {
   name: string
@@ -75,8 +103,27 @@ interface MapFile {
   patches: MapEntry[]
 }
 
+interface ReleaseRef {
+  tag: string
+  sha: string
+}
+
 function sha256(data: string): string {
   return createHash('sha256').update(data).digest('hex')
+}
+
+/** user-facing option surface only — Morphe internals (type/required/default) excluded */
+function optionSurface(options: unknown[] | undefined): unknown[] {
+  if (!Array.isArray(options)) return []
+  return options.map((o) => {
+    const rec = (o ?? {}) as Record<string, unknown>
+    return {
+      key: rec.key ?? '',
+      title: rec.title ?? '',
+      description: rec.description ?? '',
+      values: rec.values ?? null,
+    }
+  })
 }
 
 function fingerprintOf(patch: UpstreamPatch): string {
@@ -85,14 +132,44 @@ function fingerprintOf(patch: UpstreamPatch): string {
     description: patch.description ?? '',
     category: patch.category ?? '',
     dependencies: patch.dependencies ?? [],
+    options: optionSurface(patch.options),
   }))
 }
 
-function fetchUpstreamHead(): string {
-  const out = execSync(`git ls-remote ${UPSTREAM_URL} HEAD`, { encoding: 'utf8' })
-  const sha = out.trim().split(/\s+/)[0]
-  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`unexpected ls-remote output: ${out.trim()}`)
-  return sha
+function semverKey(tag: string): [number, number, number] {
+  const m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(tag)
+  if (!m) return [-1, -1, -1]
+  return [Number(m[1]), Number(m[2]), Number(m[3])]
+}
+
+/**
+ * Resolve the latest release tag and the commit it points at.
+ * Uses git protocol only (no API rate limits on CI runners).
+ * Prefers the peeled (^{}) sha of annotated tags so we always track a commit.
+ */
+function resolveLatestRelease(): ReleaseRef {
+  const out = execSync(`git ls-remote --tags ${UPSTREAM_URL}`, { encoding: 'utf8' })
+  const peeled = new Map<string, string>()
+  const plain = new Map<string, string>()
+  for (const line of out.split('\n')) {
+    const [sha, ref] = line.trim().split(/\s+/)
+    if (!sha || !ref) continue
+    const m = /^refs\/tags\/(v\d+\.\d+\.\d+)(\^\{\})?$/.exec(ref)
+    if (!m) continue
+    if (m[2]) peeled.set(m[1], sha)
+    else plain.set(m[1], sha)
+  }
+  const tags = [...new Set([...peeled.keys(), ...plain.keys()])]
+  if (!tags.length) throw new Error(`no vX.Y.Z tags found on ${UPSTREAM_REPO}`)
+  tags.sort((a, b) => {
+    const [a0, a1, a2] = semverKey(a)
+    const [b0, b1, b2] = semverKey(b)
+    return (b0 - a0) || (b1 - a1) || (b2 - a2)
+  })
+  const tag = tags[0]
+  const sha = peeled.get(tag) ?? plain.get(tag)!
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`unexpected sha for ${tag}: ${sha}`)
+  return { tag, sha }
 }
 
 async function fetchPatchList(sha: string): Promise<UpstreamList> {
@@ -102,16 +179,26 @@ async function fetchPatchList(sha: string): Promise<UpstreamList> {
   return await res.json() as UpstreamList
 }
 
-function loadState(): SyncState | null {
+function loadState(): { state: SyncState | null; schemeMismatch: boolean } {
   try {
-    return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) as SyncState
+    const s = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) as SyncState
+    if (s.fpVersion !== FP_VERSION) {
+      console.log(`sync-hush: fingerprint scheme ${s.fpVersion ?? 1} -> ${FP_VERSION}; re-baselining without needsReview flags`)
+      return { state: s, schemeMismatch: true }
+    }
+    return { state: s, schemeMismatch: false }
   } catch {
-    return null
+    return { state: null, schemeMismatch: false }
   }
 }
 
 function loadMap(): MapFile {
   return JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) as MapFile
+}
+
+function saveMap(map: MapFile) {
+  fs.mkdirSync(path.dirname(MAP_FILE), { recursive: true })
+  fs.writeFileSync(MAP_FILE, JSON.stringify(map, null, 2) + '\n')
 }
 
 function writeOutputs(fields: Record<string, string>) {
@@ -122,14 +209,15 @@ function writeOutputs(fields: Record<string, string>) {
 }
 
 function main() {
-  const head = fetchUpstreamHead()
-  const state = loadState()
+  const release = resolveLatestRelease()
+  const { state, schemeMismatch } = loadState()
   const prevSha = state?.sha ?? 'none'
-  const unchanged = prevSha === head
+  const prevVersion = state?.version ?? 'none'
+  const unchanged = prevSha === release.sha && prevVersion === release.tag
 
   if (unchanged && !checkOnly) {
-    console.log(`sync-hush: upstream unchanged at ${head.slice(0, 12)}; nothing to do`)
-    writeOutputs({ changed: 'false', sha: head })
+    console.log(`sync-hush: upstream unchanged at ${release.tag} (${release.sha.slice(0, 12)}); nothing to do`)
+    writeOutputs({ changed: 'false', patchDiffs: 'false', sha: release.sha, version: release.tag })
     return
   }
 
@@ -139,7 +227,7 @@ function main() {
   } as UpstreamList & { version: string }
 
   // --check still needs the list to summarize; fetch it either way
-  return Promise.resolve(fetchPatchList(head)).then((fetched) => {
+  return Promise.resolve(fetchPatchList(release.sha)).then((fetched) => {
     Object.assign(list, fetched)
 
     const upstreamFps = new Map<string, string>()
@@ -149,21 +237,31 @@ function main() {
     const added = [...upstreamFps.keys()].filter(n => !prevFps.has(n))
     const removed = [...prevFps.keys()].filter(n => !upstreamFps.has(n))
     const changed = [...upstreamFps.keys()].filter(n => prevFps.has(n) && prevFps.get(n) !== upstreamFps.get(n))
+    const moved = prevSha !== release.sha || prevVersion !== release.tag
+    const hasPatchDiffs = added.length + removed.length + changed.length > 0
 
     if (checkOnly) {
-      report(prevSha, head, list, added, removed, changed)
-      writeOutputs({ changed: String(added.length + removed.length + changed.length > 0), sha: head })
+      report(prevVersion, prevSha, release, list, added, removed, changed)
+      writeOutputs({
+        changed: String(moved || hasPatchDiffs),
+        patchDiffs: String(hasPatchDiffs),
+        sha: release.sha,
+        prevSha,
+        version: release.tag,
+        prevVersion,
+      })
       return
     }
 
-    // 1. state
+    // 1. state — always refreshed on a move, even with zero patch diffs
     const patches: Record<string, StatePatch> = {}
     for (const [name, fp] of upstreamFps) patches[name] = { fingerprint: fp }
     const next: SyncState = {
       upstream: UPSTREAM_REPO,
-      sha: head,
-      version: list.version,
+      sha: release.sha,
+      version: release.tag,
       syncedAt: new Date().toISOString(),
+      fpVersion: FP_VERSION,
       patches,
     }
     fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true })
@@ -171,9 +269,28 @@ function main() {
 
     // 2. registry
     const map = loadMap()
-    map.upstreamVersion = list.version
+    map.upstreamVersion = release.tag
     map.updatedAt = new Date().toISOString().slice(0, 10)
     const byName = new Map(map.patches.map(p => [p.name, p]))
+
+    if (schemeMismatch) {
+      // fingerprint scheme migration: old fingerprints are not comparable with
+      // the new ones, so the whole diff is meaningless — re-baseline silently.
+      // statuses/notes stay untouched; only the recorded version moves.
+      console.log(`sync-hush: re-baselined ${upstreamFps.size} patch fingerprints (scheme ${FP_VERSION}), no status changes`)
+      writeOutputs({
+        changed: String(true),
+        patchDiffs: String(false),
+        sha: release.sha,
+        prevSha,
+        version: release.tag,
+        prevVersion,
+        migration: 'true',
+      })
+      saveMap(map)
+      fs.writeFileSync(CHANGE_FILE, migrationMarkdown(prevVersion, prevSha, release, list))
+      return
+    }
 
     for (const name of added) {
       const up = list.patches.find(p => p.name === name)!
@@ -198,14 +315,14 @@ function main() {
       const entry = byName.get(name)
       if (!entry) continue
       entry.status = 'removed-upstream'
-      entry.note = 'removed from upstream on ' + head.slice(0, 12)
+      entry.note = 'removed from upstream in ' + release.tag
     }
     for (const name of changed) {
       const entry = byName.get(name)
       if (!entry) continue
       if (entry.status === 'native' || entry.status === 'patch') {
         entry.needsReview = true
-        entry.note = `${entry.note ?? ''} upstream changed (${list.version}); re-check the port`.trim()
+        entry.note = `${entry.note ?? ''} upstream changed (${release.tag}); re-check the port`.trim()
       } else if (entry.status === 'pending') {
         entry.note = 'upstream content changed; port when picked up'
       }
@@ -219,19 +336,20 @@ function main() {
       'removed-upstream': count('removed-upstream'),
     }
     map.patches.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
-    fs.mkdirSync(path.dirname(MAP_FILE), { recursive: true })
-    fs.writeFileSync(MAP_FILE, JSON.stringify(map, null, 2) + '\n')
+    saveMap(map)
 
     // 3. changelog for the tracking issue
-    const md = changeMarkdown(prevSha, head, list, added, removed, changed)
+    const md = changeMarkdown(prevVersion, prevSha, release, list, added, removed, changed)
     fs.writeFileSync(CHANGE_FILE, md)
 
-    report(prevSha, head, list, added, removed, changed)
+    report(prevVersion, prevSha, release, list, added, removed, changed)
     writeOutputs({
-      changed: String(added.length + removed.length + changed.length > 0),
-      sha: head,
+      changed: String(true),
+      patchDiffs: String(hasPatchDiffs),
+      sha: release.sha,
       prevSha,
-      version: list.version,
+      version: release.tag,
+      prevVersion,
       added: added.length ? added.join(', ') : '',
       removed: removed.length ? removed.join(', ') : '',
       changedPatches: changed.length ? changed.join(', ') : '',
@@ -240,23 +358,28 @@ function main() {
 }
 
 function report(
+  prevVersion: string,
   prevSha: string,
-  head: string,
+  release: ReleaseRef,
   list: UpstreamList,
   added: string[],
   removed: string[],
   changed: string[],
 ) {
-  console.log(`sync-hush: upstream ${prevSha === 'none' ? '(first check)' : prevSha.slice(0, 12)} -> ${head.slice(0, 12)} (${list.version})`)
+  console.log(`sync-hush: upstream ${prevVersion === 'none' ? '(first check)' : `${prevVersion} ${prevSha.slice(0, 12)}`} -> ${release.tag} ${release.sha.slice(0, 12)}`)
   console.log(`  patches upstream: ${list.patches.length}`)
   console.log(`  new: ${added.length}${added.length ? ' -> ' + added.join(', ') : ''}`)
   console.log(`  removed: ${removed.length}${removed.length ? ' -> ' + removed.join(', ') : ''}`)
   console.log(`  changed: ${changed.length}${changed.length ? ' -> ' + changed.join(', ') : ''}`)
+  if (!added.length && !removed.length && !changed.length) {
+    console.log('  metadata-only release; no porting action required')
+  }
 }
 
 function changeMarkdown(
+  prevVersion: string,
   prevSha: string,
-  head: string,
+  release: ReleaseRef,
   list: UpstreamList,
   added: string[],
   removed: string[],
@@ -266,8 +389,7 @@ function changeMarkdown(
     `## HushTelegram upstream changed`,
     '',
     `- upstream: [${UPSTREAM_REPO}](${UPSTREAM_URL.replace('.git', '')})`,
-    `- head: \`${prevSha === 'none' ? 'first check' : prevSha.slice(0, 12)}\` -> \`${head.slice(0, 12)}\``,
-    `- bundle version: ${list.version}`,
+    `- release: \`${prevVersion === 'none' ? 'first check' : `${prevVersion} (${prevSha.slice(0, 12)})`}\` -> \`${release.tag} (${release.sha.slice(0, 12)})\``,
     `- patches upstream: ${list.patches.length}`,
     '',
   ]
@@ -283,8 +405,34 @@ function changeMarkdown(
   section('New patches to port', added)
   section('Patches whose content changed (re-check ports)', changed)
   section('Patches removed upstream', removed)
+  if (!added.length && !removed.length && !changed.length) {
+    lines.push('**Metadata-only release** — no patch content moved; the porting ledger needed the version bump only.')
+    lines.push('')
+  }
   lines.push('_registry: `patches/hush/hush-map.json` — statuses: native / patch / pending / skip_')
   return lines.join('\n') + '\n'
+}
+
+function migrationMarkdown(
+  prevVersion: string,
+  prevSha: string,
+  release: ReleaseRef,
+  list: UpstreamList,
+): string {
+  return [
+    '## HushTelegram ledger re-baselined',
+    '',
+    `- upstream: [${UPSTREAM_REPO}](${UPSTREAM_URL.replace('.git', '')})`,
+    `- release: \`${prevVersion === 'none' ? 'first check' : `${prevVersion} (${prevSha.slice(0, 12)})`}\` -> \`${release.tag} (${release.sha.slice(0, 12)})\``,
+    `- patches upstream: ${list.patches.length}`,
+    '',
+    'The fingerprint scheme moved to v2 (options-aware). Old fingerprints are not',
+    'comparable with the new ones, so the whole diff is meaningless — the ledger',
+    're-baselined silently: statuses and notes are untouched, only the recorded',
+    'version/sha moved. Content changes will be detected from this baseline on.',
+    '',
+    '_registry: `patches/hush/hush-map.json` — statuses: native / patch / pending / skip_',
+  ].join('\n') + '\n'
 }
 
 main()

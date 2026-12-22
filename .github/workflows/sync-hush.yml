@@ -46,7 +46,9 @@ jobs:
           git push
 
       - name: Open or refresh the tracking issue
-        if: steps.sync.outputs.changed == 'true'
+        # only for releases with real patch diffs — a metadata-only version bump
+        # (like v0.0.28/29) needs the ledger commit but no tracking issue
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.patchDiffs == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

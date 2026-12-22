@@ -1,13 +1,14 @@
 {
   "upstream": "SysAdminDoc/HushTelegram",
-  "upstreamVersion": "v0.0.27",
+  "upstreamVersion": "v0.0.29",
   "license": "GPL-3.0",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-22",
   "statuses": {
+    "native": 6,
     "patch": 70,
     "pending": 0,
-    "native": 6,
-    "skip": 5
+    "skip": 5,
+    "removed-upstream": 0
   },
   "legend": {
     "native": "implemented in xgram kotlin (src/fork), deep settings integration",
@@ -17,39 +18,28 @@
   },
   "patches": [
     {
-      "name": "AMOLED black",
-      "category": "Theme",
-      "status": "patch"
-    },
-    {
-      "name": "Add Repeat to the message menu",
-      "category": "Conversations",
+      "name": "Hide ads",
+      "category": "Ads",
       "status": "patch",
-      "note": "MessageMenuConfig items REPEAT / COPY_PHOTO / DETAILS / FORWARD_NO_QUOTE, off by default (xgram__ios-message-menu, feature__message-menu)"
+      "note": "adblock: sponsored messages"
     },
     {
-      "name": "Allow chat blur on slower phones",
-      "category": "Theme",
+      "name": "Hide Premium, gifts and Stars",
+      "category": "Ads",
       "status": "patch",
-      "note": "XgConfig.ALLOW_CHAT_BLUR + SharedConfig.canBlurChat (xgram__allow-chat-blur)"
+      "note": "debloat: premium noise"
     },
     {
-      "name": "Ask before sending a sticker",
-      "category": "Conversations",
+      "name": "Hide promotional banners",
+      "category": "Ads",
       "status": "patch",
-      "note": "confirm before sending stickers"
+      "note": "debloat: banners and prompts"
     },
     {
-      "name": "Auto-forwarding rules",
-      "category": "Privacy",
-      "status": "native",
-      "note": "src/fork/helpers/chat/AutoForwardHelper.kt + AutoForwardRulesActivity.kt (commit 96335fc)"
-    },
-    {
-      "name": "Black and white launch logo",
-      "category": "Theme",
+      "name": "Hide sponsored proxy channel",
+      "category": "Ads",
       "status": "patch",
-      "note": "app-icon-splash.patch, splash follows the chosen icon"
+      "note": "adblock: proxy sponsor chat"
     },
     {
       "name": "Bot token sign-in",
@@ -58,40 +48,10 @@
       "note": "src/fork/helpers/login/BotSignInHelper.kt + phone screen button (xgram__bot-token-signin)"
     },
     {
-      "name": "Bypass channel restrictions",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "protected chats unlock"
-    },
-    {
-      "name": "Bypass integrity check",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "XgConfig.BYPASS_INTEGRITY_CHECK short-circuits EmuDetector.detect + EmuInputDevicesDetector.detect (xgram__bypass-integrity-check)"
-    },
-    {
-      "name": "Change sticker size",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.STICKER_SIZE_SCALE scales the sticker cap in MessageObject.getPhotoHeight; animated emoji and dice keep stock size (xgram__sticker-size)"
-    },
-    {
       "name": "Chat preview buttons",
       "category": "Chats",
       "status": "patch",
       "note": "native feature entry"
-    },
-    {
-      "name": "Disable analytics",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_ANALYTICS (on by default) gates TL_messages_reportReadMetrics, premium.promo_screen_* saveAppLog events and logDualCamera (xgram__disable-analytics)"
-    },
-    {
-      "name": "Disable call debug upload",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_CALL_DEBUG_UPLOAD (on by default) no-ops VoIPDebugToSend.push/done (xgram__disable-call-debug)"
     },
     {
       "name": "Disable chat swipe actions",
@@ -100,46 +60,10 @@
       "note": "XgConfig.DISABLE_CHAT_SWIPE zeroes the SwipeController movement flags (xgram__disable-chat-swipe)"
     },
     {
-      "name": "Disable double-tap reactions",
-      "category": "Conversations",
-      "status": "patch",
-      "note": "double-tap-action.patch"
-    },
-    {
-      "name": "Disable draft link previews",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "link previews: never generate or send"
-    },
-    {
       "name": "Disable pull to archive",
       "category": "Chats",
       "status": "patch",
       "note": "open-archive-on-pull.patch"
-    },
-    {
-      "name": "Disable pull to next channel",
-      "category": "Conversations",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_PULL_TO_NEXT (on by default) + XgConfig.DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC for topics (debloat__disable-pull-to-next)"
-    },
-    {
-      "name": "Disable update checks",
-      "category": "Updates",
-      "status": "patch",
-      "note": "XgConfig.UPDATES_ENABLED + helpers/update; xgram ships its own updater, telegram.org checks stay off"
-    },
-    {
-      "name": "Exact numbers",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_ROUNDING short-circuits LocaleController.formatShortNumber to full formatted counts (debloat__disable-rounding)"
-    },
-    {
-      "name": "Faster downloads",
-      "category": "Playback",
-      "status": "patch",
-      "note": "faster-file-load.patch: downloadChunkSizeBig = 512KB"
     },
     {
       "name": "Folders by chat type",
@@ -154,10 +78,10 @@
       "note": "src/fork/helpers/proxy/FreeProxiesHelper.kt + always-on login proxy button (xgram__free-proxies)"
     },
     {
-      "name": "Gallery camera on tap",
-      "category": "Privacy",
+      "name": "Hide contacts on Telegram",
+      "category": "Chats",
       "status": "patch",
-      "note": "XgConfig.GALLERY_CAMERA_ON_TAP skips the open-time initCamera pre-warm in ChatAttachAlertPhotoLayout (xgram__gallery-camera-on-tap)"
+      "note": "XgConfig.HIDE_CONTACTS_ON_TELEGRAM empties the onlineContacts block in DialogsAdapter (xgram__hide-contacts-on-telegram)"
     },
     {
       "name": "Hide Contacts tab",
@@ -166,58 +90,52 @@
       "note": "bottom tabs editor"
     },
     {
-      "name": "Hide Premium, gifts and Stars",
-      "category": "Ads",
+      "name": "Hide folder tab counters",
+      "category": "Chats",
       "status": "patch",
-      "note": "debloat: premium noise"
+      "note": "bottom tabs editor: badges"
     },
     {
-      "name": "Hide Send as button",
-      "category": "Interface",
-      "status": "patch",
-      "note": "hide-send-as.patch"
+      "name": "Proxy in the chat list menu",
+      "category": "Chats",
+      "status": "native",
+      "note": "XgConfig.PROXY_MENU_ROW + DialogsActivity gate (xgram__proxy-menu-row)"
     },
     {
-      "name": "Hide Stories",
-      "category": "Stories",
-      "status": "patch",
-      "note": "hide story buttons and avatars"
+      "name": "Test server sign-in",
+      "category": "Chats",
+      "status": "native",
+      "note": "XgConfig.TEST_SERVER_SIGNIN + LoginActivity country gate (xgram__test-server-signin)"
     },
     {
-      "name": "Hide Telegram Features and Invite Friends",
-      "category": "Interface",
+      "name": "Add Repeat to the message menu",
+      "category": "Conversations",
       "status": "patch",
-      "note": "settings screen reorder and hide"
+      "note": "MessageMenuConfig items REPEAT / COPY_PHOTO / DETAILS / FORWARD_NO_QUOTE, off by default (xgram__ios-message-menu, feature__message-menu)"
     },
     {
-      "name": "Hide ads",
-      "category": "Ads",
+      "name": "Ask before sending a sticker",
+      "category": "Conversations",
       "status": "patch",
-      "note": "adblock: sponsored messages"
+      "note": "confirm before sending stickers"
+    },
+    {
+      "name": "Disable double-tap reactions",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "double-tap-action.patch"
+    },
+    {
+      "name": "Disable pull to next channel",
+      "category": "Conversations",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_PULL_TO_NEXT (on by default) + XgConfig.DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC for topics (debloat__disable-pull-to-next)"
     },
     {
       "name": "Hide blocked users in groups",
       "category": "Conversations",
       "status": "patch",
       "note": "BlockedMessagesHelper hides/suppresses messages and notifications from blocked users (feature__hide-blocked-messages)"
-    },
-    {
-      "name": "Hide channel bar buttons",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.HIDE_CHANNEL_BAR_BUTTONS hides Search/Direct/Info in ChatActivityChannelButtonsLayout (xgram__hide-channel-bar-buttons)"
-    },
-    {
-      "name": "Hide contacts on Telegram",
-      "category": "Chats",
-      "status": "patch",
-      "note": "XgConfig.HIDE_CONTACTS_ON_TELEGRAM empties the onlineContacts block in DialogsAdapter (xgram__hide-contacts-on-telegram)"
-    },
-    {
-      "name": "Hide folder tab counters",
-      "category": "Chats",
-      "status": "patch",
-      "note": "bottom tabs editor: badges"
     },
     {
       "name": "Hide gallery camera tile",
@@ -232,40 +150,10 @@
       "note": "XgConfig.DISABLE_INTRO_STICKER keeps the greeting sticker out of empty private chats (debloat__intro-sticker)"
     },
     {
-      "name": "Hide keyboard on scroll",
-      "category": "Interface",
-      "status": "patch",
-      "note": "hide-keyboard-on-scroll.patch"
-    },
-    {
       "name": "Hide messages by keyword",
       "category": "Conversations",
       "status": "patch",
       "note": "regex filters"
-    },
-    {
-      "name": "Hide phone number",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "hide-my-phone.patch"
-    },
-    {
-      "name": "Hide popular apps",
-      "category": "Search",
-      "status": "patch",
-      "note": "XgConfig.HIDE_POPULAR_APPS (on by default) short-circuits PopularBots.load (xgram__hide-popular-apps)"
-    },
-    {
-      "name": "Hide promotional banners",
-      "category": "Ads",
-      "status": "patch",
-      "note": "debloat: banners and prompts"
-    },
-    {
-      "name": "Hide recommendations",
-      "category": "Interface",
-      "status": "patch",
-      "note": "debloat: similar channels card"
     },
     {
       "name": "Hide sender names when forwarding",
@@ -274,52 +162,10 @@
       "note": "forward-options.patch"
     },
     {
-      "name": "Hide sponsored proxy channel",
-      "category": "Ads",
-      "status": "patch",
-      "note": "adblock: proxy sponsor chat"
-    },
-    {
-      "name": "Hide time on stickers",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.STICKER_TIME_MODE hides time/read checks on stickers and animated emoji (feature__stickers, xgram__translator)"
-    },
-    {
       "name": "Hide translate bar",
       "category": "Conversations",
       "status": "patch",
       "note": "XgConfig.HIDE_TRANSLATE_BAR gates showTranslate in ChatActivity (xgram__hide-translate-bar); translate stays in the message menu"
-    },
-    {
-      "name": "Holiday look all year",
-      "category": "Theme",
-      "status": "patch",
-      "note": "XgConfig.ACTION_BAR_SNOWFLAKES forces the holiday animation and snow year-round (xgram__chat-snowflakes, xgram__snowflakes-ignore-lite-mode)"
-    },
-    {
-      "name": "HushTelegram icon and name",
-      "category": "Interface",
-      "status": "skip",
-      "note": "xgram ships its own branding"
-    },
-    {
-      "name": "HushTelegram settings",
-      "category": "Settings",
-      "status": "skip",
-      "note": "xgram has its own settings"
-    },
-    {
-      "name": "Ignore mentions in muted chats",
-      "category": "Notifications",
-      "status": "patch",
-      "note": "XgConfig.IGNORE_MUTED_MENTIONS gates the mention paths in NotificationsController (xgram__ignore-muted-mentions)"
-    },
-    {
-      "name": "Keep captions with their photos",
-      "category": "Fixes",
-      "status": "patch",
-      "note": "XgConfig.KEEP_CAPTIONS_WITH_PHOTOS (on by default) stops the caption stamping on reorder and keeps per-photo captions on send (xgram__keep-captions-with-photos)"
     },
     {
       "name": "Keep deleted messages",
@@ -328,88 +174,10 @@
       "note": "native anti-deletion and edit history"
     },
     {
-      "name": "Keep videos muted on volume keys",
-      "category": "Playback",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_VOLUME_PLAY_VIDEO (on by default) gates volume-key video playback (debloat__volume-keys-videos)"
-    },
-    {
-      "name": "Lyrics and song dates",
-      "category": "Playback",
-      "status": "patch",
-      "note": "lrclib.net synced lyrics in the md3 player (src/fork/helpers/player/Md3PlayerLyrics.kt)"
-    },
-    {
-      "name": "Message times with seconds",
-      "category": "Interface",
-      "status": "patch",
-      "note": "show-seconds.patch"
-    },
-    {
-      "name": "My messages",
-      "category": "Search",
-      "status": "patch",
-      "note": "ChatMenuConfig item CHAT_MY_MESSAGES (off by default) opens the from-you search via searchUserMessages (xgram__my-messages)"
-    },
-    {
-      "name": "Never send an uncropped photo",
-      "category": "Fixes",
-      "status": "patch",
-      "note": "high-quality-crop.patch"
-    },
-    {
-      "name": "Open links externally",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "no-confirmation-for-links, disable-browser-collapse.patch"
-    },
-    {
-      "name": "Play voice messages one at a time",
-      "category": "Playback",
-      "status": "patch",
-      "note": "no auto-play of the next track or voice message"
-    },
-    {
-      "name": "Proxy in the chat list menu",
-      "category": "Chats",
-      "status": "native",
-      "note": "XgConfig.PROXY_MENU_ROW + DialogsActivity gate (xgram__proxy-menu-row)"
-    },
-    {
-      "name": "Quiet contacts nag",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.DISABLE_CONTACTS_PERMISSION_NAG (on by default)"
-    },
-    {
-      "name": "Repair Firebase push registration",
-      "category": "Fixes",
-      "status": "skip",
-      "note": "xgram ships UnifiedPush instead"
-    },
-    {
       "name": "Reveal spoilers",
       "category": "Conversations",
       "status": "patch",
       "note": "show spoilers directly"
-    },
-    {
-      "name": "Save downloaded files",
-      "category": "Playback",
-      "status": "patch",
-      "note": "uncached documents auto-save to Downloads + SaveToDownloads message menu item (bugfix__save-uncached-documents-to-downloads, xgram__kept-media)"
-    },
-    {
-      "name": "Show user and chat IDs",
-      "category": "Interface",
-      "status": "patch",
-      "note": "developer badges, open chat by numeric id"
-    },
-    {
-      "name": "Silence people outside your contacts",
-      "category": "Notifications",
-      "status": "native",
-      "note": "src/fork/helpers/NotificationsHelper.kt (commit 485c1bb)"
     },
     {
       "name": "Start the camera on the rear lens",
@@ -418,64 +186,28 @@
       "note": "XgConfig.CAMERA_REAR_FIRST forces the attach CameraView onto the rear lens (xgram__camera-rear-first)"
     },
     {
-      "name": "Strip link tracking",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "strip-tracking.patch"
-    },
-    {
-      "name": "Suppress screenshot notification",
-      "category": "Privacy",
-      "status": "patch",
-      "note": "XgConfig.SUPPRESS_SCREENSHOT_NOTIFICATION behind ALLOW_SCREENSHOTS row (xgram__suppress-screenshot-notification, xgram__allow-screenshots)"
-    },
-    {
-      "name": "Swipe back on profiles",
-      "category": "Interface",
-      "status": "patch",
-      "note": "XgConfig.PROFILE_SWIPE_BACK overrides ProfileActivity.isSwipeBackEnabled (xgram__profile-swipe-back)"
-    },
-    {
-      "name": "Test server sign-in",
-      "category": "Chats",
-      "status": "native",
-      "note": "XgConfig.TEST_SERVER_SIGNIN + LoginActivity country gate (xgram__test-server-signin)"
-    },
-    {
-      "name": "Text direction",
-      "category": "Writing",
-      "status": "patch",
-      "note": "XgConfig.TEXT_DIRECTION + TextDirectionHelper in the EditTextCaption text menu (xgram__text-direction)"
-    },
-    {
       "name": "Translate with an outside service",
       "category": "Conversations",
       "status": "patch",
       "note": "6 built-in providers plus llm endpoints"
     },
     {
-      "name": "Turn off haptic feedback",
-      "category": "Interface",
+      "name": "Keep captions with their photos",
+      "category": "Fixes",
       "status": "patch",
-      "note": "disable vibration across the app"
+      "note": "XgConfig.KEEP_CAPTIONS_WITH_PHOTOS (on by default) stops the caption stamping on reorder and keeps per-photo captions on send (xgram__keep-captions-with-photos)"
     },
     {
-      "name": "Turn off reaction effects",
-      "category": "Interface",
+      "name": "Never send an uncropped photo",
+      "category": "Fixes",
       "status": "patch",
-      "note": "reactions: hide or disable"
+      "note": "high-quality-crop.patch"
     },
     {
-      "name": "UnifiedPush notifications",
-      "category": "Notifications",
-      "status": "patch",
-      "note": "native xgram feature"
-    },
-    {
-      "name": "Use normal paste",
-      "category": "Writing",
-      "status": "patch",
-      "note": "XgConfig.NORMAL_PASTE skips the html clipboard branch in EditTextCaption; XgConfig.MENTION_BY_ID turns @id into TL_inputMessageEntityMentionName in getEntities (xgram__normal-paste)"
+      "name": "Repair Firebase push registration",
+      "category": "Fixes",
+      "status": "skip",
+      "note": "xgram ships UnifiedPush instead"
     },
     {
       "name": "Use registered Maps API key",
@@ -490,16 +222,285 @@
       "note": "xgram builds with its own credentials"
     },
     {
-      "name": "Use system font",
-      "category": "Theme",
+      "name": "Change sticker size",
+      "category": "Interface",
       "status": "patch",
-      "note": "custom-font.patch, system emoji"
+      "note": "XgConfig.STICKER_SIZE_SCALE scales the sticker cap in MessageObject.getPhotoHeight; animated emoji and dice keep stock size (xgram__sticker-size)"
+    },
+    {
+      "name": "Exact numbers",
+      "category": "Interface",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_ROUNDING short-circuits LocaleController.formatShortNumber to full formatted counts (debloat__disable-rounding)"
+    },
+    {
+      "name": "Hide channel bar buttons",
+      "category": "Interface",
+      "status": "patch",
+      "note": "XgConfig.HIDE_CHANNEL_BAR_BUTTONS hides Search/Direct/Info in ChatActivityChannelButtonsLayout (xgram__hide-channel-bar-buttons)"
+    },
+    {
+      "name": "Hide keyboard on scroll",
+      "category": "Interface",
+      "status": "patch",
+      "note": "hide-keyboard-on-scroll.patch"
+    },
+    {
+      "name": "Hide recommendations",
+      "category": "Interface",
+      "status": "patch",
+      "note": "debloat: similar channels card"
+    },
+    {
+      "name": "Hide Send as button",
+      "category": "Interface",
+      "status": "patch",
+      "note": "hide-send-as.patch"
+    },
+    {
+      "name": "Hide Telegram Features and Invite Friends",
+      "category": "Interface",
+      "status": "patch",
+      "note": "settings screen reorder and hide"
+    },
+    {
+      "name": "Hide time on stickers",
+      "category": "Interface",
+      "status": "patch",
+      "note": "XgConfig.STICKER_TIME_MODE hides time/read checks on stickers and animated emoji (feature__stickers, xgram__translator)"
+    },
+    {
+      "name": "HushTelegram icon and name",
+      "category": "Interface",
+      "status": "skip",
+      "note": "xgram ships its own branding"
+    },
+    {
+      "name": "Message times with seconds",
+      "category": "Interface",
+      "status": "patch",
+      "note": "show-seconds.patch"
+    },
+    {
+      "name": "Quiet contacts nag",
+      "category": "Interface",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_CONTACTS_PERMISSION_NAG (on by default)"
+    },
+    {
+      "name": "Show user and chat IDs",
+      "category": "Interface",
+      "status": "patch",
+      "note": "developer badges, open chat by numeric id"
+    },
+    {
+      "name": "Swipe back on profiles",
+      "category": "Interface",
+      "status": "patch",
+      "note": "XgConfig.PROFILE_SWIPE_BACK overrides ProfileActivity.isSwipeBackEnabled (xgram__profile-swipe-back)"
+    },
+    {
+      "name": "Turn off haptic feedback",
+      "category": "Interface",
+      "status": "patch",
+      "note": "disable vibration across the app"
+    },
+    {
+      "name": "Turn off reaction effects",
+      "category": "Interface",
+      "status": "patch",
+      "note": "reactions: hide or disable"
+    },
+    {
+      "name": "Ignore mentions in muted chats",
+      "category": "Notifications",
+      "status": "patch",
+      "note": "XgConfig.IGNORE_MUTED_MENTIONS gates the mention paths in NotificationsController (xgram__ignore-muted-mentions)"
+    },
+    {
+      "name": "Silence people outside your contacts",
+      "category": "Notifications",
+      "status": "native",
+      "note": "src/fork/helpers/NotificationsHelper.kt (commit 485c1bb)"
+    },
+    {
+      "name": "UnifiedPush notifications",
+      "category": "Notifications",
+      "status": "patch",
+      "note": "native xgram feature"
+    },
+    {
+      "name": "Faster downloads",
+      "category": "Playback",
+      "status": "patch",
+      "note": "faster-file-load.patch: downloadChunkSizeBig = 512KB"
+    },
+    {
+      "name": "Keep videos muted on volume keys",
+      "category": "Playback",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_VOLUME_PLAY_VIDEO (on by default) gates volume-key video playback (debloat__volume-keys-videos)"
+    },
+    {
+      "name": "Lyrics and song dates",
+      "category": "Playback",
+      "status": "patch",
+      "note": "lrclib.net synced lyrics in the md3 player (src/fork/helpers/player/Md3PlayerLyrics.kt)"
+    },
+    {
+      "name": "Play voice messages one at a time",
+      "category": "Playback",
+      "status": "patch",
+      "note": "no auto-play of the next track or voice message"
+    },
+    {
+      "name": "Save downloaded files",
+      "category": "Playback",
+      "status": "patch",
+      "note": "uncached documents auto-save to Downloads + SaveToDownloads message menu item (bugfix__save-uncached-documents-to-downloads, xgram__kept-media)"
     },
     {
       "name": "Voice messages in the music player",
       "category": "Playback",
       "status": "patch",
       "note": "next/previous for voice messages in the media session"
+    },
+    {
+      "name": "Auto-forwarding rules",
+      "category": "Privacy",
+      "status": "native",
+      "note": "src/fork/helpers/chat/AutoForwardHelper.kt + AutoForwardRulesActivity.kt (commit 96335fc)"
+    },
+    {
+      "name": "Bypass channel restrictions",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "protected chats unlock"
+    },
+    {
+      "name": "Bypass integrity check",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "XgConfig.BYPASS_INTEGRITY_CHECK short-circuits EmuDetector.detect + EmuInputDevicesDetector.detect (xgram__bypass-integrity-check)"
+    },
+    {
+      "name": "Disable analytics",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_ANALYTICS (on by default) gates TL_messages_reportReadMetrics, premium.promo_screen_* saveAppLog events and logDualCamera (xgram__disable-analytics)"
+    },
+    {
+      "name": "Disable call debug upload",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "XgConfig.DISABLE_CALL_DEBUG_UPLOAD (on by default) no-ops VoIPDebugToSend.push/done (xgram__disable-call-debug)"
+    },
+    {
+      "name": "Disable draft link previews",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "link previews: never generate or send"
+    },
+    {
+      "name": "Gallery camera on tap",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "XgConfig.GALLERY_CAMERA_ON_TAP skips the open-time initCamera pre-warm in ChatAttachAlertPhotoLayout (xgram__gallery-camera-on-tap)"
+    },
+    {
+      "name": "Hide phone number",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "hide-my-phone.patch"
+    },
+    {
+      "name": "Open links externally",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "no-confirmation-for-links, disable-browser-collapse.patch"
+    },
+    {
+      "name": "Strip link tracking",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "strip-tracking.patch"
+    },
+    {
+      "name": "Suppress screenshot notification",
+      "category": "Privacy",
+      "status": "patch",
+      "note": "XgConfig.SUPPRESS_SCREENSHOT_NOTIFICATION behind ALLOW_SCREENSHOTS row (xgram__suppress-screenshot-notification, xgram__allow-screenshots)"
+    },
+    {
+      "name": "Hide popular apps",
+      "category": "Search",
+      "status": "patch",
+      "note": "XgConfig.HIDE_POPULAR_APPS (on by default) short-circuits PopularBots.load (xgram__hide-popular-apps)"
+    },
+    {
+      "name": "My messages",
+      "category": "Search",
+      "status": "patch",
+      "note": "ChatMenuConfig item CHAT_MY_MESSAGES (off by default) opens the from-you search via searchUserMessages (xgram__my-messages)"
+    },
+    {
+      "name": "HushTelegram settings",
+      "category": "Settings",
+      "status": "skip",
+      "note": "xgram has its own settings"
+    },
+    {
+      "name": "Hide Stories",
+      "category": "Stories",
+      "status": "patch",
+      "note": "hide story buttons and avatars"
+    },
+    {
+      "name": "Allow chat blur on slower phones",
+      "category": "Theme",
+      "status": "patch",
+      "note": "XgConfig.ALLOW_CHAT_BLUR + SharedConfig.canBlurChat (xgram__allow-chat-blur)"
+    },
+    {
+      "name": "AMOLED black",
+      "category": "Theme",
+      "status": "patch"
+    },
+    {
+      "name": "Black and white launch logo",
+      "category": "Theme",
+      "status": "patch",
+      "note": "app-icon-splash.patch, splash follows the chosen icon"
+    },
+    {
+      "name": "Holiday look all year",
+      "category": "Theme",
+      "status": "patch",
+      "note": "XgConfig.ACTION_BAR_SNOWFLAKES forces the holiday animation and snow year-round (xgram__chat-snowflakes, xgram__snowflakes-ignore-lite-mode)"
+    },
+    {
+      "name": "Use system font",
+      "category": "Theme",
+      "status": "patch",
+      "note": "custom-font.patch, system emoji"
+    },
+    {
+      "name": "Disable update checks",
+      "category": "Updates",
+      "status": "patch",
+      "note": "XgConfig.UPDATES_ENABLED + helpers/update; xgram ships its own updater, telegram.org checks stay off"
+    },
+    {
+      "name": "Text direction",
+      "category": "Writing",
+      "status": "patch",
+      "note": "XgConfig.TEXT_DIRECTION + TextDirectionHelper in the EditTextCaption text menu (xgram__text-direction)"
+    },
+    {
+      "name": "Use normal paste",
+      "category": "Writing",
+      "status": "patch",
+      "note": "XgConfig.NORMAL_PASTE skips the html clipboard branch in EditTextCaption; XgConfig.MENTION_BY_ID turns @id into TL_inputMessageEntityMentionName in getEntities (xgram__normal-paste)"
     }
   ]
 }

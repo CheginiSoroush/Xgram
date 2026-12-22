@@ -1,6 +1,6 @@
 # features
 
-xgram is an independent telegram client for android, built as an stgit patchset on top of the official [telegram for android](https://github.com/DrKLO/Telegram) app. this page lists what xgram adds over the stock client. most things are toggled in **Settings → Xgram**.
+xgram is an independent telegram client for android, built as an stgit patchset on top of the official [telegram for android](https://github.com/TelegramMessenger/Telegram-Android) app. this page lists what xgram adds over the stock client. most things are toggled in **Settings → Xgram**.
 
 ## highlights
 

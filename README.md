@@ -12,7 +12,7 @@
 
 <p align="center"><b>English</b> · <a href="#فارسی">فارسی</a></p>
 
-**Xgram** is an independent Telegram client for Android, privacy-first and deeply customizable — built as a patchset on top of the official [Telegram for Android](https://github.com/DrKLO/Telegram) source. Everything it adds lives under **Settings → Xgram**.
+**Xgram** is an independent Telegram client for Android, privacy-first and deeply customizable — built as a patchset on top of the official [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android) source. Everything it adds lives under **Settings → Xgram**.
 
 - **[website](https://cheginisoroush.github.io/Xgram/)** · **[download](https://github.com/CheginiSoroush/Xgram/releases/latest)** · **[channel](https://t.me/Xgram_hub)** · **[release bot](https://t.me/xgramci_bot)**
 
@@ -75,7 +75,7 @@ the build guide lives on the [website](https://cheginisoroush.github.io/Xgram/).
 
 ## credits & license
 
-built on the open-source [telegram for android](https://github.com/DrKLO/Telegram) client (GPL-2.0-or-later); thanks to the forks credited next to each feature in [FEATURES.md](FEATURES.md). the patchset and fork code are released under the [MIT license](LICENSE); the telegram name and branding belong to their owners. **xgram is not affiliated with telegram.**
+built on the open-source [telegram for android](https://github.com/TelegramMessenger/Telegram-Android) client (GPL-2.0-or-later); thanks to the forks credited next to each feature in [FEATURES.md](FEATURES.md). the patchset and fork code are released under the [MIT license](LICENSE); the telegram name and branding belong to their owners. **xgram is not affiliated with telegram.**
 
 ---
 
@@ -87,7 +87,7 @@ built on the open-source [telegram for android](https://github.com/DrKLO/Telegra
 
 # اکس‌گرام
 
-کلاینت مستقل تلگرام برای اندروید — با تمرکز روی حریم خصوصی و شخصی‌سازی عمیق. ساخته‌شده روی سورس رسمی [تلگرام اندروید](https://github.com/DrKLO/Telegram) و همه‌ی امکاناتش زیر **تنظیمات ← Xgram** قرار داره.
+کلاینت مستقل تلگرام برای اندروید — با تمرکز روی حریم خصوصی و شخصی‌سازی عمیق. ساخته‌شده روی سورس رسمی [تلگرام اندروید](https://github.com/TelegramMessenger/Telegram-Android) و همه‌ی امکاناتش زیر **تنظیمات ← Xgram** قرار داره.
 
 **[دانلود آخرین نسخه](https://github.com/CheginiSoroush/Xgram/releases/latest)** · **[کانال تلگرام](https://t.me/Xgram_hub)** · **[بات اطلاع‌رسانی](https://t.me/xgramci_bot)** · **[وب‌سایت](https://cheginisoroush.github.io/Xgram/)**
 
@@ -125,6 +125,6 @@ built on the open-source [telegram for android](https://github.com/DrKLO/Telegra
 
 ## مجوز
 
-ساخته‌شده روی [تلگرام اندروید](https://github.com/DrKLO/Telegram) متن‌باز (GPL-2.0+)؛ کد فورک تحت [مجوز MIT](LICENSE) منتشر می‌شود. **اکس‌گرام وابستگی‌ای به تلگرام ندارد** و نام و برند تلگرام متعلق به صاحبان آن است.
+ساخته‌شده روی [تلگرام اندروید](https://github.com/TelegramMessenger/Telegram-Android) متن‌باز (GPL-2.0+)؛ کد فورک تحت [مجوز MIT](LICENSE) منتشر می‌شود. **اکس‌گرام وابستگی‌ای به تلگرام ندارد** و نام و برند تلگرام متعلق به صاحبان آن است.
 
 </div>

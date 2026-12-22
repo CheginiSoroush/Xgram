@@ -750,3 +750,27 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261222:1، XG_TRACK_STATE=13.4.6 beta:8 release:31، LAST_RELEASE_SHA=16cd4b4
 - تست دستگاهی سمت کاربر پیشنهادی: نصب افزونه‌ای که fs.rm('.', {recursive:true}) صدا می‌زند (خطای صریح، فایل‌ها سالم می‌مانند)، افزونه با خطای SQL در prepare (کد sqlite با errcode)، منوی لمس طولانی Emoji Downloader، دانلود پلی‌لیست (فایل‌ها در پوشهٔ صداها)، تغییر نام نوت بزرگ در Notes Vault (خطای صریح)، دیالوگ به‌روزرسانی فارسی (بولت‌های راند ۸+۹)
 - یادداشت ابزار: rustup + libclang در سندباکس باقی می‌ماند (~/.cargo + پکیج pip) — راندهای بعدی می‌توانند cargo test/cargo fmt بگیرند؛ دستور آماده: export LIBCLANG_PATH=~/.venv/lib/python3.12/site-packages/clang/native && export BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/gcc/x86_64-linux-gnu/14/include" (بعد از ریست سندباکس باید vendor دوباره وندور شود: crates.io rquickjs-sys-0.14.0 sha cee271d0... + patches-native/rquickjs-sys-security.patch)
+
+────────────────────────
+18) راند ۱۱ — باگ ledger همگام‌سازی HushTelegram + re-baseline به v0.0.29 (۲۰۲۶-۱۲-۲۲، فرمان کاربر «پردازش کن» + اختیار کامل)
+────────────────────────
+دامنه: سلامت خط آپستریم‌نگاری (sync-hush) بعد از وایپ سندباکس؛ کشف و رفع یک باگ واقعی که ledger را ده روز منجمد کرده بود.
+
+**کشف باگ (سه‌لایه):**
+- [x] HushTelegram دو ریلیز داده بود (v0.0.28 در ۲۰۲۶-۱۲-۰۶، v0.0.29 در ۲۰۲۶-۱۲-۱۲ با base تلگرام ۱۳.۴.۶ = base خودِ ما) ولی ledger ما هنوز v0.0.27/۲۰۲۶-۱۲-۰۱ بود — ده ران روزانهٔ سبز بدون هیچ کامیت ledger
+- [x] ریشهٔ ۱ — **silent-move**: اسکریپت فقط وقتی fingerprint پچ‌ها فرق کند `changed=true` می‌داد؛ حرکتِ SHA/نسخه با صفر دیف هرگز ثبت نمی‌شد → state ده روز در v0.0.27 ماند
+- [x] ریشهٔ ۲ — **fingerprint ناقص**: هش فقط description/category/dependencies را می‌گرفت؛ تغییر `options` (تنها کانال واقعی فیچر-چنج در manifest) و `compatiblePackages` (bump نسخهٔ base) دیده نمی‌شد؛ دیف دستی v0.0.27→v0.0.29: compatiblePackages ۸۱/۸۱ (bump پایه)، options فقط ۳ پچ (متادیتای Morphe: label تایپ kotlin.String→java.lang.String + flag required در «icon and name» و دو پچ credential) — **هیچ فیچر واقعی، هیچ پورت تازه‌کاری**
+- [x] ریشهٔ ۳ — **HEAD-tracking به‌جای release-tracking**: master آپستریم در فاصلهٔ دو ساعت امروز دو بار پوش شد (26f727ab → 150a1eff: بازنویسی ۸۱ توضیح + ۳ پچ dev جدید «Dynamic colors / Install as a separate app / More app icons» = آماده‌سازی v0.0.30) — چرخش dev نباید ledger پورتینگ را churn کند
+
+**فیکس (assets/scripts/sync-hush.ts بازنویسی + workflow):**
+- [x] ردیابی **آخرین تگ ریلیز** با `git ls-remote --tags` (semver-max، پیل annotated tags؛ بدون API rate-limit در CI) به‌جای HEAD
+- [x] fingerprint v2: description + category + dependencies + **سطح کاربر-روی options** (key/title/description/values) — label تایپ/required/default عمداً مستثنا (churn پچر بدون سیگنال پورت)
+- [x] **commit-on-move**: هر حرکت نسخه/sha حتی با صفر دیف → state+map آپدیت و کامیت با پیام «metadata-only release؛ no porting action»
+- [x] **مهاجرت scheme**: state.fpVersion=2؛ state قدیم → re-baseline ساکت (بدون needsReview-نویز روی ۸۱ مدخل) — اجرا شد: v0.0.27→v0.0.29 با statuses دست‌نخورده (70 patch/6 native/5 skip/0 pending)، تأیید برنامه‌ای «هیچ مدخل/نوتی تغییر نکرده»
+- [x] تست‌ها: idempotency (ران دوم unchanged) + شبیه‌سازی سناریوی باگ (state جعلی v0.0.28 → v0.0.29 با صفر دیف → bump درست، صفر نویز، last-change درست)
+- [x] workflow: گام tracking-issue حالا فقط با `patchDiffs==true` باز می‌شود (ریلیز متادیتا-فقط فقط کامیت ledger می‌خواهد، نه issue)
+
+**سوییپ rename آپستریم:**
+- [x] DrKLO/Telegram → TelegramMessenger/Telegram-Android (rename رسمی آپستریم؛ redirect کار می‌کند ولی رفرنس‌ها آپدیت شدند): README ×4، FEATURES ×1، config.ts upstreamUrl، sandbox-recovery ×2 — grep حالا صفر باقی‌مانده
+
+**حکم راند ۱۱:** خط آپستریم‌نگاری حالا version-accurate و مقاوم به churn است؛ v0.0.28/29 «metadata-only» ثبت شدند و هیچ کار پورت تازه‌ای از Hush نمی‌آید؛ ۳ پچ dev آپستریم (v0.0.30-prep) منتظر ریلیز می‌مانند تا ledger ببینندشان. CI sync-hush فردا صبح (04:30 UTC) اولین ران با منطق جدید را می‌گیرد.
