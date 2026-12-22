@@ -147,16 +147,20 @@ impl SqliteState {
   }
 
   fn throw<'js, T>(&self, ctx: &Ctx<'js>, error: rusqlite::Error) -> JsResult<T> {
-    let (failure, message) = match error {
-      rusqlite::Error::SqliteFailure(failure, message) => (failure, message),
+    // prepare()-time SQL errors surface as SqlInputError (structured: sql + byte offset),
+    // run-time failures as SqliteFailure — both carry the real sqlite extended code and both
+    // must reach plugins as code "sqlite" with errcode/errstr, not a generic "internal".
+    let (code, extended_code, message) = match error {
+      rusqlite::Error::SqliteFailure(failure, message) => (failure.code, failure.extended_code, message),
+      rusqlite::Error::SqlInputError { error, msg, .. } => (error.code, error.extended_code, Some(msg)),
       rusqlite::Error::MultipleStatement => {
         return Err(Exception::throw_type(ctx, "sqlite: prepare() takes one statement, exec() takes several"))
       }
       other => return PluginErrorCode::Internal.throw(ctx, &format!("sqlite: {other}")),
     };
-    let errstr = ffi::code_to_str(failure.extended_code);
+    let errstr = ffi::code_to_str(extended_code);
     let message = format!("sqlite: {}", message.as_deref().unwrap_or(errstr));
-    match failure.code {
+    match code {
       ErrorCode::AuthorizationForStatementDenied => {
         PluginErrorCode::Forbidden.throw(ctx, &format!("{message}: ATTACH and most pragmas are refused"))
       }
@@ -171,7 +175,7 @@ impl SqliteState {
       _ => {
         let error = make_plugin_error(ctx, "sqlite", &message, None, None, None)?;
         if let Some(object) = error.as_object() {
-          object.set("errcode", failure.extended_code)?;
+          object.set("errcode", extended_code)?;
           object.set("errstr", errstr)?;
         }
         Err(ctx.throw(error))

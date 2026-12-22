@@ -201,15 +201,11 @@ impl Target<'_> {
 
   fn is_root(&self) -> bool {
     match self {
-      // xgram: convention-proof — the target is the root iff its canonical form equals the
-      // canonical form of the base directory itself. Comparing against a component pattern
-      // (all CurDir) broke whenever cap-std's canonicalize returned absolute paths, which it
-      // does: `rm('.', {recursive:true})` then wiped the plugin's whole directory while the
-      // intended guard stayed dead code.
-      Target::Confined { dir, path, .. } => match dir.canonicalize(path) {
-        Ok(canonical) => dir.canonicalize(".").is_ok_and(|root| root == canonical),
-        Err(_) => false,
-      },
+      // xgram: convention-proof — the target is the root iff it lexically normalizes to nothing
+      // (no components left), which needs no filesystem access: realpath-style canonicalize
+      // fails on paths whose middle segment does not exist ("sub/.." before `sub` is made), so
+      // the previous canonical comparison left that spelling of the root unguarded.
+      Target::Confined { path, .. } => lexical_normalize(path).is_some_and(|rest| rest.as_os_str().is_empty()),
       Target::Ambient(_) => false,
     }
   }
@@ -464,7 +460,11 @@ impl FsState {
   fn op_rm(&self, input: &str, recursive: bool) -> FsResult<()> {
     let target = self.resolve_path(input)?;
     let is_root = match &target {
-      Target::Ambient(path) => self.storage.root().is_some_and(|root| fs::canonicalize(path).is_ok_and(|c| c == root)),
+      // same lexical rule as the Confined guard below; canonicalize needs every segment to
+      // exist, so "sub/.." before `sub` is created would slip past the root refusal
+      Target::Ambient(path) => {
+        self.storage.root().is_some_and(|root| lexical_normalize(path).is_some_and(|rest| rest == root))
+      }
       Target::Confined { .. } => target.is_root(),
     };
     if is_root {
@@ -695,6 +695,25 @@ pub fn install_fs<'js>(
   globals.xg.set("fs", fs_obj)?;
   state.install_android_dirs(ctx, globals)?;
   Ok(state)
+}
+
+/// xgram: lexical path normalization — resolves `.` and `..` components without touching the
+/// filesystem (realpath-style canonicalize needs every middle segment to exist). Returns None
+/// when the path climbs above its base, which the fs calls refuse at the syscall level anyway.
+fn lexical_normalize(path: &Path) -> Option<PathBuf> {
+  let mut parts: Vec<std::ffi::OsString> = Vec::new();
+  for component in path.components() {
+    match component {
+      std::path::Component::CurDir => {}
+      std::path::Component::ParentDir => {
+        if parts.pop().is_none() {
+          return None;
+        }
+      }
+      component => parts.push(component.as_os_str().to_os_string()),
+    }
+  }
+  Some(parts.iter().collect())
 }
 
 fn open_storage(root: &Path, unscoped: bool) -> Storage {

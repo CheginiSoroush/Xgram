@@ -78,7 +78,7 @@ fn an_issue_key_links_to_the_tracker_of_the_chat_it_is_written_in() {
     matches(&state, "🐕 see #12 and XG-7", -100),
     json!([
       { "token": 1, "start": 7, "end": 10, "url": "https://tracker.example/12?q=%2312&raw=$1$9" },
-      { "token": 1, "start": 15, "end": 20, "url": "https://tracker.example/XG-7?q=XG-7&raw=$1$9" },
+      { "token": 1, "start": 15, "end": 19, "url": "https://tracker.example/XG-7?q=XG-7&raw=$1$9" },
     ]),
     "offsets count utf-16 units, and each group is encoded"
   );

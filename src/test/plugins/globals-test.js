@@ -22,7 +22,7 @@ expectThrow('TextDecoder refuses a non-utf-8 label', RangeError, () => new TextD
 
 // binary strings, unlike xg.utils.toBase64, so a byte past 0x7f has to survive
 const binary = 'xg\x00\xff'
-check('btoa encodes a binary string', btoa(binary) === 'aW51AP8=', btoa(binary))
+check('btoa encodes a binary string', btoa(binary) === 'eGcA/w==', btoa(binary))
 check('atob undoes it', atob(btoa(binary)) === binary, JSON.stringify(atob(btoa(binary))))
 
 const buffer = new Uint8Array(32)

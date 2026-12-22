@@ -1,0 +1,4 @@
+- The plugin sandbox is fully bounded now: rule/canvas/entity caps, native getRandomValues ceiling, and the fs root guard completed (sub/.. can no longer wipe plugin data)
+- Prepare-time SQL errors carry code "sqlite" with the real errcode/errstr
+- Corrupt settings imports are sanitized on the spot; every boot step is guarded; update dialog leak closed
+- 26 plugin bundles fixed: missing grants restored, markdown cards render properly, big-note renames no longer wipe content
