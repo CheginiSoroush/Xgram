@@ -17,7 +17,8 @@
    ],
    "icon": null,
    "description": {
-    "en": "2GIS map and location previews"
+    "en": "2GIS map and location previews",
+    "fa": "پیش‌نمایش نقشه و موقعیت مکانی 2GIS"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
@@ -143,7 +144,8 @@
    ],
    "icon": "xg://calendar",
    "description": {
-    "en": "Show dates in the Hijri, Persian, Indian and other calendars"
+    "en": "Show dates in the Hijri, Persian, Indian and other calendars",
+    "fa": "نمایش تاریخ‌ها در تقویم‌های هجری، شمسی، هندی و سایر تقویم‌ها"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
@@ -173,7 +175,8 @@
    ],
    "icon": "xg://photo",
    "description": {
-    "en": "Full-screen caller photo instead of the circular avatar in voice calls"
+    "en": "Full-screen caller photo instead of the circular avatar in voice calls",
+    "fa": "عکس تمام‌صفحهٔ تماس‌گیرنده به‌جای آواتار دایره‌ای در تماس‌های صوتی"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
@@ -236,6 +239,7 @@
    "icon": "xg://edit",
    "description": {
     "en": "Your own text for the \"edited\" and \"deleted\" marks on messages",
+    "fa": "متن دلخواه شما برای نشان‌های «ویرایش‌شده» و «حذف‌شده» روی پیام‌ها",
     "uk": "Власний текст для міток «змінено» і «видалено» на повідомленнях",
     "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
    },
@@ -267,7 +271,8 @@
    ],
    "icon": "xg://document",
    "description": {
-    "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more"
+    "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more",
+    "fa": "نمایشگر درون‌برنامه‌ای برای PDF، DOCX، XLSX، متن، کد، تصویر، آرشیو و بیشتر"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
@@ -357,6 +362,7 @@
    "icon": "xg://settings",
    "description": {
     "en": "Deprecated. Turns off haptics, vibration and notification vibration, each on its own switch",
+    "fa": "منسوخ‌شده. خاموش‌کردن لرزش، هپتیک و لرزش اعلان‌ها، هرکدام با کلید مستقل",
     "uk": "Застарілий. Вимикає тактильний відгук, вібрацію та вібрацію сповіщень, кожне окремим перемикачем",
     "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
    },
@@ -407,7 +413,7 @@
    "version": "1.0.1",
    "api": 1,
    "grants": [
-    "account.read(history, dialogs, peers, messages)",
+    "account.read(history, messages)",
     "unsafe.fs"
    ],
    "requires": [],
@@ -475,6 +481,7 @@
    "icon": "xg://settings",
    "description": {
     "en": "Deprecated. Estimated account registration date in the profile menu",
+    "fa": "منسوخ‌شده. تخمین تاریخ ثبت‌نام اکانت در منوی پروفایل",
     "uk": "Застарілий. Орієнтовна дата реєстрації акаунта в меню профілю",
     "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
    },
@@ -565,7 +572,8 @@
    ],
    "icon": "xg://edit",
    "description": {
-    "en": "Deprecated. Animated typing and deleting in the message input"
+    "en": "Deprecated. Animated typing and deleting in the message input",
+    "fa": "منسوخ‌شده. تایپ و حذف متحرک در فیلد ورودی پیام"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
@@ -626,6 +634,7 @@
    "icon": "xg://mute",
    "description": {
     "en": "Changes your voice in voice messages, video messages and calls",
+    "fa": "تغییر صدای شما در پیام‌های صوتی، ویدیویی و تماس‌ها",
     "uk": "Змінює ваш голос у голосових, відеоповідомленнях і дзвінках",
     "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
    },
@@ -658,7 +667,8 @@
    ],
    "icon": null,
    "description": {
-    "en": "Yandex Cloud Translate and Yandex static maps"
+    "en": "Yandex Cloud Translate and Yandex static maps",
+    "fa": "ترجمهٔ Yandex Cloud و نقشه‌های استاتیک Yandex"
    },
    "changelog": {
     "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
@@ -679,7 +689,7 @@
    "api": 1,
    "grants": [
     "onUpdate(new_message)",
-    "account.read(dialogs, peers)"
+    "account.read(peers)"
    ],
    "requires": [],
    "tags": [
@@ -773,8 +783,7 @@
    ],
    "requires": [],
    "tags": [
-    "tools",
-    "productivity"
+    "tools"
    ],
    "icon": "xg://bookmark",
    "description": {
@@ -957,7 +966,7 @@
    "grants": [
     "interceptRpc",
     "unsafe.jvm",
-    "account.read(dialogs, peers)"
+    "account.read(dialogs)"
    ],
    "requires": [],
    "tags": [
@@ -1270,7 +1279,6 @@
     "interceptSendMessage",
     "fetch(graphql.anilist.co)",
     "fetch(s4.anilist.co)",
-    "fetch(img.anili.st)",
     "fs",
     "account.write(send)"
    ],
@@ -1369,7 +1377,7 @@
    "api": 1,
    "grants": [
     "unsafe.jvm",
-    "account.read(history, dialogs, peers, messages)",
+    "account.read(history, peers)",
     "account.write(send, delete)",
     "unsafe.fs"
    ],
@@ -1403,7 +1411,7 @@
    "grants": [],
    "requires": [],
    "tags": [
-    "demo",
+    "media",
     "ui"
    ],
    "icon": "xg://play",
@@ -1431,8 +1439,7 @@
    "grants": [],
    "requires": [],
    "tags": [
-    "demo",
-    "productivity"
+    "tools"
    ],
    "icon": "xg://group",
    "description": {
@@ -1464,13 +1471,13 @@
    ],
    "requires": [],
    "tags": [
-    "demo",
-    "web"
+    "integrations",
+    "dev"
    ],
    "icon": "xg://link",
    "description": {
-    "en": "The stage-C web-API ship-proof demo: opens a browser page with an injected bridge button, registers a persistent web tab, and logs every message the page posts",
-    "fa": "نمونهٔ آزمایشی رابط وب مرحلهٔ C: صفحهٔ مرورگری با دکمهٔ پل تزریقی باز می‌کند، یک زبانهٔ وب ماندگار ثبت می‌کند و همهٔ پیام‌هایی که صفحه می‌فرستد را ثبت می‌کند"
+    "en": "The stage-C ship-proof demo: opens a browser page with a bridge echo, registers a persistent web tab, and logs every message the page posts — needs web.open, web.tabs, web.bridge and web.script",
+    "fa": "نمونهٔ آزمایشی مرحلهٔ C: باز کردن صفحهٔ مرورگر با پل پیام، ثبت یک زبانهٔ وب ماندگار و ثبت همهٔ پیام‌هایی که صفحه می‌فرستد — به web.open، web.tabs، web.bridge و web.script نیاز دارد"
    },
    "changelog": {
     "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API"
@@ -1498,8 +1505,7 @@
    ],
    "requires": [],
    "tags": [
-    "demo",
-    "hooks"
+    "dev"
    ],
    "icon": "xg://eyeOff",
    "description": {

@@ -12,9 +12,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Stage config
+        env:
+          # xgram: env indirection keeps the secret out of the on-disk script and immune
+          # to token characters that would break inline interpolation
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           mkdir -p cfg
-          printf '%s' "${{ secrets.TELEGRAM_BOT_TOKEN }}" > cfg/bot_token
+          printf '%s' "$BOT_TOKEN" > cfg/bot_token
       - name: Push private config image
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

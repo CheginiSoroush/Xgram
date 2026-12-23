@@ -25,6 +25,9 @@ worktree
 /extera-plugins/
 # local credential copies
 .sync/
+# xgram: the hush ledger state IS tracked (sync-hush.yml commits it) — keep the
+# negation so a re-add on a fresh clone is not silently skipped by `git add .sync`
+!.sync/hush-state.json
 bot/data/
 bot/tmp/
 bot/bot.log

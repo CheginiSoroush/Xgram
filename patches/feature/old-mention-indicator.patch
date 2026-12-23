@@ -4,8 +4,8 @@ Date: Mon, 20 Apr 2026 17:00:30 +0300
 Subject: forward-port of the old (pre-12.6) mention and reaction indicators
 
 ---
- .../org/telegram/ui/Cells/DialogCell.java     | 31 +++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+ .../org/telegram/ui/Cells/DialogCell.java     | 33 +++++++++++++++---
+ 1 file changed, 31 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
@@ -37,7 +37,7 @@ index 0000000..0000000 100644
                      }
                  }
  
-@@ -4671,15 +4682,31 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -4671,15 +4682,33 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                          s = drawReactionMention ? reactionsMentionsChangeProgress : (1f - reactionsMentionsChangeProgress);
                      }
  

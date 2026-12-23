@@ -75,12 +75,14 @@ The CLI turns the manifest from the config into a userscript-style header, somet
 // ==/XgPlugin==
 ```
 
-`@plugin-api` is currently `1`.
+`@plugin-api` is currently `2` — the app's implemented level is `PLUGIN_API` in
+`src/core/src/main/kotlin/com/xgram/core/plugins/GrantCatalog.kt`.
 
 It is bumped only for major breaking changes to the API. Pure additions
 (new methods, options, events) don't bump it, so check that a newer api exists before using it.
 
-Apps are expected to only support the latest `@plugin-api`, i.e. plugins written for the old API **will not** work under the new versions.
+The loader rejects a plugin only when its `@plugin-api` is **higher** than the app's
+`PLUGIN_API`; plugins written for older api levels keep loading on newer apps.
 
 Note that `@experimental` APIs are not covered by this number, and may change at any time.
 

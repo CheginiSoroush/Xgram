@@ -41,8 +41,13 @@ on:
         type: string
 
 concurrency:
-  group: build-apk-${{ github.ref }}
-  cancel-in-progress: true
+  # xgram: ref-independent and queue (never cancel). The build reads XG_DAY_STATE /
+  # XG_TRACK_STATE and re-bumps them only at the very end, so two same-day runs must not
+  # overlap — even when dispatched from different refs (hand dispatches for beta/arm7/retries).
+  # A ref-scoped group with cancel-in-progress let run B read the pre-bump state and compute
+  # an identical versionCode/tag, then --clobber A's release assets (round 17 audit).
+  group: build-apk
+  cancel-in-progress: false
 
 permissions: {}
 

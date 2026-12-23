@@ -53,6 +53,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TITLE="HushTelegram upstream ${{ steps.sync.outputs.version }} — port pending"
+          # xgram: `gh issue create --label X` hard-fails when the label does not exist —
+          # and since the ledger commit above already recorded the new sha/version, every
+          # later run reports "unchanged" and the port-tracking issue would never be created
+          # (the label is not in the repo's label list today). Pre-ensure it instead.
+          gh label create upstream-sync --color D93F0B --description "HushTelegram upstream port tracking" --force || true
           EXISTING=$(gh issue list --label upstream-sync --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue edit "$EXISTING" --title "$TITLE" --body-file .sync/last-change.md

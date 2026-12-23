@@ -43,8 +43,12 @@
 ### دارایی‌های مخزن — از `assets/`
 | فایل دست‌نویس | منبع اصلی | توضیح |
 |---|---|---|
-| `repo-logo.svg` | `assets/logo.svg` | مارک Prism داخل اسکویرکل؛ لوگوی README/سایت |
+| `repo-logo.svg` | `assets/logo.svg` | مارک Prism داخل اسکویرکل؛ لوگوی برند/سایت (README مخزن از `assets/banner.svg` استفاده می‌کند) |
 | `repo-banner.svg` | `assets/banner.svg` | بنر ۱۲۸۰×۳۲۰ با وردمارک و تگ‌لاین |
+
+> یادداشت ابزار: اسکریپت `tools/verify_handwritten.py` و فایل‌های اصلیِ مقایسهٔ کاندیداها در سندباکس توسعه
+> زندگی می‌کنند، نه در این مخزن — مسیرها با `XG_BRAND_ROOT` / `XG_ORIGINALS` / `XG_REPO` قابل بازنویسی‌اند؛
+> مسیرهای درون `parity-report.json` تاریخی‌اند.
 
 ---
 

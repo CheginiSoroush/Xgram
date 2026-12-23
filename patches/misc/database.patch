@@ -4,8 +4,8 @@ Date: Fri, 10 Apr 2026 09:36:00 +0300
 Subject: fork-specific database migration hook
 
 ---
- .../main/java/org/telegram/messenger/MessagesStorage.java | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../main/java/org/telegram/messenger/MessagesStorage.java | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
@@ -28,7 +28,6 @@ index 0000000..0000000 100644
              NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, false);
          });
      }
- 
 +    // xgram: XgDatabaseHelper.migrate brackets our own schema sync with these two, so the stock
 +    // "updating database" overlay also covers the fork migration phase; the stock end-of-migration
 +    // signal above stays verbatim so the overlay always clears
@@ -46,3 +45,4 @@ index 0000000..0000000 100644
 +        });
 +    }
  
+     private void cleanupInternal(boolean deleteFiles) {

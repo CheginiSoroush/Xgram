@@ -76,7 +76,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **ai by task** — voice-to-text, ai editor and summaries each get their own provider, model and temperature
 - **ai compose & tools** — the stock ai editor (styles, translate, fix, emojis) on your own endpoint
 - **free voice transcription** via groq whisper, gemini flash, openai or cloudflare ai
-- **offline voice transcription** — vosk models run fully on-device: pick a language (en, fa, ru, uk, tr, es, it, ja, zh or ar) in Settings → Xgram → AI → voice, the small model (~3.5 MB per abi) downloads once with a progress bar and transcribes voice messages without any provider, key or network
+- **offline voice transcription** — vosk runs fully on-device: pick a language (en, fa, ru, uk, tr, es, it, ja, zh or ar) in Settings → Xgram → AI → voice, the recognition engine (~3.5 MB per abi) ships inside the APK and the model for the chosen language (14–144 MB) downloads once with a progress bar, then transcribes voice messages without any provider, key or network
 - **insecure endpoints opt-in** — plain-http providers (e.g. ollama on your lan) work behind an explicit toggle. secure by default
 
 ### appearance & customization

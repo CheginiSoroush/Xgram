@@ -9,17 +9,22 @@ a contact sheet (all 24 hand-written logos) and a compare sheet
 import base64
 import io
 import json
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
-BRAND = Path('/home/z/my-project/xgram-brand')
+# xgram: BRAND root + candidate originals live in the dev sandbox, not in this repo.
+# Override via env so the parity tooling is runnable from anywhere:
+#   XG_BRAND_ROOT=/path/to/xgram-brand  XG_ORIGINALS=/path/to/scripts/brand/out
+BRAND = Path(os.environ.get('XG_BRAND_ROOT', '/home/z/my-project/xgram-brand'))
+ORIGINALS = Path(os.environ.get('XG_ORIGINALS', 'scripts/brand/out'))
 HAND = BRAND / 'handwritten'
 OUT = HAND / '_proof'
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / 'photos').mkdir(exist_ok=True)
-REPO = Path('/home/z/Xgram')
+REPO = Path(os.environ.get('XG_REPO', '/home/z/Xgram'))
 
 # (original path, hand-written path, render width, render height)
 PAIRS = [
@@ -33,14 +38,14 @@ PAIRS = [
     (BRAND / 'prism-mark-mono-white.svg',   HAND / 'prism-mark-mono-white.svg',     512, 512),
     (BRAND / 'prism-fg-only.svg',           HAND / 'prism-adaptive-fg.svg',         512, 512),
     (BRAND / 'prism-bg-only.svg',           HAND / 'prism-adaptive-bg.svg',         512, 512),
-    (Path('scripts/brand/out/candA-crossed-planes.svg'),      HAND / 'candidate-a-crossed-planes.svg',      512, 512),
-    (Path('scripts/brand/out/candB-origami-x.svg'),           HAND / 'candidate-b-origami-knot.svg',        512, 512),
-    (Path('scripts/brand/out/candB2-origami-connected.svg'),  HAND / 'candidate-b2-origami-connected.svg',  512, 512),
-    (Path('scripts/brand/out/candB3-woven-x.svg'),            HAND / 'candidate-b3-woven-x.svg',            512, 512),
-    (Path('scripts/brand/out/candC-ribbon-x-plane-head.svg'), HAND / 'candidate-c-ribbon-plane-head.svg',   512, 512),
-    (Path('scripts/brand/out/candC2-woven-x-plane-head.svg'), HAND / 'candidate-c2-woven-plane-head.svg',   512, 512),
-    (Path('scripts/brand/out/candD-woven-head.svg'),          HAND / 'candidate-d-woven-head.svg',          512, 512),
-    (Path('scripts/brand/out/candE-pure-woven.svg'),          HAND / 'candidate-e-pure-woven.svg',          512, 512),
+    (ORIGINALS / 'candA-crossed-planes.svg',      HAND / 'candidate-a-crossed-planes.svg',      512, 512),
+    (ORIGINALS / 'candB-origami-x.svg',           HAND / 'candidate-b-origami-knot.svg',        512, 512),
+    (ORIGINALS / 'candB2-origami-connected.svg',  HAND / 'candidate-b2-origami-connected.svg',  512, 512),
+    (ORIGINALS / 'candB3-woven-x.svg',            HAND / 'candidate-b3-woven-x.svg',            512, 512),
+    (ORIGINALS / 'candC-ribbon-x-plane-head.svg', HAND / 'candidate-c-ribbon-plane-head.svg',   512, 512),
+    (ORIGINALS / 'candC2-woven-x-plane-head.svg', HAND / 'candidate-c2-woven-plane-head.svg',   512, 512),
+    (ORIGINALS / 'candD-woven-head.svg',          HAND / 'candidate-d-woven-head.svg',          512, 512),
+    (ORIGINALS / 'candE-pure-woven.svg',          HAND / 'candidate-e-pure-woven.svg',          512, 512),
     (REPO / 'src/res/launcher/icon.svg',       HAND / 'legacy-icon-x.svg',           512, 512),
     (REPO / 'src/res/launcher/icon-mono.svg',  HAND / 'legacy-icon-x-mono.svg',      512, 512),
     (REPO / 'src/res/launcher/icon-old.svg',   HAND / 'legacy-icon-circle-x.svg',    512, 512),

@@ -4,9 +4,11 @@ set -e
 TOKEN="${TELEGRAM_BOT_TOKEN:-}"
 ADMIN="7891551301"
 API="https://api.telegram.org/bot$TOKEN"
-P="/home/z/my-project/xgram-brand/handwritten/_proof/photos"
-S="/home/z/my-project/xgram-brand/handwritten/_proof"
-H="/home/z/my-project/xgram-brand/handwritten"
+# xgram: proof assets live in the dev sandbox, not this repo — override via XG_BRAND_ROOT
+BRAND_ROOT="${XG_BRAND_ROOT:-/home/z/my-project/xgram-brand}"
+P="$BRAND_ROOT/handwritten/_proof/photos"
+S="$BRAND_ROOT/handwritten/_proof"
+H="$BRAND_ROOT/handwritten"
 
 post() { local ep="$1"; shift; curl -sS "$API/$ep" "$@"; echo; }
 

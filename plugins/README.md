@@ -24,6 +24,16 @@ and the `.xg.js` plugin bundles from the `plugins` release of this repository:
    byte-for-byte: edit the release, re-upload `catalog.json` and every bundle.
    Asset names must stay exactly what `catalog.json` references.
 
-Plugins target `@plugin-api 1`. Anything requiring a new API level must bump
-`PLUGIN_API` in `src/core/src/main/kotlin/com/xgram/core/plugins/GrantCatalog.kt`
-and ship in a release before catalog entries reference it.
+Plugins target `@plugin-api 1` (all 49 bundles and catalog entries declare it).
+The app currently implements `@plugin-api 2` (`PLUGIN_API` in
+`src/core/src/main/kotlin/com/xgram/core/plugins/GrantCatalog.kt`); the loader
+rejects a bundle only when its api level is higher than `PLUGIN_API`, so api-1
+bundles keep loading. Anything requiring a new API level must bump `PLUGIN_API`
+there and ship in a release before catalog entries reference it.
+
+Eleven bundles are hand-maintained artifacts committed directly — they have no
+source under `plugins-src/` and cannot be rebuilt from this repo: 2GIS, Yandex,
+Calendar systems, Call avatar, Custom marks, Doc viewer, No vibration,
+Reg date, Text animation, Voice changer, Web companion. They are pinned to
+`@plugin-api 1` by hand; edit the bundle file itself (and its catalog entry)
+byte-for-byte per "Publishing an update" above.
