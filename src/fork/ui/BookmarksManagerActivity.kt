@@ -85,7 +85,9 @@ class BookmarksManagerActivity : SettingsPageActivity() {
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         rows.clear()
-        val all = BookmarksHelper.counts(currentAccount).keys.mapNotNull { id -> resolve(id)?.let { id to it } }
+        // BookmarksHelper.counts() iterates a HashMap: without a stable sort the rows
+        // reshuffled whenever the bookmark set changed (rehash reorders keys)
+        val all = BookmarksHelper.counts(currentAccount).keys.mapNotNull { id -> resolve(id)?.let { id to it } }.sortedBy { it.first }
         val ctx = context ?: return
         val chipsRow = chips ?: ChipsRow(ctx).also { chips = it }
         chipsRow.bind(

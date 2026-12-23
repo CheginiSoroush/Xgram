@@ -873,3 +873,32 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] راستی‌آزمایی باینری: مانیفست APK حاوی «13.4.6» و پیشوند کمیت e69cfcd (versionName داخلی base-sha) — APK واقعاً از کمیت راند ۱۲ است
 - [x] متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261223:1، XG_TRACK_STATE=13.4.6 beta:8 release:32، LAST_BUILD_SHA=LAST_RELEASE_SHA=e69cfcd
 - تست دستگاهی سمت کاربر (همان فهرست راند ۱۲): ورود با بات‌تکن (اولین بار واقعاً سبز)، سیو/شر مدیای یک‌بارمصرف ویدیوی بزرگ، خروجی HTML چت پرعکس، فیلتر regex با پترن عجیب، Details ویدیوی بزرگ، pill کش بعد از بازبسته‌کردن صفحهٔ Cache، حذف پیام فیلترشدهٔ چت خصوصی از نوتیفیکیشن، `teh+1`
+
+────────────────────────
+21) راند ۱۴ — ممیزی src/fork/ui (~۱۸۳ فایل / ~۳۸هزار خط، آخرین بلوک کاتلین هرگز ممیزی‌نشده) (۲۰۲۶-۱۲-۲۳، فرمان کاربر «بخش های بیشتری رو بررسی کن» + اختیار کامل)
+────────────────────────
+دامنه: تمام src/fork/ui — settings (۱۳۵ فایل ~۲۸هزار خط)، ریشه (~۲۰ فایل)، drawer/feed/glass/profile/spoof/swipe/appicons؛
++ عامل چهارم cross-cutting (تقارن register/unregister، سلامت کلیدهای pref ui↔helpers، کار main-thread).
+نتیجهٔ دو ماموریت cross-cutting: هر دو CLEAN (تقارن کامل لیسنرها؛ معماری XgConfig اجازهٔ drift کلید/type نمی‌دهد — ۶۸۵ کلید، صفر تکراری، صفر مصرف‌کنندهٔ گمشده).
+نکتهٔ روش: هر ادعای عامل قبل از فیکس سطربه‌سطر راستی‌آزمایی شد؛ هیچ ادعایی وارونه نبود اما دو مورد (commit(true) پیش از restartApp در FontStack/IconPackHelper) عمدی تشخیص داده شد و نگاه داشته شد.
+- [x] HIGH — PluginSurfaceActivity: payload عمیق افزونه StackOverflowError می‌داد (catch فقط Exception؛ Error رد می‌شد و پروسه می‌مرد) → کران عمق ۶۴ در Node.parse + catch Throwable در renderNow
+- [x] HIGH — PluginInfoActivity.analyzeSource و PluginTextSheet (View source): اسکن obfuscation/asset و collapse منبع تا ۸MB روی UI thread در fillItems/کلیک → هر دو روی globalQueue با generation guard؛ PluginInstallSheet هم به showForSource وصل شد
+- [x] MED — PluginInstallSheet: `onItemClick(position - 1)` — آفس‌بای‌وان واقعی (سایر مصرف‌کننده‌های UniversalAdapter خام می‌گیرند؛ تپ View source → شیت assets باز می‌شد) → position خام
+- [x] MED — TranslateProviderSettingsActivity: AlertDialog.Builder(parentActivity) بعد از detach فرفگمنت NPE → گارد
+- [x] MED — AiProvidersSettingsActivity: `id >= ENTRY_BASE` بدون سقف؛ BUTTON_ADD از شمارندهٔ جهانی generateId پس از عبور از 26000 در شاخهٔ entry می‌افتاد و دکمهٔ Add می‌مرد → برابری اول + بازهٔ bounded؛ همین الگو در PasscodeSettingsActivity (when اول، else اکانت‌ها)
+- [x] MED — DrawerProxyCell: requestDisallowInterceptTouchEvent روی DOWN خام اسکرول عمودی کشو را می‌بست (DrawerGhostCell همین را قبلاً درست کرده) → الگوی Ghost (claim در MOVE بعد از touchSlop + گارد Y در UP)
+- [x] MED — LocalNameEditor: pendingUpdater استاتیک هرگز پاک نمی‌شد → نشت آخرین ImageUpdater+فرگمنت؛ پاک‌سازی در دلیگیت
+- [x] LOW — PluginWebViewActivity: webView کهنه روی theme-rebuild نابود نمی‌شد → destroy در سر createView
+- [x] LOW — CurrencyPicker/AiModelPicker: static Companion.onPicked پس از back-out نگه‌دارندهٔ فرگمنت فراخوان → پاک‌سازی در onFragmentDestroy
+- [x] LOW — RegexEditorCell: compile+matcher.find برای تست زنده روی UI thread با ورودی بی‌کران (ReDoS روی خود صفحهٔ تست) → off-thread با token + سقف ۲۰۰۰ کاراکتر
+- [x] LOW — PinnedReactionsActivity: ۵ سایت save() (commit=true) روی UI thread در drag → saveAsync()
+- [x] LOW — FontInstallSheet: Typeface.createFromFile (فونت‌های ده‌ها مگابایتی) در کانستراکتور شیت → async با پیش‌نمایش پیش‌فرض
+- [x] LOW — FontStackActivity: listView.adapter بدون گارد در کال‌بک async → listView?.adapter (commit(true) پیش از restartApp عمدی ماند)
+- [x] LOW — AntiDeletion/Backup/CacheManagement: ساخت سلول‌های کاستوم از context نال در collectSearchEntries فرفگمنت جدا → NPE بلعیده می‌شد و کل auto-collect آن صفحه همیشه مرده بود (SAVE_DELETED_MESSAGES پیش‌فرض true) → گارد context ?: return / nullable CloudSyncCell
+- [x] LOW — BookmarksActivity: بدون onResume reload → بوکمارک تغییرکرده در چت، کهنه برمی‌گشت؛ BookmarksManagerActivity: ترتیب ردیف‌ها از HashMap.iteration → sort پایدار با dialogId
+- [x] LOW — PluginReposActivity: lastOrNull() در deep-link با سورت official-first ریپوی غلط را باز می‌کرد → addRepoReturning (repo ذخیره‌شده در کال‌بک؛ API قدیم addRepo برای دو فراخوان دیگر دست‌نخورده)
+- [x] LOW — WeatherLocationActivity: mapPreview در هر fillItems ساخته می‌شد و عکس سرور را دوباره می‌گرفت → یک نمونه per-fragment + rebind فقط با تغییر مختصات؛ AppIconRowCell: GradientDrawable per-frame در dispatchDraw → کش با گارد تغییر accent
+- [x] LOW — V2RayServersScreen: encode QR ۵۱۲×۵۱۲ + حلقهٔ ۲۶۲هزارپیکسلی در کلیک → off-thread + showQrDialog با گارد فرفگمنت؛ IconPackHelper: getPacks (zip+JSON+preview decode) → کش @Volatile با invalidation در applyStack/install/delete
+- [x] اعتبارسنجی: check-translations 0 مشکل (۹ لوکال ۲۶۹۲ کلید)، lint-patches بیس‌لاین دقیق ۲+۱۳۷، xgramchecker --res-only پاس، check-plugin-syntax پاس؛ Kotlin فقط در CI کامپایل می‌شود — همهٔ APIهای مصرفی پیش از این در همین فایل‌ها/هم‌سایه‌ها استفاده شده بودند (ریسک API جدید: صفر)
+- deferred مستندشده: کاش‌های remember()/پیش‌نمایش‌های stale-context در SettingsSchema + چند صفحه (الگوی گسترده؛ نیازمند بازطراحی remember با context-guard)، خواندن هدر crash-log روی UI در شیت گزارش کرش سرد (مسیر حساس استارتاپ؛ محتوا ۱۶KB باندشده)، IconPacksActivity بار اول همچنان هم‌زمان (کش فقط باز شدن‌های بعدی را مجانی می‌کند)
+- تست دستگاهی سمت کاربر پیشنهادی: View source پلاگین بزرگ (بدون فریز)، تپ درست دکمه‌های شیت نصب افزونه، Add در تنظیمات AI، اسکرول کشو از روی سوییچ پروکسی، تست زندهٔ regex با پترن backtracking، شیت نصب فونت بزرگ، QR سرور V2Ray، بازگشت از چت به Bookmarks، تغییر تم در صفحهٔ متریال (پیش‌نمایش‌ها رنگ جدید)

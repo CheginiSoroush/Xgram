@@ -83,6 +83,12 @@ class AiModelPickerActivity : SettingsPageActivity() {
         callback?.invoke(model)
     }
 
+    override fun onFragmentDestroy() {
+        super.onFragmentDestroy()
+        // back-out must not leave the static holding the caller fragment until the next present()
+        Companion.onPicked = null
+    }
+
     companion object {
         private val BUTTON_MANUAL = XgUtils.generateId()
 

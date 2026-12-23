@@ -64,6 +64,9 @@ object LocalNameEditor {
         updater.parentFragment = fragment
         updater.setUploadAfterSelect(false)
         updater.setDelegate { _, _, _, _, bigSize, _, _, _ ->
+            // drop the static ref before anything else runs with it: the process-lifetime object
+            // used to pin the last ImageUpdater (and with it the parent fragment/activity) forever
+            pendingUpdater = null
             val file = bigSize?.let { FileLoader.getInstance(account).getPathToAttach(it, true) }
             if (file != null && file.exists()) LocalNameHelper.setAvatar(account, dialogId, file)
             AndroidUtilities.runOnUIThread { onPicked() }

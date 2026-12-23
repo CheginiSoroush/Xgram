@@ -132,7 +132,7 @@ class BackupSettingsActivity : SettingsPageActivity() {
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
-        items.add(UItem.asCustom(CARD_CLOUD, getOrCreateCloudCard()))
+        getOrCreateCloudCard()?.let { items.add(UItem.asCustom(CARD_CLOUD, it)) }
 
         val opsEnabled = syncAccount >= 0 && hasBackup && !loading
         items.add(
@@ -241,10 +241,13 @@ class BackupSettingsActivity : SettingsPageActivity() {
         }"
     }
 
-    private fun getOrCreateCloudCard(): CloudSyncCell {
+    private fun getOrCreateCloudCard(): CloudSyncCell? {
+        // search auto-collection builds this page detached (null context): returning null keeps
+        // SearchRegistry from swallowing a constructor NPE and dropping all collected entries
+        val ctx = context ?: return null
         cloudCard?.let { return it }
         val card = CloudSyncCell(
-            context,
+            ctx,
             resourceProvider,
             onPickAccount = { anchor -> showAccountPicker(anchor) },
             onToggleAuto = { toggleAutoSync() },

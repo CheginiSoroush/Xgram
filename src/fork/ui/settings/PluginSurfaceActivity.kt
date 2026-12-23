@@ -93,15 +93,20 @@ class PluginSurfaceActivity(
         val bottomSlot: Int,
     )
 
-    private class Node(val type: String, val key: String, val json: JSONObject) {
+    private class Node(val type: String, val key: String, val json: JSONObject, private val depth: Int = 0) {
         val children: List<Node> = json.optJSONArray("children")?.let { arr ->
-            (0 until arr.length()).map { parse(arr.getJSONObject(it)) }
+            // plugin-controlled payloads: a runaway nesting depth used to be a StackOverflowError on
+            // the plugin queue (an Error, so the caller's catch never fired and the process died)
+            if (depth >= MAX_TREE_DEPTH) throw IllegalArgumentException("surface tree too deep")
+            (0 until arr.length()).map { parse(arr.getJSONObject(it), depth + 1) }
         } ?: emptyList()
 
         fun slot(name: String): Int = json.optInt(name, 0)
 
         companion object {
-            fun parse(o: JSONObject): Node = Node(o.getString("type"), o.getString("key"), o)
+            private const val MAX_TREE_DEPTH = 64
+            fun parse(o: JSONObject): Node = parse(o, 0)
+            private fun parse(o: JSONObject, depth: Int): Node = Node(o.getString("type"), o.getString("key"), o, depth)
         }
     }
 
@@ -185,8 +190,9 @@ class PluginSurfaceActivity(
         val json = session.engine.uiRender(surfaceId) ?: return
         val parsed = try {
             parseModel(json)
-        } catch (e: Exception) {
-            session.log.e("surface", "bad render payload", e)
+        } catch (t: Throwable) {
+            // Throwable: depth-bounded now, but a hostile payload must never reach past the parse layer
+            session.log.e("surface", "bad render payload", t)
             return
         }
         AndroidUtilities.runOnUIThread {
@@ -913,7 +919,16 @@ class PluginSurfaceActivity(
     }
 
     private fun maybeAttachBottomButton(model: Model, rootView: View?) {
-        val text = model.bottomText ?: return
+        val text = model.bottomText
+        if (text == null) {
+            // a later render can stop asking for the button: detach it and give the padding back,
+            // otherwise the stale label stayed on screen with a click slot that no longer exists
+            stickyContainer?.let { container -> (rootView as? FrameLayout)?.removeView(container) }
+            stickyContainer = null
+            bottomButton = null
+            updateListPadding()
+            return
+        }
         val existing = bottomButton
         if (existing != null) {
             existing.setText(text, false)

@@ -24,6 +24,7 @@ class AppIconRowCell(context: Context, private val fragment: BaseFragment) : Fra
     private val preview = IconPreviewView(context, 0)
     private val badgeText = TextView(context)
     private var shown: LauncherIcon? = null
+    private var lastAccent = 0
 
     init {
         layoutParams = RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(50f))
@@ -92,11 +93,16 @@ class AppIconRowCell(context: Context, private val fragment: BaseFragment) : Fra
             badgeText.text = AppIcons.title(icon)
         }
         val accentColor = Theme.getColor(Theme.key_featuredStickers_addButton)
-        badgeLayout.background = Theme.createRoundRectDrawable(
-            AndroidUtilities.dp(8f),
-            Theme.multAlpha(accentColor, 0.12f)
-        )
-        badgeText.setTextColor(accentColor)
+        // dispatchDraw runs on every frame: allocate the background only when the accent really
+        // changed, otherwise a new drawable (and a ripple reset) landed per draw pass
+        if (accentColor != lastAccent) {
+            lastAccent = accentColor
+            badgeLayout.background = Theme.createRoundRectDrawable(
+                AndroidUtilities.dp(8f),
+                Theme.multAlpha(accentColor, 0.12f)
+            )
+            badgeText.setTextColor(accentColor)
+        }
         titleView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText))
     }
 

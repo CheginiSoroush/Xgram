@@ -49,6 +49,12 @@ class BookmarksActivity(private val dialogId: Long) : BaseFragment() {
         return super.onFragmentCreate()
     }
 
+    override fun onResume() {
+        super.onResume()
+        // bookmarks can be toggled inside the opened chat (ChatHelper): reflect them on return
+        if (loaded) loadMessages()
+    }
+
     private fun loadMessages() {
         val account = currentAccount
         val ids = BookmarksHelper.ids(account, dialogId)

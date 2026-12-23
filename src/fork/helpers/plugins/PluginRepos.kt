@@ -86,15 +86,21 @@ object PluginRepos {
 
     /** [callback] gets an error message, or null once the repo is saved */
     fun addRepo(account: Int, input: String, callback: (String?) -> Unit) {
-        val username = parseUsername(input) ?: return callback(getString(R.string.XgPluginReposErrorLink))
+        addRepoReturning(account, input) { _, error -> callback(error) }
+    }
+
+    /** same as [addRepo], but the callback also receives the saved repo on success (null on error) */
+    fun addRepoReturning(account: Int, input: String, callback: (PluginRepo?, String?) -> Unit) {
+        val username = parseUsername(input) ?: return callback(null, getString(R.string.XgPluginReposErrorLink))
         val mc = MessagesController.getInstance(account)
         mc.userNameResolver.resolve(username) { peerId ->
             val chat = if (peerId != null && peerId < 0) mc.getChat(-peerId) else null
-            if (chat == null || !ChatObject.isChannel(chat)) return@resolve callback(getString(R.string.XgPluginReposErrorNotChannel))
+            if (chat == null || !ChatObject.isChannel(chat)) return@resolve callback(null, getString(R.string.XgPluginReposErrorNotChannel))
             val repos = getRepos()
-            if (repos.any { it.channelId == chat.id }) return@resolve callback(getString(R.string.XgPluginReposErrorExists))
-            saveRepos(repos + PluginRepo(chat.id, ChatObject.getPublicUsername(chat) ?: username, chat.title.orEmpty()))
-            callback(null)
+            if (repos.any { it.channelId == chat.id }) return@resolve callback(null, getString(R.string.XgPluginReposErrorExists))
+            val saved = PluginRepo(chat.id, ChatObject.getPublicUsername(chat) ?: username, chat.title.orEmpty())
+            saveRepos(repos + saved)
+            callback(saved, null)
         }
     }
 

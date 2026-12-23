@@ -48,11 +48,17 @@ class AiProvidersSettingsActivity : SettingsPageActivity() {
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
-        if (item.id >= ENTRY_BASE) {
-            AiProviderStore.all().getOrNull(item.id - ENTRY_BASE)?.let { presentFragment(AiProviderEditActivity.forExisting(it.id)) }
+        // fixed ids first: BUTTON_ADD is minted from the process-global id pool, which can
+        // exceed ENTRY_BASE after enough list renders, and the old unbounded `id >= ENTRY_BASE`
+        // range check silently swallowed it (the Add button opened nothing)
+        if (item.id == BUTTON_ADD) {
+            presentFragment(AiProviderPickerActivity())
             return
         }
-        if (item.id == BUTTON_ADD) presentFragment(AiProviderPickerActivity())
+        val index = item.id - ENTRY_BASE
+        if (index in 0 until AiProviderStore.all().size) {
+            AiProviderStore.all().getOrNull(index)?.let { presentFragment(AiProviderEditActivity.forExisting(it.id)) }
+        }
     }
 
     companion object {

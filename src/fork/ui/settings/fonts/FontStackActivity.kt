@@ -242,7 +242,8 @@ class FontStackActivity : SettingsPageActivity() {
             AndroidUtilities.runOnUIThread {
                 if (token != warningsGen) return@runOnUIThread
                 warnings = out
-                listView.adapter.update(true)
+                // the scan outlives the fragment: the view tree may already be torn down
+                listView?.adapter?.update(true)
             }
         }
     }

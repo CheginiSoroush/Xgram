@@ -89,7 +89,7 @@ class PluginInstallSheet(
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(76f))
         recyclerListView.setSections()
         recyclerListView.clipToPadding = false
-        recyclerListView.setOnItemClickListener { _, position -> onItemClick(position - 1) }
+        recyclerListView.setOnItemClickListener { _, position -> onItemClick(position) }
         recyclerListView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) = checkScrolledToEnd()
         })
@@ -345,7 +345,7 @@ class PluginInstallSheet(
         val item = adapter.getItem(position) ?: return
         when (item.id) {
             BUTTON_ASSETS -> PluginAssetsSheet(context, content.source, content.assets).show()
-            BUTTON_SOURCE -> PluginTextSheet.createForSource(context, content.manifest.name, content.source).show()
+            BUTTON_SOURCE -> PluginTextSheet.showForSource(context, content.manifest.name, content.source)
             // nothing here moves what is already on screen: the rows land below the fold, where
             // the list was not scrollable before, and neither the scroll offset nor the sheet's top
             // edge is a function of how much content is under them

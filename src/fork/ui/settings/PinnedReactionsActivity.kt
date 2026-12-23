@@ -156,7 +156,7 @@ class PinnedReactionsActivity : SettingsPageActivity() {
                     .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ ->
                         pins.clear()
                         selectedIndex = 0
-                        XgConfig.PINNED_REACTIONS.save()
+                        XgConfig.PINNED_REACTIONS.saveAsync()
                         stripAdapter?.update()
                         listView.adapter.update(true)
                     }
@@ -263,7 +263,7 @@ class PinnedReactionsActivity : SettingsPageActivity() {
                     if (selectedIndex !in pins.indices) return@setOnItemClickListener
                     pins.removeAt(selectedIndex)
                     selectedIndex = selectedIndex.coerceAtMost(pins.size - 1).coerceAtLeast(0)
-                    XgConfig.PINNED_REACTIONS.save()
+                    XgConfig.PINNED_REACTIONS.saveAsync()
                 }
 
                 else -> selectedIndex = position
@@ -387,7 +387,7 @@ class PinnedReactionsActivity : SettingsPageActivity() {
 
             else -> pins[selectedIndex] = pin
         }
-        XgConfig.PINNED_REACTIONS.save()
+        XgConfig.PINNED_REACTIONS.saveAsync()
         stripAdapter?.update()
         listView.adapter.update(true)
     }
@@ -418,7 +418,7 @@ class PinnedReactionsActivity : SettingsPageActivity() {
         pins.clear()
         pins.addAll(newPins)
         selectedIndex = 0
-        XgConfig.PINNED_REACTIONS.save()
+        XgConfig.PINNED_REACTIONS.saveAsync()
         stripAdapter?.update()
         listView.adapter.update(true)
     }
@@ -654,7 +654,7 @@ class PinnedReactionsActivity : SettingsPageActivity() {
         override fun clearView(rv: RecyclerView, vh: RecyclerView.ViewHolder) {
             super.clearView(rv, vh)
             stripDragging = false
-            XgConfig.PINNED_REACTIONS.save()
+            XgConfig.PINNED_REACTIONS.saveAsync()
             stripAdapter?.update()
         }
     }

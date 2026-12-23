@@ -62,6 +62,7 @@ class DrawerProxyCell(context: Context) : FrameLayout(context) {
     }
 
     private var switchDownX = -1f
+    private var switchDownY = -1f
     private var inSwitchZone = false
 
     private fun isInSwitchZone(x: Float): Boolean {
@@ -73,9 +74,8 @@ class DrawerProxyCell(context: Context) : FrameLayout(context) {
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
         if (ev.action == MotionEvent.ACTION_DOWN) {
             inSwitchZone = isInSwitchZone(ev.x)
-            if (inSwitchZone) {
-                parent?.requestDisallowInterceptTouchEvent(true)
-            }
+            // no requestDisallowInterceptTouchEvent on a plain DOWN: it would block list scroll
+            // (same contract as DrawerGhostCell — the gesture is claimed in onTouchEvent MOVE)
         }
         return inSwitchZone
     }
@@ -85,9 +85,16 @@ class DrawerProxyCell(context: Context) : FrameLayout(context) {
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 switchDownX = event.x
+                switchDownY = event.y
+            }
+            MotionEvent.ACTION_MOVE -> {
+                // claim the gesture only once a real horizontal consume is detected
+                if (abs(event.x - switchDownX) > touchSlop) {
+                    parent?.requestDisallowInterceptTouchEvent(true)
+                }
             }
             MotionEvent.ACTION_UP -> {
-                if (abs(event.x - switchDownX) < touchSlop) {
+                if (abs(event.x - switchDownX) < touchSlop && abs(event.y - switchDownY) < touchSlop) {
                     val newState = !checkBox.isChecked
                     checkBox.setChecked(newState, true)
                     onSwitchToggled?.invoke(newState)

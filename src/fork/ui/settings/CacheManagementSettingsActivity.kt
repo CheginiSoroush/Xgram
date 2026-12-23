@@ -40,8 +40,11 @@ class CacheManagementSettingsActivity : SettingsPageActivity() {
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        // search auto-collection runs fillItems on a detached factory fragment: guard the
+        // custom-chart construction (a swallowed NPE would drop every collected entry)
+        val ctx = context ?: return
         val chartView = chart ?: object : CacheChart(
-            context,
+            ctx,
             KINDS.size,
             KINDS.map(::kindColorKey).toIntArray(),
             CacheChart.TYPE_CACHE,

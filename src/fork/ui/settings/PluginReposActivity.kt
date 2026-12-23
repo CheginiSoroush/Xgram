@@ -203,12 +203,14 @@ class PluginReposActivity : SettingsPageActivity(), NotificationCenter.Notificat
                 .setTitle(LocaleController.getString(R.string.XgPluginReposAdd))
                 .setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.XgPluginReposAddConfirm, "@$username")))
                 .setPositiveButton(LocaleController.getString(R.string.Add)) { _, _ ->
-                    PluginRepos.addRepo(fragment.currentAccount, username) { error ->
+                    // open the repo that was actually saved: lastOrNull() sorted official-first
+                    // and could hand back a different repo than the confirmed channel
+                    PluginRepos.addRepoReturning(fragment.currentAccount, username) { repo, error ->
                         if (error != null) {
                             BulletinFactory.of(fragment).createErrorBulletin(error).show()
-                            return@addRepo
+                            return@addRepoReturning
                         }
-                        PluginRepos.getRepos().lastOrNull()?.let { fragment.presentFragment(PluginRepoActivity(it)) }
+                        repo?.let { fragment.presentFragment(PluginRepoActivity(it)) }
                     }
                 }
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)

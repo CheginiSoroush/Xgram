@@ -42,8 +42,12 @@ class AntiDeletionSettingsActivity : SettingsPageActivity() {
     )
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        // search auto-collection runs fillItems on a detached factory fragment: its context is
+        // null and a custom-cell NPE would be swallowed by SearchRegistry, silently dropping
+        // every auto-collected entry of this page
+        val ctx = context ?: return
         if (XgConfig.SAVE_DELETED_MESSAGES.value) {
-            if (deletedPreview == null) deletedPreview = DeletedMessagePreviewCell(this.context, this)
+            if (deletedPreview == null) deletedPreview = DeletedMessagePreviewCell(ctx, this)
             items.add(UItem.asCustom(deletedPreview))
         }
         items.add(UItem.asHeader(LocaleController.getString(R.string.XgSaveDeletedMessages)))
@@ -57,7 +61,7 @@ class AntiDeletionSettingsActivity : SettingsPageActivity() {
         )
         if (XgConfig.SAVE_DELETED_MESSAGES.value) {
             if (deletedMarkCell == null) {
-                deletedMarkCell = DeletedMarkCell(this.context) {
+                deletedMarkCell = DeletedMarkCell(ctx) {
                     deletedPreview?.refresh()
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reloadInterface)
                 }

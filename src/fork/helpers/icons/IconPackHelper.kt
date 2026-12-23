@@ -47,6 +47,10 @@ object IconPackHelper {
 
     private class Active(val key: String, val packs: List<IconPack>)
 
+    /** metadata+preview cache for the settings list: opening every pack zip on the ui thread per render is not viable */
+    @Volatile
+    private var packsCache: List<PackInfo>? = null
+
     @Volatile
     private var active: Active? = null
 
@@ -70,6 +74,7 @@ object IconPackHelper {
             XgConfig.ICON_PACKS_ORDER.unsafeSet(order.joinToString(","), this)
         }
         invalidateActivePacks()
+        packsCache = null
     }
 
     private fun moveToTop(id: String) {
@@ -141,13 +146,16 @@ object IconPackHelper {
     }
 
     fun getPacks(): List<PackInfo> {
+        packsCache?.let { return it }
         val bundled = bundledIds.mapNotNull { id -> readInfo(id, bundled = true) { getBundledFile(id) } }
         val custom = packsDir.listFiles().orEmpty()
             .filter { it.isFile && it.name.endsWith(EXTENSION) }
             .mapNotNull { file -> readInfo(file.name.removeSuffix(EXTENSION), bundled = false) { file } }
             .sortedBy { it.name.lowercase() }
         val order = parseIds(XgConfig.ICON_PACKS_ORDER.value).ifEmpty { getEnabledIds() }
-        return (bundled + custom).sortedBy { order.indexOf(it.id).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
+        val built = (bundled + custom).sortedBy { order.indexOf(it.id).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
+        packsCache = built
+        return built
     }
 
     private inline fun readInfo(id: String, bundled: Boolean, getFile: () -> File): PackInfo? = try {
@@ -321,7 +329,10 @@ object IconPackHelper {
                     return@runOnUIThread
                 }
                 val replacedEnabled = !isNew && id in getEnabledIds()
-                if (isNew) moveToTop(id) else invalidateActivePacks()
+                if (isNew) moveToTop(id) else {
+                    invalidateActivePacks()
+                    packsCache = null
+                }
                 val page = if (onInstalled != null) {
                     onInstalled()
                     fragment

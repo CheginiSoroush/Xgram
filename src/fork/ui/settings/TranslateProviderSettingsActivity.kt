@@ -209,7 +209,10 @@ class TranslateProviderSettingsActivity : SettingsPageActivity() {
                 BulletinFactory.of(this).createErrorBulletin(result.exceptionOrNull()?.message ?: LocaleController.getString(R.string.XgAiTranscribeFetchModelsFailed)).show()
                 return@fetchOpenAiCompatModels
             }
-            val builder = android.app.AlertDialog.Builder(parentActivity)
+            // the fetch can outlive the fragment: parentActivity is null once detached and
+            // AlertDialog.Builder(null) would NPE on the ui thread
+            val activity = parentActivity ?: return@fetchOpenAiCompatModels
+            val builder = android.app.AlertDialog.Builder(activity)
             builder.setTitle(LocaleController.getString(R.string.XgAiModelPickerTitle))
             builder.setItems(models.toTypedArray()) { _, which ->
                 XgConfig.TRANSLATE_LLM_MODEL.value = models[which]

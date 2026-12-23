@@ -27,6 +27,18 @@ import org.telegram.ui.LocationActivity
 // xgram: where the weather pill reads from -- the device position or a fixed point picked on the map, which needs no location permission (ported from exteraless)
 class WeatherLocationActivity : SettingsPageActivity() {
 
+    private var previewContainer: FrameLayout? = null
+    private var previewImage: BackupImageView? = null
+    private var previewKey: String? = null
+
+    override fun createView(context: Context): View {
+        // views cached off the previous tree do not survive a theme/locale rebuild
+        previewContainer = null
+        previewImage = null
+        previewKey = null
+        return super.createView(context)
+    }
+
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.XgWeatherLocation)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
@@ -87,22 +99,43 @@ class WeatherLocationActivity : SettingsPageActivity() {
     // xgram: static map preview from the server, the same trick stock uses for story weather stickers
     @SuppressLint("ViewConstructor")
     private fun mapPreview(context: Context): View {
-        val container = FrameLayout(context)
-        container.setPadding(AndroidUtilities.dp(16f), AndroidUtilities.dp(8f), AndroidUtilities.dp(16f), AndroidUtilities.dp(8f))
+        // one instance per fragment: building the layout (and re-requesting the server image)
+        // inside fillItems re-fired on every adapter update
+        val key = "${WeatherLocationHelper.latitude()},${WeatherLocationHelper.longitude()}"
+        val container = previewContainer
+        val image = previewImage
+        if (container != null && image != null) {
+            if (previewKey != key) {
+                previewKey = key
+                requestMapImage(image)
+            }
+            return container
+        }
+
+        val built = FrameLayout(context)
+        built.setPadding(AndroidUtilities.dp(16f), AndroidUtilities.dp(8f), AndroidUtilities.dp(16f), AndroidUtilities.dp(8f))
 
         val card = FrameLayout(context)
         card.clipToOutline = true
         card.background = Theme.createRoundRectDrawable(AndroidUtilities.dp(12f), Theme.getColor(Theme.key_windowBackgroundGray, resourceProvider))
 
-        val image = BackupImageView(context)
-        card.addView(image, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT.toFloat()))
+        val builtImage = BackupImageView(context)
+        card.addView(builtImage, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT.toFloat()))
 
         val marker = ImageView(context)
         marker.setImageResource(R.drawable.msg_location)
         card.addView(marker, LayoutHelper.createFrame(24f, 24f, Gravity.CENTER))
-        container.addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, PREVIEW_HEIGHT_DP.toFloat()))
-        container.setOnClickListener { openMapPicker() }
+        built.addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, PREVIEW_HEIGHT_DP.toFloat()))
+        built.setOnClickListener { openMapPicker() }
 
+        previewContainer = built
+        previewImage = builtImage
+        previewKey = key
+        requestMapImage(builtImage)
+        return built
+    }
+
+    private fun requestMapImage(image: BackupImageView) {
         val widthDp = (AndroidUtilities.displaySize.x / AndroidUtilities.density).toInt() - 32
         val scale = minOf(2, kotlin.math.ceil(AndroidUtilities.density.toDouble()).toInt())
         runCatching {
@@ -112,7 +145,6 @@ class WeatherLocationActivity : SettingsPageActivity() {
             )
             image.setImage(ImageLocation.getForWebFile(file), widthDp.toString() + "_" + PREVIEW_HEIGHT_DP, null, 0, null)
         }
-        return container
     }
 
     companion object {

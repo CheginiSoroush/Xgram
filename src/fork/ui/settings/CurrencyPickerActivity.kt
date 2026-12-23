@@ -71,6 +71,12 @@ class CurrencyPickerActivity : SettingsPageActivity() {
         callback?.invoke(code)
     }
 
+    override fun onFragmentDestroy() {
+        super.onFragmentDestroy()
+        // back-out must not leave the static holding the caller fragment until the next present()
+        Companion.onPicked = null
+    }
+
     companion object {
         const val MODE_BASE = "base"
         const val MODE_TARGET = "target"

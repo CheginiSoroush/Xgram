@@ -98,10 +98,8 @@ class PasscodeSettingsActivity : SettingsPageActivity() {
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         val id = item.id
-        if (id >= ACCOUNT_ROW_BASE && id < ACCOUNT_ROW_BASE + UserConfig.MAX_ACCOUNT_COUNT) {
-            presentFragment(PasscodeAccountSettingsActivity(id - ACCOUNT_ROW_BASE))
-            return
-        }
+        // fixed ids first: a generateId()-minted button id could land inside the small
+        // account-row window and be misrouted to a per-account page
         when (id) {
             OPEN_STOCK -> presentFragment(PasscodeActivity.determineOpenFragment())
             SHOW_IN_SETTINGS -> {
@@ -129,6 +127,11 @@ class PasscodeSettingsActivity : SettingsPageActivity() {
                 showDialog(dialog)
                 (dialog.getButton(Dialog.BUTTON_POSITIVE) as? TextView)
                     ?.setTextColor(getThemedColor(Theme.key_text_RedBold))
+            }
+            else -> {
+                if (id >= ACCOUNT_ROW_BASE && id < ACCOUNT_ROW_BASE + UserConfig.MAX_ACCOUNT_COUNT) {
+                    presentFragment(PasscodeAccountSettingsActivity(id - ACCOUNT_ROW_BASE))
+                }
             }
         }
     }

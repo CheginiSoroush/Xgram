@@ -51,6 +51,13 @@ class PluginWebViewActivity(
     }
 
     override fun createView(context: Context): View {
+        // theme/locale rebuild re-runs createView without a destroy: drop the stale webview first,
+        // otherwise the overwritten instance kept its renderer and native memory alive until gc
+        webView?.let { old ->
+            old.stopLoading()
+            old.destroy()
+        }
+        webView = null
         actionBar.setBackButtonImage(R.drawable.ic_ab_back)
         actionBar.setAllowOverlayTitle(true)
         actionBar.setTitle(title.ifEmpty { session.manifest.name })

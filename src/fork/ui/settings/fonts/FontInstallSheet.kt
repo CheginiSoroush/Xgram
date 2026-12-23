@@ -16,6 +16,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
+import org.telegram.messenger.Utilities
 import org.telegram.ui.ActionBar.BottomSheet
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.LayoutHelper
@@ -35,12 +36,9 @@ class FontInstallSheet(
         setApplyTopPadding(false)
         fixNavigationBar(getThemedColor(Theme.key_windowBackgroundWhite))
 
-        val typeface = try {
-            Typeface.createFromFile(file)
-        } catch (e: Throwable) {
-            FileLog.e("XgFonts: FontInstallSheet: preview typeface failed for ${file.name}", e)
-            Typeface.DEFAULT
-        }
+        // parsing a font file can run into tens of MB (CJK families): decode the preview
+        // typeface off the ui thread and set it when it lands
+        val typeface = Typeface.DEFAULT
 
         val container = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 
@@ -64,6 +62,18 @@ class FontInstallSheet(
             }
         }
         container.addView(preview, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 24, 12, 24, 12))
+
+        Utilities.globalQueue.postRunnable {
+            val loaded = try {
+                Typeface.createFromFile(file)
+            } catch (e: Throwable) {
+                FileLog.e("XgFonts: FontInstallSheet: preview typeface failed for ${file.name}", e)
+                null
+            }
+            AndroidUtilities.runOnUIThread {
+                if (loaded != null) preview.typeface = loaded
+            }
+        }
 
         val meta = TextView(context).apply {
             gravity = Gravity.CENTER_HORIZONTAL

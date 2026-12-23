@@ -1,6 +1,7 @@
 package com.xgram.ui.settings
 
 import android.content.Context
+import android.app.Activity
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.Typeface
@@ -230,15 +231,29 @@ class PluginTextSheet private constructor(
         private const val CHUNK_LINES = 40
         private const val MAX_LINE_LENGTH = 1000
 
-        fun createForSource(context: Context, pluginName: String, source: String) = PluginTextSheet(
-            context,
-            LocaleController.getString(R.string.XgPluginSourceTitle),
-            "$pluginName · ${AndroidUtilities.formatFileSize(source.toByteArray().size.toLong())}",
-            source,
-            collapseSourceBlobs(source),
-            "javascript",
-            false,
-        )
+        /**
+         * heavy: the whole source (repo plugins are capped at SOURCE_MAX = 8MB) is scanned,
+         * collapsed and chunked, so it never runs on the ui thread — both call sites used to
+         * do this synchronously inside a click handler and froze the app on "view source"
+         */
+        fun showForSource(context: Context, pluginName: String, source: String) {
+            Utilities.globalQueue.postRunnable {
+                val subtitle = "$pluginName · ${AndroidUtilities.formatFileSize(source.toByteArray().size.toLong())}"
+                val collapsed = collapseSourceBlobs(source)
+                AndroidUtilities.runOnUIThread {
+                    if (context is Activity && (context.isFinishing || context.isDestroyed)) return@runOnUIThread
+                    PluginTextSheet(
+                        context,
+                        LocaleController.getString(R.string.XgPluginSourceTitle),
+                        subtitle,
+                        source,
+                        collapsed,
+                        "javascript",
+                        false,
+                    ).show()
+                }
+            }
+        }
 
         fun createForFailure(context: Context, pluginName: String, failure: PluginFailure) = PluginTextSheet(
             context,

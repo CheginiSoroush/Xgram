@@ -16,6 +16,7 @@ import com.xgram.helpers.chat.TextCleanerHelper
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
+import org.telegram.messenger.Utilities
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.EditTextBoldCursor
 import org.telegram.ui.Components.LayoutHelper
@@ -37,6 +38,8 @@ class RegexEditorCell(
     private val testInput = field(true, false)
     private val resultLabel = label(LocaleController.getString(R.string.XgRegexTestResult))
     private val result = TextView(context)
+    /** live test runs on a worker: a token invalidates stale results after fast typing */
+    private var testGeneration = 0
 
     var action: Int = action
         private set
@@ -166,25 +169,42 @@ class RegexEditorCell(
             if (action == RegexFilterHelper.ACTION_CLEAN) R.string.XgRegexActionCleanInfo else R.string.XgRegexActionBlockInfo
         )
 
-        val sample = testInput.text.toString()
+        val sample = testInput.text.toString().take(MAX_TEST_LENGTH)
         val compiled = if (problem == null) check?.pattern else null
         if (sample.isEmpty() || compiled == null) {
             resultLabel.visibility = GONE
             result.visibility = GONE
+            testGeneration++
             return
         }
         resultLabel.visibility = VISIBLE
         result.visibility = VISIBLE
-        result.text = if (action == RegexFilterHelper.ACTION_CLEAN) {
-            TextCleanerHelper.preview(sample, listOf(compiled)) ?: LocaleController.getString(R.string.XgRegexTestNoMatch)
-        } else {
-            val matched = try {
-                compiled.matcher(sample).find()
-            } catch (_: Exception) {
-                false
-            } != reversed
-            LocaleController.getString(if (matched) R.string.XgRegexTestBlocked else R.string.XgRegexTestPassed)
+        // a catastrophic-backtracking pattern against a long test string froze this exact
+        // screen (no watchdog on the ui thread) — compile stays here, matching runs off-thread
+        val clean = action == RegexFilterHelper.ACTION_CLEAN
+        val generation = ++testGeneration
+        Utilities.globalQueue.postRunnable {
+            val outcome = if (clean) {
+                TextCleanerHelper.preview(sample, listOf(compiled))
+                    ?: LocaleController.getString(R.string.XgRegexTestNoMatch)
+            } else {
+                val matched = try {
+                    compiled.matcher(sample).find()
+                } catch (_: Throwable) {
+                    false
+                } != reversed
+                LocaleController.getString(if (matched) R.string.XgRegexTestBlocked else R.string.XgRegexTestPassed)
+            }
+            AndroidUtilities.runOnUIThread {
+                if (generation != testGeneration) return@runOnUIThread
+                result.text = outcome
+            }
         }
+    }
+
+    private companion object {
+        /** bounds the live-test input so a runaway match cannot pin the worker queue */
+        private const val MAX_TEST_LENGTH = 20_000
     }
 
     private fun dp(v: Float) = AndroidUtilities.dp(v)

@@ -37,6 +37,7 @@ import com.xgram.helpers.plugins.ui.PluginUi
 import com.xgram.helpers.theme.M3SectionsHelper
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.Utilities
 import org.telegram.messenger.MediaDataController
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.LocaleController
@@ -60,6 +61,7 @@ class PluginInfoActivity(private val plugin: Plugin) : SettingsPageActivity() {
     private var obfuscationBanner: WarningBanner? = null
     private val grantRows = HashMap<Int, GrantRowView>()
     private var analyzedSource: String? = null
+    private var analyzeGeneration = 0
     private var obfuscation: SourceObfuscation? = null
     private var assets: List<PluginAsset> = emptyList()
     private var memoryUsage: String? = null
@@ -113,9 +115,22 @@ class PluginInfoActivity(private val plugin: Plugin) : SettingsPageActivity() {
     private fun analyzeSource() {
         val source = plugin.source
         if (analyzedSource === source) return
-        obfuscation = ObfuscationDetector.detect(source.substring(0, PluginAssetsParser.findFooter(source)))
-        assets = runCatching { PluginAssetsParser.parse(source) }.getOrDefault(emptyList())
+        // heavy: obfuscation scan + asset parse over up-to-8MB source used to run inside
+        // fillItems on the ui thread (PluginImportHelper does the identical scan off-thread)
         analyzedSource = source
+        obfuscation = null
+        assets = emptyList()
+        val generation = ++analyzeGeneration
+        Utilities.globalQueue.postRunnable {
+            val obfuscationResult = ObfuscationDetector.detect(source.substring(0, PluginAssetsParser.findFooter(source)))
+            val assetsResult = runCatching { PluginAssetsParser.parse(source) }.getOrDefault(emptyList())
+            AndroidUtilities.runOnUIThread {
+                if (generation != analyzeGeneration || isFinished) return@runOnUIThread
+                obfuscation = obfuscationResult
+                assets = assetsResult
+                listView?.adapter?.update(true)
+            }
+        }
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
@@ -183,7 +198,7 @@ class PluginInfoActivity(private val plugin: Plugin) : SettingsPageActivity() {
             }
             BUTTON_SETTINGS -> PluginUi.openRegisteredSettings(plugin)
             BUTTON_ASSETS -> PluginAssetsSheet(context, plugin.source, assets).show()
-            BUTTON_SOURCE -> showDialog(PluginTextSheet.createForSource(context, plugin.manifest.name, plugin.source))
+            BUTTON_SOURCE -> PluginTextSheet.showForSource(context, plugin.manifest.name, plugin.source)
             BUTTON_SHARE -> sharePlugin(this, plugin)
             BUTTON_RELOAD -> PluginManager.reload(plugin)
             BUTTON_REMOVE -> confirmRemovePlugins(

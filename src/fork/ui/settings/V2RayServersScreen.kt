@@ -1,5 +1,6 @@
 package com.xgram.ui.settings
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.text.InputType
 import android.view.Gravity
@@ -14,6 +15,7 @@ import com.xgram.helpers.proxy.v2ray.V2RayLinks
 import com.xgram.helpers.proxy.v2ray.V2RayServer
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLog
+import org.telegram.messenger.Utilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.AlertDialog
@@ -221,23 +223,36 @@ class V2RayServersScreen : SettingsPageActivity() {
     private fun showQr(server: V2RayServer) {
         val ctx = context ?: return
         val link = V2RayLinks.toLink(server)
-        val bitmap = try {
-            val matrix = QRCodeWriter().encode(link, BarcodeFormat.QR_CODE, 512, 512)
-            val width = matrix.width
-            val height = matrix.height
-            val pixels = IntArray(width * height)
-            for (y in 0 until height) {
-                val offset = y * width
-                for (x in 0 until width) {
-                    pixels[offset + x] = if (matrix.get(x, y)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+        // encode + 262k-iteration pixel loop ran synchronously in the click handler
+        Utilities.globalQueue.postRunnable {
+            val bitmap = try {
+                val matrix = QRCodeWriter().encode(link, BarcodeFormat.QR_CODE, 512, 512)
+                val width = matrix.width
+                val height = matrix.height
+                val pixels = IntArray(width * height)
+                for (y in 0 until height) {
+                    val offset = y * width
+                    for (x in 0 until width) {
+                        pixels[offset + x] = if (matrix.get(x, y)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+                    }
                 }
+                Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
+            } catch (t: Throwable) {
+                FileLog.e(t)
+                null
             }
-            Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
-        } catch (t: Throwable) {
-            FileLog.e(t)
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayQrFail)).show()
-            return
+            AndroidUtilities.runOnUIThread {
+                if (bitmap == null) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.XgV2RayQrFail)).show()
+                    return@runOnUIThread
+                }
+                if (context == null || isFinished) return@runOnUIThread
+                showQrDialog(ctx, link, bitmap)
+            }
         }
+    }
+
+    private fun showQrDialog(ctx: Context, link: String, bitmap: Bitmap) {
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
