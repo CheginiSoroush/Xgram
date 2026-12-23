@@ -509,15 +509,21 @@ async function main() {
   const me = await tg('getMe')
   console.log(`[bot] starting as @${me.username} (id ${me.id})`)
   await setCommands()
-  checkReleases(async (msg) => {
-    if (ADMIN_ID) await sendMessage(ADMIN_ID, msg).catch(() => {})
-  }).catch((e) => console.log('[watcher] error:', (e as Error).message))
-  let offset = 0
-  setInterval(() => {
+  // in-flight guard: fetchRelease has no timeout, so a hung connection lets the next hourly tick
+  // start a second watcher and both can post the same new release in opt-in autopost mode
+  let watcherRunning = false
+  const watchReleases = () => {
+    if (watcherRunning) return
+    watcherRunning = true
     checkReleases(async (msg) => {
       if (ADMIN_ID) await sendMessage(ADMIN_ID, msg).catch(() => {})
-    }).catch((e) => console.log('[watcher] error:', (e as Error).message))
-  }, 3600 * 1000)
+    })
+      .catch((e) => console.log('[watcher] error:', (e as Error).message))
+      .finally(() => { watcherRunning = false })
+  }
+  watchReleases()
+  let offset = 0
+  setInterval(watchReleases, 3600 * 1000)
   setInterval(() => {
     const last = Number(getMeta('last_sweep') || 0)
     if (Date.now() / 1000 - last > 23 * 3600) {

@@ -19,6 +19,7 @@ object UsageScanner {
     private val GLOBAL_FETCH = Regex("""(?<![\w.$])fetch\s*\(""")
     private val DB_HANDLE = Regex("""(?<![\w.$])db\.(prepare|query|run|exec)\s*\(""")
     private val CODE_SUSPICIOUS = Regex("""\b(eval\s*\(|new\s+Function\s*\()""")
+    private val METHOD_LITERAL = Regex("""[\w.]{1,80}""")
 
     // xg.* members that never need a grant; anything else mapped below is checked
     private val UNGRANTED_PREFIXES = setOf(
@@ -48,7 +49,14 @@ object UsageScanner {
             if (!permissions.has(grantName)) undeclared.add(grantName)
         }
 
-        for (m in CALL_SITE.findAll(code)) {
+        // xgram: call sites are matched over the source with literal/comment spans skipped. The
+        // stripped code cannot be used for the method extraction afterwards, because the strip
+        // deletes string contents (only the quotes survive), so the firstLiteralAfter search over
+        // it could never match and TAKEOVER_RPC findings were dead. Matching the source keeps the
+        // same result set (a literal's interior is the only text the strip removes, and no match
+        // of this pattern can sit inside one), with the call site already in source coordinates.
+        for (m in CALL_SITE.findAll(source)) {
+            if (literals.any { m.range.first >= it.start && m.range.first < it.end }) continue
             val member = m.groupValues[1]
             if (UNGRANTED_PREFIXES.any { member == it || member.startsWith("$it.") }) continue
             // xgram: the namespace fallback keys every clipboard call to clipboard.write; a plugin
@@ -60,7 +68,12 @@ object UsageScanner {
             if (grantName != null) {
                 mark(grantName)
                 if (grantName == "invokeRpc" || grantName == "unsafe.invokeRaw") {
-                    firstLiteralAfter(code, m.range.last)?.let { methods.add(it) }
+                    // the RPC method is the first quoted word/dot literal after the call site, in the
+                    // same window the stripped-code search used (now measured on the source)
+                    literals.asSequence()
+                        .filter { !it.isComment && it.start > m.range.last && it.start - m.range.last < 200 }
+                        .firstOrNull { METHOD_LITERAL.matches(source.substring(it.start, it.end)) }
+                        ?.let { methods.add(source.substring(it.start, it.end)) }
                 }
             }
         }
@@ -103,16 +116,12 @@ object UsageScanner {
         return Report(findings, apis)
     }
 
-    private fun firstLiteralAfter(code: String, from: Int): String? {
-        val tail = code.substring(from.coerceAtMost(code.length)).take(120)
-        return Regex("""["'`]([\w.]{1,80})["'`]""").find(tail)?.groupValues?.get(1)
-    }
-
     private fun hostOf(value: String): String? {
         val t = value.trim().trim('"', '\'', '`')
         if (t.isEmpty() || t.length > 200) return null
         if (!t.startsWith("http://") && !t.startsWith("https://") && !t.startsWith("ws://") && !t.startsWith("wss://")) return null
-        val host = t.substringAfter("://").substringBefore('/').substringBefore('@').substringBefore(':')
+        // after the authority: take the host side of a userinfo part, not the userinfo itself
+        val host = t.substringAfter("://").substringBefore('/').substringAfterLast('@').substringBefore(':')
         if (host.isEmpty() || !GrantCatalog.isDomain(host)) return null
         return host.lowercase()
     }

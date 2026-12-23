@@ -286,6 +286,15 @@ async function scanTracks(): Promise<Track[]> {
 
 interface ChatTrack { id: number, size: number, name: string }
 
+// Telegram caps deleteMessages at 100 ids per call: chunk, or the whole request fails on any
+// chat with more tracks than the cap (both "Clear + send" and "Sync" scan up to 2000 messages)
+async function deleteAllMessages(peer: number, ids: number[]): Promise<void> {
+  const account = xg.account()
+  for (let i = 0; i < ids.length; i += 100) {
+    await account.deleteMessages(peer, ids.slice(i, i + 100), { revoke: true })
+  }
+}
+
 async function collectChatAudio(peer: number): Promise<ChatTrack[]> {
   const out: ChatTrack[] = []
   const account = xg.account()
@@ -714,7 +723,7 @@ async function runMode(peer: number, allPaths: string[], mode: number, chosen: s
     void xg.ui.bulletin({ text: t('clearing'), icon: xg.icons.animation('loading') }).catch(() => {})
     const existing = await collectChatAudio(peer)
     try {
-      await xg.account().deleteMessages(peer, existing.map(e => e.id), { revoke: true })
+      await deleteAllMessages(peer, existing.map(e => e.id))
       void xg.ui.bulletin({ text: t('cleared').replace('{n}', String(existing.length)), icon: xg.icons.animation('success') }).catch(() => {})
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
@@ -749,7 +758,7 @@ async function runMode(peer: number, allPaths: string[], mode: number, chosen: s
       if (extraIds.length > 0) {
         void xg.ui.bulletin({ text: t('deletingExtra').replace('{n}', String(extraIds.length)), icon: xg.icons.animation('loading') }).catch(() => {})
         try {
-          await xg.account().deleteMessages(peer, extraIds, { revoke: true })
+          await deleteAllMessages(peer, extraIds)
         } catch (error) {
           console.warn('sync delete failed', error)
         }

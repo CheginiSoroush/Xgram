@@ -9,7 +9,8 @@ use crate::api::ui::pages::{
   alloc_row_key, new_element, CallbackEntry, UiState, ELEMENT_TAG,
 };
 use crate::utils::arguments::{
-  field, opt_bool, opt_fn, opt_num, opt_str, req_fn, req_num, req_str, stringify_json,
+  field, opt_bool, opt_fn, opt_num, opt_str, req_fn, req_num, req_str, req_text, stringify_json,
+  write_input_text,
 };
 
 const SURFACE_ID_KEY: &str = "__xgSurfaceId";
@@ -202,7 +203,9 @@ pub fn install_surface<'js>(
       let out = new_element(&ctx, "text")?;
       set_opt(&out, "id", opt_str(&ctx, &opts, "text", "id")?)?;
       set_layout_and_gestures(&ctx, "text", &opts, &out)?;
-      out.set("text", req_str(&ctx, &opts, "text", "text")?)?;
+      // xgram: the type declares InputText like the sibling factories, so accept the rich form and
+      // carry its entities through the element (the renderer already forwards textEntities)
+      write_input_text(&out, "text", req_text(&ctx, &opts, "text", "text")?)?;
       if let Some(style) = opt_str(&ctx, &opts, "text", "style")? {
         if !matches!(style.as_str(), "title" | "body" | "caption" | "mono") {
           return Err(Exception::throw_type(&ctx, "text: 'style' must be 'title', 'body', 'caption' or 'mono'"));

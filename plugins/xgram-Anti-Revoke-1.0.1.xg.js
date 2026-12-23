@@ -2,7 +2,7 @@
 // @name         Anti Revoke
 // @id           xgram.anti-revoke
 // @author       Xgram
-// @version      1.0.0
+// @version      1.0.1
 // @description  Keeps a local copy of messages so deleted ones stay readable, with a history on the plugin page
 // @description:fa از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین
 // @icon         xg://eyeOff
@@ -95,9 +95,11 @@ function isOn(key, fallback = false) {
   return raw === "1";
 }
 function retentionDays() {
-  const raw = Number(localStorage.getItem(SET_RETENTION));
-  if (!Number.isFinite(raw) || raw < 0) return 30;
-  return raw;
+  const raw = localStorage.getItem(SET_RETENTION);
+  if (raw === null) return 30;
+  const days = Number(raw);
+  if (!Number.isFinite(days) || days < 0) return 30;
+  return days;
 }
 var db = xg.sqlite.open();
 db.exec(`
@@ -160,8 +162,7 @@ xg.onMessageDeleted(async (dialogId, messageIds, account) => {
     }
     if (notify && lines.length > 0) {
       const name = dialogName(account, dialogId);
-      const header = `${t("deletedIn")} **${name}**:`;
-      await account.sendMessage("me", xg.utils.md`${header}\n${lines.join("\n")}`, { silent: true });
+      await account.sendMessage("me", xg.utils.md`${t("deletedIn")} **${name}**:\n${lines.join("\n")}`, { silent: true });
     }
   } catch (error) {
     console.warn("anti-revoke delete handling failed", error);

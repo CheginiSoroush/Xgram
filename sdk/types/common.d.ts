@@ -1252,7 +1252,8 @@ declare namespace xg {
       id: string
       title: string
       url: WebUrl | string
-      icon?: UIIcon | string
+      /** the engine stores this verbatim as a resource/svg name; UIIcon objects are not accepted */
+      icon?: string
       scope?: WebTabScope
       onMessage?: (message: unknown) => void
       script?: string
@@ -1656,7 +1657,8 @@ declare namespace xg {
       title?: InputText
       /** message of the dialog */
       message?: InputText
-      /** custom body of the dialog */
+      /** custom body of the dialog; only `xg.android.nativeView` is accepted as a dialog body
+       * (declarative elements throw `unsupported` at runtime) */
       body?: UIElement
       /** text of the positive button, `undefined` to hide */
       positive?: string

@@ -166,7 +166,7 @@ skipping the JNI crossing.
 
 ## Writes
 
-Account-related reads need `account.read(...)` grants. See type definitions for the exact scopes.
+Account-related writes need `account.write(...)` grants. See type definitions for the exact scopes.
 
 ```ts
 async function greet(username: string) {

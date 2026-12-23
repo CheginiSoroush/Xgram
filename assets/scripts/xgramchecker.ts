@@ -83,7 +83,7 @@ async function findDeadStrings(): Promise<{ dead: string[], total: number }> {
   return { dead, total: declared.size }
 }
 
-const RES_VALUE_RE = /<(string|item)\b([^>]*)>([\s\S]*?)<\/\1>/g
+const RES_VALUE_RE = /<(string|item)(?![-\w])([^>]*)>([\s\S]*?)<\/\1>/g
 const FORMAT_RE = /%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?([a-zA-Z%])/g
 
 function checkResValue(raw: string): string[] {

@@ -2,7 +2,7 @@
 // @name         Mango SoundPad
 // @id           xgram.mango-soundpad
 // @author       @Mango_mango_mango_mango (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  A 32-slot soundboard with a floating panel: sounds are mixed into the microphone so they are heard in voice notes, video notes and calls
 // @description:fa ساند‌بورد ۳۲ اسلاتی با پنل شناور: صداها داخل میکروفون می‌ریزند تا در ویس، ویدیو‌نوت و تماس شنیده شوند
 // @icon         xg://star
@@ -586,7 +586,7 @@ try {
 try {
   xg.xposed.hookAllOverloads(MediaController, "startRecord", {
     after() {
-      if (cfg.enabled && cfg.panelMode === 0) runOnUi(() => panel.show());
+      if (cfg.enabled && cfg.panelMode !== 2) runOnUi(() => panel.show());
     }
   });
   xg.xposed.hookAllOverloads(MediaController, "stopRecord", {
@@ -599,6 +599,9 @@ try {
   });
 } catch (error) {
   console.warn("mango-soundpad: record lifecycle hooks unavailable", error);
+}
+if (cfg.enabled && cfg.panelMode === 1) {
+  runOnUi(() => panel.show());
 }
 var WebRtcAudioRecord = findFirstClass([
   "org.webrtc.voiceengine.WebRtcAudioRecord",
@@ -788,14 +791,18 @@ var page = xg.ui.settingsPage({
         icon: xg.icons.common("eye"),
         onChange: (index) => {
           cfg.panelMode = index;
-          runOnUi(() => panel.hide());
           if (index === 1 && !panel.allowed()) {
+            saveCfg();
             void xg.ui.bulletin({ text: t("permissionHint"), icon: xg.icons.common("lock") }).catch(() => {
             });
             openOverlayPermissionSettings();
             return;
           }
           saveCfg();
+          runOnUi(() => {
+            if (cfg.panelMode === 1) panel.show();
+            else panel.hide();
+          });
           page.invalidate();
         }
       }),

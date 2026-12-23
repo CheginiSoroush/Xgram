@@ -2,11 +2,11 @@
 // @name         Playlist Downloader
 // @id           xgram.playlist-downloader
 // @author       @ameerchik6 (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Downloads every music track in a chat in one tap, through the built-in downloader
 // @description:fa همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند
 // @icon         xg://download
-// @grant        account.read(history, dialogs, peers, messages)
+// @grant        account.read(history, messages)
 // @grant        unsafe.fs
 // @plugin-api   1
 // @platform     android
@@ -42,6 +42,7 @@ var STRINGS = {
   cancel: { en: "Cancel", ru: "Отмена", fa: "لغو" },
   progress: { en: "Downloading {i} of {n}…", ru: "Загрузка {i} из {n}…", fa: "دانلود {i} از {n}…" },
   summary: { en: "Downloaded {ok}, failed {bad}", ru: "Скачано: {ok}, ошибок: {bad}", fa: "دانلودشده: {ok}، ناموفق: {bad}" },
+  scanFailed: { en: "Scan failed: {e}", ru: "Ошибка сканирования: {e}", fa: "اسکن ناموفق: {e}" },
   help: { en: "Runs from the chat menu: it lists every music message in the chat and saves each track with the built-in downloader. Files that are already on the device arrive instantly.", ru: "Запускается из меню чата: собирает все музыкальные сообщения чата и сохраняет каждый трек встроенным загрузчиком. Уже скачанные файлы приходят мгновенно.", fa: "از منوی چت اجرا می‌شود: همه پیام‌های موسیقی چت را جمع می‌کند و هر ترک را با دانلودر خود برنامه ذخیره می‌کند. فایل‌هایی که از قبل روی دستگاه هستند بی‌درنگ تمام می‌شوند." }
 };
 var t = makeT(STRINGS);
@@ -118,6 +119,10 @@ async function run(dialogId) {
     void xg.ui.bulletin({
       text: t("summary").replace("{ok}", String(done - failed)).replace("{bad}", String(failed)),
       icon: xg.icons.animation("success")
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    void xg.ui.bulletin({ text: t("scanFailed").replace("{e}", message), icon: xg.icons.animation("error") }).catch(() => {
     });
   } finally {
     running = false;

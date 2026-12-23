@@ -2,7 +2,7 @@
 // @name         Advanced Calculator
 // @id           xgram.advcalc
 // @author       @shareui (@doctashare) (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Math from the .calc command with functions and constants, BMI, and currency conversion
 // @description:fa محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز
 // @icon         xg://settings
@@ -300,7 +300,12 @@ function format(value) {
   if (!Number.isFinite(value)) return value > 0 ? "∞" : "-∞";
   if (Number.isInteger(value) && Math.abs(value) < 1e15) return String(value);
   let text = value.toPrecision(12);
-  if (text.includes(".")) text = text.replace(/\.?0+$/, "");
+  if (/[eE]/.test(text)) {
+    const [mantissa, exp] = text.split(/[eE]/);
+    if (mantissa.includes(".")) text = `${mantissa.replace(/\.?0+$/, "")}e${exp}`;
+  } else if (text.includes(".")) {
+    text = text.replace(/\.?0+$/, "");
+  }
   return text;
 }
 var CURRENCY = /^(\d+(?:\.\d+)?)\s+([a-z]{3})\s+to\s+([a-z]{3})$/i;

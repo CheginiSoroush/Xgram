@@ -182,7 +182,7 @@ view.closed.then(…)
 
 // persistent tabs
 xg.web.registerTab({
-  id: 'docs', title: 'Docs', icon: xg.icons.common('link'),
+  id: 'docs', title: 'Docs', icon: 'ic_abi_link',
   url: 'https://…',
   scope: { type: 'bot', botId: 1234 },     // or { type: 'chat', dialogId } or global
   onMessage: (msg) => …,                    // bridge, see below

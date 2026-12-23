@@ -2,12 +2,12 @@
 // @name         Music Uploader
 // @id           xgram.music-uploader
 // @author       @Kaktus_A (original), Xgram port
-// @version      1.1.0
+// @version      1.1.1
 // @description  Sends the device music to a chat: a track picker with cover art, search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat
 // @description:fa موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت
 // @icon         xg://star
 // @grant        unsafe.jvm
-// @grant        account.read(history, dialogs, peers, messages)
+// @grant        account.read(history, peers)
 // @grant        account.write(send, delete)
 // @grant        unsafe.fs
 // @plugin-api   1
@@ -254,6 +254,12 @@ async function scanTracks() {
     }
   }
   return tracks;
+}
+async function deleteAllMessages(peer, ids) {
+  const account = xg.account();
+  for (let i = 0; i < ids.length; i += 100) {
+    await account.deleteMessages(peer, ids.slice(i, i + 100), { revoke: true });
+  }
 }
 async function collectChatAudio(peer) {
   const out = [];
@@ -659,7 +665,7 @@ async function runMode(peer, allPaths, mode, chosen) {
     });
     const existing = await collectChatAudio(peer);
     try {
-      await xg.account().deleteMessages(peer, existing.map((e) => e.id), { revoke: true });
+      await deleteAllMessages(peer, existing.map((e) => e.id));
       void xg.ui.bulletin({ text: t("cleared").replace("{n}", String(existing.length)), icon: xg.icons.animation("success") }).catch(() => {
       });
     } catch (error) {
@@ -694,7 +700,7 @@ async function runMode(peer, allPaths, mode, chosen) {
         void xg.ui.bulletin({ text: t("deletingExtra").replace("{n}", String(extraIds.length)), icon: xg.icons.animation("loading") }).catch(() => {
         });
         try {
-          await xg.account().deleteMessages(peer, extraIds, { revoke: true });
+          await deleteAllMessages(peer, extraIds);
         } catch (error) {
           console.warn("sync delete failed", error);
         }

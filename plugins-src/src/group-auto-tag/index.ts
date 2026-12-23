@@ -167,6 +167,45 @@ function canSetOwnTag(hostChat: JavaObject | null): boolean {
 
 type SendResult = { ok: boolean; error: string }
 
+// defineClass builds and loads a fresh DEX classloader on every call, and "Apply to all groups"
+// sends up to 60 rank requests at 350ms spacing - so the callback class is defined once at module
+// scope and per-request state travels through a slot (the emoji-downloader pattern)
+const rankSlots: Array<{
+  me: JavaObject
+  mc: JavaObject
+  dialogId: number
+  rank: string
+  done: (result: SendResult) => void
+} | null> = []
+
+const RankCallback = xg.jvm.defineClass({
+  interfaces: [RequestDelegate],
+  fields: { slotIndex: 'int' },
+  methods: {
+    run(_self: JavaObject, response: unknown, error: unknown) {
+      const slotIndex = Number(_self.getField('slotIndex'))
+      const slot = rankSlots[slotIndex]
+      rankSlots[slotIndex] = null
+      if (slot === undefined || slot === null) return
+      try {
+        const errorText = error === null || error === undefined ? '' : String((error as JavaObject).getField('text'))
+        if (errorText === '' && response !== null && response !== undefined) {
+          try {
+            const userId = Number(slot.me.getField('id'))
+            slot.mc.call('updateRank', -slot.dialogId, userId, slot.rank)
+          } catch {
+          }
+          slot.done({ ok: true, error: '' })
+        } else {
+          slot.done({ ok: false, error: errorText === '' ? 'empty response' : errorText })
+        }
+      } catch (bridgeError) {
+        slot.done({ ok: false, error: String(bridgeError) })
+      }
+    },
+  },
+})
+
 function sendSetRank(account: xg.Account, dialogId: number, rank: string): Promise<SendResult> {
   return new Promise(resolve => {
     let settled = false
@@ -188,30 +227,11 @@ function sendSetRank(account: xg.Account, dialogId: number, rank: string): Promi
       request.setField('peer', mc.call('getInputPeer', dialogId))
       request.setField('participant', MessagesController.callStatic('getInputPeer', me))
       request.setField('rank', rank)
-      const Callback = xg.jvm.defineClass({
-        interfaces: [RequestDelegate],
-        methods: {
-          run(_self: JavaObject, response: unknown, error: unknown) {
-            try {
-              const errorText = error === null || error === undefined ? '' : String((error as JavaObject).getField('text'))
-              if (errorText === '' && response !== null && response !== undefined) {
-                try {
-                  const userId = Number(me.getField('id'))
-                  mc.call('updateRank', -dialogId, userId, rank)
-                } catch {
-                }
-                done({ ok: true, error: '' })
-              } else {
-                done({ ok: false, error: errorText === '' ? 'empty response' : errorText })
-              }
-            } catch (bridgeError) {
-              done({ ok: false, error: String(bridgeError) })
-            }
-          },
-        },
-      })
+      const callback = new RankCallback()
+      callback.setField('slotIndex', rankSlots.length)
+      rankSlots.push({ me, mc, dialogId, rank, done })
       const cm = ConnectionsManager.callStatic('getInstance', acc)
-      cm.call('sendRequest', request, new Callback())
+      cm.call('sendRequest', request, callback)
     } catch (error) {
       done({ ok: false, error: String(error) })
     }

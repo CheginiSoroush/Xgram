@@ -150,7 +150,7 @@ Send these in the message field:
 
 | Plugin | What it does |
 |---|---|
-| **exteraGit** | GitHub/GitLab search from the chat (`.git`) |
+| **exteraGit** | GitHub/GitLab search from the chat (`exg`) |
 | **AniList** | Anime search: a result picker with the top 6 matches (poster art, tap to send) or a direct card (`.anime`) |
 | **2GIS** | 2GIS map and location previews |
 | **Yandex** | Yandex Cloud Translate + static maps (API key on the plugin page) |

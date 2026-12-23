@@ -450,27 +450,69 @@ class UpdateAppAlertDialog(
             }
         }
 
-        // 2. Strip technical hashtags
-        text = text.replace(Regex("#(?:release|prerelease|update)\\b", RegexOption.IGNORE_CASE), "").trim()
+        // 2. Server entities are carried through every rewrite below (2.1/2.2), so the list is built first
+        // and each length-changing edit shifts the entities that sit after it (the same accounting
+        // the commit-colon step does); without it the bold/url spans of the release post land
+        // early by the width the strip and header renames removed
+        val customEntities = ArrayList<TLRPC.MessageEntity>()
+        if (entities != null) customEntities.addAll(entities)
 
-        // 2.5. Normalize markdown section headers (### Added:, ### Rewrited:, ### Fixed:, ### Deleted:) into emoji headers
-        text = text.replace(Regex("^###\\s*(Added|New(?:\\s+Features)?|Додано|Добавлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        fun rewriteKeepingEntities(re: Regex, transform: (MatchResult) -> String): String {
+            val sb = StringBuilder()
+            var lastIdx = 0
+            for (m in re.findAll(text)) {
+                sb.append(text, lastIdx, m.range.first)
+                val replacement = transform(m)
+                sb.append(replacement)
+                val delta = replacement.length - m.value.length
+                if (delta != 0) {
+                    for (entity in customEntities) {
+                        val end = entity.offset + entity.length
+                        if (entity.offset >= m.range.last + 1) {
+                            entity.offset += delta
+                        } else if (entity.offset >= m.range.first) {
+                            // starts inside the replaced span: keep the part before it
+                            entity.length = (m.range.first - entity.offset).coerceAtLeast(0)
+                        } else if (end > m.range.first) {
+                            // the edit sits strictly inside the entity: stretch or shrink by the delta
+                            entity.length = (entity.length + delta).coerceAtLeast(0)
+                        }
+                    }
+                }
+                lastIdx = m.range.last + 1
+            }
+            sb.append(text, lastIdx, text.length)
+            return sb.toString()
+        }
+
+        // 2.1. Strip technical hashtags
+        text = rewriteKeepingEntities(Regex("#(?:release|prerelease|update)\\b", RegexOption.IGNORE_CASE)) { "" }
+        val preTrim = text
+        text = preTrim.trim()
+        if (text.length != preTrim.length) {
+            val lead = preTrim.length - preTrim.trimStart().length
+            for (entity in customEntities) {
+                entity.offset = (entity.offset - lead).coerceAtLeast(0)
+                val end = (entity.offset + entity.length).coerceAtLeast(0).coerceAtMost(text.length)
+                entity.length = (end - entity.offset).coerceAtLeast(0)
+            }
+        }
+
+        // 2.2. Normalize markdown section headers (### Added:, ### Rewrited:, ### Fixed:, ### Deleted:) into emoji headers
+        text = rewriteKeepingEntities(Regex("^###\\s*(Added|New(?:\\s+Features)?|Додано|Добавлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "❤️ Додано:" else "❤️ Added:"
         }
-        text = text.replace(Regex("^###\\s*(Changed|Rewrited|Rewritten|Improvements?(?:\\s*&\\s*Polish)?|Змінено|Изменено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(Regex("^###\\s*(Changed|Rewrited|Rewritten|Improvements?(?:\\s*&\\s*Polish)?|Змінено|Изменено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "⚠️ Змінено:" else "⚠️ Changed:"
         }
-        text = text.replace(Regex("^###\\s*(Fixed|Bug\\s*Fixes|Виправлено|Исправлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(Regex("^###\\s*(Fixed|Bug\\s*Fixes|Виправлено|Исправлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "🎨 Виправлено:" else "🎨 Fixed:"
         }
-        text = text.replace(Regex("^###\\s*(Removed|Deleted|Видалено|Удалено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(Regex("^###\\s*(Removed|Deleted|Видалено|Удалено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "🗑 Видалено:" else "🗑 Removed:"
         }
 
         // 3. Extract and parse markdown links: [label](url) -> label with TLRPC.TL_messageEntityTextUrl
-        val customEntities = ArrayList<TLRPC.MessageEntity>()
-        if (entities != null) customEntities.addAll(entities)
-
         val linkRe = Regex("\\[([^\\]]+)\\]\\(([^)]+)\\)")
         if (linkRe.containsMatchIn(text)) {
             val sb = StringBuilder()

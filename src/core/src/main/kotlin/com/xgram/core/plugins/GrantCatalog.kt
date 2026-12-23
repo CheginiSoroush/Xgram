@@ -19,7 +19,7 @@ enum class GrantTier {
 
 object GrantCatalog {
     /** the `@plugin-api` level this app implements */
-    const val PLUGIN_API = 1
+    const val PLUGIN_API = 2
 
     class Entry(
         val name: String,

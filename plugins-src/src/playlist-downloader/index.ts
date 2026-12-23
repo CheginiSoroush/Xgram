@@ -18,6 +18,7 @@ const STRINGS: Strings = {
   cancel: { en: 'Cancel', ru: 'Отмена', fa: 'لغو' },
   progress: { en: 'Downloading {i} of {n}…', ru: 'Загрузка {i} из {n}…', fa: 'دانلود {i} از {n}…' },
   summary: { en: 'Downloaded {ok}, failed {bad}', ru: 'Скачано: {ok}, ошибок: {bad}', fa: 'دانلودشده: {ok}، ناموفق: {bad}' },
+  scanFailed: { en: 'Scan failed: {e}', ru: 'Ошибка сканирования: {e}', fa: 'اسکن ناموفق: {e}' },
   help: { en: 'Runs from the chat menu: it lists every music message in the chat and saves each track with the built-in downloader. Files that are already on the device arrive instantly.', ru: 'Запускается из меню чата: собирает все музыкальные сообщения чата и сохраняет каждый трек встроенным загрузчиком. Уже скачанные файлы приходят мгновенно.', fa: 'از منوی چت اجرا می‌شود: همه پیام‌های موسیقی چت را جمع می‌کند و هر ترک را با دانلودر خود برنامه ذخیره می‌کند. فایل‌هایی که از قبل روی دستگاه هستند بی‌درنگ تمام می‌شوند.' },
 }
 
@@ -100,6 +101,11 @@ async function run(dialogId: number): Promise<void> {
       text: t('summary').replace('{ok}', String(done - failed)).replace('{bad}', String(failed)),
       icon: xg.icons.animation('success'),
     })
+  } catch (error) {
+    // an RPC error during the scan would otherwise die silently: the user sees the scanning
+    // bulletin and nothing else (media-saver handles the same case with an error bulletin)
+    const message = error instanceof Error ? error.message : String(error)
+    void xg.ui.bulletin({ text: t('scanFailed').replace('{e}', message), icon: xg.icons.animation('error') }).catch(() => {})
   } finally {
     running = false
   }

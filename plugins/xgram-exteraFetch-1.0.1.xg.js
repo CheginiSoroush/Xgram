@@ -2,7 +2,7 @@
 // @name         exteraFetch
 // @id           xgram.extera-fetch
 // @author       @shareui/@doctashare (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Sends a system info card with the .efch command: memory, CPU, battery, network, storage and device details
 // @description:fa با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه
 // @icon         xg://info
@@ -259,7 +259,7 @@ function collectInfo(account) {
       let ip = null;
       while (ip === null && interfaces.call("hasMoreElements")) {
         const ni = interfaces.call("nextElement");
-        if (!ni.call("isLoopback") && !ni.call("isUp")) continue;
+        if (ni.call("isLoopback") || !ni.call("isUp")) continue;
         const addresses = ni.call("getInetAddresses");
         while (addresses.call("hasMoreElements")) {
           const addr = addresses.call("nextElement");

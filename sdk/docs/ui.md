@@ -164,7 +164,7 @@ Additionally, you can use some of the less-safe APIs:
 | --- | --- |
 | `resourceIcon(id)` | An icon from `R.drawable.{name}` |
 | `rawAnimation(name)` | A Lottie animation from `R.raw.{name}` |
-| `drawableIcon(name, options?)` | A custom "icon" backed by a `Drawable` (needs `unsafe.jvm`) |
+| `drawableIcon(drawable)` | A custom "icon" backed by a Java `Drawable` handle (needs `unsafe.jvm`) |
 
 ## Actions
 

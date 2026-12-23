@@ -2,12 +2,12 @@
 // @name         Keyword Ping
 // @id           xgram.keyword-ping
 // @author       @piganet (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat
 // @description:fa به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت
 // @icon         xg://pin
 // @grant        onUpdate(new_message)
-// @grant        account.read(dialogs, peers)
+// @grant        account.read(peers)
 // @plugin-api   1
 // @platform     android
 // @xg-tags      chat tools
@@ -177,7 +177,7 @@ xg.onNewMessage((message, account) => {
   const hit = keywords().find((keyword) => needle.includes(ignoreCase ? keyword.toLowerCase() : keyword));
   if (hit === void 0) return;
   const dialogId = message.dialogId;
-  const key = (message.id ?? 0) + dialogId;
+  const key = `${dialogId}:${message.id ?? 0}`;
   if (seen.has(key)) return;
   seen.add(key);
   while (seen.size > MAX_SEEN) {

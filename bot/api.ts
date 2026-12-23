@@ -64,5 +64,7 @@ export function answerCallback(id: string, text?: string) {
 }
 
 export function esc(s: string) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  // the double quote too: md2html builds href="..." attributes from escaped text, and a raw
+  // quote breaks out of the attribute so Telegram rejects the whole message
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }

@@ -932,7 +932,7 @@ export async function generateTl(int53CandidatesFile?: string): Promise<boolean>
   for (const m of missingInt53) warn(`int53 override missing for a long field stock declares: ${m}`)
 
   const words = [...flagWords].sort()
-  if (words.length > 2) warn(`more than two flag words in use (${words.join(', ')}); the table format assumes at most two`)
+  if (words.length > 2) throw new Error(`more than two flag words in use (${words.join(', ')}); the f: token format cannot represent a third word index, and TlTables decodes '+' as word 1 - a corrupt flag-gate table would ship silently`)
 
   const ctorIdRows = buildCtorIdTable(raw, serializable)
   step(`ctor id table: ${ctorIdRows.length} names, ${ctorIdRows.reduce((n, r) => n + r.ids.length, 0)} ids`)

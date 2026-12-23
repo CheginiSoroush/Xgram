@@ -218,7 +218,9 @@
   const readSignal = (init) => {
     const signal = init.signal
     if (signal === undefined || signal === null) return undefined
-    if (typeof signal.addEventListener !== 'function' || typeof signal.aborted !== 'boolean') {
+    // removeEventListener too: finish() calls it on every completion path, and a duck-typed
+    // stand-in without the method threw after the request settled, leaving the promise unsettled
+    if (typeof signal.addEventListener !== 'function' || typeof signal.removeEventListener !== 'function' || typeof signal.aborted !== 'boolean') {
       throw new TypeError('fetch: signal must be an AbortSignal')
     }
     return signal

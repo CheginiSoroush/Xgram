@@ -2,13 +2,13 @@
 // @name         Group Auto Tag
 // @id           xgram.group-auto-tag
 // @author       @itNotMax/@MaxExteraPlugins (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions
 // @description:fa برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها
 // @icon         xg://group
 // @grant        interceptRpc
 // @grant        unsafe.jvm
-// @grant        account.read(dialogs, peers)
+// @grant        account.read(dialogs)
 // @plugin-api   1
 // @platform     android
 // @xg-tags      chat tools
@@ -161,6 +161,34 @@ function canSetOwnTag(hostChat2) {
     return false;
   }
 }
+var rankSlots = [];
+var RankCallback = xg.jvm.defineClass({
+  interfaces: [RequestDelegate],
+  fields: { slotIndex: "int" },
+  methods: {
+    run(_self, response, error) {
+      const slotIndex = Number(_self.getField("slotIndex"));
+      const slot = rankSlots[slotIndex];
+      rankSlots[slotIndex] = null;
+      if (slot === void 0 || slot === null) return;
+      try {
+        const errorText = error === null || error === void 0 ? "" : String(error.getField("text"));
+        if (errorText === "" && response !== null && response !== void 0) {
+          try {
+            const userId = Number(slot.me.getField("id"));
+            slot.mc.call("updateRank", -slot.dialogId, userId, slot.rank);
+          } catch {
+          }
+          slot.done({ ok: true, error: "" });
+        } else {
+          slot.done({ ok: false, error: errorText === "" ? "empty response" : errorText });
+        }
+      } catch (bridgeError) {
+        slot.done({ ok: false, error: String(bridgeError) });
+      }
+    }
+  }
+});
 function sendSetRank(account, dialogId, rank) {
   return new Promise((resolve) => {
     let settled = false;
@@ -182,30 +210,11 @@ function sendSetRank(account, dialogId, rank) {
       request.setField("peer", mc.call("getInputPeer", dialogId));
       request.setField("participant", MessagesController.callStatic("getInputPeer", me));
       request.setField("rank", rank);
-      const Callback = xg.jvm.defineClass({
-        interfaces: [RequestDelegate],
-        methods: {
-          run(_self, response, error) {
-            try {
-              const errorText = error === null || error === void 0 ? "" : String(error.getField("text"));
-              if (errorText === "" && response !== null && response !== void 0) {
-                try {
-                  const userId = Number(me.getField("id"));
-                  mc.call("updateRank", -dialogId, userId, rank);
-                } catch {
-                }
-                done({ ok: true, error: "" });
-              } else {
-                done({ ok: false, error: errorText === "" ? "empty response" : errorText });
-              }
-            } catch (bridgeError) {
-              done({ ok: false, error: String(bridgeError) });
-            }
-          }
-        }
-      });
+      const callback = new RankCallback();
+      callback.setField("slotIndex", rankSlots.length);
+      rankSlots.push({ me, mc, dialogId, rank, done });
       const cm = ConnectionsManager.callStatic("getInstance", acc);
-      cm.call("sendRequest", request, new Callback());
+      cm.call("sendRequest", request, callback);
     } catch (error) {
       done({ ok: false, error: String(error) });
     }

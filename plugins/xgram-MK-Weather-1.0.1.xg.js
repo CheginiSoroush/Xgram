@@ -2,7 +2,7 @@
 // @name         MK Weather
 // @id           xgram.mk-weather
 // @author       @ffs_tmp_info (original), Xgram port
-// @version      1.0.0
+// @version      1.0.1
 // @description  Current weather from OpenWeatherMap with the .weather command, city by IP when omitted; needs a free API key
 // @description:fa آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد
 // @icon         xg://star
@@ -190,7 +190,7 @@ xg.interceptSendMessage({}, (ctx) => {
         }
         return;
       }
-      await ctx.account.sendMessage(ctx.message.peer, card, {
+      await ctx.account.sendMessage(ctx.message.peer, xg.utils.md(card), {
         replyToMessageId: replyTo,
         topicId: ctx.message.topicId ?? void 0
       });

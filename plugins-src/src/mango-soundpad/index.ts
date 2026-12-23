@@ -628,7 +628,8 @@ try {
 try {
   xg.xposed.hookAllOverloads(MediaController, 'startRecord', {
     after() {
-      if (cfg.enabled && cfg.panelMode === 0) runOnUi(() => panel.show())
+      // mode 1 ("always show") keeps the panel up regardless; only hidden (2) stays closed
+      if (cfg.enabled && cfg.panelMode !== 2) runOnUi(() => panel.show())
     },
   })
   xg.xposed.hookAllOverloads(MediaController, 'stopRecord', {
@@ -641,6 +642,12 @@ try {
   })
 } catch (error) {
   console.warn('mango-soundpad: record lifecycle hooks unavailable', error)
+}
+
+// "always show" comes up proactively on load: until now the panel only ever appeared around a
+// call or a recording, so the mode's label promised more than the plugin delivered
+if (cfg.enabled && cfg.panelMode === 1) {
+  runOnUi(() => panel.show())
 }
 
 // calls: the WebRTC capture path, 48 kHz
@@ -842,13 +849,19 @@ const page = xg.ui.settingsPage({
         icon: xg.icons.common('eye'),
         onChange: (index: number) => {
           cfg.panelMode = index
-          runOnUi(() => panel.hide())
           if (index === 1 && !panel.allowed()) {
+            // persist first: a bare return leaves the in-memory change to revert on reload, and
+            // the panel never showed proactively in mode 1 either
+            saveCfg()
             void xg.ui.bulletin({ text: t('permissionHint'), icon: xg.icons.common('lock') }).catch(() => {})
             openOverlayPermissionSettings()
             return
           }
           saveCfg()
+          runOnUi(() => {
+            if (cfg.panelMode === 1) panel.show()
+            else panel.hide()
+          })
           page.invalidate()
         },
       }),

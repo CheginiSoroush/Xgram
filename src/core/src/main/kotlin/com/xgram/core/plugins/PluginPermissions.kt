@@ -63,11 +63,17 @@ class PluginPermissions private constructor(private val grants: List<Grant>) {
             return t.substring(open + 1, t.length - 1).split(',').all { it.isBlank() }
         }
 
+        private val IPV4_LITERAL = Regex("""\d{1,3}(\.\d{1,3}){3}""")
+
         private fun scopeMatches(scope: String, target: String, match: ScopeMatch): Boolean = when (match) {
             ScopeMatch.EXACT -> scope == target
             ScopeMatch.DOMAIN -> if (target.contains(':')) {
                 // an address literal target matches exactly: the suffix rule would let a domain-shaped
                 // scope like `2.3.4` cover `::ffff:1.2.3.4`, whose last characters are literally `.2.3.4`
+                target.equals(scope, ignoreCase = true)
+            } else if (IPV4_LITERAL.matches(target)) {
+                // a dotted-quad target is an address literal too: the suffix rule would let a domain-shaped
+                // scope like `2.3.4` cover `1.2.3.4`, the plain spelling of the same bypass the ':' branch blocks
                 target.equals(scope, ignoreCase = true)
             } else {
                 target.equals(scope, ignoreCase = true) ||

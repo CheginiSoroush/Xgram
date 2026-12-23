@@ -249,7 +249,9 @@ function collectInfo(account: xg.Account): InfoRow[] {
       let ip: string | null = null
       while (ip === null && interfaces.call('hasMoreElements')) {
         const ni = interfaces.call('nextElement')
-        if (!ni.call('isLoopback') && !ni.call('isUp')) continue
+        // skip loopback and down interfaces: the old conjunction only skipped interfaces that
+        // were BOTH, so an up loopback alias (any 127.x) became the reported address
+        if (ni.call('isLoopback') || !ni.call('isUp')) continue
         const addresses = ni.call('getInetAddresses')
         while (addresses.call('hasMoreElements')) {
           const addr = addresses.call('nextElement')

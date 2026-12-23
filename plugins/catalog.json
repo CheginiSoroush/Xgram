@@ -34,7 +34,7 @@
    "slug": "advcalc",
    "name": "Advanced Calculator",
    "author": "@shareui (@doctashare) (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "interceptSendMessage",
@@ -51,13 +51,14 @@
     "fa": "محاسبه ریاضی با دستور .calc و توابع و ثابت‌ها، BMI و تبدیل ارز"
    },
    "changelog": {
-    "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin"
+    "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin\n- large results render correctly (exponential notation no longer loses digits)",
+    "fa": "- نمایش نتایج بزرگ درست شد (ارقام نماد علمی دیگر حذف نمی‌شوند)"
    },
    "file": {
-    "name": "xgram-Advanced-Calculator-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Advanced-Calculator-1.0.0.xg.js",
-    "size": 14040,
-    "sha256": "31601ffb53200a1f577e1cebb269fc32cf694af2ac91ae2e943695b821687d4b"
+    "name": "xgram-Advanced-Calculator-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Advanced-Calculator-1.0.1.xg.js",
+    "size": 14215,
+    "sha256": "2294be1844f00d2fb792e925fa56087f1f950f35a5db7b9fe95e8a49260d1f62"
    }
   },
   {
@@ -65,7 +66,7 @@
    "slug": "anti-revoke",
    "name": "Anti Revoke",
    "author": "Xgram",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "onUpdate(new_message, delete_message)",
@@ -84,13 +85,14 @@
     "fa": "از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین"
    },
    "changelog": {
-    "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever"
+    "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever\n- fresh installs default to 30-day retention again (0 is the explicit Forever value); the chat name renders bold in the deleted-message notice",
+    "fa": "- نصب تازه دوباره به نگه‌داری ۳۰ روزه برمی‌گردد (صفر یعنی «همیشه» صریح)؛ نام چت در اعلان پیام حذف‌شده بولد رندر می‌شود"
    },
    "file": {
-    "name": "xgram-Anti-Revoke-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.0.xg.js",
-    "size": 11975,
-    "sha256": "3eccfa63e567dad4793f06c3264d2cec1ffe5aed11f5bfe454c90a54ce8c79be"
+    "name": "xgram-Anti-Revoke-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Anti-Revoke-1.0.1.xg.js",
+    "size": 11995,
+    "sha256": "33c9767254ca1c4d92ed2f75411324e3400b1b6dd0503fb761a668290127aa21"
    }
   },
   {
@@ -188,7 +190,7 @@
    "slug": "chat-analytics",
    "name": "Chat Analytics",
    "author": "Xgram",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "onUpdate(new_message)",
@@ -205,13 +207,14 @@
     "fa": "آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه"
    },
    "changelog": {
-    "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase"
+    "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase\n- history-scan failures are reported instead of leaving a stuck toast",
+    "fa": "- خطاهای خواندن تاریخچه گزارش می‌شوند و توست گیرکرده باقی نمی‌ماند"
    },
    "file": {
-    "name": "xgram-Chat-Analytics-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.0.xg.js",
-    "size": 10807,
-    "sha256": "d11686d44706c5a47dfe6fc0bde98adc026546e6f8bdf340df3fea58704f1b47"
+    "name": "xgram-Chat-Analytics-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Chat-Analytics-1.0.1.xg.js",
+    "size": 11120,
+    "sha256": "f31f5ec2c0347c59416c7c519200c7a076fbf7e00797fc9b19f670da829355cf"
    }
   },
   {
@@ -401,7 +404,7 @@
    "slug": "playlist-downloader",
    "name": "Playlist Downloader",
    "author": "@ameerchik6 (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "account.read(history, dialogs, peers, messages)",
@@ -417,13 +420,14 @@
     "fa": "همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند"
    },
    "changelog": {
-    "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts"
+    "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts\n- scan failures are reported with a bulletin instead of dying silently",
+    "fa": "- خطاهای اسکن با بولتن گزارش می‌شوند و بی‌صدا تمام نمی‌شوند"
    },
    "file": {
-    "name": "xgram-Playlist-Downloader-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Playlist-Downloader-1.0.0.xg.js",
-    "size": 6253,
-    "sha256": "8085e0dec7a5ee8f06105b17543c0b54391413be2f2460c1ac6020223100ee64"
+    "name": "xgram-Playlist-Downloader-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Playlist-Downloader-1.0.1.xg.js",
+    "size": 6591,
+    "sha256": "20e8cf2c39ab9855196f059ac09aee2d3c9ae08659285a6753a5c5274553ca55"
    }
   },
   {
@@ -671,7 +675,7 @@
    "slug": "keyword-ping",
    "name": "Keyword Ping",
    "author": "@piganet (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "onUpdate(new_message)",
@@ -688,13 +692,14 @@
     "fa": "به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت"
    },
    "changelog": {
-    "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping"
+    "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping\n- alerts no longer swallowed across chats: the duplicate filter keys on (dialog, message)",
+    "fa": "- هشدارها دیگر بین چت‌ها بلعیده نمی‌شوند: کلید تکرید بر پایه (چت، پیام) است"
    },
    "file": {
-    "name": "xgram-Keyword-Ping-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.0.xg.js",
-    "size": 7919,
-    "sha256": "db6d5c8d23426e129212b20f08bf67bd3b489527a4af8b875341f027a218ee39"
+    "name": "xgram-Keyword-Ping-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Keyword-Ping-1.0.1.xg.js",
+    "size": 7914,
+    "sha256": "e6e1572ed7f2c4c7d95140654a81686cb33797b5ff66a1b9fd5e4dc55283293a"
    }
   },
   {
@@ -881,7 +886,7 @@
    "slug": "mk-weather",
    "name": "MK Weather",
    "author": "@ffs_tmp_info (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "interceptSendMessage",
@@ -899,13 +904,14 @@
     "fa": "آب و هوای فعلی از OpenWeatherMap با دستور weather. و بدون شهر، شهر را با IP پیدا می‌کند؛ به یک کلید API رایگان نیاز دارد"
    },
    "changelog": {
-    "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch"
+    "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch\n- bold labels render (the card goes through the markdown parser)",
+    "fa": "- برچسب‌های بولد رندر می‌شوند (کارت از تجزیه‌گر مارک‌داون می‌گذرد)"
    },
    "file": {
-    "name": "xgram-MKWeather-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-MKWeather-1.0.0.xg.js",
-    "size": 10680,
-    "sha256": "aa0efb33d8a4dafcc41e6f292bef2a145990c83698f14ea3081d9fa704c3d9c3"
+    "name": "xgram-MK-Weather-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-MK-Weather-1.0.1.xg.js",
+    "size": 10693,
+    "sha256": "f735c779addb3a69a46557afde6faa56da798076915f8a552c89d02c0b05774c"
    }
   },
   {
@@ -913,7 +919,7 @@
    "slug": "extera-fetch",
    "name": "exteraFetch",
    "author": "@shareui/@doctashare (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "interceptSendMessage",
@@ -931,13 +937,14 @@
     "fa": "با دستور ef. کارت اطلاعات سیستم می‌فرستد: حافظه، پردازنده، باتری، شبکه، حافظه ذخیره و مشخصات دستگاه"
    },
    "changelog": {
-    "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check"
+    "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check\n- loopback interfaces are never reported as the device IP",
+    "fa": "- رابط‌های loopback هرگز به‌عنوان IP دستگاه گزارش نمی‌شوند"
    },
    "file": {
-    "name": "xgram-exteraFetch-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraFetch-1.0.0.xg.js",
-    "size": 16232,
-    "sha256": "b6e325d29d4ac8eddcd518d3b1652358235a040cea7f6ed726b0e5fd885c3a91"
+    "name": "xgram-exteraFetch-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-exteraFetch-1.0.1.xg.js",
+    "size": 16231,
+    "sha256": "929c51bd584a3f3fbeb7ee90a3e3237ce8854891a99f00c1fbaf585a260d9927"
    }
   },
   {
@@ -945,7 +952,7 @@
    "slug": "group-auto-tag",
    "name": "Group Auto Tag",
    "author": "@itNotMax/@MaxExteraPlugins (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "interceptRpc",
@@ -963,13 +970,14 @@
     "fa": "برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها"
    },
    "changelog": {
-    "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters"
+    "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters\n- apply-to-all no longer rebuilds the JVM callback class per request",
+    "fa": "- «اعمال روی همه» دیگر به‌ازای هر درخواست کلاس کال‌بک JVM را از نو نمی‌سازد"
    },
    "file": {
-    "name": "xgram-GroupAutoTag-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-GroupAutoTag-1.0.0.xg.js",
-    "size": 18127,
-    "sha256": "20f2c6ac8780ae918802e0e92f5d7f96f3f068805378da699e1ecfcd194657b8"
+    "name": "xgram-Group-Auto-Tag-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Group-Auto-Tag-1.0.1.xg.js",
+    "size": 18415,
+    "sha256": "21ba148e183adf8054d6be97be931512b234d429ec4a866a661fe3e52f083840"
    }
   },
   {
@@ -1159,7 +1167,7 @@
    "slug": "mango-soundpad",
    "name": "Mango SoundPad",
    "author": "@Mango_mango_mango_mango (original), Xgram port",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "api": 1,
    "grants": [
     "unsafe.jvm",
@@ -1177,13 +1185,14 @@
     "fa": "ساند‌بورد ۳۲ اسلاتی با پنل شناور: صداها داخل میکروفون می‌ریزند تا در ویس، ویدیو‌نوت و تماس شنیده شوند"
    },
    "changelog": {
-    "en": "- 32 slots (4 pages of 8) assigned from the file picker; MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS decode through MediaCodec\n- sounds mix into the mic stream: 16 kHz voice-note path and 48 kHz call path, mixed in place with clamping\n- a floating panel (with the draw-over-apps permission) shows while recording or on a call; collapse bar, page flip and stop included\n- sounds are cached as PCM in the app cache dir; audio files live in the app audios dir\n- ported from the exteraGram plugin soundpad_reloaded; drag-to-move and the Downloads-folder sync are omitted"
+    "en": "- 32 slots (4 pages of 8) assigned from the file picker; MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS decode through MediaCodec\n- sounds mix into the mic stream: 16 kHz voice-note path and 48 kHz call path, mixed in place with clamping\n- a floating panel (with the draw-over-apps permission) shows while recording or on a call; collapse bar, page flip and stop included\n- sounds are cached as PCM in the app cache dir; audio files live in the app audios dir\n- ported from the exteraGram plugin soundpad_reloaded; drag-to-move and the Downloads-folder sync are omitted\n- \"Always show\" panel actually shows on load and after enabling; the chosen mode persists even when overlay permission is missing",
+    "fa": "- پنل «همیشه نمایش» واقعاً هنگام باز شدن و پس از فعال‌سازی ظاهر می‌شود؛ حالت انتخابی حتی بدون مجوز روی‌تصویر هم ذخیره می‌ماند"
    },
    "file": {
-    "name": "xgram-Mango-SoundPad-1.0.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Mango-SoundPad-1.0.0.xg.js",
-    "size": 32002,
-    "sha256": "49c9e50c727e37ed99c128aa9ce9ca62e106f60afc552304ad19668615340dc1"
+    "name": "xgram-Mango-SoundPad-1.0.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Mango-SoundPad-1.0.1.xg.js",
+    "size": 32183,
+    "sha256": "bd7ac0d122a779e0add2092136b1e93626799ed0f8dd667dfdba1e6919070384"
    }
   },
   {
@@ -1255,7 +1264,7 @@
    "slug": "anilist",
    "name": "AniList",
    "author": "@Islite (original), Xgram port",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "api": 1,
    "grants": [
     "interceptSendMessage",
@@ -1276,13 +1285,14 @@
     "fa": "با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک"
    },
    "changelog": {
-    "en": "- .anime <query> now opens a full-screen result picker with the top 6 matches, poster art and a one-tap send (toggle: Result picker)\n- results without the surface UI (older builds) keep the direct first-match behavior\n- covers are cached per anime and the cover host grant covers the real CDN (s4.anilist.co)"
+    "en": "- .anime <query> now opens a full-screen result picker with the top 6 matches, poster art and a one-tap send (toggle: Result picker)\n- results without the surface UI (older builds) keep the direct first-match behavior\n- covers are cached per anime and the cover host grant covers the real CDN (s4.anilist.co)\n- declared grants trimmed to what the plugin actually uses",
+    "fa": "- گرنت‌های اعلام‌شده به همان‌هایی که افزونه واقعاً استفاده می‌کند کاهش یافت"
    },
    "file": {
-    "name": "xgram-AniList-1.1.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-AniList-1.1.0.xg.js",
-    "size": 21807,
-    "sha256": "0591d7f48ad11c89165080f76e9bf2d3ed66bb89893c8ae72dab8c9f91c34175"
+    "name": "xgram-AniList-1.1.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-AniList-1.1.1.xg.js",
+    "size": 21770,
+    "sha256": "926241b8fce1976fe4e963d54cb0d8c45e3216cec8b94882d7e1ee77febc6a0c"
    }
   },
   {
@@ -1355,7 +1365,7 @@
    "slug": "music-uploader",
    "name": "Music Uploader",
    "author": "@Kaktus_A (original), Xgram port",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "api": 1,
    "grants": [
     "unsafe.jvm",
@@ -1373,13 +1383,14 @@
     "fa": "موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت"
    },
    "changelog": {
-    "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker"
+    "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker\n- Clear + send and Sync now work on chats with more than 100 tracks (ids are batched)",
+    "fa": "- حالت‌های «پاک‌سازی و ارسال» و «همگام‌سازی» روی چت‌های بیش از ۱۰۰ ترک کار می‌کنند (شناسه‌ها بچ می‌شوند)"
    },
    "file": {
-    "name": "xgram-Music-Uploader-1.1.0.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.0.xg.js",
-    "size": 33183,
-    "sha256": "996500b422b63bd1cce2b0129024f824d30115059c34ac98959b17b05bb38109"
+    "name": "xgram-Music-Uploader-1.1.1.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.1.xg.js",
+    "size": 33319,
+    "sha256": "d6e4b192aeb095e6c0b96ab8d6152e03588fcd4a015be18f3371b409cf06d1f0"
    }
   },
   {

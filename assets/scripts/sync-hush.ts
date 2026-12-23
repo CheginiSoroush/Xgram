@@ -295,11 +295,15 @@ function main() {
     for (const name of added) {
       const up = list.patches.find(p => p.name === name)!
       if (byName.has(name)) {
-        // re-appeared upstream: restore as pending unless it is already handled
+        // only a re-appeared (removed-upstream) entry is reclassified: on a lost/unreadable state
+        // file every patch looks "added", and this loop must not rewrite the notes and categories
+        // of entries it did not actually classify (native/patch/skip included)
         const entry = byName.get(name)!
-        if (entry.status === 'removed-upstream') entry.status = 'pending'
-        entry.category = up.category ?? entry.category
-        entry.note = 're-added upstream; waiting to be ported'
+        if (entry.status === 'removed-upstream') {
+          entry.status = 'pending'
+          entry.category = up.category ?? entry.category
+          entry.note = 're-added upstream; waiting to be ported'
+        }
       } else {
         const entry: MapEntry = {
           name,

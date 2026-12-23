@@ -19,7 +19,11 @@ const track: Track = process.env.PRERELEASE === 'true' ? 'beta' : 'release'
 const lines = commitLines(info.commits ?? [])
 
 async function readChangelog(): Promise<Sections | null> {
-  for (const name of [info.buildDate, 'unreleased']) {
+  // the changelog run and the CI build can straddle UTC midnight: the run stamps the file with
+  // its own UTC date, so a build after midnight finds no file for its own date and an already
+  // reset (empty) draft - fall back to the newest dated changelog at or before the build date
+  const candidates = [info.buildDate, 'unreleased', ...(await datedChangelogsBefore(info.buildDate))]
+  for (const name of candidates) {
     if (!name) continue
     try {
       const found = parseChangelog(await fs.readFile(join(changelogsDir, `${name}.md`), 'utf8'))
@@ -30,6 +34,20 @@ async function readChangelog(): Promise<Sections | null> {
     } catch {}
   }
   return null
+}
+
+async function datedChangelogsBefore(date: string | undefined): Promise<string[]> {
+  if (!date) return []
+  try {
+    const entries = await fs.readdir(changelogsDir)
+    return entries
+      .filter(name => /^\d{8}\.md$/.test(name) && name.slice(0, 8) <= date)
+      .sort()
+      .reverse()
+      .map(name => name.slice(0, 8))
+  } catch {
+    return []
+  }
 }
 
 /** Markdown for GitHub and the site: bullets, with group headings only when a language uses more than new. */

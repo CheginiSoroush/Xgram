@@ -164,6 +164,14 @@ struct Pending {
   language: String,
 }
 
+/// xgram: bounds the fence-recovery recursion. The recovery path re-feeds the "language" of an
+/// unterminated fence, and every level consumes only the 3 fence bytes, so a line of thousands of
+/// backticks would recurse once per 3 bytes and exhaust the native stack - panic = abort kills
+/// the whole process, and the JS stack limit only guards interpreted JS, not this recursion
+/// (same rationale as the MAX_ENTITIES bound on html::unparse). Past the cap the remainder is
+/// pushed as literal text instead of re-parsed.
+const MAX_RECOVER_DEPTH: usize = 512;
+
 /// Parse markdown, interpolating `subs` between `parts` - one fewer sub than parts, as a tagged
 /// template gives them.
 pub fn parse(parts: &[&str], subs: &[Sub]) -> TextWithEntities {
@@ -197,6 +205,8 @@ struct Parser {
   pending_link_url: String,
   blockquote_start: Option<i64>,
   prev_blockquote: Option<(i64, i64)>,
+  /// current fence-recovery re-feed depth, bounded by [MAX_RECOVER_DEPTH]
+  recover_depth: usize,
 }
 
 impl Parser {
@@ -389,7 +399,15 @@ impl Parser {
           if pos > len {
             // no newline after the fence: plain text, and the "language" is more of the message
             self.push_str(TAG_PRE);
-            self.feed(&language);
+            if self.recover_depth >= MAX_RECOVER_DEPTH {
+              // degenerate input (a run of fences with no newline anywhere): keep the rest as
+              // literal text so the re-feed chain cannot exhaust the native stack
+              self.push_str(&language);
+            } else {
+              self.recover_depth += 1;
+              self.feed(&language);
+              self.recover_depth -= 1;
+            }
           } else {
             let mut pending = self.pending();
             pending.language = language;

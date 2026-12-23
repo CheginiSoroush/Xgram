@@ -2,7 +2,7 @@
 // @name         Chat Analytics
 // @id           xgram.chat-analytics
 // @author       Xgram
-// @version      1.0.0
+// @version      1.0.1
 // @description  Per-chat message statistics: totals, top senders, activity by hour and day, with optional history backfill
 // @description:fa آمار پیام هر چت: مجموع‌ها، فعال‌ترین افراد، فعالیت ساعتی و روزانه، با امکان تحلیل تاریخچه
 // @icon         xg://star
@@ -75,6 +75,7 @@ var STRINGS = {
   actionStats: { en: "Chat stats", fa: "آمار چت" },
   scanning: { en: "Reading history…", fa: "خواندن تاریخچه…" },
   analyzed: { en: "%d messages stored (%d new)", fa: "%d پیام ثبت شد (%d جدید)" },
+  scanFailed: { en: "History read failed: %s", fa: "خواندن تاریخچه ناموفق بود: %s" },
   statsTitle: { en: "Chat stats", fa: "آمار چت" },
   noData: { en: 'No data yet. Use "Analyze history" in this chat first.', fa: "هنوز داده‌ای نیست. اول در این چت «تحلیل تاریخچه» را اجرا کنید." },
   totalMessages: { en: "Messages", fa: "پیام‌ها" },
@@ -250,16 +251,21 @@ xg.registerChatAction({
   icon: xg.icons.common("search"),
   callback: (ctx) => {
     void (async () => {
-      xg.ui.toast(t("scanning"));
-      const account = xg.account();
-      let stored = 0;
-      let fresh = 0;
-      for await (const message of account.iterHistory(ctx.dialogId, { limit: backfillLimit() })) {
-        if (message.isService) continue;
-        stored++;
-        fresh += store(message);
+      try {
+        xg.ui.toast(t("scanning"));
+        const account = xg.account();
+        let stored = 0;
+        let fresh = 0;
+        for await (const message of account.iterHistory(ctx.dialogId, { limit: backfillLimit() })) {
+          if (message.isService) continue;
+          stored++;
+          fresh += store(message);
+        }
+        xg.ui.toast(t("analyzed").replace("%d", String(stored)).replace("%d", String(fresh)));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        xg.ui.toast(t("scanFailed").replace("%s", message));
       }
-      xg.ui.toast(t("analyzed").replace("%d", String(stored)).replace("%d", String(fresh)));
     })();
   }
 });

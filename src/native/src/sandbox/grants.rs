@@ -98,6 +98,11 @@ fn scope_matches(scope: &str, target: &str, mode: i32) -> bool {
         // like `2.3.4` cover `::ffff:1.2.3.4`, whose tail is literally `.2.3.4`. Scopes arrive
         // canonicalized host-side, so canonical spellings of the same address compare equal
         target_lower == scope_lower
+      } else if is_ipv4_literal(&target_lower) {
+        // a dotted-quad target is an address literal too: the suffix rule would let a domain-shaped
+        // scope like `2.3.4` cover `1.2.3.4`, the plain spelling of the same bypass the ':' branch
+        // blocks above
+        target_lower == scope_lower
       } else {
         target_lower == scope_lower || target_lower.ends_with(&format!(".{scope_lower}"))
       }
@@ -110,6 +115,19 @@ fn scope_matches(scope: &str, target: &str, mode: i32) -> bool {
     MATCH_EXACT => scope == target,
     _ => false,
   }
+}
+
+/// dotted-quad ipv4 literal: exactly four all-digit labels, so plain spellings of an address get
+/// the same exact-match treatment the ':' branch gives ipv6 literals
+fn is_ipv4_literal(target: &str) -> bool {
+  let mut labels = 0;
+  for label in target.split('.') {
+    labels += 1;
+    if label.is_empty() || label.len() > 3 || !label.bytes().all(|b| b.is_ascii_digit()) {
+      return false;
+    }
+  }
+  labels == 4
 }
 
 #[cfg(test)]

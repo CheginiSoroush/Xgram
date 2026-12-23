@@ -17,6 +17,8 @@ const date = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2,
 
 // XG_DAY_STATE = "YYYYMMDD:N", N is how many builds shipped today (the versionCode slot)
 const [dayDate, dayRaw] = (process.env.XG_DAY_STATE ?? '').split(':')
+// a mangled "date:" (empty counter) would Number() to 0 and silently reuse the day's first slot
+if (dayRaw !== undefined && !/^\d+$/.test(dayRaw)) throw new Error(`invalid XG_DAY_STATE counter: ${process.env.XG_DAY_STATE}`)
 const dayCounter = dayDate === date ? Number(dayRaw ?? '0') : 0
 if (!Number.isInteger(dayCounter) || dayCounter < 0) throw new Error(`invalid XG_DAY_STATE: ${process.env.XG_DAY_STATE}`)
 if (dayCounter > 9) throw new Error(`10+ builds already shipped today (${dayCounter}), versionCode slot exhausted, wait for UTC midnight`)

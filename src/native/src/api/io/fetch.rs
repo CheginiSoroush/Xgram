@@ -139,21 +139,19 @@ impl FetchState {
       return Ok(None);
     }
     if let Some(text) = value.as_string() {
-      return Ok(Some(text.to_string()?.into_bytes()));
+      let bytes = text.to_string()?.into_bytes();
+      Self::check_request_body(ctx, bytes.len())?;
+      return Ok(Some(bytes));
     }
     if let Ok(typed) = TypedArray::<u8>::from_value(value.clone()) {
       let Some(bytes) = qjs_read_typed_bytes(&typed, <[u8]>::to_vec) else {
         return Err(Exception::throw_type(ctx, "fetch: the body array is detached"));
       };
+      Self::check_request_body(ctx, bytes.len())?;
       return Ok(Some(bytes));
     }
     if let Some(export) = blob::export_blob(value) {
-      if export.len() > BUILD_LIMIT_BYTES {
-        return PluginErrorCode::QuotaExceeded(export.len() as i64, BUILD_LIMIT_BYTES as i64).throw(
-          ctx,
-          &format!("fetch: a request body is capped at {BUILD_LIMIT_BYTES} bytes; use uploadFile for anything bigger"),
-        );
-      }
+      Self::check_request_body(ctx, export.len())?;
       return match export.read(0, export.len()) {
         Ok(bytes) => Ok(Some(bytes)),
         Err(_) => PluginErrorCode::HandleExpired.throw(ctx, "fetch: the body blob is gone"),
@@ -163,6 +161,18 @@ impl FetchState {
       return PluginErrorCode::HandleExpired.throw(ctx, "fetch: the body blob was disposed");
     }
     Err(Exception::throw_type(ctx, "fetch: the body must be a string, a Uint8Array or a Blob"))
+  }
+
+  /// the 32 MB request cap applies to every body shape: blobs were the reason it exists (they
+  /// sidestep the JS heap), but a string or typed array of the same size must refuse the same way
+  fn check_request_body(ctx: &Ctx<'js>, len: usize) -> JsResult<()> {
+    if len > BUILD_LIMIT_BYTES {
+      return PluginErrorCode::QuotaExceeded(len as i64, BUILD_LIMIT_BYTES as i64).throw(
+        ctx,
+        &format!("fetch: a request body is capped at {BUILD_LIMIT_BYTES} bytes; use uploadFile for anything bigger"),
+      );
+    }
+    Ok(())
   }
 
   fn js_send<'js>(self: &Rc<Self>, ctx: &Ctx<'js>, url: String, spec: Spec, body: Value<'js>) -> JsResult<Object<'js>> {

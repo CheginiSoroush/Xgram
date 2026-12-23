@@ -60,9 +60,13 @@ function isOn(key: string, fallback = false): boolean {
 }
 
 function retentionDays(): number {
-  const raw = Number(localStorage.getItem(SET_RETENTION))
-  if (!Number.isFinite(raw) || raw < 0) return 30
-  return raw
+  // Number(null) is 0, which is the explicit "Forever" value: an unset key must fall back to the
+  // 30-day default, not silently disable pruning on fresh installs (unbounded sqlite growth)
+  const raw = localStorage.getItem(SET_RETENTION)
+  if (raw === null) return 30
+  const days = Number(raw)
+  if (!Number.isFinite(days) || days < 0) return 30
+  return days
 }
 
 const db = xg.sqlite.open()
@@ -135,8 +139,9 @@ xg.onMessageDeleted(async (dialogId, messageIds, account) => {
     }
     if (notify && lines.length > 0) {
       const name = dialogName(account, dialogId)
-      const header = `${t('deletedIn')} **${name}**:`
-      await account.sendMessage('me', xg.utils.md`${header}\n${lines.join('\n')}`, { silent: true })
+      // markup belongs in the static template parts: an interpolated value is inserted as text,
+      // so a header built outside the tag showed literal `**Name**`
+      await account.sendMessage('me', xg.utils.md`${t('deletedIn')} **${name}**:\n${lines.join('\n')}`, { silent: true })
     }
   } catch (error) {
     console.warn('anti-revoke delete handling failed', error)

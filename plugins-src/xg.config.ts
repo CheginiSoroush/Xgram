@@ -4,6 +4,9 @@ export default defineConfig({
   manifest: {
     author: 'Xgram',
     platform: 'android',
+    // pin the shipped bundles at api 1: an undeclared plugin-api stamps the catalogue level,
+    // and these plugins neither need nor want to refuse installs on api-1 apps
+    pluginApi: 1,
   },
   plugins: {
     'anti-revoke': {
@@ -11,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'Anti Revoke',
         id: 'xgram.anti-revoke',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://eyeOff',
         extra: { 'xg-tags': 'chat' },
         description: {
@@ -92,7 +95,7 @@ export default defineConfig({
       manifest: {
         name: 'Chat Analytics',
         id: 'xgram.chat-analytics',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://star',
         extra: { 'xg-tags': 'chat' },
         description: {
@@ -143,7 +146,7 @@ export default defineConfig({
         name: 'Advanced Calculator',
         id: 'xgram.advcalc',
         author: '@shareui (@doctashare) (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://settings',
         extra: { 'xg-tags': 'tools' },
         description: {
@@ -175,14 +178,14 @@ export default defineConfig({
         name: 'Playlist Downloader',
         id: 'xgram.playlist-downloader',
         author: '@ameerchik6 (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://download',
         extra: { 'xg-tags': 'media' },
         description: {
           en: 'Downloads every music track in a chat in one tap, through the built-in downloader',
           fa: 'همه ترک‌های موسیقی یک چت را با یک لمس و از طریق دانلودر خود برنامه دانلود می‌کند',
         },
-        grants: ['account.read(history, dialogs, peers, messages)', 'unsafe.fs'],
+        grants: ['account.read(history, messages)', 'unsafe.fs'],
       },
     },
     'templates': {
@@ -207,14 +210,14 @@ export default defineConfig({
         name: 'Keyword Ping',
         id: 'xgram.keyword-ping',
         author: '@piganet (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://pin',
         extra: { 'xg-tags': 'chat tools' },
         description: {
           en: 'Pops a bulletin the moment an incoming message contains one of your keywords, with a button to open the chat',
           fa: 'به‌محض اینکه پیامی یکی از کلیدواژه‌های شما را داشته باشد هشدار می‌دهد، با دکمهٔ باز کردن چت',
         },
-        grants: ['onUpdate(new_message)', 'account.read(dialogs, peers)'],
+        grants: ['onUpdate(new_message)', 'account.read(peers)'],
       },
     },
     'auto-replace': {
@@ -319,7 +322,7 @@ export default defineConfig({
         name: 'MK Weather',
         id: 'xgram.mk-weather',
         author: '@ffs_tmp_info (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://star',
         extra: { 'xg-tags': 'tools' },
         description: {
@@ -335,7 +338,7 @@ export default defineConfig({
         name: 'exteraFetch',
         id: 'xgram.extera-fetch',
         author: '@shareui/@doctashare (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://info',
         extra: { 'xg-tags': 'tools' },
         description: {
@@ -351,14 +354,14 @@ export default defineConfig({
         name: 'Group Auto Tag',
         id: 'xgram.group-auto-tag',
         author: '@itNotMax/@MaxExteraPlugins (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://group',
         extra: { 'xg-tags': 'chat tools' },
         description: {
           en: 'Sets your custom tag (rank) in groups: automatically after joining, or in bulk, with per-group tags and exclusions',
           fa: 'برچسب (رتبه) شما را در گروه‌ها تنظیم می‌کند: خودکار پس از عضویت یا دسته‌ای، با برچسب هر گروه و مستثناها',
         },
-        grants: ['interceptRpc', 'unsafe.jvm', 'account.read(dialogs, peers)'],
+        grants: ['interceptRpc', 'unsafe.jvm', 'account.read(dialogs)'],
       },
     },
     'dkta': {
@@ -463,7 +466,7 @@ export default defineConfig({
         name: 'Mango SoundPad',
         id: 'xgram.mango-soundpad',
         author: '@Mango_mango_mango_mango (original), Xgram port',
-        version: '1.0.0',
+        version: '1.0.1',
         icon: 'xg://star',
         extra: { 'xg-tags': 'media tools' },
         description: {
@@ -511,14 +514,14 @@ export default defineConfig({
         name: 'AniList',
         id: 'xgram.anilist',
         author: '@Islite (original), Xgram port',
-        version: '1.1.0',
+        version: '1.1.1',
         icon: 'xg://star',
         extra: { 'xg-tags': 'tools fun' },
         description: {
           en: 'Searches AniList with the .anime command: a result picker with cover art (tap to send) or a direct card — score, status, episodes, genres, studios, next airing and link',
           fa: 'با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک',
         },
-        grants: ['interceptSendMessage', 'fetch(graphql.anilist.co)', 'fetch(s4.anilist.co)', 'fetch(img.anili.st)', 'fs', 'account.write(send)'],
+        grants: ['interceptSendMessage', 'fetch(graphql.anilist.co)', 'fetch(s4.anilist.co)', 'fs', 'account.write(send)'],
       },
     },
     'round-enhancer': {
@@ -567,7 +570,7 @@ export default defineConfig({
         name: 'Music Uploader',
         id: 'xgram.music-uploader',
         author: '@Kaktus_A (original), Xgram port',
-        version: '1.1.0',
+        version: '1.1.1',
         icon: 'xg://star',
         extra: { 'xg-tags': 'media' },
         description: {
@@ -576,7 +579,7 @@ export default defineConfig({
         },
         grants: [
           'unsafe.jvm',
-          'account.read(history, dialogs, peers, messages)',
+          'account.read(history, peers)',
           'account.write(send, delete)',
           'unsafe.fs',
         ],

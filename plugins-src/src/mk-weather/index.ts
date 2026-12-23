@@ -193,7 +193,9 @@ xg.interceptSendMessage({}, ctx => {
         }
         return
       }
-      await ctx.account.sendMessage(ctx.message.peer, card, {
+      // the card carries *bold* markers: send it through the markdown parser (a plain string is
+      // delivered verbatim, so every reply showed literal asterisks)
+      await ctx.account.sendMessage(ctx.message.peer, xg.utils.md(card), {
         replyToMessageId: replyTo,
         topicId: ctx.message.topicId ?? undefined,
       })

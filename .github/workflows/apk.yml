@@ -641,17 +641,30 @@ jobs:
         run: bun run tsx assets/release/site.ts out
 
       - name: Bump build variables
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.XG_VARS_TOKEN }}
           PRE_RELEASE: ${{ inputs.prerelease }}
         run: |
+          # a silent skip here would reuse the versionCode slot and track number on the next
+          # same-day build (duplicate APK names in the updater feed), so retry transient GitHub
+          # API failures and fail loudly; the release itself is already complete, failing is safe
+          set_gh_var() {
+            local name="$1" body="$2" attempt
+            for attempt in 1 2 3; do
+              if gh variable set "$name" --body "$body"; then
+                return 0
+              fi
+              echo "gh variable set $name failed (attempt $attempt/3)"; sleep 5
+            done
+            echo "::error::could not persist variable $name; the next build would reuse its versionCode/track slot"
+            return 1
+          }
           next_day_counter=$((${{ needs.meta.outputs.day-counter }} + 1))
-          gh variable set XG_DAY_STATE --body "${{ needs.meta.outputs.date }}:$next_day_counter"
-          gh variable set XG_TRACK_STATE --body "${{ needs.meta.outputs.track-state }}"
+          set_gh_var XG_DAY_STATE "${{ needs.meta.outputs.date }}:$next_day_counter"
+          set_gh_var XG_TRACK_STATE "${{ needs.meta.outputs.track-state }}"
           head_sha=$(git rev-parse HEAD)
           # LAST_BUILD_SHA moves on every build; LAST_RELEASE_SHA only on stable.
-          gh variable set LAST_BUILD_SHA --body "$head_sha"
+          set_gh_var LAST_BUILD_SHA "$head_sha"
           if [ "$PRE_RELEASE" != 'true' ]; then
-            gh variable set LAST_RELEASE_SHA --body "$head_sha"
+            set_gh_var LAST_RELEASE_SHA "$head_sha"
           fi

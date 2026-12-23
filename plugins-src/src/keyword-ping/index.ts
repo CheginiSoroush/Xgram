@@ -32,7 +32,7 @@ const SET_ALERT_IN_CURRENT = 'keyword-ping:alert-in-current'
 const MAX_SEEN = 300
 const SNIPPET = 80
 
-const seen = new Set<number>()
+const seen = new Set<string>()
 
 function keywords(): string[] {
   return loadJson<string[]>(SET_KEYWORDS, [])
@@ -133,11 +133,13 @@ xg.onNewMessage((message, account) => {
   if (hit === undefined) return
 
   const dialogId = message.dialogId
-  const key = (message.id ?? 0) + dialogId
+  // string (dialog, id) pair key: a numeric sum collides across dialogs (adjacent marked channel
+  // ids advance together with message ids), silently swallowing a legitimate alert
+  const key = `${dialogId}:${message.id ?? 0}`
   if (seen.has(key)) return
   seen.add(key)
   while (seen.size > MAX_SEEN) {
-    seen.delete(seen.values().next().value as number)
+    seen.delete(seen.values().next().value as string)
   }
 
   if (!loadJson<boolean>(SET_ALERT_IN_CURRENT, true) && isCurrentScreen(dialogId)) return

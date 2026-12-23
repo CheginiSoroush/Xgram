@@ -51,12 +51,13 @@ export async function fetchRelease(): Promise<Release | null> {
     console.log('[release] api fetch failed:', (e as Error).message)
   }
   try {
-    const res = await fetch(`https://github.com/${process.env.REPO || 'CheginiSoroush/Xgram'}/releases.atom`, { headers: ghHeaders() })
+    const repo = process.env.REPO || 'CheginiSoroush/Xgram'
+    const res = await fetch(`https://github.com/${repo}/releases.atom`, { headers: ghHeaders() })
     if (res.ok) {
       const xml = await res.text()
       const m = xml.match(/<entry>[\s\S]*?<id>[^<]*releases\/tag\/([^<]+)<\/id>/)
       if (m) {
-        return { tag: m[1], name: '', date: '', body: '', url: `https://github.com/${process.env.REPO}/releases/tag/${m[1]}`, assets: [] }
+        return { tag: m[1], name: '', date: '', body: '', url: `https://github.com/${repo}/releases/tag/${m[1]}`, assets: [] }
       }
     }
   } catch (e) {

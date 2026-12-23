@@ -2,14 +2,13 @@
 // @name         AniList
 // @id           xgram.anilist
 // @author       @Islite (original), Xgram port
-// @version      1.1.0
+// @version      1.1.1
 // @description  Searches AniList with the .anime command: a result picker with cover art (tap to send) or a direct card — score, status, episodes, genres, studios, next airing and link
 // @description:fa با دستور anime. در AniList جستجو می‌کند: انتخابگر نتیجه با کاور (لمس برای ارسال) یا کارت مستقیم — امتیاز، وضعیت، قسمت‌ها، ژانرها، استودیوها، قسمت بعدی و لینک
 // @icon         xg://star
 // @grant        interceptSendMessage
 // @grant        fetch(graphql.anilist.co)
 // @grant        fetch(s4.anilist.co)
-// @grant        fetch(img.anili.st)
 // @grant        fs
 // @grant        account.write(send)
 // @plugin-api   1

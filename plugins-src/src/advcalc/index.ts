@@ -256,7 +256,14 @@ function format(value: number): string {
   if (!Number.isFinite(value)) return value > 0 ? '∞' : '-∞'
   if (Number.isInteger(value) && Math.abs(value) < 1e15) return String(value)
   let text = value.toPrecision(12)
-  if (text.includes('.')) text = text.replace(/\.?0+$/, '')
+  // exponential notation (|value| >= 1e15 or tiny): strip only the mantissa's trailing zeros -
+  // the plain `\.?0+$` regex eats exponent digits (10**20 displayed as 1e+2)
+  if (/[eE]/.test(text)) {
+    const [mantissa, exp] = text.split(/[eE]/)
+    if (mantissa.includes('.')) text = `${mantissa.replace(/\.?0+$/, '')}e${exp}`
+  } else if (text.includes('.')) {
+    text = text.replace(/\.?0+$/, '')
+  }
   return text
 }
 
