@@ -2,9 +2,12 @@ package com.xgram.helpers.chat
 
 import android.app.Activity
 import android.content.Context
+import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessageObject
+import org.telegram.messenger.R
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLRPC
+import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.AlertsCreator
 import org.telegram.ui.ContentPreviewViewer
@@ -52,6 +55,16 @@ object ConfirmSendHelper {
     ) {
         if (AlertsCreator.needsPaidMessageAlert(currentAccount, dialogId)) {
             AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialogId, 1, onConfirm)
+            return
         }
+        // xgram: the chat/confirm-before-sending patch routes every recorded send here when the
+        // voice confirm toggle is on; without this branch the recorder stayed paused and the
+        // confirm callback never ran, so the recording could be neither sent nor released
+        AlertDialog.Builder(context)
+            .setTitle(LocaleController.getString(R.string.XgConfirmSendVoice))
+            .setMessage(LocaleController.getString(R.string.XgConfirmSendVoiceMessage))
+            .setPositiveButton(LocaleController.getString(R.string.Send)) { _, _ -> onConfirm.run(0L) }
+            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+            .show()
     }
 }

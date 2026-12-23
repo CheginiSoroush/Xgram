@@ -76,10 +76,16 @@ object XgramDatabase {
     private val REMOVED_TABLES = listOf("xg_deleted_reactions", "xg_feed_cache", "xg_last_seen", "xg_preserved_messages")
     private val REMOVED_INDEXES = listOf("idx_xg_deleted_messages_dialog", "idx_xg_edit_history", "idx_xg_edit_history_revision")
 
-    fun sync(storage: MessagesStorage) {
+    fun needsMigration(storage: MessagesStorage): Boolean {
+        val db = storage.database ?: return false
+        return XgDatabaseHelper.readKv(db, "version") != VERSION
+    }
+
+    /** `true` when real migration work ran (the caller may show the stock updating-database overlay) */
+    fun sync(storage: MessagesStorage): Boolean {
         val db = storage.database
         createTable(db, "xg_kv")
-        if (XgDatabaseHelper.readKv(db, "version") == VERSION) return
+        if (XgDatabaseHelper.readKv(db, "version") == VERSION) return false
 
         addEditHistoryId(db)
         for ((table, definitions) in TABLES) {
@@ -106,6 +112,7 @@ object XgramDatabase {
         db.exec("UPDATE xg_edit_history SET archived_at = date WHERE archived_at IS NULL")
 
         XgDatabaseHelper.writeKv(db, "version", VERSION)
+        return true
     }
 
     // xgram: releases up to 2026-10-09 made edit history without the id key, sqlite cannot add one so the rows move to a new table

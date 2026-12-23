@@ -95,9 +95,9 @@ index 0000000..0000000 100644
 @@ -1946,6 +1956,9 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                  }
                  lastFrameTime = newTime;
-                 float duration = (preview && open ? 190.0f : 150.0f) / com.xgram.XgConfig.ANIMATION_SPEED.getValue();
+                 float duration = (preview && open ? 190.0f : 150.0f) / com.xgram.XgHooks.safeAnimationSpeed();
 +                if (!preview && com.xgram.helpers.theme.Material3NavigationAnimation.isEnabled()) {
-+                    duration = com.xgram.helpers.theme.Material3NavigationAnimation.DURATION / com.xgram.XgConfig.ANIMATION_SPEED.getValue();
++                    duration = com.xgram.helpers.theme.Material3NavigationAnimation.DURATION / com.xgram.XgHooks.safeAnimationSpeed();
 +                }
                  animationProgress += dt / duration;
                  if (animationProgress > 1.0f) {

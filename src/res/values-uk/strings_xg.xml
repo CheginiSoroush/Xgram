@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">Стікери</string>
     <string name="XgConfirmSendVoice">Голосові повідомлення</string>
+    <string name="XgConfirmSendVoiceMessage">Надіслати записане повідомлення?</string>
     <string name="XgConnectBest">Підключитися до найшвидшого</string>
     <string name="XgConnectProxyImmediately">Підключитися одразу</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

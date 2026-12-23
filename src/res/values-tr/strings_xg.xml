@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">Çıkartmalar</string>
     <string name="XgConfirmSendVoice">Sesli mesajlar</string>
+    <string name="XgConfirmSendVoiceMessage">Kaydedilen mesaj gönderilsin mi?</string>
     <string name="XgConnectBest">En hızlısına bağlan</string>
     <string name="XgConnectProxyImmediately">Hemen bağlan</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

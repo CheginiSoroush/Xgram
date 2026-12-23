@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">تأیید پیش از ارسال گیف</string>
     <string name="XgConfirmSendSticker">تأیید پیش از ارسال استیکر</string>
     <string name="XgConfirmSendVoice">تأیید پیش از ارسال پیام صوتی</string>
+    <string name="XgConfirmSendVoiceMessage">پیام ضبط‌شده ارسال شود؟</string>
     <string name="XgConnectBest">اتصال به سریع‌ترین</string>
     <string name="XgConnectProxyImmediately">اتصال فوری</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

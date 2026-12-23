@@ -14,11 +14,13 @@ class BootGuardTest {
     private lateinit var dir: File
     private var now = 1_000L
     private var nativeCrashAt: Long? = null
+    private var exitInfo: BootGuard.ExitInfo? = null
 
     @Before
     fun setUp() {
         resetBridge()
         dir = Files.createTempDirectory("boot-guard").toFile()
+        exitInfo = null
     }
 
     @After
@@ -31,6 +33,7 @@ class BootGuardTest {
         uptimeMillis = { now },
         wallMillis = { now },
         diedOfNativeCrashSince = { since -> nativeCrashAt?.let { it >= since } ?: false },
+        lastExit = { exitInfo },
     )
 
     private fun armed(): Boolean = File(dir, BootGuard.STARTING).exists()
@@ -48,6 +51,9 @@ class BootGuardTest {
     @Test
     fun a_process_that_never_came_back_skips_every_pass_of_one_start() {
         crash()
+        // the JVM cannot build a real ApplicationExitInfo, so the non-quiet exit reason is injected:
+        // on a device this branch reads the actual exit record via readLastExitInfo()
+        exitInfo = BootGuard.ExitInfo(android.app.ApplicationExitInfo.REASON_CRASH, 0, null)
 
         val next = restart()
         assertFalse(next.startPass())

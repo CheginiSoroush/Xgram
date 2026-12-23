@@ -593,6 +593,7 @@ Questa azione non può essere annullata.</string>
     <string name="XgConfirmSendGif">Conferma prima di inviare GIF</string>
     <string name="XgConfirmSendSticker">Conferma prima di inviare sticker</string>
     <string name="XgConfirmSendVoice">Conferma prima di inviare messaggi vocali</string>
+    <string name="XgConfirmSendVoiceMessage">Inviare il messaggio registrato?</string>
     <string name="XgConnectBest">Connetti al più veloce</string>
     <string name="XgConnectProxyImmediately">Connetti subito</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

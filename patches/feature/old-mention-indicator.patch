@@ -45,6 +45,7 @@ index 0000000..0000000 100644
 +                    final boolean oldStyle = com.xgram.XgConfig.OLD_MENTION_INDICATOR.getValue();
 +                    if (oldStyle) {
 +                        int prevColor = Theme.dialogs_countPaint.getColor();
++                        int prevAlpha = Theme.dialogs_countPaint.getAlpha();
 +                        Theme.dialogs_countPaint.setColor(Theme.getColor(Theme.key_dialogReactionMentionBackground));
 +                        Theme.dialogs_countPaint.setAlpha((int) ((1.0f - reorderIconProgress) * 255));
 +                        canvas.save();
@@ -52,6 +53,7 @@ index 0000000..0000000 100644
 +                        canvas.drawRoundRect(rect, rect.height() / 2f, rect.height() / 2f, Theme.dialogs_countPaint);
 +                        canvas.restore();
 +                        Theme.dialogs_countPaint.setColor(prevColor);
++                        Theme.dialogs_countPaint.setAlpha(prevAlpha);
 +                    }
 +                    final Drawable drawable = !oldStyle && drawCounterMuted ?
                          Theme.dialogs_reactionsMentionDrawableMuted :

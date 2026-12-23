@@ -6,7 +6,17 @@ import org.telegram.messenger.MessagesStorage
 object XgDatabaseHelper {
     @JvmStatic
     fun migrate(messagesStorage: MessagesStorage) {
-        XgramDatabase.sync(messagesStorage)
+        // xgram: patch misc/database restores the stock end-of-migration signal in updateDb and adds
+        // xg_start/finishDatabaseMigration — bracket our own schema sync with them (only when real
+        // work is due) so the stock "updating database" overlay covers the fork phase too, and a
+        // throw mid-sync can never leave the overlay stuck
+        val needs = XgramDatabase.needsMigration(messagesStorage)
+        if (needs) messagesStorage.xg_startDatabaseMigration()
+        try {
+            XgramDatabase.sync(messagesStorage)
+        } finally {
+            if (needs) messagesStorage.xg_finishDatabaseMigration()
+        }
     }
 
     fun loadBookmarks(db: SQLiteDatabase): List<Pair<Long, Int>> {

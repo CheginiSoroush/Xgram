@@ -593,6 +593,7 @@ Esta acción no se puede deshacer.</string>
     <string name="XgConfirmSendGif">Confirmar antes de enviar GIFs</string>
     <string name="XgConfirmSendSticker">Confirmar antes de enviar stickers</string>
     <string name="XgConfirmSendVoice">Confirmar antes de enviar mensajes de voz</string>
+    <string name="XgConfirmSendVoiceMessage">¿Enviar el mensaje grabado?</string>
     <string name="XgConnectBest">Conectar con el más rápido</string>
     <string name="XgConnectProxyImmediately">Conectar de inmediato</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

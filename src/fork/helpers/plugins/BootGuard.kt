@@ -25,9 +25,12 @@ class BootGuard(
     private val uptimeMillis: () -> Long = SystemClock::uptimeMillis,
     private val wallMillis: () -> Long = System::currentTimeMillis,
     private val diedOfNativeCrashSince: (Long) -> Boolean = ::readDiedOfNativeCrashSince,
-    private val lastExit: () -> ApplicationExitInfo? = ::readLastExit,
+    private val lastExit: () -> ExitInfo? = ::readLastExitInfo,
 ) {
     enum class Reason { FORCED, CRASHED, CRASH_LOOP, HOST_ERROR }
+
+    /** JVM-testable snapshot of an [ApplicationExitInfo] record — the platform class cannot be built by tests */
+    class ExitInfo(val reason: Int, val status: Int, val description: String?)
 
     @Volatile
     var reason: Reason? = null
@@ -144,7 +147,7 @@ class BootGuard(
         const val WINDOW = "window"
 
         // xgram: an install or a swipe from recents kills the process mid-start without the plugin being at fault
-        private fun isQuietExit(exit: ApplicationExitInfo?): Boolean = exit != null && exit.reason in QUIET_EXITS
+        private fun isQuietExit(exit: ExitInfo?): Boolean = exit != null && exit.reason in QUIET_EXITS
 
         private val QUIET_EXITS = intArrayOf(
             ApplicationExitInfo.REASON_PACKAGE_UPDATED,
@@ -158,6 +161,15 @@ class BootGuard(
             return context.getSystemService(ActivityManager::class.java)
                 ?.getHistoricalProcessExitReasons(null, 0, 1)
                 ?.firstOrNull { it.processName == context.packageName }
+        }
+
+        private fun readLastExitInfo(): ExitInfo? {
+            val exit = readLastExit() ?: return null
+            return try {
+                ExitInfo(exit.reason, exit.status, exit.description)
+            } catch (_: Throwable) {
+                null
+            }
         }
 
         private fun readDiedOfNativeCrashSince(since: Long): Boolean {

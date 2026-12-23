@@ -38,3 +38,13 @@ index 0000000..0000000 100644
          ViewCompat.setOnApplyWindowInsetsListener(contentView, this::onApplyWindowInsets);
          return fragmentView = contentView;
      }
+@@ -494,8 +507,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+     @Override
+     public void onFragmentDestroy() {
+         super.onFragmentDestroy();
++        Bulletin.removeDelegate(this);
+         if (observersGroup != null) {
+             observersGroup.removeAllObservers();
+             observersGroup = null;
+         }
+     }

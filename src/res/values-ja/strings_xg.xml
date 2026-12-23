@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">ステッカー</string>
     <string name="XgConfirmSendVoice">ボイスメッセージ</string>
+    <string name="XgConfirmSendVoiceMessage">録音したメッセージを送信しますか？</string>
     <string name="XgConnectBest">最速のサーバーに接続</string>
     <string name="XgConnectProxyImmediately">すぐに接続</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

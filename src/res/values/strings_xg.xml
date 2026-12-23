@@ -593,6 +593,7 @@
     <string name="XgConfirmSendGif">Confirm before sending GIFs</string>
     <string name="XgConfirmSendSticker">Confirm before sending stickers</string>
     <string name="XgConfirmSendVoice">Confirm before sending voice messages</string>
+    <string name="XgConfirmSendVoiceMessage">Send the recorded message?</string>
     <string name="XgConnectBest">Connect to the fastest</string>
     <string name="XgConnectProxyImmediately">Connect immediately</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

@@ -590,6 +590,7 @@
     <string name="XgConfirmSendGif">GIF</string>
     <string name="XgConfirmSendSticker">贴纸</string>
     <string name="XgConfirmSendVoice">语音消息</string>
+    <string name="XgConfirmSendVoiceMessage">发送已录制的消息？</string>
     <string name="XgConnectBest">连接到最快的</string>
     <string name="XgConnectProxyImmediately">立即连接</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

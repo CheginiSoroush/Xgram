@@ -19,18 +19,30 @@ index 0000000..0000000 100644
              databaseCreated = true;
          } catch (Exception e) {
              FileLog.e(e);
-@@ -1238,9 +1239,12 @@ public class MessagesStorage extends BaseController {
+@@ -1238,10 +1239,26 @@ public class MessagesStorage extends BaseController {
          buildDeferredIndexesDuringMigration();
  
          FileLog.d("MessagesStorage db migration finished to varsion " + version + " in " + (System.currentTimeMillis() - migrationStart) + "ms");
-+    }
-+
-+    public void xg_startDatabaseMigration() {
          AndroidUtilities.runOnUIThread(() -> {
--            databaseMigrationInProgress = false;
--            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, false);
-+            databaseMigrationInProgress = true;
-+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, true);
+             databaseMigrationInProgress = false;
+             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, false);
          });
      }
+ 
++    // xgram: XgDatabaseHelper.migrate brackets our own schema sync with these two, so the stock
++    // "updating database" overlay also covers the fork migration phase; the stock end-of-migration
++    // signal above stays verbatim so the overlay always clears
++    public void xg_startDatabaseMigration() {
++        AndroidUtilities.runOnUIThread(() -> {
++            databaseMigrationInProgress = true;
++            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, true);
++        });
++    }
++
++    public void xg_finishDatabaseMigration() {
++        AndroidUtilities.runOnUIThread(() -> {
++            databaseMigrationInProgress = false;
++            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, false);
++        });
++    }
  

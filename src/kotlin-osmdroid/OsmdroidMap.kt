@@ -148,7 +148,10 @@ internal class OsmIMap(
 
     override fun animateCamera(update: IMapsProvider.ICameraUpdate, duration: Int, callback: IMapsProvider.ICancelableCallback?) {
         applyUpdate(update, animated = true, durationMs = duration.toLong())
-        // osmdroid's animator exposes no completion hook; approximate with a timed post
+        // osmdroid's animator exposes no completion hook; approximate with a timed post.
+        // programmaticMove must fall back here too, or a user gesture landing inside the
+        // onIdle debounce window would misreport itself as REASON_API_ANIMATION
+        mapView.postDelayed({ if (!destroyed) programmaticMove = false }, duration.toLong())
         if (callback != null) {
             mapView.postDelayed({ if (!destroyed) callback.onFinish() else callback.onCancel() }, duration.toLong())
         }
@@ -156,6 +159,8 @@ internal class OsmIMap(
 
     override fun moveCamera(update: IMapsProvider.ICameraUpdate) {
         applyUpdate(update, animated = false, durationMs = null)
+        // the move is synchronous: any scroll/zoom event it fired already reported as programmatic
+        programmaticMove = false
     }
 
     override fun getMaxZoomLevel(): Float = mapView.maxZoomLevel.toFloat()

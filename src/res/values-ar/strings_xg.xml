@@ -592,6 +592,7 @@
     <string name="XgConfirmSendGif">التأكيد قبل إرسال الصور المتحركة</string>
     <string name="XgConfirmSendSticker">التأكيد قبل إرسال الملصقات</string>
     <string name="XgConfirmSendVoice">التأكيد قبل إرسال الرسائل الصوتية</string>
+    <string name="XgConfirmSendVoiceMessage">إرسال الرسالة المسجلة؟</string>
     <string name="XgConnectBest">الاتصال بالأسرع</string>
     <string name="XgConnectProxyImmediately">الاتصال فوراً</string>
     <string name="XgContactChangeLine">%1$s: %2$s → %3$s</string>

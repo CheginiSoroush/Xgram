@@ -208,13 +208,22 @@ object XgHooks {
     }
 
     @JvmStatic
+    fun safeAnimationSpeed(): Float {
+        // xgram: raw-patch division sites (ActionBarLayout transition, predictive-back,
+        // ProfileActivity smooth scroll) divide by this value; a corrupt imported 0/negative/non-finite
+        // would make the duration Infinite and freeze fragment transitions forever. The animation
+        // slider legitimately writes 9999f for "Instant" — only the broken domain falls back.
+        val speed = XgConfig.ANIMATION_SPEED.value
+        return if (speed.isFinite() && speed > 0f) speed else XgConfig.ANIMATION_SPEED.default
+    }
+
+    @JvmStatic
     fun syncAnimationSpeed() {
         try {
             // xgram: the slider legitimately writes 9999f for "instant", but an imported/corrupt
             // value of 0 or a non-finite float would set an infinite/zero duration scale and
             // break every AnimatedFloat — fall back to the default instead
-            val speed = XgConfig.ANIMATION_SPEED.value
-            val safe = if (speed.isFinite() && speed > 0f) speed else XgConfig.ANIMATION_SPEED.default
+            val safe = safeAnimationSpeed()
             Class.forName("android.animation.ValueAnimator")
                 .getMethod("setDurationScale", Float::class.javaPrimitiveType)
                 .invoke(null, systemAnimatorScale() / safe)
