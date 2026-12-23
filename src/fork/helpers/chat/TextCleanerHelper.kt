@@ -60,7 +60,8 @@ object TextCleanerHelper {
                 while (matcher.find()) {
                     if (matcher.end() > matcher.start()) ranges.add(intArrayOf(matcher.start(), matcher.end()))
                 }
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
+                // xgram: Throwable, not Exception — runaway patterns throw StackOverflowError
             }
         }
         val widened = ranges.map { widen(text, it) }.toMutableList()

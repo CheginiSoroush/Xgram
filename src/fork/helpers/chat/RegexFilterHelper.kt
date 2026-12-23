@@ -136,9 +136,10 @@ object RegexFilterHelper {
     private fun isMatch(filter: FilterEntry, text: CharSequence): Boolean {
         if (!filter.enabled || filter.action == ACTION_CLEAN) return false
         val pattern = getCompiledPattern(filter) ?: return false
+        // xgram: Throwable, not Exception — catastrophic-backtracking patterns throw StackOverflowError
         val matched = try {
             pattern.matcher(text).find()
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             false
         }
         return if (filter.reversed) !matched else matched

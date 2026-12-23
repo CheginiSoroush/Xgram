@@ -70,7 +70,7 @@ object BotSignInHelper {
     }
 }
 
-/** auth.importBotAuthorization#67a3dcc2 flags:# api_id:int api_hash:string bot_auth_token:string = auth_Authorization */
+/** auth.importBotAuthorization#67a3ff2c flags:# api_id:int api_hash:string bot_auth_token:string = auth_Authorization */
 class BotAuthRequest(private val apiId: Int, private val apiHash: String, private val botAuthToken: String) : TLObject() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
@@ -86,6 +86,8 @@ class BotAuthRequest(private val apiId: Int, private val apiHash: String, privat
     override fun toString(): String = "auth.importBotAuthorization"
 
     companion object {
-        const val CONSTRUCTOR = 0x67a3dcc2
+        // xgram: 0x67a3ff2c per the official TL schema (all layers) — matches LoginHelper.botTokenLogin;
+        // the old 0x67a3dcc2 is not a constructor of any method, so the server always rejected the request
+        const val CONSTRUCTOR = 0x67a3ff2c
     }
 }

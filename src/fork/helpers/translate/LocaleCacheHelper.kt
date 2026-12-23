@@ -87,6 +87,9 @@ object LocaleCacheHelper {
 
     private fun readString(input: DataInputStream): String {
         val len = input.readInt()
+        // xgram: entry count is bounded, but a corrupt/flipped length up to Int.MAX_VALUE made the next
+        // read a multi-GB allocation; UI string translations never come near this bound
+        if (len < 0 || len > 1 shl 20) throw java.io.EOFException("bad string length $len")
         val bytes = ByteArray(len)
         input.readFully(bytes)
         return String(bytes, StandardCharsets.UTF_8)

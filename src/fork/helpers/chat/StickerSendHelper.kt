@@ -52,7 +52,7 @@ object StickerSendHelper {
         for (info in media) {
             if (info.isVideo || info.isLivePhoto || info.searchImage != null || info.inlineResult != null) continue
             val source = info.path ?: continue
-            val sticker = convert(source) ?: continue
+            val sticker = convertCached(source) ?: continue
             info.path = sticker.absolutePath
             info.uri = null
             info.thumbPath = null
@@ -66,6 +66,30 @@ object StickerSendHelper {
             info.videoEditedInfo = null
             info.canDeleteAfter = true
         }
+    }
+
+    // xgram: conversion runs on the UI thread inside prepareSendingMedia (upstream consumes info.path
+    // immediately after), so the first send of an album pays the decode+WEBP cost inline; repeat sends
+    // of the same source now reuse the converted cache instead of re-encoding every time
+    private var lastCacheKey: String? = null
+    private var lastCacheFile: File? = null
+
+    private fun convertCached(path: String): File? {
+        val file = File(path)
+        val key = try {
+            "${file.absolutePath}:${file.lastModified()}:${file.length()}"
+        } catch (e: Throwable) {
+            return convert(path)
+        }
+        if (key == lastCacheKey) {
+            lastCacheFile?.let { if (it.exists()) return it }
+        }
+        val result = convert(path)
+        if (result != null) {
+            lastCacheKey = key
+            lastCacheFile = result
+        }
+        return result
     }
 
     @JvmStatic

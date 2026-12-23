@@ -29,6 +29,10 @@ internal object RestrictedReferenceSender {
 
     private val rejectedSources = ConcurrentHashMap<String, Long>()
     private val failedMessages = ConcurrentHashMap.newKeySet<String>()
+    // xgram: both maps used to grow without bound over a long session — sweep expired source rejections
+    // each round and cap the failed-message set (oldest dropped)
+    private const val FAILED_MESSAGES_CAP = 2048
+    private val failedOrder = ArrayDeque<String>()
 
     private class Outcome(val sent: Boolean, val errorText: String?)
 
@@ -45,6 +49,7 @@ internal object RestrictedReferenceSender {
         hideCaption: Boolean,
     ): List<MessageObject> {
         if (scheduleRepeatPeriod != 0) return batch
+        sweep()
         val peer = MessagesController.getInstance(account).getInputPeer(did) ?: return batch
         val units = splitUnits(batch)
         for ((index, unit) in units.withIndex()) {
@@ -74,6 +79,17 @@ internal object RestrictedReferenceSender {
     private fun sourceKey(account: Int, message: MessageObject) = "$account:${message.dialogId}"
 
     private fun messageKey(account: Int, message: MessageObject) = "$account:${message.dialogId}:${message.id}"
+
+    private fun sweep() {
+        val now = SystemClock.uptimeMillis()
+        rejectedSources.entries.removeIf { now - it.value > REJECT_TTL_MS }
+        synchronized(failedOrder) {
+            while (failedMessages.size > FAILED_MESSAGES_CAP) {
+                val oldest = failedOrder.removeFirstOrNull() ?: break
+                failedMessages.remove(oldest)
+            }
+        }
+    }
 
     private fun isEligible(account: Int, unit: List<MessageObject>): Boolean {
         val now = SystemClock.uptimeMillis()
@@ -211,7 +227,13 @@ internal object RestrictedReferenceSender {
         if (outcome.errorText == TIMEOUT_ERROR || outcome.errorText == NO_RESPONSE_ERROR) return true
         Log.d(TAG, "reference send refused: ${outcome.errorText}")
         if (outcome.errorText != null && FileRefController.isFileRefError(outcome.errorText)) {
-            unit.forEach { failedMessages.add(messageKey(account, it)) }
+            synchronized(failedOrder) {
+                unit.forEach { msg ->
+                    val key = messageKey(account, msg)
+                    failedMessages.add(key)
+                    failedOrder.add(key)
+                }
+            }
         } else if (isSourceRefusal(outcome.errorText)) {
             // xgram: a refusal about the source usually means the whole chat is protected, so stop trying it for a while
             rejectedSources[sourceKey(account, unit[0])] = SystemClock.uptimeMillis()

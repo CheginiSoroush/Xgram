@@ -11,6 +11,7 @@ import org.telegram.messenger.R
 import org.telegram.tgnet.TLRPC
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.Writer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -18,78 +19,105 @@ import java.util.Locale
 internal object ExportHtml {
     private const val PREVIEW_MAX_SIDE = 640
 
-    internal fun build(
+    // xgram: inline base64 previews used to be unlimited — every photo/sticker was decoded, re-compressed
+    // and embedded, so media-heavy chats OOM'd the heap (and spent minutes re-encoding). The preview
+    // budget caps how many get embedded; later media just links to the file next to the HTML.
+    private const val MAX_INLINE_PREVIEWS = 200
+
+    internal fun write(
         session: ExportSession,
         controller: MessagesController,
         title: String,
         items: List<ExportItem>,
-    ): String {
+        out: Writer,
+    ) {
         val byMessage = HashMap<Int, ExportItem>()
         for (item in items) byMessage[item.message.id] = item
-        val sb = StringBuilder()
-        sb.append("<!DOCTYPE html><html><head><meta charset=\"utf-8\">")
-        sb.append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
-        sb.append("<title>").append(esc(title)).append("</title>")
-        sb.append("<style>")
-            .append(":root{color-scheme:light dark}")
-            .append("body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f1f3f5;color:#17242d}")
-            .append(".chat{max-width:760px;margin:0 auto;padding:16px 12px 48px}")
-            .append("h1{font-size:20px;margin:8px 4px 2px}.sub{color:#6a7786;font-size:13px;margin:0 4px 16px}")
-            .append(".msg{background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;box-shadow:0 1px 1px rgba(0,0,0,.06)}")
-            .append(".msg.out{background:#e3fee0}")
-            .append(".info{display:flex;gap:8px;align-items:baseline;font-size:12px;margin-bottom:2px}")
-            .append(".from{font-weight:600;color:#d94b4b}.date{color:#8a97a3;margin-left:auto}")
-            .append(".fwd,.reply{font-size:12px;color:#6a7786;margin:2px 0}")
-            .append(".text{white-space:normal;word-wrap:break-word;font-size:15px;line-height:1.35}")
-            .append(".service{text-align:center;color:#8a97a3;font-size:13px;margin:10px 0;font-style:italic}")
-            .append(".media img,.media video{max-width:100%;max-height:420px;border-radius:8px;display:block;margin:6px 0}")
-            .append("audio{width:100%}.media img.sticker{max-width:180px;max-height:180px}")
-            .append("a.file{display:inline-block;font-size:14px;color:#3a6df0;text-decoration:none;margin:4px 0}")
-            .append(".missing{font-size:13px;color:#b04a4a}")
-            .append("a[href^=\"#m\"]{color:#3a6df0;text-decoration:none}")
-            .append("@media (prefers-color-scheme:dark){body{background:#0f1419;color:#e9eef2}")
-            .append(".msg{background:#1c2733;box-shadow:none}.msg.out{background:#2b4d3a}")
-            .append(".sub,.fwd,.reply{color:#8a97a3}}")
-            .append("</style></head><body><div class=\"chat\">")
-        sb.append("<h1>").append(esc(title)).append("</h1>")
+        out.write("<!DOCTYPE html><html><head><meta charset=\"utf-8\">")
+        out.write("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
+        out.write("<title>")
+        writeEsc(out, title)
+        out.write("</title><style>")
+        out.write(":root{color-scheme:light dark}")
+        out.write("body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f1f3f5;color:#17242d}")
+        out.write(".chat{max-width:760px;margin:0 auto;padding:16px 12px 48px}")
+        out.write("h1{font-size:20px;margin:8px 4px 2px}.sub{color:#6a7786;font-size:13px;margin:0 4px 16px}")
+        out.write(".msg{background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;box-shadow:0 1px 1px rgba(0,0,0,.06)}")
+        out.write(".msg.out{background:#e3fee0}")
+        out.write(".info{display:flex;gap:8px;align-items:baseline;font-size:12px;margin-bottom:2px}")
+        out.write(".from{font-weight:600;color:#d94b4b}.date{color:#8a97a3;margin-left:auto}")
+        out.write(".fwd,.reply{font-size:12px;color:#6a7786;margin:2px 0}")
+        out.write(".text{white-space:normal;word-wrap:break-word;font-size:15px;line-height:1.35}")
+        out.write(".service{text-align:center;color:#8a97a3;font-size:13px;margin:10px 0;font-style:italic}")
+        out.write(".media img,.media video{max-width:100%;max-height:420px;border-radius:8px;display:block;margin:6px 0}")
+        out.write("audio{width:100%}.media img.sticker{max-width:180px;max-height:180px}")
+        out.write("a.file{display:inline-block;font-size:14px;color:#3a6df0;text-decoration:none;margin:4px 0}")
+        out.write(".missing{font-size:13px;color:#b04a4a}")
+        out.write("a[href^=\"#m\"]{color:#3a6df0;text-decoration:none}")
+        out.write("@media (prefers-color-scheme:dark){body{background:#0f1419;color:#e9eef2}")
+        out.write(".msg{background:#1c2733;box-shadow:none}.msg.out{background:#2b4d3a}")
+        out.write(".sub,.fwd,.reply{color:#8a97a3}}")
+        out.write("</style></head><body><div class=\"chat\">")
+        out.write("<h1>")
+        writeEsc(out, title)
+        out.write("</h1>")
         val exported = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
-        sb.append("<div class=\"sub\">")
-            .append(session.collected.size).append(" messages · ")
-            .append(esc(LocaleController.getString(R.string.XgChatExportExported)) ?: "exported")
-            .append(" ").append(esc(exported)).append(" · Xgram</div>")
+        out.write("<div class=\"sub\">")
+        out.write(session.collected.size.toString())
+        out.write(" messages · ")
+        writeEsc(out, LocaleController.getString(R.string.XgChatExportExported))
+        out.write(" ")
+        writeEsc(out, exported)
+        out.write(" · Xgram</div>")
         val timeFmt = SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault())
+        val previewBudget = intArrayOf(MAX_INLINE_PREVIEWS)
         for (m in session.collected.sortedBy { it.date }) {
             if (m.action != null || m is TLRPC.TL_messageService) {
-                sb.append("<div class=\"service\">").append(esc(serviceLabel(m))).append("</div>")
+                out.write("<div class=\"service\">")
+                writeEsc(out, serviceLabel(m))
+                out.write("</div>")
                 continue
             }
-            sb.append("<div class=\"msg").append(if (m.out) " out" else "").append("\" id=\"m")
-                .append(m.id).append("\">")
-            sb.append("<div class=\"info\">")
-            m.from_id?.let { sb.append("<span class=\"from\">").append(esc(ExportPeers.displayName(controller, it))).append("</span>") }
-            sb.append("<span class=\"date\">").append(timeFmt.format(Date(m.date * 1000L))).append("</span></div>")
+            out.write("<div class=\"msg")
+            if (m.out) out.write(" out")
+            out.write("\" id=\"m")
+            out.write(m.id.toString())
+            out.write("\"><div class=\"info\">")
+            m.from_id?.let {
+                out.write("<span class=\"from\">")
+                writeEsc(out, ExportPeers.displayName(controller, it))
+                out.write("</span>")
+            }
+            out.write("<span class=\"date\">")
+            out.write(timeFmt.format(Date(m.date * 1000L)))
+            out.write("</span></div>")
             m.fwd_from?.let { f ->
                 val name = f.from_name?.takeIf { it.isNotEmpty() }
                     ?: f.from_id?.let { ExportPeers.displayName(controller, it) }
                     ?: f.post_author
                 if (!name.isNullOrEmpty()) {
-                    sb.append("<div class=\"fwd\">").append(esc(name)).append("</div>")
+                    out.write("<div class=\"fwd\">")
+                    writeEsc(out, name)
+                    out.write("</div>")
                 }
             }
             m.reply_to?.reply_to_msg_id?.takeIf { it != 0 }?.let {
-                sb.append("<div class=\"reply\"><a href=\"#m").append(it).append("\">&8617;</a></div>")
+                out.write("<div class=\"reply\"><a href=\"#m")
+                out.write(it.toString())
+                out.write("\">&8617;</a></div>")
             }
             if (!m.message.isNullOrEmpty()) {
-                sb.append("<div class=\"text\">").append(esc(m.message).replace("\n", "<br>")).append("</div>")
+                out.write("<div class=\"text\">")
+                writeEsc(out, m.message)
+                out.write("</div>")
             }
-            byMessage[m.id]?.let { sb.append(mediaHtml(it)) }
-            sb.append("</div>")
+            byMessage[m.id]?.let { out.write(mediaHtml(it, previewBudget)) }
+            out.write("</div>")
         }
-        sb.append("</div></body></html>")
-        return sb.toString()
+        out.write("</div></body></html>")
     }
 
-    private fun mediaHtml(item: ExportItem): String {
+    private fun mediaHtml(item: ExportItem, previewBudget: IntArray): String {
         val label = kindLabel(item.kind)
         if (item.overLimit) {
             return "<div class=\"media\"><span class=\"missing\">$label · over size limit</span></div>"
@@ -99,8 +127,10 @@ internal object ExportHtml {
             return "<div class=\"media\"><span class=\"missing\">$label · $why</span></div>"
         }
         val href = item.entryName.split('/').joinToString("/") { esc(Uri.encode(it)) }
+        val canPreview = item.kind == ExportMediaKind.PHOTO || item.kind == ExportMediaKind.STICKER
         // xgram: viewers opened via content:// can't resolve sibling files and may run no scripts, so images show the inline preview and link to the full file
-        val preview = if (item.kind == ExportMediaKind.PHOTO || item.kind == ExportMediaKind.STICKER) inlinePreview(item.file) else null
+        val preview = if (canPreview && previewBudget[0] > 0) inlinePreview(item.file) else null
+        if (preview != null) previewBudget[0]--
         val shown = preview ?: href
         if (item.kind == ExportMediaKind.STICKER) {
             return "<div class=\"media\"><img class=\"sticker\" loading=\"lazy\" src=\"$shown\" alt=\"$label\"></div>"
@@ -115,6 +145,10 @@ internal object ExportHtml {
             else ->
                 "<div class=\"media\"><a class=\"file\" href=\"$href\">$label · ${item.entryName.substringAfterLast('/')}</a></div>"
         }
+    }
+
+    private fun writeEsc(out: Writer, s: String?) {
+        out.write(esc(s))
     }
 
     private fun inlinePreview(file: File?): String? {

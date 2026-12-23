@@ -152,13 +152,16 @@ object RecentChatsSidebar {
     private fun resolved(fragment: BaseFragment, excludeDialogId: Long): List<Pair<Long, Any>> {
         val controller = MessagesController.getInstance(fragment.currentAccount)
         val ids = RecentChatsHelper.entries(fragment.currentAccount)
-        val items = ids.mapNotNull { dialogId ->
+        // xgram: "unlimited" recents still gets a UI cap — thousands of avatar cells would jank every rebuild
+        val items = ids.take(RENDER_CAP).mapNotNull { dialogId ->
             if (dialogId == excludeDialogId) return@mapNotNull null
             val obj: Any = (if (dialogId < 0) controller.getChat(-dialogId) else controller.getUser(dialogId)) ?: return@mapNotNull null
             dialogId to obj
         }
         return items
     }
+
+    private const val RENDER_CAP = 100
 
     private class SidebarView(
         context: Context,

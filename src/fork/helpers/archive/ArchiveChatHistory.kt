@@ -6,6 +6,7 @@ import com.xgram.helpers.archive.EditHistoryHelper.EditEntry
 import com.xgram.helpers.chat.ChatHelper
 import java.util.WeakHashMap
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.telegram.SQLite.SQLiteDatabase
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ChatObject
@@ -506,7 +507,9 @@ object ArchiveChatHistory {
             }
         }
         try {
-            latch.await()
+            // xgram: bounded wait — a storage-queue backlog must not freeze ChatActivity creation;
+            // a cache miss here is cosmetic (the header falls back to the raw id)
+            if (!latch.await(2, TimeUnit.SECONDS)) return
         } catch (e: InterruptedException) {
             return
         }

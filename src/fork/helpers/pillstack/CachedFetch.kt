@@ -15,8 +15,9 @@ internal class CachedFetch<T : Any>(
     private val sync = Any()
     private val pendingCallbacks = ArrayList<Utilities.Callback<T?>>()
     private var requestInFlight = false
-    private var cacheValue: T? = null
-    private var cacheTimestamp = 0L
+    // xgram: written on the fetch queue, read from the UI thread — keep the JMM honest
+    @Volatile private var cacheValue: T? = null
+    @Volatile private var cacheTimestamp = 0L
 
     fun clearCache() {
         cacheTimestamp = 0

@@ -6,6 +6,7 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -48,18 +49,44 @@ class PillStackController(
         if (key != null && key in REFRESH_KEYS) rebuild()
     }
 
+    // xgram: a global focus listener lives on the window-merged observer and would keep the whole
+    // dialogs view subtree alive after the fragment is recreated — track and unregister it
+    private val focusListener = ViewTreeObserver.OnGlobalFocusChangeListener { oldFocus, newFocus ->
+        if (newFocus === editText || oldFocus === editText) updateVisibility()
+    }
+    private var focusObserver: ViewTreeObserver? = null
+
+    private fun registerFocusListener() {
+        val et = editText ?: return
+        if (focusObserver != null) return
+        val vto = et.viewTreeObserver?.takeIf { it.isAlive } ?: return
+        focusObserver = vto
+        vto.addOnGlobalFocusChangeListener(focusListener)
+    }
+
+    private fun unregisterFocusListener() {
+        val vto = focusObserver ?: return
+        focusObserver = null
+        try {
+            if (vto.isAlive) vto.removeOnGlobalFocusChangeListener(focusListener)
+        } catch (_: IllegalStateException) {
+        }
+    }
+
     init {
         host.addView(screenProbe, FrameLayout.LayoutParams(0, 0))
         host.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {
                 attached = true
                 XgConfig.prefs.registerOnSharedPreferenceChangeListener(prefsListener)
+                registerFocusListener()
                 rebuild()
             }
 
             override fun onViewDetachedFromWindow(v: View) {
                 attached = false
                 XgConfig.prefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
+                unregisterFocusListener()
             }
         })
 
@@ -71,9 +98,7 @@ class PillStackController(
             }
         })
         // xgram: use global focus listener instead of setOnFocusChangeListener to avoid clobbering stock handler
-        editText?.viewTreeObserver?.addOnGlobalFocusChangeListener { oldFocus, newFocus ->
-            if (newFocus === editText || oldFocus === editText) updateVisibility()
-        }
+        registerFocusListener()
 
         if (host.isAttachedToWindow) {
             attached = true

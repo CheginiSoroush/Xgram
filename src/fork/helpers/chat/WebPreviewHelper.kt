@@ -7,6 +7,7 @@ import com.xgram.XgConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.tgnet.TLRPC
@@ -105,13 +106,14 @@ object WebPreviewHelper {
                 val regex = Regex("(?<=https?://|\\s|^)" + r.pattern)
                 if (regex.containsMatchIn(url)) {
                     val newUrl = regex.replaceFirst(url, r.replacement)
-                    Log.d("WebPreviewHelper", "replacing url: $url -> $newUrl")
+                    if (BuildVars.LOGS_ENABLED) Log.d("WebPreviewHelper", "replacing url: $url -> $newUrl")
                     return newUrl
                 }
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
+                // xgram: Throwable, not Exception — catastrophic-backtracking patterns throw StackOverflowError
             }
         }
-        Log.d("WebPreviewHelper", "not replacing url: $url")
+        if (BuildVars.LOGS_ENABLED) Log.d("WebPreviewHelper", "not replacing url: $url")
         return url
     }
 }

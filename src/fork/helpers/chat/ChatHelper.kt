@@ -1417,38 +1417,42 @@ object ChatHelper {
             if (!ext.isNullOrEmpty()) plainName += ext
         }
         val name = FileLoader.getDocumentFileName(document)?.takeIf { it.isNotEmpty() } ?: plainName
+        val scratchName = "xg_save_${message.dialogId}_${message.id}_$plainName"
+        val isEncrypted = source.name.endsWith(".enc")
+        val mime = document?.mime_type
 
-        val scratch = if (source.name.endsWith(".enc")) {
-            val keyFile = File(FileLoader.getInternalCacheDir(), source.name + ".key")
-            if (!keyFile.exists()) return
-            val out = File(
-                FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) ?: return,
-                "xg_save_${message.dialogId}_${message.id}_$plainName",
-            )
-            if (!decryptOneTimeFile(source, keyFile, out)) {
-                out.delete()
-                return
+        // xgram: decrypt/copy runs off the UI thread (a large one-time video used to ANR the app);
+        // preserve mode suppresses every local-media deletion path (save-self-destruct.patch) so the
+        // source cannot vanish mid-copy; the save itself is re-posted to the UI thread
+        Utilities.globalQueue.postRunnable {
+            val scratch = if (isEncrypted) {
+                val keyFile = File(FileLoader.getInternalCacheDir(), source.name + ".key")
+                if (!keyFile.exists()) return@postRunnable
+                val out = File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) ?: return@postRunnable, scratchName)
+                if (!decryptOneTimeFile(source, keyFile, out)) {
+                    out.delete()
+                    return@postRunnable
+                }
+                out
+            } else if (copyFirst) {
+                val out = File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) ?: return@postRunnable, scratchName)
+                try {
+                    source.copyTo(out, overwrite = true)
+                } catch (e: Throwable) {
+                    out.delete()
+                    return@postRunnable
+                }
+                out
+            } else {
+                null
             }
-            out
-        } else if (copyFirst) {
-            val out = File(
-                FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) ?: return,
-                "xg_save_${message.dialogId}_${message.id}_$plainName",
-            )
-            try {
-                source.copyTo(out, overwrite = true)
-            } catch (e: Throwable) {
-                out.delete()
-                return
-            }
-            out
-        } else {
-            null
-        }
 
-        MediaController.saveFile((scratch ?: source).absolutePath, parent, type, name, document?.mime_type) { uri ->
-            scratch?.delete()
-            if (!silent) BulletinFactory.of(activity).createDownloadBulletin(bulletinType, 1, activity.themeDelegate).show()
+            AndroidUtilities.runOnUIThread {
+                MediaController.saveFile((scratch ?: source).absolutePath, parent, type, name, mime) { _ ->
+                    scratch?.delete()
+                    if (!silent) BulletinFactory.of(activity).createDownloadBulletin(bulletinType, 1, activity.themeDelegate).show()
+                }
+            }
         }
     }
 

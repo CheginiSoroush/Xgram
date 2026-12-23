@@ -65,9 +65,10 @@ object NotificationsHelper {
     /** drops a message already shown, like a push the full message or an edit now hides */
     @JvmStatic
     fun removeFromNotifications(messageObject: MessageObject) {
-        val channelId = messageObject.messageOwner.peer_id.channel_id
+        // xgram: pushMessagesDict is keyed by dialogId (see removeDeletedMessagesFromNotifications) —
+        // the old channel-only key silently no-oped for private chats and basic groups
         val ids = LongSparseArray<ArrayList<Int>>()
-        ids.put(if (channelId != 0L) -channelId else 0L, arrayListOf(messageObject.id))
+        ids.put(messageObject.dialogId, arrayListOf(messageObject.id))
         NotificationsController.getInstance(messageObject.currentAccount).removeDeletedMessagesFromNotifications(ids, false)
     }
 

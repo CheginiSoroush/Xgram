@@ -774,3 +774,89 @@ xgramchecker کامل ok (۴ آیتم PLUGINS/CLOUD از قبل معلول بو�
 - [x] DrKLO/Telegram → TelegramMessenger/Telegram-Android (rename رسمی آپستریم؛ redirect کار می‌کند ولی رفرنس‌ها آپدیت شدند): README ×4، FEATURES ×1، config.ts upstreamUrl، sandbox-recovery ×2 — grep حالا صفر باقی‌مانده
 
 **حکم راند ۱۱:** خط آپستریم‌نگاری حالا version-accurate و مقاوم به churn است؛ v0.0.28/29 «metadata-only» ثبت شدند و هیچ کار پورت تازه‌ای از Hush نمی‌آید؛ ۳ پچ dev آپستریم (v0.0.30-prep) منتظر ریلیز می‌مانند تا ledger ببینندشان. CI sync-hush فردا صبح (04:30 UTC) اولین ران با منطق جدید را می‌گیرد.
+
+## راند ۱۲ — ممیزی خوشه‌های باقی‌ماندهٔ fork Kotlin (۲۰۲۶-۱۲-۲۳، فرمان کاربر «بخش دیگه هم بررسی کن» + اختیار کامل)
+دامنه: بزرگ‌ترین بلوک کاتلینِ فورکِ هنوز هرگز مستقیم ممیزی‌نشده — چهار عامل ممیزی موازی روی
+کاتلین‌های src/fork/helpers خارج از دامنهٔ راندهای ۴ تا ۹ (خوشه‌های chat/export ۸۷ فایل ~۱۸هزار خط،
+dialogs+media+download+inline+player ۸۱ فایل ~۱۶هزار خط، theme+font+icons+pillstack+ظاهری ~۱۱هزار خط،
+feed/archive/profile/translate/account-export/خوشه‌های کوچک + فایل‌های ریشهٔ helpers ~۲۲هزار خط؛
+در مجموع ~۲۷۰ فایل ~۶۷هزار خط). هر یافته پیش از فیکس سطربه‌سطر در کد واقعی راستی‌آزمایی شد —
+دو ادعای عامل ممیزی رد یا وارونه شد.
+- [x] **دو حکم وارونه/ردشده راستی‌آزمایی شدند (درس راند‌های قبل، دوباره تکرار شد):**
+  1) ادعای HIGH «کامیتور TL ورود بات‌تکن LoginHelper غلط است» — وارونه بود: اسکیمای رسمی در هر
+     ۲۳۷ لایهٔ TLScheme آپ‌استریم (mapping با auth.sendCode راستی‌آزمایی شد) `auth.importBotAuthorization#67a3ff2c`
+     را می‌دهد و LoginHelper دقیقاً همان را دارد؛ **پلاگین معیوب خودمان بود**:
+     `BotSignInHelper.BotAuthRequest` از `0x67a3dcc2` استفاده می‌کرد که هیچ متدی در هیچ لایه‌ای ندارد
+     → دکمهٔ «ورود با بات‌تکن» صفحهٔ لاگین (پچ bot-token-signin) همیشه با خطای سرور جواب می‌گرفت
+     → فیکس شد (۰x67a3dcc2 → 0x67a3ff2c + KDoc).
+  2) ادعای «خط CSS خراب aref^ در ExportHtml» — فالس-پوزیتیو نمایشی بود؛ هگزدامپ هر دو نسخهٔ
+     HEAD و کاری `a[href^=` سالم را نشان داد (هوموگلیف‌نما در خروجی diff).
+- [x] ۱۷ فایل فیکس در ۲۴ فایل (+372/−164، کمیت بدون تگ `[release]`):
+  1) BotSignInHelper: کامیتور TL ورود بات‌تکن غلط → همیشه رد سرور (بالا، HIGH)
+  2) NotificationsHelper.removeFromNotifications: کلید فقط channel_id بود → برای چت خصوصی/گروه پایه
+     key=0L → pushMessagesDict.get(0)=null → حذف نوتیفیکیشنِ پیام فیلترشده ساکت no-op می‌شد؛
+     حالا با messageObject.getDialogId() کلید می‌خورد (سمنتیک آپ‌استریم تأیید شد) — MED
+  3) ChatHelper.saveOneTimeMedia: decrypt/copy کل فایل (.enc رمزنگاری‌شده تا ۲۰۰MB) روی UI thread
+     در منوی Save و مسیر autoSave بستن ویوئر → ANR چندثانیه‌ای؛ حالا روی Utilities.globalQueue و
+     saveFile دوباره به UI — امنیت ریسک حذف همزمان هم بررسی شد: در مود preserve همهٔ مسیرهای
+     حذف لوکال (emptyMessagesMedia/putMessageMediaToDelete/sendSecretMediaDelete/filterTimedDeletions)
+     توسط save-self-destruct.patch ساکت شده‌اند، پس فایل وسط کپی غیب نمی‌شود — MED
+  4) خروجی HTML چت اکسپورت (ExportHtml): کل سند + همهٔ پیش‌نمایش‌های base64 عکس (۶۴۰px JPEG)
+     در یک StringBuilder → چت‌های پرمدیا OOM؛ حالا استریم به BufferedWriter + سقف ۲۰۰ پیش‌نمایش
+     اینلاین (بقیه لینک فایل کنار HTML) — MED
+  5) خروجی JSON چت اکسپورت (ExportJson): JSONObject.toString(2) کل تاریخچه → چند کپی heap؛
+     حالا استریم message-by-message با android.util.JsonWriter (Int → Long صریح؛ JsonWriter اندروید
+     value(Number) ندارد) — MED
+  6) RegexFilterHelper.isMatch + TextCleanerHelper.findCuts + WebPreviewHelper.applyReplacements:
+     catch (Exception) یک StackOverflowError پترن‌های backtracking (از importJson اشتراکی) را نمی‌گیرد
+     → کرش پروسه روی هر bind پیام؛ همه → catch (Throwable) — MED
+  7) MessageDetailsHelper: METADATA_KEY_VIDEO_FRAME_COUNT (اسکن کامل کانتینر روی بعضی دستگاه‌ها)
+     همگام روی UI thread موقع باز شدن منوی جزئیات ویدیوی بزرگ → حالا کش frameRate به‌کلیدی
+     path+mtime+size، محاسبه پس‌زمینه؛ باز شدن سرد از KEY_FRAME_RATE کانتینر استفاده می‌کند — MED
+  8) CachePill: اگر کاربر حین walkِ کش، Storage → Cache را بازبسته باشد، آپ‌استریم callback را با
+     canceled=true ساکت می‌کند → لچ `calculating` تا مرگ پروسه گیر می‌کرد؛ حالا گارد stale
+     (canceled || >8دقیقه) در onUpdateData لچ را می‌شکند — MED
+  9) PillStackController: لیسنر GlobalFocusChangeListener هرگز unregister نمی‌شد → نشت کل ساب‌تری
+     ویو DialogsActivity در هر recreate؛ حالا با register/unregister متقارن در attach/detach — MED
+  10) PhotoViewerHelper.ensureEditSourceSnapshot: کپی کامل عکس ۱۰-۲۵MB روی UI thread هنگام ورود به
+      ادیت → ج Freeze/StrictMode؛ حالا روی globalQueue + runOnUIThread، تا رسیدن snapshot همان path
+      اصل استفاده می‌شود (getEditSourcePath قبلاً fallback دارد) — LOW
+  11) StickerSendHelper: تبدیل WEBP_LOSSLESS آلبوم روی UI thread (مسیر prepareSendingMedia استریم را
+      بلافاصله مصرف می‌کند؛ async کامل نیازمند جراحی پچ است — deferred) → کش تبدیل per-source
+      (path+mtime+size) اضافه شد تا ارسال دوباره مجانی شود — LOW (بخشی)
+  12) TimeZones: پایهٔ آفست `teh/تهرن` 3h بود → هر نتیجهٔ `teh±N` نیم‌ساعت غلط (IST = UTC+03:30،
+      DST از ۲۰۲۲ حذف شده؛ مسیر ZoneId همین را می‌داد، دو مسیر با هم ناسازگار) → 210 دقیقه — LOW
+  13) FontImportHelper: اتمام دانلود آلبوم با HashSet یکسان‌سازی می‌کرد → دو سند هم‌نام = early finish
+      با فایل گمشده و شیت نصب ناقص؛ حالا شمارش per-name + گارد ایونت بی‌ربط — LOW
+  14) CachedFetch: cacheValue/cacheTimestamp بین صف fetch و UI بدون @Volatile — LOW
+  15) FontBootGuard: دو `commit()` همگام روی main thread در بوت → apply — LOW
+  16) RecentChatsHelper.showPopup + RecentChatsSidebar.rebuild: ستینگ «نامحدود» یعنی رندر هر چتِ
+      بازشدهٔ تاریخ روی UI thread → کپ رندر ۱۰۰ ردیف (ذخیره‌سازی همچنان نامحدود) — LOW
+  17) LocaleCacheHelper.readString: طول بدون کران → فایل cache خراب می‌توانست تخصیص چندگیگابایتی
+      بخواهد → کران 1MB + EOFException صریح — LOW
+  18) ArchiveChatHistory.ensurePeer: latch.await() بی‌کران روی main در ساخت ChatActivity پشت صف
+      storage → await(2s) — LOW
+  19) RestrictedReferenceSender: rejectedSources/failedMessages بی‌کران رشد می‌کردند → sweep
+      TTL هر راند + کپ 2048 با تخلیهٔ FIFO — LOW
+  20) ChatExportHelper.active + SelfReactionWipeHelper.running: کلید فقط dialogId → هم‌دیالوگ بین
+      دو اکانت no-op/ادغام شمارنده → کلید (account, dialog) — LOW
+- [x] deferred مستندشده (سیاست/طراحی، نه باگ کد):
+  * اکانت‌تکیت اپ‌استریم Md3PlayerSheet: آبزرور فقط NotificationCenter اکانتِ پیامِ فعلی — دقیقاً
+    همان الگوی AudioPlayerAlert آپ‌استریم؛ فیکس یعنی ناظر همهٔ اکانت‌ها (تغییر رفتار موظف) — رد شد
+  * AccountTakeoutHelper: نوشتن خروجی شخصی در Downloads عمومی — هم‌تراز Telegram Desktop و با
+    «Show folder» تعمدی است؛ پیشنهاد app-private + share به راند تصمیم محصول
+  * SleepTimerHelper: waitingForTrackEnd اگر پخش به‌غیر از پایان ترک قطع شود، پایان ترکِ بعدی
+    (حتی ساعت‌ها بعد) را می‌گیرد — فیکس درست نیازمند هک اضافی MediaController؛ تعویق
+  * StickerSendHelper ارسال اول آلبوم همچنان inline (فقط کش تکرار مجانی شد) — async واقعی نیازمند
+    تغییر جریان send-as-sticker.patch؛ تعویق
+  * FontLibrary.loadStorage روی main در بوت (رندر StrictMode متناسب با تعداد فونت) — تعویق
+- [x] اعتبارسنجی: check-translations صفر مشکل (۹ لوکال، ۲۶۹۲ کلید)، lint-patches بیس‌لاین دقیق
+      (۲+۱۳۷)، xgramchecker --res-only پاس، check-plugin-syntax پاس؛ Kotlin فقط در CI کامپایل می‌شود
+      — ریسک‌های API تک‌تک در /tmp/upstream-pin (پین 4a0740dc) چک شد: FileLoader.getDirectory فقط
+      static است، Utilities.globalQueue هست، MediaController.saveFile خودش threading داخلی دارد و
+      onSaved را با runOnUIThread می‌فرستد، CacheControlActivity.canceled عمومی و volatile است
+- تست دستگاهی سمت کاربر پیشنهادی: ورود با بات‌تکن از صفحهٔ لاگین (اولین بار واقعاً سبز)، سیو/شر
+      مدیای یک‌بارمصرف ویدیوی بزرگ (بدون فریز)، خروجی HTML از چت پرعکس (بدون کرش، پیش‌نمایش تا ۲۰۰
+      مورد)، فیلتر regex با پترن عجیب ایمپورت‌شده (بدون کرش)، Details ویدیوی بزرگ محلی (باز شدن فوری)،
+      pill کش بعد از بازبسته‌کردن صفحهٔ Cache (ریفرش کار می‌کند)، حذف پیام فیلترشدهٔ چت خصوصی از
+      نوتیفیکیشن (شید واقعاً پاک می‌شود)، `teh+1` (۳۰:۳۰+UTC صحیح)

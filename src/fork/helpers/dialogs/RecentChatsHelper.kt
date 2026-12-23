@@ -46,6 +46,9 @@ object RecentChatsHelper {
     private val cache = SparseArray<LinkedList<Long>>()
     private val listeners = ArrayList<Runnable>()
 
+    // xgram: the storage limit can be "unlimited", but the popup UI builds one row per chat
+    private const val MAX_RENDERED_ROWS = 100
+
     private fun limit(): Int = XgConfig.RECENT_CHATS_LIMIT.value.let { if (it <= 0) Int.MAX_VALUE else it }
 
     fun addListener(r: Runnable) { synchronized(listeners) { listeners.add(r) } }
@@ -180,7 +183,8 @@ object RecentChatsHelper {
         val currentAccount = fragment.currentAccount
         val context = fragment.parentActivity ?: return
         val fragmentView = fragment.fragmentView ?: return
-        val dialogs = synchronized(cache) { ArrayList(listFor(currentAccount)) }
+        // xgram: "unlimited" recents still gets a UI cap — the popup builds one row per chat on the UI thread
+        val dialogs = synchronized(cache) { ArrayList(listFor(currentAccount)).take(MAX_RENDERED_ROWS) }
         if (dialogs.isEmpty()) return
 
         val layout = object : ActionBarPopupWindow.ActionBarPopupWindowLayout(context, R.drawable.popup_fixed_alert4, fragment.getResourceProvider()) {

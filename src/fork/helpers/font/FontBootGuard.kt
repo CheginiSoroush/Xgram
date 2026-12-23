@@ -31,7 +31,7 @@ object FontBootGuard {
             FileLog.e("$TAG: startup did not survive $fails time(s) with a custom font (java crash=$javaCrashed), resetting fonts")
             FontHelper.resetAppFont()
             FontHelper.resetMonoFont()
-            prefs.edit().putInt("fails", 0).commit()
+            prefs.edit().putInt("fails", 0).apply()
             AndroidUtilities.runOnUIThread({
                 try {
                     Toast.makeText(
@@ -44,7 +44,8 @@ object FontBootGuard {
             }, 2500)
             return
         }
-        prefs.edit().putInt("fails", fails + 1).putLong("stamp", System.currentTimeMillis()).commit()
+        // xgram: apply, not commit — the crash we are detecting happens well after this write lands
+        prefs.edit().putInt("fails", fails + 1).putLong("stamp", System.currentTimeMillis()).apply()
         Utilities.globalQueue.postRunnable({ prefs.edit().putInt("fails", 0).apply() }, SURVIVE_MS)
     }
 

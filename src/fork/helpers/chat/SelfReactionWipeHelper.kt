@@ -18,7 +18,8 @@ object SelfReactionWipeHelper {
     private const val PAGE_SIZE = 100
     private const val REMOVE_DELAY_MS = 400L
 
-    private val running = HashSet<Long>()
+    // xgram: keyed by account+dialog — the same peer id can exist on two accounts
+    private val running = HashSet<Pair<Int, Long>>()
 
     @JvmStatic
     fun confirmAndDelete(fragment: BaseFragment, account: Int, dialogId: Long) {
@@ -32,7 +33,7 @@ object SelfReactionWipeHelper {
     }
 
     private fun start(fragment: BaseFragment, account: Int, dialogId: Long) {
-        if (!running.add(dialogId)) return
+        if (!running.add(account to dialogId)) return
         BulletinFactory.of(fragment)
             .createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.XgDeleteMyReactionsStarted))
             .show()
@@ -130,7 +131,7 @@ object SelfReactionWipeHelper {
         }
 
         private fun finish() {
-            running.remove(dialogId)
+            running.remove(account to dialogId)
             val fragment = fragmentRef.get() ?: return
             val text = if (removed > 0) {
                 LocaleController.formatString(R.string.XgDeleteMyReactionsDone, removed)

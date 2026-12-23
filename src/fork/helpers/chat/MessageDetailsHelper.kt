@@ -42,9 +42,15 @@ import org.telegram.ui.ProfileActivity
 import java.io.File
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 
 object MessageDetailsHelper {
+
+    // xgram: METADATA_KEY_VIDEO_FRAME_COUNT can force a full container scan on some devices —
+    // seconds of frozen UI when the details submenu opens on a large local video. Compute once on a
+    // background queue and reuse; a cold open falls back to the container's KEY_FRAME_RATE.
+    private val frameRateCache = ConcurrentHashMap<String, Float>()
 
     data class DetailItem(
         val title: CharSequence,
@@ -739,11 +745,27 @@ object MessageDetailsHelper {
                 extractor.release()
 
                 if (isVideo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    withRetriever { r ->
-                        r.setDataSource(filePath)
-                        val fc = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull() ?: 0L
-                        val dur = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-                        if (fc > 0 && dur > 0) frameRate = (fc / (dur / 1000.0)).toFloat()
+                    val cacheFile = File(filePath)
+                    val cacheKey = try {
+                        "${cacheFile.absolutePath}:${cacheFile.lastModified()}:${cacheFile.length()}"
+                    } catch (_: Throwable) {
+                        filePath
+                    }
+                    val cachedRate = frameRateCache[cacheKey]
+                    if (cachedRate != null && cachedRate > 0f) {
+                        frameRate = cachedRate
+                    } else {
+                        Utilities.globalQueue.postRunnable {
+                            try {
+                                withRetriever { r ->
+                                    r.setDataSource(filePath)
+                                    val fc = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull() ?: 0L
+                                    val dur = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                                    if (fc > 0 && dur > 0) frameRateCache[cacheKey] = (fc / (dur / 1000.0)).toFloat()
+                                }
+                            } catch (_: Throwable) {
+                            }
+                        }
                     }
                 }
             } catch (_: Exception) {}

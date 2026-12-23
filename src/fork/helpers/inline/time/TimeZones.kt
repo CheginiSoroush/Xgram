@@ -15,7 +15,7 @@ object TimeZones {
     private const val MAX_SCAN = 64
     private const val MAX_ZONE_WORDS = 3
     private const val MOSCOW_OFFSET_HOURS = 3
-    private const val TEHRAN_OFFSET_HOURS = 3
+    private const val TEHRAN_OFFSET_MINUTES = 210 // xgram: Iran abolished DST in 2022 — IST is UTC+03:30
     private const val MAX_OFFSET_HOURS = 18
 
     private val targetMarkers = setOf("в", "во", "на", "to", "in", "به", "در")
@@ -229,7 +229,7 @@ object TimeZones {
         val match = offsetPattern.matchEntire(key) ?: return null
         val base = when (match.groupValues[1]) {
             "msk", "мск" -> MOSCOW_OFFSET_HOURS * 60
-            "تهرن", "teh" -> TEHRAN_OFFSET_HOURS * 60
+            "تهرن", "teh" -> TEHRAN_OFFSET_MINUTES
             else -> 0
         }
         val hours = match.groupValues[3].toInt()

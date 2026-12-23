@@ -52,7 +52,14 @@ object FontImportHelper {
             onDone(collectFiles())
             return
         }
-        val names = pending.mapTo(HashSet()) { FileLoader.getAttachFileName(it.document) }
+        // xgram: per-name occurrence counts, not a Set — two pending documents can share one attach
+        // name, and the set collapsed them into an early finish with missing files (also: a failed
+        // load decrements too, which is fine because collectFiles() below re-verifies every file)
+        val names = HashMap<String, Int>()
+        for (msg in pending) {
+            val name = FileLoader.getAttachFileName(msg.document) ?: continue
+            names[name] = (names[name] ?: 0) + 1
+        }
         val center = NotificationCenter.getInstance(account)
         val progress = AlertDialog(activity, AlertDialog.ALERT_TYPE_SPINNER)
         val observer = object : NotificationCenter.NotificationCenterDelegate {
@@ -62,7 +69,15 @@ object FontImportHelper {
             }
 
             override fun didReceivedNotification(id: Int, account: Int, vararg args: Any?) {
-                if (!names.remove(args.getOrNull(0) as? String) || names.isNotEmpty()) return
+                val name = args.getOrNull(0) as? String ?: return
+                val left = (names[name] ?: 0) - 1
+                if (left < 0) return // xgram: unrelated download, not one of ours
+                if (left > 0) {
+                    names[name] = left
+                    return
+                }
+                names.remove(name)
+                if (names.isNotEmpty()) return
                 detach()
                 progress.dismiss()
                 onDone(collectFiles())

@@ -31,7 +31,9 @@ import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.Components.BulletinFactory
 import java.io.File
 import java.io.FileInputStream
+import java.io.BufferedWriter
 import java.io.FileOutputStream
+import java.io.OutputStreamWriter
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -52,11 +54,12 @@ object ChatExportHelper {
         NotificationCenter.fileLoadProgressChanged,
     )
 
-    private val active = HashMap<Long, ExportSession>()
+    // xgram: keyed by account+dialog — the same peer id can exist on two accounts
+    private val active = HashMap<Pair<Int, Long>, ExportSession>()
 
     @JvmStatic
     fun start(fragment: BaseFragment, currentAccount: Int, dialogId: Long) {
-        if (active.containsKey(dialogId)) return
+        if (active.containsKey(currentAccount to dialogId)) return
         val controller = MessagesController.getInstance(currentAccount)
         if (controller.getInputPeer(dialogId) == null) {
             BulletinFactory.of(fragment).createErrorBulletin(
@@ -77,7 +80,7 @@ object ChatExportHelper {
     ) {
         val session = ExportSession(fragment, currentAccount, dialogId)
         session.options = options
-        active[dialogId] = session
+        active[currentAccount to dialogId] = session
         val context = fragment.parentActivity
         if (context != null) {
             session.dialog = AlertDialog.Builder(context)
@@ -86,7 +89,7 @@ object ChatExportHelper {
                 .setNegativeButton(LocaleController.getString(R.string.Cancel)) { _, _ ->
                     session.aborted = true
                     cleanupObservers(session)
-                    active.remove(dialogId)
+                    active.remove(currentAccount to dialogId)
                 }
                 .create()
                 .apply {
@@ -150,7 +153,7 @@ object ChatExportHelper {
 
     private fun finishWithError(session: ExportSession, error: String?) {
         session.finished = true
-        active.remove(session.dialogId)
+        active.remove(session.account to session.dialogId)
         session.dialog?.dismiss()
         val msg = error?.takeIf { it.isNotEmpty() }
             ?: LocaleController.getString(R.string.XgChatExportFailed)
@@ -446,7 +449,10 @@ object ChatExportHelper {
                         item.failed = true
                     }
                 }
-                html.writeText(ExportHtml.build(session, controller, title, items), Charsets.UTF_8)
+                // xgram: stream instead of building the whole document in memory (media-heavy chats OOM'd)
+                BufferedWriter(OutputStreamWriter(FileOutputStream(html), Charsets.UTF_8), 64 * 1024).use { writer ->
+                    ExportHtml.write(session, controller, title, items, writer)
+                }
                 MediaScannerConnection.scanFile(ApplicationLoader.applicationContext, arrayOf(html.absolutePath), arrayOf("text/html"), null)
                 null
             } catch (e: Exception) {
@@ -454,7 +460,7 @@ object ChatExportHelper {
                 e.message ?: e.javaClass.simpleName
             }
             AndroidUtilities.runOnUIThread {
-                active.remove(session.dialogId)
+                active.remove(session.account to session.dialogId)
                 session.dialog?.dismiss()
                 if (err != null) {
                     BulletinFactory.of(session.fragment).createErrorBulletin(err).show()
@@ -476,7 +482,10 @@ object ChatExportHelper {
             val file = ExportFiles.uniqueFile(root, "${ExportFiles.safeTitle(title)}-$date$FILENAME_SUFFIX")
             val err = try {
                 if (!root.exists() && !root.mkdirs()) throw Exception("cannot create $root")
-                file.writeText(ExportJson.build(session, controller, title), Charsets.UTF_8)
+                // xgram: stream message-by-message instead of one giant JSONObject.toString
+                BufferedWriter(OutputStreamWriter(FileOutputStream(file), Charsets.UTF_8), 64 * 1024).use { writer ->
+                    ExportJson.write(session, controller, title, writer)
+                }
                 MediaScannerConnection.scanFile(ApplicationLoader.applicationContext, arrayOf(file.absolutePath), arrayOf("application/json"), null)
                 null
             } catch (e: Exception) {
@@ -484,7 +493,7 @@ object ChatExportHelper {
                 e.message ?: e.javaClass.simpleName
             }
             AndroidUtilities.runOnUIThread {
-                active.remove(session.dialogId)
+                active.remove(session.account to session.dialogId)
                 session.dialog?.dismiss()
                 if (err != null) {
                     BulletinFactory.of(session.fragment).createErrorBulletin(err).show()

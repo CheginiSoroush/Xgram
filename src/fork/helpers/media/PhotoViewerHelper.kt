@@ -21,6 +21,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
+import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenuItem
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem
@@ -42,23 +43,32 @@ object PhotoViewerHelper {
 
     private var lastAvatarsDialogId: Long = 0L
 
+    // xgram: the snapshot copy used to run on the UI thread from PhotoViewer.switchToEditMode —
+    // a full-size camera photo (10-25 MB) froze the viewer for hundreds of ms. Copy on a queue;
+    // getEditSourcePath() falls back to entry.path until the snapshot lands.
+    private var snapshotInFlight = false
+
     @JvmStatic
     fun ensureEditSourceSnapshot(entry: MediaController.MediaEditState) {
-        if (entry.isVideo || entry.xg_editSourcePath?.let { File(it).isFile } == true) return
+        if (entry.isVideo || snapshotInFlight || entry.xg_editSourcePath?.let { File(it).isFile } == true) return
         val source = entry.path?.let(::File)?.takeIf { it.isFile } ?: return
         val snapshot = File(
-            FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE),
+            FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) ?: return,
             "${SharedConfig.getLastLocalId()}_xg_edit_source.${source.extension.ifEmpty { "jpg" }}",
         )
-        try {
-            if (AndroidUtilities.copyFile(source, snapshot)) {
-                entry.xg_editSourcePath = snapshot.absolutePath
-            } else {
-                snapshot.delete()
+        snapshotInFlight = true
+        Utilities.globalQueue.postRunnable {
+            val ok = try {
+                AndroidUtilities.copyFile(source, snapshot)
+            } catch (e: Throwable) {
+                FileLog.e(e)
+                false
             }
-        } catch (e: Exception) {
-            snapshot.delete()
-            FileLog.e(e)
+            if (!ok) snapshot.delete()
+            AndroidUtilities.runOnUIThread {
+                snapshotInFlight = false
+                if (ok) entry.xg_editSourcePath = snapshot.absolutePath
+            }
         }
     }
 

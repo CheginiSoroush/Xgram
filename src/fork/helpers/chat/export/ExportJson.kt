@@ -1,63 +1,68 @@
 package com.xgram.helpers.chat.export
 
-import org.json.JSONArray
-import org.json.JSONObject
+import android.util.JsonWriter
 import org.telegram.messenger.MessagesController
 import org.telegram.tgnet.TLRPC
+import java.io.Writer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
 internal object ExportJson {
-    internal fun build(session: ExportSession, controller: MessagesController, title: String): String {
-        val root = JSONObject()
-        root.put("xgram_export", 1)
-        root.put("type", "chat_export")
-        root.put("dialog_id", session.dialogId)
-        root.put("title", title)
-        root.put(
-            "export_date",
+    // xgram: used to build the whole document in memory (JSONObject.toString of every message), which
+    // peaked at multiple heap copies for long chats; now streams message-by-message to the file
+    internal fun write(session: ExportSession, controller: MessagesController, title: String, out: Writer) {
+        val writer = JsonWriter(out)
+        writer.setIndent("  ")
+        writer.beginObject()
+        writer.name("xgram_export").value(1L)
+        writer.name("type").value("chat_export")
+        writer.name("dialog_id").value(session.dialogId)
+        writer.name("title").value(title)
+        writer.name("export_date").value(
             SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
                 .apply { timeZone = TimeZone.getTimeZone("UTC") }
                 .format(Date())
         )
-        val arr = JSONArray()
+        writer.name("messages")
+        writer.beginArray()
         for (message in session.collected.sortedBy { it.date }) {
-            arr.put(messageJson(controller, message))
+            writeMessage(writer, controller, message)
         }
-        root.put("messages", arr)
-        return root.toString(2)
+        writer.endArray()
+        writer.endObject()
+        writer.flush()
     }
 
-    private fun messageJson(controller: MessagesController, m: TLRPC.Message): JSONObject {
-        val o = JSONObject()
-        o.put("id", m.id)
-        o.put("date", m.date)
+    private fun writeMessage(w: JsonWriter, controller: MessagesController, m: TLRPC.Message) {
+        w.beginObject()
+        w.name("id").value(m.id.toLong())
+        w.name("date").value(m.date.toLong())
         m.from_id?.let {
-            o.put("from_id", ExportPeers.peerId(it))
-            o.put("from_name", ExportPeers.displayName(controller, it))
+            w.name("from_id").value(ExportPeers.peerId(it))
+            w.name("from_name").value(ExportPeers.displayName(controller, it))
         }
-        if (!m.message.isNullOrEmpty()) o.put("text", m.message)
-        if (m.edit_date != 0) o.put("edit_date", m.edit_date)
-        if (m.pinned) o.put("pinned", true)
-        if (m.out) o.put("out", true)
-        if (m.via_bot_id != 0L) o.put("via_bot_id", m.via_bot_id)
-        if (m.views != 0) o.put("views", m.views)
-        if (m.forwards != 0) o.put("forwards", m.forwards)
-        m.reply_to?.let { o.put("reply_to_msg_id", it.reply_to_msg_id) }
+        if (!m.message.isNullOrEmpty()) w.name("text").value(m.message)
+        if (m.edit_date != 0) w.name("edit_date").value(m.edit_date.toLong())
+        if (m.pinned) w.name("pinned").value(true)
+        if (m.out) w.name("out").value(true)
+        if (m.via_bot_id != 0L) w.name("via_bot_id").value(m.via_bot_id)
+        if (m.views != 0) w.name("views").value(m.views.toLong())
+        if (m.forwards != 0) w.name("forwards").value(m.forwards.toLong())
+        m.reply_to?.let { w.name("reply_to_msg_id").value(it.reply_to_msg_id.toLong()) }
         m.fwd_from?.let { f ->
-            o.put("forwarded", true)
+            w.name("forwarded").value(true)
             f.from_id?.let {
-                o.put("forwarded_from_id", ExportPeers.peerId(it))
-                o.put("forwarded_from_name", ExportPeers.displayName(controller, it))
+                w.name("forwarded_from_id").value(ExportPeers.peerId(it))
+                w.name("forwarded_from_name").value(ExportPeers.displayName(controller, it))
             }
-            f.from_name?.takeIf { it.isNotEmpty() }?.let { o.put("forwarded_from_name", it) }
-            f.post_author?.takeIf { it.isNotEmpty() }?.let { o.put("forwarded_post_author", it) }
+            f.from_name?.takeIf { it.isNotEmpty() }?.let { w.name("forwarded_from_name").value(it) }
+            f.post_author?.takeIf { it.isNotEmpty() }?.let { w.name("forwarded_post_author").value(it) }
         }
-        mediaType(m.media)?.let { o.put("media", it) }
-        m.action?.let { o.put("service_action", it.javaClass.simpleName.removePrefix("TL_")) }
-        return o
+        mediaType(m.media)?.let { w.name("media").value(it) }
+        m.action?.let { w.name("service_action").value(it.javaClass.simpleName.removePrefix("TL_")) }
+        w.endObject()
     }
 
     private fun mediaType(media: TLRPC.MessageMedia?): String? = when (media) {

@@ -9,6 +9,7 @@ import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import com.xgram.helpers.pillstack.PillType
+import android.os.SystemClock
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
@@ -28,6 +29,7 @@ class CachePill(context: Context, resourcesProvider: Theme.ResourcesProvider?) :
     }
 
     private val calculating = AtomicBoolean(false)
+    private var calculatingSince = 0L
     private val progressDrawable = StorageProgressDrawable()
 
     private class StorageProgressDrawable : Drawable() {
@@ -105,7 +107,20 @@ class CachePill(context: Context, resourcesProvider: Theme.ResourcesProvider?) :
 
     override fun onUpdateData(force: Boolean) {
         val never = lastKnownCacheSize.get() == -1L
+        // xgram: a walk suppressed by CacheControlActivity.onFragmentDestroy (canceled=true) never
+        // delivers its callbacks and would leave the latch stuck for the whole session; a walk that
+        // failed to deliver any callback (e.g. StatFs throw) has the same effect. Release the stale
+        // latch so the next refresh actually recalculates instead of early-returning forever.
+        if (calculating.get()) {
+            val stale = CacheControlActivity.canceled ||
+                (calculatingSince != 0L && SystemClock.elapsedRealtime() - calculatingSince > 8 * 60_000L)
+            if (stale) {
+                calculating.set(false)
+                stopLoading()
+            }
+        }
         if (!(force || never || isRefreshDue()) || !calculating.compareAndSet(false, true)) return
+        calculatingSince = SystemClock.elapsedRealtime()
         if (force || never) CacheControlActivity.resetCalculatedTotalSIze()
         startLoading()
         CacheControlActivity.calculateTotalSize { cacheSize ->
