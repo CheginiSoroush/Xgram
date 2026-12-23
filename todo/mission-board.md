@@ -902,3 +902,49 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] اعتبارسنجی: check-translations 0 مشکل (۹ لوکال ۲۶۹۲ کلید)، lint-patches بیس‌لاین دقیق ۲+۱۳۷، xgramchecker --res-only پاس، check-plugin-syntax پاس؛ Kotlin فقط در CI کامپایل می‌شود — همهٔ APIهای مصرفی پیش از این در همین فایل‌ها/هم‌سایه‌ها استفاده شده بودند (ریسک API جدید: صفر)
 - deferred مستندشده: کاش‌های remember()/پیش‌نمایش‌های stale-context در SettingsSchema + چند صفحه (الگوی گسترده؛ نیازمند بازطراحی remember با context-guard)، خواندن هدر crash-log روی UI در شیت گزارش کرش سرد (مسیر حساس استارتاپ؛ محتوا ۱۶KB باندشده)، IconPacksActivity بار اول همچنان هم‌زمان (کش فقط باز شدن‌های بعدی را مجانی می‌کند)
 - تست دستگاهی سمت کاربر پیشنهادی: View source پلاگین بزرگ (بدون فریز)، تپ درست دکمه‌های شیت نصب افزونه، Add در تنظیمات AI، اسکرول کشو از روی سوییچ پروکسی، تست زندهٔ regex با پترن backtracking، شیت نصب فونت بزرگ، QR سرور V2Ray، بازگشت از چت به Bookmarks، تغییر تم در صفحهٔ متریال (پیش‌نمایش‌ها رنگ جدید)
+
+────────────────────────
+22) راند ۱۵ — ممیزی کل کورپوس پچ‌های هرگز-ممیزی‌نشده + باقی‌مانده‌های غیر-کاتلین (۲۰۲۶-۱۲-۲۳، فرمان کاربر «جاهای دیگه هم بررسی کن» + اختیار کامل)
+────────────────────────
+دامنه: پس از راند ۱۴ همهٔ کاتلین فورک ممیزی‌شده بود؛ این راند همان‌چیزهایی است که هرگز مستقیم ممیزی نشده بودند —
+~۷۰۰ پچ patches/{bugfix,feature,chat,dialogs,appearance,debloat,hooks,misc,profile,accounts,archive,translation,settings,premium,calls,network,notifications,feed,xgram}
+خارج از دامنهٔ فازهای ۴/۵ و راند ۷، + src/test (۵۴ فایل تست)، src/res (۱۲۶ XML + asset ها)، src/kotlin-osmdroid، src/vendor، baseline-prof.
+۸ عامل موازی (۲ بار — دو عامل bugfix وسط کار به تایم‌اوت خوردند و دوباره اجرا شدند)؛ هر ادعا پیش از فیکس در hunk واقعی راستی‌آزمایی شد؛
+دو یافتهٔ عامل رد شد: C3 «حذف چانکی چت مخفی» کامنت خود پچ محدودیت را مستند کرده (trade-off آگاهانه؛ فیکس بدتر می‌کرد)، و درو‌بل‌های xgram_* که اول «orphan» به‌نظر رسیدند
+در زمان setup از assets/vendor/xgram-icons/icons.json تولید می‌شوند (نرمال‌سازی -↔_) — تأیید ۱۲۷/۱۲۷ رفرنس.
+- [x] سوییپ‌های مکانیکی قبل از عوامل (توسط خودم، همه CLEAN): series↔patches دقیقاً ۷۷۸=۷۷۸ صفر اورفن دوطرفه؛
+  ۲۶۶۴ رفرنس R.string.Xg* همگی موجود؛ رفرنس‌های drawable (۲۴ کامیت + ۸ پچی + ۱۶۸۹ تولیدی) همگی حل می‌شوند؛
+  کلیدهای XgConfig در پچ‌ها (۲۴۳ کلید) همگی تعریف‌شده‌اند (۵ مورد ظاهراً orphan = enum type و INSTANCE)
+- [x] HIGH — patches/chat/confirm-before-sending: تاگل «تأیید ارسال پیام صوتی» کاملاً مرده بود — شرط پچ با `|| CONFIRM_SEND_VOICE` وارد شاخهٔ
+  paid-message می‌شد، رکوردر را pause می‌کرد و confirmRecorded فقط مسیر پولی را داشت → هیچ دیالوگی نمی‌آمد، onConfirm هرگز نمی‌رفت،
+  `return true` مسیر عادی را هم می‌بلعید → صوتی/ویدیو نه ارسال می‌شد نه رها (۴ سایت فراخوانی). فیکس: شاخهٔ غیر-پولی در ConfirmSendHelper با
+  AlertDialog خود فورک (عنوان XgConfirmSendVoice، دکمه‌های Send/Cancel استوک) + استرینگ جدید XgConfirmSendVoiceMessage در ۹ لوکال + en
+- [x] HIGH — patches/misc/database: signal پایان migration آپ‌استریم حذف شده و به‌جایش متد مردهٔ xg_startDatabaseMigration (فقط START می‌پست و هیچ‌جا صدا نمی‌شد)
+  گذاشته شده بود → پس از هر ارتقای اسکیما flag گیر می‌کرد و END هرگز تحویل نمی‌شد. فیکس: بلاک END آپ‌استریم عیناً بازگردانده شد +
+  xg_start/finishDatabaseMigration به‌صورت جفت واقعی + XgDatabaseHelper.migrate اکنون sync خودش را (فقط وقتی کار واقعی هست، با needsMigration)
+  بین START/END می‌بندد و throw وسط sync هم overlay را رها می‌کند (finally). XgramDatabase.sync به Boolean برگشت (تک‌فراخوان)
+- [x] MED — patches/debloat/disable-chat-title-phone: بدنهٔ if خالی شده بود → با خاموش‌بودن تاگل، عنوان شماره هرگز ست نمی‌شد (شرط true → هیچ، else هم نمی‌رفت)؛
+  خط حذف‌شدهٔ setTitle داخل if بازگردانده شد
+- [x] MED — تقسیم‌های خام ANIMATION_SPEED.getValue() در ۳ سایت پچی (ActionBarLayout transition در animation-multiplier، ری‌اساین در predictive-back،
+  smoothScrollBy در ProfileActivity) از گارد syncAnimationSpeed رد می‌شدند → مقدار خراب واردشده (کامنت SettingsBackupHelper همین مسیر را مستند می‌کند)
+  duration را Infinity می‌کرد و ترنزیشن فرگمنت برای همیشه می‌خشید → XgHooks.safeAnimationSpeed() (@JvmStatic، همان دامنهٔ safe) و هر ۳ سایت + خط context
+  وابستهٔ predictive-back همگام شدند
+- [x] MED — patches/bugfix/hashtag-search: در شرط ری‌اکشن منوی لمس طولانی، جایگزینی `dialog_id >= 0` (فیلد پریمیتیو آپ‌استریم) با
+  `messageObject.getDialogId() >= 0` به‌دلیل تقدم `||` روی null deref می‌زد (خود شرط messageObject==null را حالت واقعی می‌داند) → گارد null اضافه شد
+- [x] LOW — patches/bugfix/settings-activity-bulletin: addDelegate بدون removeDelegate → آخرین SettingsActivity با کل درخت ویو ریتین می‌شد؛
+  هانک دوم: Bulletin.removeDelegate(this) در onFragmentDestroy آپ‌استریم (متن آپ‌استریم پین‌شده fetch و تأیید شد)
+- [x] LOW — patches/feature/old-mention-indicator: آلفای dialogs_countPaint (استاتیک اشتراکی) هرگز restore نمی‌شد → ذخیره/بازگردانی prevAlpha کنار prevColor
+- [x] LOW — patches/bugfix/lazy-photoviewer-init: Toast خطای Chromecast هرگز show نمی‌شد (ساخته و دور ریخته می‌شد) → .show()
+- [x] LOW — BootGuardTest: تست شاخهٔ CRASHED روی JVM هرگز پاس نمی‌شد (ApplicationExitInfo ساختنی نیست و lastExit استاب نمی‌شد) →
+  ExitInfo (اسنپ‌شات JVM-testable) معرفی و در کانستراکتور تزریق شد؛ readLastExitInfo آن را روی دستگاه از رکورد واقعی می‌سازد؛ تست exit غیر-آرام را تزریق می‌کند
+- [x] LOW — src/res/assets/icon_packs/solar.icons: ورودی سرگردان `.claude/` (پوشهٔ ابزار در زمان تولید قبلی) → بازتولید؛ ۴۴۱ svg + metadata بایت‌به‌بایت سالم
+- [x] LOW — src/kotlin-osmdroid/OsmdroidMap: programmaticMove فقط در onIdle (debounce ۳۰۰ms) پاک می‌شد → ژست کاربر در همان پنجره REASON_API_ANIMATION
+  می‌گرفت؛ اکنون پس از پایان حرکت برنامه‌ای (postDelayed به‌اندازهٔ duration) و بعد از moveCamera هم‌زمان پاک می‌شود
+- [x] نامطمئن‌های عوامل مستند شد و فیکس نشد (وابسته به آپ‌استریم/رفتار سرور): reaction-read-sync کست TL_messageReactions، profile-member-tap mismatch
+  sorted/visible، پارامتر getPlaceForPhoto، connect دوبارهٔ TcpConnectionStageConnecting در resume، rich-message-state ترتیب prev، qr-scanner null به‌جای AIOOBE،
+  bot-description-media-viewer و ~۲۵ مورد دیگر — هیچ‌کدام شواهد خرابی داخل hunk ندارند
+- [x] اعتبارسنجی: check-translations ۰ مشکل (۹ لوکال، ۲۶۹۳ کلید)، lint-patches بیس‌لاین دقیق ۲+۱۳۷، xgramchecker --res-only پاس (exit 0)،
+  check-plugin-syntax پاس؛ کل فایل SettingsActivity آپ‌استریم برای هانک دوم fetch/تأیید شد؛ Kotlin فقط در CI کامپایل می‌شود
+- [x] کمیت ۵۴dde98 (۲۵ فایل، +108/−21) پوش شد **بدون تگ [release]** — Release on push باید skipped بماند؛ بیلد release.33 فقط با فرمان کاربر
+- تست دستگاهی سمت کاربر پیشنهادی: ضبط صوتی با تاگل روشن در چت عادی (دیالوگ تأیید می‌آید و ارسال کار می‌کند)، تغییر عنوان چت با خاموش‌کردن «نمایش شماره»،
+  پخش انیمیشن با اسلایدر سرعت روی Instant و بعد مقدار عادی (بدون خش)، ارتقای نسخهٔ دیتابیس (بدون اورلی گیرکرده)، منوی لمس طولانی ری‌اکشن روی هشتگ
