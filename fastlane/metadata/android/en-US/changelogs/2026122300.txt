@@ -1,0 +1,6 @@
+- Bot-token sign-in works again: the request carried a wrong TL constructor that the server always rejected
+- Notification removal in private chats/groups actually clears the shade item now (was keyed by channel_id only)
+- Saving one-time media and opening large-video details no longer freeze the UI thread
+- Chat export streams HTML/JSON with a 200 inline-preview cap instead of heap-sized strings (no more OOM on media-heavy chats)
+- Regex-filter StackOverflow crashes are guarded; a stuck cache-pill latch and a PillStack focus-listener leak are fixed
+- Tehran time-zone base offset corrected to UTC+03:30 (teh±N was half an hour off); ten more small leak/memory fixes across fonts, archive, recents and per-account registries
