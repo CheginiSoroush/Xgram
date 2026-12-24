@@ -10,6 +10,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 | [unlocks & restrictions](#unlocks--restrictions) | copy and save from protected chats, local names and premium ui |
 | [translation & ai](#translation--ai) | whole-chat translation and transcription on your own keys |
 | [appearance & customization](#appearance--customization) | ios-style layout, themes, tabs, feed, player |
+| [profile & identity](#profile--identity) | estimated registration date, open by id, profile cleanup |
 | [messages & sending](#messages--sending) | round videos, bookmarks, export |
 | [media, camera & player](#media-camera--player) | downloads, hd photos, camera and player tweaks |
 | [chat list & folders](#chat-list--folders) | local folders, unread chats first |
@@ -73,7 +74,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **translate before sending** — in the send preview, as you send, and drafts from the input menu
 - **llm translation with conversation context**, auto-detected endpoints, models picked from the provider list
 - **ai providers as cards** — any number of gemini, openai, groq, openrouter, cloudflare or custom openai-compatible endpoints. choose which one serves chat and voice
-- **ai by task** — voice-to-text, ai editor and summaries each get their own provider, model and temperature
+- **ai by task** — voice-to-text, ai editor and summaries each get their own provider and model; the editor and summaries each get a temperature knob
 - **ai compose & tools** — the stock ai editor (styles, translate, fix, emojis) on your own endpoint
 - **free voice transcription** via groq whisper, gemini flash, openai or cloudflare ai
 - **offline voice transcription** — vosk runs fully on-device: pick a language (en, fa, ru, uk, tr, es, it, ja, zh or ar) in Settings → Xgram → AI → voice, the recognition engine (~3.5 MB per abi) ships inside the APK and the model for the chosen language (14–144 MB) downloads once with a progress bar, then transcribes voice messages without any provider, key or network
@@ -90,7 +91,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **ios profile** — header colored from the avatar when no profile color is set (auto, vivid, dark, muted palettes), tinted page and cards, round action buttons with labels underneath, equalizer in the music pill and an avatar pulse to the beat, gifts in draggable floating bubbles - *inspired by iOS Profile V2 (@nufxa)*
 - **ios message menu gestures** — open the ios-style message menu on long press, with selection moved to a Select item, and slide your finger to an action - *inspired by iOS Message Menu (@nufxa)*
 - **themes & chrome** — standalone amoled, material 3 colors for monet themes, liquid-glass refraction, tint and blur strength, avatar corner radius, action button colors, chat input text size, optional font scaling for messages
-- **signature default themes** — new installs start on the xgram day and night pair: fixed navy palettes matching the entinygram reference look (cards 1D2733, gaps 151E28, accent 229AF0), blue chat bubbles that ignore the device wallpaper, both also in the theme picker
+- **signature default themes** — new installs start on the xgram day and night pair: fixed palettes (light day f2f4f8, navy night 0d1420 with 151f2b bubbles), accent 229af0 and blue outgoing bubbles that ignore the device wallpaper, both also in the theme picker
 - **signature theme families** — five more fixed-palette day/night pairs in the theme picker, all amoled nights with pure black backgrounds and accent chat bubbles that ignore the wallpaper: violet (the classic #7C4DFF purple from release.6), emerald, rose, gold and cyan
 - **chat blur on slower phones** — allow the blurred chat header and panels Telegram keeps off on slow devices
 - adjustable backdrop blur behind message menus - *inspired by NagramXF*
@@ -166,8 +167,8 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 
 - **chat list sections** — rounded material 3 cards with adjustable side margins, separate pinned chats - *inspired by Modular Sections (@RnPlugins)*
 - **local folders** once the server limit is reached, folder icon picker, the list opens on the folder you used last
-- **add to folder from any folder** — the chat selection menu offers "add to folder" inside folders too, so a chat moves between folders without the All chats tab; off by default
-- **add to folder from the chat menu** — the three-dot menu inside a chat offers "add to folder", so a freshly opened chat goes straight into a folder; off by default
+- **add to folder from any folder** — the chat selection menu offers "add to folder" inside folders too, so a chat moves between folders without the All chats tab; on by default
+- **add to folder from the chat menu** — the three-dot menu inside a chat offers "add to folder", so a freshly opened chat goes straight into a folder; on by default
 - **unread chats first** — unread chats, muted ones too, go above read ones in every folder; pinned chats stay on top; an optional toggle sorts the unread ones by name
 - **tap avatar** to open the profile from the chat list
 - **keep three-dot menu** — keep the chats menu button when the side menu is on
@@ -194,7 +195,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
   - **V2Ray-style servers** — route Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy that runs inside the app; servers are added from vmess://, vless://, trojan:// and ss:// links, tested, switched and shared under Settings → Xgram → proxy, and the whole thing runs without a second app. off by default - *inspired by HushTelegram*
   - **proxy subscriptions** — free MTProto proxies and V2Ray configs are collected from public GitHub subscription links every 4 hours, pinged automatically and sorted fastest-first in Settings → Xgram → proxy → subscription list; tapping a row connects through it in one tap
   - **block direct connections** — extra requests go only through your SOCKS5 proxy
-- **plugin market** — themed catalog with filters, version badges, authors and tags, a dedicated page and automatic sdk installation
+- **plugin market** — themed catalog with filters, version badges, authors and tags and a dedicated page
 - **release bot autostart** — after the first sign-in the app opens the @xgramci_bot chat and sends /start on its own, so release notes and APK drops reach you without hunting for the channel; turn it off in Settings → Xgram → updates
 - **osmdroid map view** — pure-java openstreetmap renderer replacing maplibre, about 12 MB less native code
 - **faster cold start**, locale caching and a smaller apk without android auto
@@ -204,13 +205,13 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **system emoji** — draw emoji with the system font
 - **quiet voice messages when locked** — headset, car or lock screen controls cannot start voice or round messages on a locked phone - *inspired by HushTelegram*
 - **cache management** — stock storage chart per category, every category opens: archives, saved media browser, or a clear sheet
-- **stability & ui fixes** — photo viewer close crash, topics panel flicker, interrupted theme switches recover, rtl truncation in the header
+- **stability & ui fixes** — interrupted theme switches recover, rtl truncation in the header
 - **push notifications** in optimized builds
 
 ### debloat & premium noise
 
-- **profile & gifts** — hide story, gift and live stream buttons, gift entries, gift service messages, the gift ring and gifts tab, similar channels and bots tab
-- **premium noise** — hide premium and verified badges, stars rating, collectible styling, animated pattern icons, upsells and lock badges in chats
+- **profile & gifts** — hide story, gift and live stream buttons, gift entries, the gift ring and gifts tab, and similar channels
+- **premium noise** — hide premium and verified badges, stars rating, collectible styling, animated pattern icons and upsells
 - **banners & prompts** — hide gift auctions, cache cleanup card, psa promo chats, similar-channels card; disable the post-call rating and permission prompts on start
 - **hide channel share button**
 - **hide recent and frequent chats** from the app icon long-press menu
