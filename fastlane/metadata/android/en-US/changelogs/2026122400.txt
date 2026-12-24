@@ -1,0 +1,5 @@
+- Plugin UI hardening: deeply-nested plugin payloads and big "View source" scans no longer kill or freeze the app; account-critical warnings are shown again
+- The dead voice confirm-send toggle works again; DB upgrades no longer leave a stuck migration overlay
+- Plugin network gate closes an IPv4-literal bypass; Rust md crash input is depth-capped; updater dialog changelog spans are fixed
+- Drawer scroll, hashtag reaction menu, AI Add button, regex live test, bookmarks, V2Ray QR and big-font sheet fixes
+- Five market plugin fixes (advcalc, music-uploader, anti-revoke, keyword-ping, mango-soundpad) plus catalog grants resynced
