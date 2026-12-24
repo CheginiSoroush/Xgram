@@ -1,0 +1,5 @@
+- Filtered-message spoilers stay spoiled even with "show spoilers directly" on; reaction sends under local premium no longer get rejected by the server cap
+- Classic bottom folder bar reserves its real height; list rows, the FAB and undo margins no longer slide behind it
+- Floating buttons on six screens respect the lifted tab bar offset
+- Grouped message backgrounds clip consistently when the bottom bar is force-hidden
+- Cross-patch interaction audit: 33 shared-method injection sites reviewed; boot chain and resource layers clean
