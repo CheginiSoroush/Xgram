@@ -993,3 +993,18 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] deferred مستندشده: بازسازی/بایمپورت سورس ۱۱ پلاگین بدون سورس به plugins-src؛ ترجمهٔ fa چنج‌لاگ ۳۸ پلاگین؛ prism-512.png بی‌مصرف (دارایی اجتماعی — نگه داشته شد)؛ پنجرهٔ sub-second نیمه‌شب UTC بین دو leg ماتریس (cosmetic)
 - [x] اعتبارسنجی: setup --ci سبز روی ۷۷۸ پچ، sweep hunk-count صفر، check-translations ۰ (۲۶۹۳)، lint-patches بیس‌لاین دقیق ۲+۱۳۷، xgramchecker --res-only پاس، check-plugin-syntax پاس، typecheck-plugins کامل پاس، سازگاری کاتالوگ↔باندل ۴۹/۴۹ (grants/sha/size)، YAML سه ورک‌فلو parse-ok
 - تست مارکت سمت کاربر: باز کردن مارکت (chip تگ kanban/web-companion/hooks-demo)، شیت نصب ۵ پلاگین تریم‌شده (فهرست مجوزها باید کوچک‌تر شده باشد)، توضیح فارسی ۱۰ پلاگین دستی
+
+────────────────────────
+25) انتشار release.33 — فیکس‌های راندهای ۱۴–۱۷ شipped + دستور دائم «همیشه بیلد بزن» (۲۰۲۶-۱۲-۲۴، فرمان کاربر «همیشه بیلد بزن»)
+────────────────────────
+دامنه: کاربر «همیشه بیلد بزن» گفت → دو معنا ثبت شد: (۱) همین الان چرخهٔ انتشار release.33 اجرا شود (فیکس‌های راندهای ۱۴–۱۷ از 48c9df2/54dde98/3166eae/41c8a35 هنوز در هیچ بیلدی نبودند)، (۲) از این پس بعد از هر ممیزی/فیکس، بیلد خودکار است — دیگر منتظر فرمان جداگانه نمی‌مانیم.
+- [x] چنج‌لاگ: changelogs/20261224.md (fa/en، ۲۰+۲۰ بولت متقارن از رکوردهای راندهای ۱۴–۱۷) + fastlane 2026122400.txt؛ کمیت [release] ed3a297 → release-on-push 51524289402 سبز → Build APK ران 51524302181
+- [x] فیلد ران ۱ — **compileReleaseKotlin**: فیکس راند ۱۶ (UpdateAppAlertDialog.parseChangelog → rewriteKeepingEntities) تابع محلیِ بسته‌گیرندهٔ `text` بود؛ K2 کاتلین برای local ویرایش‌پذیرِ capture‌شده نوع declared پایدار/nullable استخراج می‌کند و دو خواندن درون closure (findAll + text.length) به smart cast غیرممکن نیاز داشتند (e: 463:34 و 484:38؛ هر دو leg). محدودیت معروف «کاتلین فقط در CI کامپایل می‌شود».
+      فیکس (کمیت 2ab9f2a [release]): source به‌صورت پارامتر صریح به closure پاس می‌شود (۵ سایت فراخوان)؛ بدون تغییر رفتار
+- [x] فیلد ران ۲ — **buildXgNativeRelease**: فیکس راند ۱۶ (fetch.rs check_request_body) هرگز کامپایل نشده بود — پارامتر usize در برابر BUILD_LIMIT_BYTES (u64) و export.len() (u64) + lifetime 'js بدون declaration (E0261 در 168:35؛ E0308 در 154:37 و 169:14). فیکس (کمیت 69aeb39 [release]): پارامتر u64، lifetime اعلامی '<'js'>'، دو سایت usize با cast بی‌اتلاف؛ tgtext در همان ران کامپایل سبز بود (سه خطا فقط fetch.rs)
+- [x] ران ۳ (51531202199) — **همهٔ ۶ جاب سبز**: Prepare / Build plugins / Build arm64 / Release metadata / Sign / Upload
+      **ریلیز live: v13.4.6-release.33** (2026-12-24T07:20 UTC، versionCode 2026122400 > 2026122300 — ترتیب آپدیتر درست):
+      xgram-arm64-13.4.6-2026122400.apk + xgram-plugins-arm64-13.4.6-2026122400.apk (70.3MB)؛ بدنهٔ ریلیز = بولت‌های en چنج‌لاگ (مکانیزم notes end-to-end تأیید)؛ پست @Xgram_hub انجام شد (RICH_POST=1)
+- [x] راستی‌آزمایی باینری: مانیفست APK حاوی «13.4.6» و «69aeb39» (versionName داخلی = 13.4.6-69aeb39، sha کمیت [release] سوم) — APK واقعاً از کمیت فیکس‌شده است
+- [x] متغیرها توسط CI بامپ شد (بامپ خودکار این‌بار واقعاً کار کرد — فیکس راند ۱۶ روی bump): XG_DAY_STATE=20261224:1، XG_TRACK_STATE=13.4.6 beta:8 release:33، LAST_BUILD_SHA=LAST_RELEASE_SHA=69aeb39
+- تست دستگاهی سمت کاربر: شیت نصب افزونه (دکمه‌های درست + ردیف «RPC account-critical»)، View source پلاگین بزرگ (بدون فریز)، payload عمیق افزونه (بدون کرش)، ضبط صوتی با تاگل «تأیید ارسال صوتی» (دیالوگ می‌آید و ارسال کار می‌کند)، ارتقای دیتابیس (بدون اورلی گیرکرده)، اسکرول کشو از روی سوییچ پروکسی، Add در تنظیمات AI، تست زندهٔ regex، بازگشت به Bookmarks، QR سرور V2Ray، شیت نصب فونت بزرگ، fetch پلاگین با body بزرگ (رفع سقف ۳۲MB برای string/typed-array)
