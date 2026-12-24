@@ -80,7 +80,7 @@
    "tags": [
     "chat"
    ],
-   "icon": "xg://eyeOff",
+   "icon": "xg://eye-off",
    "description": {
     "en": "Keeps a local copy of messages so deleted ones stay readable, with a history on the plugin page",
     "fa": "از پیام‌ها نسخه محلی نگه می‌دارد تا پیام‌های حذف‌شده خوانا بمانند، با تاریخچه در صفحه پلاگین"
@@ -173,7 +173,7 @@
     "calls",
     "ui"
    ],
-   "icon": "xg://photo",
+   "icon": "xg://image",
    "description": {
     "en": "Full-screen caller photo instead of the circular avatar in voice calls",
     "fa": "عکس تمام‌صفحهٔ تماس‌گیرنده به‌جای آواتار دایره‌ای در تماس‌های صوتی"
@@ -269,7 +269,7 @@
     "media",
     "tools"
    ],
-   "icon": "xg://document",
+   "icon": "xg://file-text",
    "description": {
     "en": "In-app viewer for PDF, DOCX, XLSX, text, code, images, archives and more",
     "fa": "نمایشگر درون‌برنامه‌ای برای PDF، DOCX، XLSX، متن، کد، تصویر، آرشیو و بیشتر"
@@ -329,7 +329,7 @@
    "tags": [
     "tools"
    ],
-   "icon": "xg://delete",
+   "icon": "xg://trash",
    "description": {
     "en": "Bulk delete your own messages in any chat by amount or age, from the chat menu",
     "fa": "حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت"
@@ -815,7 +815,7 @@
    "tags": [
     "media"
    ],
-   "icon": "xg://delete",
+   "icon": "xg://trash",
    "description": {
     "en": "Adds \"Delete from device\" and \"Send and delete\" to the attachment picker, so picked photos and videos leave the device gallery",
     "fa": "دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود"
@@ -1507,7 +1507,7 @@
    "tags": [
     "dev"
    ],
-   "icon": "xg://eyeOff",
+   "icon": "xg://eye-off",
    "description": {
     "en": "The stage-D ship-proof demo: toggles each xg.ui.hooks view hook (selection, search, share, loader, cursor), logs every event into a browsable log, and draws host-side specs — neon media loader and caret glow",
     "fa": "نمونهٔ آزمایشی مرحلهٔ D: هر هوک view (انتخاب، جستجو، اشتراک، لودر، مکان‌نما) را روشن/خاموش می‌کند، همهٔ رویدادها را در گزارشی مرورکردنی ثبت می‌کند و specهای سمت هاست را می‌کشد — لودر نئونی مدیا و درخشش مکان‌نما"

@@ -248,6 +248,22 @@ const pluginsOnlySeriesEntries = ['feature/plugins.patch', 'feature/plugin-web-t
   'hooks/ui-hooks-loader.patch', 'hooks/ui-hooks-cursor.patch']
 const seriesEntries = (await readSeries()).filter(entry => !pluginless || !pluginsOnlySeriesEntries.includes(entry))
 
+if (pluginless) {
+  // xgram: the exclusion list above must stay exhaustive — a future patch referencing the plugin
+  // surface would land in the pluginless tree and break only its java build, so fail loudly here.
+  // xg-build-support is allowed: it injects helpers/plugins/** itself and the build excludes that
+  // source set (this is the wiring, not a reference into it)
+  const pluginSurface = /PluginHooks|helpers\.plugins|helpers\/plugins/
+  const wiringOk = new Set(['xgram/xg-build-support.patch'])
+  const leaked: string[] = []
+  for (const entry of seriesEntries) {
+    if (!wiringOk.has(entry) && pluginSurface.test(await fs.readFile(seriesPath(entry), 'utf8'))) leaked.push(entry)
+  }
+  if (leaked.length > 0) {
+    throw new Error(`pluginless build: patches referencing the plugin surface must join pluginsOnlySeriesEntries in setup.ts: ${leaked.join(', ')}`)
+  }
+}
+
 if (ci) {
   if (hasGitRepo(worktreeDir)) {
     throw new Error(`--ci needs a fresh worktree (${worktreeDir} already exists)`)

@@ -4,11 +4,17 @@ import { join } from 'node:path'
 import process from 'node:process'
 import lockfile from 'proper-lockfile'
 import { worktreeDir } from './config.js'
-import { step } from './lib.js'
+import { hasGitRepo, step } from './lib.js'
 
 const args = process.argv.slice(2)
 
 const cwd = worktreeDir
+// xgram: never create the worktree as a side effect — a gradle shortcut run on a fresh clone used
+// to mkdir worktree/.gradle, and the later setup then died on "Target exists and is not empty"
+if (!hasGitRepo(cwd)) {
+  console.error(`No git checkout at ${cwd} — run \`bun run setup\` first (a bare gradle run must not create the worktree)`)
+  process.exit(1)
+}
 mkdirSync(join(cwd, '.gradle'), { recursive: true })
 
 // a gradle daemon runs one build at a time: waiting inside the build would spawn a cold daemon

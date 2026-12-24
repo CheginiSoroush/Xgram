@@ -1,0 +1,5 @@
+- Markdown serializer: closing tags no longer land between an escape backslash and its char, so entities keep their exact length on re-parse; zero-width entities at text end are rejected
+- Plugin HTML output escapes the pre language attribute; plugin fetch applies the body cap before copying; sandbox memory accounting saturates
+- Pluginless build hides two dead "Plugins" entries (settings search and the drawer order editor)
+- Release pipeline hardened: exact [release] trigger, no blind asset clobber, variables bump right after the release, one pinned build date, full SDK provisioning
+- Six market plugins regain their real icons instead of the generic placeholder

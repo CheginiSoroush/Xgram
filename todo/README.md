@@ -10,7 +10,7 @@
 - Upstream pin: `4a0740dc` (در فایل `upstream-commit` ریشهٔ ریپو)
 - Branch `main`: بعد از push، HEAD برابر `origin/main` است (تمیز؛ آخرین: `c01e6dd` — Stage C + release.19)
 - ریپو **public** است (fork count: 0)
-- Patch stack: **757 پچ** + فایل ترتیب در ریشهٔ ریپو به اسم `series` (نه patches/series!)
+- Patch stack: **778 پچ** + فایل ترتیب در ریشهٔ ریپو به اسم `series` (نه patches/series!)
   - `series` ۱۲۳۹ خط دارد که **۲۴۱ خط آن `#` کامنت است** — هنگام پیمایش حتماً فیلتر شود:
     ```bash
     case "$p" in ''|'#'*) continue;; esac

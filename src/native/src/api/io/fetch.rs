@@ -11,7 +11,7 @@ use crate::api::error::PluginErrorCode;
 use crate::api::io::blob::{self, mint_owned_file, BlobHandle, BlobState, BUILD_LIMIT_BYTES};
 use crate::runtime::{Parked, PendingTable};
 use crate::sandbox::grants::{GrantHost, MATCH_DOMAIN};
-use crate::utils::qjs::{qjs_load_prelude, qjs_read_typed_bytes};
+use crate::utils::qjs::qjs_load_prelude;
 
 const PRELUDE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/fetch.qbc"));
 
@@ -144,11 +144,14 @@ impl FetchState {
       return Ok(Some(bytes));
     }
     if let Ok(typed) = TypedArray::<u8>::from_value(value.clone()) {
-      let Some(bytes) = qjs_read_typed_bytes(&typed, <[u8]>::to_vec) else {
+      // xgram: check the cap on the borrowed slice before materializing — refusing an oversized
+      // body used to copy the whole array into an owned Vec first (the blob path already checks
+      // before reading). SAFETY: nothing runs plugin javascript while the slice is held
+      let Some(bytes) = (unsafe { typed.as_bytes() }) else {
         return Err(Exception::throw_type(ctx, "fetch: the body array is detached"));
       };
       Self::check_request_body(ctx, bytes.len() as u64)?;
-      return Ok(Some(bytes));
+      return Ok(Some(bytes.to_vec()));
     }
     if let Some(export) = blob::export_blob(value) {
       Self::check_request_body(ctx, export.len())?;

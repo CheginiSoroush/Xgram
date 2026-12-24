@@ -12,8 +12,12 @@ if (!base || !appVerCode) throw new Error('failed to read APP_VERSION_NAME / APP
 const track: Track = process.env.PRERELEASE === 'true' ? 'beta' : 'release'
 const shortSha = (process.env.GITHUB_SHA ?? '').slice(0, 7)
 
+// xgram: CI pins the date in the prepare job so both matrix legs agree even when a run straddles
+// UTC midnight (per-leg new Date() could otherwise mint mismatched versionCodes inside one release)
+const envDate = process.env.XG_VERSION_DATE ?? ''
+if (envDate && !/^\d{8}$/.test(envDate)) throw new Error(`invalid XG_VERSION_DATE: ${envDate}`)
 const now = new Date()
-const date = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}`
+const date = envDate || `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}`
 
 // XG_DAY_STATE = "YYYYMMDD:N", N is how many builds shipped today (the versionCode slot)
 const [dayDate, dayRaw] = (process.env.XG_DAY_STATE ?? '').split(':')

@@ -66,6 +66,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
+      version-date: ${{ steps.matrix.outputs.version-date }}
 
     steps:
       - name: Compute build matrix
@@ -83,6 +84,9 @@ jobs:
           fi
           echo "matrix={\"include\":$legs}" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$legs"
+          # xgram: one UTC date for every leg — each leg computing its own `new Date()` could land
+          # on opposite sides of midnight and mint mismatched versionCodes inside one release
+          echo "version-date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
   # ── 2. BUILD (one job per APK) ──────────────────────────────────────────────
   build:
@@ -180,6 +184,7 @@ jobs:
       - name: Compute build info
         id: info
         env:
+          XG_VERSION_DATE: ${{ needs.prepare.outputs.version-date }}
           XG_DAY_STATE: ${{ vars.XG_DAY_STATE || inputs.day_state || '' }}
           XG_TRACK_STATE: ${{ vars.XG_TRACK_STATE || inputs.track_state || '' }}
           PRERELEASE: ${{ (inputs.prerelease == true || inputs.prerelease == 'true') && 'true' || 'false' }}
@@ -194,16 +199,26 @@ jobs:
         with:
           path: |
             ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+            ${{ env.ANDROID_HOME }}/ndk/29.0.14206865
             ${{ env.ANDROID_HOME }}/cmake/3.31.6
-          key: android-ndk-cmake-27.2.12479018-3.31.6
+            ${{ env.ANDROID_HOME }}/cmake/3.22.1
+          key: android-ndk-cmake-27.2.12479018-29.0.14206865-3.31.6-3.22.1
 
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
+          # xgram: provision exactly what the gradle files declare — compileSdk 36 /
+          # build-tools 36.0.0, NDK 29.0.14206865 (TMessagesProj_App defaultConfig) on top of
+          # 27.2.12479018 (TMessagesProj), cmake 3.22.1 alongside 3.31.6. Anything missing here
+          # forces AGP to auto-download it on every run and fails hard without a license acceptance
           packages: >-
             platforms;android-35
+            platforms;android-36
             build-tools;35.0.0
+            build-tools;36.0.0
             cmake;3.31.6
+            cmake;3.22.1
             ndk;27.2.12479018
+            ndk;29.0.14206865
 
       - name: Tune Gradle
         run: |
@@ -591,19 +606,63 @@ jobs:
           echo "PREV_RELEASE_TAG=$prev_tag" >> "$GITHUB_ENV"
 
           # out/*.apk holds every leg built: arm64 + plugins (plus arm7-plugins when build_arm7 was on).
-          gh release create "$tag" \
-            --target "$GITHUB_SHA" \
-            --title  "$tag" \
-            --notes-file release_body.md \
-            out/*.apk || \
-          gh release upload "$tag" \
-            --clobber \
-            out/*.apk
+          # xgram: no blind `--clobber` fallback — if the tag already exists it must point at THIS
+          # exact commit (a retried run finishing a partial upload); a different commit silently
+          # overwriting a shipped release's APKs is exactly the duplicate-versionCode hazard, so
+          # fail loudly instead
+          if gh release view "$tag" --json targetCommitish -q .targetCommitish >/dev/null 2>&1; then
+            existing_target=$(gh release view "$tag" --json targetCommitish -q .targetCommitish)
+            if [ "$existing_target" != "$GITHUB_SHA" ]; then
+              echo "::error::release $tag already exists at $existing_target, refusing to clobber assets from $GITHUB_SHA"
+              exit 1
+            fi
+            gh release upload "$tag" --clobber out/*.apk
+          else
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title  "$tag" \
+              --notes-file release_body.md \
+              out/*.apk
+          fi
+
+      - name: Bump build variables
+        # xgram: bumped directly after the release exists — a notify-site failure or cancellation
+        # further down must never leave the versionCode slot unclaimed for a same-day retry
+        env:
+          GH_TOKEN: ${{ secrets.XG_VARS_TOKEN }}
+          PRE_RELEASE: ${{ inputs.prerelease }}
+        run: |
+          # a silent skip here would reuse the versionCode slot and track number on the next
+          # same-day build (duplicate APK names in the updater feed), so retry transient GitHub
+          # API failures and fail loudly; the release itself is already complete, failing is safe
+          set_gh_var() {
+            local name="$1" body="$2" attempt
+            for attempt in 1 2 3; do
+              if gh variable set "$name" --body "$body"; then
+                return 0
+              fi
+              echo "gh variable set $name failed (attempt $attempt/3)"; sleep 5
+            done
+            echo "::error::could not persist variable $name; the next build would reuse its versionCode/track slot"
+            return 1
+          }
+          next_day_counter=$((${{ needs.meta.outputs.day-counter }} + 1))
+          set_gh_var XG_DAY_STATE "${{ needs.meta.outputs.date }}:$next_day_counter"
+          set_gh_var XG_TRACK_STATE "${{ needs.meta.outputs.track-state }}"
+          head_sha=$(git rev-parse HEAD)
+          # LAST_BUILD_SHA moves on every build; LAST_RELEASE_SHA only on stable.
+          set_gh_var LAST_BUILD_SHA "$head_sha"
+          if [ "$PRE_RELEASE" != 'true' ]; then
+            set_gh_var LAST_RELEASE_SHA "$head_sha"
+          fi
 
       - name: Upload to Telegram (CI channel + optional main channel)
         # Skip entirely (leave a clean GitHub release) unless the Telegram bot secrets are set.
         # Channel handles are configurable: vars.TELEGRAM_CHANNEL (main, placeholder @xgramapp)
         # and vars.TELEGRAM_CI_CHANNEL (CI, placeholder @xgramci).
+        # xgram: best-effort — the release and its assets are already live and the variables are
+        # already bumped, so a failed post must not fail the job
+        continue-on-error: true
         if: ${{ env.TELEGRAM_API_ID != '' && env.TELEGRAM_API_HASH != '' && env.TELEGRAM_BOT_TOKEN != '' }}
         env:
           TELEGRAM_API_ID:       ${{ secrets.TELEGRAM_API_ID }}
@@ -644,32 +703,3 @@ jobs:
           CHANGELOG_TOKEN: ${{ secrets.CHANGELOG_TOKEN }}
           SITE_API_URL:    ${{ vars.SITE_API_URL }}
         run: bun run tsx assets/release/site.ts out
-
-      - name: Bump build variables
-        env:
-          GH_TOKEN: ${{ secrets.XG_VARS_TOKEN }}
-          PRE_RELEASE: ${{ inputs.prerelease }}
-        run: |
-          # a silent skip here would reuse the versionCode slot and track number on the next
-          # same-day build (duplicate APK names in the updater feed), so retry transient GitHub
-          # API failures and fail loudly; the release itself is already complete, failing is safe
-          set_gh_var() {
-            local name="$1" body="$2" attempt
-            for attempt in 1 2 3; do
-              if gh variable set "$name" --body "$body"; then
-                return 0
-              fi
-              echo "gh variable set $name failed (attempt $attempt/3)"; sleep 5
-            done
-            echo "::error::could not persist variable $name; the next build would reuse its versionCode/track slot"
-            return 1
-          }
-          next_day_counter=$((${{ needs.meta.outputs.day-counter }} + 1))
-          set_gh_var XG_DAY_STATE "${{ needs.meta.outputs.date }}:$next_day_counter"
-          set_gh_var XG_TRACK_STATE "${{ needs.meta.outputs.track-state }}"
-          head_sha=$(git rev-parse HEAD)
-          # LAST_BUILD_SHA moves on every build; LAST_RELEASE_SHA only on stable.
-          set_gh_var LAST_BUILD_SHA "$head_sha"
-          if [ "$PRE_RELEASE" != 'true' ]; then
-            set_gh_var LAST_RELEASE_SHA "$head_sha"
-          fi

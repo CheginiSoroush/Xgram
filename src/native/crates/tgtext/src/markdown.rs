@@ -49,7 +49,9 @@ pub fn unparse(text: &str, entities: &[Entity]) -> String {
     let mut start = entity.offset;
     let mut end = start + entity.length;
 
-    if entity.length <= 0 || start > text_len {
+    // xgram: start == text_len with length > 0 is a zero-width entity past the text — clamping
+    // would emit two adjacent tags around nothing (`**`), which re-parses as literal markers
+    if entity.length <= 0 || start >= text_len {
       continue;
     }
     if start < 0 {
@@ -67,7 +69,11 @@ pub fn unparse(text: &str, entities: &[Entity]) -> String {
         escaped_pos += 1;
       }
       start += escaped_pos as i64;
-      while escaped_pos < escaped.len() && escaped[escaped_pos] <= end {
+      // xgram: the end edge must stop strictly before `end` — the char AT `end` sits outside the
+      // entity, so its escape backslash stays outside too and the close tag has to land before it;
+      // `<=` here pushed the tag between the backslash and its char, growing the entity by one
+      // escape unit on the next parse round trip
+      while escaped_pos < escaped.len() && escaped[escaped_pos] < end {
         escaped_pos += 1;
       }
       end += escaped_pos as i64;

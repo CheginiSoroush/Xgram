@@ -145,7 +145,9 @@ function parseRequiredFields(body: string): Set<string> {
       stmt = ''
     } else if (ch === ';') {
       if (depth === 1) {
-        const m = /^\s*(\w+)\s*=[^=]/.exec(stmt)
+        // xgram: readParams bodies assign through `this.field = …` — without the optional prefix
+        // the statement parse captured "this" and the real field fell back to the prefix rule
+        const m = /^\s*(?:this\.)?(\w+)\s*=[^=]/.exec(stmt)
         if (m && !STATEMENT_KEYWORDS.test(m[1])) out.add(m[1])
       }
       stmt = ''

@@ -264,11 +264,14 @@ function main() {
       fpVersion: FP_VERSION,
       patches,
     }
+    // xgram: load the registry BEFORE persisting the state — if hush-map.json is unreadable the
+    // script must die with the old state intact, otherwise the next run sees the new sha and
+    // "nothing to do"-skips the stale map forever
+    const map = loadMap()
     fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true })
     fs.writeFileSync(STATE_FILE, JSON.stringify(next, null, 2) + '\n')
 
     // 2. registry
-    const map = loadMap()
     map.upstreamVersion = release.tag
     map.updatedAt = new Date().toISOString().slice(0, 10)
     const byName = new Map(map.patches.map(p => [p.name, p]))

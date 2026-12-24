@@ -574,6 +574,9 @@ class DrawerMenuConfig(key: String) : MenuOrderConfig<DrawerMenuConfig.Item>(key
         override val isFeatureOn: Boolean
             get() = when (this) {
                 RECENT_CHATS -> XgConfig.RECENT_CHATS_ENABLED.value
+                // xgram: the drawer render for the plugin entry is `#if PLUGINS`-stripped in the
+                // pluginless tree — hide it from the order editor there instead of a dead toggle
+                PLUGIN_SETTINGS -> !BuildConfig.XG_PLUGINLESS
                 else -> true
             }
 

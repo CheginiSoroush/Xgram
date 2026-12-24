@@ -10,6 +10,7 @@ import {
   getAllPatchCommitIds,
   getAppliedPatchNames,
   parsePatchName,
+  readPinnedUpstreamCommit,
   resolveFromRoot,
   step,
   success,
@@ -43,6 +44,21 @@ function hashPatch(patch: string) {
 }
 
 const repoDir = resolveFromRoot(process.argv[2], worktreeDir)
+
+// xgram: the stale sweep below deletes every patch missing from the exported stack and rewrites
+// series — pointed at a partial tree (e.g. worktree-pluginless) it would wipe live patches and
+// truncate series, so refuse unless the stack really sits on the pinned upstream commit
+{
+  const applied = await getAppliedPatchNames(repoDir)
+  if (applied.length > 0) {
+    const bottomSha = (await cd(repoDir)`stg id ${applied[0]}`).stdout.trim()
+    const baseSha = bottomSha ? (await cd(repoDir)`git rev-parse ${bottomSha}^`).stdout.trim() : ''
+    const pinned = await readPinnedUpstreamCommit()
+    if (baseSha && baseSha !== pinned) {
+      throw new Error(`export target ${repoDir} stacks on ${baseSha.slice(0, 7)}, not the pinned upstream ${pinned.slice(0, 7)} — refuse to sweep patches from a partial stack`)
+    }
+  }
+}
 
 const dirty = (await cd(repoDir)`git status --porcelain`).stdout.trim()
 if (dirty) {

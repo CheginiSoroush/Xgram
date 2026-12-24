@@ -19,7 +19,9 @@ from playwright.sync_api import sync_playwright
 # Override via env so the parity tooling is runnable from anywhere:
 #   XG_BRAND_ROOT=/path/to/xgram-brand  XG_ORIGINALS=/path/to/scripts/brand/out
 BRAND = Path(os.environ.get('XG_BRAND_ROOT', '/home/z/my-project/xgram-brand'))
-ORIGINALS = Path(os.environ.get('XG_ORIGINALS', 'scripts/brand/out'))
+# xgram: the ORIGINALS default is relative to the BRAND root (scripts/brand/out), not the CWD —
+# a cwd-relative default resolved differently depending on the invocation directory
+ORIGINALS = Path(os.environ.get('XG_ORIGINALS') or (BRAND / 'scripts/brand/out'))
 HAND = BRAND / 'handwritten'
 OUT = HAND / '_proof'
 OUT.mkdir(parents=True, exist_ok=True)

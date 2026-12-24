@@ -102,6 +102,9 @@ export async function cloneUpstream(targetDir: string, commit: string, shallow =
     const git = cd(targetDir)
     await git`git init -q`
     await git`git remote add upstream ${upstreamUrl}`
+    // xgram: the shallow path must configure the same line-ending policy as the full clone — a
+    // --ci runner with a global core.autocrlf=true smudges the checkout and every patch apply dies
+    await configureGitLineEndings(targetDir)
     await git`git fetch --depth 1 upstream ${commit}`
     await git`git checkout FETCH_HEAD`
     return

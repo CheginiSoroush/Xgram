@@ -17,6 +17,12 @@ jobs:
           # to token characters that would break inline interpolation
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
+          # an unset secret would bake an empty bot_token into the config image and take the
+          # bot down while this workflow reports green — fail loudly instead
+          if [ -z "$BOT_TOKEN" ]; then
+            echo "::error::TELEGRAM_BOT_TOKEN is not set; refusing to push an empty config image"
+            exit 1
+          fi
           mkdir -p cfg
           printf '%s' "$BOT_TOKEN" > cfg/bot_token
       - name: Push private config image

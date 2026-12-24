@@ -232,6 +232,22 @@ for (let index = 0; index < seriesEntries.length; index++) {
   }
 }
 
+// xgram: a hunk header claiming fewer/more body lines than it carries is the corruption class
+// behind the phantom-context incident (misc/database.patch, round 14) — setup fails loudly at
+// apply time, but this gate must catch it before a worktree rebuild burns a full CI run
+for (let index = 0; index < patches.length; index++) {
+  for (const { file, diff } of parsePatchFiles(patchContents[index])) {
+    const { hunks } = parseDiff(file, diff)
+    hunks.forEach((hunk, hunkIndex) => {
+      const oldSeen = hunk.changes.filter(c => c.type === 'context' || c.type === 'delete').length
+      const newSeen = hunk.changes.filter(c => c.type === 'context' || c.type === 'add').length
+      if (oldSeen !== hunk.oldCount || newSeen !== hunk.newCount) {
+        structuralFindings.push(`hunk count mismatch: ${seriesEntries[index]} (${file} hunk ${hunkIndex + 1}: header -${hunk.oldCount}+${hunk.newCount}, body ${oldSeen}/${newSeen})`)
+      }
+    })
+  }
+}
+
 if (structuralFindings.length > 0) {
   console.log(chalk.red('Structural patch problems:'))
   for (const finding of structuralFindings) console.log(`  ${finding}`)

@@ -814,7 +814,9 @@ fn unparse_inner(
       EntityKind::Pre { language } => {
         out.push_str("<pre");
         if !language.is_empty() {
-          let _ = write!(out, " language=\"{language}\"");
+          // xgram: the language is sender-controlled — escape it like href so a quote inside
+          // `messageEntityPre.language` cannot break the attribute out of the emitted HTML
+          escape_into(out, language, true);
         }
         out.push('>');
         escape_into(out, substr, false);

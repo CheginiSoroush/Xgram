@@ -16,7 +16,9 @@ concurrency:
 
 jobs:
   dispatch:
-    if: contains(github.event.head_commit.message, '[release]')
+    # xgram: startsWith — `contains` fires on any maintenance commit whose message merely mentions
+    # the token (e.g. a revert or a docs note), silently shipping a release and burning a slot
+    if: startsWith(github.event.head_commit.message, '[release]')
     runs-on: ubuntu-24.04
     steps:
       - name: Dispatch Build APK

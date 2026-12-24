@@ -272,7 +272,8 @@ unsafe impl Allocator for HeapAllocator {
   }
 
   unsafe fn dealloc(&mut self, ptr: *mut u8) {
-    self.used -= RustAllocator::usable_size(ptr);
+    // xgram: saturate — a drifted counter (foreign/double free) must not wrap the ceiling away
+    self.used = self.used.saturating_sub(RustAllocator::usable_size(ptr));
     RustAllocator.dealloc(ptr);
   }
 
@@ -285,7 +286,7 @@ unsafe impl Allocator for HeapAllocator {
     if new_ptr.is_null() {
       return new_ptr;
     }
-    self.used -= old_size;
+    self.used = self.used.saturating_sub(old_size);
     self.track(new_ptr)
   }
 

@@ -6,6 +6,7 @@ import android.widget.EditText
 import com.xgram.SearchRegistry
 import com.xgram.helpers.XgUtils
 import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.BuildConfig
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.ActionBarMenuItem
@@ -184,7 +185,9 @@ class XgSettingsActivity : SettingsPageActivity() {
             factory = ::XgSettingsActivity,
             entries = listOf(
                 SearchRegistry.Entry("ai-settings-open", R.string.XgAiAndTranslator, BUTTON_AI),
-                SearchRegistry.Entry("plugins-open", R.string.XgPlugins, BUTTON_PLUGINS),
+                // xgram: the row itself is `#if PLUGINS`-stripped in the pluginless tree — the search
+                // entry must hide there too, or settings search offers a dead “Plugins” item
+                SearchRegistry.Entry("plugins-open", R.string.XgPlugins, BUTTON_PLUGINS, visible = { !BuildConfig.XG_PLUGINLESS }),
                 SearchRegistry.Entry("whats-new", R.string.XgWhatsNew, BUTTON_WHATS_NEW),
             ),
         )

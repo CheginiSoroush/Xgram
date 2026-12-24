@@ -75,7 +75,9 @@ async function parse(file: string): Promise<Strings> {
   return { values, brand, broken: opened !== closed || !text.includes('</resources>') }
 }
 
-const placeholders = (v: string) => (v.match(/%(?:\d+\$)?[sdf]/g) ?? []).map(p => p.replace(/^%\d+\$/, '%')).sort().join(' ')
+// xgram: same format grammar as xgramchecker's FORMAT_RE — the narrow [sdf]-only pattern let a
+// locale silently drop precision/width forms like %.2f or %-5s without any mismatch being raised
+const placeholders = (v: string) => (v.match(/%(\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]/g) ?? []).map(p => p.replace(/^%\d+\$/, '%')).sort().join(' ')
 
 const base = await parse(join(resDir, 'values/strings_xg.xml'))
 let problems = 0
