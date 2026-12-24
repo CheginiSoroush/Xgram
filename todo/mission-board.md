@@ -1068,3 +1068,17 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] اعتبارسنجی مکانیکی: worktree تازه ۷۷۸/۷۷۸ applied + Setup complete؛ lint-patches بیس‌لاین دقیق ۲+۱۳۷؛ check-translations ۰ (۹ لوکال، ۲۶۹۳ کلید)؛ series ↔ patches دقیق ۷۷۸/۷۷۸ (صفر missing/unreferenced)
 - تصمیم بیلد: بدون فیکس کد اپ → بیلد APK لازم نیست (قاعدهٔ «همیشه بیلد بزن» بر فیکس‌های مؤثر بر اپ منطبق است؛ فیکس‌های این راند بلافاصله لایو شدند: دارایی مارکت + gh-pages + بستن ایشو)؛ رکورد بورد با کمیت بدون پیشوند [release] پوش می‌شود (انتظار: skipped)
 - تست سمت کاربر: سایت xgram (صفحهٔ fa) در حالت آفلاین/خطای API باید release.35 را از فال‌بک نشان دهد
+
+────────────────────────
+29) راند ۲۱ — دنیای بیرون (آپ‌استریم تلگرام/HushTelegram/vendorها) + ممیزی parity ادعاها ↔ کورپوس (~۱۲۰ ادعا) (۲۰۲۶-۱۲-۲۴، فرمان کاربر «جاهای دیگه هم بررسی کن»)
+────────────────────────
+دامنه: پس از راند ۲۰ همهٔ سطوح درون‌ریپو و گیت‌هاب‌ساید ممیزی شده بودند؛ باقی‌مانده = وابستگی‌های بیرونی و سازگاری ادعاهای مستندات با کد واقعی. سندباکس وایپ → بازکلون + ستاپ (778/778).
+- [x] آپ‌استریم تلگرام: master HEAD == کمیت پین‌شدهٔ ما 4a0740dc (update to 13.4.6 (7421)) — صفر drift، فورک دقیقاً روی نوک آپ‌استریم است (compare API: ahead=0 behind=0)
+- [x] HushTelegram: ledger روی آخرین ریلیز v0.0.29 (c7467abd) با syncedAt 2026-12-22 — کمیت‌های master بعد از آن فقط prep نسخهٔ بعد بدون ریلیز است و طبق طراحی sync-hush ردیابی نمی‌شود؛ sync-hush daily سبز
+- [x] vendorها (record-only): پین lsplant (61e10e5) حدود ۲۱۵ کمیت عقب‌تر از v6.4 — ارتقا ریسک شکستن ۳ پچ native روی همان پین را دارد؛ rquickjs-sys vendored 0.14.0 + backport امنیتی (بررسی crates.io از سندباکس نامقدور — فقط رکورد)
+- [x] parity ادعاها: ۶ عامل موازی (رجیستری-محور: XgConfig.kt با ۶۷۲ آیتم → strings_xg.xml → کد هدفمند) روی هر ۱۱ بخش FEATURES.md؛ ~۱۲۰ ادعا → ~۱۱۴ VERIFIED، ۱۰ PARTIAL، صفر MISSING؛ نمونه‌گیری خودِ ربات ۳/۳ ادعای عامل تأیید
+- [x] تلهٔ جدید ثبت‌شده: فیلتر خروجی، دنبالهٔ `[m` را در نمایش می‌بلعد — جدول highlights FEATURES.md «خراب» به‌نظر رسید، near-miss فیکسِ باگ ناموجود؛ راستی‌آزمایی با Read + بولین‌های محاسبه‌شدهٔ python فایل را سالم اثبات کرد (همان کلاس تلهٔ ANSI راند ۱۹؛ قانون: محتوای براکت/escape-دار فقط با ارزیابی بولی، هرگز با نمایش خام grep)
+- [x] فیکس‌های docs (کمیت 0831f9e، فقط FEATURES.md): ۱) ai-by-task — voice temperature ندارد (واقعیت کد: فقط EDITOR/SUMMARY/TRANSLATE_LLM)؛ ۲) hexهای تم‌های پیش‌فرض به مقادیر واقعی assetها (0d1420/151f2b/229af0؛ day روشن f2f4f8 نه navy)؛ ۳+۴) add-to-folder هر دو «on by default» (flip عمدی 6c90965 «sensible defaults»)؛ ۵) حذف «automatic sdk installation» از مارکت (جریان sdk ابزار توسعه در ریپو بود نه اپ)؛ ۶) حذف «photo viewer close crash» و «topics panel flicker» از stability (هیچ پچ/چنج‌لاگی ندارند؛ دو زیرادعای دیگر تأیید: recoverStuckOverlay + rtl-gradient-ellipsize)؛ ۷) حذف «gift service messages» و «bots tab» از profile & gifts (بدون پیاده‌سازی؛ بقیه تأیید)؛ ۸) حذف «lock badges in chats» از premium noise؛ ۹) ردیف جاافتادهٔ profile & identity به جدول highlights اضافه شد (۱۱/۱۱ بخش)
+- [x] PARTIALهای تأیید-شده بدون تغییر: notification fixes (voice-skip-session.patch + VOICE_SKIP_IN_SESSION، inapp-notification-vibration، notifications-channel-scope)، audio miui (video-player-fixes: HAL drains deep buffer)، protected content (No-Quote forward واقعی: ChatHelper OPTION_FORWARD_NO_QUOTE + DOUBLE-TAP action)
+- تصمیم بیلد: فقط docs → بدون بیلد APK (قاعدهٔ فیکس‌های مؤثر بر اپ)؛ کمیت بدون پیشوند [release] → انتظار Release on push = skipped
+- تست سمت کاربر: صفحهٔ FEATURES در گیت‌هاب باید ردیف profile & identity را در جدول highlights نشان دهد
