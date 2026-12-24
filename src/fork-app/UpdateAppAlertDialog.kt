@@ -457,11 +457,14 @@ class UpdateAppAlertDialog(
         val customEntities = ArrayList<TLRPC.MessageEntity>()
         if (entities != null) customEntities.addAll(entities)
 
-        fun rewriteKeepingEntities(re: Regex, transform: (MatchResult) -> String): String {
+        // `text` is passed in explicitly: as a mutable local it is captured here, and Kotlin (K2)
+        // infers its stable declared type as nullable — reads through the capture would then need
+        // a smart cast that is impossible for a var mutated by the surrounding function
+        fun rewriteKeepingEntities(source: String, re: Regex, transform: (MatchResult) -> String): String {
             val sb = StringBuilder()
             var lastIdx = 0
-            for (m in re.findAll(text)) {
-                sb.append(text, lastIdx, m.range.first)
+            for (m in re.findAll(source)) {
+                sb.append(source, lastIdx, m.range.first)
                 val replacement = transform(m)
                 sb.append(replacement)
                 val delta = replacement.length - m.value.length
@@ -481,12 +484,12 @@ class UpdateAppAlertDialog(
                 }
                 lastIdx = m.range.last + 1
             }
-            sb.append(text, lastIdx, text.length)
+            sb.append(source, lastIdx, source.length)
             return sb.toString()
         }
 
         // 2.1. Strip technical hashtags
-        text = rewriteKeepingEntities(Regex("#(?:release|prerelease|update)\\b", RegexOption.IGNORE_CASE)) { "" }
+        text = rewriteKeepingEntities(text, Regex("#(?:release|prerelease|update)\\b", RegexOption.IGNORE_CASE)) { "" }
         val preTrim = text
         text = preTrim.trim()
         if (text.length != preTrim.length) {
@@ -499,16 +502,16 @@ class UpdateAppAlertDialog(
         }
 
         // 2.2. Normalize markdown section headers (### Added:, ### Rewrited:, ### Fixed:, ### Deleted:) into emoji headers
-        text = rewriteKeepingEntities(Regex("^###\\s*(Added|New(?:\\s+Features)?|Додано|Добавлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(text, Regex("^###\\s*(Added|New(?:\\s+Features)?|Додано|Добавлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "❤️ Додано:" else "❤️ Added:"
         }
-        text = rewriteKeepingEntities(Regex("^###\\s*(Changed|Rewrited|Rewritten|Improvements?(?:\\s*&\\s*Polish)?|Змінено|Изменено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(text, Regex("^###\\s*(Changed|Rewrited|Rewritten|Improvements?(?:\\s*&\\s*Polish)?|Змінено|Изменено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "⚠️ Змінено:" else "⚠️ Changed:"
         }
-        text = rewriteKeepingEntities(Regex("^###\\s*(Fixed|Bug\\s*Fixes|Виправлено|Исправлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(text, Regex("^###\\s*(Fixed|Bug\\s*Fixes|Виправлено|Исправлено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "🎨 Виправлено:" else "🎨 Fixed:"
         }
-        text = rewriteKeepingEntities(Regex("^###\\s*(Removed|Deleted|Видалено|Удалено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
+        text = rewriteKeepingEntities(text, Regex("^###\\s*(Removed|Deleted|Видалено|Удалено)\\s*:?", setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE))) {
             if (isCyrillic) "🗑 Видалено:" else "🗑 Removed:"
         }
 
