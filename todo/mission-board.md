@@ -1082,3 +1082,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] PARTIALهای تأیید-شده بدون تغییر: notification fixes (voice-skip-session.patch + VOICE_SKIP_IN_SESSION، inapp-notification-vibration، notifications-channel-scope)، audio miui (video-player-fixes: HAL drains deep buffer)، protected content (No-Quote forward واقعی: ChatHelper OPTION_FORWARD_NO_QUOTE + DOUBLE-TAP action)
 - تصمیم بیلد: فقط docs → بدون بیلد APK (قاعدهٔ فیکس‌های مؤثر بر اپ)؛ کمیت بدون پیشوند [release] → انتظار Release on push = skipped
 - تست سمت کاربر: صفحهٔ FEATURES در گیت‌هاب باید ردیف profile & identity را در جدول highlights نشان دهد
+
+────────────────────────
+30) راند ۲۲ — تکمیل ماموریت معلق «fa چنج‌لاگ ۳۸ پلاگین» (۲۰۲۶-۱۲-۲۴، ادامهٔ نشست راند ۲۱؛ فرمان کاربر «پردازش کن و بیلد و همه چیز انجام بده»)
+────────────────────────
+دامنه: هیچ کار نیمه‌کاره‌ای از راند ۲۱ باقی نبود (HEAD ورودی eb7a239؛ Release on push ها skipped؛ آخرین Build APK سبز روی release.35) → ماموریت معلق ریپو-ساید برداشته شد. بدون تغییر کد اپ.
+- [x] plugins/catalog.json: fa کامل برای هر ۴۹ پلاگین — ۳۸ ورودی zero-fa ترجمهٔ کامل + ۱۱ ورودی با fa دلتا-فقط به ترجمهٔ کامل ارتقا (بولت موجود کلمه‌به‌کلمه حفظ شد)
+- [x] فیکس باگ دادهٔ en: تایپوی «the the sdk plugin» در ۹ ورودی + دو آرتیفکت هدینگ «# Changelog»/«# Call avatar» (calendar-systems/call-avatar)
+- [x] اعتبارسنجی: parity بولت en↔fa روی ۴۹/۴۹، صفر تایپو/هدینگ، round-trip JSON سالم؛ باندل‌ها دست‌نخورده (صفر لوپ آپدیت، صفر بامپ)
+- [x] انتشار: کمیت 7efe7bd (بدون [release]) → Release on push = skipped (ران 51657516093، تأیید API)؛ دارایی catalog.json ریلیز plugins با DELETE+upload جایگزین؛ sha256 ریموت = ریپو (597e5eba) — مارکت لایو
+- [x] کشف record-only: برنچ state/backup دیگر وجود ندارد (شارد توکن بالا نیست؛ شارد دوباره پاشیده نمی‌شود) — بازسازی پشتیبان ابری بدون-توکن = تصمیم کاربر
+- [x] «بازسازی سورس ۱۱ پلاگین» دوباره deferred با دلیل: نیاز به rebuild+بامپ+تست دستگاهی؛ ریسک بدون امکان تست → راند جداگانه
+- تصمیم بیلد: متادیتای مارکت فوراً لایو می‌شود → بیلد APK لازم نیست
