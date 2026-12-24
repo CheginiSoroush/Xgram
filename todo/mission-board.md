@@ -1052,3 +1052,19 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] راستی‌آزمایی باینری: مانیفست AXML (UTF-16LE) حاوی versionName «13.4.6-66ceb93» — APK از کمیت [release] همین راند
 - [x] متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261224:3، XG_TRACK_STATE=13.4.6 beta:8 release:35، LAST_BUILD_SHA=LAST_RELEASE_SHA=66ceb93
 - تصمیم‌های معلق سمت کاربر: سیاست egress پلاگین‌ها (IP خصوصی/loopback/metadata — نیاز به تصمیم product دارد، فعلاً فقط گیت گرانت name-based)، سقف wall-clock برای transferهای fetch (per-read timeout فعلی)، تغییر signing fallback (طرح: fail بدون RELEASE_KEYSTORE_PATH)؛ تست دستگاهی release.35: مارکت (آیکن ۶ پلاگین Anti-Revoke/Hooks-Demo/Call-avatar/Doc-Viewer/Message-Cleaner/Delete-From-Gallery باید واقعی شود)، بیلد بدون افزونه (جست‌وجوی تنظیمات و ویرایش‌گر drawer نباید «افزونه‌ها» نشان دهد)، ارسال ری‌اکشن/markdown پیام‌های معمولی (بدون تغییر رفتاری)
+
+────────────────────────
+28) راند ۲۰ — سوییپ گیت‌هاب‌ساید (releases/tags/issues/برنچ‌ها/متغیرها/gh-pages/مارکت/ران‌ها) — بدون تغییر کد اپ (۲۰۲۶-۱۲-۲۴، فرمان کاربر «جاهای دیگه هم بررسی کن»)
+────────────────────────
+دامنه: پس از راند ۱۹ همهٔ سطوح درون‌ریپو ممیزی شده بودند؛ تنها سطح پوشش‌نشده = خود گیت‌هاب (متادیتا و دارایی‌ها). سندباکس وایپ شده بود → بازکلون + ستاپ مجدد.
+- [x] ریلیزها: ۷۸ ریلیز (۱۳.۳.۱ ×۴۲ + ۱۳.۴.۶ ×۳۵ + plugins) همگی با تگ جفت‌شده — صفر تگ یتیم، صفر draft/prerelease؛ بدنهٔ ریلیز آخر = بولت‌های en چنج‌لاگ (مکانیزم سالم)؛ تگ v13.4.6-release.35 → کمیت 66ceb93 (درست)
+- [x] ایشو/PR/برنچ: صفر PR باز؛ ایشو باز تنها #1 (ledger HushTelegram) — «fully resolved 81/81» در عنوان/بدنه/کامنت؛ برنچ‌ها main+gh-pages (پاک)؛ متادیتای ریپو (desc/topics/pages) سالم
+- [x] متغیرها: XG_DAY_STATE=20261224:3، TRACK release:35، LAST_BUILD_SHA=LAST_RELEASE_SHA=66ceb93 — کاملاً هماهنگ با ریلیز لایو
+- [x] ران‌ها: sync-hush scheduled همگی سبز؛ دو شکست Build APK تاریخی (51524302181/51528183697) = فیلد-ران‌های مستند release.33؛ Release on push ها درست skip/گذر
+- [x] مارکت plugins: کاتالوگ ۴۹ ورودی ↔ ۴۹ باندل محلی ↔ ۴۹ باندل ریلیز — سازگار؛ یافته: ۲ باندل کهنه (AniList-1.1.0، Music-Uploader-1.0.0) از دوران ارتقا حذف‌نشده در ریلیز مانده بودند → DELETE شدند (۵۲→۵۰ دارایی؛ حالا دقیقاً catalog.json + ۴۹ باندل)
+- [x] ایشو #1 بسته شد (completed) با کامنت بستن — ledger کامل و rebash شده
+- [x] gh-pages: سایت runtime دینامیک است (releases/latest) اما فال‌بک استاتیک بیک‌شده روی release.11 (۱۷ دسامبر) پین بود — ۲۴ ریلیز عقب؛ هر دو صفحه en/fa به release.35 بازیک شد (کمیت 9c72fc8: tag/date/APK names/links/چیپ‌های تاریخ + ۸ بولت fa/en بخش تغییرات؛ صفر باقیماندهٔ قدیمی)
+- [x] record-only: ریلیزهای تاریخی v13.3.1-release.1/.2 دارای APKهای versionCode قدمی (دو بیلد یک تگ) = شاهد دوران قبل از گارد clobber راند ۱۹؛ لینک مستقیم قدیمی نمی‌شکند و آپدیتر فقط latest را می‌بیند — بدون اقدام
+- [x] اعتبارسنجی مکانیکی: worktree تازه ۷۷۸/۷۷۸ applied + Setup complete؛ lint-patches بیس‌لاین دقیق ۲+۱۳۷؛ check-translations ۰ (۹ لوکال، ۲۶۹۳ کلید)؛ series ↔ patches دقیق ۷۷۸/۷۷۸ (صفر missing/unreferenced)
+- تصمیم بیلد: بدون فیکس کد اپ → بیلد APK لازم نیست (قاعدهٔ «همیشه بیلد بزن» بر فیکس‌های مؤثر بر اپ منطبق است؛ فیکس‌های این راند بلافاصله لایو شدند: دارایی مارکت + gh-pages + بستن ایشو)؛ رکورد بورد با کمیت بدون پیشوند [release] پوش می‌شود (انتظار: skipped)
+- تست سمت کاربر: سایت xgram (صفحهٔ fa) در حالت آفلاین/خطای API باید release.35 را از فال‌بک نشان دهد
