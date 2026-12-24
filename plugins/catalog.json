@@ -21,7 +21,8 @@
     "fa": "پیش‌نمایش نقشه و موقعیت مکانی 2GIS"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-2GIS-1.2.0.xg.js",
@@ -53,7 +54,7 @@
    },
    "changelog": {
     "en": "- .calc evaluates expressions with + - * / ^ parentheses, pi/e/tau/phi, sqrt, gamma, fact, ln, log, exp, trig, floor, ceil, round\n- accepts √, ×, ÷, fractions like ½, superscripts and implicit multiplication (2pi)\n- .calcbmi weight height computes body mass index\n- \"100 usd to eur\" converts currency through exchangerate-api.com\n- optional \"send only the answer\" mode; on error the expression can be copied from the bulletin\n- large results render correctly (exponential notation no longer loses digits)",
-    "fa": "- نمایش نتایج بزرگ درست شد (ارقام نماد علمی دیگر حذف نمی‌شوند)"
+    "fa": "- .calc عبارت‌ها را با + - * / ^ پرانتز، pi/e/tau/phi، sqrt، gamma، fact، ln، log، exp، توابع مثلثاتی، floor، ceil و round می‌سنجد\n- √، ×، ÷، کسرهایی مثل ½، بالانویس‌ها و ضرب ضمنی (2pi) را می‌پذیرد\n- .calcbmi وزن قد، شاخص تودهٔ بدنی را حساب می‌کند\n- «100 usd to eur» ارز را از طریق exchangerate-api.com تبدیل می‌کند\n- حالت اختیاری «فقط جواب را بفرست»؛ هنگام خطا عبارت از بولتن قابل کپی است\n- نمایش نتایج بزرگ درست شد (ارقام نماد علمی دیگر حذف نمی‌شوند)"
    },
    "file": {
     "name": "xgram-Advanced-Calculator-1.0.1.xg.js",
@@ -87,7 +88,7 @@
    },
    "changelog": {
     "en": "- keeps text and media kind of every incoming message in a local database\n- deleted messages show up on the plugin page with open-chat, copy-text and forget actions\n- optional copy of every deleted message to Saved Messages\n- retention of 7/30/90 days or forever\n- fresh installs default to 30-day retention again (0 is the explicit Forever value); the chat name renders bold in the deleted-message notice",
-    "fa": "- نصب تازه دوباره به نگه‌داری ۳۰ روزه برمی‌گردد (صفر یعنی «همیشه» صریح)؛ نام چت در اعلان پیام حذف‌شده بولد رندر می‌شود"
+    "fa": "- نوع متن و مدیای هر پیام دریافتی را در یک دیتابیس محلی نگه می‌دارد\n- پیام‌های حذف‌شده در صفحهٔ افزونه ظاهر می‌شوند؛ با اعمال بازکردن-چت، کپی-متن و فراموشی\n- کپی اختیاری هر پیام حذف‌شده به پیام‌های ذخیره‌شده\n- نگه‌داری ۷/۳۰/۹۰ روزه یا همیشه\n- نصب تازه دوباره به نگه‌داری ۳۰ روزه برمی‌گردد (صفر یعنی «همیشه» صریح)؛ نام چت در اعلان پیام حذف‌شده بولد رندر می‌شود"
    },
    "file": {
     "name": "xgram-Anti-Revoke-1.0.1.xg.js",
@@ -118,7 +119,8 @@
     "fa": "به پیام‌های دریافتی به‌صورت خودکار پاسخ می‌دهد، با کلیدواژه، فاصله زمانی هر چت و قوانین سفارشی"
    },
    "changelog": {
-    "en": "- multiple rules with names, keywords, reply text and scope\n- scopes: all chats, private, groups, channels\n- per-chat cooldown so a chat never gets spammed\n- never replies to bots, Telegram service or your own messages"
+    "en": "- multiple rules with names, keywords, reply text and scope\n- scopes: all chats, private, groups, channels\n- per-chat cooldown so a chat never gets spammed\n- never replies to bots, Telegram service or your own messages",
+    "fa": "- چند قانون هم‌زمان با نام، کلیدواژه، متن پاسخ و دامنه\n- دامنه‌ها: همهٔ چت‌ها، خصوصی، گروه‌ها، کانال‌ها\n- فاصلهٔ خنک برای هر چت تا هیچ چتی اسپم نشود\n- هرگز به ربات‌ها، پیام‌های سرویس تلگرام یا پیام‌های خودتان پاسخ نمی‌دهد"
    },
    "file": {
     "name": "xgram-Auto-Responder-1.0.0.xg.js",
@@ -148,7 +150,8 @@
     "fa": "نمایش تاریخ‌ها در تقویم‌های هجری، شمسی، هندی و سایر تقویم‌ها"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Changelog"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Calendar-systems-1.2.0.xg.js",
@@ -179,7 +182,8 @@
     "fa": "عکس تمام‌صفحهٔ تماس‌گیرنده به‌جای آواتار دایره‌ای در تماس‌های صوتی"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins\n\n# Call avatar"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Call-avatar-1.2.0.xg.js",
@@ -211,7 +215,7 @@
    },
    "changelog": {
     "en": "- counts messages live as they arrive, stored locally in sqlite\n- \"Analyze history\" backfills a chat from the message menu\n- \"Chat stats\" shows totals, top senders, hourly activity and the last 7 days\n- retention of 30/90/365 days or forever, with a one-tap erase\n- history-scan failures are reported instead of leaving a stuck toast",
-    "fa": "- خطاهای خواندن تاریخچه گزارش می‌شوند و توست گیرکرده باقی نمی‌ماند"
+    "fa": "- پیام‌ها را همان‌طور که می‌رسند زنده می‌شمارد و در sqlite محلی ذخیره می‌کند\n- «تحلیل تاریخچه» از منوی پیام، یک چت را از گذشته پر می‌کند\n- «آمار چت» مجموع‌ها، فرستنده‌های برتر، فعالیت ساعتی و ۷ روز آخر را نشان می‌دهد\n- نگه‌داری ۳۰/۹۰/۳۶۵ روزه یا همیشه، با پاک‌سازی یک‌ضربه‌ای\n- خطاهای خواندن تاریخچه گزارش می‌شوند و توست گیرکرده باقی نمی‌ماند"
    },
    "file": {
     "name": "xgram-Chat-Analytics-1.0.1.xg.js",
@@ -244,7 +248,8 @@
     "ru": "Свой текст для меток «изменено» и «удалено» на сообщениях"
    },
    "changelog": {
-    "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks"
+    "en": "- your own text for the edited and deleted marks, replaces the built-in custom marks",
+    "fa": "- متن دلخواه شما برای نشان‌های «ویرایش شد» و «حذف شد»؛ جایگزین نشان‌های سفارشی داخلی می‌شود"
    },
    "file": {
     "name": "xgram-Custom-marks-1.0.0.xg.js",
@@ -275,7 +280,8 @@
     "fa": "نمایشگر درون‌برنامه‌ای برای PDF، DOCX، XLSX، متن، کد، تصویر، آرشیو و بیشتر"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Doc-Viewer-1.2.0.xg.js",
@@ -305,7 +311,8 @@
     "fa": "عکس‌ها، ویدیوها، ویس‌ها و فایل‌های یک چت را به‌صورت دسته‌ای به پیام‌های ذخیره‌شده می‌فرستد"
    },
    "changelog": {
-    "en": "- pick media kind: photos, videos, voice and music, documents or everything\n- pick how many: 50, 200 or 500 items\n- forwards everything to Saved Messages in silent batches with progress toasts"
+    "en": "- pick media kind: photos, videos, voice and music, documents or everything\n- pick how many: 50, 200 or 500 items\n- forwards everything to Saved Messages in silent batches with progress toasts",
+    "fa": "- انتخاب نوع مدیا: عکس‌ها، ویدیوها، ویس و موسیقی، اسناد یا همه‌چیز\n- انتخاب تعداد: ۵۰، ۲۰۰ یا ۵۰۰ مورد\n- همه‌چیز به‌صورت دسته‌های بی‌صدا به پیام‌های ذخیره‌شده فوروارد می‌شود، با توست پیشرفت"
    },
    "file": {
     "name": "xgram-Media-Saver-1.0.0.xg.js",
@@ -335,7 +342,8 @@
     "fa": "حذف گروهی پیام‌های خودتان در هر چت بر اساس تعداد یا بازه زمانی، از منوی چت"
    },
    "changelog": {
-    "en": "- pick a scope: last 100/500 of your messages, the last 24 hours, 7 or 30 days, or everything\n- safety cap of 1000/3000/5000 messages per run\n- deletes in batches of 100 with progress and a final count"
+    "en": "- pick a scope: last 100/500 of your messages, the last 24 hours, 7 or 30 days, or everything\n- safety cap of 1000/3000/5000 messages per run\n- deletes in batches of 100 with progress and a final count",
+    "fa": "- انتخاب دامنه: ۱۰۰/۵۰۰ پیام آخرِ شما، ۲۴ ساعت گذشته، ۷ یا ۳۰ روز، یا همه‌چیز\n- سقف امنیتی ۱۰۰۰/۳۰۰۰/۵۰۰۰ پیام در هر اجرا\n- حذف در دسته‌های ۱۰۰تایی با نمایش پیشرفت و شمارش نهایی"
    },
    "file": {
     "name": "xgram-Message-Cleaner-1.0.0.xg.js",
@@ -367,7 +375,8 @@
     "ru": "Устарел. Отключает тактильный отклик, вибрацию и вибрацию уведомлений, каждое отдельным переключателем"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-No-Vibration-1.2.0.xg.js",
@@ -396,7 +405,8 @@
     "fa": "متن فارسی خروجی را اصلاح می‌کند: نیم‌فاصله، حروف عربی به فارسی، فاصله علائم نگارشی و ارقام فارسی اختیاری"
    },
    "changelog": {
-    "en": "- half-space fixes: میروم to می‌روم, کتاب ها to کتاب‌ها\n- Arabic ي/ك to Persian ی/ک\n- removes a stray space before punctuation\n- optional Latin to Persian digits, links and ids left alone\n- message formatting entities are remapped safely; live preview in the settings"
+    "en": "- half-space fixes: میروم to می‌روم, کتاب ها to کتاب‌ها\n- Arabic ي/ك to Persian ی/ک\n- removes a stray space before punctuation\n- optional Latin to Persian digits, links and ids left alone\n- message formatting entities are remapped safely; live preview in the settings",
+    "fa": "- اصلاح نیم‌فاصله: میروم → می‌روم، کتاب ها → کتاب‌ها\n- ي/ك عربی به ی/ک فارسی\n- حذف فاصلهٔ سرگردان پیش از نشانه‌های سجاوندی\n- اختیاری: رقم‌های لاتین به فارسی؛ لینک‌ها و شناسه‌ها دست‌نخورده می‌مانند\n- انتیتی‌های قالب‌بندی پیام به‌طور امن بازنگاشت می‌شوند؛ پیش‌نمایش زنده در تنظیمات"
    },
    "file": {
     "name": "xgram-Persian-Typography-1.0.0.xg.js",
@@ -427,7 +437,7 @@
    },
    "changelog": {
     "en": "- \"Download playlist\" in the chat menu scans the chat (up to 2000 messages) and lists every music track\n- confirms the count, then downloads one track at a time with a running progress bulletin\n- files already on the device arrive instantly\n- summary at the end shows downloaded and failed counts\n- scan failures are reported with a bulletin instead of dying silently",
-    "fa": "- خطاهای اسکن با بولتن گزارش می‌شوند و بی‌صدا تمام نمی‌شوند"
+    "fa": "- «دانلود پلی‌لیست» در منوی چت، چت را اسکن می‌کند (تا ۲۰۰۰ پیام) و هر ترک موسیقی را فهرست می‌کند\n- تعداد را تأیید می‌کنید، سپس ترک‌ها یکی‌یکی دانلود می‌شوند با بولتن پیشرفت زنده\n- فایل‌هایی که از قبل روی دستگاه‌اند بی‌درنگ می‌رسند\n- خلاصهٔ پایانی تعداد دانلودشده‌ها و شکست‌خورده‌ها را نشان می‌دهد\n- خطاهای اسکن با بولتن گزارش می‌شوند و بی‌صدا تمام نمی‌شوند"
    },
    "file": {
     "name": "xgram-Playlist-Downloader-1.0.1.xg.js",
@@ -456,7 +466,8 @@
     "fa": "عدد و انتخاب تصادفی با دستور .rand: بازه‌ها، اعشار و انتخاب از لیست"
    },
    "changelog": {
-    "en": "- .rand 1-100 sends a random number from the range; decimal ranges keep their decimal places\n- .rand cat/dog/fox or .rand apple or banana pick from a list (یا works too)\n- a label before a double space prefixes the result: .rand Question  1-10\n- the command is intercepted — only the result is sent, replies and topics are kept\n- usage help on the plugin page"
+    "en": "- .rand 1-100 sends a random number from the range; decimal ranges keep their decimal places\n- .rand cat/dog/fox or .rand apple or banana pick from a list (یا works too)\n- a label before a double space prefixes the result: .rand Question  1-10\n- the command is intercepted — only the result is sent, replies and topics are kept\n- usage help on the plugin page",
+    "fa": "- .rand 1-100 عددی تصادفی از بازه می‌فرستد؛ بازه‌های اعشاری رقم‌های اعشار خود را نگه می‌دارند\n- .rand cat/dog/fox یا .rand apple or banana از یک فهرست انتخاب می‌کند (با «یا» فارسی هم کار می‌کند)\n- برچسبِ پیش از دو فاصله، پیشوند نتیجه می‌شود: .rand Question  1-10\n- فرمان رهگیری می‌شود — فقط نتیجه ارسال می‌شود؛ پاسخ‌ها و تاپیک‌ها حفظ می‌شوند\n- راهنمای استفاده در صفحهٔ افزونه"
    },
    "file": {
     "name": "xgram-Randomizer-1.0.0.xg.js",
@@ -486,7 +497,8 @@
     "ru": "Устарел. Примерная дата регистрации аккаунта в меню профиля"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- version reset to 1.0.0",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- نسخه به 1.0.0 بازنشانی شد"
    },
    "file": {
     "name": "xgram-Registration-Date-1.0.0.xg.js",
@@ -516,7 +528,8 @@
     "fa": "هر عکسی را از منوی پیام به فایل استیکر آماده ارسال با اندازه ۵۱۲ پیکسل تبدیل می‌کند"
    },
    "changelog": {
-    "en": "- padded square with transparent edges or full square center crop\n- sends the png as a document to the chat or Saved Messages\n- forward it to @Stickers to build a pack"
+    "en": "- padded square with transparent edges or full square center crop\n- sends the png as a document to the chat or Saved Messages\n- forward it to @Stickers to build a pack",
+    "fa": "- مربع با حاشیهٔ شفاف یا برش مرکزیِ مربع کامل\n- فایل png به‌صورت سند به چت یا پیام‌های ذخیره‌شده فرستاده می‌شود\n- برای ساختن پک، آن را به @Stickers فوروارد کنید"
    },
    "file": {
     "name": "xgram-Sticker-Maker-1.0.0.xg.js",
@@ -545,7 +558,8 @@
     "fa": "قالب پیام قابل‌استفاده مجدد: هر متنی را که زیاد می‌فرستید ذخیره کنید و به چت فعلی یا هر چت دیگری بفرستید"
    },
    "changelog": {
-    "en": "- named templates with multi-line text; markdown survives sending\n- \"Send template\" in the chat menu picks one and sends it into the current chat and topic\n- the Templates page sends a template into any number of picked chats at once\n- rename, edit text and delete from each template's menu"
+    "en": "- named templates with multi-line text; markdown survives sending\n- \"Send template\" in the chat menu picks one and sends it into the current chat and topic\n- the Templates page sends a template into any number of picked chats at once\n- rename, edit text and delete from each template's menu",
+    "fa": "- قالب‌های نام‌دار با متن چندخطی؛ مارک‌داون پس از ارسال حفظ می‌شود\n- «ارسال قالب» در منوی چت یکی را انتخاب و به چت و تاپیک فعلی می‌فرستد\n- صفحهٔ Templates یک قالب را هم‌زمان به هر تعداد چت انتخاب‌شده می‌فرستد\n- تغییر نام، ویرایش متن و حذف از منوی هر قالب"
    },
    "file": {
     "name": "xgram-Templates-1.0.0.xg.js",
@@ -576,7 +590,8 @@
     "fa": "منسوخ‌شده. تایپ و حذف متحرک در فیلد ورودی پیام"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Text-animation-1.2.0.xg.js",
@@ -606,7 +621,8 @@
     "fa": "تایمر و کرنومتر از منوی چت یا دستور .tm، با اعلام اختیاری در چت"
    },
    "changelog": {
-    "en": "- named timers (1h 5m 30s or plain seconds) and stopwatches, several at once\n- pause, resume, reset and delete per entry; finished timers count overtime\n- an optional per-entry switch posts a message into the chat it was started from, topics included\n- state survives app restarts; the manager opens from the chat menu or .tm"
+    "en": "- named timers (1h 5m 30s or plain seconds) and stopwatches, several at once\n- pause, resume, reset and delete per entry; finished timers count overtime\n- an optional per-entry switch posts a message into the chat it was started from, topics included\n- state survives app restarts; the manager opens from the chat menu or .tm",
+    "fa": "- تایمرهای نام‌دار (1h 5m 30s یا ثانیهٔ ساده) و کرنومترها، چندتایی هم‌زمان\n- توقف، ادامه، بازنشانی و حذف برای هر مورد؛ تایمرهای تمام‌شده اضافه‌زمان را می‌شمارند\n- کلید اختیاریِ هر مورد، پیامی به چتی که از آن شروع شده می‌فرستد؛ تاپیک‌ها هم شامل می‌شوند\n- وضعیت پس از ری‌استارت اپ باقی می‌ماند؛ مدیر از منوی چت یا .tm باز می‌شود"
    },
    "file": {
     "name": "xgram-Timers-Stopwatches-1.0.0.xg.js",
@@ -639,7 +655,8 @@
     "ru": "Меняет ваш голос в голосовых, видеосообщениях и звонках"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Voice-Changer-1.2.0.xg.js",
@@ -671,7 +688,8 @@
     "fa": "ترجمهٔ Yandex Cloud و نقشه‌های استاتیک Yandex"
    },
    "changelog": {
-    "en": "- no longer needs the the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins"
+    "en": "- no longer needs the sdk plugin: nothing to install first, settings are on the plugin's own page\n- settings live on the plugin's own page under Settings → Plugins",
+    "fa": "- دیگر به افزونهٔ sdk نیاز ندارد: هیچ‌چیز برای نصبِ اولیه لازم نیست؛ تنظیمات روی صفحهٔ خود افزونه است\n- تنظیمات در صفحهٔ خود افزونه، زیر Settings → Plugins قرار دارند"
    },
    "file": {
     "name": "xgram-Yandex-1.2.0.xg.js",
@@ -703,7 +721,7 @@
    },
    "changelog": {
     "en": "- a bulletin pops the moment an incoming message contains one of your keywords, with the chat name and a snippet\n- tap the bulletin button to open the chat\n- keywords are managed on the plugin page: add, delete; case handling is a toggle\n- \"alert in the open chat too\" switch; own messages and service messages never ping\n- alerts no longer swallowed across chats: the duplicate filter keys on (dialog, message)",
-    "fa": "- هشدارها دیگر بین چت‌ها بلعیده نمی‌شوند: کلید تکرید بر پایه (چت، پیام) است"
+    "fa": "- لحظهٔ رسیدن پیامی که یکی از کلیدواژه‌ها را دارد بولتن می‌پرد؛ با نام چت و قطعه‌ای از متن\n- دکمهٔ بولتن، چت را باز می‌کند\n- کلیدواژه‌ها در صفحهٔ افزونه مدیریت می‌شوند: افزودن، حذف؛ رفتار بزرگی/کوچکی حروف یک کلید است\n- کلید «هشدار در چتِ باز هم بده»؛ پیام‌های خودتان و پیام‌های سرویس هرگز پینگ نمی‌شوند\n- هشدارها دیگر بین چت‌ها بلعیده نمی‌شوند: کلید تکرید بر پایه (چت، پیام) است"
    },
    "file": {
     "name": "xgram-Keyword-Ping-1.0.1.xg.js",
@@ -732,7 +750,8 @@
     "fa": "متن خروجی شما را پیش از ارسال قاعده‌به‌قاعده بازنویسی می‌کند: اصلاح غلط تایپی یا بازکردن مخفف‌ها به‌صورت خودکار"
    },
    "changelog": {
-    "en": "- rules run on every outgoing text, in order, case-sensitive: \"find => replace\" pairs\n- rules are added, edited and deleted on the plugin page (no multiline setting block needed)\n- replies, topics and media are kept; the replacement happens before sending"
+    "en": "- rules run on every outgoing text, in order, case-sensitive: \"find => replace\" pairs\n- rules are added, edited and deleted on the plugin page (no multiline setting block needed)\n- replies, topics and media are kept; the replacement happens before sending",
+    "fa": "- قوانین روی هر متن خروجی، به‌ترتیب و حساس به بزرگی/کوچکی حروف اجرا می‌شوند: جفت‌های «find => replace»\n- افزودن، ویرایش و حذف قوانین در صفحهٔ افزونه (نیازی به بلوک تنظیمات چندخطی نیست)\n- پاسخ‌ها، تاپیک‌ها و مدیا حفظ می‌شوند؛ جایگزینی پیش از ارسال انجام می‌شود"
    },
    "file": {
     "name": "xgram-Auto-Replace-1.0.0.xg.js",
@@ -761,7 +780,8 @@
     "fa": "هر متنی را با دستور st. در یکی از ۳۰ استایل یونیکد می‌فرستد: بولد، ایتالیک، مونواسپیس، گوتیک، حلقوی، وارونه و بیشتر"
    },
    "changelog": {
-    "en": "- .st <text> sends the text in your default style; .st bold <text> picks a style inline\n- 30 Unicode styles from the original: bold, italic, bold italic, fancy, gothic, fraktur, double-struck, monospace, small caps, fullwidth, vaporwave, upside down, mirrored, alternating, leet, circled, squared, bubbles, super/subscript, morse, mixed, smiley and 7 decorated lines\n- .st alone opens the style picker and remembers your choice\n- non-ASCII text (emoji, Persian, CJK) passes through untouched"
+    "en": "- .st <text> sends the text in your default style; .st bold <text> picks a style inline\n- 30 Unicode styles from the original: bold, italic, bold italic, fancy, gothic, fraktur, double-struck, monospace, small caps, fullwidth, vaporwave, upside down, mirrored, alternating, leet, circled, squared, bubbles, super/subscript, morse, mixed, smiley and 7 decorated lines\n- .st alone opens the style picker and remembers your choice\n- non-ASCII text (emoji, Persian, CJK) passes through untouched",
+    "fa": "- .st <متن> متن را با استایل پیش‌فرض می‌فرستد؛ .st bold <متن> استایل را همان‌جا انتخاب می‌کند\n- ۳۰ استایل یونیکد از نسخهٔ اصلی: بولد، ایتالیک، بولد ایتالیک، فنسی، گوتیک، فرکتور، دابل‌استراک، مونواسپیس، اسمال‌کپس، فول‌ویدث، واپرویو، وارونه، آینه‌ای، متناوب، لیت، حلقوی، مربعی، حبابی، بالا/زیرنویس، مورس، ترکیبی، اسمایلی و ۷ خط تزئینی\n- .st تنها، پیکر استایل را باز می‌کند و انتخاب شما را به یاد می‌سپارد\n- متن غیر-ASCII (ایموجی، فارسی، CJK) بدون تغییر رد می‌شود"
    },
    "file": {
     "name": "xgram-Text-Styler-1.0.0.xg.js",
@@ -791,7 +811,8 @@
     "fa": "یادداشت‌های مارک‌داوان که در مخزن گیت‌هاب خودتان زندگی می‌کنند: هر پیامی را در گنجینه ذخیره کنید و یادداشت‌ها را ببینید، کپی یا حذف کنید"
    },
    "changelog": {
-    "en": "- notes live in your own GitHub repository (Contents API); token, repo, branch and folder on the plugin page\n- \"Save to Notes Vault\" in the message menu stores the picked message text as a .md note\n- the vault page lists your notes and can copy, rename and delete them\n- new notes from text right on the page; the token stays on the device"
+    "en": "- notes live in your own GitHub repository (Contents API); token, repo, branch and folder on the plugin page\n- \"Save to Notes Vault\" in the message menu stores the picked message text as a .md note\n- the vault page lists your notes and can copy, rename and delete them\n- new notes from text right on the page; the token stays on the device",
+    "fa": "- یادداشت‌ها در مخزن گیت‌هاب خودتان زندگی می‌کنند (Contents API)؛ توکن، مخزن، برنچ و پوشه در صفحهٔ افزونه\n- «ذخیره در Notes Vault» در منوی پیام، متن پیام انتخاب‌شده را به‌صورت یادداشت .md ذخیره می‌کند\n- صفحهٔ vault فهرست یادداشت‌ها را نشان می‌دهد و کپی، تغییر نام و حذف دارد\n- یادداشتِ جدید همین‌جا در صفحه ساخته می‌شود؛ توکن روی دستگاه می‌ماند"
    },
    "file": {
     "name": "xgram-Notes-Vault-1.0.0.xg.js",
@@ -821,7 +842,8 @@
     "fa": "دو گزینهٔ «حذف از دستگاه» و «ارسال و حذف» به پنل انتخاب پیوست می‌افزاید تا عکس و ویدیوی انتخاب‌شده از گالری دستگاه پاک شود"
    },
    "changelog": {
-    "en": "- \"Delete from device\" in the attachment picker removes the picked photos/videos from the device gallery\n- \"Send and delete\" sends first, then deletes after a safe delay\n- Android 11+ asks via the standard system confirm dialog; below that it deletes directly with a file fallback\n- the original author-channel nag (remote config, subscription checks) is not ported"
+    "en": "- \"Delete from device\" in the attachment picker removes the picked photos/videos from the device gallery\n- \"Send and delete\" sends first, then deletes after a safe delay\n- Android 11+ asks via the standard system confirm dialog; below that it deletes directly with a file fallback\n- the original author-channel nag (remote config, subscription checks) is not ported",
+    "fa": "- «حذف از دستگاه» در پیکر پیوست، عکس/ویدیوهای انتخاب‌شده را از گالری دستگاه حذف می‌کند\n- «ارسال و حذف» اول می‌فرستد، سپس با تأخیر امن حذف می‌کند\n- اندروید ۱۱ به بالا با دیالوگ تأیید استاندارد سیستم می‌پرسد؛ پایین‌تر مستقیم حذف می‌کند، با فال‌بک فایل\n- مزاحمتِ کانالِ نویسندهٔ اصلی (کانفیگ ریموت، چک اشتراک) پورت نشده است"
    },
    "file": {
     "name": "xgram-Delete-From-Gallery-1.0.0.xg.js",
@@ -850,7 +872,8 @@
     "fa": "هر عبارتی را با دستور search. به لینک موتور جستجو تبدیل می‌کند: گوگل، بینگ، داک‌داک‌گو، یاندکس و بیشتر"
    },
    "changelog": {
-    "en": "- .search <query> replies with a search link on any of 8 engines\n- engine, command word and the click hint are configurable on the plugin page"
+    "en": "- .search <query> replies with a search link on any of 8 engines\n- engine, command word and the click hint are configurable on the plugin page",
+    "fa": "- .search <عبارت> با لینک جست‌وجو روی هر یک از ۸ موتور پاسخ می‌دهد\n- موتور، واژهٔ فرمان و راهنمای کلیک در صفحهٔ افزونه قابل تنظیم‌اند"
    },
    "file": {
     "name": "xgram-GoogleThat-1.0.0.xg.js",
@@ -881,7 +904,8 @@
     "fa": "گیت‌هاب و گیت‌لب را مستقیم از گفتگو جستجو می‌کند: مخزن، کاربر، سازمان و پروژه با ستاره، فورک و لایسنس"
    },
    "changelog": {
-    "en": "- exg gitsrc/gituser/gitorg search GitHub, glsrc/gluser/glgroup search GitLab\n- prefix and every command word are configurable; sorting, orgs/groups and license rows are switches"
+    "en": "- exg gitsrc/gituser/gitorg search GitHub, glsrc/gluser/glgroup search GitLab\n- prefix and every command word are configurable; sorting, orgs/groups and license rows are switches",
+    "fa": "- exg gitsrc/gituser/gitorg در گیت‌هاب و glsrc/gluser/glgroup در گیت‌لب جست‌وجو می‌کنند\n- پیشوند و همهٔ واژه‌های فرمان قابل تنظیم‌اند؛ مرتب‌سازی، ارگان‌ها/گروه‌ها و ردیف‌های لایسنس کلید دارند"
    },
    "file": {
     "name": "xgram-exteraGit-1.0.0.xg.js",
@@ -914,7 +938,7 @@
    },
    "changelog": {
     "en": "- .weather <city> sends a weather card; no city resolves one by IP over HTTPS\n- .weatherkey <key> stores the free OpenWeatherMap key; Celsius/Fahrenheit switch\n- bold labels render (the card goes through the markdown parser)",
-    "fa": "- برچسب‌های بولد رندر می‌شوند (کارت از تجزیه‌گر مارک‌داون می‌گذرد)"
+    "fa": "- .weather <شهر> کارت آب‌وهوا می‌فرستد؛ بدون شهر، با IP و روی HTTPS یکی حل می‌شود\n- .weatherkey <کلید> کلید رایگان OpenWeatherMap را ذخیره می‌کند؛ کلید سانتی‌گراد/فارنهایت\n- برچسب‌های بولد رندر می‌شوند (کارت از تجزیه‌گر مارک‌داون می‌گذرد)"
    },
    "file": {
     "name": "xgram-MK-Weather-1.0.1.xg.js",
@@ -947,7 +971,7 @@
    },
    "changelog": {
     "en": "- .efch sends the system info card into the chat\n- nine row groups can be toggled on the plugin page; needs no shell for the root check\n- loopback interfaces are never reported as the device IP",
-    "fa": "- رابط‌های loopback هرگز به‌عنوان IP دستگاه گزارش نمی‌شوند"
+    "fa": "- .efch کارت اطلاعات سیستم را به چت می‌فرستد\n- نُه گروه ردیف در صفحهٔ افزونه قابل روشن/خاموش‌اند؛ برای چک روت به شل نیاز ندارد\n- رابط‌های loopback هرگز به‌عنوان IP دستگاه گزارش نمی‌شوند"
    },
    "file": {
     "name": "xgram-exteraFetch-1.0.1.xg.js",
@@ -980,7 +1004,7 @@
    },
    "changelog": {
     "en": "- one default tag applied automatically after you join a group, or in bulk to every group\n- per-group tags and exclusions from the manager; tags cap at 16 characters\n- apply-to-all no longer rebuilds the JVM callback class per request",
-    "fa": "- «اعمال روی همه» دیگر به‌ازای هر درخواست کلاس کال‌بک JVM را از نو نمی‌سازد"
+    "fa": "- یک تگ پیش‌فرض پس از عضویت در گروه خودکار می‌نشیند، یا انبوه روی همهٔ گروه‌ها\n- تگ‌های اختصاصیِ هر گروه و مستثنی‌ها از مدیر؛ تگ‌ها تا ۱۶ نویسه سقف می‌خورند\n- «اعمال روی همه» دیگر به‌ازای هر درخواست کلاس کال‌بک JVM را از نو نمی‌سازد"
    },
    "file": {
     "name": "xgram-Group-Auto-Tag-1.0.1.xg.js",
@@ -1011,7 +1035,8 @@
     "fa": "دانلود فایل‌ها را پس از خروج از چت در پس‌زمینه ادامه می‌دهد"
    },
    "changelog": {
-    "en": "- keeps the priority of running downloads instead of letting them yield when the chat closes\n- drops the automatic cancel that fired when you left the chat; explicit cancels still work\n- ported from the exteraGram plugin shareui_dkta (pure JVM hooks, no network)"
+    "en": "- keeps the priority of running downloads instead of letting them yield when the chat closes\n- drops the automatic cancel that fired when you left the chat; explicit cancels still work\n- ported from the exteraGram plugin shareui_dkta (pure JVM hooks, no network)",
+    "fa": "- اولویت دانلودهای درحال‌اجرا حفظ می‌شود؛ با بسته‌شدن چت کنار گذاشته نمی‌شوند\n- لغوِ خودکارِ هنگام خروج از چت حذف شد؛ لغوهای صریح همچنان کار می‌کنند\n- پورت‌شده از افزونهٔ exteraGram با نام shareui_dkta (هوک‌های JVM خالص، بدون شبکه)"
    },
    "file": {
     "name": "xgram-Dont-kill-the-download-1.0.0.xg.js",
@@ -1041,7 +1066,8 @@
     "fa": "تعداد خوانده‌نشدهٔ هر اکانت را به‌شکل بج در سوییچر اکانت‌ها نشان می‌دهد"
    },
    "changelog": {
-    "en": "- a small pill next to every account row shows its unread (non-muted) count\n- counts cap at 999+; muted chats are not counted\n- colors follow the current theme\n- ported from the exteraGram plugin shareui_accountunread"
+    "en": "- a small pill next to every account row shows its unread (non-muted) count\n- counts cap at 999+; muted chats are not counted\n- colors follow the current theme\n- ported from the exteraGram plugin shareui_accountunread",
+    "fa": "- یک پیل کوچک کنار هر ردیف اکانت، تعداد ناخواندهٔ (بی‌صداشده) آن را نشان می‌دهد\n- شمارش تا 999+ سقف می‌خورد؛ چت‌های بی‌صدا شمرده نمی‌شوند\n- رنگ‌ها از تم فعلی پیروی می‌کنند\n- پورت‌شده از افزونهٔ exteraGram با نام shareui_accountunread"
    },
    "file": {
     "name": "xgram-Account-Unread-Badge-1.0.0.xg.js",
@@ -1071,7 +1097,8 @@
     "fa": "یک ردیف شناسهٔ قابل کپی به اطلاعات هدیه و صفحهٔ ارسال هدیه می‌افزاید"
    },
    "changelog": {
-    "en": "- an ID row with a Copy action appears in the saved-gift info table and the send-gift sheet\n- works for regular and unique gifts\n- ported from the exteraGram plugin gift_id; the Russian-only label became en/ru/fa"
+    "en": "- an ID row with a Copy action appears in the saved-gift info table and the send-gift sheet\n- works for regular and unique gifts\n- ported from the exteraGram plugin gift_id; the Russian-only label became en/ru/fa",
+    "fa": "- یک ردیف ID با عمل «کپی» در جدول اطلاعات هدیهٔ ذخیره‌شده و شیت ارسال هدیه ظاهر می‌شود\n- برای هدیه‌های معمولی و یونیک کار می‌کند\n- پورت‌شده از افزونهٔ exteraGram با نام gift_id؛ برچسبِ فقط-روسی به en/ru/fa تبدیل شد"
    },
    "file": {
     "name": "xgram-Gift-ID-1.0.0.xg.js",
@@ -1101,7 +1128,8 @@
     "fa": "دو گزینهٔ دانلود و کپی شناسه به منوی لمس طولانی ایموجی/استیکر می‌افزاید تا یک ایموجی یا استیکر تکی روی دستگاه ذخیره شود"
    },
    "changelog": {
-    "en": "- Download saves the picked emoji or sticker as a single file: videos and gifs go to the gallery, tgs to Downloads\n- Copy ID puts the document id on the clipboard\n- if the file is not cached yet it is queued and a bulletin tells you to open the sticker first\n- ported from the exteraGram plugin emoji_downloader"
+    "en": "- Download saves the picked emoji or sticker as a single file: videos and gifs go to the gallery, tgs to Downloads\n- Copy ID puts the document id on the clipboard\n- if the file is not cached yet it is queued and a bulletin tells you to open the sticker first\n- ported from the exteraGram plugin emoji_downloader",
+    "fa": "- «دانلود» استیکر یا ایموجی انتخاب‌شده را به‌صورت یک فایل ذخیره می‌کند: ویدیوها و گیف‌ها به گالری، tgs به Downloads\n- «کپی ID» شناسهٔ سند را روی کلیپ‌بورد می‌گذارد\n- اگر فایل هنوز کش نشده باشد صف می‌شود و بولتن می‌گوید اول استیکر را باز کنید\n- پورت‌شده از افزونهٔ exteraGram با نام emoji_downloader"
    },
    "file": {
     "name": "xgram-Emoji-Downloader-1.0.0.xg.js",
@@ -1131,7 +1159,8 @@
     "fa": "لمس طولانی هر جای ویدیو آن را با سرعت ۲x به جلو پخش می‌کند؛ رها کردن سرعت عادی را برمی‌گرداند و ویدیوهای بلند هم همان کنترل سرعت را دارند"
    },
    "changelog": {
-    "en": "- hold anywhere on a video (not just the right side) for 2x fast-forward\n- long videos use the same speed control instead of the seek-by-seconds mode\n- zoomed media and clips under 8 s keep the stock behaviour\n- ported from the exteraGram plugin hold_2x_anywhere"
+    "en": "- hold anywhere on a video (not just the right side) for 2x fast-forward\n- long videos use the same speed control instead of the seek-by-seconds mode\n- zoomed media and clips under 8 s keep the stock behaviour\n- ported from the exteraGram plugin hold_2x_anywhere",
+    "fa": "- نگه‌داشتن انگشت در هر جای ویدیو (نه فقط سمت راست) برای فوروارد ۲برابری\n- ویدیوهای بلند از همان کنترل سرعت استفاده می‌کنند، نه حالت پرش-به-ثانیه\n- مدیای زوم‌شده و کلیپ‌های زیر ۸ ثانیه رفتار پیش‌فرض را نگه می‌دارند\n- پورت‌شده از افزونهٔ exteraGram با نام hold_2x_anywhere"
    },
    "file": {
     "name": "xgram-Hold-2x-Anywhere-1.0.0.xg.js",
@@ -1162,7 +1191,8 @@
     "fa": "زیرنویس دانلود زیر نام فایل‌ها را با درصد، سرعت هموارشده و زمان باقی‌ماندهٔ تخمینی عوض می‌کند"
    },
    "changelog": {
-    "en": "- the download line becomes `25% • 3.2 MB/s • ~12s`: percentage, EMA-smoothed speed, remaining time\n- the label auto-fits the bubble width and ellipsizes when narrow\n- three switches on the plugin page: enable, speed, remaining time\n- ported from the exteraGram plugin download_eta (same EMA constants and fitting logic)"
+    "en": "- the download line becomes `25% • 3.2 MB/s • ~12s`: percentage, EMA-smoothed speed, remaining time\n- the label auto-fits the bubble width and ellipsizes when narrow\n- three switches on the plugin page: enable, speed, remaining time\n- ported from the exteraGram plugin download_eta (same EMA constants and fitting logic)",
+    "fa": "- خط دانلود به «25% • 3.2 MB/s • ~12s» تبدیل می‌شود: درصد، سرعتِ هموارشده با EMA، زمان باقی‌مانده\n- برچسب عرض حباب را خودکار فیت می‌کند و در حالت باریک سه‌نقطه می‌شود\n- سه کلید در صفحهٔ افزونه: فعال‌سازی، سرعت، زمان باقی‌مانده\n- پورت‌شده از افزونهٔ exteraGram با نام download_eta (همان ثابت‌های EMA و همان منطق فیت)"
    },
    "file": {
     "name": "xgram-Download-Speed-ETA-1.0.0.xg.js",
@@ -1195,7 +1225,7 @@
    },
    "changelog": {
     "en": "- 32 slots (4 pages of 8) assigned from the file picker; MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS decode through MediaCodec\n- sounds mix into the mic stream: 16 kHz voice-note path and 48 kHz call path, mixed in place with clamping\n- a floating panel (with the draw-over-apps permission) shows while recording or on a call; collapse bar, page flip and stop included\n- sounds are cached as PCM in the app cache dir; audio files live in the app audios dir\n- ported from the exteraGram plugin soundpad_reloaded; drag-to-move and the Downloads-folder sync are omitted\n- \"Always show\" panel actually shows on load and after enabling; the chosen mode persists even when overlay permission is missing",
-    "fa": "- پنل «همیشه نمایش» واقعاً هنگام باز شدن و پس از فعال‌سازی ظاهر می‌شود؛ حالت انتخابی حتی بدون مجوز روی‌تصویر هم ذخیره می‌ماند"
+    "fa": "- ۳۲ اسلات (۴ صفحه × ۸) از پیکر فایل پر می‌شوند؛ MP3/WAV/OGG/M4A/AAC/FLAC/3GP/OPUS با MediaCodec دیکود می‌شوند\n- صداها درون جریان میک میکس می‌شوند: مسیر ویس‌نوتِ ۱۶ کیلوهرتز و مسیر تماسِ ۴۸ کیلوهرتز، درجا و با کلمپ\n- پنل شناور (با مجوز رسم-روی-اپ) هنگام ضبط یا تماس دیده می‌شود؛ نوار جمع‌شدن، ورق‌زدن صفحه و توقف شامل می‌شود\n- صداها به‌صورت PCM در کش اپ ذخیره می‌شوند؛ فایل‌های صوتی در پوشهٔ audios اپ زندگی می‌کنند\n- پورت‌شده از افزونهٔ exteraGram با نام soundpad_reloaded؛ درگ-برای-جابه‌جایی و همگام‌سازی پوشهٔ Downloads حذف شدند\n- پنل «همیشه نمایش» واقعاً هنگام باز شدن و پس از فعال‌سازی ظاهر می‌شود؛ حالت انتخابی حتی بدون مجوز روی‌تصویر هم ذخیره می‌ماند"
    },
    "file": {
     "name": "xgram-Mango-SoundPad-1.0.1.xg.js",
@@ -1226,7 +1256,8 @@
     "fa": "با دستورهای srcmod. و srctp. و srcplug. و srcdata. و srcshd. از گفتگو در modrinth.com جستجو می‌کند و بهترین نتیجه را به‌شکل کارت می‌فرستد"
    },
    "changelog": {
-    "en": "- five commands, one per project type: mods, resource packs, plugins, datapacks, shaders\n- the top hit comes back as a card: title, author, downloads, description, download link\n- ported from the exteraGram plugin shareui_modrinth (same commands, same single-result limit)"
+    "en": "- five commands, one per project type: mods, resource packs, plugins, datapacks, shaders\n- the top hit comes back as a card: title, author, downloads, description, download link\n- ported from the exteraGram plugin shareui_modrinth (same commands, same single-result limit)",
+    "fa": "- پنج فرمان، یکی برای هر نوع پروژه: مادها، ریسورس‌پک‌ها، پلاگین‌ها، دیتاپک‌ها، شیدرها\n- نتیجهٔ اول به‌صورت کارت برمی‌گردد: عنوان، سازنده، دانلودها، توضیح، لینک دانلود\n- پورت‌شده از افزونهٔ exteraGram با نام shareui_modrinth (همان فرمان‌ها، همان سقف تک‌نتیجه)"
    },
    "file": {
     "name": "xgram-Modrinth-Search-1.0.0.xg.js",
@@ -1259,7 +1290,8 @@
     "fa": "با پاسخ دادن به پیام رسانه‌دار و ارسال x0. فایل در x0.at بارگذاری می‌شود و لینک مستقیمش همین‌جا می‌آید"
    },
    "changelog": {
-    "en": "- reply to any photo, video, GIF, document, voice or video note with .x0\n- the direct x0.at link comes back, optionally wrapped in a code block (toggle on the plugin page)\n- ported from the exteraGram plugin shareui_x0; the FileLoader polling loop is replaced by the app downloader"
+    "en": "- reply to any photo, video, GIF, document, voice or video note with .x0\n- the direct x0.at link comes back, optionally wrapped in a code block (toggle on the plugin page)\n- ported from the exteraGram plugin shareui_x0; the FileLoader polling loop is replaced by the app downloader",
+    "fa": "- به هر عکس، ویدیو، گیف، سند، ویس یا ویدیونوت با .x0 پاسخ بدهید\n- لینک مستقیم x0.at برمی‌گردد؛ اختیاری در بلوک کد پیچیده می‌شود (کلید در صفحهٔ افزونه)\n- پورت‌شده از افزونهٔ exteraGram با نام shareui_x0؛ حلقهٔ polling فایل‌لودر با دانلودر اپ جایگزین شد"
    },
    "file": {
     "name": "xgram-Simple-Photo-Link-1.0.0.xg.js",
@@ -1294,7 +1326,7 @@
    },
    "changelog": {
     "en": "- .anime <query> now opens a full-screen result picker with the top 6 matches, poster art and a one-tap send (toggle: Result picker)\n- results without the surface UI (older builds) keep the direct first-match behavior\n- covers are cached per anime and the cover host grant covers the real CDN (s4.anilist.co)\n- declared grants trimmed to what the plugin actually uses",
-    "fa": "- گرنت‌های اعلام‌شده به همان‌هایی که افزونه واقعاً استفاده می‌کند کاهش یافت"
+    "fa": "- .anime <عبارت> حالا پیکر نتیجهٔ تمام‌صفحه‌ای با ۶ تطابق برتر، پوستر و ارسال یک‌ضربه‌ای باز می‌کند (کلید: Result picker)\n- نتیجه‌ها بدون رابط سطح (بیلدهای قدیمی‌تر) رفتار مستقیمِ اولین-تطابق را نگه می‌دارند\n- کاورها به‌ازای هر انیمه کش می‌شوند و گرنتِ هاست کاور، CDN واقعی را پوشش می‌دهد (s4.anilist.co)\n- گرنت‌های اعلام‌شده به همان‌هایی که افزونه واقعاً استفاده می‌کند کاهش یافت"
    },
    "file": {
     "name": "xgram-AniList-1.1.1.xg.js",
@@ -1324,7 +1356,8 @@
     "fa": "قدرت دوربین ویدیو گرد: لرزش‌گیر EIS/OIS، انتخاب مستقیم لنز فیزیکی (اولتراواید، تله‌فوتو، شناسهٔ دستی) و سوییچر زندهٔ لنز حین ضبط"
    },
    "changelog": {
-    "en": "- Live lens switcher bar over the round video: switch physical cameras (ultrawide, telephoto, manual ID) while recording\n- EIS/OIS stabilization control, rear-only mode, crop-to-zoom-ratio conversion on the logical camera\n- HEVC option for round videos; camera list of the device shown in settings\n- quality presets are native in Xgram already (round video resolution/bitrate settings) and were not duplicated"
+    "en": "- Live lens switcher bar over the round video: switch physical cameras (ultrawide, telephoto, manual ID) while recording\n- EIS/OIS stabilization control, rear-only mode, crop-to-zoom-ratio conversion on the logical camera\n- HEVC option for round videos; camera list of the device shown in settings\n- quality presets are native in Xgram already (round video resolution/bitrate settings) and were not duplicated",
+    "fa": "- نوار تعویض لنز زنده روی ویدیوی دایره‌ای: تعویض دوربین‌های فیزیکی (اولتراواید، تله‌فوتو، ID دستی) حین ضبط\n- کنترل لرزشگیر EIS/OIS، حالت فقط-دوربین-عقب، تبدیل برش به نسبت زوم روی دوربین منطقی\n- گزینهٔ HEVC برای ویدیوهای دایره‌ای؛ فهرست دوربین‌های دستگاه در تنظیمات نمایش داده می‌شود\n- پریست‌های کیفیت از قبل بومیِ Xgram هستند (تنظیمات رزولوشن/بیت‌ریت ویدیوی دایره‌ای) و تکرار نشدند"
    },
    "file": {
     "name": "xgram-Round-Enhancer-1.0.0.xg.js",
@@ -1359,7 +1392,8 @@
     "fa": "با دستور direct. لینک صفحات Google Drive و SourceForge و MediaFire و OSDN و AndroidFileHost را به لینک مستقیم دانلود و فهرست میرور تبدیل می‌کند"
    },
    "changelog": {
-    "en": "- .direct <url> resolves direct download links and mirror lists from five file hosts\n- Google Drive public files, SourceForge mirror lists, MediaFire, OSDN and AndroidFileHost (the original left AFH unwired — fixed here)\n- localized output (en/ru/fa) and in-chat answer instead of the original progress dialog"
+    "en": "- .direct <url> resolves direct download links and mirror lists from five file hosts\n- Google Drive public files, SourceForge mirror lists, MediaFire, OSDN and AndroidFileHost (the original left AFH unwired — fixed here)\n- localized output (en/ru/fa) and in-chat answer instead of the original progress dialog",
+    "fa": "- .direct <url> لینک‌های مستقیم دانلود و فهرست میرورها را از پنج هاست فایل حل می‌کند\n- فایل‌های عمومی Google Drive، فهرست میرور SourceForge، MediaFire، OSDN و AndroidFileHost (نسخهٔ اصلی AFH را سیم‌کشی نکرده بود — اینجا فیکس شد)\n- خروجی بومی‌سازی‌شده (en/ru/fa) و پاسخ درون‌چت، به‌جای دیالوگ پیشرفت نسخهٔ اصلی"
    },
    "file": {
     "name": "xgram-Direct-Links-1.0.0.xg.js",
@@ -1392,7 +1426,7 @@
    },
    "changelog": {
     "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker\n- Clear + send and Sync now work on chats with more than 100 tracks (ids are batched)",
-    "fa": "- حالت‌های «پاک‌سازی و ارسال» و «همگام‌سازی» روی چت‌های بیش از ۱۰۰ ترک کار می‌کنند (شناسه‌ها بچ می‌شوند)"
+    "fa": "- پیکر حالا سطحی تمام‌صفحه با کاور است (آرتِ جاسازی‌شدهٔ آلبوم به‌ازای هر ترک کش می‌شود)، انتخاب با ضربه و شمارش زندهٔ انتخاب‌ها\n- جست‌وجو، انتخاب-همه/هیچ و چهار حالت ارسال دقیقاً مثل قبل کار می‌کنند\n- بیلدهای قدیمی‌تر اپ (بدون رابط سطح) بی‌سروصدا پیکر اعلانی قبلی را نگه می‌دارند\n- حالت‌های «پاک‌سازی و ارسال» و «همگام‌سازی» روی چت‌های بیش از ۱۰۰ ترک کار می‌کنند (شناسه‌ها بچ می‌شوند)"
    },
    "file": {
     "name": "xgram-Music-Uploader-1.1.1.xg.js",
@@ -1420,7 +1454,8 @@
     "fa": "فیدی از پست‌های نمونه روی رابط مرحلهٔ B: پیچ‌خور نرم از کارت‌های پست با پسند، به‌همراه گزارش فعالیت با بارگذاری پیوسته — بدون هیچ دسترسی"
    },
    "changelog": {
-    "en": "- first release: a snap pager of demo post cards (title page, hearts that stick, the feed grows when you settle on the last page)\n- the activity log screen exercises the root column's onLoadMore signal (80% trigger, once-a-second guard)\n- ship-proof port for the plugin UI API stage B (pager + onLoadMore); needs a recent app build with the stage-B renderer"
+    "en": "- first release: a snap pager of demo post cards (title page, hearts that stick, the feed grows when you settle on the last page)\n- the activity log screen exercises the root column's onLoadMore signal (80% trigger, once-a-second guard)\n- ship-proof port for the plugin UI API stage B (pager + onLoadMore); needs a recent app build with the stage-B renderer",
+    "fa": "- نخستین انتشار: پیجر اسنپِ کارت‌های پست نمایشی (صفحهٔ عنوان، قلب‌های ماندگار، فید وقتی روی صفحهٔ آخر می‌ایستید بزرگ‌تر می‌شود)\n- صفحهٔ لاگ فعالیت، سیگنال onLoadMore ستون ریشه را آزمایش می‌کند (تریگر ۸۰٪، گارد یک‌بار-در-ثانیه)\n- پورتِ اثبات-حمل برای مرحلهٔ B از API رابط افزونه‌ها (پیجر + onLoadMore)؛ به بیلد تازهٔ اپ با رندرر مرحلهٔ B نیاز دارد"
    },
    "file": {
     "name": "xgram-Video-Feed-1.0.0.xg.js",
@@ -1447,7 +1482,8 @@
     "fa": "برد کانبان سه‌ستونه روی رابط مرحلهٔ B: کارت‌ها روی شبکه‌اند، لمس طولانی و کشیدن آن‌ها را جابه‌جا می‌کند (درون و بین ستون‌ها) و برد می‌ماند"
    },
    "changelog": {
-    "en": "- first release: three columns × three cards on the stage-B grid node with column headers kept above\n- long-press drag with a visual lift; the terminal onReorder drop splices the in-plugin model and the board persists in plugin storage\n- ship-proof port for the plugin UI API stage B (grid + drag reorder); needs a recent app build with the stage-B renderer"
+    "en": "- first release: three columns × three cards on the stage-B grid node with column headers kept above\n- long-press drag with a visual lift; the terminal onReorder drop splices the in-plugin model and the board persists in plugin storage\n- ship-proof port for the plugin UI API stage B (grid + drag reorder); needs a recent app build with the stage-B renderer",
+    "fa": "- نخستین انتشار: سه ستون × سه کارت روی گرهٔ گرید مرحلهٔ B، با نگه‌داشتن سرستون‌ها در بالا\n- درگِ لمس-طولانی با بالاآمدن بصری؛ رهاسازیِ onReorder نهایی مدل درون‌افزونه را می‌بُرد و بورد در حافظهٔ افزونه می‌ماند\n- پورتِ اثبات-حمل برای مرحلهٔ B از API رابط افزونه‌ها (گرید + مرتب‌سازی با درگ)؛ به بیلد تازهٔ اپ با رندرر مرحلهٔ B نیاز دارد"
    },
    "file": {
     "name": "xgram-Kanban-1.0.0.xg.js",
@@ -1480,7 +1516,8 @@
     "fa": "نمونهٔ آزمایشی مرحلهٔ C: باز کردن صفحهٔ مرورگر با پل پیام، ثبت یک زبانهٔ وب ماندگار و ثبت همهٔ پیام‌هایی که صفحه می‌فرستد — به web.open، web.tabs، web.bridge و web.script نیاز دارد"
    },
    "changelog": {
-    "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API"
+    "en": "- first release: demo page (xg.web.open) with a page-context script that pings the plugin over the bridge\n- registers a persistent web tab that survives restarts and opens with the bridge attached\n- message log surface shows everything the page posts; needs a recent app build with the stage-C web API",
+    "fa": "- نخستین انتشار: صفحهٔ نمایشی (xg.web.open) با اسکریپت page-context که از روی پل به افزونه پینگ می‌دهد\n- یک تب وب ماندگار ثبت می‌کند که از ری‌استارت‌ها جان سالم به در می‌برد و با پلِ متصل باز می‌شود\n- سطحِ لاگ پیام‌ها هرچه صفحه پست کند را نشان می‌دهد؛ به بیلد تازهٔ اپ با وب‌API مرحلهٔ C نیاز دارد"
    },
    "file": {
     "name": "xgram-Web-Companion-1.0.0.xg.js",
@@ -1513,7 +1550,8 @@
     "fa": "نمونهٔ آزمایشی مرحلهٔ D: هر هوک view (انتخاب، جستجو، اشتراک، لودر، مکان‌نما) را روشن/خاموش می‌کند، همهٔ رویدادها را در گزارشی مرورکردنی ثبت می‌کند و specهای سمت هاست را می‌کشد — لودر نئونی مدیا و درخشش مکان‌نما"
    },
    "changelog": {
-    "en": "- first release: toggle any of the five view hooks from the plugin page\n- every event lands in a 20-entry log rendered on a stage-A surface\n- the loader hook ships a neon spec (percent label + violet arc) and the cursor hook a caret glow line, both drawn host-side\n- share events show the payload shape; an optional toggle suppresses the stock share sheet"
+    "en": "- first release: toggle any of the five view hooks from the plugin page\n- every event lands in a 20-entry log rendered on a stage-A surface\n- the loader hook ships a neon spec (percent label + violet arc) and the cursor hook a caret glow line, both drawn host-side\n- share events show the payload shape; an optional toggle suppresses the stock share sheet",
+    "fa": "- نخستین انتشار: روشن/خاموش کردن هر پنج هوک نمایش از صفحهٔ افزونه\n- هر رخداد در لاگی ۲۰موردی می‌نشیند که روی یک سطح مرحلهٔ A رندر می‌شود\n- هوک لودر یک اسپک نئون (برچسب درصد + کمان بنفش) و هوک کرسر یک خط درخشش کرسر می‌آورند؛ هر دو سمت میزبان رسم می‌شوند\n- رخدادهای اشتراک‌گذاری شکل payload را نشان می‌دهند؛ یک کلید اختیاری شیت اشتراک پیش‌فرض را خفه می‌کند"
    },
    "file": {
     "name": "xgram-Hooks-Demo-1.0.0.xg.js",
