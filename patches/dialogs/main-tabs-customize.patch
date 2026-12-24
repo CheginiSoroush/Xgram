@@ -440,7 +440,7 @@ index 0000000..0000000 100644
 +                }
 +
 +                additionNavigationBarHeight = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeightWithMargins()) : 0;
-+                additionFloatingButtonOffset = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()) : 0;
++                additionFloatingButtonOffset = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin() + MainTabsHelper.getBottomLiftDp()) : 0;
 +
 +                return true;
 +        }

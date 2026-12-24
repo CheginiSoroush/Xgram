@@ -264,7 +264,7 @@ index 0000000..0000000 100644
 +        if (!xg_filterTabsAtBottom || filterTabsView == null || filterTabsView.getLayoutParams() == null) {
 +            return 0;
 +        }
-+        return (int) (filterTabsView.getLayoutParams().height * getFilterTabsVisibilityFactor(false));
++        return (int) ((filterTabsView.getLayoutParams().height < 0 ? filterTabsView.getMeasuredHeight() : filterTabsView.getLayoutParams().height) * getFilterTabsVisibilityFactor(false));
      }
  
  

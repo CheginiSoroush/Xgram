@@ -70,7 +70,7 @@ index 0000000..0000000 100644
                                      - inputIslandHeightCurrent
                                      - dp(NonIslandHelper.chatElements() ? 0 : 9)
                                      - (mentionContainer != null ? mentionContainer.clipBottom() : 0);
-+                            if (ChatHelper.shouldForceHideBottomBar(ChatActivity.this)) viewClipBottom2 += windowInsetsStateHolder.getCurrentMaxBottomInset();
++                            if (ChatHelper.shouldForceHideBottomBar(ChatActivity.this)) viewClipBottom2 += windowInsetsStateHolder.getCurrentMaxBottomInset() + dp(NonIslandHelper.chatElements() ? 0 : 9);
  
                              canvas.clipRect(0, listTop + (mentionContainer != null ? mentionContainer.clipTop() : 0), getMeasuredWidth(), viewClipBottom2);
                              canvas.translate(0, chatListView.getY());
@@ -78,7 +78,7 @@ index 0000000..0000000 100644
                              - inputIslandHeightCurrent
                              - getTopicTabsSideSize(TopicsTabsView.Position.BOTTOM)
                              - dp(NonIslandHelper.chatElements() ? 0 : 9);
-+                        if (ChatHelper.shouldForceHideBottomBar(ChatActivity.this)) viewClipBottom += windowInsetsStateHolder.getCurrentMaxBottomInset();
++                        if (ChatHelper.shouldForceHideBottomBar(ChatActivity.this)) viewClipBottom += windowInsetsStateHolder.getCurrentMaxBottomInset() + dp(NonIslandHelper.chatElements() ? 0 : 9);
  
                          float clipTop = 0, clipBottom = 0;
                          if (mentionContainer != null) {

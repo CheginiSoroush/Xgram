@@ -176,6 +176,22 @@ object BlockedMessagesHelper {
         return false
     }
 
+    /**
+     * XgConfig.SHOW_SPOILERS_DIRECTLY short-circuits SpoilerEffect.addSpoilers so normal text
+     * spoilers render revealed; messages force-spoiled by the blocked/regex spoiler policy must
+     * keep their text spoilers though. Resolve the message behind the cell and honor its
+     * xg_spoiled verdict (unknown views/preview surfaces -> the toggle wins, as before).
+     */
+    @JvmStatic
+    fun keepTextSpoilersFor(v: View?): Boolean {
+        val mo = when (v) {
+            is org.telegram.ui.Cells.ChatMessageCell -> v.messageObject
+            is org.telegram.ui.Cells.ChatActionCell -> v.messageObject
+            else -> null
+        } ?: return false
+        return mo.xg_spoiled
+    }
+
     /** a message a plugin hides is spoilered wherever it still shows, like a quote of it */
     @JvmStatic
     fun shouldSpoil(messageObject: MessageObject?): Boolean {

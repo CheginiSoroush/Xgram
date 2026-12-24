@@ -102,20 +102,22 @@ object LocalReactionsHelper {
         message: MessageObject,
         list: ArrayList<ReactionsLayoutInBubble.VisibleReaction>?,
     ): ArrayList<ReactionsLayoutInBubble.VisibleReaction>? {
-        if (!XgConfig.LOCAL_REACTIONS.value) return list
+        // no LOCAL_REACTIONS gate here: the server cap follows real Premium, not the local-premium
+        // fake, so without this trim a fake-premium user past the server limit gets the whole
+        // sendReaction rejected. Only the local excess bookkeeping (persist) stays toggle-gated.
         val owner = message.messageOwner ?: return list
         val results = owner.reactions?.results ?: return list
         val key = key(account, owner)
-        val known = entries[key].orEmpty()
+        val known = if (XgConfig.LOCAL_REACTIONS.value) entries[key].orEmpty() else emptyList()
         val chosen = results
             .filter { it.chosen && toKey(it.reaction) != null }
             .sortedWith(compareByDescending<TLRPC.ReactionCount> { it.chosen_order }.thenBy { if (toKey(it.reaction) in known) 0 else 1 })
         val max = serverMax(account)
         if (chosen.size <= max) {
-            persist(key, emptyList())
+            if (XgConfig.LOCAL_REACTIONS.value) persist(key, emptyList())
             return list
         }
-        persist(key, chosen.drop(max).reversed().mapNotNull { toKey(it.reaction) })
+        if (XgConfig.LOCAL_REACTIONS.value) persist(key, chosen.drop(max).reversed().mapNotNull { toKey(it.reaction) })
         return ArrayList(chosen.take(max).map { ReactionsLayoutInBubble.VisibleReaction.fromTL(it.reaction) })
     }
 }

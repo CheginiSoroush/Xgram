@@ -21,9 +21,9 @@ index 0000000..0000000 100644
 +        // videos) everywhere hasMediaSpoilers() is checked -- channels included, since
 +        // ChatMessageCell uses this single choke point for all of them. Sensitive-content
 +        // blurring is intentionally left alone; this toggle is a convenience skip, not a content
-+        // policy bypass.
++        // policy bypass: hide-blocked-messages' spoiler verdict is honored on top of it.
 +        if (com.xgram.XgConfig.SHOW_SPOILERS_DIRECTLY.getValue()) {
-+            return isHiddenSensitive();
++            return isHiddenSensitive() || com.xgram.helpers.chat.BlockedMessagesHelper.shouldSpoil(this);
 +        }
          return !isRepostPreview && (messageOwner.media != null && messageOwner.media.spoiler || needDrawBluredPreview() || com.xgram.helpers.chat.BlockedMessagesHelper.shouldSpoil(this)) || isHiddenSensitive();
      }
@@ -36,7 +36,7 @@ index 0000000..0000000 100644
       * @param spoilers     Spoilers list to populate
       */
      public static void addSpoilers(@Nullable View v, Layout textLayout, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers) {
-+        if (com.xgram.XgConfig.SHOW_SPOILERS_DIRECTLY.getValue()) {
++        if (com.xgram.XgConfig.SHOW_SPOILERS_DIRECTLY.getValue() && !com.xgram.helpers.chat.BlockedMessagesHelper.keepTextSpoilersFor(v)) {
 +            return;
 +        }
          if (textLayout.getText() instanceof Spanned) {
@@ -45,7 +45,7 @@ index 0000000..0000000 100644
      }
  
      public static void addSpoilers(@Nullable View v, Layout textLayout, int left, int right, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers) {
-+        if (com.xgram.XgConfig.SHOW_SPOILERS_DIRECTLY.getValue()) {
++        if (com.xgram.XgConfig.SHOW_SPOILERS_DIRECTLY.getValue() && !com.xgram.helpers.chat.BlockedMessagesHelper.keepTextSpoilersFor(v)) {
 +            return;
 +        }
          if (textLayout.getText() instanceof Spanned) {
