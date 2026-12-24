@@ -140,14 +140,14 @@ impl FetchState {
     }
     if let Some(text) = value.as_string() {
       let bytes = text.to_string()?.into_bytes();
-      Self::check_request_body(ctx, bytes.len())?;
+      Self::check_request_body(ctx, bytes.len() as u64)?;
       return Ok(Some(bytes));
     }
     if let Ok(typed) = TypedArray::<u8>::from_value(value.clone()) {
       let Some(bytes) = qjs_read_typed_bytes(&typed, <[u8]>::to_vec) else {
         return Err(Exception::throw_type(ctx, "fetch: the body array is detached"));
       };
-      Self::check_request_body(ctx, bytes.len())?;
+      Self::check_request_body(ctx, bytes.len() as u64)?;
       return Ok(Some(bytes));
     }
     if let Some(export) = blob::export_blob(value) {
@@ -165,7 +165,7 @@ impl FetchState {
 
   /// the 32 MB request cap applies to every body shape: blobs were the reason it exists (they
   /// sidestep the JS heap), but a string or typed array of the same size must refuse the same way
-  fn check_request_body(ctx: &Ctx<'js>, len: usize) -> JsResult<()> {
+  fn check_request_body<'js>(ctx: &Ctx<'js>, len: u64) -> JsResult<()> {
     if len > BUILD_LIMIT_BYTES {
       return PluginErrorCode::QuotaExceeded(len as i64, BUILD_LIMIT_BYTES as i64).throw(
         ctx,
