@@ -58,10 +58,10 @@
     </a>
   </div>
   <div class="chips">
-    <span class="chip"><span class="dot"></span>latest: <b data-rel="tag">v13.4.6-release.11</b></span>
+    <span class="chip"><span class="dot"></span>latest: <b data-rel="tag">v13.4.6-release.35</b></span>
     <span class="chip">platform: <b>android · arm64</b></span>
     <span class="chip">license: <b>MIT</b></span>
-    <span class="chip">updated: <b data-rel="date">2026-12-17</b></span>
+    <span class="chip">updated: <b data-rel="date">2026-12-24</b></span>
   </div>
 </header>
 
@@ -192,23 +192,23 @@
   <div class="sec-head">
     <span class="kicker">download</span>
     <h2>Get the latest build</h2>
-    <p class="sec-sub">signed apks from <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">github releases</a> — release <b data-rel="tag">v13.4.6-release.11</b>, built <b data-rel="date">2026-12-17</b>.</p>
+    <p class="sec-sub">signed apks from <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">github releases</a> — release <b data-rel="tag">v13.4.6-release.35</b>, built <b data-rel="date">2026-12-24</b>.</p>
   </div>
   <div class="dl-grid">
     <div class="dl-card" data-asset="plain">
-      <div class="file" data-f="name" dir="ltr">xgram-arm64-13.4.6-2026121700.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-arm64-13.4.6-2026122420.apk</div>
       <div class="meta"><span data-f="size">63.6 MB</span> · the app</div>
-      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.11/xgram-arm64-13.4.6-2026121700.apk" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.35/xgram-arm64-13.4.6-2026122420.apk" target="_blank" rel="noopener">Download</a>
     </div>
     <div class="dl-card" data-asset="plugins">
-      <div class="file" data-f="name" dir="ltr">xgram-plugins-arm64-13.4.6-2026121700.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-plugins-arm64-13.4.6-2026122420.apk</div>
       <div class="meta"><span data-f="size">66.4 MB</span> · the app with the plugin market bundled</div>
-      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.11/xgram-plugins-arm64-13.4.6-2026121700.apk" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.35/xgram-plugins-arm64-13.4.6-2026122420.apk" target="_blank" rel="noopener">Download</a>
     </div>
   </div>
   <div class="notes">
-    <h4>Latest changes — v13.4.6-release.11</h4>
-    <ul data-rel="notes"><li><b>Plugins:</b> 28 new plugins ported from the exteraGram ecosystem - the catalog is now 45: Templates, Playlist Downloader, Timers &amp; Stopwatches, Advanced Calculator, Mango SoundPad, Round Enhancer (EIS/OIS + lens), Direct Links, Notes Vault, Music Uploader and more - all in the plugin market</li></ul>
+    <h4>Latest changes — v13.4.6-release.35</h4>
+    <ul data-rel="notes"><li><b>Markdown serializer</b> the closing tag walked one unit too far (&lt;= on the end edge): when the char right after an entity was escapable, the tag landed between its escape backslash and the char, growing the entity on the next parse; the end edge now stops strictly before the boundary</li><li><b>Zero-width entities</b> an entity offset equal to the text length emitted two adjacent tags around nothing, which re-parse as literal markers; such entities are rejected now</li><li><b>Plugin HTML output</b> the &lt;pre language="..."&gt; attribute was written unescaped (sender-controlled), so one quote broke the emitted HTML; it is escaped like href now</li><li><b>Plugin fetch body cap</b> TypedArray bodies were fully copied into Rust memory before the size cap ran; the cap now applies on the borrowed slice before materialization</li><li><b>Sandbox memory accounting</b> unchecked subtractions in dealloc/realloc could wrap the 32 MB ceiling away once the counter drifted; both saturate now</li><li><b>Pluginless build</b> two dead "Plugins" entries (a settings-search hit and the drawer-order editor toggle) appeared in the pluginless build while their targets are stripped; both hide under XG_PLUGINLESS now</li><li><b>Round-19 audit (new surfaces)</b> CI workflows, the native Rust code, the build tooling and the pluginless tree were audited for the first time; the pluginless tree came back architecturally sound (zero dangling references into the plugin surface) and the two UI findings above were fixed</li><li><b>Release infrastructure</b> the [release] trigger is startsWith now, the blind clobber fallback is gated on the exact commit, variables bump right after the release exists, both matrix legs share one pinned date, the full SDK set is provisioned (NDK 29 / SDK 36 / BT 36 / CMake 3.22.1), and six dangling market icons were remapped to real glyphs</li></ul>
   </div>
 </section>
 

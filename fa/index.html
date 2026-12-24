@@ -62,10 +62,10 @@
     </a>
   </div>
   <div class="chips">
-    <span class="chip"><span class="dot"></span>آخرین نسخه: <b data-rel="tag">v13.4.6-release.11</b></span>
+    <span class="chip"><span class="dot"></span>آخرین نسخه: <b data-rel="tag">v13.4.6-release.35</b></span>
     <span class="chip">پلتفرم: <b>اندروید · arm64</b></span>
     <span class="chip">مجوز: <b>MIT</b></span>
-    <span class="chip">به‌روزرسانی: <b data-rel="date">2026-12-17</b></span>
+    <span class="chip">به‌روزرسانی: <b data-rel="date">2026-12-24</b></span>
   </div>
 </header>
 
@@ -196,23 +196,23 @@
   <div class="sec-head">
     <span class="kicker">دانلود</span>
     <h2>جدیدترین نسخه را بگیر</h2>
-    <p class="sec-sub">فایل‌های امضاشده از <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">ریلیزهای گیت‌هاب</a> — نسخه <b data-rel="tag">v13.4.6-release.11</b>، ساخته‌شده در <b data-rel="date">2026-12-17</b>.</p>
+    <p class="sec-sub">فایل‌های امضاشده از <a href="https://github.com/CheginiSoroush/Xgram/releases/latest" target="_blank" rel="noopener">ریلیزهای گیت‌هاب</a> — نسخه <b data-rel="tag">v13.4.6-release.35</b>، ساخته‌شده در <b data-rel="date">2026-12-24</b>.</p>
   </div>
   <div class="dl-grid">
     <div class="dl-card" data-asset="plain">
-      <div class="file" data-f="name" dir="ltr">xgram-arm64-13.4.6-2026121700.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-arm64-13.4.6-2026122420.apk</div>
       <div class="meta"><span data-f="size">63.6 MB</span> · خود برنامه</div>
-      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.11/xgram-arm64-13.4.6-2026121700.apk" target="_blank" rel="noopener">دانلود</a>
+      <a class="btn btn-primary" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.35/xgram-arm64-13.4.6-2026122420.apk" target="_blank" rel="noopener">دانلود</a>
     </div>
     <div class="dl-card" data-asset="plugins">
-      <div class="file" data-f="name" dir="ltr">xgram-plugins-arm64-13.4.6-2026121700.apk</div>
+      <div class="file" data-f="name" dir="ltr">xgram-plugins-arm64-13.4.6-2026122420.apk</div>
       <div class="meta"><span data-f="size">66.4 MB</span> · برنامه همراه بازار پلاگین</div>
-      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.11/xgram-plugins-arm64-13.4.6-2026121700.apk" target="_blank" rel="noopener">دانلود</a>
+      <a class="btn btn-ghost" data-f="url" href="https://github.com/CheginiSoroush/Xgram/releases/download/v13.4.6-release.35/xgram-plugins-arm64-13.4.6-2026122420.apk" target="_blank" rel="noopener">دانلود</a>
     </div>
   </div>
   <div class="notes">
-    <h4>آخرین تغییرات — v13.4.6-release.11</h4>
-    <ul data-rel="notes"><li><b>پلاگین‌ها:</b> ۲۸ پلاگین جدید از اکوسیستم exteraGram پورت شد — کاتالوگ حالا ۴۵ ورودی است: قالب‌های پیام، دانلودر پلی‌لیست، تایمر و کرنومتر، ماشین‌حساب پیشرفته، ساندبورد مانگو، ارتقای دوربین راند (EIS/OIS + لنز)، لینک مستقیم، گنجینهٔ یادداشت‌ها، آپلودر موسیقی و بیشتر — همه در بازار پلاگین</li></ul>
+    <h4>آخرین تغییرات — v13.4.6-release.35</h4>
+    <ul data-rel="notes"><li>سری‌ساز مارک‌داون — تگ بستن entity با &lt;= روی لبهٔ پایان یک واحد جابه‌جا می‌شد؛ لبهٔ پایان حالا اکیداً قبل از boundary متوقف می‌شود</li><li>entityهای صفر-عرض — entity با آفست برابر طول متن، دو تگ مجاور دور هیچ‌چیز تولید می‌کرد؛ این entityها اکنون رد می‌شوند</li><li>خروجی HTML افزونه‌ها — attribute «language» تگ pre بدون escape نوشته می‌شد و یک کوتیشن ساختار HTML را می‌شکست؛ مثل href حالا escape می‌شود</li><li>سقف بدنهٔ fetch افزونه‌ها — سقف اکنون روی slice قرض‌گرفته‌شده قبل از مادی‌سازی اعمال می‌شود</li><li>شمارندهٔ حافظهٔ sandbox افزونه‌ها — کسرهای بدون saturate در dealloc/realloc می‌توانستند سقف ۳۲ مگابایتی را دور بزنند؛ هر دو saturating شدند</li><li>بیلد بدون افزونه — دو ورودی مردهٔ «افزونه‌ها» با گیت XG_PLUGINLESS پنهان شدند</li><li>ممیزی راند ۱۹ (سطوح تازه) — workflowهای CI، کد نیتیو Rust، ابزار بیلد و درخت بدون افزونه برای نخستین‌بار audit شدند</li><li>زیرساخت ریلیز — تریگر [release] به startsWith محدود شد، fallback کورِ clobber بسته شد، هر دو leg از یک تاریخ پین‌شده استفاده می‌کنند و پکیج‌های SDK کامل provision می‌شوند</li></ul>
   </div>
 </section>
 
