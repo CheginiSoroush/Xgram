@@ -4,6 +4,7 @@ import android.util.SparseArray
 import android.widget.Toast
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.MessagesController
@@ -28,8 +29,8 @@ object PresenceHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        // xgram: startup loader on the storage queue — degrade to empty watchlist instead of boot FATAL
+        XgStorageTask.post(storage, "load presence watchlist") { db ->
             val loaded = XgDatabaseHelper.loadWatchedUsers(db)
             synchronized(watched) {
                 watched.put(account, HashSet(loaded))
@@ -103,9 +104,8 @@ object PresenceHelper {
             nowWatched = if (set.remove(userId)) false else { set.add(userId); true }
         }
         if (!nowWatched) synchronized(lastType) { lastType.remove(account to userId) }
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            if (nowWatched) XgDatabaseHelper.saveWatch(db, userId) else XgDatabaseHelper.removeWatch(db, userId)
+        XgStorageTask.post(storage, "write presence watch") {
+            if (nowWatched) XgDatabaseHelper.saveWatch(it, userId) else XgDatabaseHelper.removeWatch(it, userId)
         }
         if (nowWatched) startPolling(account)
         return nowWatched
@@ -124,9 +124,8 @@ object PresenceHelper {
         if (!UserConfig.getInstance(account).isClientActivated) return
         val nowSeconds = (System.currentTimeMillis() / 1000L).toInt()
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.appendPresenceLog(db, userId, statusType, nowSeconds)
+        XgStorageTask.post(storage, "append presence log") {
+            XgDatabaseHelper.appendPresenceLog(it, userId, statusType, nowSeconds)
         }
         if (!XgConfig.PRESENCE_LOGGER_NOTIFY.value) return
         val user = MessagesController.getInstance(account).getUser(userId) ?: return
@@ -144,9 +143,8 @@ object PresenceHelper {
     @JvmStatic
     fun clearLogs(account: Int, userIds: Collection<Long>? = null, onDone: Runnable? = null) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.clearPresenceLogs(db, userIds)
+        XgStorageTask.post(storage, "clear presence logs") {
+            XgDatabaseHelper.clearPresenceLogs(it, userIds)
             onDone?.let { AndroidUtilities.runOnUIThread(it) }
         }
     }
@@ -157,18 +155,17 @@ object PresenceHelper {
         if (ttlDays == 0) return
         val cutoff = System.currentTimeMillis() / 1000L - ttlDays * 86400L
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.prunePresenceLogs(db, cutoff)
+        // xgram: scheduled on the startup path — a failed prune must not kill the queue
+        XgStorageTask.post(storage, "prune presence logs") {
+            XgDatabaseHelper.prunePresenceLogs(it, cutoff)
         }
     }
 
     @JvmStatic
     fun getLogsStatsByUser(account: Int, callback: (List<XgDatabaseHelper.DialogCacheStat>) -> Unit) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            val stats = XgDatabaseHelper.getPresenceLogsStatsByUser(db)
+        XgStorageTask.post(storage, "presence log stats") {
+            val stats = XgDatabaseHelper.getPresenceLogsStatsByUser(it)
             AndroidUtilities.runOnUIThread { callback(stats) }
         }
     }

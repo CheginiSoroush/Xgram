@@ -3,6 +3,7 @@ package com.xgram.helpers.dialogs
 import android.util.SparseArray
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.NotificationCenter
@@ -14,8 +15,8 @@ object FolderMembershipHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        // xgram: startup loader on the storage queue — degrade to empty cache instead of boot FATAL
+        XgStorageTask.post(storage, "load local folder chats") { db ->
             val loaded = XgDatabaseHelper.loadLocalFolderChats(db)
             synchronized(cache) {
                 cache.put(account, HashMap(loaded.mapValues { HashSet(it.value) }))
@@ -53,9 +54,8 @@ object FolderMembershipHelper {
             val accountMap = cache.get(account) ?: HashMap<Int, MutableSet<Long>>().also { cache.put(account, it) }
             accountMap.getOrPut(filterId) { HashSet() }.add(dialogId)
         }
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.saveLocalFolderChat(db, filterId, dialogId)
+        XgStorageTask.post(storage, "save local folder chat") {
+            XgDatabaseHelper.saveLocalFolderChat(it, filterId, dialogId)
         }
         refresh(account)
     }
@@ -68,9 +68,8 @@ object FolderMembershipHelper {
             removed = cache.get(account)?.get(filterId)?.remove(dialogId) == true
         }
         if (!removed) return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.removeLocalFolderChat(db, filterId, dialogId)
+        XgStorageTask.post(storage, "remove local folder chat") {
+            XgDatabaseHelper.removeLocalFolderChat(it, filterId, dialogId)
         }
         refresh(account)
     }

@@ -3,6 +3,7 @@ package com.xgram.helpers.chat
 import androidx.collection.LongSparseArray
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.MessagesStorage
@@ -57,7 +58,7 @@ object UserInfoSaverHelper {
             loadingAccounts.remove(account)
             return
         }
-        storage.storageQueue.postRunnable {
+        XgStorageTask.postRunnable(storage, "load saved user info") {
             val db = storage.database
             if (db == null) {
                 AndroidUtilities.runOnUIThread { loadingAccounts.remove(account) }
@@ -124,9 +125,8 @@ object UserInfoSaverHelper {
         putToCache(account, dialogId, merged)
         val json = merged.toJson().toString()
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.writeKv(db, kvKey(account, dialogId), json)
+        XgStorageTask.post(storage, "save user info") {
+            XgDatabaseHelper.writeKv(it, kvKey(account, dialogId), json)
         }
     }
 

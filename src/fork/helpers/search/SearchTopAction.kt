@@ -125,8 +125,13 @@ sealed class SearchTopAction {
 
             val storage = MessagesStorage.getInstance(account)
             storage.storageQueue.postRunnable {
-                val peer = dialogIds.firstNotNullOfOrNull {
-                    if (it > 0) storage.getUser(it) else storage.getChat(-it)
+                val peer = try {
+                    dialogIds.firstNotNullOfOrNull {
+                        if (it > 0) storage.getUser(it) else storage.getChat(-it)
+                    }
+                } catch (t: Throwable) {
+                    org.telegram.messenger.FileLog.e("xg search: load peer failed", t)
+                    null
                 } ?: return@postRunnable
                 AndroidUtilities.runOnUIThread {
                     if (peer is TLRPC.User) controller.putUser(peer, true) else controller.putChat(peer as TLRPC.Chat, true)

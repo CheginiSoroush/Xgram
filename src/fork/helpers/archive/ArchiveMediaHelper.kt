@@ -310,13 +310,18 @@ object ArchiveMediaHelper {
         val start = Runnable {
             val storage = MessagesStorage.getInstance(account)
             storage.storageQueue.postRunnable {
-                val db = storage.database
-                val target = if (db != null && (wanted?.invoke(db) != false)) fetchTarget(account, message) else null
-                if (target == null) {
+                try {
+                    val db = storage.database
+                    val target = if (db != null && (wanted?.invoke(db) != false)) fetchTarget(account, message) else null
+                    if (target == null) {
+                        releaseFetch(key)
+                    } else {
+                        onStart?.invoke(db!!)
+                        startFetch(account, key, message, target, store)
+                    }
+                } catch (t: Throwable) {
+                    android.util.Log.d(TAG, "archive fetch start failed", t)
                     releaseFetch(key)
-                } else {
-                    onStart?.invoke(db!!)
-                    startFetch(account, key, message, target, store)
                 }
             }
         }
@@ -365,7 +370,11 @@ object ArchiveMediaHelper {
                 if (file != null) {
                     val storage = MessagesStorage.getInstance(account)
                     storage.storageQueue.postRunnable {
-                        storage.database?.let { KeptMedia.recordPath(account, it, MessageObject.getDialogId(message), message.id, file) }
+                        try {
+                            storage.database?.let { KeptMedia.recordPath(account, it, MessageObject.getDialogId(message), message.id, file) }
+                        } catch (t: Throwable) {
+                            android.util.Log.d(TAG, "kept media record path failed", t)
+                        }
                     }
                 }
                 mediaQueue.postRunnable {

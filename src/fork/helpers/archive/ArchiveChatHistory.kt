@@ -502,6 +502,8 @@ object ArchiveChatHistory {
         storage.storageQueue.postRunnable {
             try {
                 if (dialogId > 0) user = storage.getUser(dialogId) else chat = storage.getChat(-dialogId)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg archive: load dialog peer failed", t)
             } finally {
                 latch.countDown()
             }

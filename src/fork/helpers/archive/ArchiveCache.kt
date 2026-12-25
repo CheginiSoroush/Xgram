@@ -343,7 +343,11 @@ object ArchiveCache {
             }
             if (expired.isEmpty() && editsPruned == 0) return@postRunnable
             for ((dialogId, mids) in expired) {
-                DeletedMessagesHelper.purgeInStorage(account, storage, db, dialogId, mids)
+                try {
+                    DeletedMessagesHelper.purgeInStorage(account, storage, db, dialogId, mids)
+                } catch (e: Throwable) {
+                    android.util.Log.d(TAG, "archive purge failed", e)
+                }
             }
             org.telegram.messenger.AndroidUtilities.runOnUIThread {
                 resetAccount(account, true)
@@ -385,14 +389,18 @@ object ArchiveCache {
     fun clearCache(account: Int, dialogIds: Collection<Long>? = null, deletedOnly: Boolean = false, onDone: Runnable? = null) {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
-            val db = storage.database
-            if (db != null) {
-                val pairs = ArchiveStore.getDeletedMessageIds(db, dialogIds)
-                for ((dialogId, mids) in pairs) {
-                    DeletedMessagesHelper.purgeInStorage(account, storage, db, dialogId, mids)
+            try {
+                val db = storage.database
+                if (db != null) {
+                    val pairs = ArchiveStore.getDeletedMessageIds(db, dialogIds)
+                    for ((dialogId, mids) in pairs) {
+                        DeletedMessagesHelper.purgeInStorage(account, storage, db, dialogId, mids)
+                    }
+                    ArchiveStore.clearDeletedMessages(db, dialogIds, !deletedOnly)
+                    KeptMedia.release(account, db)
                 }
-                ArchiveStore.clearDeletedMessages(db, dialogIds, !deletedOnly)
-                KeptMedia.release(account, db)
+            } catch (e: Throwable) {
+                android.util.Log.d(TAG, "clear cache failed", e)
             }
             org.telegram.messenger.AndroidUtilities.runOnUIThread {
                 resetAccount(account, true)

@@ -3,6 +3,7 @@ package com.xgram.helpers.chat
 import android.util.SparseArray
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessageObject
@@ -23,7 +24,10 @@ object AutoForwardHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable { reloadInternal(storage, account) }
+        // xgram: startup loader on the storage queue — degrade to empty rules instead of boot FATAL
+        XgStorageTask.postRunnable(storage, "load auto-forward rules") {
+            reloadInternal(storage, account)
+        }
     }
 
     @JvmStatic
@@ -104,16 +108,24 @@ object AutoForwardHelper {
             done(false)
             return
         }
-        storage.storageQueue.postRunnable {
+        // xgram: settings write path on the storage queue — a failed write must not kill the
+        // queue; surface the failure through the callback instead
+        val run = Runnable {
             val db = storage.database
             if (db == null) {
-                done(false)
-                return@postRunnable
+                AndroidUtilities.runOnUIThread { done(false) }
+                return@Runnable
             }
-            write(db)
-            reloadInternal(storage, account)
-            AndroidUtilities.runOnUIThread { done(true) }
+            try {
+                write(db)
+                reloadInternal(storage, account)
+                AndroidUtilities.runOnUIThread { done(true) }
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg storage: auto-forward rule write failed", t)
+                AndroidUtilities.runOnUIThread { done(false) }
+            }
         }
+        if (Thread.currentThread() === storage.storageQueue) run.run() else storage.storageQueue.postRunnable(run)
     }
 
     private fun reloadInternal(storage: MessagesStorage, account: Int) {

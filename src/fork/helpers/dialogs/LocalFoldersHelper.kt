@@ -80,6 +80,12 @@ object LocalFoldersHelper {
     fun saveIconsLater(storage: MessagesStorage, filters: List<MessagesController.DialogFilter>) {
         val snapshot = HashMap<Int, String?>()
         for (filter in filters) snapshot[filter.id] = filter.xg_emoticon
-        storage.storageQueue.postRunnable { FolderHelper.saveMetaMap(storage, snapshot) }
+        storage.storageQueue.postRunnable {
+            try {
+                FolderHelper.saveMetaMap(storage, snapshot)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg folders: saveMetaMap failed, skipped", t)
+            }
+        }
     }
 }

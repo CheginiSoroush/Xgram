@@ -80,13 +80,17 @@ class DeletedMessageSearchActivity : SettingsPageActivity() {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            val deleted = ArchiveStore.searchArchive(db, requestedQuery, edits = false)
-            val edited = ArchiveStore.searchArchive(db, requestedQuery, edits = true)
-            val merged = (deleted + edited).sortedByDescending { it.date }
-            AndroidUtilities.runOnUIThread {
-                if (query != requestedQuery || currentAccount != account) return@runOnUIThread
-                results = merged
-                listView?.adapter?.update(true)
+            try {
+                val deleted = ArchiveStore.searchArchive(db, requestedQuery, edits = false)
+                val edited = ArchiveStore.searchArchive(db, requestedQuery, edits = true)
+                val merged = (deleted + edited).sortedByDescending { it.date }
+                AndroidUtilities.runOnUIThread {
+                    if (query != requestedQuery || currentAccount != account) return@runOnUIThread
+                    results = merged
+                    listView?.adapter?.update(true)
+                }
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg search: archive search failed", t)
             }
         }
     }

@@ -98,7 +98,11 @@ object PinHelper {
         }
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.saveLocalPin(db, scope, dialogId, nextOrder)
+            try {
+                XgDatabaseHelper.saveLocalPin(db, scope, dialogId, nextOrder)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg pins: saveLocalPin failed, skipped", t)
+            }
         }
         refresh(account)
     }
@@ -114,7 +118,11 @@ object PinHelper {
         if (!removed) return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.removeLocalPin(db, scope, dialogId)
+            try {
+                XgDatabaseHelper.removeLocalPin(db, scope, dialogId)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg pins: removeLocalPin failed, skipped", t)
+            }
         }
         refresh(account)
     }
@@ -143,8 +151,12 @@ object PinHelper {
         val storage = MessagesStorage.getInstance(account) ?: return true
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.saveLocalPin(db, scope, fromId, toOrder)
-            XgDatabaseHelper.saveLocalPin(db, scope, toId, fromOrder)
+            try {
+                XgDatabaseHelper.saveLocalPin(db, scope, fromId, toOrder)
+                XgDatabaseHelper.saveLocalPin(db, scope, toId, fromOrder)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg pins: swap local pins failed, skipped", t)
+            }
         }
         return true
     }

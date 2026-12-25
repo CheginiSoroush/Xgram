@@ -32,7 +32,10 @@ object SearchFromHelper {
             query.toLongOrNull()?.takeIf { it > 0 }?.let { userId ->
                 val storage = MessagesStorage.getInstance(currentAccount)
                 storage.storageQueue.postRunnable {
-                    val user = storage.getUser(userId) ?: return@postRunnable
+                    val user = try { storage.getUser(userId) } catch (t: Throwable) {
+                        org.telegram.messenger.FileLog.e("xg search: load user failed", t)
+                        null
+                    } ?: return@postRunnable
                     AndroidUtilities.runOnUIThread {
                         if (mySeq != seq) return@runOnUIThread
                         val currentAdapter = adapterRef.get() ?: return@runOnUIThread

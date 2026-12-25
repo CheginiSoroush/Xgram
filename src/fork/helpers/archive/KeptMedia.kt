@@ -57,7 +57,11 @@ object KeptMedia {
                     if (snapshots[account] != null || !UserConfig.getInstance(account).isClientActivated) continue
                     val storage = MessagesStorage.getInstance(account)
                     storage.storageQueue.postRunnable {
-                        storage.database?.let { ensureLoaded(account, it) }
+                        try {
+                            storage.database?.let { ensureLoaded(account, it) }
+                        } catch (t: Throwable) {
+                            android.util.Log.d("KeptMedia", "kept media preload failed", t)
+                        }
                         loadNext(account + 1)
                     }
                     return
@@ -103,6 +107,8 @@ object KeptMedia {
             storage.storageQueue.postRunnable {
                 try {
                     storage.database?.let { reload(account, it) }
+                } catch (t: Throwable) {
+                    android.util.Log.d("KeptMedia", "kept media reload failed", t)
                 } finally {
                     synchronized(lock) { loading.remove(account) }
                 }

@@ -33,7 +33,13 @@ object DialogsSettingsHelper {
         for (i in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             if (!UserConfig.getInstance(i).isClientActivated) continue
             val storage = MessagesStorage.getInstance(i)
-            storage.storageQueue.postRunnable { storage.resetAllUnreadCounters(false) }
+            storage.storageQueue.postRunnable {
+                try {
+                    storage.resetAllUnreadCounters(false)
+                } catch (t: Throwable) {
+                    org.telegram.messenger.FileLog.e("xg dialogs: reset unread counters failed", t)
+                }
+            }
         }
     }
 

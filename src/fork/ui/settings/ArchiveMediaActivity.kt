@@ -82,7 +82,12 @@ class ArchiveMediaActivity : BaseFragment() {
         val account = currentAccount
         val storage = MessagesStorage.getInstance(account)
         storage.storageQueue.postRunnable {
-            val files = storage.database?.let { ArchiveMediaHelper.savedMediaFiles(account, it) } ?: emptyList()
+            val files = try {
+                storage.database?.let { ArchiveMediaHelper.savedMediaFiles(account, it) } ?: emptyList()
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg media: list saved files failed", t)
+                emptyList<java.io.File>()
+            }
             val result = CacheModel(true)
             files
                 .sortedByDescending { it.lastModified() }
@@ -136,11 +141,15 @@ class ArchiveMediaActivity : BaseFragment() {
         val account = currentAccount
         val storage = MessagesStorage.getInstance(account)
         storage.storageQueue.postRunnable {
-            storage.database?.let { db ->
-                ArchiveStore.detachMediaPaths(db, files.map { it.file.absolutePath })
-                KeptMedia.release(account, db)
+            try {
+                storage.database?.let { db ->
+                    ArchiveStore.detachMediaPaths(db, files.map { it.file.absolutePath })
+                    KeptMedia.release(account, db)
+                }
+                files.forEach { ArchiveMediaHelper.deleteSavedMediaFile(it.file) }
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg media: delete saved files failed", t)
             }
-            files.forEach { ArchiveMediaHelper.deleteSavedMediaFile(it.file) }
             ArchiveCache.invalidateMediaCache(account)
             AndroidUtilities.runOnUIThread {
                 files.forEach(current::onFileDeleted)

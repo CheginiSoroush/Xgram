@@ -20,7 +20,14 @@ object ArchiveQuota {
     fun schedule(account: Int) {
         if (limitBytes() <= 0) return
         val storage = MessagesStorage.getInstance(account)
-        storage.storageQueue.postRunnable { storage.database?.let { enforce(account, it) } }
+        storage.storageQueue.postRunnable {
+            val db = storage.database ?: return@postRunnable
+            try {
+                enforce(account, db)
+            } catch (t: Throwable) {
+                android.util.Log.d("ArchiveQuota", "quota enforce failed", t)
+            }
+        }
     }
 
     private class Row(val edit: Boolean, val key: Long, val dialogId: Long, val msgId: Int, val path: String)

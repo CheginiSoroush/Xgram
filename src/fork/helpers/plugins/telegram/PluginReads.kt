@@ -367,6 +367,8 @@ object PluginReads {
         storage.storageQueue.postRunnable {
             try {
                 answer.set(read())
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg plugins: account read failed", t)
             } finally {
                 latch.countDown()
             }
@@ -577,7 +579,10 @@ object PluginReads {
     private fun <T : TLObject> answerCachedOr(call: Fetch, cached: T?, readStored: () -> T?, send: () -> String?) {
         if (cached != null) return call.answer { mint(call.handles, cached) }
         MessagesStorage.getInstance(call.accountId).storageQueue.postRunnable {
-            val stored = readStored()
+            val stored = try { readStored() } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg plugins: stored read failed", t)
+                null
+            }
             EngineDispatch.scheduler.postRunnable {
                 if (stored != null) call.answer { mint(call.handles, stored) } else send()
             }

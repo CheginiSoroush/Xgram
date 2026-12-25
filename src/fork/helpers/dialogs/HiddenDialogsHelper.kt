@@ -2,6 +2,7 @@ package com.xgram.helpers.dialogs
 
 import android.util.SparseArray
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
@@ -14,8 +15,8 @@ object HiddenDialogsHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        // xgram: startup loader on the storage queue — degrade to empty cache instead of boot FATAL
+        XgStorageTask.post(storage, "load hidden dialogs") { db ->
             val loaded = XgDatabaseHelper.loadHiddenDialogs(db)
             synchronized(cache) { cache.put(account, HashSet(loaded)) }
             if (loaded.isNotEmpty()) AndroidUtilities.runOnUIThread {
@@ -31,8 +32,8 @@ object HiddenDialogsHelper {
             val set = cache.get(account) ?: HashSet<Long>().also { cache.put(account, it) }
             if (!set.add(dialogId)) return
         }
-        storage.storageQueue.postRunnable {
-            storage.database?.let { XgDatabaseHelper.saveHiddenDialog(it, dialogId) }
+        XgStorageTask.post(storage, "save hidden dialog") {
+            XgDatabaseHelper.saveHiddenDialog(it, dialogId)
         }
         AndroidUtilities.runOnUIThread { MessagesController.getInstance(account)?.sortDialogs(null) }
     }
@@ -47,8 +48,8 @@ object HiddenDialogsHelper {
             if (set == null) loaded = false else removed = set.remove(dialogId)
         }
         if (loaded && !removed) return
-        storage.storageQueue.postRunnable {
-            storage.database?.let { XgDatabaseHelper.removeHiddenDialog(it, dialogId) }
+        XgStorageTask.post(storage, "remove hidden dialog") {
+            XgDatabaseHelper.removeHiddenDialog(it, dialogId)
         }
         if (removed) AndroidUtilities.runOnUIThread { MessagesController.getInstance(account)?.sortDialogs(null) }
     }

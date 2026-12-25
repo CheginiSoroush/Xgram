@@ -3,6 +3,7 @@ package com.xgram.helpers.chat
 import android.util.SparseArray
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesStorage
 
@@ -36,8 +37,7 @@ object ReadTimeHelper {
             }
             list.add(Boundary(maxId, readAt))
         }
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        XgStorageTask.post(storage, "save read time") { db ->
             if (replacedMaxId != 0) XgDatabaseHelper.deleteReadTime(db, userId, replacedMaxId)
             XgDatabaseHelper.saveReadTime(db, userId, maxId, readAt)
         }
@@ -78,8 +78,8 @@ object ReadTimeHelper {
             synchronized(cache) { loadingDialogs.get(account)?.remove(dialogId) }
             return
         }
-        storage.storageQueue.postRunnable {
-            val rows = storage.database?.let { XgDatabaseHelper.loadReadTimesForDialog(it, dialogId) } ?: emptyList()
+        XgStorageTask.post(storage, "load read times") { db ->
+            val rows = XgDatabaseHelper.loadReadTimesForDialog(db, dialogId)
             synchronized(cache) {
                 val dialogs = cache.get(account) ?: HashMap<Long, MutableList<Boundary>>().also { cache.put(account, it) }
                 val list = dialogs.getOrPut(dialogId) { ArrayList() }

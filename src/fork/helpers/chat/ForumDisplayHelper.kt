@@ -79,7 +79,13 @@ object ForumDisplayHelper {
             if (mode == MODE_DEFAULT) remove(overrideKey(chatId)) else putInt(overrideKey(chatId), mode)
         }
         val storage = MessagesStorage.getInstance(currentAccount)
-        storage.storageQueue.postRunnable { storage.isForumCacheInvalidate(-chatId) }
+        storage.storageQueue.postRunnable {
+            try {
+                storage.isForumCacheInvalidate(-chatId)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg forum: cache invalidate failed", t)
+            }
+        }
 
         val chat = MessagesController.getInstance(currentAccount).getChat(chatId) ?: return
         rebuildStack(fragment, currentAccount, chatId, ChatObject.areTabsEnabled(chat))

@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.xgram.XgConfig
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import com.xgram.ui.RecentChatsActivity
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.AndroidUtilities.dp
@@ -65,8 +66,8 @@ object RecentChatsHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        // xgram: startup loader on the storage queue — degrade to empty cache instead of boot FATAL
+        XgStorageTask.post(storage, "load recent dialogs") { db ->
             val loaded = LinkedList(XgDatabaseHelper.loadRecentDialogs(db))
             synchronized(cache) {
                 cache.put(account, loaded)
@@ -115,10 +116,9 @@ object RecentChatsHelper {
         notifyChanged()
         val storage = MessagesStorage.getInstance(account) ?: return
         val openedAt = System.currentTimeMillis()
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.saveRecentDialog(db, dialogId, openedAt)
-            XgDatabaseHelper.trimRecentDialogs(db, limit())
+        XgStorageTask.post(storage, "save recent dialog") {
+            XgDatabaseHelper.saveRecentDialog(it, dialogId, openedAt)
+            XgDatabaseHelper.trimRecentDialogs(it, limit())
         }
     }
 
@@ -128,9 +128,8 @@ object RecentChatsHelper {
             listFor(account).clear()
         }
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.clearRecentDialogs(db)
+        XgStorageTask.post(storage, "clear recent dialogs") {
+            XgDatabaseHelper.clearRecentDialogs(it)
         }
         notifyChanged()
     }
@@ -140,9 +139,8 @@ object RecentChatsHelper {
             listFor(account).remove(dialogId)
         }
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            XgDatabaseHelper.deleteRecentDialog(db, dialogId)
+        XgStorageTask.post(storage, "delete recent dialog") {
+            XgDatabaseHelper.deleteRecentDialog(it, dialogId)
         }
         notifyChanged()
     }

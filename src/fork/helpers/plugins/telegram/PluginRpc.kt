@@ -1216,8 +1216,12 @@ object PluginRpc : SessionResource {
                 }
                 val mode = getChatMode(owner, message.scheduled)
                 storage.storageQueue.postRunnable {
-                    storage.updateMessageStateAndId(owner.random_id, MessageObject.getPeerId(owner.peer_id), oldId, owner.id, 0, false, mode, owner.quick_reply_shortcut_id)
-                    storage.putMessages(arrayListOf(sent), true, false, false, 0, mode, owner.quick_reply_shortcut_id.toLong())
+                    try {
+                        storage.updateMessageStateAndId(owner.random_id, MessageObject.getPeerId(owner.peer_id), oldId, owner.id, 0, false, mode, owner.quick_reply_shortcut_id)
+                        storage.putMessages(arrayListOf(sent), true, false, false, 0, mode, owner.quick_reply_shortcut_id.toLong())
+                    } catch (t: Throwable) {
+                        org.telegram.messenger.FileLog.e("xg plugins: store sent message failed", t)
+                    }
                     AndroidUtilities.runOnUIThread {
                         helper.processSentMessage(oldId)
                         helper.removeFromSendingMessages(oldId, optimisticMessages.sentScheduled)

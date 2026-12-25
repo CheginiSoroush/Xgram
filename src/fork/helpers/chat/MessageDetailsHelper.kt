@@ -335,22 +335,26 @@ object MessageDetailsHelper {
 
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
-            val loaded = storage.getUser(ownerId)
-            if (loaded != null) {
-                AndroidUtilities.runOnUIThread {
-                    mc.putUser(loaded, true)
-                    val pubName = loaded.username
-                    if (!pubName.isNullOrEmpty()) {
-                        item.subtitle = "@$pubName ($ownerId)"
-                        item.realValue = "@$pubName"
-                    } else {
-                        val fname = ContactsController.formatName(loaded.first_name, loaded.last_name)
-                        if (fname.isNotEmpty()) {
-                            item.subtitle = "$fname ($ownerId)"
+            try {
+                val loaded = storage.getUser(ownerId)
+                if (loaded != null) {
+                    AndroidUtilities.runOnUIThread {
+                        mc.putUser(loaded, true)
+                        val pubName = loaded.username
+                        if (!pubName.isNullOrEmpty()) {
+                            item.subtitle = "@$pubName ($ownerId)"
+                            item.realValue = "@$pubName"
+                        } else {
+                            val fname = ContactsController.formatName(loaded.first_name, loaded.last_name)
+                            if (fname.isNotEmpty()) {
+                                item.subtitle = "$fname ($ownerId)"
+                            }
                         }
+                        subItem.setSubtext(item.subtitle)
                     }
-                    subItem.setSubtext(item.subtitle)
                 }
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg details: load user failed, skipped", t)
             }
         }
     }

@@ -1,10 +1,12 @@
 package com.xgram.helpers.archive
 
 import com.xgram.XgConfig
+import com.xgram.helpers.XgStorageTask
 import java.io.File
 import org.telegram.SQLite.SQLiteDatabase
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.DialogObject
+import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesController
@@ -111,6 +113,16 @@ object DeletedMessagesHelper {
     @JvmStatic
     fun restoreMissingMessages(storage: MessagesStorage, db: SQLiteDatabase, account: Int, dialogId: Long, ids: ArrayList<Int>, userInitiated: Boolean) {
         if (ids.isEmpty() || !isSaveDeletedEnabled()) return
+        // xgram: posted into the stock deleteMessages flow on the storage queue — degrade to a
+        // no-op instead of killing the queue when the repair pass fails
+        try {
+            restoreMissingMessagesInternal(storage, db, account, dialogId, ids, userInitiated)
+        } catch (t: Throwable) {
+            FileLog.e("xg archive: restoreMissingMessages failed, skipping repair", t)
+        }
+    }
+
+    private fun restoreMissingMessagesInternal(storage: MessagesStorage, db: SQLiteDatabase, account: Int, dialogId: Long, ids: ArrayList<Int>, userInitiated: Boolean) {
         val existing = HashSet<Int>()
         val cursor = if (dialogId != 0L) {
             db.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = ? AND mid IN (${ids.joinToString(",")})", dialogId)
@@ -180,6 +192,18 @@ object DeletedMessagesHelper {
 
     @JvmStatic
     fun onStorageDelete(db: SQLiteDatabase, account: Int, dialogId: Long, message: TLRPC.Message, userInitiated: Boolean, kept: androidx.collection.LongSparseArray<ArrayList<Int>>): Boolean {
+        // xgram: this is called inline inside the stock MessagesStorage.deleteMessages loop on
+        // the storage queue — a throw here kills the queue and the process on every message
+        // deletion. Fall back to the plain stock delete (return false) instead.
+        return try {
+            onStorageDeleteInternal(db, account, dialogId, message, userInitiated, kept)
+        } catch (t: Throwable) {
+            FileLog.e("xg archive: onStorageDelete failed, falling back to stock delete", t)
+            false
+        }
+    }
+
+    private fun onStorageDeleteInternal(db: SQLiteDatabase, account: Int, dialogId: Long, message: TLRPC.Message, userInitiated: Boolean, kept: androidx.collection.LongSparseArray<ArrayList<Int>>): Boolean {
         val was = ArchiveStore.isDeletedMessageArchived(db, dialogId, message.id)
         if (was && userInitiated) {
             ArchiveStore.deleteDeletedMessageEntries(db, dialogId, listOf(message.id))
@@ -208,7 +232,11 @@ object DeletedMessagesHelper {
         val run = Runnable {
             val db = storage.database ?: return@Runnable
             if (!force && !shouldSaveForDialog(account, dialogId)) return@Runnable
-            persist(db, account, dialogId, msgId, archiveText(message.message, message), if (date > 0) date else message.date, message)
+            try {
+                persist(db, account, dialogId, msgId, archiveText(message.message, message), if (date > 0) date else message.date, message)
+            } catch (t: Throwable) {
+                FileLog.e("xg archive: persist deleted message failed, skipping", t)
+            }
         }
         if (Thread.currentThread() === storage.storageQueue) run.run() else storage.storageQueue.postRunnable(run)
     }
@@ -261,8 +289,11 @@ object DeletedMessagesHelper {
                 wanted = { db -> ArchiveStore.hasMediaTask(db, dialogId, msgId) },
                 onStart = { db -> ArchiveStore.bumpMediaTask(db, dialogId, msgId) },
             )) {
-            val storage = MessagesStorage.getInstance(account)
-            storage.storageQueue.postRunnable { storage.database?.let { ArchiveStore.deleteMediaTask(it, dialogId, msgId) } }
+            MessagesStorage.getInstance(account)?.let { s ->
+                XgStorageTask.post(s, "delete finished media task") {
+                    ArchiveStore.deleteMediaTask(it, dialogId, msgId)
+                }
+            }
         }
     }
 
@@ -272,6 +303,14 @@ object DeletedMessagesHelper {
     @JvmStatic
     fun resumePendingMedia(account: Int, db: SQLiteDatabase) {
         if (!isSaveDeletedEnabled()) return
+        try {
+            resumePendingMediaInternal(account, db)
+        } catch (t: Throwable) {
+            FileLog.e("xg archive: resume pending media failed, skipping pass", t)
+        }
+    }
+
+    private fun resumePendingMediaInternal(account: Int, db: SQLiteDatabase) {
         var after = 0L
         while (true) {
             val tasks = try {
@@ -307,7 +346,11 @@ object DeletedMessagesHelper {
         }
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            purgeInStorage(account, storage, db, dialogId, msgIds)
+            try {
+                purgeInStorage(account, storage, db, dialogId, msgIds)
+            } catch (t: Throwable) {
+                FileLog.e("xg archive: purge failed, skipped", t)
+            }
             AndroidUtilities.runOnUIThread { onDone?.run() }
         }
     }

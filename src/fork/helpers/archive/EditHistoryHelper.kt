@@ -2,6 +2,7 @@ package com.xgram.helpers.archive
 
 import androidx.collection.LongSparseArray
 import com.xgram.XgConfig
+import com.xgram.helpers.XgStorageTask
 import org.telegram.SQLite.SQLiteDatabase
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
@@ -209,8 +210,7 @@ object EditHistoryHelper {
             }
         }
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        XgStorageTask.post(storage, "delete edit history revision") { db ->
             ArchiveStore.deleteEditHistoryRevision(db, dialogId, msgId, rowId)
             AndroidUtilities.runOnUIThread { onDone?.run() }
         }

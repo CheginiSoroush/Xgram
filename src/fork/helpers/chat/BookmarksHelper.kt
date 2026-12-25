@@ -2,6 +2,7 @@ package com.xgram.helpers.chat
 
 import android.util.SparseArray
 import com.xgram.helpers.XgDatabaseHelper
+import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.MessagesStorage
 
 // xgram: inspired by NagramX bookmarks
@@ -15,8 +16,8 @@ object BookmarksHelper {
     @JvmStatic
     fun load(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
+        // xgram: startup loader on the storage queue — degrade to empty cache instead of boot FATAL
+        XgStorageTask.post(storage, "load bookmarks") { db ->
             val map = HashMap<Long, LinkedHashSet<Int>>()
             for ((dialogId, msgId) in XgDatabaseHelper.loadBookmarks(db)) {
                 map.getOrPut(dialogId) { LinkedHashSet() }.add(msgId)
@@ -57,9 +58,8 @@ object BookmarksHelper {
                 set.removeAll(ids.toSet())
             }
         }
-        storage.storageQueue.postRunnable {
-            val db = storage.database ?: return@postRunnable
-            if (adding) XgDatabaseHelper.addBookmarks(db, dialogId, ids) else XgDatabaseHelper.removeBookmarks(db, dialogId, ids)
+        XgStorageTask.post(storage, "write bookmarks") {
+            if (adding) XgDatabaseHelper.addBookmarks(it, dialogId, ids) else XgDatabaseHelper.removeBookmarks(it, dialogId, ids)
         }
         return if (adding) Result.ADDED else Result.REMOVED
     }
@@ -73,6 +73,8 @@ object BookmarksHelper {
     fun clearAll(account: Int) {
         val storage = MessagesStorage.getInstance(account) ?: return
         synchronized(cache) { cache.get(account)?.clear() }
-        storage.storageQueue.postRunnable { storage.database?.let { XgDatabaseHelper.clearBookmarks(it) } }
+        XgStorageTask.post(storage, "clear bookmarks") {
+            XgDatabaseHelper.clearBookmarks(it)
+        }
     }
 }

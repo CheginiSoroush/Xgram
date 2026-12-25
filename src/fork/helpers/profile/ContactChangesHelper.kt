@@ -42,8 +42,12 @@ object ContactChangesHelper {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            for ((field, oldValue, newValue) in changes) {
-                XgDatabaseHelper.saveContactChange(db, userId, field, oldValue, newValue, date)
+            try {
+                for ((field, oldValue, newValue) in changes) {
+                    XgDatabaseHelper.saveContactChange(db, userId, field, oldValue, newValue, date)
+                }
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg contacts: saveContactChange failed, skipped", t)
             }
         }
     }
@@ -53,19 +57,23 @@ object ContactChangesHelper {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            val rows = XgDatabaseHelper.loadContactChanges(db, userId)
-            AndroidUtilities.runOnUIThread {
-                val activity = fragment.parentActivity ?: return@runOnUIThread
-                val text = if (rows.isEmpty()) {
-                    LocaleController.getString(R.string.XgContactChangesEmpty)
-                } else {
-                    rows.joinToString("\n\n") { formatRow(it) }
+            try {
+                val rows = XgDatabaseHelper.loadContactChanges(db, userId)
+                AndroidUtilities.runOnUIThread {
+                    val activity = fragment.parentActivity ?: return@runOnUIThread
+                    val text = if (rows.isEmpty()) {
+                        LocaleController.getString(R.string.XgContactChangesEmpty)
+                    } else {
+                        rows.joinToString("\n\n") { formatRow(it) }
+                    }
+                    AlertDialog.Builder(activity)
+                        .setTitle(LocaleController.getString(R.string.XgContactChanges))
+                        .setMessage(text)
+                        .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                        .show()
                 }
-                AlertDialog.Builder(activity)
-                    .setTitle(LocaleController.getString(R.string.XgContactChanges))
-                    .setMessage(text)
-                    .setPositiveButton(LocaleController.getString(R.string.OK), null)
-                    .show()
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg contacts: loadContactChanges failed, skipped", t)
             }
         }
     }

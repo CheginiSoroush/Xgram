@@ -191,7 +191,12 @@ class PresenceWatchListSettingsActivity : SettingsPageActivity() {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            val logs = XgDatabaseHelper.loadPresenceLogs(db, userId)
+            val logs = try {
+                XgDatabaseHelper.loadPresenceLogs(db, userId)
+            } catch (t: Throwable) {
+                org.telegram.messenger.FileLog.e("xg presence: load logs failed", t)
+                emptyList<XgDatabaseHelper.DialogCacheStat>()
+            }
             org.telegram.messenger.AndroidUtilities.runOnUIThread {
                 if (logs.isEmpty()) {
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.XgPresenceLogEmpty)).show()
