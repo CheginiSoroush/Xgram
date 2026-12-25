@@ -361,6 +361,36 @@ class PluginFetchTest {
         assertEquals(0L, budget.get())
     }
 
+    @Test
+    fun an_expired_deadline_refuses_before_any_hop_is_sent() {
+        val transport = Recorder(emptyMap())
+
+        val outcome = PluginFetch.runExchange(
+            grants("fetch(example.com)"),
+            "https://example.com/a",
+            spec(),
+            null,
+            transport,
+            PluginFetch.Flight(),
+            deadlineNanos = System.nanoTime() - 1,
+        )
+
+        assertEquals("timed-out", readErrorCode((outcome as PluginFetch.Outcome.Refused).wire))
+        assertEquals(emptyList<String>(), transport.urls, "nothing may leave once the budget is gone")
+    }
+
+    @Test
+    fun a_deadline_stops_a_slow_drip_body_mid_read_and_leaves_nothing_charged() {
+        val budget = AtomicLong(0)
+        val file = File.createTempFile("xg-drain", ".bin").apply { deleteOnExit() }
+
+        assertFailsWith<PluginFetch.DeadlineExceeded> {
+            PluginFetch.drainTo(EndlessStream(1000), file, budget, PluginFetch.Flight(), deadlineNanos = System.nanoTime() - 1)
+        }
+        assertFalse(file.exists())
+        assertEquals(0L, budget.get())
+    }
+
     /** the jdk follows redirects by default, which would skip per-hop screening */
     @Test
     fun a_connection_this_api_opens_never_follows_a_redirect_on_its_own() {

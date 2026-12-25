@@ -29,6 +29,15 @@ object PluginFetch : SessionResource {
     private const val CONNECT_TIMEOUT_MS = 30_000
     private const val READ_TIMEOUT_MS = 60_000
 
+    /**
+     * One wall-clock budget for the whole fetch: every redirect hop plus the body drain. The
+     * connect and read timeouts bound each individual wait, but a cooperative server (slow drip,
+     * long redirect chains) could otherwise hold one of the four worker threads for hours. The
+     * plugin's own `timeout` option is a promise-level convenience it can skip; this one runs
+     * host-side and cannot be bypassed.
+     */
+    const val FETCH_TOTAL_TIMEOUT_MS = 15L * 60 * 1000
+
     private const val BODIES_DIR = "fetch"
 
     private val CREDENTIAL_HEADERS = setOf("authorization", "cookie", "proxy-authorization")
@@ -207,6 +216,7 @@ object PluginFetch : SessionResource {
         body: ByteArray?,
         transport: Transport,
         flight: Flight,
+        deadlineNanos: Long = Long.MAX_VALUE,
     ): Outcome {
         var url = startUrl
         var method = spec.method
@@ -215,6 +225,7 @@ object PluginFetch : SessionResource {
         var hops = 0
         while (true) {
             if (flight.cancelled) return aborted()
+            if (System.nanoTime() > deadlineNanos) return timedOut()
             EgressPolicy.screenHop(permissions, url)?.let { return Outcome.Refused(it) }
             val hop = transport.exchange(url, method, headers, payload)
             val location = hop.location
@@ -250,12 +261,19 @@ object PluginFetch : SessionResource {
 
     private fun aborted(): Outcome.Refused = Outcome.Refused(refuse("aborted", "fetch: the request was aborted"))
 
+    private fun timedOut(): Outcome.Refused =
+        Outcome.Refused(refuse("timed-out", "fetch: the request exceeded its total wall-clock budget"))
+
     private fun describeFailure(e: Exception, flight: Flight): String = when {
         e is BodyTooBig -> PluginWire.encodePluginError(
             "quota-exceeded",
             e.message ?: "fetch: the response is too big",
             usage = e.usage,
             quota = e.quota,
+        )
+        e is DeadlineExceeded -> PluginWire.encodePluginError(
+            "timed-out",
+            e.message ?: "fetch: the request exceeded its total wall-clock budget",
         )
         flight.cancelled -> PluginWire.encodePluginError("aborted", "fetch: the request was aborted")
         else -> PluginWire.encodePluginError("network", "fetch: ${e.message ?: e.toString()}")
@@ -273,8 +291,9 @@ object PluginFetch : SessionResource {
         flight: Flight,
     ) {
         val transport = Transport { hopUrl, method, headers, payload -> send(hopUrl, method, headers, payload, flight) }
+        val deadlineNanos = System.nanoTime() + FETCH_TOTAL_TIMEOUT_MS * 1_000_000
         val outcome = try {
-            runExchange(session.permissions, url, spec, body, transport, flight)
+            runExchange(session.permissions, url, spec, body, transport, flight, deadlineNanos)
         } catch (e: Exception) {
             Outcome.Refused(describeFailure(e, flight))
         }
@@ -290,7 +309,7 @@ object PluginFetch : SessionResource {
         val file = File(bodiesDir, "b${nextBody.getAndIncrement()}-${hop.status}")
         val budget = budgetFor(session.plugin.id)
         val drained = try {
-            val bytes = drainTo(hop.body, file, budget, flight)
+            val bytes = drainTo(hop.body, file, budget, flight, deadlineNanos)
             val json = JSONObject().put("path", file.absolutePath).put("type", hop.contentType)
             Delivery(PluginWire.encodeJson(json.toString()), Body(file, bytes, budget))
         } catch (e: Exception) {
@@ -316,6 +335,9 @@ object PluginFetch : SessionResource {
     }
 
     class BodyTooBig(message: String, val usage: Long, val quota: Long) : Exception(message)
+
+    /** the wall-clock budget ran out; distinct from a body cap so a plugin can tell them apart */
+    class DeadlineExceeded : Exception("fetch: the request exceeded its total wall-clock budget")
 
     fun prepareConnection(connection: HttpURLConnection, method: String, headers: Map<String, List<String>>) {
         connection.instanceFollowRedirects = false
@@ -370,7 +392,13 @@ object PluginFetch : SessionResource {
     }
 
     /** refused while reading, so a server sending forever is stopped */
-    fun drainTo(stream: InputStream?, file: File, budget: AtomicLong, flight: Flight): Long {
+    fun drainTo(
+        stream: InputStream?,
+        file: File,
+        budget: AtomicLong,
+        flight: Flight,
+        deadlineNanos: Long = Long.MAX_VALUE,
+    ): Long {
         if (stream == null) {
             file.writeBytes(ByteArray(0))
             return 0
@@ -384,6 +412,7 @@ object PluginFetch : SessionResource {
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
                         if (flight.cancelled) throw InterruptedException("aborted")
+                        if (System.nanoTime() > deadlineNanos) throw DeadlineExceeded()
                         val read = input.read(buffer)
                         if (read <= 0) break
                         written += read
