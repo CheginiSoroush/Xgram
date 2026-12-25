@@ -1,21 +1,38 @@
 package com.xgram.helpers
 
 import org.telegram.SQLite.SQLiteDatabase
+import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesStorage
 
 object XgDatabaseHelper {
     @JvmStatic
     fun migrate(messagesStorage: MessagesStorage) {
-        // xgram: patch misc/database restores the stock end-of-migration signal in updateDb and adds
-        // xg_start/finishDatabaseMigration — bracket our own schema sync with them (only when real
-        // work is due) so the stock "updating database" overlay covers the fork phase too, and a
-        // throw mid-sync can never leave the overlay stuck
-        val needs = XgramDatabase.needsMigration(messagesStorage)
-        if (needs) messagesStorage.xg_startDatabaseMigration()
+        // xgram: this hook runs inside MessagesStorage.openDatabase right before
+        // `databaseCreated = true`. Any throw here aborts the stock open path — the flag never
+        // gets set and every launch becomes a crash loop (rel.33-36 regression: a db without the
+        // xg_kv marker made needsMigration throw "no such table: xg_kv" before sync could run,
+        // and the first fork loader then died on "no such table: xg_local_pins"). A fork
+        // migration failure must degrade to the stock schema — fork features self-heal on the
+        // next sync — never kill openDatabase.
         try {
-            XgramDatabase.sync(messagesStorage)
-        } finally {
-            if (needs) messagesStorage.xg_finishDatabaseMigration()
+            // xgram: patch misc/database restores the stock end-of-migration signal in updateDb and adds
+            // xg_start/finishDatabaseMigration — bracket our own schema sync with them (only when real
+            // work is due) so the stock "updating database" overlay covers the fork phase too, and a
+            // throw mid-sync can never leave the overlay stuck
+            val needs = try {
+                XgramDatabase.needsMigration(messagesStorage)
+            } catch (e: Exception) {
+                FileLog.e("xg db: needsMigration failed, assuming migration is due", e)
+                true
+            }
+            if (needs) messagesStorage.xg_startDatabaseMigration()
+            try {
+                XgramDatabase.sync(messagesStorage)
+            } finally {
+                if (needs) messagesStorage.xg_finishDatabaseMigration()
+            }
+        } catch (t: Throwable) {
+            FileLog.e("xg db: fork migration failed, continuing on the stock schema", t)
         }
     }
 
@@ -184,10 +201,13 @@ object XgDatabaseHelper {
     }
 
     fun saveLocalPin(db: SQLiteDatabase, scope: Int, dialogId: Long, order: Int) {
+        // xgram: self-heal a schema the version marker skipped instead of crashing the pin action
+        XgramDatabase.ensureTable(db, "xg_local_pins")
         db.exec("REPLACE INTO xg_local_pins(scope, dialog_id, pin_order) VALUES(?, ?, ?)", scope, dialogId, order)
     }
 
     fun removeLocalPin(db: SQLiteDatabase, scope: Int, dialogId: Long) {
+        XgramDatabase.ensureTable(db, "xg_local_pins")
         db.exec("DELETE FROM xg_local_pins WHERE scope = ? AND dialog_id = ?", scope, dialogId)
     }
 
@@ -212,13 +232,21 @@ object XgDatabaseHelper {
 
     fun loadLocalPins(db: SQLiteDatabase): Map<Int, LinkedHashMap<Long, Int>> {
         val map = HashMap<Int, LinkedHashMap<Long, Int>>()
-        val cursor = db.queryFinalized("SELECT scope, dialog_id, pin_order FROM xg_local_pins ORDER BY pin_order ASC")
+        // xgram: startup loaders run on the storage queue — an uncaught throw here is a boot FATAL
+        // ("Xgram keeps stopping" on every launch). Create the table if the version marker lied and
+        // degrade to an empty pin cache instead of crashing; pins reload on the next launch.
         try {
-            while (cursor.next()) {
-                map.getOrPut(cursor.intValue(0)) { LinkedHashMap() }[cursor.longValue(1)] = cursor.intValue(2)
+            XgramDatabase.ensureTable(db, "xg_local_pins")
+            val cursor = db.queryFinalized("SELECT scope, dialog_id, pin_order FROM xg_local_pins ORDER BY pin_order ASC")
+            try {
+                while (cursor.next()) {
+                    map.getOrPut(cursor.intValue(0)) { LinkedHashMap() }[cursor.longValue(1)] = cursor.intValue(2)
+                }
+            } finally {
+                cursor.dispose()
             }
-        } finally {
-            cursor.dispose()
+        } catch (e: Exception) {
+            FileLog.e("xg db: loadLocalPins failed, continuing without local pins", e)
         }
         return map
     }

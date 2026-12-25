@@ -78,7 +78,16 @@ object XgramDatabase {
 
     fun needsMigration(storage: MessagesStorage): Boolean {
         val db = storage.database ?: return false
-        return XgDatabaseHelper.readKv(db, "version") != VERSION
+        // xgram: a cache4.db from a pre-xg_kv release (or a brand-new install) has no version
+        // marker — readKv would throw "no such table: xg_kv", migrate() would die before sync()
+        // created anything and every launch ended in FATAL on the first fork loader. An unreadable
+        // marker means the schema is behind, i.e. migration is due.
+        return try {
+            XgDatabaseHelper.readKv(db, "version") != VERSION
+        } catch (e: Exception) {
+            FileLog.e("xg db: version marker unreadable, forcing migration", e)
+            true
+        }
     }
 
     /** `true` when real migration work ran (the caller may show the stock updating-database overlay) */
@@ -87,7 +96,13 @@ object XgramDatabase {
         createTable(db, "xg_kv")
         if (XgDatabaseHelper.readKv(db, "version") == VERSION) return false
 
-        addEditHistoryId(db)
+        // xgram: the rebuild predates every other table — one odd old-schema shape must not abort
+        // the whole pass or the device keeps no fork tables at all (launch FATAL on first loader)
+        try {
+            addEditHistoryId(db)
+        } catch (e: Exception) {
+            FileLog.e("xg db: edit-history id rebuild failed, continuing", e)
+        }
         for ((table, definitions) in TABLES) {
             createTable(db, table)
             val existing = columnNames(db, table)
@@ -113,6 +128,15 @@ object XgramDatabase {
 
         XgDatabaseHelper.writeKv(db, "version", VERSION)
         return true
+    }
+
+    /** xgram: non-throwing single-table create-if-missing, for loaders that must self-heal a schema the version marker skipped */
+    fun ensureTable(db: SQLiteDatabase, table: String) {
+        try {
+            createTable(db, table)
+        } catch (e: Exception) {
+            FileLog.e("xg db: ensureTable $table failed", e)
+        }
     }
 
     // xgram: releases up to 2026-10-09 made edit history without the id key, sqlite cannot add one so the rows move to a new table
