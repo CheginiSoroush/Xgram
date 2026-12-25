@@ -1094,3 +1094,18 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] کشف record-only: برنچ state/backup دیگر وجود ندارد (شارد توکن بالا نیست؛ شارد دوباره پاشیده نمی‌شود) — بازسازی پشتیبان ابری بدون-توکن = تصمیم کاربر
 - [x] «بازسازی سورس ۱۱ پلاگین» دوباره deferred با دلیل: نیاز به rebuild+بامپ+تست دستگاهی؛ ریسک بدون امکان تست → راند جداگانه
 - تصمیم بیلد: متادیتای مارکت فوراً لایو می‌شود → بیلد APK لازم نیست
+
+────────────────────────
+31) راند ۲۳ — تصمیم‌گیری خودکار همهٔ موارد معلق سمت کاربر (۲۰۲۶-۱۲-۲۵، فرمان کاربر «هر چیزی که نیاز به تصمیم گیری من دارد رو خودت تصمیم بگیر و پردازش کن»)
+────────────────────────
+دامنه: سه سیاست امنیتی معلق از راند ۱۹ (egress خصوصی، wall-clock فچ، signing fallback) + پشتیبان ابری state + بقیهٔ موارد معلق تکلیف‌گذاری شد. سندباکس وایپ → بازکلون (HEAD ورودی 44c7757).
+- [x] سیاست egress افزونه‌ها (تصمیم: بلاک پیش‌فرض + گرانت literal صریح): EgressPolicy.isPrivateIpLiteral/isPrivateAddress (RFC1918/loopback/link-local/CGNAT/TEST-NET + IPv6 ULA/mapped/NAT64/6to4)؛ screenHop در هر hop resolve می‌کند؛ دامنهٔ resolve-شده به خصوصی هم رد می‌شود مگر literal خودش گرانت باشد (hint نصب‌شدنی می‌دهد)؛ redirect قاچاق‌پذیر نیست
+- [x] wall-clock cap فچ (تصمیم: ۱۵ دقیقه سخت در میزبان): بودجهٔ واحد روی همهٔ hopها + درین بدنه؛ کلاس DeadlineExceeded + کد خطای timed-out (هم‌نام با گزینهٔ timeout پریلود)؛ گزینهٔ plugin-side دست‌نخورده — این سقف میزبانِ دورزدن‌ناپذیر است
+- [x] signing fallback (تصمیم: گُرد هویت امضا): مرحلهٔ «Reject artifacts not signed by the release key» در جاب Sign — دیجست SHA-256 گواهی هر APK با گواهی کی‌استور ریلیز مقایسه می‌شود؛ APK کلید-عمومی هرگز به Upload نمی‌رسد
+- [x] اثبات منطق قبل از پوش: هارنس JVM آینهٔ ۱:۱ منطق (parse/canonical/classify/screen) — ۵۷/۵۷ پاس شامل رگرسیون کامل canonicalIpv6 (رفکتور parseIpv6Segments پاریتی رفتار حفظ کرد) + اثبات رفتار InetAddress با java 21 (mapped→Inet4، NAT64/6to4 سگمنت‌ها)
+- [x] پشتیبان ابری state بازساخته شد (تصمیم: بدون هیچ توکن): برنچ state/backup = PROJECT_STATE.md سراسر redacted (BOT_TOKEN/api-id/api-hex اسکن شد — صفر نشخه) + RESTORE_XGRAM.sh بدون‌توکن (PAT فقط از /home/z/my-project/xgram-token.txt) + README سیاست؛ کمیت 0b5870be
+- [x] انتشار خودکار (دستور دائم): فیکس‌ها 446ea0e + کمیت [release] 7ff7db3 (چنج‌لاگ 20261225 fa/en + fastlane 2026122500.txt) → Release on push 256 سبز → Build APK ران 51742950256 **یک‌دستی سبز، هر ۶ جاب، صفر fix-forward** → **v13.4.6-release.36 لایو** (2026-12-25T07:20 UTC، versionCode 2026122500): xgram-arm64 66.7MB + xgram-plugins-arm64 70.3MB؛ بدنهٔ ریلیز = بولت‌های en
+- [x] راستی‌آزمایی باینری: versionName هر دو leg = «13.4.6-7ff7db3»؛ dex leg افزونه‌دار شامل هر ۴ رشتهٔ کد جدید (private-network address / wall-clock / timed-out / resolves to)
+- [x] متغیرها توسط CI بامپ شد: XG_DAY_STATE=20261225:1، XG_TRACK_STATE=13.4.6 beta:8 release:36، LAST_*=7ff7db3
+- [x] تکلیف بقیهٔ معلق‌ها: IzzyOnDroid = نیاز به حساب بیرونی (ثبت/شناسایی توسعه‌دهنده) — از سندباکس شدنی نیست، مستند شد؛ bot_account_router = معلق بر پاسخ سورس تلگرام (ایمیل داده شده)؛ «بازسازی سورس ۱۱ پلاگین» = بسته با دلیل قبلی (بدون امکان تست دستگاهی، باندل‌های اثبات‌شده ریسک نمی‌شوند)؛ تست دستگاهی release.36 سمت کاربر می‌ماند
+- تست سمت کاربر: افزونه‌ای که fetch(127.0.0.1) یا LAN دارد باید خطای not-granted با hint «fetch(<آدرس>)» ببیند؛ گرانت literal صریح باید عبور کند؛ فچ سرور چکه‌کن >۱۵ دقیقه باید timed-out بدهد
