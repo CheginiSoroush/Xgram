@@ -1124,3 +1124,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] گزارش سه‌بخشی معلق تکمیل شد → todo/retrospective-fa.md (همین کمیت)
 - تصمیم بیلد: بدون تغییر کد اپ → بدون بیلد؛ فرضیهٔ arm7 فقط پس از تأیید دستگاه کاربر dispatch می‌شود
 - تست سمت کاربر: چک‌لیست چهار سؤال + در صورت ادامهٔ کرش، لاگ از مسیر بدون-کامپیوتر
+
+────────────────────────
+33) راند ۲۵ — ریشهٔ کرش استارتاپ یافت و فیکس شد + انتشار release.37 (۲۰۲۶-۱۲-۲۵، دادهٔ کاربر: «۶۴-بیتی، وارینت plugins، ارتقای چندریلیزی، کرش فوری با Xgram keeps stopping» + لاگ adb ایجنت دیگر)
+────────────────────────
+دامنه: لاگ adb ریشه را مستقیم نشان داد: SQLiteException no such table: xg_local_pins در XgDatabaseHelper.loadLocalPins — فرضیهٔ راند ۲۴ «علت دستگاه‌ساید» رد شد؛ کرش واقعی و کد-ساید بود
+- [x] ریشه: راند ۱۵ (کمیت 54dde98) needsMigration() را در migrate() قبل از sync() گذاشت؛ readKv("version") روی هر cache4.db بدون جدول xg_kv (ارتقا از دوران pre-xg_kv + نصب تازه) throw می‌کرد؛ هوک database.patch داخل MessagesStorage.openDatabase و قبل از databaseCreated=true است → پرتابِ استثنا بازشدن استوک را قطع می‌کرد، sync هرگز نمی‌دود، هیچ جدول xg_* ساخته نمی‌شد و اولین لودر استارتاپ روی storageQueue (PinHelper.load → loadLocalPins) FATAL می‌داد = کرش در هر باز شدن
+- [x] پنجرهٔ رگرسیون با فایل تگ‌ها راستی‌آزمایی شد: rel.32 بدون needsMigration (سالم)؛ rel.33/35/36 دارای needsMigration → rel.33–36 آسیب‌پذیر
+- [x] فیکس کمیت 5318da3 (پیشوند [release])، دو فایل: ۱) needsMigration → خواندن ناموفق مارکر = migration لازم (true)؛ ۲) sync → گارد دور addEditHistoryId؛ ۳) migrate → پوستهٔ try/Throwable دور کل بدنهٔ هوک (شکست مهاجرت فورک هرگز openDatabase را قطع نمی‌کند)؛ ۴) مسیر pin خود-ترمیم: ensureTable(xg_local_pins) قبل از load/save/remove + loadLocalPins با degrade به کش خالی
+- [x] QA پوش: diff difflib مقابل main = ۹۰ خط تغییر، همهٔ مورد انتظار (یک خطای خود-تولید appendPresenceLog در بازنویسی اول قبل از پوش گرفته و اصلاح شد)؛ main → 5318da3 با Git Data API مستقیم (فرمان کاربر: بدون افزونهٔ GitHub، اتصال مستقیم)
+- [x] CI: Release on push ران 51820407794 سبز → Build APK ران 51820416454 روی 5318da3 → v13.4.6-release.37 خودکار (arm64 + plugins، release+tg)
+- تصمیم بیلد: [release] پوش → بیلد خودکار؛ بورد با کمیت بدون-[release] ثبت می‌شود (انتظار Release on push = skipped)
+- تست سمت کاربر: نصب rel.37 مستقیماً روی rel.36 (امضای یکسان، versionCode بالاتر) — نه pm clear نه uninstall؛ pm clear روی rel.36 فیکس نیست (دیتابیس تازه هم بدون xg_kv است)؛ دیتا دست‌نخورده می‌ماند
