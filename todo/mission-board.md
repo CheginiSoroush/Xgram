@@ -1136,3 +1136,13 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] CI: Release on push ران 51820407794 سبز → Build APK ران 51820416454 روی 5318da3 → v13.4.6-release.37 خودکار (arm64 + plugins، release+tg)
 - تصمیم بیلد: [release] پوش → بیلد خودکار؛ بورد با کمیت بدون-[release] ثبت می‌شود (انتظار Release on push = skipped)
 - تست سمت کاربر: نصب rel.37 مستقیماً روی rel.36 (امضای یکسان، versionCode بالاتر) — نه pm clear نه uninstall؛ pm clear روی rel.36 فیکس نیست (دیتابیس تازه هم بدون xg_kv است)؛ دیتا دست‌نخورده می‌ماند
+────────────────────────
+34) راند ۲۶ — کلاس کرش rel.36 در کل صف ذخیره‌سازی حذف شد + انتشار release.38 (۲۰۲۶-۱۲-۲۵، دستور کاربر: «بازم کلی بررسی کن؛ این خطاها باعث میشه کاربر از دست بدیم»)
+────────────────────────
+دامنه: ممیزی هر ۵۷ نقطهٔ storageQueue.postRunnable در src/fork — نتیجه: ۸ لودر استارتاپ + ~۲۰ مسیر داغ دیگر همان الگوی بی‌محافظِ راند ۲۵ را داشتند
+- [x] کشف بحرانی: onStorageDelete داخل حلقهٔ حذف پیام استوک (save-deleted-messages.patch) بدون هیچ try/catch inline شده — نخ صف روی هر حذف پیام در برابر دیسک پر/جدول غایب می‌مرد؛ DeletedMessagesHelper.persist/markDeleted هم بی‌محافظ
+- [x] کمیت 7d9c103 (۲۹ فایل، ۳۴۲+/۱۴۰−): ابزار مرکزی XgStorageTask.post/postRunnable؛ مهاجرت همهٔ لودرهای استارتاپ (HiddenDialogs/FolderMembership/RecentChats/Bookmarks/AutoForward/Presence/Badge/UserInfoSaver)؛ onStorageDelete + restoreMissingMessages بدنه‌پوش با fallback به حذف استوک؛ resumePendingMedia، markDeleted persist، purge، clearCache، حلقه‌های prune، سهمیهٔ رسانه، kept-media، خواندن‌های افزونه و صفحه‌های تنظیمات همگی per-site catch گرفتند
+- [x] QA: توازن براکت/پرانتز ۲۹ فایل تغییریافته سبز؛ اسکن مجدد ۵۷ نقطه — همهٔ بدنه‌ها دارای try/catch یا XgStorageTask؛ appendPresenceLog با ۳ placeholder درست مانده
+- [x] اتصال مستقیم git بدون افزونهٔ GitHub (فرمان ایستادهٔ کاربر)؛ clone depth-1 با PAT، push مستقیم به main
+- تصمیم بیلد: [release] پوش → بیلد خودکار release.38 (arm64 + plugins، release+tg)
+- تست سمت کاربر: نصب rel.38 مستقیم روی rel.36/37 (امضای یکسان، versionCode بالاتر)؛ نه uninstall نه pm clear
