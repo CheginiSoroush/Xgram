@@ -1,0 +1,4 @@
+- Plugin egress firewall: private/LAN/loopback targets (RFC1918, 127/8, 169.254/16, CGNAT and the IPv6 equivalents) are blocked by default; a plugin reaches them only when its manifest grants the exact address literal, shown on the install sheet
+- Redirects are screened per hop, so a domain resolving into a private range is refused the same way
+- Fetch wall-clock cap: the whole request (redirects + download) is bounded to 15 minutes; a slow-drip server can no longer hold a transport worker for hours (new timed-out error)
+- Release pipeline: an APK signed with the public fallback keystore can never be published anymore (signer-identity gate on the release certificate)
