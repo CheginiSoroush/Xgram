@@ -195,7 +195,7 @@ class PresenceWatchListSettingsActivity : SettingsPageActivity() {
                 XgDatabaseHelper.loadPresenceLogs(db, userId)
             } catch (t: Throwable) {
                 org.telegram.messenger.FileLog.e("xg presence: load logs failed", t)
-                emptyList<XgDatabaseHelper.DialogCacheStat>()
+                emptyList<Triple<Long, String, Int>>()
             }
             org.telegram.messenger.AndroidUtilities.runOnUIThread {
                 if (logs.isEmpty()) {
