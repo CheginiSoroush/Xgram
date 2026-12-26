@@ -1178,3 +1178,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] mohab (OxygenOS 15): لاگ‌گیری درون‌برنامه‌ای موجود است — تنظیمات Xgram → اشکال‌زدایی → حالت اشکال‌زدایی + «همه گزارش‌ها (.zip)»؛ CrashReporter هم last_crash.log + sheet را دارد؛ بدون لاگ، تشخیص نهایی ممکن نیست → درخواست لاگ در اطلاعیه
 - تصمیم بیلد: [release] پوش → بیلد خودکار rel.40 (حامل فیکس آرشیو + سخت‌سازی مارکر/جدول راند ۲۸)
 - تست سمت کاربر: نصب rel.40 مستقیم روی نسخهٔ فعلی (نه uninstall، نه pm clear)؛ خلاصهٔ «محل ذخیره» باید «همه گفتگوها» شود؛ سپس اطلاعیهٔ کانال (توضیح + عذرخواهی)
+────────────────────────
+38) راند ۳۰ — کالبدشکافی گزارش «ورود با توکن ربات هم خرابه» + فیکس کرش همه‌گیر دیالوگ توکن ربات (۲۰۲۶-۱۲-۲۶، لاگ کرش واقعی از کاربر)
+────────────────────────
+دامنه: لاگ xgram-crash-20261226-203432.log (نسخهٔ 2026122600، Xiaomi corot/HyperOS) — کرش onClick دکمهٔ توکن ربات
+- [x] فرضیهٔ اول MIUI رد شد؛ کالبدشکافی APK: پشتهٔ کرش ← BotSignInHelper.signIn:42 = context.getString(R.string.OK) با id 0x7f0fe2b2
+- [x] جدول منابع rel.39/40 (arsc یکسان بایت‌به‌بایت) با پارسر دستی: string type = 10 chunk × entryCount 65219، اسلات 0xe2b2 = NO_ENTRY در همهٔ ۱۰ پیکربندی → getString آن id روی هر دستگاهی NotFound می‌دهد؛ MIUI فقط تصادفی بود
+- [x] معماری تکلیف‌کننده: upstream هیچ‌وقت مستقیم R.string نمی‌خواند (همه از LocaleController/زبان‌پک)؛ fork-added رشته‌ها (Xg*) در جدول سالم‌اند (rowLabel و hint روی همان دستگاه کار کردند) — پس قانون: کد فورک هرگز upstream string را مستقیم از resources نمی‌خواند
+- [x] dex شپ‌شده با androguard: ترتیب دقیق sget OK/Cancel بین sget های Xg* تأیید شد — تنها OK/Cancel (upstream) از جدول غایب‌اند
+- [x] فیکس [release]: BotSignInHelper — هر ۸ خواندن مستقیم → LocaleController.getString + try/catch دور ساخت/show دیالوگ (دکمه و دیالوگ خطا هر دو)؛ IconsResources — fallback های NotFound روی خانوادهٔ string + retry پیاده‌سازی مستقل برای drawable (به‌جای !! که NPE می‌داد)
+- [x] جاروی کل src/fork: فقط همین ۸ نقطهٔ خواندن مستقیم R.string وجود داشت — احتوا کامل؛ patches هم جارو شد (الگوی LocaleController در پچ‌ها غالب است)
+- تصمیم بیلد: [release] پوش → بیلد خودکار rel.41
+- تست سمت کاربر: نصب rel.41 مستقیم؛ دکمهٔ «ورود با توکن ربات» باید دیالوگ را باز کند

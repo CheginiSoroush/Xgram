@@ -16,6 +16,7 @@ import android.util.AttributeSet
 import android.util.DisplayMetrics
 import android.util.TypedValue
 import java.io.InputStream
+import org.telegram.messenger.FileLog
 
 class IconsResources(private val resources: Resources) : Resources(resources.assets, resources.displayMetrics, resources.configuration) {
     fun wrapsResources(resources: Resources): Boolean {
@@ -34,16 +35,25 @@ class IconsResources(private val resources: Resources) : Resources(resources.ass
     override fun getDimensionPixelSize(id: Int): Int = resources.getDimensionPixelSize(id)
     override fun getDisplayMetrics(): DisplayMetrics = resources.displayMetrics
 
-    override fun getDrawable(id: Int): Drawable = getDrawableForDensity(id, 0, null)!!
+    override fun getDrawable(id: Int): Drawable = getDrawableForDensity(id, 0, null)
+        ?: throw Resources.NotFoundException("xg icons: drawable 0x" + Integer.toHexString(id))
 
-    override fun getDrawable(id: Int, theme: Theme?): Drawable = getDrawableForDensity(id, 0, theme)!!
+    override fun getDrawable(id: Int, theme: Theme?): Drawable = getDrawableForDensity(id, 0, theme)
+        ?: throw Resources.NotFoundException("xg icons: drawable 0x" + Integer.toHexString(id))
 
     override fun getDrawableForDensity(id: Int, density: Int): Drawable? = getDrawableForDensity(id, density, null)
     override fun getDrawableForDensity(id: Int, density: Int, theme: Theme?): Drawable? {
         for (pack in IconPackHelper.getActivePacks()) {
             pack.loadDrawable(resources, id, density, theme)?.let { return it }
         }
-        return resources.getDrawableForDensity(id, density, theme)
+        return try {
+            resources.getDrawableForDensity(id, density, theme)
+        } catch (e: Resources.NotFoundException) {
+            // xgram: the host (e.g. MiuiResources on Xiaomi) can throw NotFound for a value our own
+            // plain impl on the same AssetManager still resolves — retry there before giving up
+            FileLog.e("xg icons: host drawable lookup failed for 0x" + Integer.toHexString(id), e)
+            try { super.getDrawableForDensity(id, density, theme) } catch (e2: Resources.NotFoundException) { null }
+        }
     }
     override fun getFloat(id: Int): Float = resources.getFloat(id)
     override fun getFont(id: Int): Typeface = resources.getFont(id)
@@ -60,12 +70,75 @@ class IconsResources(private val resources: Resources) : Resources(resources.ass
     override fun getResourceName(resid: Int): String = resources.getResourceName(resid)
     override fun getResourcePackageName(resid: Int): String = resources.getResourcePackageName(resid)
     override fun getResourceTypeName(resid: Int): String = resources.getResourceTypeName(resid)
-    override fun getString(id: Int): String = resources.getString(id)
-    override fun getString(id: Int, vararg formatArgs: Any): String = resources.getString(id, *formatArgs)
-    override fun getStringArray(id: Int): Array<String> = resources.getStringArray(id)
-    override fun getText(id: Int): CharSequence = resources.getText(id)
-    override fun getText(id: Int, def: CharSequence?): CharSequence = resources.getText(id, def)
-    override fun getTextArray(id: Int): Array<CharSequence> = resources.getTextArray(id)
+    // xgram: string lookups never kill the caller — the host Resources (MiuiResources on Xiaomi,
+    // or the stripped fork table where upstream string values live only in the language pack) can
+    // throw NotFound for an id the plain impl or the pack still knows; retry the plain impl once,
+    // then degrade to the entry name so one bad lookup can't take down a UI interaction
+    private fun plainString(id: Int): String = try {
+        super.getString(id)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: plain impl lookup failed for string 0x" + Integer.toHexString(id), e)
+        entryName(id)
+    }
+
+    private fun entryName(id: Int): String = try {
+        resources.getResourceEntryName(id) ?: ""
+    } catch (t: Throwable) {
+        ""
+    }
+
+    override fun getString(id: Int): String = try {
+        resources.getString(id)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host string lookup failed for 0x" + Integer.toHexString(id), e)
+        plainString(id)
+    }
+    override fun getString(id: Int, vararg formatArgs: Any): String = try {
+        resources.getString(id, *formatArgs)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host string lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getString(id, *formatArgs) } catch (e2: Resources.NotFoundException) { entryName(id) }
+    }
+    override fun getStringArray(id: Int): Array<String> = try {
+        resources.getStringArray(id)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host string-array lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getStringArray(id) } catch (e2: Resources.NotFoundException) { emptyArray() }
+    }
+    override fun getText(id: Int): CharSequence = try {
+        resources.getText(id)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host text lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getText(id) } catch (e2: Resources.NotFoundException) { entryName(id) }
+    }
+    override fun getText(id: Int, def: CharSequence?): CharSequence = try {
+        resources.getText(id, def)
+    } catch (e: Resources.NotFoundException) {
+        def ?: entryName(id)
+    }
+    override fun getQuantityString(id: Int, quantity: Int): String = try {
+        resources.getQuantityString(id, quantity)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host plural lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getQuantityString(id, quantity) } catch (e2: Resources.NotFoundException) { entryName(id) }
+    }
+    override fun getQuantityString(id: Int, quantity: Int, vararg formatArgs: Any): String = try {
+        resources.getQuantityString(id, quantity, *formatArgs)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host plural lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getQuantityString(id, quantity, *formatArgs) } catch (e2: Resources.NotFoundException) { entryName(id) }
+    }
+    override fun getQuantityText(id: Int, quantity: Int): CharSequence = try {
+        resources.getQuantityText(id, quantity)
+    } catch (e: Resources.NotFoundException) {
+        FileLog.e("xg icons: host plural-text lookup failed for 0x" + Integer.toHexString(id), e)
+        try { super.getQuantityText(id, quantity) } catch (e2: Resources.NotFoundException) { entryName(id) }
+    }
+    override fun getTextArray(id: Int): Array<CharSequence> = try {
+        resources.getTextArray(id)
+    } catch (e: Resources.NotFoundException) {
+        try { super.getTextArray(id) } catch (e2: Resources.NotFoundException) { emptyArray() }
+    }
     override fun getValue(id: Int, outValue: TypedValue, resolveRefs: Boolean) = resources.getValue(id, outValue, resolveRefs)
     override fun getValue(name: String?, outValue: TypedValue, resolveRefs: Boolean) = resources.getValue(name, outValue, resolveRefs)
     override fun getValueForDensity(id: Int, density: Int, outValue: TypedValue, resolveRefs: Boolean) = resources.getValueForDensity(id, density, outValue, resolveRefs)

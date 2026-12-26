@@ -1,12 +1,13 @@
 package com.xgram.helpers.login
 
-import android.app.Activity
 import android.content.Context
 import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.BuildVars
+import org.telegram.messenger.FileLog
+import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.ConnectionsManager
@@ -19,32 +20,44 @@ import org.telegram.ui.LoginActivity
 
 object BotSignInHelper {
 
+    // xgram: fork strings (Xg*) live in the resource table, but upstream strings like OK/Cancel
+    // may be stripped from it — the fork build only ships the subset upstream's own shrink pass
+    // kept, because upstream code never reads strings directly (it goes through
+    // LocaleController's language-pack map). Reading an upstream string through
+    // context.getString(R.string.…) throws Resources$NotFoundException on EVERY device
+    // (crash log 20261226: the bot-token dialog died on R.string.OK before it could open).
+    // So every text here goes through LocaleController, like the rest of the app.
     @JvmStatic
-    fun rowLabel(context: Context): String = context.getString(R.string.XgBotTokenSignIn)
+    fun rowLabel(context: Context): String = LocaleController.getString(R.string.XgBotTokenSignIn)
 
     @JvmStatic
     fun signIn(fragment: LoginActivity?) {
         val login = fragment ?: return
         val context = login.parentActivity ?: return
-        val input = EditText(context)
-        input.hint = context.getString(R.string.XgBotTokenDialogHint)
-        input.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-        input.textSize = 18f
-        input.isSingleLine = true
-        val wrap = FrameLayout(context)
-        val params = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
-        params.leftMargin = AndroidUtilities.dp(24f)
-        params.rightMargin = AndroidUtilities.dp(24f)
-        wrap.addView(input, params)
-        AlertDialog.Builder(context)
-            .setTitle(context.getString(R.string.XgBotTokenSignIn))
-            .setView(wrap)
-            .setPositiveButton(context.getString(R.string.OK)) { _, _ ->
-                val token = input.text.toString().trim()
-                if (token.isNotEmpty()) send(login, token)
-            }
-            .setNegativeButton(context.getString(R.string.Cancel), null)
-            .show()
+        try {
+            val input = EditText(context)
+            input.hint = LocaleController.getString(R.string.XgBotTokenDialogHint)
+            input.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            input.textSize = 18f
+            input.isSingleLine = true
+            val wrap = FrameLayout(context)
+            val params = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
+            params.leftMargin = AndroidUtilities.dp(24f)
+            params.rightMargin = AndroidUtilities.dp(24f)
+            wrap.addView(input, params)
+            AlertDialog.Builder(context)
+                .setTitle(LocaleController.getString(R.string.XgBotTokenSignIn))
+                .setView(wrap)
+                .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ ->
+                    val token = input.text.toString().trim()
+                    if (token.isNotEmpty()) send(login, token)
+                }
+                .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                .show()
+        } catch (t: Throwable) {
+            // xgram: a resource/theme hiccup must cost the dialog, not the click handler
+            FileLog.e("xg login: bot token dialog failed to open", t)
+        }
     }
 
     private fun send(login: LoginActivity, token: String) {
@@ -56,12 +69,16 @@ object BotSignInHelper {
                         login.onAuthSuccess(res)
                     } else {
                         val context = login.parentActivity ?: return@runOnUIThread
-                        val message = err?.text?.takeIf { it.isNotEmpty() } ?: context.getString(R.string.XgBotTokenInvalid)
-                        AlertDialog.Builder(context)
-                            .setTitle(context.getString(R.string.XgBotTokenSignIn))
-                            .setMessage(message)
-                            .setPositiveButton(context.getString(R.string.OK), null)
-                            .show()
+                        val message = err?.text?.takeIf { it.isNotEmpty() } ?: LocaleController.getString(R.string.XgBotTokenInvalid)
+                        try {
+                            AlertDialog.Builder(context)
+                                .setTitle(LocaleController.getString(R.string.XgBotTokenSignIn))
+                                .setMessage(message)
+                                .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                                .show()
+                        } catch (t: Throwable) {
+                            FileLog.e("xg login: bot token error dialog failed", t)
+                        }
                     }
                 }
             },
