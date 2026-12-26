@@ -1202,3 +1202,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] polish لاگین: نگاشت ACCESS_TOKEN_INVALID → XgBotTokenInvalid در هر دو مسیر (BotSignInHelper دیالوگ + LoginHelper بولتین)
 - تصمیم بیلد: [release] پوش → rel.42
 - تست سمت کاربر: rel.42 نصب مستقیم؛ ورود با توکن ربات باید با توکن واقعی success بدهد؛ دکمهٔ گزارش بعد از تنظیم secret XG_REPORT_TOKEN ظاهر می‌شود
+
+40) راند ۳۲ — بازبینی مستقل کامل سه‌کامیت پس‌از rel.40 + وضعیت‌سنجی توکن گزارش‌گیر (۲۰۲۶-۱۲-۲۷، کاربر PAT جدید فرستاد)
+────────────────────────
+دامنه: بازبینی عمیق دستوری («بازم کلی بررسی کن») روی 55d8a48/d6c76a2/b2362b1 + اعتبارسنجی PAT تازهٔ کاربر برای XG_REPORT_TOKEN
+- [x] وضعیت ریلیزها: rel.41 = بیلد d6c76a2 (بیلد اول 55d8a48 fail شد — Conflicting overloads getQuantity — در d6c76a2 صفت و سبز شد)؛ rel.42 = بیلد b2362b1، Build APK 51994708179 سبز، منتشر ۲۰۲۶-۱۲-۲۶T19:34Z؛ versionCode 2026122630 > 2026122620 > 2026122610 → نصب مستقیم
+- [x] sha256 دارایی‌های rel.42 (دانلود و هش شد): arm64 66,755,474B = f7ca9812...577eef + plugins 70,340,183B = 23882a7d...6b85؛ کالبدشکافی dex: کلاس FeedbackReporter + لیبل auto-report + رشته‌های XgFeedback* در classes2.dex حاضرند، اما صفر رشتهٔ github_pat → توکن پخته نشده و دکمه‌ها طبق طراحی پنهان‌اند (secret XG_REPORT_TOKEN هنوز ست نشده — لیست secrets تأیید)
+- [x] اعتبارسنجی PAT کاربر: fine-grained فقط-read (permissions=pull-only؛ POST issues→403 «Resource not accessible»؛ contents→404) → برای XG_REPORT_TOKEN نامعتبر: اگر تزریق می‌شد هر ارسال با 403 می‌شکست؛ تزریق نشد. توکن باید با دسترسی «Issues: Read and write» روی همین ریپو دوباره ساخته شود
+- [x] آماده‌سازی خط لولهٔ فعال‌سازی: تست round-trip secret با توکن ادمین (PUT XG_PROBE=201 / DELETE=204، PyNaCl sealed box) → به‌محض رسیدن توکن Issues:RW، ست کردن secret و dispatch بیلد در چند ثانیه ممکن است
+- [x] بازبینی کد راند ۳۱: FeedbackReporter (رضایت صریح، redaction، dedupe ۲۴h، clamp بدنه ۶۰K، retry بدون لیبل روی 422، timeoutهای صریح، deleteCrashLog بعد از ارسال موفق) + LogRedactor (۱۴ قانون: توکن بات/FCM/secretها/ایمیل/شماره/ID/IP/hex/username/لینک t.me/vless/trojan/ss با تگ نمک‌دار) + ادغام UI (دکمه‌ها فقط با configured()) + ۹ کلید استرینگ fa/en — همگی سالم
+- [x] release-on-push.yml: گارد startsWith([release]) → pushهای عادی بیلد نمی‌گیرند (این بورد بدون هزینهٔ CI پوش شد)
+- تصمیم بیلد: بدون [release] — هیچ تغییر کدی این راند؛ rel.42 هدف نصب می‌ماند
+- تست سمت کاربر: (۱) rel.42 نصب مستقیم و تست ورود ربات با توکن واقعی (توکن قلابی → پیام راهنمای BotFather)؛ (۲) ساخت توکن fine-grained با فقط Issues:RW → ارسال در چت → secret ست می‌شود و بیلد بعدی دکمهٔ گزارش را روشن می‌کند
