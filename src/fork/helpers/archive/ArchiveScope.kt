@@ -172,10 +172,15 @@ object ArchiveScope {
 
     // xgram: the first exclusion list came from the six per-category toggles, then from one shared list; each archive now has its own
     private fun migrateIfNeeded() {
+        repairAutoExclusions()
         if (XgConfig.ARCHIVE_SCOPE_KINDS_MIGRATED.value) return
         XgConfig.ARCHIVE_SCOPE_KINDS_MIGRATED.value = true
         var never = parseLegacyEntry(XgConfig.ARCHIVE_SCOPE_NEVER.value)
-        if (!XgConfig.ARCHIVE_SCOPE_MIGRATED.value && XgConfig.SAVE_DELETED_MESSAGES.value) {
+        if (!XgConfig.ARCHIVE_SCOPE_MIGRATED.value && XgConfig.SAVE_DELETED_MESSAGES.value && legacyTogglesTouched()) {
+            // xgram: only users who actually configured the old toggles get them translated into
+            // exclusions. An untouched install has every toggle off and used to become "exclude
+            // every category" — both archives silently saved nothing while the master toggles
+            // still read on (user report: deleted messages "disappear from my device too").
             var flags = never.flags
             if (!XgConfig.SAVE_DELETED_PRIVATE.value) {
                 flags = flags or MessagesController.DIALOG_FILTER_FLAG_CONTACTS or MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS
@@ -190,6 +195,30 @@ object ArchiveScope {
         val legacy = Config(XgConfig.ARCHIVE_SCOPE_MODE.value, never, parseLegacyEntry(XgConfig.ARCHIVE_SCOPE_ONLY.value))
         if (legacy.never.isEmpty && legacy.only.isEmpty && legacy.mode == MODE_ALL) return
         for (kind in Kind.values()) store(kind, legacy)
+    }
+
+    private fun legacyTogglesTouched(): Boolean =
+        XgConfig.SAVE_DELETED_PRIVATE.value || XgConfig.SAVE_DELETED_GROUPS.value ||
+            XgConfig.SAVE_DELETED_CHANNELS.value || XgConfig.SAVE_DELETED_BOTS.value ||
+            XgConfig.SAVE_DELETED_SECRET.value
+
+    // xgram: the exact config the old migration wrote for a default install — all five stock
+    // categories plus secret, no chat ids, mode All. It is machine-generated and cannot collide
+    // with a hand-built exclusion list (that would need every category chip re-added with zero
+    // ids), so devices that already migrated with the dead default get reset to All once.
+    private val AUTO_EXCLUSION_FLAGS = MessagesController.DIALOG_FILTER_FLAG_CONTACTS or
+        MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS or MessagesController.DIALOG_FILTER_FLAG_GROUPS or
+        MessagesController.DIALOG_FILTER_FLAG_CHANNELS or MessagesController.DIALOG_FILTER_FLAG_BOTS or FLAG_SECRET
+
+    private fun repairAutoExclusions() {
+        if (XgConfig.ARCHIVE_SCOPE_AUTO_REPAIR.value) return
+        XgConfig.ARCHIVE_SCOPE_AUTO_REPAIR.value = true
+        for (kind in Kind.values()) {
+            val cfg = parse(item(kind).value)
+            val auto = cfg.mode == MODE_ALL && cfg.only.isEmpty && cfg.never.ids.isEmpty() &&
+                cfg.never.flags == AUTO_EXCLUSION_FLAGS
+            if (auto) store(kind, Config(MODE_ALL, EMPTY, EMPTY))
+        }
     }
 
     private fun parseLegacyEntry(raw: String): Entry = try {

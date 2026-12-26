@@ -2063,6 +2063,11 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     @JvmField
     val ARCHIVE_SCOPE_KINDS_MIGRATED = BoolItem("archive_scope_kinds_migrated", false)
 
+    // xgram: one-time repair — resets scope configs the old migration auto-generated for a
+    // default install (which silently muted save-deleted/edit-history); see ArchiveScope
+    @JvmField
+    val ARCHIVE_SCOPE_AUTO_REPAIR = BoolItem("archive_scope_auto_repair", false)
+
     @JvmField
     val ARCHIVE_SCOPE_DELETED = StringItem("archive_scope_deleted", "")
 
