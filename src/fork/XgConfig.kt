@@ -769,6 +769,14 @@ object XgConfig {
     @JvmField
     val LOGS_REDACT = BoolItem("logs_redact", true)
 
+    // xgram: dedupe window for crash reports sent to GitHub by FeedbackReporter (device-local,
+    // not exported — a clean backup must not carry another device's crash signature)
+    @JvmField
+    val FEEDBACK_LAST_SIG = StringItem("feedback_last_sig", "", exportable = false)
+
+    @JvmField
+    val FEEDBACK_LAST_TS = LongItem("feedback_last_ts", 0L, exportable = false)
+
     @JvmField
     val CONFIRM_SEND_VOICE = BoolItem("confirm_send_voice", false)
 

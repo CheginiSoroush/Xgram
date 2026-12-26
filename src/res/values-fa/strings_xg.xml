@@ -859,6 +859,15 @@
     <string name="XgFeedUnreadCounter">شمارنده خوانده‌نشده‌ها در زبانه خوراک</string>
     <string name="XgFeedWidePosts">پست‌های عریض در خوراک</string>
     <string name="XgFeedWidePostsInfo">پست‌های خوراک را بدون تغییر گفت‌وگوهای کانال‌ها عریض می‌کند. تنظیم عمومی پست‌های عریض نیز اعمال می‌شود.</string>
+    <string name="XgFeedbackConsentText">گزارش شامل نسخهٔ برنامه، مشخصات دستگاه، نسخهٔ اندروید و لاگ‌های فنی اخیر است و مستقیم در ریپازیتوری گیت‌هاب پروژه ثبت می‌شود. رمزها و اطلاعات حساس مثل توکن، شمارهٔ تلفن، شناسهٔ کاربر و IP به‌طور خودکار پوشانده می‌شوند؛ متنی که در کادر زیر بنویسید عیناً ارسال می‌شود.</string>
+    <string name="XgFeedbackConsentTitle">گزارش برای توسعه‌دهنده ارسال شود؟</string>
+    <string name="XgFeedbackDuplicate">این خرابی همین اخیراً ارسال شده</string>
+    <string name="XgFeedbackFailed">ارسال گزارش ناموفق بود: %1$s</string>
+    <string name="XgFeedbackNoteHint">توضیح کوتاه دربارهٔ مشکل (اختیاری)</string>
+    <string name="XgFeedbackNothingToSend">گزارشی برای ارسال نیست</string>
+    <string name="XgFeedbackSend">ارسال گزارش به توسعه‌دهنده</string>
+    <string name="XgFeedbackSending">در حال ارسال گزارش…</string>
+    <string name="XgFeedbackSent">گزارش ارسال شد — ممنون!</string>
     <string name="XgFolderIcon">نماد پوشه</string>
     <string name="XgFolderIconDefault">پیش‌فرض</string>
     <string name="XgFolders">پوشه‌ها</string>

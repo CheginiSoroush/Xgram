@@ -69,7 +69,13 @@ object BotSignInHelper {
                         login.onAuthSuccess(res)
                     } else {
                         val context = login.parentActivity ?: return@runOnUIThread
-                        val message = err?.text?.takeIf { it.isNotEmpty() } ?: LocaleController.getString(R.string.XgBotTokenInvalid)
+                        // xgram: map the raw server token rejection to the BotFather guidance —
+                        // a real token typo is the only reachable failure left on this path
+                        val raw = err?.text.orEmpty()
+                        val message = when {
+                            raw.isEmpty() || raw.contains("ACCESS_TOKEN_INVALID") -> LocaleController.getString(R.string.XgBotTokenInvalid)
+                            else -> raw
+                        }
                         try {
                             AlertDialog.Builder(context)
                                 .setTitle(LocaleController.getString(R.string.XgBotTokenSignIn))

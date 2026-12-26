@@ -14,6 +14,7 @@ import com.xgram.XgConfig
 import com.xgram.SearchRegistry
 import com.xgram.helpers.badges.BadgeRegistry
 import com.xgram.helpers.CrashReporter
+import com.xgram.helpers.FeedbackReporter
 import com.xgram.helpers.XgUtils
 import com.xgram.helpers.LogsHelper
 import com.xgram.helpers.SystemInfo
@@ -130,6 +131,10 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         items.add(UItem.asShadow(null))
 
         items.add(UItem.asButton(BUTTON_COPY_SYSINFO, R.drawable.xgram_about, LocaleController.getString(R.string.XgLogsCopySystemInfo)))
+        if (FeedbackReporter.configured()) {
+            // xgram: consent-first upload of logs/system info to the project's GitHub tracker
+            items.add(UItem.asButton(BUTTON_SEND_FEEDBACK, R.drawable.xgram_share_logs, LocaleController.getString(R.string.XgFeedbackSend)))
+        }
         items.add(UItem.asShadow(null))
 
         items.add(
@@ -217,6 +222,11 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 BulletinFactory.of(this).createCopyBulletin(
                     LocaleController.getString(R.string.XgLogsSystemInfoCopied)
                 ).show()
+            }
+
+            BUTTON_SEND_FEEDBACK -> {
+                val activity = parentActivity ?: return
+                FeedbackReporter.promptAndSend(activity, includeCrash = false)
             }
 
             BUTTON_DONATE -> presentFragment(DonateActivity())
@@ -488,6 +498,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         private val BUTTON_CHANNEL_LINK = XgUtils.generateId()
         private val BUTTON_GITHUB = XgUtils.generateId()
         private val BUTTON_COPY_SYSINFO = XgUtils.generateId()
+        private val BUTTON_SEND_FEEDBACK = XgUtils.generateId()
         private val TOGGLE_SETTINGS_WEB_LINKS = XgUtils.generateId()
 
         @JvmField
@@ -499,6 +510,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
             factory = ::AdditionalSettingsActivity,
             entries = listOf(
                 SearchRegistry.Entry("copy-system-info", R.string.XgLogsCopySystemInfo, BUTTON_COPY_SYSINFO),
+                SearchRegistry.Entry("send-feedback", R.string.XgFeedbackSend, BUTTON_SEND_FEEDBACK),
                 SearchRegistry.Entry("channel", R.string.XgAboutChannel, BUTTON_CHANNEL_LINK),
                 SearchRegistry.Entry("github", R.string.XgAboutGitHub, BUTTON_GITHUB),
                 SearchRegistry.Entry("logs-enabled", R.string.XgLogsEnabled, TOGGLE_LOGS_ENABLED),

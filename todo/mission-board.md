@@ -1190,3 +1190,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] جاروی کل src/fork: فقط همین ۸ نقطهٔ خواندن مستقیم R.string وجود داشت — احتوا کامل؛ patches هم جارو شد (الگوی LocaleController در پچ‌ها غالب است)
 - تصمیم بیلد: [release] پوش → بیلد خودکار rel.41
 - تست سمت کاربر: نصب rel.41 مستقیم؛ دکمهٔ «ورود با توکن ربات» باید دیالوگ را باز کند
+────────────────────────
+39) راند ۳۱ — گزارش «invalid method» کاربر در ورود با توکن ربات + سامانهٔ جمع‌آوری لاگ از همهٔ کاربران (۲۰۲۶-۱۲-۲۶، کاربر: «الان ورود کردم با توکن ربات invalid method داد»)
+────────────────────────
+دامنه: (۱) ریشه‌یابی RPC خطای لاگین ربات، (۲) ساخت خط لولهٔ گزارش کرش/لاگ → GitHub Issues
+- [x] تست زندهٔ سرور با telethon (لایهٔ واقعی MTProto): سازندهٔ فعلی فورک 0x67a3ff2c + قالب flags/api_id/api_hash/bot_auth_token دقیقاً مطابق اسکیمای رسمی TDLib است؛ با هر دو api_id (24432768 و نهایی 38159064) سرور تا اعتبارسنجی توکن پیش می‌رود (ACCESS_TOKEN_INVALID برای توکن قلابی) → متد باز و مجاز است
+- [x] کنترل منفی: سازندهٔ قدیمی 0x67a3182e → INPUT_METHOD_INVALID_<salt> از سرور = دقیقاً همان «invalid method» که کاربر دید → نتیجه: خطای کاربر از rel.40 (سازندهٔ غلط 0x67a3dcc2 در مسیر منوی LoginHelper) بوده؛ rel.41 هر دو مسیر را درست کرده و ورود با توکن واقعی باید کار کند
+- [x] خط لولهٔ گزارش: FeedbackReporter.kt جدید — POST به /repos/CheginiSoroush/Xgram/issues با عنوان [auto-report] + بدنهٔ مارک‌داون (SystemInfo + crash log ۲۰KB + دنبالهٔ FileLog ۸KB + یادداشت کاربر)؛ همه‌چیز از LogRedactor می‌گذرد؛ dedupe امضای SHA-256 با پنجرهٔ ۲۴ ساعت (XgConfig.FEEDBACK_LAST_SIG/TS، exportable=false)؛ retry بدون لیبل روی 422
+- [x] ورودی‌های UI: دکمهٔ «ارسال به توسعه‌دهنده» در CrashReportBottomSheet (هر سه شاخهٔ OOM/عادی، فقط وقتی توکن هست) + دکمهٔ «ارسال گزارش به توسعه‌دهنده» در AdditionalSettingsActivity + رجیستری جستجو؛ رضایت صریح در دیالوگ + یادداشت اختیاری + دیالوگ پیشرفت
+- [x] تزریق توکن: apk.yml «Inject feedback report token» — sed فایل فورک (symlink checkout) در هر دو worktree؛ گارد اعتبارسنجی الگوی PAT + fallback بدون warning؛ توکن خالی = قابلیت پنهان (بیلد محلی)
+- [x] polish لاگین: نگاشت ACCESS_TOKEN_INVALID → XgBotTokenInvalid در هر دو مسیر (BotSignInHelper دیالوگ + LoginHelper بولتین)
+- تصمیم بیلد: [release] پوش → rel.42
+- تست سمت کاربر: rel.42 نصب مستقیم؛ ورود با توکن ربات باید با توکن واقعی success بدهد؛ دکمهٔ گزارش بعد از تنظیم secret XG_REPORT_TOKEN ظاهر می‌شود

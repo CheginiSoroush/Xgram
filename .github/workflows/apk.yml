@@ -160,6 +160,32 @@ jobs:
             bun run setup -- --ci --pluginless
           fi
 
+      - name: Inject feedback report token
+        env:
+          XG_REPORT_TOKEN: ${{ secrets.XG_REPORT_TOKEN }}
+        run: |
+          # The in-app feedback reporter (FeedbackReporter.kt) posts consent-gated crash/log
+          # summaries to GitHub Issues on this repo. The token rides inside the distributed APK,
+          # so it MUST be a fine-grained PAT scoped to Issues:RW on this repository only — it can
+          # open issues, never touch code, variables or workflows. Local builds keep the empty
+          # constant and simply hide the feature.
+          if [ -z "$XG_REPORT_TOKEN" ]; then
+            echo "::warning::XG_REPORT_TOKEN secret is not configured — in-app report sending will be hidden in this build."
+            exit 0
+          fi
+          if ! printf '%s' "$XG_REPORT_TOKEN" | grep -qE '^[A-Za-z0-9_-]{20,}$'; then
+            echo "::error::XG_REPORT_TOKEN has unexpected characters (expected a GitHub PAT: [A-Za-z0-9_-]) — refusing to inject through sed."
+            exit 1
+          fi
+          # Fork sources are directory symlinks from both worktrees back into this checkout, so
+          # one edit covers every flavour built by this matrix.
+          f=src/fork/helpers/FeedbackReporter.kt
+          sed -i "s/private const val REPORT_TOKEN = \"\"/private const val REPORT_TOKEN = \"$XG_REPORT_TOKEN\"/" "$f"
+          grep -q "REPORT_TOKEN = \"$XG_REPORT_TOKEN\"" "$f" || {
+            echo "::error::report token injection failed — placeholder line missing from $f"
+            exit 1
+          }
+
       - name: Write google-services.json
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}

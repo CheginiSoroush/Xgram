@@ -180,6 +180,15 @@ object LoginHelper {
         }
     }
 
+    private fun botTokenErrorText(error: TLRPC.TL_error): String {
+        val raw = error.text ?: ""
+        return if (raw.isEmpty() || raw.contains("ACCESS_TOKEN_INVALID")) {
+            getString(R.string.XgBotTokenInvalid)
+        } else {
+            raw
+        }
+    }
+
     private fun botTokenLogin(loginActivity: LoginActivity, currentAccount: Int) {
         val activity = loginActivity.parentActivity ?: return
         AlertsCreator.createSimpleTextInputAlert(
@@ -207,7 +216,11 @@ object LoginHelper {
                 { response, error ->
                     AndroidUtilities.runOnUIThread {
                         when {
-                            error != null -> BulletinFactory.of(loginActivity).showForError(error.text)
+                            // xgram: map the raw server token rejection to the BotFather guidance,
+                            // matching BotSignInHelper's dialog wording
+                            error != null -> BulletinFactory.of(loginActivity).showForError(
+                                botTokenErrorText(error)
+                            )
                             response is TLRPC.TL_auth_authorization -> loginActivity.onAuthSuccess(response)
                             else -> BulletinFactory.of(loginActivity).showForError("UNEXPECTED_RESPONSE")
                         }

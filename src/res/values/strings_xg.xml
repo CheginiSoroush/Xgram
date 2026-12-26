@@ -863,6 +863,15 @@
     <string name="XgFeedUnreadCounter">Unread counter on the feed tab</string>
     <string name="XgFeedWidePosts">Wide posts in feed</string>
     <string name="XgFeedWidePostsInfo">Widen posts in the feed without changing channel chats. The global wide-post setting still applies.</string>
+    <string name="XgFeedbackConsentText">The report includes the app version, device info, Android version and recent technical logs, and it is posted directly to the project\'s GitHub repository. Secrets and sensitive data such as tokens, phone numbers, user IDs and IPs are redacted automatically; the note you type below is sent as-is.</string>
+    <string name="XgFeedbackConsentTitle">Send report to the developer?</string>
+    <string name="XgFeedbackDuplicate">This crash was already sent recently</string>
+    <string name="XgFeedbackFailed">Sending the report failed: %1$s</string>
+    <string name="XgFeedbackNoteHint">Short description of the problem (optional)</string>
+    <string name="XgFeedbackNothingToSend">There is no report to send</string>
+    <string name="XgFeedbackSend">Send report to developer</string>
+    <string name="XgFeedbackSending">Sending report…</string>
+    <string name="XgFeedbackSent">Report sent — thank you!</string>
     <string name="XgFolderIcon">Folder icon</string>
     <string name="XgFolderIconDefault">Default</string>
     <string name="XgFolders">Folders</string>
