@@ -1157,3 +1157,14 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] راستی‌آزمایی مستقل rel.38 پیش از این راند: تگ → c84a800، هر دو فایل فیکس راند ۲۵ با مارکرهای کامل، CI سبز (Build APK success)، دارایی‌ها arm64 + plugins مطابق rel.36، متن ریلیز «Boot crash fixed (rel.33–37)» + «Storage queue fully defused»
 - تصمیم بیلد: [release] پوش → بیلد خودکار rel.39 (arm64 + plugins، release+tg)
 - تست سمت کاربر: نصب rel.39 مستقیم روی rel.36/37/38 (امضای یکسان، versionCode بالاتر) — نه uninstall نه pm clear
+────────────────────────
+36) راند ۲۸ — جاروی نهایی پیش از دانلود کاربر + بهبود خود-ترمیم مارکر/جدول‌ها (۲۰۲۶-۱۲-۲۶، کاربر: «یه دور دیگه بررسی کن بعد میرم دانلود میکنم»)
+────────────────────────
+دامنه: سه محور — راستی‌آزمایی مجدد rel.39، شبیه‌سازی مسیر ارتقای rel.36→39 روی کد، جاروی عناصری که دورهای قبل پوشش نداشتند (DB خارج از صف + استارتاپ سرد)
+- [x] راستی‌آزمایی rel.39: main = a8ae34c، compare c84a800...a8ae34c = فقط ۵ فایل مورد انتظار، هر ۶ مرحلهٔ CI سبز (Prepare/Build arm64/Build plugins/Release metadata/Sign/Upload)، مارکرهای فیکس در ۳ فایل روی تگ، digestهای متمایز از rel.38
+- [x] شبیه‌سازی ارتقا: cache4.db بدون مارکر → migrate سه‌لایه → needsMigration خطا = true → overlay → sync (xg_kv اول، گارد per-table/per-index/per-backfill، مارکر آخر) → databaseCreated=true → لودرها با degrade خالی → هیچ FATAL ممکن نیست؛ مسیرهای جایگزین (نصب تازه، مهاجرت نیمه‌کارهٔ قبلی، مارکر حاضر/جدول‌های غایب) هم پوشیده
+- [x] جاروی DB خارج از صف: هر ۵۹ نقطهٔ دسترسی storage.database/getDatabase در src/fork طبقه‌بندی شد → ۳ پرچم همگی false positive (try بعد از خط getDatabase: readStoredChatFull/FeedTimelineLoader؛ فراخواننده‌های loadChunk با try خودشان)؛ مسیر feed روی storageQueue با catch داخلی در همهٔ entryها (loadChannelWindow/loadSavedPositionPage/loadNewerPage/loadOlderPage) و buildChannelSet با catch+failed-flag
+- [x] استارتاپ سرد: XgHooks.preInit/init همهٔ گام‌ها را با bootStep try/Throwable ایزوله می‌کنند (درس حادثهٔ ۲۰۲۶۱۲۲۰)؛ PluginManager.init/update sweep/cloud+proxy همگی داخل bootStep (روی globalQueue)؛ CrashReporter.install اولین خط preInit
+- [x] بهبود خود-ترمیم (بدون [release] — با rel.40 سوار می‌شود): early-return sync فقط مارکر را می‌دید؛ حالا اگر مارکر حاضر ولی یکی از جدول‌های TABLES غایب باشد (ابزار پاک‌کنندهٔ شخص ثالث) پاس کامل idempotent دوباره می‌دود و جدول را بازمی‌سازد + helper tableExists با sqlite_master
+- تصمیم بیلد: بدون [release] — rel.39 هدف دانلود کاربر می‌ماند؛ این کمیت در next [release] منتشر می‌شود
+- تست سمت کاربر: دانلود rel.39 (plugins variant، digest 1f3c3c2f...8c9b7)، نصب مستقیم روی rel.36، سپس اطلاعیهٔ کانال

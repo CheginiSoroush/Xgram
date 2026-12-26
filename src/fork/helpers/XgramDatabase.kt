@@ -94,7 +94,15 @@ object XgramDatabase {
     fun sync(storage: MessagesStorage): Boolean {
         val db = storage.database
         createTable(db, "xg_kv")
-        if (XgDatabaseHelper.readKv(db, "version") == VERSION) return false
+        if (XgDatabaseHelper.readKv(db, "version") == VERSION) {
+            // xgram: the marker alone is not proof the schema is whole — an external tool (a
+            // "cleaner" app, a botched manual sqlite session) can drop xg_ tables while leaving
+            // xg_kv untouched. Every statement below is idempotent, so treat any missing table
+            // as migration due and rebuild it; whole-and-current stays a no-op.
+            val missing = TABLES.keys.firstOrNull { !tableExists(db, it) }
+            if (missing == null) return false
+            FileLog.e("xg db: version marker present but table $missing missing, re-running sync")
+        }
 
         // xgram: the rebuild predates every other table — one odd old-schema shape must not abort
         // the whole pass or the device keeps no fork tables at all (launch FATAL on first loader)
@@ -187,6 +195,15 @@ object XgramDatabase {
             cursor.dispose()
         }
         return names
+    }
+
+    private fun tableExists(db: SQLiteDatabase, table: String): Boolean {
+        val cursor = db.queryFinalized("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", table)
+        try {
+            return cursor.next()
+        } finally {
+            cursor.dispose()
+        }
     }
 }
 
