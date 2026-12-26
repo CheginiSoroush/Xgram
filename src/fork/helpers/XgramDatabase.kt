@@ -104,7 +104,15 @@ object XgramDatabase {
             FileLog.e("xg db: edit-history id rebuild failed, continuing", e)
         }
         for ((table, definitions) in TABLES) {
-            createTable(db, table)
+            // xgram: one un-creatable table (corrupt file, disk full) must not skip the remaining
+            // ones — they would all be missing and every loader touching them would degrade at
+            // runtime. Log and continue; the marker is only written at the end, so the next sync
+            // retries whatever failed here.
+            try {
+                createTable(db, table)
+            } catch (e: Exception) {
+                FileLog.e("xg db: cannot create table $table", e)
+            }
             val existing = columnNames(db, table)
             definitions
                 .filter { !it.startsWith("PRIMARY KEY") && it.substringBefore(' ') !in existing }
@@ -120,11 +128,25 @@ object XgramDatabase {
                     }
                 }
         }
-        INDEXES.forEach { db.exec("CREATE INDEX IF NOT EXISTS $it") }
+        // xgram: CREATE INDEX on a table that failed creation above throws "no such table" —
+        // one bad index must not abort the pass either
+        INDEXES.forEach { index ->
+            try {
+                db.exec("CREATE INDEX IF NOT EXISTS $index")
+            } catch (e: Exception) {
+                FileLog.e("xg db: cannot create index $index", e)
+            }
+        }
         REMOVED_TABLES.forEach { db.exec("DROP TABLE IF EXISTS $it") }
         REMOVED_INDEXES.forEach { db.exec("DROP INDEX IF EXISTS $it") }
-        db.exec("UPDATE xg_deleted_messages SET deleted_at = date WHERE deleted_at IS NULL")
-        db.exec("UPDATE xg_edit_history SET archived_at = date WHERE archived_at IS NULL")
+        // xgram: the backfills reference fork tables — a table that failed creation above must
+        // not abort the pass here either
+        try {
+            db.exec("UPDATE xg_deleted_messages SET deleted_at = date WHERE deleted_at IS NULL")
+            db.exec("UPDATE xg_edit_history SET archived_at = date WHERE archived_at IS NULL")
+        } catch (e: Exception) {
+            FileLog.e("xg db: backfill updates failed, continuing", e)
+        }
 
         XgDatabaseHelper.writeKv(db, "version", VERSION)
         return true

@@ -24,24 +24,32 @@ object CacheStatsHelper {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
-            val deleted = XgDatabaseHelper.getTableStat(db, "xg_deleted_messages", "text", 250L)
-            val edits = XgDatabaseHelper.getTableStat(db, "xg_edit_history", "text", 150L)
-            val recent = XgDatabaseHelper.getTableStat(db, "xg_recent_dialogs", null, 16L)
-            val presence = XgDatabaseHelper.getTableStat(db, "xg_presence_logs", "status_type", 24L)
-            val media = ArchiveMediaHelper.savedMediaFiles(account, db)
-            val temp = tempDirs().flatMap(::filesIn)
-            val logs = logFiles()
-            val pills = listOf(XgConfig.PILL_STACK_RATE_CACHE.value, XgConfig.PILL_STACK_GOLD_CACHE.value).filter { it.isNotEmpty() }
-            val stats = listOf(
-                Stat(Kind.DELETED, deleted.count, deleted.estimatedSize),
-                Stat(Kind.EDITS, edits.count, edits.estimatedSize),
-                Stat(Kind.MEDIA, media.size, media.sumOf { it.length() }),
-                Stat(Kind.PRESENCE, presence.count, presence.estimatedSize),
-                Stat(Kind.RECENT, recent.count, recent.estimatedSize),
-                Stat(Kind.PILLS, pills.size, pills.sumOf { it.length.toLong() }),
-                Stat(Kind.TEMP, temp.size, temp.sumOf { it.length() }),
-                Stat(Kind.LOGS, logs.size, logs.sumOf { it.length() }),
-            )
+            // xgram: this runs on the storage queue — a missing xg_ table (degraded migration) or
+            // a filesystem hiccup must degrade to zeros, never kill the queue thread. The UI
+            // callback always fires so the screen never hangs on its spinner either.
+            val stats = runCatching {
+                val deleted = XgDatabaseHelper.getTableStat(db, "xg_deleted_messages", "text", 250L)
+                val edits = XgDatabaseHelper.getTableStat(db, "xg_edit_history", "text", 150L)
+                val recent = XgDatabaseHelper.getTableStat(db, "xg_recent_dialogs", null, 16L)
+                val presence = XgDatabaseHelper.getTableStat(db, "xg_presence_logs", "status_type", 24L)
+                val media = ArchiveMediaHelper.savedMediaFiles(account, db)
+                val temp = tempDirs().flatMap(::filesIn)
+                val logs = logFiles()
+                val pills = listOf(XgConfig.PILL_STACK_RATE_CACHE.value, XgConfig.PILL_STACK_GOLD_CACHE.value).filter { it.isNotEmpty() }
+                listOf(
+                    Stat(Kind.DELETED, deleted.count, deleted.estimatedSize),
+                    Stat(Kind.EDITS, edits.count, edits.estimatedSize),
+                    Stat(Kind.MEDIA, media.size, media.sumOf { it.length() }),
+                    Stat(Kind.PRESENCE, presence.count, presence.estimatedSize),
+                    Stat(Kind.RECENT, recent.count, recent.estimatedSize),
+                    Stat(Kind.PILLS, pills.size, pills.sumOf { it.length.toLong() }),
+                    Stat(Kind.TEMP, temp.size, temp.sumOf { it.length() }),
+                    Stat(Kind.LOGS, logs.size, logs.sumOf { it.length() }),
+                )
+            }.getOrElse { e ->
+                FileLog.e("xg storage: cache stats failed, reporting zeros", e)
+                emptyList()
+            }
             AndroidUtilities.runOnUIThread { onResult(stats) }
         }
     }
@@ -82,7 +90,17 @@ object CacheStatsHelper {
     private fun onStorage(account: Int, onDone: Runnable, block: (org.telegram.SQLite.SQLiteDatabase) -> Unit) {
         val storage = MessagesStorage.getInstance(account) ?: return
         storage.storageQueue.postRunnable {
-            storage.database?.let(block)
+            val db = storage.database
+            if (db != null) {
+                // xgram: the clear paths run raw db.exec against xg_ tables — a degraded schema
+                // must log and skip the clear, not kill the queue thread; the caller's callback
+                // always fires so the screen never hangs
+                try {
+                    block(db)
+                } catch (t: Throwable) {
+                    FileLog.e("xg storage: clear task failed", t)
+                }
+            }
             AndroidUtilities.runOnUIThread(onDone)
         }
     }

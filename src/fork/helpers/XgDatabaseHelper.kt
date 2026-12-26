@@ -187,15 +187,22 @@ object XgDatabaseHelper {
     }
 
     fun getTableStat(db: SQLiteDatabase, table: String, textColumn: String?, rowBytes: Long): DialogCacheStat {
-        val sum = if (textColumn != null) "SUM(LENGTH($textColumn))" else "0"
-        val cursor = db.queryFinalized("SELECT COUNT(*), $sum FROM $table")
+        // xgram: try/finally alone would let "no such table" escape onto the storage queue when a
+        // degraded migration left this table behind — report an empty stat so the stats screen
+        // renders zeros instead of killing the queue thread
         try {
-            if (cursor.next()) {
-                val count = cursor.intValue(0)
-                return DialogCacheStat(0L, count, count * rowBytes + cursor.longValue(1))
+            val sum = if (textColumn != null) "SUM(LENGTH($textColumn))" else "0"
+            val cursor = db.queryFinalized("SELECT COUNT(*), $sum FROM $table")
+            try {
+                if (cursor.next()) {
+                    val count = cursor.intValue(0)
+                    return DialogCacheStat(0L, count, count * rowBytes + cursor.longValue(1))
+                }
+            } finally {
+                cursor.dispose()
             }
-        } finally {
-            cursor.dispose()
+        } catch (e: Exception) {
+            FileLog.e("xg db: table stat failed for $table", e)
         }
         return DialogCacheStat(0L, 0, 0L)
     }

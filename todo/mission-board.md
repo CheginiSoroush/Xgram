@@ -1146,3 +1146,14 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] اتصال مستقیم git بدون افزونهٔ GitHub (فرمان ایستادهٔ کاربر)؛ clone depth-1 با PAT، push مستقیم به main
 - تصمیم بیلد: [release] پوش → بیلد خودکار release.38 (arm64 + plugins، release+tg)
 - تست سمت کاربر: نصب rel.38 مستقیم روی rel.36/37 (امضای یکسان، versionCode بالاتر)؛ نه uninstall نه pm clear
+────────────────────────
+35) راند ۲۷ — ممیزی لایهٔ دوم: تماس‌های پشت lambdaهای صف ذخیره‌سازی + بستن آخرین درزها (۲۰۲۶-۱۲-۲۶، ادامهٔ دستور «بازم کلی بررسی کن؛ این خطاها باعث میشه کاربر از دست بدیم»)
+────────────────────────
+دامنه: طبقه‌بندی مجدد هر ۵۵ نقطهٔ مستقیم storageQueue.postRunnable باقی‌مانده از راند ۲۶ این‌بار همراه با جسمِ توابع فراخوانی‌شدهٔ داخل lambdaها — راند ۲۶ فقط بدنهٔ lambdaها را دیده بود
+- [x] کشف سه درز واقعی: XgDatabaseHelper.getTableStat (فقط try/finally، بدون catch — «no such table» از داخلش می‌گریخت)، CacheStatsHelper.load (چهار خواندن COUNT بی‌محافظ روی آن)، CacheStatsHelper.onStorage بلاک MEDIA (detachSavedMedia با چهار db.exec خام)
+- [x] false positiveهای ردشده با بازبینی دستی: BadgeRegistry×۳ + ArchiveCacheActivity (runCatching داخل lambda)، AutoForward/EditHistory/DeletedMessages (try در بالای خط پست)، ArchiveCache.loadIndexPage + persist بدنه‌پوش، xg_loadDialogFromCache در پچ خودش try/catch دارد، PluginReads.readStoredMessages سرانجام catch دارد، savedMediaFiles و KeptMedia.reload پوشیده‌اند؛ SearchFilterHelper فقط cancelRequestsForGuid می‌فرستد (بدون DB)
+- [x] فیکس کمیت [release]: getTableStat → catch+degrade به صفر؛ CacheStatsHelper.load → runCatching با گزارش صفر و همیشه‌شلیک callback؛ onStorage → try/catch دور block با همیشه‌شلیک onDone؛ sync → گارد per-table/per-index دور createTable/CREATE INDEX + گارد بک‌فیل‌های انتهایی (شکست یک جدول بقیهٔ جداول را از مسیر نمی‌اندازد)
+- [x] سناریوی خود-ترمیم راستی‌آزمایی شد: مارکر نسخه فقط در انتهای sync نوشته می‌شود → degrade = مارکر کهنه = retry کامل در پاس بعدی؛ توازن براکت سه فایل تغییریافته سبز
+- [x] راستی‌آزمایی مستقل rel.38 پیش از این راند: تگ → c84a800، هر دو فایل فیکس راند ۲۵ با مارکرهای کامل، CI سبز (Build APK success)، دارایی‌ها arm64 + plugins مطابق rel.36، متن ریلیز «Boot crash fixed (rel.33–37)» + «Storage queue fully defused»
+- تصمیم بیلد: [release] پوش → بیلد خودکار rel.39 (arm64 + plugins، release+tg)
+- تست سمت کاربر: نصب rel.39 مستقیم روی rel.36/37/38 (امضای یکسان، versionCode بالاتر) — نه uninstall نه pm clear
