@@ -1214,3 +1214,13 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] release-on-push.yml: گارد startsWith([release]) → pushهای عادی بیلد نمی‌گیرند (این بورد بدون هزینهٔ CI پوش شد)
 - تصمیم بیلد: بدون [release] — هیچ تغییر کدی این راند؛ rel.42 هدف نصب می‌ماند
 - تست سمت کاربر: (۱) rel.42 نصب مستقیم و تست ورود ربات با توکن واقعی (توکن قلابی → پیام راهنمای BotFather)؛ (۲) ساخت توکن fine-grained با فقط Issues:RW → ارسال در چت → secret ست می‌شود و بیلد بعدی دکمهٔ گزارش را روشن می‌کند
+
+41) راند ۳۳ — توکن دوم کاربر هم پر‌دسترسی بود؛ تزریق رد شد + اعتبارسنجی کامل پیل‌لاین گزارش (۲۰۲۶-۱۲-۲۷، کاربر PAT دوم را فرستاد)
+────────────────────────
+دامنه: اعتبارسنجی PAT دوم برای XG_REPORT_TOKEN + آماده‌سازی کامل فعال‌سازی
+- [x] probe قطعی توکن دوم: issues→422 (نوشتن مجاز) ولی ref-create→201، secrets-list→200، dispatch→422 → توکن «All permissions»/ادمین کامل است (branch آزمایشی ساخته و آنی پاک شد — 204، بدون ردپا)
+- [x] تصمیم امنیتی: تزریق به APK عمومی رد شد — توکن ادمین در APK یعنی هر بیکای APK را بکاود دسترسی push به main و ریلیز بدافزار امضاشده می‌گیرد؛ معیار تزریق فقط «Issues:RW + هیچ چیز دیگر» است
+- [x] شبیه‌سازی کامل مسیر اپ: POST با title/body مارک‌داون/labels=[auto-report] → issue #2 ساخته شد (labels صحیح) → فوری closed(not_planned) → قالب و لیبل ۱۰۰٪ معتبر؛ tracker تمیز (۰ ايسو باز auto-report)
+- [x] وضعیت فعال‌سازی: secret XG_REPORT_TOKEN عمداً ست نشده؛ فقط منتظر توکن Issues:RW؛ فعال‌سازی = PUT secret (PyNaCl، تست‌شده در راند ۳۲) + dispatch apk.yml + اثبات تزریق در dex
+- تصمیم بیلد: بدون [release] — rel.42 هدف نصب می‌ماند
+- تست سمت کاربر: توکن سوم با دقیقاً یک dropdown: Repository permissions → Issues → «Read and write»؛ بقیهٔ dropdownها «No access» بمانند؛ دکمهٔ «All permissions» کلیک نشود؛ سپس revoke توکن دوم (در چت مانده)
