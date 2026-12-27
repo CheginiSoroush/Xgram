@@ -1257,6 +1257,7 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] رشته‌ها: ۵ کلید جدید XgFeedbackFullConsentText/FullConsentTitle/FullSend/FullSent/Partial در fa+en (درج الفبایی)
 - [x] XgConfig: FEEDBACK_DIAG_LAST_TS (LongItem، exportable=false)
 - [x] اصلاح پیش از push: import اشتباه UpdateHelper (org.telegram.messenger.update → com.xgram.helpers.update) — با تطبیق importهای خود فورک گرفته شد
-- [x] سمبل‌های استفاده‌شده فقط موارد اثبات‌شده در خود فورک: ConnectionStateConnected/nConnectingToProxy (XgHooks/ProxyRotationHelper)، isProxyEnabled()/proxyList (ProxyVpn/ProxyRotation)، UserConfig.getInstance().isClientActivated (XgHooks:278)، ApplicationExitInfo (CrashReporter)
+- [x] سمبل‌های استفاده‌شده فقط موارد اثبات‌شده در خود فورک: ConnectionStateConnected (XgHooks)، isProxyEnabled()/proxyList (ProxyVpn/ProxyRotation)، UserConfig.getInstance().isClientActivated (XgHooks:278)، ApplicationExitInfo (CrashReporter) — دو مورد اشتباهی (BuildVars.BUILD_VERSION، nConnectingToProxy) در CI گرفتار و در فیکس e197179 حذف شدند
 - قرارداد حریم خصوصی: پراکسی بدون user/pass؛ DB بدون هیچ کوئری محتوا؛ config strings با guard طول+exportable؛ همهٔ خروجی‌ها دوباره LogRedactor قبل از ارسال
-- CI: [release] ffc972b → Build APK 177 → هدف rel.44
+- CI: [release] ffc972b → Build APK 177 شکست (۴ خطای کامپایل: BuildVars.BUILD_VERSION و nConnectingToProxy در فورک resolve نمی‌شوند؛ ApplicationExitInfo.realTime API31) → فیکس e197179 (حذف خط version code — getVersionInfoString خودش versionCode دارد؛ ساده‌سازی connectionLabel؛ getTimestamp API30) → Build APK 178 سبز (~۲۴ دقیقه)
+- راستی‌آزمایی rel.44: v13.4.6-release.44 روی e197179، منتشر 2026-12-27T08:48:08Z؛ versionCode 2026122710 > 2026122700 → نصب درجا OK؛ arm64 sha256=d0f9fd072ea2…63c3a1 (66,763,666B)؛ dex: DiagnosticSnapshot(9) + [diag-report](1) + quick_check(2) + XgFeedbackFull*(8) + تطبیق دقیق توکن = YES
