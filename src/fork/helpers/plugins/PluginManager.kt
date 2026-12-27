@@ -438,14 +438,14 @@ object PluginManager {
      */
     fun import(source: String, enabled: Boolean = true, dev: Boolean = false, origin: PluginOrigin? = null): ImportResult {
         val manifest = PluginManifestParser.parseOrNull(source)
-            ?: return ImportResult.Refused(getString(R.string.XgPluginsErrorNoManifest))
-        (badGrants(manifest) ?: badAssets(source))?.let { return ImportResult.Refused(it) }
-        PluginDependencies.unmet(manifest)?.let { return ImportResult.Refused(it) }
+            ?: return refused(getString(R.string.XgPluginsErrorNoManifest))
+        (badGrants(manifest) ?: badAssets(source))?.let { return refused(it) }
+        PluginDependencies.unmet(manifest)?.let { return refused(it) }
         val reclaimed = manifest.id?.let { PluginStore.findUnloaded(it) }
         val id = reclaimed?.id ?: PluginInstalls.mintId()
         val target = File(PluginStore.dir, PluginInstalls.fileName(id))
         if (!PluginStore.writeSource(target, source)) {
-            return ImportResult.Refused(getString(R.string.XgPluginsErrorWrite))
+            return refused(getString(R.string.XgPluginsErrorWrite))
         }
         reclaimed?.let { PluginStore.dropUnloaded(it) }
         val plugin = Plugin(id, target, source, manifest)
@@ -465,11 +465,22 @@ object PluginManager {
         return ImportResult.Installed(plugin, reversible)
     }
 
+    /** every refusal must land on the record: the plugin crash log ships in the full diagnostics report */
+    private fun refused(reason: String): ImportResult.Refused {
+        PluginLog.HOST.e("manager", "import refused: $reason")
+        return ImportResult.Refused(reason)
+    }
+
+    private fun refuseUpdate(reason: String): String? {
+        PluginLog.HOST.e("manager", "update refused: $reason")
+        return reason
+    }
+
     fun update(plugin: Plugin, source: String, dev: Boolean = false, origin: PluginOrigin? = null): String? {
         val manifest = PluginManifestParser.parseOrNull(source)
-            ?: return getString(R.string.XgPluginsErrorNoManifest)
-        (incompatibility(manifest) ?: badAssets(source))?.let { return it }
-        if (!PluginStore.writeSource(plugin.file, source)) return getString(R.string.XgPluginsErrorWrite)
+            ?: return refuseUpdate(getString(R.string.XgPluginsErrorNoManifest))
+        (incompatibility(manifest) ?: badAssets(source))?.let { return refuseUpdate(it) }
+        if (!PluginStore.writeSource(plugin.file, source)) return refuseUpdate(getString(R.string.XgPluginsErrorWrite))
         plugin.dev = dev
         plugin.grants = manifest.grants
         plugin.origin = origin
