@@ -1246,3 +1246,17 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] کالبدشکافی plugins: sha256=320b435592dbab…c52de3e (70,340,183B)؛ تطبیق دقیق رشته توکن = YES
 - تصمیم: دکمه‌های گزارش از این بیلد زنده‌اند (configured() با توکن غیرخالی true)؛ rel.43 هدف نصب
 - امنیت چت: PAT اول و دوم → revoke؛ توکن سوم (فقط Issues:RW) هرگز revoke/منقضی نشود؛ انقضای طولانی/No expiration
+
+44) راند ۳۶ — ماموریت بزرگ «گزارش کامل عیب‌یابی صفر تا صد»: پیاده‌سازی کامل + ship به rel.44 (۲۰۲۶-۱۲-۲۷، خواستهٔ کاربر: «از صفر تا صد از ریز تا درست همه چیز برنامه آنالیز شود و لاگ بفرستد»)
+────────────────────────
+دامنه: تحلیل شکاف گزارش‌گیر موجود → ماژول DiagnosticSnapshot → ارسال چندبخشی → UI/رشته‌ها → [release]
+- [x] تحلیل شکاف rel.43: گزارش موجود = یادداشت + SystemInfo + سرِ کرش 20KB + دنبالهٔ لاگ فقط 8KB (فقط با لاگ دیباگ) + سقف 60KB تک‌قطعه — غایب: لاگکات، حافظه/Thread/FD، ذخیره‌سازی، باتری/دما، شبکه/VPN/پراکسی/DC، تاریخچهٔ خروج‌ها، سلامت DB، snapshot تنظیمات، چندبخشی
+- [x] ماژول جدید DiagnosticSnapshot.kt: identity (نسخه/نصب/آپدیت/installer/uptime/locale/صفحه) + runtime (RAM، PSS native/dalvik، Threads/FDs) + storage (StatFs/cache walk محدود) + battery/thermal + network (wifi/cellular/vpn/metered + پراکسی فقط شمارش، هرگز اعتبارنامه + وضعیت DC هر اکانت فعال) + exit history (ApplicationExitInfo تا ۶: crash/native/anr/low-memory/…) + db health (تا ۵ فایل .db، فقط PRAGMA quick_check + شمار جدول، هرگز محتوا؛ DB بزرگ = skip) + config dump (XgConfig.items مرتب‌شده: bool/int/long کامل؛ string فقط exportable≤64 با redact، وگرنه فقط طول) + خواننده‌های محدود: logcat خود-pid (2500 خط/256KB)، دنبالهٔ لاگ 40KB، سرِ کرش 8KB — همهٔ بخش‌ها runCatching (باید هیچ‌وقت کرش نکند)
+- [x] FeedbackReporter: sendFullDiagnostics (کنسنت با دیالوگ مشترک showConsentDialog + پنجرهٔ ۶ ساعته FEEDBACK_DIAG_LAST_TS) → issue [diag-report] + کامنت‌های chunked (≤55KB، تا 8 قطعه، split مرز خط) → پارس شمارهٔ issue از response → bulletin کامل/نیمه‌کاره؛ compose() حالا probe فشردهٔ runtime (حافظه/باتری/شبکه) را به هر گزارش کرش/دستی می‌چسباند؛ authHeaders() مشترک
+- [x] UI: دکمهٔ «ارسال گزارش کامل عیب‌یابی» در Additional Settings (زیر گزارش عادی، فقط با configured()) + SearchRegistry entry + handler
+- [x] رشته‌ها: ۵ کلید جدید XgFeedbackFullConsentText/FullConsentTitle/FullSend/FullSent/Partial در fa+en (درج الفبایی)
+- [x] XgConfig: FEEDBACK_DIAG_LAST_TS (LongItem، exportable=false)
+- [x] اصلاح پیش از push: import اشتباه UpdateHelper (org.telegram.messenger.update → com.xgram.helpers.update) — با تطبیق importهای خود فورک گرفته شد
+- [x] سمبل‌های استفاده‌شده فقط موارد اثبات‌شده در خود فورک: ConnectionStateConnected/nConnectingToProxy (XgHooks/ProxyRotationHelper)، isProxyEnabled()/proxyList (ProxyVpn/ProxyRotation)، UserConfig.getInstance().isClientActivated (XgHooks:278)، ApplicationExitInfo (CrashReporter)
+- قرارداد حریم خصوصی: پراکسی بدون user/pass؛ DB بدون هیچ کوئری محتوا؛ config strings با guard طول+exportable؛ همهٔ خروجی‌ها دوباره LogRedactor قبل از ارسال
+- CI: [release] ffc972b → Build APK 177 → هدف rel.44
