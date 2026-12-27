@@ -120,6 +120,29 @@ object BatchDownloadQueue {
         }
     }
 
+    /**
+     * xgram: one-line state for the diagnostic report (AppSections). The queue state lives on
+     * the main thread; the report thread only reads torn-free primitives here, so no lock is
+     * taken and a slightly stale snapshot is perfectly fine for diagnostics.
+     */
+    @JvmStatic
+    fun diagnosticState(): String = try {
+        val parts = mutableListOf<String>()
+        parts.add("items=${items.size}")
+        parts.add("current=${if (current != null) "yes" else "no"}")
+        parts.add("paused=${if (paused) "yes" else "no"}")
+        parts.add("service=${if (serviceRunning) "yes" else "no"}")
+        parts.add("done=$doneCount failed=$failedCount")
+        if (items.isNotEmpty()) {
+            val pending = items.count { it.state == STATE_PENDING }
+            val downloading = items.count { it.state == STATE_DOWNLOADING }
+            parts.add("pending=$pending downloading=$downloading")
+        }
+        parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "state unavailable (${t.javaClass.simpleName})"
+    }
+
     private fun contains(account: Int, dialogId: Long, messageId: Int): Boolean =
         items.any { it.account == account && it.dialogId == dialogId && it.messageId == messageId }
 

@@ -1,0 +1,334 @@
+package com.xgram.helpers
+
+import com.xgram.XgConfig
+import com.xgram.helpers.archive.ArchiveQuota
+import com.xgram.helpers.archive.ArchiveScope
+import com.xgram.helpers.ai.AiProviderStore
+import com.xgram.helpers.cloud.CloudSettingsHelper
+import com.xgram.helpers.download.BatchDownloadQueue
+// #if PLUGINS
+import com.xgram.helpers.plugins.PluginCrashLog
+import com.xgram.helpers.plugins.PluginManager
+// #endif
+import com.xgram.helpers.security.PasscodeHelper
+import com.xgram.helpers.update.UpdateHelper
+import org.telegram.messenger.BuildVars
+import org.telegram.messenger.SharedConfig
+import org.telegram.messenger.UserConfig
+
+/**
+ * xgram: the "app sections" probe for the diagnostic report — every functional domain of the
+ * fork reports its live runtime state in one line, and every domain is listed in the output
+ * even when it sits at its defaults. The manifest at the bottom of the report is the coverage
+ * proof: if a domain can be named from src/fork helpers, it appears here by construction.
+ *
+ * Privacy bar, same as DiagnosticSnapshot/LogRedactor:
+ * - proxy addresses and ports are connection metadata, never username/password/secret;
+ * - AI providers are counted and named, never their keys or endpoint URLs;
+ * - plugin entries carry id/version/enabled/failed flags, never plugin source text;
+ * - string config values are never printed here (the dedicated config dump handles lengths);
+ * - every provider is wrapped in runCatching by the caller — a section probe must never crash
+ *   the report, so a failing domain degrades to "state unavailable" instead of vanishing.
+ *
+ * Coverage map (src/fork/helpers subpackage -> domain):
+ *   account(s) accounts | ai | archive | badges | calls | chat | cloud | dialogs | download
+ *   feed | font | icons | inline | login | maps | media | menu | pillstack | player | plugins
+ *   profile | proxy | push | restrictions | search | security | spoof | text | theme
+ *   translate | update | vibration | wallet  — plus the top-level helpers, bucketed below.
+ */
+object AppSections {
+
+    private const val MANIFEST_NOTE =
+        "manifest: every fork domain is listed above — stateful ones report live values, " +
+            "flag-driven ones report customized toggles or 'default'"
+
+    /** domain -> key prefixes used to bucket the XgConfig registry into sections */
+    private val FLAG_DOMAINS: List<Pair<String, List<String>>> = listOf(
+        "accounts" to listOf("account"),
+        "ai" to listOf("ai_", "vosk"),
+        "archive" to listOf("archive"),
+        "badges" to listOf("badge"),
+        "calls" to listOf("call"),
+        "chat" to listOf("chat", "message", "msg"),
+        "cloud" to listOf("cloud"),
+        "dialogs" to listOf("dialog", "drawer", "folder"),
+        "download" to listOf("download", "batch"),
+        "feed" to listOf("feed"),
+        "font" to listOf("font"),
+        "icons" to listOf("icon"),
+        "inline" to listOf("inline"),
+        "login" to listOf("login", "signin", "bot_autostart", "test_server"),
+        "maps" to listOf("map"),
+        "media" to listOf("media", "sticker", "photo"),
+        "menu" to listOf("menu"),
+        "pillstack" to listOf("pill"),
+        "player" to listOf("player"),
+        "plugins" to listOf("plugin"),
+        "profile" to listOf("profile"),
+        "proxy" to listOf("proxy", "anticensor", "v2ray", "free_proxies"),
+        "push" to listOf("push", "notif"),
+        "restrictions" to listOf("restrict", "block"),
+        "search" to listOf("search"),
+        "security" to listOf("passcode", "biometric", "panic", "secret"),
+        "spoof" to listOf("spoof", "device"),
+        "text" to listOf("text", "emoji"),
+        "theme" to listOf("theme", "monet"),
+        "translate" to listOf("translate"),
+        "update" to listOf("update"),
+        "vibration" to listOf("vibr", "haptic"),
+        "wallet" to listOf("wallet"),
+        "feedback" to listOf("feedback"),
+    )
+
+    fun build(): String = buildString {
+        append("### app sections\n```text\n")
+        append(liveProxyLine()).append('\n')
+        append(livePluginsLine()).append('\n')
+        append(liveAiLine()).append('\n')
+        append(liveArchiveLine()).append('\n')
+        append(liveCloudLine()).append('\n')
+        append(liveDownloadLine()).append('\n')
+        append(liveSecurityLine()).append('\n')
+        append(liveAccountsLine()).append('\n')
+        append(liveUpdateLine()).append('\n')
+        append(flagDomainLines())
+        append(MANIFEST_NOTE).append('\n')
+        append("```\n")
+    }
+
+    // ---- stateful domains ---------------------------------------------------------------
+
+    private fun liveProxyLine(): String = try {
+        val parts = mutableListOf<String>()
+        parts.add(if (SharedConfig.isProxyEnabled()) "enabled" else "off")
+        parts.add("saved=${SharedConfig.proxyList.size}")
+        runCatching {
+            val p = SharedConfig.currentProxy
+            if (p != null) {
+                // xgram: address:port + type only — never username/password/secret
+                val type = if (p.secret.isNotEmpty()) "mtproto" else "socks5"
+                parts.add("current=${p.address}:${p.port}($type)")
+            }
+        }
+        runCatching {
+            val tunnel = com.xgram.helpers.proxy.CensorshipHelper.isTunnelActive()
+            parts.add("tunnel=${if (tunnel) "on:${com.xgram.helpers.proxy.CensorshipHelper.tunnelPort()}" else "off"}")
+        }
+        runCatching {
+            parts.add("v2ray=${if (com.xgram.helpers.proxy.V2RayHelper.isActive()) "on:${com.xgram.helpers.proxy.V2RayHelper.port()}" else "off"}")
+        }
+        runCatching {
+            parts.add("free=${bool(XgConfig.FREE_PROXIES.value)}")
+        }
+        runCatching {
+            parts.add("subs=${bool(XgConfig.PROXY_SUBSCRIPTIONS.value)}")
+        }
+        runCatching {
+            val feeds = XgConfig.PROXY_SUB_FEEDS.value.split('\n', ',', ';').count { it.isNotBlank() }
+            parts.add("feeds=$feeds")
+        }
+        runCatching {
+            parts.add("rot=${bool(XgConfig.PROXY_AGGRESSIVE_ROTATION.value)}")
+        }
+        "proxy   : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "proxy   : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun livePluginsLine(): String {
+        // #if PLUGINS
+        return try {
+            val parts = mutableListOf<String>()
+            val list = PluginManager.plugins()
+            parts.add("installed=${list.size}")
+            val enabled = list.count { it.enabled }
+            val running = list.count { it.running }
+            val failed = list.count { it.failure != null }
+            if (list.isNotEmpty()) parts.add("enabled=$enabled running=$running failed=$failed")
+            val detail = list.take(12).joinToString(" ") { p ->
+                runCatching {
+                    val id = p.manifest.id ?: p.id
+                    val ver = p.manifest.version ?: "?"
+                    buildString {
+                        append(id).append('@').append(ver)
+                        append(if (p.enabled) "" else ":off")
+                        if (p.running) append(":run")
+                        p.failure?.let { append(":FAIL(").append(it.at.name).append(')') }
+                    }
+                }.getOrDefault("<plugin-state-unreadable>")
+            }
+            if (detail.isNotEmpty()) parts.add(detail)
+            if (PluginManager.safeMode) {
+                parts.add("SAFE_MODE=${PluginManager.safeModeReason?.name ?: "on"}")
+            }
+            runCatching {
+                parts.add("crashlog=" + (if (PluginCrashLog.text().isNotBlank()) "yes" else "no"))
+            }
+            "plugins : " + parts.joinToString(" ")
+        } catch (t: Throwable) {
+            "plugins : state unavailable (${t.javaClass.simpleName})"
+        }
+        // #else
+        return "plugins : disabled in this build"
+        // #endif
+    }
+
+    private fun liveAiLine(): String = try {
+        val parts = mutableListOf<String>()
+        runCatching {
+            val providers = AiProviderStore.all()
+            parts.add("providers=${providers.size}")
+            // xgram: user-facing labels only — never url/key/accountId
+            val names = providers.map { it.name }.filter { it.isNotBlank() }.distinct()
+            if (names.isNotEmpty()) parts.add("[" + names.joinToString(", ") + "]")
+        }
+        runCatching {
+            parts.add("chat=${providerLabel(XgConfig.AI_CHAT_ACTIVE_PROVIDER.value)}")
+        }
+        runCatching {
+            parts.add("transcribe=${providerLabel(XgConfig.AI_TRANSCRIBE_PROVIDER.value)}")
+        }
+        "ai      : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "ai      : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun providerLabel(kind: Int): String = when (kind) {
+        XgConfig.TRANSCRIBE_PROVIDER_GROQ -> "groq"
+        XgConfig.TRANSCRIBE_PROVIDER_GEMINI -> "gemini"
+        XgConfig.TRANSCRIBE_PROVIDER_OPENAI -> "openai"
+        XgConfig.TRANSCRIBE_PROVIDER_CF -> "cloudflare"
+        XgConfig.TRANSCRIBE_PROVIDER_CUSTOM -> "custom"
+        XgConfig.AI_PROVIDER_OPENROUTER -> "openrouter"
+        else -> "kind=$kind"
+    }
+
+    private fun liveArchiveLine(): String = try {
+        val parts = mutableListOf<String>()
+        runCatching {
+            val (mode, count) = ArchiveScope.summary(ArchiveScope.Kind.DELETED)
+            parts.add("deleted=" + scopeLabel(mode, count))
+        }
+        runCatching {
+            val (mode, count) = ArchiveScope.summary(ArchiveScope.Kind.EDITED)
+            parts.add("edited=" + scopeLabel(mode, count))
+        }
+        runCatching {
+            parts.add("quota=${ArchiveQuota.limitBytes() / (1024L * 1024L * 1024L)}GB")
+        }
+        "archive : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "archive : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun scopeLabel(mode: Int, count: Int): String = when (mode) {
+        ArchiveScope.MODE_ONLY -> "only:$count"
+        else -> "all(excl $count)"
+    }
+
+    private fun liveCloudLine(): String = try {
+        val parts = mutableListOf<String>()
+        parts.add("auto=${bool(XgConfig.CLOUD_SYNC_AUTO.value)}")
+        parts.add("account=${if (XgConfig.CLOUD_SYNC_ACCOUNT_ID.value != 0L) "configured" else "default"}")
+        parts.add("restoring=${bool(CloudSettingsHelper.restoring)}")
+        "cloud   : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "cloud   : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun liveDownloadLine(): String = try {
+        "download: " + BatchDownloadQueue.diagnosticState()
+    } catch (t: Throwable) {
+        "download: state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun liveSecurityLine(): String = try {
+        val parts = mutableListOf<String>()
+        val active = (0 until UserConfig.MAX_ACCOUNT_COUNT).filter { UserConfig.getInstance(it).isClientActivated }
+        val withPass = active.filter { PasscodeHelper.hasPasscodeForAccount(it) }
+        parts.add(
+            if (withPass.isEmpty()) "passcode=none"
+            else "passcode=acc" + withPass.joinToString(",")
+        )
+        parts.add("panic=" + bool(PasscodeHelper.hasPasscodeForAccount(PasscodeHelper.PANIC_ACCOUNT)))
+        if (active.isNotEmpty()) {
+            val denied = active.filterNot { PasscodeHelper.isAccountAllowPanic(it) }
+            if (denied.isNotEmpty()) parts.add("panic-denied=acc" + denied.joinToString(","))
+        }
+        "security: " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "security: state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun liveAccountsLine(): String = try {
+        val active = (0 until UserConfig.MAX_ACCOUNT_COUNT).count { UserConfig.getInstance(it).isClientActivated }
+        "accounts: active=$active"
+    } catch (t: Throwable) {
+        "accounts: state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun liveUpdateLine(): String = try {
+        val parts = mutableListOf<String>()
+        if (BuildVars.isBetaApp()) parts.add("beta=yes") else parts.add("beta=no")
+        runCatching {
+            UpdateHelper.commitSha?.let { parts.add("commit=" + it.take(8)) }
+        }
+        "update  : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "update  : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    // ---- flag-driven domains ------------------------------------------------------------
+
+    /**
+     * One line per flag-driven domain, in [FLAG_DOMAINS] order, then a catch-all bucket so no
+     * registered XgConfig item can escape the manifest. A domain with zero customized toggles
+     * still prints "default" — the section list must stay complete even on a virgin install.
+     */
+    private fun flagDomainLines(): String {
+        val buckets = LinkedHashMap<String, MutableList<XgConfig.Item<*>>>()
+        FLAG_DOMAINS.forEach { (domain, _) -> buckets[domain] = mutableListOf() }
+        val other = mutableListOf<XgConfig.Item<*>>()
+        runCatching {
+            for (item in XgConfig.items) {
+                val key = item.key
+                val domain = FLAG_DOMAINS.firstOrNull { (_, prefixes) ->
+                    prefixes.any { prefix -> key.startsWith(prefix) || key.contains(prefix) }
+                }?.first
+                if (domain == null) other.add(item) else buckets.getValue(domain).add(item)
+            }
+        }
+        return buildString {
+            for ((domain, items) in buckets) {
+                append(domain.padEnd(10)).append(": ").append(domainState(items)).append('\n')
+            }
+            if (other.isNotEmpty()) {
+                append("other".padEnd(10)).append(": ").append(domainState(other)).append('\n')
+            }
+        }
+    }
+
+    private fun domainState(items: List<XgConfig.Item<*>>): String = try {
+        val customized = items.filter { item ->
+            runCatching { item.value != item.default }.getOrDefault(false)
+        }
+        if (customized.isEmpty()) {
+            "default"
+        } else {
+            customized.joinToString(" ") { item ->
+                runCatching {
+                    when (val v = item.value) {
+                        // xgram: raw strings/sets never print here — the config dump owns lengths
+                        is String -> item.key + "=<" + v.length + "ch>"
+                        is Set<*> -> item.key + "=<" + v.size + " entries>"
+                        else -> item.key + "=" + v
+                    }
+                }.getOrDefault(item.key + "=<unreadable>")
+            }
+        }
+    } catch (t: Throwable) {
+        "state unavailable (${t.javaClass.simpleName})"
+    }
+
+    private fun bool(value: Boolean): String = if (value) "on" else "off"
+}

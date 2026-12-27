@@ -8,6 +8,9 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.xgram.XgConfig
+// #if PLUGINS
+import com.xgram.helpers.plugins.PluginCrashLog
+// #endif
 import com.xgram.helpers.update.UpdateHelper
 import org.json.JSONArray
 import org.json.JSONObject
@@ -54,6 +57,7 @@ object FeedbackReporter {
     private const val DIAG_CRASH_HEAD_CHARS = 8_000
     private const val CHUNK_CHARS = 55_000
     private const val MAX_CHUNKS = 8
+    private const val PLUGIN_CRASH_TAIL_LINES = 120
 
     @JvmStatic
     fun configured(): Boolean = REPORT_TOKEN.isNotBlank()
@@ -216,6 +220,7 @@ object FeedbackReporter {
                                 DiagnosticSnapshot.readFilesLogTail(DIAG_FILES_TAIL_CHARS)?.let { LogRedactor.redact(it) },
                                 DiagnosticSnapshot.readLogcat()?.let { LogRedactor.redact(it) },
                                 LogRedactor.redact(DiagnosticSnapshot.buildConfigDump()),
+                                pluginCrashTail(),
                             )
                             parts = chunks.size
                             for (chunk in chunks) {
@@ -261,12 +266,25 @@ object FeedbackReporter {
         }.start()
     }
 
-    private fun buildChunks(crashHead: String?, filesTail: String?, logcat: String?, configDump: String?): List<String> {
+    /** xgram: the plugin engine has its own guard log — plugin failures must ride along */
+    private fun pluginCrashTail(): String? {
+        // #if PLUGINS
+        return PluginCrashLog.tail(PLUGIN_CRASH_TAIL_LINES)
+            .takeIf { it.isNotBlank() }
+            ?.let { LogRedactor.redact(it) }
+        // #else
+        return null
+        // #endif
+    }
+
+    private fun buildChunks(crashHead: String?, filesTail: String?, logcat: String?, configDump: String?, pluginCrashTail: String?): List<String> {
         val chunks = mutableListOf<String>()
         crashHead?.let { chunks += chunkSection("crash log head", it) }
         filesTail?.let { chunks += chunkSection("app log tail", it) }
         logcat?.let { chunks += chunkSection("logcat", it) }
         configDump?.takeIf { it.isNotBlank() }?.let { chunks += chunkSection("xgram config", it) }
+        // xgram: the plugin engine has its own guard log — plugin failures must ride along
+        pluginCrashTail?.let { chunks += chunkSection("plugin crash log tail", it) }
         if (chunks.size > MAX_CHUNKS) {
             val kept = chunks.take(MAX_CHUNKS).toMutableList()
             kept[kept.lastIndex] = kept.last() + "\n\n(remaining parts dropped to stay within the report cap)"

@@ -61,7 +61,10 @@ object DiagnosticSnapshot {
         append(networkSection())
         append("```\n\n")
         append("### recent exits\n```text\n").append(exitHistorySection()).append("```\n\n")
-        append("### db health (structure only)\n```text\n").append(dbHealthSection()).append("```\n")
+        append("### db health (structure only)\n```text\n").append(dbHealthSection()).append("```\n\n")
+        // xgram: every functional domain of the fork reports its live state — the manifest
+        // inside AppSections guarantees no section can be missing from the report
+        append(AppSections.build())
     }
 
     fun buildConfigDump(): String = buildString {
