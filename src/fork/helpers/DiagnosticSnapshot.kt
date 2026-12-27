@@ -16,7 +16,6 @@ import android.os.StatFs
 import android.os.SystemClock
 import com.xgram.XgConfig
 import org.telegram.messenger.ApplicationLoader
-import org.telegram.messenger.BuildVars
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.ConnectionsManager
@@ -169,9 +168,6 @@ object DiagnosticSnapshot {
             append(UpdateHelper.getVersionInfoString()).append('\n')
         }
         runCatching {
-            append("Version code ").append(BuildVars.BUILD_VERSION).append('\n')
-        }
-        runCatching {
             append("ABIs ").append(Build.SUPPORTED_ABIS.joinToString(",")).append('\n')
         }
         runCatching {
@@ -306,7 +302,6 @@ object DiagnosticSnapshot {
 
     private fun connectionLabel(state: Int): String = when (state) {
         ConnectionsManager.ConnectionStateConnected -> "connected"
-        ConnectionsManager.nConnectingToProxy -> "connecting-to-proxy"
         else -> "state=$state"
     }
 
@@ -327,7 +322,8 @@ object DiagnosticSnapshot {
         for (exit in exits) {
             runCatching {
                 append("reason=").append(exitReasonName(exit.reason))
-                    .append(" elapsedAtExit=").append(runCatching { exit.realTime }.getOrDefault(-1L))
+                val wall = runCatching { exit.timestamp }.getOrDefault(-1L)
+                if (wall > 0) append(" at=").append(Instant.ofEpochMilli(wall))
                 val desc = runCatching { exit.description }.getOrNull().orEmpty().take(300)
                 if (desc.isNotEmpty()) append(" desc=").append(desc.replace('\n', ' '))
                 append('\n')
