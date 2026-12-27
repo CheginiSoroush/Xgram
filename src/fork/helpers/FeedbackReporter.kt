@@ -49,14 +49,39 @@ object FeedbackReporter {
     private const val ISSUE_TITLE_LIMIT = 200
     private const val DUPLICATE_WINDOW_MS = 24 * 60 * 60 * 1000L
 
+    private const val DIAG_WINDOW_MS = 6 * 60 * 60 * 1000L
+    private const val DIAG_FILES_TAIL_CHARS = 40_000
+    private const val DIAG_CRASH_HEAD_CHARS = 8_000
+    private const val CHUNK_CHARS = 55_000
+    private const val MAX_CHUNKS = 8
+
     @JvmStatic
     fun configured(): Boolean = REPORT_TOKEN.isNotBlank()
 
     fun promptAndSend(activity: Activity, includeCrash: Boolean, onResult: ((sent: Boolean) -> Unit)? = null) {
         if (!configured()) return
+        showConsentDialog(activity, R.string.XgFeedbackConsentTitle, R.string.XgFeedbackConsentText) { note ->
+            send(activity, includeCrash, note, onResult)
+        }
+    }
+
+    /**
+     * xgram: full "zero to hundred" diagnostic report — identity, runtime, storage, battery,
+     * network, recent exits, db health and the config snapshot in the issue body, followed by
+     * bounded crash/log/logcat/config chunks as comments. Same consent-first flow as the crash
+     * path; rate-limited by a 6-hour window so it cannot be spammed.
+     */
+    fun sendFullDiagnostics(activity: Activity, onResult: ((sent: Boolean) -> Unit)? = null) {
+        if (!configured()) return
+        showConsentDialog(activity, R.string.XgFeedbackFullConsentTitle, R.string.XgFeedbackFullConsentText) { note ->
+            sendDiagnostics(activity, note, onResult)
+        }
+    }
+
+    private fun showConsentDialog(activity: Activity, titleRes: Int, textRes: Int, onPositive: (String) -> Unit) {
         try {
             val message = TextView(activity).apply {
-                text = LocaleController.getString(R.string.XgFeedbackConsentText)
+                text = LocaleController.getString(textRes)
                 setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
                 setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
             }
@@ -78,10 +103,10 @@ object FeedbackReporter {
                 )
             }
             AlertDialog.Builder(activity)
-                .setTitle(LocaleController.getString(R.string.XgFeedbackConsentTitle))
+                .setTitle(LocaleController.getString(titleRes))
                 .setView(wrap)
                 .setPositiveButton(LocaleController.getString(R.string.XgFeedbackSend)) { _, _ ->
-                    send(activity, includeCrash, note.text.toString().trim(), onResult)
+                    onPositive(note.text.toString().trim())
                 }
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                 .show()
@@ -143,6 +168,146 @@ object FeedbackReporter {
         }.start()
     }
 
+    private fun sendDiagnostics(activity: Activity, note: String, onResult: ((sent: Boolean) -> Unit)?) {
+        val progress = try {
+            AlertDialog.Builder(activity)
+                .setMessage(LocaleController.getString(R.string.XgFeedbackSending))
+                .show()
+        } catch (_: Throwable) {
+            null
+        }
+        Thread {
+            var ok = false
+            var duplicate = false
+            var detail: String? = null
+            var parts = 0
+            var sentParts = 0
+            try {
+                if (System.currentTimeMillis() - XgConfig.FEEDBACK_DIAG_LAST_TS.value < DIAG_WINDOW_MS) {
+                    duplicate = true
+                } else {
+                    val version = try {
+                        UpdateHelper.getVersionInfoString()
+                    } catch (_: Throwable) {
+                        BuildVars.BUILD_VERSION_STRING
+                    }
+                    val title = "[diag-report] ${android.os.Build.MODEL} · $version".take(ISSUE_TITLE_LIMIT)
+                    val body = buildString {
+                        if (note.isNotEmpty()) {
+                            append("### user note\n").append(LogRedactor.redact(note.take(NOTE_CHARS))).append("\n\n")
+                        }
+                        append(LogRedactor.redact(DiagnosticSnapshot.buildOverview()))
+                    }
+                    val clampedBody = clampBody(body)
+                    var response = post(title, clampedBody, withLabel = true)
+                    // xgram: the auto-report label may not exist yet — retry once without it
+                    if (response.code == 422) response = post(title, clampedBody, withLabel = false)
+                    ok = response.code in 200..299
+                    if (!ok) {
+                        detail = describeFailure(response)
+                    } else {
+                        XgConfig.FEEDBACK_DIAG_LAST_TS.value = System.currentTimeMillis()
+                        val issueNumber = parseIssueNumber(response)
+                        if (issueNumber == null) {
+                            detail = "issue number missing in response"
+                        } else {
+                            val chunks = buildChunks(
+                                DiagnosticSnapshot.readCrashHead(DIAG_CRASH_HEAD_CHARS)?.let { LogRedactor.redact(it) },
+                                DiagnosticSnapshot.readFilesLogTail(DIAG_FILES_TAIL_CHARS)?.let { LogRedactor.redact(it) },
+                                DiagnosticSnapshot.readLogcat()?.let { LogRedactor.redact(it) },
+                                LogRedactor.redact(DiagnosticSnapshot.buildConfigDump()),
+                            )
+                            parts = chunks.size
+                            for (chunk in chunks) {
+                                val result = postComment(issueNumber, chunk)
+                                if (result.code in 200..299) {
+                                    sentParts++
+                                } else {
+                                    detail = describeFailure(result)
+                                    break
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (t: Throwable) {
+                FileLog.e("xg feedback: diagnostic send failed", t)
+                detail = t.javaClass.simpleName
+            }
+            val sent = ok
+            val wasDuplicate = duplicate
+            val failDetail = detail
+            val totalParts = parts
+            val deliveredParts = sentParts
+            AndroidUtilities.runOnUIThread {
+                try {
+                    progress?.dismiss()
+                } catch (_: Throwable) {}
+                try {
+                    val bulletins = BulletinFactory.global()
+                    when {
+                        sent && (totalParts == 0 || deliveredParts == totalParts) ->
+                            bulletins.createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.XgFeedbackFullSent)).show()
+                        sent ->
+                            bulletins.createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.XgFeedbackPartial).format(deliveredParts, totalParts)).show()
+                        wasDuplicate ->
+                            bulletins.createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.XgFeedbackDuplicate)).show()
+                        else ->
+                            bulletins.createErrorBulletin(LocaleController.getString(R.string.XgFeedbackFailed).format(failDetail ?: "unknown")).show()
+                    }
+                } catch (_: Throwable) {}
+                onResult?.invoke(sent)
+            }
+        }.start()
+    }
+
+    private fun buildChunks(crashHead: String?, filesTail: String?, logcat: String?, configDump: String?): List<String> {
+        val chunks = mutableListOf<String>()
+        crashHead?.let { chunks += chunkSection("crash log head", it) }
+        filesTail?.let { chunks += chunkSection("app log tail", it) }
+        logcat?.let { chunks += chunkSection("logcat", it) }
+        configDump?.takeIf { it.isNotBlank() }?.let { chunks += chunkSection("xgram config", it) }
+        if (chunks.size > MAX_CHUNKS) {
+            val kept = chunks.take(MAX_CHUNKS).toMutableList()
+            kept[kept.lastIndex] = kept.last() + "\n\n(remaining parts dropped to stay within the report cap)"
+            return kept
+        }
+        return chunks
+    }
+
+    private fun chunkSection(header: String, text: String): List<String> {
+        val parts = splitAtLineBoundaries(text, CHUNK_CHARS)
+        return parts.mapIndexed { index, part ->
+            val headerLine = if (parts.size == 1) "### $header" else "### $header (part ${index + 1}/${parts.size})"
+            "$headerLine\n```text\n$part\n```"
+        }
+    }
+
+    private fun splitAtLineBoundaries(text: String, maxChars: Int): List<String> {
+        if (text.length <= maxChars) return listOf(text)
+        val out = mutableListOf<String>()
+        val current = StringBuilder()
+        for (line in text.lineSequence()) {
+            var line = line
+            while (line.length > maxChars) {
+                if (current.isNotEmpty()) {
+                    out.add(current.toString())
+                    current.setLength(0)
+                }
+                out.add(line.take(maxChars))
+                line = line.substring(maxChars)
+            }
+            if (current.isNotEmpty() && current.length + line.length + 1 > maxChars) {
+                out.add(current.toString())
+                current.setLength(0)
+            }
+            if (current.isNotEmpty()) current.append('\n')
+            current.append(line)
+        }
+        if (current.isNotEmpty()) out.add(current.toString())
+        return out
+    }
+
     private fun compose(includeCrash: Boolean, crashText: String?, note: String): Pair<String, String> {
         val errorName = if (includeCrash) CrashReporter.getCrashErrorName() else null
         val label = errorName ?: if (includeCrash) "crash" else "logs"
@@ -157,6 +322,8 @@ object FeedbackReporter {
                 append("### user note\n").append(LogRedactor.redact(note.take(NOTE_CHARS))).append("\n\n")
             }
             append("### system\n```text\n").append(LogRedactor.redact(version + "\n" + SystemInfo.build())).append("\n```\n\n")
+            // xgram: compact runtime probe (memory/battery/network) rides along with every report
+            append(LogRedactor.redact(DiagnosticSnapshot.buildCompact())).append("\n")
             if (crashText != null) {
                 append("### crash log\n```text\n").append(LogRedactor.redact(crashText)).append("\n```\n\n")
             }
@@ -171,26 +338,45 @@ object FeedbackReporter {
         if (body.length <= BODY_LIMIT) body
         else body.take(BODY_LIMIT) + "\n…(truncated)"
 
+    private fun authHeaders(): Map<String, String> = mapOf(
+        "Accept" to "application/vnd.github+json",
+        "Authorization" to "Bearer $REPORT_TOKEN",
+        "X-GitHub-Api-Version" to "2022-11-28",
+        "Content-Type" to "application/json; charset=utf-8",
+    )
+
     private fun post(title: String, body: String, withLabel: Boolean): Http.Response {
         val payload = JSONObject().apply {
             put("title", title)
             put("body", body)
             if (withLabel) put("labels", JSONArray().put(REPORT_LABEL))
         }.toString()
-        val headers = mapOf(
-            "Accept" to "application/vnd.github+json",
-            "Authorization" to "Bearer $REPORT_TOKEN",
-            "X-GitHub-Api-Version" to "2022-11-28",
-            "Content-Type" to "application/json; charset=utf-8",
-        )
         return Http.request(
             "https://api.github.com/repos/$REPORT_REPO/issues",
             method = "POST",
-            headers = headers,
+            headers = authHeaders(),
             body = payload.toByteArray(Charsets.UTF_8),
             connectTimeout = 10_000,
             readTimeout = 20_000,
         )
+    }
+
+    private fun postComment(issueNumber: Int, body: String): Http.Response {
+        val payload = JSONObject().put("body", body).toString()
+        return Http.request(
+            "https://api.github.com/repos/$REPORT_REPO/issues/$issueNumber/comments",
+            method = "POST",
+            headers = authHeaders(),
+            body = payload.toByteArray(Charsets.UTF_8),
+            connectTimeout = 10_000,
+            readTimeout = 20_000,
+        )
+    }
+
+    private fun parseIssueNumber(response: Http.Response): Int? = try {
+        JSONObject(response.body).optInt("number", -1).takeIf { it > 0 }
+    } catch (_: Throwable) {
+        null
     }
 
     private fun describeFailure(response: Http.Response): String = try {

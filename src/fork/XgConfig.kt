@@ -777,6 +777,10 @@ object XgConfig {
     @JvmField
     val FEEDBACK_LAST_TS = LongItem("feedback_last_ts", 0L, exportable = false)
 
+    // xgram: timestamp of the last full diagnostic report (6h send window, device-local too)
+    @JvmField
+    val FEEDBACK_DIAG_LAST_TS = LongItem("feedback_diag_last_ts", 0L, exportable = false)
+
     @JvmField
     val CONFIRM_SEND_VOICE = BoolItem("confirm_send_voice", false)
 

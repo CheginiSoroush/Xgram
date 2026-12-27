@@ -867,8 +867,13 @@
     <string name="XgFeedbackConsentTitle">Send report to the developer?</string>
     <string name="XgFeedbackDuplicate">This crash was already sent recently</string>
     <string name="XgFeedbackFailed">Sending the report failed: %1$s</string>
+    <string name="XgFeedbackFullConsentText">This sends a full diagnostic report: app version, device and runtime stats (memory, storage, battery, network), recent app exits, database health (structure only, never message content), a snapshot of your Xgram settings and recent technical logs, posted in several parts to the project GitHub repository. Secrets and sensitive data such as tokens, phone numbers, user IDs and IPs are redacted automatically.</string>
+    <string name="XgFeedbackFullConsentTitle">Send full diagnostic report?</string>
+    <string name="XgFeedbackFullSend">Send full diagnostic report</string>
+    <string name="XgFeedbackFullSent">Diagnostic report sent — thank you!</string>
     <string name="XgFeedbackNoteHint">Short description of the problem (optional)</string>
     <string name="XgFeedbackNothingToSend">There is no report to send</string>
+    <string name="XgFeedbackPartial">Report partially sent (%1$s of %2$s parts)</string>
     <string name="XgFeedbackSend">Send report to developer</string>
     <string name="XgFeedbackSending">Sending report…</string>
     <string name="XgFeedbackSent">Report sent — thank you!</string>

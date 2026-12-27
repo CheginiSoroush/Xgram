@@ -863,8 +863,13 @@
     <string name="XgFeedbackConsentTitle">گزارش برای توسعه‌دهنده ارسال شود؟</string>
     <string name="XgFeedbackDuplicate">این خرابی همین اخیراً ارسال شده</string>
     <string name="XgFeedbackFailed">ارسال گزارش ناموفق بود: %1$s</string>
+    <string name="XgFeedbackFullConsentText">این گزارش، تحلیل کامل برنامه است: نسخهٔ برنامه، آمار دستگاه و اجرا (حافظه، فضای ذخیره، باتری، شبکه)، خروج‌های اخیر برنامه، سلامت پایگاه داده (فقط ساختار، هرگز محتوای پیام‌ها) و تصویری از تنظیمات Xgram که در چند بخش به ریپازیتوری گیت‌هاب پروژه ارسال می‌شود. رمزها و اطلاعات حساس مثل توکن، شمارهٔ تلفن، شناسهٔ کاربر و IP به‌طور خودکار پوشانده می‌شوند.</string>
+    <string name="XgFeedbackFullConsentTitle">گزارش کامل عیب‌یابی ارسال شود؟</string>
+    <string name="XgFeedbackFullSend">ارسال گزارش کامل عیب‌یابی</string>
+    <string name="XgFeedbackFullSent">گزارش کامل ارسال شد — ممنون!</string>
     <string name="XgFeedbackNoteHint">توضیح کوتاه دربارهٔ مشکل (اختیاری)</string>
     <string name="XgFeedbackNothingToSend">گزارشی برای ارسال نیست</string>
+    <string name="XgFeedbackPartial">گزارش نیمه‌کاره ارسال شد (%1$s از %2$s بخش)</string>
     <string name="XgFeedbackSend">ارسال گزارش به توسعه‌دهنده</string>
     <string name="XgFeedbackSending">در حال ارسال گزارش…</string>
     <string name="XgFeedbackSent">گزارش ارسال شد — ممنون!</string>
