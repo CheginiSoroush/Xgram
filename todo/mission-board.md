@@ -1224,3 +1224,13 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - [x] وضعیت فعال‌سازی: secret XG_REPORT_TOKEN عمداً ست نشده؛ فقط منتظر توکن Issues:RW؛ فعال‌سازی = PUT secret (PyNaCl، تست‌شده در راند ۳۲) + dispatch apk.yml + اثبات تزریق در dex
 - تصمیم بیلد: بدون [release] — rel.42 هدف نصب می‌ماند
 - تست سمت کاربر: توکن سوم با دقیقاً یک dropdown: Repository permissions → Issues → «Read and write»؛ بقیهٔ dropdownها «No access» بمانند؛ دکمهٔ «All permissions» کلیک نشود؛ سپس revoke توکن دوم (در چت مانده)
+
+42) راند ۳۴ — توکن سوم هم پر‌دسترسی (Issues:RW + Contents + Administration)؛ تزریق مجدداً رد؛ مسیر «Edit خودِ توکن» پیشنهاد شد (۲۰۲۶-۱۲-۲۷، کاربر PAT سوم را فرستاد)
+────────────────────────
+دامنه: اعتبارسنجی PAT سوم برای XG_REPORT_TOKEN + ثبت وضعیت
+- [x] probe توکن سوم: GET /user → CheginiSoroush ✓؛ POST issues (title خالی) → 422 = Issues:RW ✓؛ ولی repo-perms = admin+maintain+push+triage → Contents:RW و Administration هم دارد → معیار «فقط Issues:RW» نقض → تزریق به APK عمومی رد شد
+- [x] نکتهٔ جدید: secrets-list با توکن سوم → 403 (برخلاف توکن دوم که 200 داد) → Actions/Secrets ندارد؛ ولی همین Contents:RW به‌تنهایی برای embed خطرناک است (push به main)
+- [x] وضعیت: secret XG_REPORT_TOKEN عمداً ست نشد؛ بدون [release]؛ rel.42 هدف نصب می‌ماند؛ پیل‌لاین فعال‌سازی آماده (PUT با توکن ادمین قدیمی + dispatch apk.yml + اثبات dex)
+- توکن سوم در xgram-report-token.txt (chmod 600) ذخیره شد؛ تا اصلاح دسترسی فقط به‌عنوان ابزار چت، هرگز embed نمی‌شود
+- تست سمت کاربر (مسیر سریع — Edit همان توکن): Settings → Developer settings → Fine-grained tokens → توکن تازه → Repository permissions → همهٔ dropdownها «No access»، فقط Issues → «Read and write» (Metadata خودکار read می‌ماند) → Update → مقدار توکن ثابت می‌ماند؛ همان رشته را دوباره می‌فرستم/تأیید می‌گیرم و همان را probe و embed می‌کنم؛ جایگزین: ساخت توکن تازه با فقط Issues:RW
+- امنیت چت: PAT اول (فقط-read) و PAT دوم (ادمین) → revoke؛ توکن سوم پس از اصلاحِ دسترسی و تزریق، هرگز revoke/منقضی نشود (داخل APK همهٔ کاربران می‌نشیند)
