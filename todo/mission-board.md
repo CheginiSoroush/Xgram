@@ -1234,3 +1234,15 @@ feed/archive/profile/translate/account-export/خوشه‌های کوچک + فا�
 - توکن سوم در xgram-report-token.txt (chmod 600) ذخیره شد؛ تا اصلاح دسترسی فقط به‌عنوان ابزار چت، هرگز embed نمی‌شود
 - تست سمت کاربر (مسیر سریع — Edit همان توکن): Settings → Developer settings → Fine-grained tokens → توکن تازه → Repository permissions → همهٔ dropdownها «No access»، فقط Issues → «Read and write» (Metadata خودکار read می‌ماند) → Update → مقدار توکن ثابت می‌ماند؛ همان رشته را دوباره می‌فرستم/تأیید می‌گیرم و همان را probe و embed می‌کنم؛ جایگزین: ساخت توکن تازه با فقط Issues:RW
 - امنیت چت: PAT اول (فقط-read) و PAT دوم (ادمین) → revoke؛ توکن سوم پس از اصلاحِ دسترسی و تزریق، هرگز revoke/منقضی نشود (داخل APK همهٔ کاربران می‌نشیند)
+
+43) راند ۳۵ — توکن سوم اصلاح شد (فقط Issues:RW)؛ XG_REPORT_TOKEN ست شد؛ rel.43 منتشر با گزارش‌گیر فعال + اثبات تزریق در dex هر دو variant (۲۰۲۶-۱۲-۲۷)
+────────────────────────
+دامنه: اعتبارسنجی توکن اصلاح‌شده → PUT secret → [release] → پول CI → کالبدشکافی rel.43
+- [x] ویرایش توکن سوم توسط کاربر اعمال شد؛ probe رفتاری نهایی: issues→422 ✓، ref-create با SHA واقعی→403 ✓، POST webhook نامعتبر→403 (بدون admin:write) ✓، GET webhooks→403 (بدون admin:read) ✓، secrets→403 ✓، dispatch ناموجود→403 (بدون actions:write) ✓ — درس: block permissions در GET /repos پس از Edit کهنه می‌ماند (admin/push=True نمایشی)؛ داوری فقط با probe رفتاری
+- [x] GET runs/pages→200 فقط قانون «توکن احرازشده همیشه مخازن عمومی را می‌خواند» است — بی‌خطر برای جاسازی
+- [x] PUT XG_REPORT_TOKEN با PyNaCl sealed box (key_id 3380204578043523366) → 201؛ در لیست secrets (updated 2026-12-27T07:21:59Z)
+- [x] [release] خالی 974c0a5 → dispatcher 274 سبز؛ Build APK 52074551056 سبز (~۱۸ دقیقه) → v13.4.6-release.43 منتشر (2026-12-27T07:46:46Z)؛ versionCode 2026122700 > 2026122630 → نصب درجا OK
+- [x] کالبدشکافی arm64: sha256=6c827feb8e6501…a3de14c (66,755,474B)؛ dex: ۲ رشته github_pat («Bearer github_pat…» + خود توکن)؛ تطبیق دقیق رشته توکن = YES؛ FeedbackReporter(4) + XgFeedback(18) حاضر
+- [x] کالبدشکافی plugins: sha256=320b435592dbab…c52de3e (70,340,183B)؛ تطبیق دقیق رشته توکن = YES
+- تصمیم: دکمه‌های گزارش از این بیلد زنده‌اند (configured() با توکن غیرخالی true)؛ rel.43 هدف نصب
+- امنیت چت: PAT اول و دوم → revoke؛ توکن سوم (فقط Issues:RW) هرگز revoke/منقضی نشود؛ انقضای طولانی/No expiration
