@@ -15,6 +15,7 @@ import com.xgram.helpers.update.UpdateHelper
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
+import org.telegram.utils.proxy.ProxySettings
 
 /**
  * xgram: the "app sections" probe for the diagnostic report — every functional domain of the
@@ -105,9 +106,14 @@ object AppSections {
         runCatching {
             val p = SharedConfig.currentProxy
             if (p != null) {
+                val s = p.settings
                 // xgram: address:port + type only — never username/password/secret
-                val type = if (p.secret.isNotEmpty()) "mtproto" else "socks5"
-                parts.add("current=${p.address}:${p.port}($type)")
+                val typeName = when {
+                    s.type == ProxySettings.Type.MTPROTO -> "mtproto"
+                    s.type == ProxySettings.Type.SOCKS5 -> "socks5"
+                    else -> s.type.toString()
+                }
+                parts.add("current=" + s.address.orEmpty() + ":" + s.port + "(" + typeName + ")")
             }
         }
         runCatching {
