@@ -786,7 +786,7 @@ async function runMode(peer: number, allPaths: string[], mode: number, chosen: s
 xg.registerChatAction({
   id: 'music-upload',
   text: t('menu'),
-  icon: xg.android.resourceIcon('msg_music'),
+  icon: xg.android.resourceIcon('msg_filled_data_music'),
   callback: (ctx) => {
     void (async () => {
       const name = await chatNameOf(ctx.dialogId)
@@ -822,7 +822,7 @@ const settingsPage = xg.ui.settingsPage({
         id: 'send',
         text: t('sendMusic'),
         subtitle: t('sendMusicSub'),
-        icon: xg.android.resourceIcon('msg_music'),
+        icon: xg.android.resourceIcon('msg_filled_data_music'),
         onClick: () => {
           void (async () => {
             let peer: number

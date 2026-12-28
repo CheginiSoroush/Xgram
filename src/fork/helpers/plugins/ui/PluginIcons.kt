@@ -72,6 +72,7 @@ object PluginIcons {
         "minus" to R.drawable.msg_remove,
         "more" to R.drawable.ic_ab_other,
         "mute" to R.drawable.msg_mute,
+        "music" to R.drawable.msg_filled_data_music,
         "pin" to R.drawable.msg_pin,
         "plus" to R.drawable.msg_add,
         "refresh" to R.drawable.msg_retry,

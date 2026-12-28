@@ -570,7 +570,7 @@ export default defineConfig({
         name: 'Music Uploader',
         id: 'xgram.music-uploader',
         author: '@Kaktus_A (original), Xgram port',
-        version: '1.1.1',
+        version: '1.1.2',
         icon: 'xg://star',
         extra: { 'xg-tags': 'media' },
         description: {

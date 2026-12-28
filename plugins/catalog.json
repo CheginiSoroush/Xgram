@@ -1407,7 +1407,7 @@
    "slug": "music-uploader",
    "name": "Music Uploader",
    "author": "@Kaktus_A (original), Xgram port",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "api": 1,
    "grants": [
     "unsafe.jvm",
@@ -1425,14 +1425,14 @@
     "fa": "موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت"
    },
    "changelog": {
-    "en": "- the picker is now a full-screen surface with cover art (embedded album art cached per track), tap-to-toggle selection and a live selection count\n- search, select-all/none and the four send modes work exactly as before\n- older app builds (without the surface UI) silently keep the previous declarative picker\n- Clear + send and Sync now work on chats with more than 100 tracks (ids are batched)",
-    "fa": "- پیکر حالا سطحی تمام‌صفحه با کاور است (آرتِ جاسازی‌شدهٔ آلبوم به‌ازای هر ترک کش می‌شود)، انتخاب با ضربه و شمارش زندهٔ انتخاب‌ها\n- جست‌وجو، انتخاب-همه/هیچ و چهار حالت ارسال دقیقاً مثل قبل کار می‌کنند\n- بیلدهای قدیمی‌تر اپ (بدون رابط سطح) بی‌سروصدا پیکر اعلانی قبلی را نگه می‌دارند\n- حالت‌های «پاک‌سازی و ارسال» و «همگام‌سازی» روی چت‌های بیش از ۱۰۰ ترک کار می‌کنند (شناسه‌ها بچ می‌شوند)"
+    "en": "- fixed: the plugin could fail to load on builds that ship no 'msg_music' drawable - menu and settings icons now use the built-in music-note drawable\n- no functional changes otherwise",
+    "fa": "- رفع اشکال: افزونه روی بیلدهایی که drawable با نام msg_music ندارند ممکن بود لود نشود - آیکون‌های منو و تنظیمات حالا از نُت موسیقی داخلی برنامه استفاده می‌کنند\n- بدون تغییر عملکردی دیگر"
    },
    "file": {
-    "name": "xgram-Music-Uploader-1.1.1.xg.js",
-    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.1.xg.js",
-    "size": 33319,
-    "sha256": "d6e4b192aeb095e6c0b96ab8d6152e03588fcd4a015be18f3371b409cf06d1f0"
+    "name": "xgram-Music-Uploader-1.1.2.xg.js",
+    "url": "https://github.com/CheginiSoroush/Xgram/releases/download/plugins/xgram-Music-Uploader-1.1.2.xg.js",
+    "size": 33343,
+    "sha256": "69f1898938759547bc10460a3b98ba934bbca92a2eedf504b387de4f08923c01"
    }
   },
   {

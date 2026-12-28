@@ -2,7 +2,7 @@
 // @name         Music Uploader
 // @id           xgram.music-uploader
 // @author       @Kaktus_A (original), Xgram port
-// @version      1.1.1
+// @version      1.1.2
 // @description  Sends the device music to a chat: a track picker with cover art, search and select-all, and four modes — plain send, clear-then-send, only-new and full sync with the chat
 // @description:fa موسیقی دستگاه را به چت می‌فرستد: انتخابگر ترک با کاور، جستجو و انتخاب همه، و چهار حالت — ارسال ساده، پاک‌سازی و ارسال، فقط جدید و همگام‌سازی کامل با چت
 // @icon         xg://star
@@ -725,7 +725,7 @@ async function runMode(peer, allPaths, mode, chosen) {
 xg.registerChatAction({
   id: "music-upload",
   text: t("menu"),
-  icon: xg.android.resourceIcon("msg_music"),
+  icon: xg.android.resourceIcon("msg_filled_data_music"),
   callback: (ctx) => {
     void (async () => {
       const name = await chatNameOf(ctx.dialogId);
@@ -760,7 +760,7 @@ var settingsPage = xg.ui.settingsPage({
         id: "send",
         text: t("sendMusic"),
         subtitle: t("sendMusicSub"),
-        icon: xg.android.resourceIcon("msg_music"),
+        icon: xg.android.resourceIcon("msg_filled_data_music"),
         onClick: () => {
           void (async () => {
             let peer;
