@@ -54,7 +54,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **text direction tools** — right-to-left, left-to-right and desktop-style unicode control characters in the message text menu
 - **sticker size** — scale chat stickers from 50% to 200%; animated emoji and dice keep stock size
 - **my messages** — a group menu item that searches the group for everything you sent
-- **no analytics** — read-metrics, premium-promo and camera model reporting never leave the phone
+- **no third-party analytics** — read-metrics, premium-promo and camera model reporting never leave the phone; the only outbound reports are crash and diagnostic reports sent to the developer's **own** GitHub repo (CheginiSoroush/Xgram issues) and wiped twice daily — no third-party service ever sees them
 - **captions stay put** — removing or reordering photos never moves captions to the new first photo
 - **emulator checks bypass** — the emulator detectors report a real phone, so emulator-specific behavior never kicks in
 - **protected chats** — one switch: forward, copy, select text and save media from private channels and chats where telegram forbids it, including albums, with background bulk download
@@ -193,7 +193,7 @@ xgram is an independent telegram client for android, built as an stgit patchset 
 - **experimental proxy page** — ping all and delete failed proxies, proxy list menu with copy and share all links, save a proxy without connecting, custom proxy link sheet with status check, aggressive rotation, all off by default
   - **websocket tunnel** — connect through Telegram Web endpoints, no third-party servers; excluded from settings backups - *inspired by [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) (@Flowseal) and [NimarkoGram](https://github.com/Ettacent/NimarkoGram)*
   - **V2Ray-style servers** — route Telegram through your own VMess, VLESS, Trojan or Shadowsocks server by a proxy that runs inside the app; servers are added from vmess://, vless://, trojan:// and ss:// links, tested, switched and shared under Settings → Xgram → proxy, and the whole thing runs without a second app. off by default - *inspired by HushTelegram*
-  - **proxy subscriptions** — free MTProto proxies and V2Ray configs are collected from public GitHub subscription links every 4 hours, pinged automatically and sorted fastest-first in Settings → Xgram → proxy → subscription list; tapping a row connects through it in one tap
+  - **proxy subscriptions (opt-in)** — off by default; when you turn them on, free MTProto proxies and V2Ray configs are collected from public third-party GitHub subscription lists (fetched via GitHub/jsDelivr mirrors) every 4 hours, pinged automatically and sorted fastest-first in Settings → Xgram → proxy → subscription list; tapping a row connects through it in one tap; servers that skip TLS certificate checks (allowInsecure) are never taken from shared feeds — manual servers keep that flag
   - **block direct connections** — extra requests go only through your SOCKS5 proxy
 - **plugin market** — themed catalog with filters, version badges, authors and tags and a dedicated page
 - **release bot autostart** — after the first sign-in the app opens the @xgramci_bot chat and sends /start on its own, so release notes and APK drops reach you without hunting for the channel; turn it off in Settings → Xgram → updates
