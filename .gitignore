@@ -35,3 +35,10 @@ bot/.env
 bot/cf-token.txt
 bot/cf-account.txt
 bot/cf-webhook-secret.txt
+
+# xgram: local credentials and signing key material must never be committed (audit item 5)
+/.env
+/.env.*
+*.keystore
+*.jks
+*.pem
