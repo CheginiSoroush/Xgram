@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "bun run index.ts",
-    "post-release": "bun run post.ts"
+    "post-release": "bun run post.ts",
+    "test": "bun test"
   }
 }

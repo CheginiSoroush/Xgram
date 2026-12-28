@@ -37,7 +37,7 @@ Deploy it via the dashboard (paste one file) or wrangler (CLI).
 3. Worker → **Settings → Variables & Secrets**:
    - KV binding: `KV` → namespace `BOTSTATE`
    - plain vars: `REPO=CheginiSoroush/Xgram`, `CHANNEL_ID=@Xgram_hub`, `BOT_HANDLE=xgramci_bot`, `XG_NO_AUTOPOST=1`, `BATCH_SIZE=30`
-   - secrets (type *Secret*): `BOT_TOKEN` (the @xgramci_bot token), `WEBHOOK_SECRET` (any long random string), `ADMIN_ID` (7891551301), optionally `GITHUB_TOKEN`
+   - secrets (type *Secret*): `BOT_TOKEN` (the @xgramci_bot token), `WEBHOOK_SECRET` (any long random string), `ADMIN_ID` (your numeric Telegram user id — never commit a real one), optionally `GITHUB_TOKEN`
 4. Worker → **Settings → Cron Triggers → Add**: `*/15 * * * *`
 5. **Edit code** → paste the whole `worker.js` → Deploy. Open the worker URL in a browser — you should see `xgram bot worker is live`.
 6. Register the webhook (one curl, replace placeholders):

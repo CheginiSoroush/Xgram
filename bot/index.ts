@@ -5,6 +5,7 @@ import {
   FEEDBACK_OK, ADMIN_HELP, NOT_ADMIN, ADMIN_CLAIMED, COFFEE_TIERS, menuKb, gateKb, CHANNEL, CHANNEL_LINK,
 } from './texts'
 import { checkReleases, fetchRelease, postRelease, buildReleaseText, buildDownloadLinksText, releaseKeyboard, fmtSize, md2html } from './release'
+import { resolveAdminClaim } from './admin'
 
 const ADMIN_ID = Number(process.env.ADMIN_ID || 0)
 // xgram: /admin stores a claim in meta so the worker port honors it; the fly port must honor it
@@ -331,13 +332,16 @@ async function handleCommand(m: any, cmd: string, args: string) {
       await relayFeedback(m.from, args)
       await sendMessage(chatId, FEEDBACK_OK)
       return
-    case '/admin':
-      if (admin) await sendMessage(chatId, adminClaimedText(userId))
-      else if (!ADMIN_ID) {
+    case '/admin': {
+      // xgram: never overwrite a stored admin_id (see bot/admin.ts); env ADMIN_ID wins outright
+      const verdict = resolveAdminClaim(ADMIN_ID, getMeta('admin_id'), userId)
+      if (verdict === 'already') await sendMessage(chatId, adminClaimedText(userId))
+      else if (verdict === 'claim') {
         setMeta('admin_id', String(userId))
         await sendMessage(chatId, adminClaimedText(userId))
       } else await sendMessage(chatId, NOT_ADMIN)
       return
+    }
     case '/stats':
       if (!admin) return void (await sendMessage(chatId, NOT_ADMIN))
       await sendMessage(chatId, adminStatsText())

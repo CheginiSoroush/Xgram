@@ -2,7 +2,9 @@
 # Send the complete hand-written Xgram vector set to the admin via @xgramci_bot.
 set -e
 TOKEN="${TELEGRAM_BOT_TOKEN:-}"
-ADMIN="7891551301"
+# xgram: admin id is not committed — provide it at runtime (security audit 2026-12-27, item 2)
+ADMIN="${XG_ADMIN_ID:-}"
+[ -n "$ADMIN" ] || { echo "set XG_ADMIN_ID (numeric Telegram user id) first"; exit 1; }
 API="https://api.telegram.org/bot$TOKEN"
 # xgram: proof assets live in the dev sandbox, not this repo — override via XG_BRAND_ROOT
 BRAND_ROOT="${XG_BRAND_ROOT:-/home/z/my-project/xgram-brand}"
