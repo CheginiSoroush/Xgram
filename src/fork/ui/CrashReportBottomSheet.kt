@@ -12,7 +12,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.NestedScrollView
 import com.xgram.helpers.CrashReporter
-import com.xgram.helpers.FeedbackReporter
 import com.xgram.ui.settings.createSheetButton
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
@@ -127,26 +126,11 @@ class CrashReportBottomSheet(context: Context) : BottomSheet(context, false) {
             if (primary) primaryButton(R.string.XgCrashShareHeapDump, onSaveHeapDump)
             else secondaryButton(R.string.XgCrashShareHeapDump, onSaveHeapDump)
 
-        // xgram: consent-first upload of the crash report to the project's GitHub tracker;
-        // hidden entirely when the build carries no report token (local/debug builds)
-        fun sendToDeveloperButton() = primaryButton(R.string.XgFeedbackSend) {
-            val activity = (context as? LaunchActivity) ?: return@primaryButton
-            FeedbackReporter.promptAndSend(activity, includeCrash = true) { sent ->
-                if (sent) {
-                    CrashReporter.deleteCrashLog()
-                    dismiss()
-                }
-            }
-        }
+        // xgram: the crash report is sent automatically at startup (always-on diagnostics,
+        // see FeedbackReporter) — this sheet only offers the user local actions: share the
+        // log, save the heap dump or discard.
 
         if (isOom) {
-            if (FeedbackReporter.configured()) {
-                container.addView(
-                    sendToDeveloperButton(), LayoutHelper.createLinear(
-                        LayoutHelper.MATCH_PARENT, 42, 0, 16, 0, 16, 8,
-                    )
-                )
-            }
             if (hasHeapDump) {
                 val row = LinearLayout(context).apply {
                     orientation = LinearLayout.HORIZONTAL
@@ -160,13 +144,6 @@ class CrashReportBottomSheet(context: Context) : BottomSheet(context, false) {
                 container.addView(closeBtn, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 42, 0, 16, 0, 16, 16))
             }
         } else {
-            if (FeedbackReporter.configured()) {
-                container.addView(
-                    sendToDeveloperButton(), LayoutHelper.createLinear(
-                        LayoutHelper.MATCH_PARENT, 42, 0, 16, 0, 16, 8,
-                    )
-                )
-            }
             val shareBtn = primaryButton(R.string.XgCrashShare) {
                 val activity = (context as? LaunchActivity) ?: return@primaryButton
                 dismiss()

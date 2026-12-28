@@ -164,13 +164,14 @@ jobs:
         env:
           XG_REPORT_TOKEN: ${{ secrets.XG_REPORT_TOKEN }}
         run: |
-          # The in-app feedback reporter (FeedbackReporter.kt) posts consent-gated crash/log
-          # summaries to GitHub Issues on this repo. The token rides inside the distributed APK,
-          # so it MUST be a fine-grained PAT scoped to Issues:RW on this repository only — it can
-          # open issues, never touch code, variables or workflows. Local builds keep the empty
-          # constant and simply hide the feature.
+          # The in-app feedback reporter (FeedbackReporter.kt) posts always-on crash/log
+          # reports to GitHub Issues on this repo (auto-send at startup, no consent prompt).
+          # The token rides inside the distributed APK, so it MUST be a fine-grained PAT scoped
+          # to Issues:RW on this repository only — it can open issues, never touch code,
+          # variables or workflows. Local builds keep the empty constant and simply disable
+          # the pipeline.
           if [ -z "$XG_REPORT_TOKEN" ]; then
-            echo "::warning::XG_REPORT_TOKEN secret is not configured — in-app report sending will be hidden in this build."
+            echo "::warning::XG_REPORT_TOKEN secret is not configured — the always-on report pipeline stays disabled in this build."
             exit 0
           fi
           if ! printf '%s' "$XG_REPORT_TOKEN" | grep -qE '^[A-Za-z0-9_-]{20,}$'; then

@@ -301,6 +301,8 @@ object XgHooks {
         val bg = Theme.getColor(Theme.key_windowBackgroundWhite)
         launchActivity.window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(bg))
         CrashReporter.maybeShowReportSheet(launchActivity)
+        // xgram: always-on diagnostics — crash report + full snapshot go out without asking
+        com.xgram.helpers.FeedbackReporter.autoReportAtStartup()
         com.xgram.helpers.accounts.BotAccountHelper.ensurePolling()
         com.xgram.helpers.LogsHelper.trimIfNeeded()
         ProxyVpnHelper.reconcile()
