@@ -204,7 +204,7 @@ object ProxySubscriptionsHelper {
             for (text in fetchAll(feeds())) {
                 collect(text, mt, v2)
             }
-            val list = rankMt(mt.values, deadline) + rankV2(v2.values, deadline)
+            val list = rankMt(mt.values, deadline) + rankV2(v2.values.filter { !it.allowInsecure }, deadline)
             if (list.isNotEmpty()) store(list) else markFailed()
         } catch (t: Throwable) {
             FileLog.e(t)
@@ -297,7 +297,9 @@ object ProxySubscriptionsHelper {
                 val at = lower.indexOf(scheme)
                 if (at < 0) continue
                 val server = try {
-                    V2RayLinks.parseAny(line.substring(at))
+                    // xgram: shared feeds are untrusted — never inherit allowInsecure (TrustAll) from
+                    // them; a manual server may keep the flag, a subscription one may not (audit item 3)
+                    V2RayLinks.parseAny(line.substring(at))?.copy(allowInsecure = false)
                 } catch (_: Throwable) {
                     null
                 }

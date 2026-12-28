@@ -22,7 +22,7 @@
 
 | area | what you get |
 | --- | --- |
-| [privacy & protection](FEATURES.md#privacy--protection) | ghost mode, deleted messages and edit history kept locally, presence logger, read time, no analytics |
+| [privacy & protection](FEATURES.md#privacy--protection) | ghost mode, deleted messages and edit history kept locally, presence logger, read time, no third-party analytics (crash & diagnostic reports go only to the dev's own GitHub repo) |
 | [unlocks & restrictions](FEATURES.md#unlocks--restrictions) | copy, save and forward from protected chats, screenshots anywhere, device spoof, local premium ui |
 | [translation & ai](FEATURES.md#translation--ai) | whole-chat translation via google, deepl or your own llm, cloud and offline (vosk) voice transcription, ai per task |
 | [appearance & customization](FEATURES.md#appearance--customization) | ios-style design, liquid glass, glass menus and header blur styles, signature themes, bottom tab editor, channel feed, material 3 player |
@@ -30,7 +30,7 @@
 | [media & downloads](FEATURES.md#media-camera--player) | batch download queue that survives app close, lock screen and process death, hd photos, wide-angle camera start |
 | [chat list & folders](FEATURES.md#chat-list--folders) | local folders beyond the server limit, unread chats first |
 | [notifications & calls](FEATURES.md#notifications--calls) | unifiedpush without google play, background service, silence non-contacts, volume-key unmute |
-| [proxy, plugins & performance](FEATURES.md#proxy-plugins--performance) | built-in v2ray (vmess, vless, trojan, ss), websocket tunnel, proxy subscriptions, plugin market |
+| [proxy, plugins & performance](FEATURES.md#proxy-plugins--performance) | built-in v2ray (vmess, vless, trojan, ss), websocket tunnel, proxy subscriptions (opt-in, off by default), plugin market |
 | [debloat & premium noise](FEATURES.md#debloat--premium-noise) | hide gifts, premium badges, upsells, banners and prompts |
 
 recently added (full details in [FEATURES.md](FEATURES.md)):
@@ -95,7 +95,7 @@ built on the open-source [telegram for android](https://github.com/TelegramMesse
 
 | بخش | چیزی که می‌گیری |
 | --- | --- |
-| [حریم خصوصی](FEATURES.md#privacy--protection) | حالت شبح، پیام‌های حذف‌شده و تاریخچه‌ی ویرایش‌ها حفظ می‌شن، لاگر آنلاین، بدون آنالیتیکس |
+| [حریم خصوصی](FEATURES.md#privacy--protection) | حالت شبح، پیام‌های حذف‌شده و تاریخچه‌ی ویرایش‌ها حفظ می‌شن، لاگر آنلاین، بدون آنالیتیکس شخص ثالث (گزارش کرش و تشخیص فقط به ریپوی خودِ توسعه‌دهنده می‌ره) |
 | [شکستن محدودیت‌ها](FEATURES.md#unlocks--restrictions) | کپی و ذخیره از چت‌های محافظت‌شده، اسکرین‌شات همه‌جا، جعل دستگاه، قابلیت‌های پرمیوم محلی |
 | [ترجمه و هوش مصنوعی](FEATURES.md#translation--ai) | ترجمه کل چت با گوگل، دیپل یا LLM خودت، تبدیل صدا به متن ابری و آفلاین (Vosk)، هوش مصنوعی برای هر کار |
 | [ظاهر و شخصی‌سازی](FEATURES.md#appearance--customization) | طراحی iOS، افکت شیشه‌ای، منوهای شیشه‌ای و استایل‌های بلور هدر، تم‌های اختصاصی، ادیتور تب پایین، فید کانال‌ها |
@@ -103,7 +103,7 @@ built on the open-source [telegram for android](https://github.com/TelegramMesse
 | [رسانه و دانلود](FEATURES.md#media-camera--player) | صف دانلود گروهی که با بستن اپ و قفل صفحه زنده می‌مونه، عکس‌های HD، شروع دوربین با لنز واید |
 | [لیست چت و پوشه‌ها](FEATURES.md#chat-list--folders) | پوشه‌های محلی بدون محدودیت سرور، چت‌های خوانده‌نشده اول |
 | [نوتیفیکیشن و تماس](FEATURES.md#notifications--calls) | UnifiedPush بدون گوگل پلی، سرویس پس‌زمینه، بی‌صدا کردن غریبه‌ها، آنموت با دکمه‌ی صدا |
-| [پروکسی و پلاگین](FEATURES.md#proxy-plugins--performance) | V2Ray داخلی (VMess، VLESS، Trojan، SS)، تانل وب‌سوکت، اشتراک پروکسی، بازار پلاگین |
+| [پروکسی و پلاگین](FEATURES.md#proxy-plugins--performance) | V2Ray داخلی (VMess، VLESS، Trojan، SS)، تانل وب‌سوکت، اشتراک پروکسی (اختیاری، پیش‌فرض خاموش)، بازار پلاگین |
 | [حذف مزاحمت‌ها](FEATURES.md#debloat--premium-noise) | مخفی‌کردن هدیه‌ها، نشان‌های پرمیوم، تبلیغات و بنرها |
 
 لیست کامل — بیش از ۱۰۰ قابلیت — در [FEATURES.md](FEATURES.md).

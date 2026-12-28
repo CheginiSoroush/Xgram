@@ -524,7 +524,7 @@ object XgConfig {
     val PROXY_AGGRESSIVE_ROTATION = BoolItem("proxy_aggressive_rotation", false)
 
     @JvmField
-    val PROXY_SUBSCRIPTIONS = BoolItem("proxy_subscriptions", true)
+    val PROXY_SUBSCRIPTIONS = BoolItem("proxy_subscriptions", false)
 
     @JvmField
     val PROXY_SUB_FEEDS = StringItem("proxy_sub_feeds", "")
