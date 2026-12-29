@@ -68,6 +68,7 @@ object DiagnosticSnapshot {
     private const val BATTERY_LOW_PCT = 15
     private const val CRASH_LOOP_WINDOW_MS = 10L * 60 * 1000
     private const val CRASH_LOOP_COUNT = 3
+    private const val EXIT_EVENT_DEDUPE_MS = 2000L
     private const val FRESH_INSTALL_MS = 2L * 60 * 60 * 1000
     private const val CONFIG_HEAVY_CUSTOMIZED = 20
 
@@ -504,7 +505,10 @@ object DiagnosticSnapshot {
         var anrs = 0
         var memoryKills = 0
         var excessive = 0
-        val exitTimes = mutableListOf<Long>()
+        // xgram: app-caused exits vs exits the user or system chose on purpose; the same physical
+        // close is often recorded twice (main process + its isolated process), so record deduped
+        val appExitTimes = mutableListOf<Long>()
+        val userKillTimes = mutableListOf<Long>()
         for (exit in exits) {
             runCatching {
                 val name = exitReasonName(exit.reason)
@@ -514,11 +518,15 @@ object DiagnosticSnapshot {
                 else if (name == "low-memory") memoryKills++
                 else if (name == "excessive-usage") excessive++
                 val wall = runCatching { exit.timestamp }.getOrDefault(-1L)
+                val desc = runCatching { exit.description }.getOrNull().orEmpty().take(300)
                 if (wall > 0) {
                     append(" at=").append(Instant.ofEpochMilli(wall))
-                    exitTimes.add(wall)
+                    if (isBenignExit(name, desc)) {
+                        if (name == "user-requested") recordDeduped(userKillTimes, wall)
+                    } else {
+                        recordDeduped(appExitTimes, wall)
+                    }
                 }
-                val desc = runCatching { exit.description }.getOrNull().orEmpty().take(300)
                 if (desc.isNotEmpty()) append(" desc=").append(desc.replace('\n', ' '))
                 append('\n')
             }
@@ -534,13 +542,18 @@ object DiagnosticSnapshot {
             metrics["exitAnrs"] = anrs.toLong()
             metrics["exitLowMem"] = memoryKills.toLong()
         }
-        // xgram: several exits inside a short wall-clock window is a restart loop — far more
-        // telling than a raw count over an unbounded period (n <= 6, so the scan is free)
+        // xgram: several app-caused exits inside a short wall-clock window is a restart loop — far
+        // more telling than a raw count over an unbounded period (n <= 6, so the scan is free).
+        // Exits the user or system chose on purpose (swipe away / cleaner tools / own isolated
+        // process cleanup / stop during a package update) never raise the [!] alarm; frequent
+        // user-initiated closes get a calm informational line instead.
         runCatching {
-            val times = exitTimes.sorted()
-            val loop = times.maxOfOrNull { start -> times.count { it in start..start + CRASH_LOOP_WINDOW_MS } } ?: 0
+            val loop = maxExitsInWindow(appExitTimes)
+            val killLoop = maxExitsInWindow(userKillTimes)
             if (loop >= CRASH_LOOP_COUNT) {
                 findings?.add("[!] برنامه مدام باز و بسته می‌شود: $loop بار در 10 دقیقه — جزئیات در بخش بستن‌های اخیر")
+            } else if (killLoop >= CRASH_LOOP_COUNT) {
+                findings?.add("[i] برنامه $killLoop بار در 10 دقیقه توسط خود کاربر یا ابزار پاک‌سازی گوشی بسته شده — این خرابی نیست، ولی پیام‌های پس‌زمینه تا باز شدن دوباره نمی‌رسند")
             }
         }
     }
@@ -555,6 +568,21 @@ object DiagnosticSnapshot {
         ApplicationExitInfo.REASON_SIGNALED -> "signaled"
         else -> "reason=$reason"
     }
+
+    // xgram: exits that were done on purpose, not caused by a fault — the user swiped the app away
+    // or a cleaner tool killed it, the fork ended its own unneeded isolated process, or Android
+    // stopped the app while its package was being replaced. None of these is a restart loop.
+    private fun isBenignExit(name: String, desc: String): Boolean =
+        name == "user-requested" ||
+            desc.contains("isolated not needed", ignoreCase = true) ||
+            desc.contains("installpackageli", ignoreCase = true)
+
+    private fun recordDeduped(list: MutableList<Long>, wall: Long) {
+        if (list.none { kotlin.math.abs(wall - it) <= EXIT_EVENT_DEDUPE_MS }) list.add(wall)
+    }
+
+    private fun maxExitsInWindow(times: List<Long>): Int =
+        times.maxOfOrNull { start -> times.count { it in start..start + CRASH_LOOP_WINDOW_MS } } ?: 0
 
     private fun dbHealthSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
@@ -596,7 +624,8 @@ object DiagnosticSnapshot {
                     append(" quick_check=").append(check).append(" tables=").append(tables)
                     if (check != "ok") {
                         badDbs++
-                        findings?.add("[!] دیتابیس ${db.name} سالم نیست (نتیجهٔ بررسی: $check) — احتمال خرابی جدی")
+                        val firstLine = check.lineSequence().firstOrNull().orEmpty().trim().take(120)
+                        findings?.add("[!] دیتابیس ${db.name} سالم نیست — احتمال خرابی جدی (نتیجهٔ بررسی: $firstLine). اگر رفتار عجیب می‌بینید: معمول‌ترین راه رفع این است که بعد از کپی گرفتن از چت‌های مهم، از حساب خارج و دوباره وارد شوید تا برنامه دیتابیس را از نو بسازد؛ توجه: چت‌های مخفی با خروج پاک می‌شوند")
                     }
                 }
             } catch (t: Throwable) {
