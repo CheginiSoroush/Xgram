@@ -1,0 +1,1 @@
+Diagnostic reports now end with an auto-analysis block: repeated crashes, memory/FD pressure, low storage, battery heat, missing network or proxy-dependent connectivity, db integrity problems and failed plugins are flagged automatically, so issues reach the developer with conclusions attached.

@@ -36,6 +36,11 @@ import java.time.Instant
  * - string config values are summarized (name + length) unless short AND exportable, and the
  *   caller redacts every produced chunk through LogRedactor again before it leaves the device;
  * - every section is total (runCatching) — a diagnostics builder must never crash the app.
+ *
+ * The overview ends with an auto-analysis block: every section also reports findings while it
+ * formats (memory, storage, battery/thermal, network, recent exits, db integrity — plus plugin
+ * state from AppSections), rendered as [!] problems and [i] notes with an explicit [ok] line
+ * when everything is clean — triage starts from conclusions, not raw dumps.
  */
 object DiagnosticSnapshot {
 
@@ -43,6 +48,15 @@ object DiagnosticSnapshot {
     private const val MAX_LOGCAT_BYTES = 256 * 1024
     private const val MAX_DB_CHECK_BYTES = 200L * 1024 * 1024
     private const val MAX_DB_FILES = 5
+
+    // xgram: analysis thresholds — a finding is only emitted when a value crosses these
+    private const val RAM_LOW_MB = 512L
+    private const val PSS_HEAVY_KB = 1_200_000
+    private const val FD_PRESSURE = 1000
+    private const val STORAGE_CRITICAL_MB = 250L
+    private const val STORAGE_LOW_MB = 1000L
+    private const val BATTERY_HOT_TENTHS = 430
+    private const val BATTERY_WARM_TENTHS = 400
 
     fun buildCompact(): String = buildString {
         append("### runtime\n```text\n")
@@ -52,19 +66,28 @@ object DiagnosticSnapshot {
         append("```\n")
     }
 
-    fun buildOverview(): String = buildString {
-        append("### identity\n```text\n").append(identitySection()).append("```\n\n")
-        append("### runtime\n```text\n")
-        append(memorySection())
-        append(storageSection())
-        append(batterySection())
-        append(networkSection())
-        append("```\n\n")
-        append("### recent exits\n```text\n").append(exitHistorySection()).append("```\n\n")
-        append("### db health (structure only)\n```text\n").append(dbHealthSection()).append("```\n\n")
-        // xgram: every functional domain of the fork reports its live state — the manifest
-        // inside AppSections guarantees no section can be missing from the report
-        append(AppSections.build())
+    fun buildOverview(): String {
+        val findings = mutableListOf<String>()
+        return buildString {
+            append("### identity\n```text\n").append(identitySection()).append("```\n\n")
+            append("### runtime\n```text\n")
+            append(memorySection(findings))
+            append(storageSection(findings))
+            append(batterySection(findings))
+            append(networkSection(findings))
+            append("```\n\n")
+            append("### recent exits\n```text\n").append(exitHistorySection(findings)).append("```\n\n")
+            append("### db health (structure only)\n```text\n").append(dbHealthSection(findings)).append("```\n\n")
+            // xgram: every functional domain of the fork reports its live state — the manifest
+            // inside AppSections guarantees no section can be missing from the report
+            append(AppSections.build(findings))
+            // xgram: the analysis block interprets the raw sections above — problems ([!]) first,
+            // informational notes ([i]) second — computed during the same single pass, never a
+            // second collection round
+            append("### analysis (auto-interpreted)\n```text\n")
+            append(renderFindings(findings))
+            append("```\n")
+        }
     }
 
     fun buildConfigDump(): String = buildString {
@@ -206,15 +229,18 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun memorySection(): String = buildString {
+    private fun memorySection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
             val mi = ActivityManager.MemoryInfo()
             am?.getMemoryInfo(mi)
-            append("RAM avail=").append(mi.availMem / 1048576).append("MB total=").append(mi.totalMem / 1048576)
+            val availMb = mi.availMem / 1048576
+            append("RAM avail=").append(availMb).append("MB total=").append(mi.totalMem / 1048576)
                 .append("MB low=").append(mi.lowMemory)
                 .append(" threshold=").append(mi.threshold / 1048576).append("MB\n")
+            if (mi.lowMemory) findings?.add("[!] device reports a low-memory state right now")
+            else if (availMb < RAM_LOW_MB) findings?.add("[!] device RAM low: avail=${availMb}MB")
         }
         runCatching {
             val dmi = Debug.MemoryInfo()
@@ -222,19 +248,27 @@ object DiagnosticSnapshot {
             val pss = if (Build.VERSION.SDK_INT >= 23) dmi.totalPss else -1
             append("Process PSS=").append(pss).append("KB native=").append(dmi.nativePrivateDirty)
                 .append("KB dalvik=").append(dmi.dalvikPrivateDirty).append("KB\n")
+            if (pss > PSS_HEAVY_KB) findings?.add("[!] process memory heavy: PSS=${pss / 1024}MB")
         }
         runCatching {
-            append("Threads=").append(readProcStatusField("Threads")).append(" FDs=")
-                .append(File("/proc/self/fd").list()?.size ?: -1).append('\n')
+            val fds = File("/proc/self/fd").list()?.size ?: -1
+            append("Threads=").append(readProcStatusField("Threads")).append(" FDs=").append(fds).append('\n')
+            if (fds > FD_PRESSURE) findings?.add("[!] file descriptor pressure: FDs=$fds")
         }
     }
 
-    private fun storageSection(): String = buildString {
+    private fun storageSection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val sf = StatFs(ctx.filesDir.absolutePath)
-            append("DataDir avail=").append(sf.availableBytes / 1048576)
+            val availMb = sf.availableBytes / 1048576
+            append("DataDir avail=").append(availMb)
                 .append("MB total=").append(sf.totalBytes / 1048576).append("MB\n")
+            if (availMb < STORAGE_CRITICAL_MB) {
+                findings?.add("[!] storage critically low: data dir avail=${availMb}MB — installs/updates/db writes can fail")
+            } else if (availMb < STORAGE_LOW_MB) {
+                findings?.add("[i] storage low: data dir avail=${availMb}MB")
+            }
         }
         runCatching {
             append("CacheSize=").append(dirSize(ctx.cacheDir) / 1048576).append("MB\n")
@@ -244,7 +278,7 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun batterySection(): String = buildString {
+    private fun batterySection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
@@ -262,20 +296,26 @@ object DiagnosticSnapshot {
                     }
                 )
                 .append(" temp=").append(if (tenths > 0) (tenths / 10.0).toString() else "<unk>").append("C\n")
+            if (tenths >= BATTERY_HOT_TENTHS) findings?.add("[!] device hot: battery temp=${tenths / 10.0}C")
+            else if (tenths >= BATTERY_WARM_TENTHS) findings?.add("[i] battery warm: temp=${tenths / 10.0}C")
         }
         if (Build.VERSION.SDK_INT >= 29) runCatching {
             val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            append("Thermal=").append(thermalName(pm?.currentThermalStatus ?: 0)).append('\n')
+            val thermal = pm?.currentThermalStatus ?: 0
+            append("Thermal=").append(thermalName(thermal)).append('\n')
+            if (thermal >= PowerManager.THERMAL_STATUS_SEVERE) findings?.add("[!] thermal throttling: ${thermalName(thermal)}")
+            else if (thermal == PowerManager.THERMAL_STATUS_MODERATE) findings?.add("[i] thermal status moderate: ${thermalName(thermal)}")
         }
     }
 
-    private fun networkSection(): String = buildString {
+    private fun networkSection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
             val caps = cm?.getNetworkCapabilities(cm.activeNetwork)
             if (caps == null) {
                 append("Network <none>\n")
+                findings?.add("[!] no active network — update checks and report delivery will fail")
             } else {
                 val labels = mutableListOf<String>()
                 if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) labels.add("wifi")
@@ -285,21 +325,35 @@ object DiagnosticSnapshot {
                 append("Network ").append(labels.joinToString("+").ifEmpty { "other" })
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) append(" metered")
                 append('\n')
+                if (labels.contains("vpn")) findings?.add("[i] VPN transport active")
             }
         }
         // xgram: proxy presence only — never user/password/secret of the saved proxies
+        // xgram: DC states are collected first so the proxy finding can correlate them
+        val dcStates = mutableListOf<String>()
         runCatching {
-            append("Proxy enabled=").append(SharedConfig.isProxyEnabled())
+            for (acc in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+                if (UserConfig.getInstance(acc).isClientActivated) {
+                    dcStates.add("acc$acc=${connectionLabel(ConnectionsManager.getInstance(acc).connectionState)}")
+                }
+            }
+        }
+        var proxyEnabled = false
+        runCatching {
+            proxyEnabled = SharedConfig.isProxyEnabled()
+            append("Proxy enabled=").append(proxyEnabled)
                 .append(" saved=").append(SharedConfig.proxyList.size).append('\n')
         }
         runCatching {
-            val states = mutableListOf<String>()
-            for (acc in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
-                if (UserConfig.getInstance(acc).isClientActivated) {
-                    states.add("acc$acc=${connectionLabel(ConnectionsManager.getInstance(acc).connectionState)}")
-                }
+            if (dcStates.isNotEmpty()) append("DC link ").append(dcStates.joinToString(" ")).append('\n')
+        }
+        if (proxyEnabled) {
+            val notConnected = dcStates.filter { !it.substringAfter('=').endsWith("connected") }
+            if (notConnected.isEmpty()) {
+                findings?.add("[i] proxy enabled and every activated account reports connected")
+            } else {
+                findings?.add("[i] proxy enabled while ${notConnected.joinToString(" ")} — connectivity may depend on the proxy")
             }
-            if (states.isNotEmpty()) append("DC link ").append(states.joinToString(" ")).append('\n')
         }
     }
 
@@ -308,7 +362,7 @@ object DiagnosticSnapshot {
         else -> "state=$state"
     }
 
-    private fun exitHistorySection(): String = buildString {
+    private fun exitHistorySection(findings: MutableList<String>? = null): String = buildString {
         if (Build.VERSION.SDK_INT < 30) {
             append("unavailable (needs Android 11+)\n")
             return@buildString
@@ -322,9 +376,16 @@ object DiagnosticSnapshot {
             append("<none>\n")
             return@buildString
         }
+        var crashes = 0
+        var anrs = 0
+        var memoryKills = 0
         for (exit in exits) {
             runCatching {
-                append("reason=").append(exitReasonName(exit.reason))
+                val name = exitReasonName(exit.reason)
+                append("reason=").append(name)
+                if (name == "crash" || name == "native-crash") crashes++
+                else if (name == "anr") anrs++
+                else if (name == "low-memory") memoryKills++
                 val wall = runCatching { exit.timestamp }.getOrDefault(-1L)
                 if (wall > 0) append(" at=").append(Instant.ofEpochMilli(wall))
                 val desc = runCatching { exit.description }.getOrNull().orEmpty().take(300)
@@ -332,6 +393,10 @@ object DiagnosticSnapshot {
                 append('\n')
             }
         }
+        if (crashes >= 2) findings?.add("[!] repeated crashes: $crashes of the last ${exits.size} process exits — see 'recent exits' above")
+        else if (crashes == 1) findings?.add("[i] one recent process crash recorded — see 'recent exits' above")
+        if (anrs > 0) findings?.add("[!] ANR recorded in recent exits ($anrs)")
+        if (memoryKills > 0) findings?.add("[!] system killed the process for memory in recent exits ($memoryKills)")
     }
 
     private fun exitReasonName(reason: Int): String = when (reason) {
@@ -345,7 +410,7 @@ object DiagnosticSnapshot {
         else -> "reason=$reason"
     }
 
-    private fun dbHealthSection(): String = buildString {
+    private fun dbHealthSection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         val dirs = listOfNotNull(ctx.filesDir, ctx.getDatabasePath("x").parentFile).distinct()
         val dbs = dirs.flatMap { dir ->
@@ -359,6 +424,7 @@ object DiagnosticSnapshot {
             append(db.name).append(" size=").append(db.length() / 1048576).append("MB")
             if (db.length() > MAX_DB_CHECK_BYTES) {
                 append(" check=skipped(too big)\n")
+                findings?.add("[i] ${db.name} (${db.length() / 1048576}MB) too large for an integrity check — skipped")
                 continue
             }
             try {
@@ -370,12 +436,26 @@ object DiagnosticSnapshot {
                         if (cursor.moveToFirst()) cursor.getLong(0) else -1L
                     }
                     append(" quick_check=").append(check).append(" tables=").append(tables)
+                    if (check != "ok") findings?.add("[!] db ${db.name}: quick_check=$check — possible corruption")
                 }
             } catch (t: Throwable) {
                 append(" check=busy/failed(").append(t.javaClass.simpleName).append(')')
+                findings?.add("[i] ${db.name} integrity check unavailable (${t.javaClass.simpleName})")
             }
             append('\n')
         }
+    }
+
+    // xgram: findings render — hard problems first, informational notes second, and a clean
+    // device gets an explicit ok line so an empty analysis can never be mistaken for a bug
+    private fun renderFindings(findings: List<String>): String = buildString {
+        val problems = findings.filter { it.startsWith("[!]") }
+        val notes = findings.filter { it.startsWith("[i]") }
+        if (problems.isEmpty()) {
+            append("[ok] no hard problems flagged in memory, storage, battery/thermal, network, exits, db integrity or plugins\n")
+        }
+        for (problem in problems) append(problem).append('\n')
+        for (note in notes) append(note).append('\n')
     }
 
     private fun readProcStatusField(field: String): String = try {

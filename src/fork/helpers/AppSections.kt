@@ -81,10 +81,10 @@ object AppSections {
         "feedback" to listOf("feedback"),
     )
 
-    fun build(): String = buildString {
+    fun build(findings: MutableList<String>? = null): String = buildString {
         append("### app sections\n```text\n")
         append(liveProxyLine()).append('\n')
-        append(livePluginsLine()).append('\n')
+        append(livePluginsLine(findings)).append('\n')
         append(liveAiLine()).append('\n')
         append(liveArchiveLine()).append('\n')
         append(liveCloudLine()).append('\n')
@@ -141,7 +141,7 @@ object AppSections {
         "proxy   : state unavailable (${t.javaClass.simpleName})"
     }
 
-    private fun livePluginsLine(): String {
+    private fun livePluginsLine(findings: MutableList<String>? = null): String {
         // #if PLUGINS
         return try {
             val parts = mutableListOf<String>()
@@ -151,6 +151,9 @@ object AppSections {
             val running = list.count { it.running }
             val failed = list.count { it.failure != null }
             if (list.isNotEmpty()) parts.add("enabled=$enabled running=$running failed=$failed")
+            // xgram: findings ride along for the analysis block — plugin ids themselves stay on
+            // the plugins line above, never in the finding text
+            if (failed > 0) findings?.add("[!] $failed plugin(s) failed to load — see the plugins line above")
             val detail = list.take(12).joinToString(" ") { p ->
                 runCatching {
                     val id = p.manifest.id ?: p.id
@@ -166,9 +169,12 @@ object AppSections {
             if (detail.isNotEmpty()) parts.add(detail)
             if (PluginManager.safeMode) {
                 parts.add("SAFE_MODE=${PluginManager.safeModeReason?.name ?: "on"}")
+                findings?.add("[!] plugin safe mode active (${PluginManager.safeModeReason?.name ?: "unknown"}) — all plugins are suspended")
             }
             runCatching {
-                parts.add("crashlog=" + (if (PluginCrashLog.text().isNotBlank()) "yes" else "no"))
+                val crashText = PluginCrashLog.text()
+                parts.add("crashlog=" + (if (crashText.isNotBlank()) "yes" else "no"))
+                if (crashText.isNotBlank()) findings?.add("[i] plugin crash log has entries — its tail ships as a report chunk")
             }
             "plugins : " + parts.joinToString(" ")
         } catch (t: Throwable) {
