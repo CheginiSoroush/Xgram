@@ -8,6 +8,7 @@ import com.xgram.helpers.update.UpdateHelper
 import org.json.JSONArray
 import org.json.JSONObject
 import org.telegram.messenger.BuildVars
+import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.Utilities
 import java.io.RandomAccessFile
@@ -55,6 +56,7 @@ object FeedbackReporter {
     private const val PLUGIN_CRASH_TAIL_LINES = 120
 
     private val startupOnce = AtomicBoolean(false)
+    private val manualInFlight = AtomicBoolean(false)
 
     @JvmStatic
     fun configured(): Boolean = REPORT_TOKEN.isNotBlank()
@@ -97,7 +99,37 @@ object FeedbackReporter {
 
     private fun trySendDiagnostics() {
         if (System.currentTimeMillis() - XgConfig.FEEDBACK_DIAG_LAST_TS.value < DIAG_WINDOW_MS) return
-        try {
+        sendFullDiagnostics()
+    }
+
+    /**
+     * xgram: manual "send now" from the in-app Analysis screen — the same full snapshot the
+     * auto pipeline posts, sent immediately because the user tapped the button (this bypasses
+     * the 6-hour auto window, which exists to bound silence-traffic, not explicit requests).
+     * Everything else is identical: redaction, chunking, dedupe of any pending crash report
+     * and the window timestamp is consumed on a confirmed post. Never throws; runs on its own
+     * thread and answers on the UI thread.
+     */
+    fun sendNow(callback: (Boolean) -> Unit) {
+        if (!configured() || !manualInFlight.compareAndSet(false, true)) {
+            callback(false)
+            return
+        }
+        Thread {
+            var ok = false
+            try {
+                trySendCrash()
+                ok = sendFullDiagnostics()
+            } finally {
+                manualInFlight.set(false)
+            }
+            AndroidUtilities.runOnUIThread { callback(ok) }
+        }.start()
+    }
+
+    /** xgram: the full-snapshot post — one issue + best-effort chunks; true only on a confirmed post */
+    private fun sendFullDiagnostics(): Boolean {
+        return try {
             val version = try {
                 UpdateHelper.getVersionInfoString()
             } catch (_: Throwable) {
@@ -109,15 +141,15 @@ object FeedbackReporter {
             // xgram: the auto-report label may not exist yet — retry once without it
             if (response.code == 422) response = post(title, body, withLabel = false)
             if (response.code !in 200..299) {
-                FileLog.e("xg feedback: auto diagnostics failed — " + describeFailure(response))
-                return
+                FileLog.e("xg feedback: diagnostics failed — " + describeFailure(response))
+                return false
             }
             // xgram: window consumed on the confirmed post — chunks are best-effort riders
             XgConfig.FEEDBACK_DIAG_LAST_TS.value = System.currentTimeMillis()
             val issueNumber = parseIssueNumber(response)
             if (issueNumber == null) {
-                FileLog.e("xg feedback: auto diagnostics issue number missing in response")
-                return
+                FileLog.e("xg feedback: diagnostics issue number missing in response")
+                return false
             }
             val chunks = buildChunks(
                 DiagnosticSnapshot.readCrashHead(DIAG_CRASH_HEAD_CHARS)?.let { LogRedactor.redact(it) },
@@ -129,13 +161,15 @@ object FeedbackReporter {
             for (chunk in chunks) {
                 val result = postComment(issueNumber, chunk)
                 if (result.code !in 200..299) {
-                    FileLog.e("xg feedback: auto diagnostics chunk failed — " + describeFailure(result))
+                    FileLog.e("xg feedback: diagnostics chunk failed — " + describeFailure(result))
                     break
                 }
             }
-            FileLog.d("xg feedback: auto diagnostics sent (${chunks.size} chunks)")
+            FileLog.d("xg feedback: diagnostics sent (${chunks.size} chunks)")
+            true
         } catch (t: Throwable) {
-            FileLog.e("xg feedback: auto diagnostics failed", t)
+            FileLog.e("xg feedback: diagnostics failed", t)
+            false
         }
     }
 

@@ -90,6 +90,30 @@ object DiagnosticSnapshot {
         }
     }
 
+    /**
+     * xgram: the in-app Analysis screen consumes the same single pass the report runs, but
+     * sectioned for UI rendering. Returns an ordered key -> body map ("device", "memory",
+     * "storage", "battery", "network", "apps", "exits", "db") plus a final "analysis" entry
+     * holding the rendered findings ([!] problems first, [i] notes, [ok] on a clean device).
+     * Findings are collected by the very same section builders the report uses — one pass,
+     * never a second collection round, so the screen always matches what the dev receives.
+     */
+    fun buildUiSections(findings: MutableList<String>): LinkedHashMap<String, String> {
+        val out = LinkedHashMap<String, String>()
+        out["device"] = identitySection()
+        out["memory"] = memorySection(findings)
+        out["storage"] = storageSection(findings)
+        out["battery"] = batterySection(findings)
+        out["network"] = networkSection(findings)
+        // xgram: strip the report-level markdown wrapper — the screen renders cards, not fences
+        val rawApps = AppSections.build(findings)
+        out["apps"] = rawApps.substringAfter("```text\n", rawApps).substringBeforeLast("```").trim()
+        out["exits"] = exitHistorySection(findings)
+        out["db"] = dbHealthSection(findings)
+        out["analysis"] = renderFindings(findings)
+        return out
+    }
+
     fun buildConfigDump(): String = buildString {
         append("### xgram config snapshot (registered items at report time)\n```text\n")
         XgConfig.items

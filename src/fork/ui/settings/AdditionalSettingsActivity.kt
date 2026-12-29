@@ -132,6 +132,19 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         items.add(UItem.asButton(BUTTON_COPY_SYSINFO, R.drawable.xgram_about, LocaleController.getString(R.string.XgLogsCopySystemInfo)))
         items.add(UItem.asShadow(null))
 
+        // xgram: the Analysis screen — the same snapshot the diagnostics pipeline ships, live
+        // on the device (verdict, sections, send-now); the screen registers its own PAGE too
+        items.add(
+            mkTwoLineEntry(
+                BUTTON_ANALYSIS,
+                R.drawable.xgram_activity,
+                LocaleController.getString(R.string.XgAnalysis),
+                LocaleController.getString(R.string.XgAnalysisRowInfo),
+                chevron = true,
+            )
+        )
+        items.add(UItem.asShadow(null))
+
         items.add(
             mkTwoLineCheckItem(
                 TOGGLE_SETTINGS_WEB_LINKS,
@@ -220,6 +233,8 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
             }
 
             BUTTON_DONATE -> presentFragment(DonateActivity())
+
+            BUTTON_ANALYSIS -> presentFragment(AnalysisActivity())
 
             BUTTON_CHANNEL_LINK -> Browser.openUrl(context ?: return, com.xgram.helpers.ChannelReminderHelper.CHANNEL_URL)
 
@@ -488,6 +503,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         private val BUTTON_CHANNEL_LINK = XgUtils.generateId()
         private val BUTTON_GITHUB = XgUtils.generateId()
         private val BUTTON_COPY_SYSINFO = XgUtils.generateId()
+        private val BUTTON_ANALYSIS = XgUtils.generateId()
         private val TOGGLE_SETTINGS_WEB_LINKS = XgUtils.generateId()
 
         @JvmField
@@ -499,6 +515,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
             factory = ::AdditionalSettingsActivity,
             entries = listOf(
                 SearchRegistry.Entry("copy-system-info", R.string.XgLogsCopySystemInfo, BUTTON_COPY_SYSINFO),
+                SearchRegistry.Entry("about-analysis", R.string.XgAnalysis, BUTTON_ANALYSIS),
                 SearchRegistry.Entry("channel", R.string.XgAboutChannel, BUTTON_CHANNEL_LINK),
                 SearchRegistry.Entry("github", R.string.XgAboutGitHub, BUTTON_GITHUB),
                 SearchRegistry.Entry("logs-enabled", R.string.XgLogsEnabled, TOGGLE_LOGS_ENABLED),

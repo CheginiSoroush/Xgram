@@ -4,6 +4,7 @@ import android.content.Intent
 import com.xgram.helpers.security.ParanoiaHelper
 import com.xgram.helpers.security.PasscodeHelper
 import com.xgram.ui.settings.AdditionalSettingsActivity
+import com.xgram.ui.settings.AnalysisActivity
 import com.xgram.ui.settings.AiEditorSettingsActivity
 import com.xgram.ui.settings.AiSettingsActivity
 import com.xgram.ui.settings.AiSummarySettingsActivity
@@ -63,6 +64,9 @@ object SearchRegistry {
     private val pages: List<Page> by lazy {
         listOf(
             AdditionalSettingsActivity.PAGE,
+            // xgram: in-app Analysis screen — the self-check the diagnostics pipeline sends,
+            // rendered live; slug "analysis" is reserved here (the about page links to it)
+            AnalysisActivity.PAGE,
             com.xgram.ui.spoof.DeviceSpoofSettingsActivity.PAGE,
             CacheManagementSettingsActivity.PAGE,
             XgSettingsActivity.PAGE,
