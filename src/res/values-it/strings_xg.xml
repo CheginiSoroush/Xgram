@@ -140,6 +140,7 @@
     <string name="XgAnalysisBuilding">Raccolta dati…</string>
     <string name="XgAnalysisCopied">Analisi copiata</string>
     <string name="XgAnalysisCopy">Copia rapporto</string>
+    <string name="XgAnalysisShare">Condividi rapporto</string>
     <string name="XgAnalysisJustNow">proprio ora</string>
     <string name="XgAnalysisLastReport">Ultimo rapporto automatico: %1$s</string>
     <string name="XgAnalysisNever">mai</string>

@@ -239,7 +239,7 @@ class AnalysisActivity : SettingsPageActivity() {
         setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
     }
 
-    private fun bodyView(ctx: Context, value: CharSequence, mono: Boolean, colorKey: String): TextView =
+    private fun bodyView(ctx: Context, value: CharSequence, mono: Boolean, colorKey: Int): TextView =
         TextView(ctx).apply {
             setTextColor(Theme.getColor(colorKey))
             setTextSize(TypedValue.COMPLEX_UNIT_DIP, if (mono) 12.5f else 13f)

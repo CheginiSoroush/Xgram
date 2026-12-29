@@ -72,7 +72,7 @@ object DiagnosticSnapshot {
     private const val CONFIG_HEAVY_CUSTOMIZED = 20
 
     fun buildCompact(): String = buildString {
-        append("### runtime\n```text\n")
+        append("### runtime — وضعیت زندهٔ دستگاه\n```text\n")
         append(memorySection())
         append(batterySection())
         append(networkSection())
@@ -85,18 +85,18 @@ object DiagnosticSnapshot {
         // history (AnalysisHistory) so the report can carry the trend, not just this frame
         val metrics = LinkedHashMap<String, Long>()
         return buildString {
-            append("### identity\n```text\n").append(identitySection(findings)).append("```\n\n")
-            append("### runtime\n```text\n")
+            append("### identity — شناسنامهٔ دستگاه\n```text\n").append(identitySection(findings)).append("```\n\n")
+            append("### runtime — وضعیت زندهٔ دستگاه\n```text\n")
             append(memorySection(findings, metrics))
             append(storageSection(findings, metrics))
             append(batterySection(findings, metrics))
             append(networkSection(findings, metrics))
             append("```\n\n")
-            append("### recent exits\n```text\n").append(exitHistorySection(findings, metrics)).append("```\n\n")
-            append("### db health (structure only)\n```text\n").append(dbHealthSection(findings, metrics)).append("```\n\n")
+            append("### recent exits — بستن‌های اخیر برنامه\n```text\n").append(exitHistorySection(findings, metrics)).append("```\n\n")
+            append("### db health (structure only) — سلامت دیتابیس\n```text\n").append(dbHealthSection(findings, metrics)).append("```\n\n")
             // xgram: presence/size of the fork's own debug artifacts — the files a triage round
             // would ask about next anyway (crash log? heap dump? file log on?)
-            append("### debug artifacts\n```text\n").append(debugArtifactsSection(findings, metrics)).append("```\n\n")
+            append("### debug artifacts — فایل‌های عیب‌یابی\n```text\n").append(debugArtifactsSection(findings, metrics)).append("```\n\n")
             // xgram: every functional domain of the fork reports its live state — the manifest
             // inside AppSections guarantees no section can be missing from the report, and the
             // stateful domains contribute their own findings (proxy consistency, cloud sync
@@ -105,7 +105,7 @@ object DiagnosticSnapshot {
             // xgram: the analysis block interprets the raw sections above — problems ([!]) first,
             // informational notes ([i]) second — computed during the same single pass, never a
             // second collection round; the config line puts customization depth in front of triage
-            append("### analysis (auto-interpreted)\n```text\n")
+            append("### analysis (auto-interpreted) — تحلیل خودکار به زبان ساده\n```text\n")
             append(configStatsLine(findings, metrics))
             append(renderFindings(findings))
             append("```\n")
@@ -114,7 +114,7 @@ object DiagnosticSnapshot {
             // the direction of travel ships with the report and lives on in the Analysis screen
             val trend = AnalysisHistory.recordAndRender(findings, metrics)
             if (trend.isNotBlank()) {
-                append("### analysis history (trend)\n```text\n").append(trend).append("```\n")
+                append("### analysis history (trend) — تاریخچه و روند\n```text\n").append(trend).append("```\n")
             }
         }
     }
@@ -153,7 +153,7 @@ object DiagnosticSnapshot {
     }
 
     fun buildConfigDump(): String = buildString {
-        append("### xgram config snapshot (registered items at report time)\n```text\n")
+        append("### xgram config snapshot (registered items at report time) — تنظیمات غیرپیش‌فرض\n```text\n")
         XgConfig.items
             .sortedBy { it.key }
             .forEach { item -> append(describeItem(item)).append('\n') }
@@ -267,7 +267,7 @@ object DiagnosticSnapshot {
             // xgram: an update minutes before the report explains "it broke after updating" —
             // flag fresh installs so post-update transients are not chased as regressions
             if (System.currentTimeMillis() - pi.lastUpdateTime in 0 until FRESH_INSTALL_MS) {
-                findings?.add("[i] app installed/updated within the last 2 hours — some symptoms may be post-update transients")
+                findings?.add("[i] برنامه در دو ساعت اخیر نصب یا به‌روزرسانی شده — بعضی رفتارهای عجیب ممکن است موقتی و مربوط به همین به‌روزرسانی باشد")
             }
             val installer = if (Build.VERSION.SDK_INT >= 30) {
                 runCatching { pm.getInstallSourceInfo(pkg).installingPackageName }.getOrNull()
@@ -307,8 +307,8 @@ object DiagnosticSnapshot {
                 .append("MB low=").append(mi.lowMemory)
                 .append(" threshold=").append(mi.threshold / 1048576).append("MB\n")
             metrics?.put("ramAvailMb", availMb)
-            if (mi.lowMemory) findings?.add("[!] device reports a low-memory state right now")
-            else if (availMb < RAM_LOW_MB) findings?.add("[!] device RAM low: avail=${availMb}MB")
+            if (mi.lowMemory) findings?.add("[!] گوشی همین حالا در وضعیت کمبود جدی حافظه است")
+            else if (availMb < RAM_LOW_MB) findings?.add("[!] حافظهٔ آزاد گوشی کم است: فقط ${availMb}MB از رم آزاد است")
         }
         runCatching {
             val dmi = Debug.MemoryInfo()
@@ -317,14 +317,14 @@ object DiagnosticSnapshot {
             append("Process PSS=").append(pss).append("KB native=").append(dmi.nativePrivateDirty)
                 .append("KB dalvik=").append(dmi.dalvikPrivateDirty).append("KB\n")
             if (pss >= 0) metrics?.put("pssKb", pss.toLong())
-            if (pss > PSS_HEAVY_KB) findings?.add("[!] process memory heavy: PSS=${pss / 1024}MB")
-            else if (pss > PSS_ELEVATED_KB) findings?.add("[i] process memory elevated: PSS=${pss / 1024}MB")
+            if (pss > PSS_HEAVY_KB) findings?.add("[!] خودِ برنامه حافظهٔ زیادی گرفته است: ${pss / 1024}MB")
+            else if (pss > PSS_ELEVATED_KB) findings?.add("[i] مصرف حافظهٔ برنامه بالاتر از حالت عادی است: ${pss / 1024}MB")
         }
         runCatching {
             val fds = File("/proc/self/fd").list()?.size ?: -1
             append("Threads=").append(readProcStatusField("Threads")).append(" FDs=").append(fds).append('\n')
             if (fds >= 0) metrics?.put("fds", fds.toLong())
-            if (fds > FD_PRESSURE) findings?.add("[!] file descriptor pressure: FDs=$fds")
+            if (fds > FD_PRESSURE) findings?.add("[!] شمار فایل‌های بازِ برنامه خیلی بیشتر از حالت عادی است: $fds")
         }
     }
 
@@ -337,9 +337,9 @@ object DiagnosticSnapshot {
                 .append("MB total=").append(sf.totalBytes / 1048576).append("MB\n")
             metrics?.put("storageAvailMb", availMb)
             if (availMb < STORAGE_CRITICAL_MB) {
-                findings?.add("[!] storage critically low: data dir avail=${availMb}MB — installs/updates/db writes can fail")
+                findings?.add("[!] فضای خالی حافظهٔ گوشی خیلی کم است: فقط ${availMb}MB — نصب، به‌روزرسانی و نوشتن دیتابیس ممکن است خراب شود")
             } else if (availMb < STORAGE_LOW_MB) {
-                findings?.add("[i] storage low: data dir avail=${availMb}MB")
+                findings?.add("[i] فضای خالی حافظهٔ گوشی کم است: ${availMb}MB")
             }
         }
         runCatching {
@@ -347,14 +347,14 @@ object DiagnosticSnapshot {
             append("CacheSize=").append(cacheMb).append("MB\n")
             metrics?.put("cacheMb", cacheMb)
             if (cacheMb >= CACHE_LARGE_MB) {
-                findings?.add("[i] app cache is large (${cacheMb}MB) — clearing it frees space and cannot lose user data")
+                findings?.add("[i] کش برنامه بزرگ شده است (${cacheMb}MB) — پاک‌کردنش جا خالی می‌کند و به داده‌های شما آسیب نمی‌زند")
             }
         }
         runCatching {
             val state = Environment.getExternalStorageState()
             append("External ").append(state).append('\n')
             if (state != Environment.MEDIA_MOUNTED) {
-                findings?.add("[!] external storage not mounted ($state) — saving media and downloads will fail")
+                findings?.add("[!] حافظهٔ جانبی گوشی در دسترس نیست ($state) — ذخیرهٔ رسانه‌ها و دانلودها خراب می‌شود")
             }
         }
     }
@@ -379,10 +379,10 @@ object DiagnosticSnapshot {
                 .append(" temp=").append(if (tenths > 0) (tenths / 10.0).toString() else "<unk>").append("C\n")
             if (level >= 0) metrics?.put("battLevel", level.toLong())
             if (tenths > 0) metrics?.put("battTempTenths", tenths.toLong())
-            if (tenths >= BATTERY_HOT_TENTHS) findings?.add("[!] device hot: battery temp=${tenths / 10.0}C")
-            else if (tenths >= BATTERY_WARM_TENTHS) findings?.add("[i] battery warm: temp=${tenths / 10.0}C")
+            if (tenths >= BATTERY_HOT_TENTHS) findings?.add("[!] گوشی داغ است: دمای باتری ${tenths / 10.0} درجه")
+            else if (tenths >= BATTERY_WARM_TENTHS) findings?.add("[i] باتری کمی گرم است: ${tenths / 10.0} درجه")
             if (level in 0..BATTERY_LOW_PCT && plugged == 0) {
-                findings?.add("[i] battery low ($level%) and unplugged — background work may be cut short")
+                findings?.add("[i] باتری کم است ($level%) و گوشی به شارژ وصل نیست — کارهای پس‌زمینه ممکن است نیمه‌کاره بمانند")
             }
         }
         if (Build.VERSION.SDK_INT >= 29) runCatching {
@@ -390,13 +390,13 @@ object DiagnosticSnapshot {
             val thermal = pm?.currentThermalStatus ?: 0
             append("Thermal=").append(thermalName(thermal)).append('\n')
             if (thermal >= 0) metrics?.put("thermal", thermal.toLong())
-            if (thermal >= PowerManager.THERMAL_STATUS_SEVERE) findings?.add("[!] thermal throttling: ${thermalName(thermal)}")
-            else if (thermal == PowerManager.THERMAL_STATUS_MODERATE) findings?.add("[i] thermal status moderate: ${thermalName(thermal)}")
+            if (thermal >= PowerManager.THERMAL_STATUS_SEVERE) findings?.add("[!] گوشی به‌خاطر گرما مجبور به کند شدن است (${thermalName(thermal)}) — اندروید عمداً سرعت را کم می‌کند تا خنک شود")
+            else if (thermal == PowerManager.THERMAL_STATUS_MODERATE) findings?.add("[i] گوشی رو به گرم شدن است (${thermalName(thermal)})")
             // xgram: power saver is the OS deliberately starving us — explain delayed pushes/downloads
             if (pm?.isPowerSaveMode == true) {
                 append("PowerSaver=on\n")
                 metrics?.put("powerSaver", 1L)
-                findings?.add("[i] OS power saver active — background connections, push timing and downloads are restricted")
+                findings?.add("[i] صرفه‌جویی باتری اندروید روشن است — اتصال پس‌زمینه، رسیدن پیام‌ها و دانلودها محدود می‌شوند")
             } else {
                 append("PowerSaver=off\n")
                 metrics?.put("powerSaver", 0L)
@@ -409,7 +409,7 @@ object DiagnosticSnapshot {
             val exempt = pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true
             append("BatteryOpt=").append(if (exempt) "exempt" else "optimized").append('\n')
             metrics?.put("battOpt", if (exempt) 1L else 0L)
-            if (!exempt) findings?.add("[i] app is battery-optimized — Android may delay background pushes and reconnects; exempting the app helps")
+            if (!exempt) findings?.add("[i] برنامه در فهرست بهینه‌سازی باتری اندروید است — ممکن است پیام‌های پس‌زمینه دیر برسند؛ معاف کردن برنامه از بهینه‌سازی کمک می‌کند")
         }
     }
 
@@ -421,7 +421,7 @@ object DiagnosticSnapshot {
             if (caps == null) {
                 append("Network <none>\n")
                 metrics?.put("netValidated", 0L)
-                findings?.add("[!] no active network — update checks and report delivery will fail")
+                findings?.add("[!] گوشی به اینترنت وصل نیست — بررسی به‌روزرسانی و ارسال گزارش خراب می‌شود")
             } else {
                 val labels = mutableListOf<String>()
                 if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) labels.add("wifi")
@@ -434,11 +434,11 @@ object DiagnosticSnapshot {
                 metrics?.put("netValidated", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) 1L else 0L)
                 metrics?.put("netMetered", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) 0L else 1L)
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
-                    findings?.add("[!] network marked unvalidated — captive portal or broken uplink; requests will fail or hang")
+                    findings?.add("[!] اینترنت وصل است ولی تأیید نشده — احتمالاً صفحهٔ ورود وای‌فای باز است یا اتصال قطع است؛ درخواست‌ها ممکن است بلاتکلیف بمانند")
                 } else if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
-                    findings?.add("[i] connection is metered — metered-sensitive downloads may wait for wifi")
+                    findings?.add("[i] اینترنت حجم‌محدود است (دادهٔ موبایل) — بعضی دانلودها صبر می‌کنند تا وای‌فای وصل شود")
                 }
-                if (labels.contains("vpn")) findings?.add("[i] VPN transport active")
+                if (labels.contains("vpn")) findings?.add("[i] ترافیک برنامه از VPN می‌گذرد")
             }
         }
         // xgram: proxy presence only — never user/password/secret of the saved proxies
@@ -468,12 +468,12 @@ object DiagnosticSnapshot {
         if (proxyEnabled) {
             val notConnected = dcStates.filter { !it.substringAfter('=').endsWith("connected") }
             if (notConnected.isEmpty()) {
-                findings?.add("[i] proxy enabled and every activated account reports connected")
+                findings?.add("[i] پروکسی روشن است و همهٔ حساب‌های فعال وصل‌اند")
             } else {
-                findings?.add("[i] proxy enabled while ${notConnected.joinToString(" ")} — connectivity may depend on the proxy")
+                findings?.add("[i] پروکسی روشن است ولی این حساب‌ها وصل نیستند: ${notConnected.joinToString(" ")} — وصل شدن شاید فقط با پروکسی ممکن باشد")
             }
         } else if (dcStates.isNotEmpty() && dcStates.none { it.substringAfter('=').endsWith("connected") }) {
-            findings?.add("[!] no activated account reports a connected DC — sending/receiving is stalled right now")
+            findings?.add("[!] هیچ‌کدام از حساب‌های فعال به سرور وصل نیستند — الان فرستادن و گرفتن پیام متوقف است")
         }
     }
 
@@ -523,11 +523,11 @@ object DiagnosticSnapshot {
                 append('\n')
             }
         }
-        if (crashes >= 2) findings?.add("[!] repeated crashes: $crashes of the last ${exits.size} process exits — see 'recent exits' above")
-        else if (crashes == 1) findings?.add("[i] one recent process crash recorded — see 'recent exits' above")
-        if (anrs > 0) findings?.add("[!] ANR recorded in recent exits ($anrs)")
-        if (memoryKills > 0) findings?.add("[!] system killed the process for memory in recent exits ($memoryKills)")
-        if (excessive > 0) findings?.add("[i] system flagged excessive resource usage in recent exits ($excessive)")
+        if (crashes >= 2) findings?.add("[!] برنامه پشت‌سرهم خراب شده است: $crashes خرابی در ${exits.size} بستنِ اخیر — جزئیات در بخش بستن‌های اخیر")
+        else if (crashes == 1) findings?.add("[i] یک بار خرابی در بستن‌های اخیر ثبت شده — جزئیات در بخش بستن‌های اخیر")
+        if (anrs > 0) findings?.add("[!] برنامه اخیراً جواب نداده و اندروید مجبور به بستن آن شده است ($anrs بار)")
+        if (memoryKills > 0) findings?.add("[!] اندروید برنامه را به‌خاطر کمبود حافظه بسته است ($memoryKills بار)")
+        if (excessive > 0) findings?.add("[i] اندروید مصرف بیش‌ازحد منابع برنامه را علامت زده است ($excessive بار)")
         if (metrics != null) {
             metrics["exitsSeen"] = exits.size.toLong()
             metrics["exitCrashes"] = crashes.toLong()
@@ -540,7 +540,7 @@ object DiagnosticSnapshot {
             val times = exitTimes.sorted()
             val loop = times.maxOfOrNull { start -> times.count { it in start..start + CRASH_LOOP_WINDOW_MS } } ?: 0
             if (loop >= CRASH_LOOP_COUNT) {
-                findings?.add("[!] restart loop suspected: $loop exits within 10 minutes — see 'recent exits' above")
+                findings?.add("[!] برنامه مدام باز و بسته می‌شود: $loop بار در 10 دقیقه — جزئیات در بخش بستن‌های اخیر")
             }
         }
     }
@@ -571,18 +571,18 @@ object DiagnosticSnapshot {
         for (db in dbs) {
             append(db.name).append(" size=").append(db.length() / 1048576).append("MB")
             if (db.length() >= DB_LARGE_MB * 1048576) {
-                findings?.add("[i] ${db.name} is large (${db.length() / 1048576}MB) — long history; operations touching it get slower")
+                findings?.add("[i] دیتابیس ${db.name} بزرگ شده است (${db.length() / 1048576}MB) — با گذر زمان کار با آن کندتر می‌شود")
             }
             runCatching {
                 val wal = File(db.absolutePath + "-wal")
                 if (wal.isFile && wal.length() >= WAL_LARGE_MB * 1048576) {
                     walBig++
-                    findings?.add("[i] WAL journal of ${db.name} is ${wal.length() / 1048576}MB — a checkpoint has not run recently")
+                    findings?.add("[i] ژورنال دیتابیس ${db.name} به ${wal.length() / 1048576}MB رسیده — پاک‌سازی خودکار آن مدتی انجام نشده")
                 }
             }
             if (db.length() > MAX_DB_CHECK_BYTES) {
                 append(" check=skipped(too big)\n")
-                findings?.add("[i] ${db.name} (${db.length() / 1048576}MB) too large for an integrity check — skipped")
+                findings?.add("[i] دیتابیس ${db.name} (${db.length() / 1048576}MB) برای بررسی سلامت خیلی بزرگ است — بررسی رد شد")
                 continue
             }
             try {
@@ -596,12 +596,12 @@ object DiagnosticSnapshot {
                     append(" quick_check=").append(check).append(" tables=").append(tables)
                     if (check != "ok") {
                         badDbs++
-                        findings?.add("[!] db ${db.name}: quick_check=$check — possible corruption")
+                        findings?.add("[!] دیتابیس ${db.name} سالم نیست (نتیجهٔ بررسی: $check) — احتمال خرابی جدی")
                     }
                 }
             } catch (t: Throwable) {
                 append(" check=busy/failed(").append(t.javaClass.simpleName).append(')')
-                findings?.add("[i] ${db.name} integrity check unavailable (${t.javaClass.simpleName})")
+                findings?.add("[i] بررسی سلامت دیتابیس ${db.name} ممکن نشد (${t.javaClass.simpleName})")
             }
             append('\n')
         }
@@ -622,7 +622,7 @@ object DiagnosticSnapshot {
             if (crashKb > 0) {
                 append("CrashLog ").append(crashKb).append("KB mtime=")
                     .append(Instant.ofEpochMilli(crash.lastModified())).append('\n')
-                findings?.add("[i] crash log present (${crashKb}KB) — its head ships with the report")
+                findings?.add("[i] لاگ خرابی روی گوشی موجود است (${crashKb}KB) — ابتدای آن همراه گزارش ارسال می‌شود")
             } else {
                 append("CrashLog <none>\n")
             }
@@ -635,9 +635,9 @@ object DiagnosticSnapshot {
                 val mb = heapMb
                 append("HeapDump ").append(mb).append("MB\n")
                 if (mb >= HEAP_DUMP_LARGE_MB) {
-                    findings?.add("[!] heap dump present (${mb}MB) — evidence of a past OOM and it eats storage; clearing logs removes it")
+                    findings?.add("[!] فایل حافظهٔ برنامه (heap dump) موجود است (${mb}MB) — نشانهٔ کم‌آوردن حافظه در گذشته و جای زیادی می‌گیرد؛ با پاک کردن لاگ‌ها حذف می‌شود")
                 } else {
-                    findings?.add("[i] heap dump present (${mb}MB) — evidence of a past OOM")
+                    findings?.add("[i] فایل حافظهٔ برنامه (heap dump) موجود است (${mb}MB) — نشانهٔ کم‌آوردن حافظه در گذشته")
                 }
             } else {
                 append("HeapDump <none>\n")
@@ -647,7 +647,7 @@ object DiagnosticSnapshot {
             if (LogsHelper.isEnabled()) {
                 val log = LogsHelper.currentLogFile()
                 append("FilesLog on ").append(log?.let { (it.length() / 1024).toString() + "KB" } ?: "<no file>").append('\n')
-                findings?.add("[i] file logging is enabled — app log tail ships with the report")
+                findings?.add("[i] نوشتن لاگ روی فایل روشن است — آخر لاگ همراه گزارش ارسال می‌شود")
             } else {
                 append("FilesLog off\n")
             }
@@ -655,7 +655,7 @@ object DiagnosticSnapshot {
         runCatching {
             if (NotificationDebugHelper.isEnabled()) {
                 append("NotifyDebug on\n")
-                findings?.add("[i] notification debug logging is enabled — push-drop diagnostics live in FileLog")
+                findings?.add("[i] لاگ اشکال‌زدایی اعلان‌ها روشن است — جزئیات پیام‌های نرسیده در لاگ ثبت می‌شود")
             } else {
                 append("NotifyDebug off\n")
             }
@@ -670,11 +670,11 @@ object DiagnosticSnapshot {
         metrics?.put("configCustomized", customized.toLong())
         metrics?.put("configTotal", total.toLong())
         if (customized >= CONFIG_HEAVY_CUSTOMIZED) {
-            findings?.add("[i] config heavily customized ($customized of $total items) — correlate misbehavior with recent setting changes")
+            findings?.add("[i] تنظیمات برنامه خیلی دست‌کاری شده است ($customized از $total مورد) — اگر رفتار عجیب است، ردش احتمالاً به تغییرهای اخیر تنظیمات می‌رسد")
         }
-        "config: $customized/$total items customized\n"
+        "تنظیمات: $customized/$total مورد تغییر کرده\n"
     } catch (t: Throwable) {
-        "config: state unavailable (${t.javaClass.simpleName})\n"
+        "تنظیمات: وضعیت در دسترس نیست (${t.javaClass.simpleName})\n"
     }
 
     // xgram: findings render — hard problems first, informational notes second, and a clean
@@ -683,7 +683,7 @@ object DiagnosticSnapshot {
         val problems = findings.filter { it.startsWith("[!]") }
         val notes = findings.filter { it.startsWith("[i]") }
         if (problems.isEmpty()) {
-            append("[ok] no hard problems flagged in identity, memory, storage, battery/thermal/power, network, exits, db integrity, debug artifacts, plugins or the app-domain lines\n")
+            append("[ok] هیچ مشکل جدی‌ای دیده نشد — دستگاه، حافظه، فضا، باتری، شبکه، بستن‌های اخیر، دیتابیس، پلاگین‌ها و بخش‌های برنامه همه سالم‌اند\n")
         }
         for (problem in problems) append(problem).append('\n')
         for (note in notes) append(note).append('\n')

@@ -42,31 +42,31 @@ object AnalysisHistory {
     private class Metric(val label: String, val unit: String, val epsilon: Long, val badWhenRising: Int)
 
     private val METRICS = mapOf(
-        "ramAvailMb" to Metric("RAM avail", "MB", 64, -1),
-        "pssKb" to Metric("process PSS", "MB", 32768, 1),
-        "fds" to Metric("FDs", "", 25, 1),
-        "storageAvailMb" to Metric("data dir avail", "MB", 128, -1),
-        "cacheMb" to Metric("app cache", "MB", 32, 1),
-        "battTempTenths" to Metric("battery temp", "C", 15, 1),
-        "dcConnected" to Metric("connected accounts", "", 1, -1),
-        "exitCrashes" to Metric("recent exits: crashes", "", 1, 1),
-        "exitAnrs" to Metric("recent exits: ANRs", "", 1, 1),
-        "exitLowMem" to Metric("recent exits: memory kills", "", 1, 1),
-        "dbBad" to Metric("db integrity failures", "", 1, 1),
-        "dbWalBig" to Metric("large WAL journals", "", 1, 1),
-        "crashLogKb" to Metric("crash log", "KB", 64, 1),
-        "heapDumpMb" to Metric("heap dump", "MB", 8, -1),
-        "configCustomized" to Metric("customized config items", "", 1, 0),
+        "ramAvailMb" to Metric("رم آزاد گوشی", "MB", 64, -1),
+        "pssKb" to Metric("حافظهٔ برنامه", "MB", 32768, 1),
+        "fds" to Metric("فایل‌های باز", "", 25, 1),
+        "storageAvailMb" to Metric("فضای خالی گوشی", "MB", 128, -1),
+        "cacheMb" to Metric("کش برنامه", "MB", 32, 1),
+        "battTempTenths" to Metric("دمای باتری", "C", 15, 1),
+        "dcConnected" to Metric("حساب‌های وصل", "", 1, -1),
+        "exitCrashes" to Metric("بستن‌های اخیر: خرابی", "", 1, 1),
+        "exitAnrs" to Metric("بستن‌های اخیر: جواب‌ندادن", "", 1, 1),
+        "exitLowMem" to Metric("بستن‌های اخیر: کمبود حافظه", "", 1, 1),
+        "dbBad" to Metric("خرابی دیتابیس", "", 1, 1),
+        "dbWalBig" to Metric("ژورنال‌های بزرگ دیتابیس", "", 1, 1),
+        "crashLogKb" to Metric("لاگ خرابی", "KB", 64, 1),
+        "heapDumpMb" to Metric("فایل حافظه", "MB", 8, -1),
+        "configCustomized" to Metric("تنظیمات تغییرکرده", "", 1, 0),
     )
 
     // xgram: boolean states — any flip between two checks is worth a trend line
     private data class Binary(val label: String, val onWord: String, val offWord: String, val badWhenOn: Int)
 
     private val BINARIES = mapOf(
-        "powerSaver" to Binary("power saver", "on", "off", 1),
-        "proxyOn" to Binary("proxy", "enabled", "disabled", 0),
-        "netValidated" to Binary("network validated", "yes", "no", -1),
-        "battOpt" to Binary("battery-optimization exempt", "yes", "no", -1),
+        "powerSaver" to Binary("صرفه‌جویی باتری", "روشن", "خاموش", 1),
+        "proxyOn" to Binary("پروکسی", "فعال", "غیرفعال", 0),
+        "netValidated" to Binary("اینترنت تأییدشده", "بله", "نه", -1),
+        "battOpt" to Binary("معاف از بهینه‌سازی باتری", "بله", "نه", -1),
     )
 
     private class Entry(
@@ -105,23 +105,23 @@ object AnalysisHistory {
         // always render a fake "no significant change" against itself
         val baseline = if (appended) entries.getOrNull(1) else entries.firstOrNull()
         return buildString {
-            append("checks recorded: ${entries.size} (on-device, last $MAX_ENTRIES kept)\n")
+            append("بررسی‌های ثبت‌شده: ${entries.size} (روی خودِ گوشی؛ $MAX_ENTRIES مورد آخر نگه داشته می‌شود)\n")
             if (baseline == null) {
-                append("first recorded check — trend lines appear from the next check on\n")
+                append("این اولین بررسی ثبت‌شده است — روند از بررسی بعدی نشان داده می‌شود\n")
             } else {
                 val ageMin = (now - baseline.ts) / 60000
-                append("vs last check (")
-                append(if (ageMin <= 0) "<1 min" else "$ageMin min")
-                append(" ago):\n")
+                append("در مقایسه با بررسی قبلی (")
+                append(if (ageMin <= 0) "کمتر از ۱ دقیقه پیش" else "$ageMin دقیقه پیش")
+                append("):\n")
                 val lines = deltaLines(baseline, metrics) + flipLines(baseline, metrics) +
                     tagDiffLines(baseline, tags)
                 if (lines.isEmpty()) {
-                    append("  no significant change\n")
+                    append("  تغییر مهمی نسبت به قبل نبوده\n")
                 } else {
                     for (line in lines) append("  ").append(line).append('\n')
                 }
             }
-            append("recent checks:\n")
+            append("بررسی‌های اخیر:\n")
             for (entry in entries.take(SHOWN_ENTRIES)) {
                 append("  ").append(entryLine(entry)).append('\n')
             }
@@ -136,10 +136,10 @@ object AnalysisHistory {
             val diff = b - a
             if (kotlin.math.abs(diff) < metric.epsilon) continue
             val qual = when {
-                metric.badWhenRising == 0 -> "info"
-                diff > 0 && metric.badWhenRising > 0 -> "worse"
-                diff < 0 && metric.badWhenRising < 0 -> "worse"
-                else -> "better"
+                metric.badWhenRising == 0 -> "اطلاع"
+                diff > 0 && metric.badWhenRising > 0 -> "بدتر"
+                diff < 0 && metric.badWhenRising < 0 -> "بدتر"
+                else -> "بهتر"
             }
             lines.add(
                 metric.label + " " + formatValue(key, a) + "→" + formatValue(key, b) +
@@ -158,9 +158,9 @@ object AnalysisHistory {
             val diff = b - a
             val qual = when {
                 spec.badWhenOn == 0 -> ""
-                diff > 0 && spec.badWhenOn > 0 -> " (worse)"
-                diff < 0 && spec.badWhenOn < 0 -> " (worse)"
-                else -> " (better)"
+                diff > 0 && spec.badWhenOn > 0 -> " (بدتر)"
+                diff < 0 && spec.badWhenOn < 0 -> " (بدتر)"
+                else -> " (بهتر)"
             }
             val word = { v: Long -> if (v != 0L) spec.onWord else spec.offWord }
             lines.add(spec.label + " " + word(a) + "→" + word(b) + qual)
@@ -174,11 +174,11 @@ object AnalysisHistory {
         val lines = mutableListOf<String>()
         val newTags = tags.filter { it !in baseline.tags }
         if (newTags.isNotEmpty()) {
-            lines.add("new problems since last check: " + newTags.joinToString("; "))
+            lines.add("مشکل‌های تازه از بررسی قبل: " + newTags.joinToString("; "))
         }
         val resolved = baseline.tags.filter { it !in tags }
         if (resolved.isNotEmpty()) {
-            lines.add("no longer flagged since last check: " + resolved.joinToString("; "))
+            lines.add("از بررسی قبل دیگر علامت نمی‌خورند (بهتر شدند): " + resolved.joinToString("; "))
         }
         return lines
     }
@@ -199,7 +199,7 @@ object AnalysisHistory {
         append(entryTime(entry.ts))
         if (entry.problems > 0) {
             append(" [!]").append(entry.problems)
-            entry.tags.firstOrNull()?.let { append(" worst: ").append(it) }
+            entry.tags.firstOrNull()?.let { append(" بدترین: ").append(it) }
         } else if (entry.notes > 0) {
             append(" [i]").append(entry.notes)
         } else {

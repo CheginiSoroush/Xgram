@@ -186,15 +186,15 @@ object FeedbackReporter {
 
     private fun buildChunks(crashHead: String?, filesTail: String?, logcat: String?, configDump: String?, pluginCrashTail: String?): List<String> {
         val chunks = mutableListOf<String>()
-        crashHead?.let { chunks += chunkSection("crash log head", it) }
-        filesTail?.let { chunks += chunkSection("app log tail", it) }
-        logcat?.let { chunks += chunkSection("logcat", it) }
-        configDump?.takeIf { it.isNotBlank() }?.let { chunks += chunkSection("xgram config", it) }
+        crashHead?.let { chunks += chunkSection("crash log head — لاگ خرابی", it) }
+        filesTail?.let { chunks += chunkSection("app log tail — آخر لاگ برنامه", it) }
+        logcat?.let { chunks += chunkSection("logcat — لاگ اندروید", it) }
+        configDump?.takeIf { it.isNotBlank() }?.let { chunks += chunkSection("xgram config — تنظیمات برنامه", it) }
         // xgram: the plugin engine has its own guard log — plugin failures must ride along
-        pluginCrashTail?.let { chunks += chunkSection("plugin crash log tail", it) }
+        pluginCrashTail?.let { chunks += chunkSection("plugin crash log tail — آخر لاگ خرابی پلاگین", it) }
         if (chunks.size > MAX_CHUNKS) {
             val kept = chunks.take(MAX_CHUNKS).toMutableList()
-            kept[kept.lastIndex] = kept.last() + "\n\n(remaining parts dropped to stay within the report cap)"
+            kept[kept.lastIndex] = kept.last() + "\n\n(چند بخش آخر به‌خاطر محدودیت حجم حذف شد)"
             return kept
         }
         return chunks
@@ -242,12 +242,12 @@ object FeedbackReporter {
         }
         val title = "[auto-report] $label · ${android.os.Build.MODEL} · $version".take(ISSUE_TITLE_LIMIT)
         val body = buildString {
-            append("### system\n```text\n").append(LogRedactor.redact(version + "\n" + SystemInfo.build())).append("\n```\n\n")
+            append("### system — مشخصات دستگاه\n```text\n").append(LogRedactor.redact(version + "\n" + SystemInfo.build())).append("\n```\n\n")
             // xgram: compact runtime probe (memory/battery/network) rides along with every report
             append(LogRedactor.redact(DiagnosticSnapshot.buildCompact())).append("\n")
-            append("### crash log\n```text\n").append(LogRedactor.redact(crashText)).append("\n```\n\n")
+            append("### crash log — لاگ خرابی\n```text\n").append(LogRedactor.redact(crashText)).append("\n```\n\n")
             readLogTail()?.let { tail ->
-                append("### log tail\n```text\n").append(LogRedactor.redact(tail)).append("\n```\n")
+                append("### log tail — آخر لاگ برنامه\n```text\n").append(LogRedactor.redact(tail)).append("\n```\n")
             }
         }
         return title to clampBody(body)
@@ -255,7 +255,7 @@ object FeedbackReporter {
 
     private fun clampBody(body: String): String =
         if (body.length <= BODY_LIMIT) body
-        else body.take(BODY_LIMIT) + "\n…(truncated)"
+        else body.take(BODY_LIMIT) + "\n…(بقیهٔ گزارش به‌خاطر حجم بریده شد)"
 
     private fun authHeaders(): Map<String, String> = mapOf(
         "Accept" to "application/vnd.github+json",

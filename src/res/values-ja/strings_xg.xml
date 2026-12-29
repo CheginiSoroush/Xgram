@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">収集中…</string>
     <string name="XgAnalysisCopied">解析をコピーしました</string>
     <string name="XgAnalysisCopy">レポートをコピー</string>
+    <string name="XgAnalysisShare">レポートを共有</string>
     <string name="XgAnalysisJustNow">たった今</string>
     <string name="XgAnalysisLastReport">最終自動レポート: %1$s</string>
     <string name="XgAnalysisNever">なし</string>

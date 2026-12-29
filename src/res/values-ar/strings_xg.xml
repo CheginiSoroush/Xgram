@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">جارٍ الجمع…</string>
     <string name="XgAnalysisCopied">تم نسخ التحليل</string>
     <string name="XgAnalysisCopy">نسخ التقرير</string>
+    <string name="XgAnalysisShare">مشاركة التقرير</string>
     <string name="XgAnalysisJustNow">الآن</string>
     <string name="XgAnalysisLastReport">آخر تقرير تلقائي: %1$s</string>
     <string name="XgAnalysisNever">أبدًا</string>

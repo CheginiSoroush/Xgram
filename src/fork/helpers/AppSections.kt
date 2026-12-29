@@ -86,7 +86,7 @@ object AppSections {
     )
 
     fun build(findings: MutableList<String>? = null): String = buildString {
-        append("### app sections\n```text\n")
+        append("### app sections — وضعیت بخش‌های برنامه\n```text\n")
         append(liveProxyLine(findings)).append('\n')
         append(livePluginsLine(findings)).append('\n')
         append(liveAiLine()).append('\n')
@@ -112,7 +112,7 @@ object AppSections {
         parts.add("saved=$saved")
         // xgram: a proxy that cannot route is the #1 "no messages" cause — flag impossible states
         if (enabled && saved == 0) {
-            findings?.add("[!] proxy enabled but no proxies saved — connections have nowhere to route")
+            findings?.add("[!] پروکسی روشن است ولی هیچ پروکسی‌ای ذخیره نشده — اتصال‌ها راهی برای عبور ندارند")
         }
         runCatching {
             val p = SharedConfig.currentProxy
@@ -136,7 +136,7 @@ object AppSections {
             parts.add("v2ray=${if (v2ray) "on:${com.xgram.helpers.proxy.V2RayHelper.port()}" else "off"}")
         }
         if (tunnel && v2ray) {
-            findings?.add("[i] tunnel and V2Ray are both active — two bypass layers may compete for traffic")
+            findings?.add("[i] تونل و V2Ray هر دو روشن‌اند — ممکن است این دو مسیر با هم تداخل کنند")
         }
         runCatching {
             parts.add("free=" + bool(XgConfig.FREE_PROXIES.value))
@@ -149,13 +149,13 @@ object AppSections {
         }.getOrDefault(0)
         parts.add("feeds=$feeds")
         if (XgConfig.PROXY_SUBSCRIPTIONS.value && feeds == 0) {
-            findings?.add("[i] proxy subscriptions on but no feed URLs configured — nothing will refresh")
+            findings?.add("[i] اشتراک پروکسی روشن است ولی آدرسی برایش تنظیم نشده — هیچ‌چیز به‌روز نمی‌شود")
         }
         runCatching {
             parts.add("rot=" + bool(XgConfig.PROXY_AGGRESSIVE_ROTATION.value))
         }
         if (XgConfig.PROXY_AGGRESSIVE_ROTATION.value && saved < 2) {
-            findings?.add("[i] aggressive rotation on with only $saved saved proxies — rotation has nothing to rotate")
+            findings?.add("[i] چرخش خودکار پروکسی روشن است ولی فقط $saved پروکسی ذخیره شده — چیزی برای چرخیدن ندارد")
         }
         "proxy   : " + parts.joinToString(" ")
     } catch (t: Throwable) {
@@ -174,7 +174,7 @@ object AppSections {
             if (list.isNotEmpty()) parts.add("enabled=$enabled running=$running failed=$failed")
             // xgram: findings ride along for the analysis block — plugin ids themselves stay on
             // the plugins line above, never in the finding text
-            if (failed > 0) findings?.add("[!] $failed plugin(s) failed to load — see the plugins line above")
+            if (failed > 0) findings?.add("[!] $failed پلاگین در بارگذاری ناکام مانده — جزئیات در سطر پلاگین‌ها بالاتر")
             val detail = list.take(12).joinToString(" ") { p ->
                 runCatching {
                     val id = p.manifest.id ?: p.id
@@ -190,12 +190,12 @@ object AppSections {
             if (detail.isNotEmpty()) parts.add(detail)
             if (PluginManager.safeMode) {
                 parts.add("SAFE_MODE=${PluginManager.safeModeReason?.name ?: "on"}")
-                findings?.add("[!] plugin safe mode active (${PluginManager.safeModeReason?.name ?: "unknown"}) — all plugins are suspended")
+                findings?.add("[!] برنامه در حالت ایمنی پلاگین‌ها است (${PluginManager.safeModeReason?.name ?: "unknown"}) — همهٔ پلاگین‌ها موقتاً متوقف‌اند")
             }
             runCatching {
                 val crashText = PluginCrashLog.text()
                 parts.add("crashlog=" + (if (crashText.isNotBlank()) "yes" else "no"))
-                if (crashText.isNotBlank()) findings?.add("[i] plugin crash log has entries — its tail ships as a report chunk")
+                if (crashText.isNotBlank()) findings?.add("[i] لاگ خرابی پلاگین‌ها مطلب دارد — آخرش همراه گزارش ارسال می‌شود")
             }
             "plugins : " + parts.joinToString(" ")
         } catch (t: Throwable) {
@@ -268,10 +268,10 @@ object AppSections {
         val restoring = CloudSettingsHelper.restoring
         parts.add("restoring=" + bool(restoring))
         if (auto && !accountSet) {
-            findings?.add("[!] cloud auto-sync is on but no sync account is configured — sync cannot run")
+            findings?.add("[!] هم‌گامی ابری خودکار روشن است ولی حسابی برایش تنظیم نشده — هم‌گامی نمی‌تواند اجرا شود")
         }
         if (restoring) {
-            findings?.add("[i] cloud restore in progress — settings may look half-applied until it finishes")
+            findings?.add("[i] بازگردانی ابری در جریان است — تا تمام شود بعضی تنظیمات ناقص به نظر می‌رسند")
         }
         "cloud   : " + parts.joinToString(" ")
     } catch (t: Throwable) {
@@ -281,13 +281,13 @@ object AppSections {
     private fun liveDownloadLine(findings: MutableList<String>? = null): String = try {
         val counts = BatchDownloadQueue.diagnosticCounts()
         if (counts.failed > 0) {
-            findings?.add("[i] batch download queue has ${counts.failed} failed item(s) — see the download line above")
+            findings?.add("[i] در صف دانلود دسته‌ای ${counts.failed} مورد ناکام مانده — جزئیات در سطر دانلود بالاتر")
         }
         if (counts.paused) {
-            findings?.add("[i] batch download queue is paused — items wait until resumed")
+            findings?.add("[i] صف دانلود دسته‌ای مکث کرده است — تا ادامه بدهید، منتظر می‌ماند")
         }
         if (counts.pending > 0 || counts.downloading > 0) {
-            findings?.add("[i] batch download active: pending=${counts.pending} downloading=${counts.downloading}")
+            findings?.add("[i] دانلود دسته‌ای در جریان است: ${counts.pending} در نوبت، ${counts.downloading} در حال دانلود")
         }
         "download: " + BatchDownloadQueue.diagnosticState()
     } catch (t: Throwable) {
@@ -329,7 +329,7 @@ object AppSections {
             if (UpdateHelper.isDownloading()) {
                 val pct = UpdateHelper.getDownloadProgress()?.let { (it * 100).toInt() }
                 parts.add("downloading=" + (pct?.toString() ?: "yes"))
-                findings?.add("[i] an app update APK is downloading right now")
+                findings?.add("[i] همین حالا نسخهٔ جدید برنامه در حال دانلود است")
             }
         }
         "update  : " + parts.joinToString(" ")
@@ -354,9 +354,9 @@ object AppSections {
                 val current = UnifiedPushHelper.currentDistributor()
                 parts.add("current=" + (current?.takeIf { it.isNotBlank() } ?: "<none>"))
                 if (distributors.isEmpty()) {
-                    findings?.add("[!] UnifiedPush enabled but no distributor app is installed — push messages will not arrive")
+                    findings?.add("[!] دریافت زندهٔ پیام (UnifiedPush) روشن است ولی برنامهٔ توزیع‌کننده‌ای نصب نیست — پیام‌های زنده نمی‌رسند")
                 } else if (current.isNullOrBlank()) {
-                    findings?.add("[!] UnifiedPush enabled but no distributor selected — pick one in push settings")
+                    findings?.add("[!] دریافت زندهٔ پیام (UnifiedPush) روشن است ولی توزیع‌کننده‌ای انتخاب نشده — باید در تنظیمات push یکی انتخاب شود")
                 }
             }
         }

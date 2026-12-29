@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">Toplanıyor…</string>
     <string name="XgAnalysisCopied">Analiz kopyalandı</string>
     <string name="XgAnalysisCopy">Raporu kopyala</string>
+    <string name="XgAnalysisShare">Raporu paylaş</string>
     <string name="XgAnalysisJustNow">şu an</string>
     <string name="XgAnalysisLastReport">Son otomatik rapor: %1$s</string>
     <string name="XgAnalysisNever">hiç</string>

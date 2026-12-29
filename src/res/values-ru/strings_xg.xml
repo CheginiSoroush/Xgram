@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">Сбор данных…</string>
     <string name="XgAnalysisCopied">Анализ скопирован</string>
     <string name="XgAnalysisCopy">Копировать отчёт</string>
+    <string name="XgAnalysisShare">Поделиться отчётом</string>
     <string name="XgAnalysisJustNow">только что</string>
     <string name="XgAnalysisLastReport">Последний автоотчёт: %1$s</string>
     <string name="XgAnalysisNever">никогда</string>

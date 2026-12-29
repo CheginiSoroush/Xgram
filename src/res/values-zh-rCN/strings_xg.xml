@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">正在收集…</string>
     <string name="XgAnalysisCopied">分析已复制</string>
     <string name="XgAnalysisCopy">复制报告</string>
+    <string name="XgAnalysisShare">分享报告</string>
     <string name="XgAnalysisJustNow">刚刚</string>
     <string name="XgAnalysisLastReport">上次自动报告：%1$s</string>
     <string name="XgAnalysisNever">从未</string>

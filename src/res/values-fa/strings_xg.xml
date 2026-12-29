@@ -139,6 +139,7 @@
     <string name="XgAnalysisBuilding">در حال گردآوری…</string>
     <string name="XgAnalysisCopied">آنالیز کپی شد</string>
     <string name="XgAnalysisCopy">کپی گزارش</string>
+    <string name="XgAnalysisShare">اشتراک گزارش</string>
     <string name="XgAnalysisJustNow">همین حالا</string>
     <string name="XgAnalysisLastReport">آخرین خودگزارش: %1$s</string>
     <string name="XgAnalysisNever">هرگز</string>
