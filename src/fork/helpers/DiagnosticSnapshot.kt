@@ -119,7 +119,7 @@ object DiagnosticSnapshot {
      */
     fun buildUiSections(findings: MutableList<String>): LinkedHashMap<String, String> {
         val out = LinkedHashMap<String, String>()
-        out["device"] = identitySection()
+        out["device"] = identitySection(findings)
         out["memory"] = memorySection(findings)
         out["storage"] = storageSection(findings)
         out["battery"] = batterySection(findings)
@@ -129,7 +129,12 @@ object DiagnosticSnapshot {
         out["apps"] = rawApps.substringAfter("```text\n", rawApps).substringBeforeLast("```").trim()
         out["exits"] = exitHistorySection(findings)
         out["db"] = dbHealthSection(findings)
-        out["analysis"] = renderFindings(findings)
+        out["artifacts"] = debugArtifactsSection(findings)
+        val rawConfig = buildConfigDump()
+        out["config"] = rawConfig.substringAfter("```text\n", rawConfig).substringBeforeLast("```").trim()
+        // xgram: the same opening stat + findings the report's analysis block carries, so the
+        // verdict card on-device matches what the dev receives — config line first, then [!]/[i]
+        out["analysis"] = configStatsLine(findings) + renderFindings(findings)
         return out
     }
 

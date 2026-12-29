@@ -147,7 +147,9 @@
     <string name="XgAnalysisRefresh">Aggiorna</string>
     <string name="XgAnalysisRowInfo">Autodiagnosi live dell\'app: dispositivo, memoria, archiviazione, batteria, rete, sezioni dell\'app, uscite recenti e salute del database — con analisi automatica.</string>
     <string name="XgAnalysisSectionApps">Sezioni dell\'app</string>
+    <string name="XgAnalysisSectionArtifacts">Artefatti di debug</string>
     <string name="XgAnalysisSectionBattery">Batteria e temperatura</string>
+    <string name="XgAnalysisSectionConfig">Snapshot delle impostazioni</string>
     <string name="XgAnalysisSectionDatabase">Salute del database</string>
     <string name="XgAnalysisSectionDevice">App e dispositivo</string>
     <string name="XgAnalysisSectionExits">Uscite recenti</string>

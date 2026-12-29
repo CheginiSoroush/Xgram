@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">更新</string>
     <string name="XgAnalysisRowInfo">アプリのライブ自己診断：デバイス、メモリ、ストレージ、バッテリー、ネットワーク、アプリの各セクション、直近の終了履歴、データベースの健全性 — 自動解析付き。</string>
     <string name="XgAnalysisSectionApps">アプリのセクション</string>
+    <string name="XgAnalysisSectionArtifacts">デバッグファイル</string>
     <string name="XgAnalysisSectionBattery">バッテリーと熱</string>
+    <string name="XgAnalysisSectionConfig">設定のスナップショット</string>
     <string name="XgAnalysisSectionDatabase">データベースの健全性</string>
     <string name="XgAnalysisSectionDevice">アプリとデバイス</string>
     <string name="XgAnalysisSectionExits">直近の終了履歴</string>

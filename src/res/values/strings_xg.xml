@@ -147,7 +147,9 @@
     <string name="XgAnalysisRefresh">Refresh</string>
     <string name="XgAnalysisRowInfo">Live self-check of the app: device, memory, storage, battery, network, app sections, recent exits, database health — with auto-analysis.</string>
     <string name="XgAnalysisSectionApps">App sections</string>
+    <string name="XgAnalysisSectionArtifacts">Debug artifacts</string>
     <string name="XgAnalysisSectionBattery">Battery &amp; thermal</string>
+    <string name="XgAnalysisSectionConfig">Config snapshot</string>
     <string name="XgAnalysisSectionDatabase">Database health</string>
     <string name="XgAnalysisSectionDevice">App &amp; device</string>
     <string name="XgAnalysisSectionExits">Recent exits</string>

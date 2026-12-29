@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">Оновити</string>
     <string name="XgAnalysisRowInfo">Жива самодіагностика застосунку: пристрій, пам\'ять, сховище, батарея, мережа, розділи застосунку, недавні завершення та здоров\'я бази даних — з автоаналізом.</string>
     <string name="XgAnalysisSectionApps">Розділи застосунку</string>
+    <string name="XgAnalysisSectionArtifacts">Артефакти налагодження</string>
     <string name="XgAnalysisSectionBattery">Батарея та нагрів</string>
+    <string name="XgAnalysisSectionConfig">Знімок налаштувань</string>
     <string name="XgAnalysisSectionDatabase">Здоров\'я бази даних</string>
     <string name="XgAnalysisSectionDevice">Застосунок і пристрій</string>
     <string name="XgAnalysisSectionExits">Нещодавні завершення</string>

@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">تحديث</string>
     <string name="XgAnalysisRowInfo">فحص ذاتي مباشر للتطبيق: الجهاز، الذاكرة، التخزين، البطارية، الشبكة، أقسام التطبيق، آخر الخروج، وصحة قاعدة البيانات — مع تحليل تلقائي.</string>
     <string name="XgAnalysisSectionApps">أقسام التطبيق</string>
+    <string name="XgAnalysisSectionArtifacts">ملفات التصحيح</string>
     <string name="XgAnalysisSectionBattery">البطارية والحرارة</string>
+    <string name="XgAnalysisSectionConfig">لقطة الإعدادات</string>
     <string name="XgAnalysisSectionDatabase">صحة قاعدة البيانات</string>
     <string name="XgAnalysisSectionDevice">التطبيق والجهاز</string>
     <string name="XgAnalysisSectionExits">الخروج الأخيرة</string>

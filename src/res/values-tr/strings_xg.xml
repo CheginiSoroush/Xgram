@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">Yenile</string>
     <string name="XgAnalysisRowInfo">Uygulamanın canlı kendi kontrolü: cihaz, bellek, depolama, pil, ağ, uygulama bölümleri, son çıkışlar ve veritabanı sağlığı — otomatik analizle.</string>
     <string name="XgAnalysisSectionApps">Uygulama bölümleri</string>
+    <string name="XgAnalysisSectionArtifacts">Hata ayıklama dosyaları</string>
     <string name="XgAnalysisSectionBattery">Pil ve ısı</string>
+    <string name="XgAnalysisSectionConfig">Ayar anlık görüntüsü</string>
     <string name="XgAnalysisSectionDatabase">Veritabanı sağlığı</string>
     <string name="XgAnalysisSectionDevice">Uygulama ve cihaz</string>
     <string name="XgAnalysisSectionExits">Son çıkışlar</string>

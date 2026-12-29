@@ -147,7 +147,9 @@
     <string name="XgAnalysisRefresh">Actualizar</string>
     <string name="XgAnalysisRowInfo">Autocomprobación en vivo de la app: dispositivo, memoria, almacenamiento, batería, red, secciones de la app, salidas recientes y salud de la base de datos — con análisis automático.</string>
     <string name="XgAnalysisSectionApps">Secciones de la app</string>
+    <string name="XgAnalysisSectionArtifacts">Artefactos de depuración</string>
     <string name="XgAnalysisSectionBattery">Batería y temperatura</string>
+    <string name="XgAnalysisSectionConfig">Instantánea de ajustes</string>
     <string name="XgAnalysisSectionDatabase">Salud de la base de datos</string>
     <string name="XgAnalysisSectionDevice">App y dispositivo</string>
     <string name="XgAnalysisSectionExits">Salidas recientes</string>

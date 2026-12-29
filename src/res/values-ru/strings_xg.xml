@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">Обновить</string>
     <string name="XgAnalysisRowInfo">Живая самодиагностика приложения: устройство, память, хранилище, батарея, сеть, разделы приложения, недавние завершения и здоровье базы данных — с автоанализом.</string>
     <string name="XgAnalysisSectionApps">Разделы приложения</string>
+    <string name="XgAnalysisSectionArtifacts">Отладочные артефакты</string>
     <string name="XgAnalysisSectionBattery">Батарея и нагрев</string>
+    <string name="XgAnalysisSectionConfig">Снимок настроек</string>
     <string name="XgAnalysisSectionDatabase">Здоровье базы данных</string>
     <string name="XgAnalysisSectionDevice">Приложение и устройство</string>
     <string name="XgAnalysisSectionExits">Недавние завершения</string>

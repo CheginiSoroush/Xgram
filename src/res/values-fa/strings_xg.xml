@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">به‌روزرسانی</string>
     <string name="XgAnalysisRowInfo">بررسی زندهٔ وضعیت برنامه: دستگاه، حافظه، ذخیره‌سازی، باتری، شبکه، بخش‌های برنامه، خروج‌های اخیر و سلامت دیتابیس — همراه با تحلیل خودکار.</string>
     <string name="XgAnalysisSectionApps">بخش‌های برنامه</string>
+    <string name="XgAnalysisSectionArtifacts">فایل‌های عیب‌یابی</string>
     <string name="XgAnalysisSectionBattery">باتری و دما</string>
+    <string name="XgAnalysisSectionConfig">وضعیت تنظیمات</string>
     <string name="XgAnalysisSectionDatabase">سلامت دیتابیس</string>
     <string name="XgAnalysisSectionDevice">برنامه و دستگاه</string>
     <string name="XgAnalysisSectionExits">خروج‌های اخیر</string>

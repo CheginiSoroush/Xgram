@@ -146,7 +146,9 @@
     <string name="XgAnalysisRefresh">刷新</string>
     <string name="XgAnalysisRowInfo">应用的实时自检：设备、内存、存储、电池、网络、应用分区、近期退出与数据库健康状态 — 附自动分析。</string>
     <string name="XgAnalysisSectionApps">应用分区</string>
+    <string name="XgAnalysisSectionArtifacts">调试文件</string>
     <string name="XgAnalysisSectionBattery">电池与温度</string>
+    <string name="XgAnalysisSectionConfig">配置快照</string>
     <string name="XgAnalysisSectionDatabase">数据库健康</string>
     <string name="XgAnalysisSectionDevice">应用与设备</string>
     <string name="XgAnalysisSectionExits">近期退出</string>

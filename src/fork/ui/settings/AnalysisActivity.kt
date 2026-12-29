@@ -33,11 +33,13 @@ import org.telegram.ui.LaunchActivity
  * no longer has to guess what the report pipeline sees: everything is right here.
  *
  * One pass of DiagnosticSnapshot.buildUiSections + AppSections feeds it all:
- * - verdict: the auto-analysis findings ([!] problems first, [i] notes, [ok] on a clean device);
+ * - verdict: the config-customization stat plus the auto-analysis findings ([!] problems first,
+ *   [i] notes, [ok] on a clean device);
  * - app & device identity, memory & threads, storage, battery & thermal, network & connection;
  * - app sections: live state of every fork domain (proxy, plugins, ai, archive, cloud,
- *   download, security, accounts, update, plus every flag-driven domain);
- * - recent process exits, database health, crash & log tail when log files exist.
+ *   download, security, accounts, update, push, plus every flag-driven domain);
+ * - recent process exits, database health, debug artifacts (crash log / heap dump / file log /
+ *   notification debug presence), the config snapshot, and crash & log tail when log files exist.
  *
  * Actions: refresh the snapshot, copy/share the report (redacted through LogRedactor exactly
  * like the text that leaves the device), and an explicit "send now" that posts the full
@@ -106,10 +108,18 @@ class AnalysisActivity : SettingsPageActivity() {
             items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisSectionDatabase)))
             items.add(UItem.asCustom(textRow(ctx, it)))
         }
+        st.sections["artifacts"]?.let {
+            items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisSectionArtifacts)))
+            items.add(UItem.asCustom(textRow(ctx, it)))
+        }
         val logs = listOfNotNull(st.crashTail, st.logTail).joinToString("\n\n")
         if (logs.isNotBlank()) {
             items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisSectionLogs)))
             items.add(UItem.asCustom(textRow(ctx, logs)))
+        }
+        st.sections["config"]?.let {
+            items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisSectionConfig)))
+            items.add(UItem.asCustom(textRow(ctx, it)))
         }
         items.add(UItem.asShadow(null))
         items.add(UItem.asButton(BUTTON_REFRESH, R.drawable.msg_retry, LocaleController.getString(R.string.XgAnalysisRefresh)))
