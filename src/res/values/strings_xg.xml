@@ -160,6 +160,7 @@
     <string name="XgAnalysisSendFailed">Report failed — it will retry at next start</string>
     <string name="XgAnalysisSendNow">Send report to dev</string>
     <string name="XgAnalysisSent">Report sent</string>
+    <string name="XgAnalysisTrendTitle">History &amp; trends</string>
     <string name="XgAnalysisVerdict">Auto-analysis</string>
     <string name="XgAnimatedAvatars">Animated avatars</string>
     <string name="XgAnimationSpeed">Animation speed</string>

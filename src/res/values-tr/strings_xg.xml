@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">Rapor gönderilemedi — bir sonraki açılışta yeniden denenecek</string>
     <string name="XgAnalysisSendNow">Raporu geliştiriciye gönder</string>
     <string name="XgAnalysisSent">Rapor gönderildi</string>
+    <string name="XgAnalysisTrendTitle">Geçmiş ve eğilimler</string>
     <string name="XgAnalysisVerdict">Otomatik analiz</string>
     <string name="XgAnimatedAvatars">Hareketli profil fotoğrafları</string>
     <string name="XgAnimationSpeed">Animasyon hızı</string>

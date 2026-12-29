@@ -81,19 +81,22 @@ object DiagnosticSnapshot {
 
     fun buildOverview(): String {
         val findings = mutableListOf<String>()
+        // xgram: key metrics ride the same single pass — they feed the on-device analysis
+        // history (AnalysisHistory) so the report can carry the trend, not just this frame
+        val metrics = LinkedHashMap<String, Long>()
         return buildString {
             append("### identity\n```text\n").append(identitySection(findings)).append("```\n\n")
             append("### runtime\n```text\n")
-            append(memorySection(findings))
-            append(storageSection(findings))
-            append(batterySection(findings))
-            append(networkSection(findings))
+            append(memorySection(findings, metrics))
+            append(storageSection(findings, metrics))
+            append(batterySection(findings, metrics))
+            append(networkSection(findings, metrics))
             append("```\n\n")
-            append("### recent exits\n```text\n").append(exitHistorySection(findings)).append("```\n\n")
-            append("### db health (structure only)\n```text\n").append(dbHealthSection(findings)).append("```\n\n")
+            append("### recent exits\n```text\n").append(exitHistorySection(findings, metrics)).append("```\n\n")
+            append("### db health (structure only)\n```text\n").append(dbHealthSection(findings, metrics)).append("```\n\n")
             // xgram: presence/size of the fork's own debug artifacts — the files a triage round
             // would ask about next anyway (crash log? heap dump? file log on?)
-            append("### debug artifacts\n```text\n").append(debugArtifactsSection(findings)).append("```\n\n")
+            append("### debug artifacts\n```text\n").append(debugArtifactsSection(findings, metrics)).append("```\n\n")
             // xgram: every functional domain of the fork reports its live state — the manifest
             // inside AppSections guarantees no section can be missing from the report, and the
             // stateful domains contribute their own findings (proxy consistency, cloud sync
@@ -103,9 +106,16 @@ object DiagnosticSnapshot {
             // informational notes ([i]) second — computed during the same single pass, never a
             // second collection round; the config line puts customization depth in front of triage
             append("### analysis (auto-interpreted)\n```text\n")
-            append(configStatsLine(findings))
+            append(configStatsLine(findings, metrics))
             append(renderFindings(findings))
             append("```\n")
+            // xgram: the trend block — this pass is recorded on-device and compared with the
+            // previous stored check (deltas on the key metrics, new/resolved problem tags), so
+            // the direction of travel ships with the report and lives on in the Analysis screen
+            val trend = AnalysisHistory.recordAndRender(findings, metrics)
+            if (trend.isNotBlank()) {
+                append("### analysis history (trend)\n```text\n").append(trend).append("```\n")
+            }
         }
     }
 
@@ -113,28 +123,32 @@ object DiagnosticSnapshot {
      * xgram: the in-app Analysis screen consumes the same single pass the report runs, but
      * sectioned for UI rendering. Returns an ordered key -> body map ("device", "memory",
      * "storage", "battery", "network", "apps", "exits", "db") plus a final "analysis" entry
-     * holding the rendered findings ([!] problems first, [i] notes, [ok] on a clean device).
+     * holding the rendered findings ([!] problems first, [i] notes, [ok] on a clean device)
+     * and a "trend" entry holding the delta block against the last recorded check.
      * Findings are collected by the very same section builders the report uses — one pass,
      * never a second collection round, so the screen always matches what the dev receives.
      */
     fun buildUiSections(findings: MutableList<String>): LinkedHashMap<String, String> {
         val out = LinkedHashMap<String, String>()
+        val metrics = LinkedHashMap<String, Long>()
         out["device"] = identitySection(findings)
-        out["memory"] = memorySection(findings)
-        out["storage"] = storageSection(findings)
-        out["battery"] = batterySection(findings)
-        out["network"] = networkSection(findings)
+        out["memory"] = memorySection(findings, metrics)
+        out["storage"] = storageSection(findings, metrics)
+        out["battery"] = batterySection(findings, metrics)
+        out["network"] = networkSection(findings, metrics)
         // xgram: strip the report-level markdown wrapper — the screen renders cards, not fences
         val rawApps = AppSections.build(findings)
         out["apps"] = rawApps.substringAfter("```text\n", rawApps).substringBeforeLast("```").trim()
-        out["exits"] = exitHistorySection(findings)
-        out["db"] = dbHealthSection(findings)
-        out["artifacts"] = debugArtifactsSection(findings)
+        out["exits"] = exitHistorySection(findings, metrics)
+        out["db"] = dbHealthSection(findings, metrics)
+        out["artifacts"] = debugArtifactsSection(findings, metrics)
         val rawConfig = buildConfigDump()
         out["config"] = rawConfig.substringAfter("```text\n", rawConfig).substringBeforeLast("```").trim()
         // xgram: the same opening stat + findings the report's analysis block carries, so the
         // verdict card on-device matches what the dev receives — config line first, then [!]/[i]
-        out["analysis"] = configStatsLine(findings) + renderFindings(findings)
+        out["analysis"] = configStatsLine(findings, metrics) + renderFindings(findings)
+        // xgram: the trend card — the same block the report carries, rendered live
+        out["trend"] = AnalysisHistory.recordAndRender(findings, metrics)
         return out
     }
 
@@ -282,7 +296,7 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun memorySection(findings: MutableList<String>? = null): String = buildString {
+    private fun memorySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
@@ -292,6 +306,7 @@ object DiagnosticSnapshot {
             append("RAM avail=").append(availMb).append("MB total=").append(mi.totalMem / 1048576)
                 .append("MB low=").append(mi.lowMemory)
                 .append(" threshold=").append(mi.threshold / 1048576).append("MB\n")
+            metrics?.put("ramAvailMb", availMb)
             if (mi.lowMemory) findings?.add("[!] device reports a low-memory state right now")
             else if (availMb < RAM_LOW_MB) findings?.add("[!] device RAM low: avail=${availMb}MB")
         }
@@ -301,23 +316,26 @@ object DiagnosticSnapshot {
             val pss = if (Build.VERSION.SDK_INT >= 23) dmi.totalPss else -1
             append("Process PSS=").append(pss).append("KB native=").append(dmi.nativePrivateDirty)
                 .append("KB dalvik=").append(dmi.dalvikPrivateDirty).append("KB\n")
+            if (pss >= 0) metrics?.put("pssKb", pss.toLong())
             if (pss > PSS_HEAVY_KB) findings?.add("[!] process memory heavy: PSS=${pss / 1024}MB")
             else if (pss > PSS_ELEVATED_KB) findings?.add("[i] process memory elevated: PSS=${pss / 1024}MB")
         }
         runCatching {
             val fds = File("/proc/self/fd").list()?.size ?: -1
             append("Threads=").append(readProcStatusField("Threads")).append(" FDs=").append(fds).append('\n')
+            if (fds >= 0) metrics?.put("fds", fds.toLong())
             if (fds > FD_PRESSURE) findings?.add("[!] file descriptor pressure: FDs=$fds")
         }
     }
 
-    private fun storageSection(findings: MutableList<String>? = null): String = buildString {
+    private fun storageSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val sf = StatFs(ctx.filesDir.absolutePath)
             val availMb = sf.availableBytes / 1048576
             append("DataDir avail=").append(availMb)
                 .append("MB total=").append(sf.totalBytes / 1048576).append("MB\n")
+            metrics?.put("storageAvailMb", availMb)
             if (availMb < STORAGE_CRITICAL_MB) {
                 findings?.add("[!] storage critically low: data dir avail=${availMb}MB — installs/updates/db writes can fail")
             } else if (availMb < STORAGE_LOW_MB) {
@@ -327,6 +345,7 @@ object DiagnosticSnapshot {
         runCatching {
             val cacheMb = dirSize(ctx.cacheDir) / 1048576
             append("CacheSize=").append(cacheMb).append("MB\n")
+            metrics?.put("cacheMb", cacheMb)
             if (cacheMb >= CACHE_LARGE_MB) {
                 findings?.add("[i] app cache is large (${cacheMb}MB) — clearing it frees space and cannot lose user data")
             }
@@ -340,7 +359,7 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun batterySection(findings: MutableList<String>? = null): String = buildString {
+    private fun batterySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
@@ -358,6 +377,8 @@ object DiagnosticSnapshot {
                     }
                 )
                 .append(" temp=").append(if (tenths > 0) (tenths / 10.0).toString() else "<unk>").append("C\n")
+            if (level >= 0) metrics?.put("battLevel", level.toLong())
+            if (tenths > 0) metrics?.put("battTempTenths", tenths.toLong())
             if (tenths >= BATTERY_HOT_TENTHS) findings?.add("[!] device hot: battery temp=${tenths / 10.0}C")
             else if (tenths >= BATTERY_WARM_TENTHS) findings?.add("[i] battery warm: temp=${tenths / 10.0}C")
             if (level in 0..BATTERY_LOW_PCT && plugged == 0) {
@@ -368,14 +389,17 @@ object DiagnosticSnapshot {
             val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
             val thermal = pm?.currentThermalStatus ?: 0
             append("Thermal=").append(thermalName(thermal)).append('\n')
+            if (thermal >= 0) metrics?.put("thermal", thermal.toLong())
             if (thermal >= PowerManager.THERMAL_STATUS_SEVERE) findings?.add("[!] thermal throttling: ${thermalName(thermal)}")
             else if (thermal == PowerManager.THERMAL_STATUS_MODERATE) findings?.add("[i] thermal status moderate: ${thermalName(thermal)}")
             // xgram: power saver is the OS deliberately starving us — explain delayed pushes/downloads
             if (pm?.isPowerSaveMode == true) {
                 append("PowerSaver=on\n")
+                metrics?.put("powerSaver", 1L)
                 findings?.add("[i] OS power saver active — background connections, push timing and downloads are restricted")
             } else {
                 append("PowerSaver=off\n")
+                metrics?.put("powerSaver", 0L)
             }
         }
         // xgram: battery optimization decides whether Android lets the process stay connected —
@@ -384,17 +408,19 @@ object DiagnosticSnapshot {
             val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
             val exempt = pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true
             append("BatteryOpt=").append(if (exempt) "exempt" else "optimized").append('\n')
+            metrics?.put("battOpt", if (exempt) 1L else 0L)
             if (!exempt) findings?.add("[i] app is battery-optimized — Android may delay background pushes and reconnects; exempting the app helps")
         }
     }
 
-    private fun networkSection(findings: MutableList<String>? = null): String = buildString {
+    private fun networkSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
             val caps = cm?.getNetworkCapabilities(cm.activeNetwork)
             if (caps == null) {
                 append("Network <none>\n")
+                metrics?.put("netValidated", 0L)
                 findings?.add("[!] no active network — update checks and report delivery will fail")
             } else {
                 val labels = mutableListOf<String>()
@@ -405,6 +431,8 @@ object DiagnosticSnapshot {
                 append("Network ").append(labels.joinToString("+").ifEmpty { "other" })
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) append(" metered")
                 append('\n')
+                metrics?.put("netValidated", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) 1L else 0L)
+                metrics?.put("netMetered", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) 0L else 1L)
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
                     findings?.add("[!] network marked unvalidated — captive portal or broken uplink; requests will fail or hang")
                 } else if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
@@ -429,6 +457,11 @@ object DiagnosticSnapshot {
             append("Proxy enabled=").append(proxyEnabled)
                 .append(" saved=").append(SharedConfig.proxyList.size).append('\n')
         }
+        if (metrics != null) {
+            metrics["proxyOn"] = if (proxyEnabled) 1L else 0L
+            metrics["dcActivated"] = dcStates.size.toLong()
+            metrics["dcConnected"] = dcStates.count { it.substringAfter('=').endsWith("connected") }.toLong()
+        }
         runCatching {
             if (dcStates.isNotEmpty()) append("DC link ").append(dcStates.joinToString(" ")).append('\n')
         }
@@ -449,7 +482,7 @@ object DiagnosticSnapshot {
         else -> "state=$state"
     }
 
-    private fun exitHistorySection(findings: MutableList<String>? = null): String = buildString {
+    private fun exitHistorySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         if (Build.VERSION.SDK_INT < 30) {
             append("unavailable (needs Android 11+)\n")
             return@buildString
@@ -461,6 +494,10 @@ object DiagnosticSnapshot {
         }.getOrDefault(emptyList())
         if (exits.isEmpty()) {
             append("<none>\n")
+            metrics?.put("exitsSeen", 0L)
+            metrics?.put("exitCrashes", 0L)
+            metrics?.put("exitAnrs", 0L)
+            metrics?.put("exitLowMem", 0L)
             return@buildString
         }
         var crashes = 0
@@ -491,6 +528,12 @@ object DiagnosticSnapshot {
         if (anrs > 0) findings?.add("[!] ANR recorded in recent exits ($anrs)")
         if (memoryKills > 0) findings?.add("[!] system killed the process for memory in recent exits ($memoryKills)")
         if (excessive > 0) findings?.add("[i] system flagged excessive resource usage in recent exits ($excessive)")
+        if (metrics != null) {
+            metrics["exitsSeen"] = exits.size.toLong()
+            metrics["exitCrashes"] = crashes.toLong()
+            metrics["exitAnrs"] = anrs.toLong()
+            metrics["exitLowMem"] = memoryKills.toLong()
+        }
         // xgram: several exits inside a short wall-clock window is a restart loop — far more
         // telling than a raw count over an unbounded period (n <= 6, so the scan is free)
         runCatching {
@@ -513,7 +556,7 @@ object DiagnosticSnapshot {
         else -> "reason=$reason"
     }
 
-    private fun dbHealthSection(findings: MutableList<String>? = null): String = buildString {
+    private fun dbHealthSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         val dirs = listOfNotNull(ctx.filesDir, ctx.getDatabasePath("x").parentFile).distinct()
         val dbs = dirs.flatMap { dir ->
@@ -523,6 +566,8 @@ object DiagnosticSnapshot {
             append("<no .db files found>\n")
             return@buildString
         }
+        var badDbs = 0
+        var walBig = 0
         for (db in dbs) {
             append(db.name).append(" size=").append(db.length() / 1048576).append("MB")
             if (db.length() >= DB_LARGE_MB * 1048576) {
@@ -531,6 +576,7 @@ object DiagnosticSnapshot {
             runCatching {
                 val wal = File(db.absolutePath + "-wal")
                 if (wal.isFile && wal.length() >= WAL_LARGE_MB * 1048576) {
+                    walBig++
                     findings?.add("[i] WAL journal of ${db.name} is ${wal.length() / 1048576}MB — a checkpoint has not run recently")
                 }
             }
@@ -548,7 +594,10 @@ object DiagnosticSnapshot {
                         if (cursor.moveToFirst()) cursor.getLong(0) else -1L
                     }
                     append(" quick_check=").append(check).append(" tables=").append(tables)
-                    if (check != "ok") findings?.add("[!] db ${db.name}: quick_check=$check — possible corruption")
+                    if (check != "ok") {
+                        badDbs++
+                        findings?.add("[!] db ${db.name}: quick_check=$check — possible corruption")
+                    }
                 }
             } catch (t: Throwable) {
                 append(" check=busy/failed(").append(t.javaClass.simpleName).append(')')
@@ -556,26 +605,34 @@ object DiagnosticSnapshot {
             }
             append('\n')
         }
+        if (metrics != null) {
+            metrics["dbBad"] = badDbs.toLong()
+            metrics["dbWalBig"] = walBig.toLong()
+        }
     }
 
     // xgram: presence/size of the fork's own debug artifacts — metadata only here; their contents
     // ship as redacted chunks elsewhere in the report. A big heap dump is both OOM evidence and a
     // storage eater, so it is the one artifact that escalates to a problem.
-    private fun debugArtifactsSection(findings: MutableList<String>? = null): String = buildString {
+    private fun debugArtifactsSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         runCatching {
             val crash = CrashReporter.getLogFile()
-            if (crash.isFile && crash.length() > 0) {
-                append("CrashLog ").append(crash.length() / 1024).append("KB mtime=")
+            val crashKb = if (crash.isFile && crash.length() > 0) crash.length() / 1024 else 0L
+            metrics?.put("crashLogKb", crashKb)
+            if (crashKb > 0) {
+                append("CrashLog ").append(crashKb).append("KB mtime=")
                     .append(Instant.ofEpochMilli(crash.lastModified())).append('\n')
-                findings?.add("[i] crash log present (${crash.length() / 1024}KB) — its head ships with the report")
+                findings?.add("[i] crash log present (${crashKb}KB) — its head ships with the report")
             } else {
                 append("CrashLog <none>\n")
             }
         }
         runCatching {
             val heap = CrashReporter.getHeapDumpFile()
-            if (heap.isFile && heap.length() > 0) {
-                val mb = heap.length() / 1048576
+            val heapMb = if (heap.isFile && heap.length() > 0) heap.length() / 1048576 else 0L
+            metrics?.put("heapDumpMb", heapMb)
+            if (heapMb > 0) {
+                val mb = heapMb
                 append("HeapDump ").append(mb).append("MB\n")
                 if (mb >= HEAP_DUMP_LARGE_MB) {
                     findings?.add("[!] heap dump present (${mb}MB) — evidence of a past OOM and it eats storage; clearing logs removes it")
@@ -607,9 +664,11 @@ object DiagnosticSnapshot {
 
     // xgram: how far the install drifts from defaults — a heavily customized config narrows the
     // suspect set when behavior goes wrong, so the analysis opens with this count
-    private fun configStatsLine(findings: MutableList<String>? = null): String = try {
+    private fun configStatsLine(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = try {
         val total = XgConfig.items.size
         val customized = XgConfig.items.count { item -> runCatching { item.value != item.default }.getOrDefault(false) }
+        metrics?.put("configCustomized", customized.toLong())
+        metrics?.put("configTotal", total.toLong())
         if (customized >= CONFIG_HEAVY_CUSTOMIZED) {
             findings?.add("[i] config heavily customized ($customized of $total items) — correlate misbehavior with recent setting changes")
         }

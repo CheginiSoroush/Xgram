@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">ارسال گزارش ناموفق بود — در شروع بعدی دوباره تلاش می‌شود</string>
     <string name="XgAnalysisSendNow">ارسال گزارش به توسعه‌دهنده</string>
     <string name="XgAnalysisSent">گزارش ارسال شد</string>
+    <string name="XgAnalysisTrendTitle">تاریخچه و روند</string>
     <string name="XgAnalysisVerdict">تحلیل خودکار</string>
     <string name="XgAnimatedAvatars">آواتارهای متحرک</string>
     <string name="XgAnimationSpeed">سرعت انیمیشن</string>

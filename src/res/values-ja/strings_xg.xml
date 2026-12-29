@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">レポートの送信に失敗 — 次回起動時に再試行されます</string>
     <string name="XgAnalysisSendNow">開発者にレポートを送信</string>
     <string name="XgAnalysisSent">レポートを送信しました</string>
+    <string name="XgAnalysisTrendTitle">履歴と推移</string>
     <string name="XgAnalysisVerdict">自動解析</string>
     <string name="XgAnimatedAvatars">アニメーションアバター</string>
     <string name="XgAnimationSpeed">アニメーション速度</string>

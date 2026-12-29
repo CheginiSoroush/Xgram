@@ -160,6 +160,7 @@
     <string name="XgAnalysisSendFailed">El informe falló — se reintentará en el próximo inicio</string>
     <string name="XgAnalysisSendNow">Enviar informe al desarrollador</string>
     <string name="XgAnalysisSent">Informe enviado</string>
+    <string name="XgAnalysisTrendTitle">Historial y tendencias</string>
     <string name="XgAnalysisVerdict">Análisis automático</string>
     <string name="XgAnimatedAvatars">Avatares animados</string>
     <string name="XgAnimationSpeed">Velocidad de animación</string>

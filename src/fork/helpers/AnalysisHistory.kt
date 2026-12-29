@@ -1,0 +1,287 @@
+package com.xgram.helpers
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import org.telegram.messenger.ApplicationLoader
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * xgram: on-device memory for the auto-analysis — every full snapshot pass (report or Analysis
+ * screen) is recorded here, bounded to the last MAX_ENTRIES checks, and the current frame is
+ * compared with the previous recorded one so the trend block can answer the question a single
+ * frame cannot: "is this getting better or worse?".
+ *
+ * What is kept per check (numeric metadata only, same privacy bar as DiagnosticSnapshot):
+ * - the key metrics the analysis thresholds act on (RAM, PSS, FDs, storage, cache, battery
+ *   temperature, connected DCs, recent exits, db integrity, artifact sizes, config drift);
+ * - the problem tags ([!] findings reduced to their stable prefix) so new and resolved
+ *   problems can be diffed between checks.
+ *
+ * Privacy: everything stays in the app's own private preferences and never leaves the device
+ * through this file; when a report carries the trend block, it is a compact rendered summary
+ * that passes LogRedactor with the rest of the payload. Recording is throttled (MIN_INTERVAL_MS)
+ * so rapid refresh taps cannot fill the history with duplicate frames — a throttled pass is
+ * still rendered, just compared against the last stored frame instead of replacing it. Every
+ * path is total (runCatching): a history failure must never break the snapshot itself.
+ */
+object AnalysisHistory {
+
+    private const val PREF_FILE = "xg_analysis_history"
+    private const val KEY_ENTRIES = "entries"
+    private const val MAX_ENTRIES = 10
+    private const val MIN_INTERVAL_MS = 2L * 60 * 1000
+    private const val SHOWN_ENTRIES = 5
+    private const val MAX_TAG_LEN = 72
+
+    // xgram: delta reporting policy per metric — label shown in the trend block, the smallest
+    // change worth a line (below it the movement is noise), and which direction is "worse"
+    // (+1 rising is worse, -1 falling is worse, 0 no direction — informational only)
+    private class Metric(val label: String, val unit: String, val epsilon: Long, val badWhenRising: Int)
+
+    private val METRICS = mapOf(
+        "ramAvailMb" to Metric("RAM avail", "MB", 64, -1),
+        "pssKb" to Metric("process PSS", "MB", 32768, 1),
+        "fds" to Metric("FDs", "", 25, 1),
+        "storageAvailMb" to Metric("data dir avail", "MB", 128, -1),
+        "cacheMb" to Metric("app cache", "MB", 32, 1),
+        "battTempTenths" to Metric("battery temp", "C", 15, 1),
+        "dcConnected" to Metric("connected accounts", "", 1, -1),
+        "exitCrashes" to Metric("recent exits: crashes", "", 1, 1),
+        "exitAnrs" to Metric("recent exits: ANRs", "", 1, 1),
+        "exitLowMem" to Metric("recent exits: memory kills", "", 1, 1),
+        "dbBad" to Metric("db integrity failures", "", 1, 1),
+        "dbWalBig" to Metric("large WAL journals", "", 1, 1),
+        "crashLogKb" to Metric("crash log", "KB", 64, 1),
+        "heapDumpMb" to Metric("heap dump", "MB", 8, -1),
+        "configCustomized" to Metric("customized config items", "", 1, 0),
+    )
+
+    // xgram: boolean states — any flip between two checks is worth a trend line
+    private data class Binary(val label: String, val onWord: String, val offWord: String, val badWhenOn: Int)
+
+    private val BINARIES = mapOf(
+        "powerSaver" to Binary("power saver", "on", "off", 1),
+        "proxyOn" to Binary("proxy", "enabled", "disabled", 0),
+        "netValidated" to Binary("network validated", "yes", "no", -1),
+        "battOpt" to Binary("battery-optimization exempt", "yes", "no", -1),
+    )
+
+    private class Entry(
+        val ts: Long,
+        val metrics: Map<String, Long>,
+        val tags: List<String>,
+        val problems: Int,
+        val notes: Int,
+    )
+
+    /**
+     * xgram: single entry point for a snapshot pass — records this check (throttled, bounded)
+     * and renders the trend block against the previous stored frame. Returns "" when anything
+     * fails so the caller can omit the block entirely.
+     */
+    fun recordAndRender(findings: List<String>, metrics: Map<String, Long>): String = try {
+        val now = System.currentTimeMillis()
+        val tags = problemTagsOf(findings)
+        val before = readEntries().firstOrNull()
+        val appended = before == null || now - before.ts >= MIN_INTERVAL_MS
+        if (appended) {
+            appendEntry(Entry(now, metrics, tags, problemsOf(findings).size, notesOf(findings).size))
+        }
+        render(now, metrics, tags, appended)
+    } catch (_: Throwable) {
+        ""
+    }
+
+    // ---- rendering -----------------------------------------------------------------------
+
+    private fun render(now: Long, metrics: Map<String, Long>, tags: List<String>, appended: Boolean): String {
+        val entries = readEntries()
+        if (entries.isEmpty()) return ""
+        // xgram: the baseline is the frame BEFORE this pass — when this pass was just recorded
+        // it sits at index 0 and the comparison must use index 1, otherwise a fresh entry would
+        // always render a fake "no significant change" against itself
+        val baseline = if (appended) entries.getOrNull(1) else entries.firstOrNull()
+        return buildString {
+            append("checks recorded: ${entries.size} (on-device, last $MAX_ENTRIES kept)\n")
+            if (baseline == null) {
+                append("first recorded check — trend lines appear from the next check on\n")
+            } else {
+                val ageMin = (now - baseline.ts) / 60000
+                append("vs last check (")
+                append(if (ageMin <= 0) "<1 min" else "$ageMin min")
+                append(" ago):\n")
+                val lines = deltaLines(baseline, metrics) + flipLines(baseline, metrics) +
+                    tagDiffLines(baseline, tags)
+                if (lines.isEmpty()) {
+                    append("  no significant change\n")
+                } else {
+                    for (line in lines) append("  ").append(line).append('\n')
+                }
+            }
+            append("recent checks:\n")
+            for (entry in entries.take(SHOWN_ENTRIES)) {
+                append("  ").append(entryLine(entry)).append('\n')
+            }
+        }
+    }
+
+    private fun deltaLines(baseline: Entry, metrics: Map<String, Long>): List<String> {
+        val lines = mutableListOf<String>()
+        for ((key, metric) in METRICS) {
+            val a = baseline.metrics[key] ?: continue
+            val b = metrics[key] ?: continue
+            val diff = b - a
+            if (kotlin.math.abs(diff) < metric.epsilon) continue
+            val qual = when {
+                metric.badWhenRising == 0 -> "info"
+                diff > 0 && metric.badWhenRising > 0 -> "worse"
+                diff < 0 && metric.badWhenRising < 0 -> "worse"
+                else -> "better"
+            }
+            lines.add(
+                metric.label + " " + formatValue(key, a) + "→" + formatValue(key, b) +
+                    " (" + qual + ", " + signedDelta(key, diff) + ")",
+            )
+        }
+        return lines
+    }
+
+    private fun flipLines(baseline: Entry, metrics: Map<String, Long>): List<String> {
+        val lines = mutableListOf<String>()
+        for ((key, spec) in BINARIES) {
+            val a = baseline.metrics[key] ?: continue
+            val b = metrics[key] ?: continue
+            if (a == b) continue
+            val diff = b - a
+            val qual = when {
+                spec.badWhenOn == 0 -> ""
+                diff > 0 && spec.badWhenOn > 0 -> " (worse)"
+                diff < 0 && spec.badWhenOn < 0 -> " (worse)"
+                else -> " (better)"
+            }
+            val word = { v: Long -> if (v != 0L) spec.onWord else spec.offWord }
+            lines.add(spec.label + " " + word(a) + "→" + word(b) + qual)
+        }
+        return lines
+    }
+
+    // xgram: "new problems" = problem tags present now that were absent at the baseline;
+    // "no longer flagged" = the reverse. Notes never escalate into these lines.
+    private fun tagDiffLines(baseline: Entry, tags: List<String>): List<String> {
+        val lines = mutableListOf<String>()
+        val newTags = tags.filter { it !in baseline.tags }
+        if (newTags.isNotEmpty()) {
+            lines.add("new problems since last check: " + newTags.joinToString("; "))
+        }
+        val resolved = baseline.tags.filter { it !in tags }
+        if (resolved.isNotEmpty()) {
+            lines.add("no longer flagged since last check: " + resolved.joinToString("; "))
+        }
+        return lines
+    }
+
+    private fun signedDelta(key: String, diff: Long): String = when (key) {
+        "pssKb" -> (if (diff > 0) "+" else "") + diff / 1024 + "MB"
+        "battTempTenths" -> (if (diff > 0) "+" else "") + diff / 10.0 + "C"
+        else -> (if (diff > 0) "+" else "") + diff + METRICS[key]?.unit.orEmpty()
+    }
+
+    private fun formatValue(key: String, value: Long): String = when (key) {
+        "pssKb" -> "${value / 1024}MB"
+        "battTempTenths" -> "${value / 10.0}C"
+        else -> "$value${METRICS[key]?.unit.orEmpty()}"
+    }
+
+    private fun entryLine(entry: Entry): String = buildString {
+        append(entryTime(entry.ts))
+        if (entry.problems > 0) {
+            append(" [!]").append(entry.problems)
+            entry.tags.firstOrNull()?.let { append(" worst: ").append(it) }
+        } else if (entry.notes > 0) {
+            append(" [i]").append(entry.notes)
+        } else {
+            append(" [ok]")
+        }
+    }
+
+    private fun entryTime(ts: Long): String = try {
+        SimpleDateFormat("MM-dd HH:mm", Locale.US).format(Date(ts))
+    } catch (_: Throwable) {
+        ts.toString()
+    }
+
+    // ---- findings to stable tags ---------------------------------------------------------
+
+    // xgram: a finding's dynamic part (the exact numbers) changes every run; the prefix before
+    // the first ':', '—' or '(' is stable enough to diff between checks
+    private fun tagOf(finding: String): String {
+        val body = if (finding.startsWith("[!]")) finding.removePrefix("[!]").trim()
+        else finding.removePrefix("[i]").trim()
+        val cut = body.indexOfAny(charArrayOf(':', '—', '('))
+        val stable = if (cut > 0) body.substring(0, cut) else body
+        return stable.trim().take(MAX_TAG_LEN)
+    }
+
+    private fun problemsOf(findings: List<String>): List<String> = findings.filter { it.startsWith("[!]") }
+    private fun notesOf(findings: List<String>): List<String> = findings.filter { it.startsWith("[i]") }
+    private fun problemTagsOf(findings: List<String>): List<String> = problemsOf(findings).map { tagOf(it) }
+
+    // ---- storage -------------------------------------------------------------------------
+
+    private fun prefs() = ApplicationLoader.applicationContext.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
+
+    private fun readEntries(): List<Entry> = try {
+        val raw = prefs().getString(KEY_ENTRIES, null) ?: return emptyList()
+        val array = JSONArray(raw)
+        val out = mutableListOf<Entry>()
+        for (i in 0 until array.length()) {
+            runCatching {
+                val obj = array.getJSONObject(i)
+                val metrics = mutableMapOf<String, Long>()
+                val m = obj.getJSONObject("m")
+                for (key in m.keys()) metrics[key] = m.getLong(key)
+                val tags = mutableListOf<String>()
+                val t = obj.getJSONArray("t")
+                for (j in 0 until t.length()) tags.add(t.getString(j))
+                out.add(
+                    Entry(
+                        ts = obj.getLong("ts"),
+                        metrics = metrics,
+                        tags = tags,
+                        problems = obj.optInt("p", 0),
+                        notes = obj.optInt("i", 0),
+                    ),
+                )
+            }
+        }
+        out
+    } catch (_: Throwable) {
+        emptyList()
+    }
+
+    private fun appendEntry(entry: Entry) {
+        val array = try {
+            JSONArray(prefs().getString(KEY_ENTRIES, null) ?: "[]")
+        } catch (_: Throwable) {
+            JSONArray()
+        }
+        val obj = JSONObject()
+        obj.put("ts", entry.ts)
+        obj.put("p", entry.problems)
+        obj.put("i", entry.notes)
+        obj.put("t", JSONArray(entry.tags))
+        val m = JSONObject()
+        for ((key, value) in entry.metrics) m.put(key, value)
+        obj.put("m", m)
+        val out = JSONArray()
+        out.put(obj)
+        for (i in 0 until array.length()) {
+            if (out.length() >= MAX_ENTRIES) break
+            out.put(array.getJSONObject(i))
+        }
+        prefs().edit().putString(KEY_ENTRIES, out.toString()).apply()
+    }
+}

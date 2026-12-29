@@ -160,6 +160,7 @@
     <string name="XgAnalysisSendFailed">Invio del rapporto non riuscito — verrà ritentato al prossimo avvio</string>
     <string name="XgAnalysisSendNow">Invia rapporto allo sviluppatore</string>
     <string name="XgAnalysisSent">Rapporto inviato</string>
+    <string name="XgAnalysisTrendTitle">Cronologia e tendenze</string>
     <string name="XgAnalysisVerdict">Analisi automatica</string>
     <string name="XgAnimatedAvatars">Avatar animati</string>
     <string name="XgAnimationSpeed">Velocità delle animazioni</string>

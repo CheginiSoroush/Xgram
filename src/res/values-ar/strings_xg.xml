@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">فشل إرسال التقرير — سيعاد المحاولة عند التشغيل التالي</string>
     <string name="XgAnalysisSendNow">إرسال التقرير للمطوّر</string>
     <string name="XgAnalysisSent">تم إرسال التقرير</string>
+    <string name="XgAnalysisTrendTitle">السجل والاتجاهات</string>
     <string name="XgAnalysisVerdict">تحليل تلقائي</string>
     <string name="XgAnimatedAvatars">الصور الرمزية المتحركة</string>
     <string name="XgAnimationSpeed">سرعة الحركات</string>

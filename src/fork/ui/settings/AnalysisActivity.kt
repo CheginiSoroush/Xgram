@@ -35,6 +35,9 @@ import org.telegram.ui.LaunchActivity
  * One pass of DiagnosticSnapshot.buildUiSections + AppSections feeds it all:
  * - verdict: the config-customization stat plus the auto-analysis findings ([!] problems first,
  *   [i] notes, [ok] on a clean device);
+ * - history & trends: every check is recorded on-device (last 10 kept) and compared with the
+ *   previous one — metric deltas (RAM/storage/battery/FDs/network/exits movement), new and
+ *   resolved problems — the same trend block the diagnostic report carries;
  * - app & device identity, memory & threads, storage, battery & thermal, network & connection;
  * - app sections: live state of every fork domain (proxy, plugins, ai, archive, cloud,
  *   download, security, accounts, update, push, plus every flag-driven domain);
@@ -56,6 +59,7 @@ class AnalysisActivity : SettingsPageActivity() {
 
     private class State(
         val findingsText: String,
+        val trendText: String,
         val sections: LinkedHashMap<String, String>,
         val lastReportMs: Long,
         val crashTail: String?,
@@ -74,6 +78,12 @@ class AnalysisActivity : SettingsPageActivity() {
             return
         }
         items.add(UItem.asCustom(verdictRow(ctx, st)))
+        // xgram: the trend card sits right under the verdict — after the "what is wrong now"
+        // answer comes the "is it getting better or worse" one
+        if (st.trendText.isNotBlank()) {
+            items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisTrendTitle)))
+            items.add(UItem.asCustom(textRow(ctx, st.trendText)))
+        }
         items.add(UItem.asShadow(null))
 
         st.sections["device"]?.let {
@@ -181,6 +191,7 @@ class AnalysisActivity : SettingsPageActivity() {
         val sections = DiagnosticSnapshot.buildUiSections(findings)
         return State(
             sections.remove("analysis").orEmpty(),
+            sections.remove("trend").orEmpty(),
             sections,
             XgConfig.FEEDBACK_DIAG_LAST_TS.value,
             DiagnosticSnapshot.readCrashHead(LOG_TAIL_CHARS),

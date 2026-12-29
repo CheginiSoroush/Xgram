@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">报告发送失败 — 将在下次启动时重试</string>
     <string name="XgAnalysisSendNow">发送报告给开发者</string>
     <string name="XgAnalysisSent">报告已发送</string>
+    <string name="XgAnalysisTrendTitle">历史与趋势</string>
     <string name="XgAnalysisVerdict">自动分析</string>
     <string name="XgAnimatedAvatars">动态头像</string>
     <string name="XgAnimationSpeed">动画速度</string>

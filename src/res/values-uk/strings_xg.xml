@@ -159,6 +159,7 @@
     <string name="XgAnalysisSendFailed">Не вдалося надіслати звіт — повторимо при наступному запуску</string>
     <string name="XgAnalysisSendNow">Надіслати звіт розробнику</string>
     <string name="XgAnalysisSent">Звіт надіслано</string>
+    <string name="XgAnalysisTrendTitle">Історія та динаміка</string>
     <string name="XgAnalysisVerdict">Автоаналіз</string>
     <string name="XgAnimatedAvatars">Анімовані аватари</string>
     <string name="XgAnimationSpeed">Швидкість анімацій</string>
