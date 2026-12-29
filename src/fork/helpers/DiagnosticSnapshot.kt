@@ -38,9 +38,12 @@ import java.time.Instant
  * - every section is total (runCatching) — a diagnostics builder must never crash the app.
  *
  * The overview ends with an auto-analysis block: every section also reports findings while it
- * formats (memory, storage, battery/thermal, network, recent exits, db integrity — plus plugin
- * state from AppSections), rendered as [!] problems and [i] notes with an explicit [ok] line
- * when everything is clean — triage starts from conclusions, not raw dumps.
+ * formats (identity freshness, memory, storage, battery/thermal + OS power constraints, network
+ * validity, recent exits incl. restart loops, db health + WAL journals, debug artifacts — plus
+ * live app domains and their findings from AppSections), rendered as [!] problems and [i] notes
+ * with an explicit [ok] line when nothing hard is flagged — triage starts from conclusions, not
+ * raw dumps. The block opens with a config-customization count so heavily modified installs are
+ * visible at a glance.
  */
 object DiagnosticSnapshot {
 
@@ -52,11 +55,21 @@ object DiagnosticSnapshot {
     // xgram: analysis thresholds — a finding is only emitted when a value crosses these
     private const val RAM_LOW_MB = 512L
     private const val PSS_HEAVY_KB = 1_200_000
+    private const val PSS_ELEVATED_KB = 800_000
     private const val FD_PRESSURE = 1000
     private const val STORAGE_CRITICAL_MB = 250L
     private const val STORAGE_LOW_MB = 1000L
+    private const val CACHE_LARGE_MB = 500L
+    private const val HEAP_DUMP_LARGE_MB = 64L
+    private const val DB_LARGE_MB = 400L
+    private const val WAL_LARGE_MB = 64L
     private const val BATTERY_HOT_TENTHS = 430
     private const val BATTERY_WARM_TENTHS = 400
+    private const val BATTERY_LOW_PCT = 15
+    private const val CRASH_LOOP_WINDOW_MS = 10L * 60 * 1000
+    private const val CRASH_LOOP_COUNT = 3
+    private const val FRESH_INSTALL_MS = 2L * 60 * 60 * 1000
+    private const val CONFIG_HEAVY_CUSTOMIZED = 20
 
     fun buildCompact(): String = buildString {
         append("### runtime\n```text\n")
@@ -69,7 +82,7 @@ object DiagnosticSnapshot {
     fun buildOverview(): String {
         val findings = mutableListOf<String>()
         return buildString {
-            append("### identity\n```text\n").append(identitySection()).append("```\n\n")
+            append("### identity\n```text\n").append(identitySection(findings)).append("```\n\n")
             append("### runtime\n```text\n")
             append(memorySection(findings))
             append(storageSection(findings))
@@ -78,13 +91,19 @@ object DiagnosticSnapshot {
             append("```\n\n")
             append("### recent exits\n```text\n").append(exitHistorySection(findings)).append("```\n\n")
             append("### db health (structure only)\n```text\n").append(dbHealthSection(findings)).append("```\n\n")
+            // xgram: presence/size of the fork's own debug artifacts — the files a triage round
+            // would ask about next anyway (crash log? heap dump? file log on?)
+            append("### debug artifacts\n```text\n").append(debugArtifactsSection(findings)).append("```\n\n")
             // xgram: every functional domain of the fork reports its live state — the manifest
-            // inside AppSections guarantees no section can be missing from the report
+            // inside AppSections guarantees no section can be missing from the report, and the
+            // stateful domains contribute their own findings (proxy consistency, cloud sync
+            // preconditions, download health, push delivery, update in flight)
             append(AppSections.build(findings))
             // xgram: the analysis block interprets the raw sections above — problems ([!]) first,
             // informational notes ([i]) second — computed during the same single pass, never a
-            // second collection round
+            // second collection round; the config line puts customization depth in front of triage
             append("### analysis (auto-interpreted)\n```text\n")
+            append(configStatsLine(findings))
             append(renderFindings(findings))
             append("```\n")
         }
@@ -212,7 +231,7 @@ object DiagnosticSnapshot {
         "${item.key}=<err:${t.javaClass.simpleName}>"
     }
 
-    private fun identitySection(): String = buildString {
+    private fun identitySection(findings: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             append(UpdateHelper.getVersionInfoString()).append('\n')
@@ -226,6 +245,11 @@ object DiagnosticSnapshot {
             val pi = pm.getPackageInfo(pkg, 0)
             append("First install ").append(Instant.ofEpochMilli(pi.firstInstallTime))
                 .append(" last update ").append(Instant.ofEpochMilli(pi.lastUpdateTime)).append('\n')
+            // xgram: an update minutes before the report explains "it broke after updating" —
+            // flag fresh installs so post-update transients are not chased as regressions
+            if (System.currentTimeMillis() - pi.lastUpdateTime in 0 until FRESH_INSTALL_MS) {
+                findings?.add("[i] app installed/updated within the last 2 hours — some symptoms may be post-update transients")
+            }
             val installer = if (Build.VERSION.SDK_INT >= 30) {
                 runCatching { pm.getInstallSourceInfo(pkg).installingPackageName }.getOrNull()
             } else null
@@ -273,6 +297,7 @@ object DiagnosticSnapshot {
             append("Process PSS=").append(pss).append("KB native=").append(dmi.nativePrivateDirty)
                 .append("KB dalvik=").append(dmi.dalvikPrivateDirty).append("KB\n")
             if (pss > PSS_HEAVY_KB) findings?.add("[!] process memory heavy: PSS=${pss / 1024}MB")
+            else if (pss > PSS_ELEVATED_KB) findings?.add("[i] process memory elevated: PSS=${pss / 1024}MB")
         }
         runCatching {
             val fds = File("/proc/self/fd").list()?.size ?: -1
@@ -295,10 +320,18 @@ object DiagnosticSnapshot {
             }
         }
         runCatching {
-            append("CacheSize=").append(dirSize(ctx.cacheDir) / 1048576).append("MB\n")
+            val cacheMb = dirSize(ctx.cacheDir) / 1048576
+            append("CacheSize=").append(cacheMb).append("MB\n")
+            if (cacheMb >= CACHE_LARGE_MB) {
+                findings?.add("[i] app cache is large (${cacheMb}MB) — clearing it frees space and cannot lose user data")
+            }
         }
         runCatching {
-            append("External ").append(Environment.getExternalStorageState()).append('\n')
+            val state = Environment.getExternalStorageState()
+            append("External ").append(state).append('\n')
+            if (state != Environment.MEDIA_MOUNTED) {
+                findings?.add("[!] external storage not mounted ($state) — saving media and downloads will fail")
+            }
         }
     }
 
@@ -322,6 +355,9 @@ object DiagnosticSnapshot {
                 .append(" temp=").append(if (tenths > 0) (tenths / 10.0).toString() else "<unk>").append("C\n")
             if (tenths >= BATTERY_HOT_TENTHS) findings?.add("[!] device hot: battery temp=${tenths / 10.0}C")
             else if (tenths >= BATTERY_WARM_TENTHS) findings?.add("[i] battery warm: temp=${tenths / 10.0}C")
+            if (level in 0..BATTERY_LOW_PCT && plugged == 0) {
+                findings?.add("[i] battery low ($level%) and unplugged — background work may be cut short")
+            }
         }
         if (Build.VERSION.SDK_INT >= 29) runCatching {
             val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
@@ -329,6 +365,21 @@ object DiagnosticSnapshot {
             append("Thermal=").append(thermalName(thermal)).append('\n')
             if (thermal >= PowerManager.THERMAL_STATUS_SEVERE) findings?.add("[!] thermal throttling: ${thermalName(thermal)}")
             else if (thermal == PowerManager.THERMAL_STATUS_MODERATE) findings?.add("[i] thermal status moderate: ${thermalName(thermal)}")
+            // xgram: power saver is the OS deliberately starving us — explain delayed pushes/downloads
+            if (pm?.isPowerSaveMode == true) {
+                append("PowerSaver=on\n")
+                findings?.add("[i] OS power saver active — background connections, push timing and downloads are restricted")
+            } else {
+                append("PowerSaver=off\n")
+            }
+        }
+        // xgram: battery optimization decides whether Android lets the process stay connected —
+        // the classic cause of "notifications arrive late" on stock Android
+        if (Build.VERSION.SDK_INT >= 23) runCatching {
+            val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            val exempt = pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true
+            append("BatteryOpt=").append(if (exempt) "exempt" else "optimized").append('\n')
+            if (!exempt) findings?.add("[i] app is battery-optimized — Android may delay background pushes and reconnects; exempting the app helps")
         }
     }
 
@@ -349,6 +400,11 @@ object DiagnosticSnapshot {
                 append("Network ").append(labels.joinToString("+").ifEmpty { "other" })
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) append(" metered")
                 append('\n')
+                if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                    findings?.add("[!] network marked unvalidated — captive portal or broken uplink; requests will fail or hang")
+                } else if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
+                    findings?.add("[i] connection is metered — metered-sensitive downloads may wait for wifi")
+                }
                 if (labels.contains("vpn")) findings?.add("[i] VPN transport active")
             }
         }
@@ -378,6 +434,8 @@ object DiagnosticSnapshot {
             } else {
                 findings?.add("[i] proxy enabled while ${notConnected.joinToString(" ")} — connectivity may depend on the proxy")
             }
+        } else if (dcStates.isNotEmpty() && dcStates.none { it.substringAfter('=').endsWith("connected") }) {
+            findings?.add("[!] no activated account reports a connected DC — sending/receiving is stalled right now")
         }
     }
 
@@ -403,6 +461,8 @@ object DiagnosticSnapshot {
         var crashes = 0
         var anrs = 0
         var memoryKills = 0
+        var excessive = 0
+        val exitTimes = mutableListOf<Long>()
         for (exit in exits) {
             runCatching {
                 val name = exitReasonName(exit.reason)
@@ -410,8 +470,12 @@ object DiagnosticSnapshot {
                 if (name == "crash" || name == "native-crash") crashes++
                 else if (name == "anr") anrs++
                 else if (name == "low-memory") memoryKills++
+                else if (name == "excessive-usage") excessive++
                 val wall = runCatching { exit.timestamp }.getOrDefault(-1L)
-                if (wall > 0) append(" at=").append(Instant.ofEpochMilli(wall))
+                if (wall > 0) {
+                    append(" at=").append(Instant.ofEpochMilli(wall))
+                    exitTimes.add(wall)
+                }
                 val desc = runCatching { exit.description }.getOrNull().orEmpty().take(300)
                 if (desc.isNotEmpty()) append(" desc=").append(desc.replace('\n', ' '))
                 append('\n')
@@ -421,6 +485,16 @@ object DiagnosticSnapshot {
         else if (crashes == 1) findings?.add("[i] one recent process crash recorded — see 'recent exits' above")
         if (anrs > 0) findings?.add("[!] ANR recorded in recent exits ($anrs)")
         if (memoryKills > 0) findings?.add("[!] system killed the process for memory in recent exits ($memoryKills)")
+        if (excessive > 0) findings?.add("[i] system flagged excessive resource usage in recent exits ($excessive)")
+        // xgram: several exits inside a short wall-clock window is a restart loop — far more
+        // telling than a raw count over an unbounded period (n <= 6, so the scan is free)
+        runCatching {
+            val times = exitTimes.sorted()
+            val loop = times.maxOfOrNull { start -> times.count { it in start..start + CRASH_LOOP_WINDOW_MS } } ?: 0
+            if (loop >= CRASH_LOOP_COUNT) {
+                findings?.add("[!] restart loop suspected: $loop exits within 10 minutes — see 'recent exits' above")
+            }
+        }
     }
 
     private fun exitReasonName(reason: Int): String = when (reason) {
@@ -446,6 +520,15 @@ object DiagnosticSnapshot {
         }
         for (db in dbs) {
             append(db.name).append(" size=").append(db.length() / 1048576).append("MB")
+            if (db.length() >= DB_LARGE_MB * 1048576) {
+                findings?.add("[i] ${db.name} is large (${db.length() / 1048576}MB) — long history; operations touching it get slower")
+            }
+            runCatching {
+                val wal = File(db.absolutePath + "-wal")
+                if (wal.isFile && wal.length() >= WAL_LARGE_MB * 1048576) {
+                    findings?.add("[i] WAL journal of ${db.name} is ${wal.length() / 1048576}MB — a checkpoint has not run recently")
+                }
+            }
             if (db.length() > MAX_DB_CHECK_BYTES) {
                 append(" check=skipped(too big)\n")
                 findings?.add("[i] ${db.name} (${db.length() / 1048576}MB) too large for an integrity check — skipped")
@@ -470,13 +553,73 @@ object DiagnosticSnapshot {
         }
     }
 
+    // xgram: presence/size of the fork's own debug artifacts — metadata only here; their contents
+    // ship as redacted chunks elsewhere in the report. A big heap dump is both OOM evidence and a
+    // storage eater, so it is the one artifact that escalates to a problem.
+    private fun debugArtifactsSection(findings: MutableList<String>? = null): String = buildString {
+        runCatching {
+            val crash = CrashReporter.getLogFile()
+            if (crash.isFile && crash.length() > 0) {
+                append("CrashLog ").append(crash.length() / 1024).append("KB mtime=")
+                    .append(Instant.ofEpochMilli(crash.lastModified())).append('\n')
+                findings?.add("[i] crash log present (${crash.length() / 1024}KB) — its head ships with the report")
+            } else {
+                append("CrashLog <none>\n")
+            }
+        }
+        runCatching {
+            val heap = CrashReporter.getHeapDumpFile()
+            if (heap.isFile && heap.length() > 0) {
+                val mb = heap.length() / 1048576
+                append("HeapDump ").append(mb).append("MB\n")
+                if (mb >= HEAP_DUMP_LARGE_MB) {
+                    findings?.add("[!] heap dump present (${mb}MB) — evidence of a past OOM and it eats storage; clearing logs removes it")
+                } else {
+                    findings?.add("[i] heap dump present (${mb}MB) — evidence of a past OOM")
+                }
+            } else {
+                append("HeapDump <none>\n")
+            }
+        }
+        runCatching {
+            if (LogsHelper.isEnabled()) {
+                val log = LogsHelper.currentLogFile()
+                append("FilesLog on ").append(log?.let { (it.length() / 1024).toString() + "KB" } ?: "<no file>").append('\n')
+                findings?.add("[i] file logging is enabled — app log tail ships with the report")
+            } else {
+                append("FilesLog off\n")
+            }
+        }
+        runCatching {
+            if (NotificationDebugHelper.isEnabled()) {
+                append("NotifyDebug on\n")
+                findings?.add("[i] notification debug logging is enabled — push-drop diagnostics live in FileLog")
+            } else {
+                append("NotifyDebug off\n")
+            }
+        }
+    }
+
+    // xgram: how far the install drifts from defaults — a heavily customized config narrows the
+    // suspect set when behavior goes wrong, so the analysis opens with this count
+    private fun configStatsLine(findings: MutableList<String>? = null): String = try {
+        val total = XgConfig.items.size
+        val customized = XgConfig.items.count { item -> runCatching { item.value != item.default }.getOrDefault(false) }
+        if (customized >= CONFIG_HEAVY_CUSTOMIZED) {
+            findings?.add("[i] config heavily customized ($customized of $total items) — correlate misbehavior with recent setting changes")
+        }
+        "config: $customized/$total items customized\n"
+    } catch (t: Throwable) {
+        "config: state unavailable (${t.javaClass.simpleName})\n"
+    }
+
     // xgram: findings render — hard problems first, informational notes second, and a clean
     // device gets an explicit ok line so an empty analysis can never be mistaken for a bug
     private fun renderFindings(findings: List<String>): String = buildString {
         val problems = findings.filter { it.startsWith("[!]") }
         val notes = findings.filter { it.startsWith("[i]") }
         if (problems.isEmpty()) {
-            append("[ok] no hard problems flagged in memory, storage, battery/thermal, network, exits, db integrity or plugins\n")
+            append("[ok] no hard problems flagged in identity, memory, storage, battery/thermal/power, network, exits, db integrity, debug artifacts, plugins or the app-domain lines\n")
         }
         for (problem in problems) append(problem).append('\n')
         for (note in notes) append(note).append('\n')

@@ -6,6 +6,7 @@ import com.xgram.helpers.archive.ArchiveScope
 import com.xgram.helpers.ai.AiProviderStore
 import com.xgram.helpers.cloud.CloudSettingsHelper
 import com.xgram.helpers.download.BatchDownloadQueue
+import com.xgram.helpers.push.UnifiedPushHelper
 // #if PLUGINS
 import com.xgram.helpers.plugins.PluginCrashLog
 import com.xgram.helpers.plugins.PluginManager
@@ -22,6 +23,9 @@ import org.telegram.utils.proxy.ProxySettings
  * fork reports its live runtime state in one line, and every domain is listed in the output
  * even when it sits at its defaults. The manifest at the bottom of the report is the coverage
  * proof: if a domain can be named from src/fork helpers, it appears here by construction.
+ * Stateful domains also emit their own findings ([!]/[i]) so the analysis block interprets
+ * app-side state too: proxy/bypass consistency, cloud-sync preconditions, batch-download
+ * health, push delivery (UnifiedPush) and an update APK in flight.
  *
  * Privacy bar, same as DiagnosticSnapshot/LogRedactor:
  * - proxy addresses and ports are connection metadata, never username/password/secret;
@@ -83,15 +87,16 @@ object AppSections {
 
     fun build(findings: MutableList<String>? = null): String = buildString {
         append("### app sections\n```text\n")
-        append(liveProxyLine()).append('\n')
+        append(liveProxyLine(findings)).append('\n')
         append(livePluginsLine(findings)).append('\n')
         append(liveAiLine()).append('\n')
         append(liveArchiveLine()).append('\n')
-        append(liveCloudLine()).append('\n')
-        append(liveDownloadLine()).append('\n')
+        append(liveCloudLine(findings)).append('\n')
+        append(liveDownloadLine(findings)).append('\n')
         append(liveSecurityLine()).append('\n')
         append(liveAccountsLine()).append('\n')
-        append(liveUpdateLine()).append('\n')
+        append(liveUpdateLine(findings)).append('\n')
+        append(livePushLine(findings)).append('\n')
         append(flagDomainLines())
         append(MANIFEST_NOTE).append('\n')
         append("```\n")
@@ -99,10 +104,16 @@ object AppSections {
 
     // ---- stateful domains ---------------------------------------------------------------
 
-    private fun liveProxyLine(): String = try {
+    private fun liveProxyLine(findings: MutableList<String>? = null): String = try {
         val parts = mutableListOf<String>()
-        parts.add(if (SharedConfig.isProxyEnabled()) "enabled" else "off")
-        parts.add("saved=${SharedConfig.proxyList.size}")
+        val enabled = SharedConfig.isProxyEnabled()
+        val saved = SharedConfig.proxyList.size
+        parts.add(if (enabled) "enabled" else "off")
+        parts.add("saved=$saved")
+        // xgram: a proxy that cannot route is the #1 "no messages" cause — flag impossible states
+        if (enabled && saved == 0) {
+            findings?.add("[!] proxy enabled but no proxies saved — connections have nowhere to route")
+        }
         runCatching {
             val p = SharedConfig.currentProxy
             if (p != null) {
@@ -116,25 +127,35 @@ object AppSections {
                 parts.add("current=" + s.address.orEmpty() + ":" + s.port + "(" + typeName + ")")
             }
         }
+        val tunnel = runCatching { com.xgram.helpers.proxy.CensorshipHelper.isTunnelActive() }.getOrDefault(false)
         runCatching {
-            val tunnel = com.xgram.helpers.proxy.CensorshipHelper.isTunnelActive()
             parts.add("tunnel=${if (tunnel) "on:${com.xgram.helpers.proxy.CensorshipHelper.tunnelPort()}" else "off"}")
         }
+        val v2ray = runCatching { com.xgram.helpers.proxy.V2RayHelper.isActive() }.getOrDefault(false)
         runCatching {
-            parts.add("v2ray=${if (com.xgram.helpers.proxy.V2RayHelper.isActive()) "on:${com.xgram.helpers.proxy.V2RayHelper.port()}" else "off"}")
+            parts.add("v2ray=${if (v2ray) "on:${com.xgram.helpers.proxy.V2RayHelper.port()}" else "off"}")
+        }
+        if (tunnel && v2ray) {
+            findings?.add("[i] tunnel and V2Ray are both active — two bypass layers may compete for traffic")
         }
         runCatching {
-            parts.add("free=${bool(XgConfig.FREE_PROXIES.value)}")
+            parts.add("free=" + bool(XgConfig.FREE_PROXIES.value))
         }
         runCatching {
-            parts.add("subs=${bool(XgConfig.PROXY_SUBSCRIPTIONS.value)}")
+            parts.add("subs=" + bool(XgConfig.PROXY_SUBSCRIPTIONS.value))
+        }
+        val feeds = runCatching {
+            XgConfig.PROXY_SUB_FEEDS.value.split('\n', ',', ';').count { it.isNotBlank() }
+        }.getOrDefault(0)
+        parts.add("feeds=$feeds")
+        if (XgConfig.PROXY_SUBSCRIPTIONS.value && feeds == 0) {
+            findings?.add("[i] proxy subscriptions on but no feed URLs configured — nothing will refresh")
         }
         runCatching {
-            val feeds = XgConfig.PROXY_SUB_FEEDS.value.split('\n', ',', ';').count { it.isNotBlank() }
-            parts.add("feeds=$feeds")
+            parts.add("rot=" + bool(XgConfig.PROXY_AGGRESSIVE_ROTATION.value))
         }
-        runCatching {
-            parts.add("rot=${bool(XgConfig.PROXY_AGGRESSIVE_ROTATION.value)}")
+        if (XgConfig.PROXY_AGGRESSIVE_ROTATION.value && saved < 2) {
+            findings?.add("[i] aggressive rotation on with only $saved saved proxies — rotation has nothing to rotate")
         }
         "proxy   : " + parts.joinToString(" ")
     } catch (t: Throwable) {
@@ -238,17 +259,36 @@ object AppSections {
         else -> "all(excl $count)"
     }
 
-    private fun liveCloudLine(): String = try {
+    private fun liveCloudLine(findings: MutableList<String>? = null): String = try {
         val parts = mutableListOf<String>()
-        parts.add("auto=${bool(XgConfig.CLOUD_SYNC_AUTO.value)}")
-        parts.add("account=${if (XgConfig.CLOUD_SYNC_ACCOUNT_ID.value != 0L) "configured" else "default"}")
-        parts.add("restoring=${bool(CloudSettingsHelper.restoring)}")
+        val auto = XgConfig.CLOUD_SYNC_AUTO.value
+        val accountSet = XgConfig.CLOUD_SYNC_ACCOUNT_ID.value != 0L
+        parts.add("auto=" + bool(auto))
+        parts.add("account=" + (if (accountSet) "configured" else "default"))
+        val restoring = CloudSettingsHelper.restoring
+        parts.add("restoring=" + bool(restoring))
+        if (auto && !accountSet) {
+            findings?.add("[!] cloud auto-sync is on but no sync account is configured — sync cannot run")
+        }
+        if (restoring) {
+            findings?.add("[i] cloud restore in progress — settings may look half-applied until it finishes")
+        }
         "cloud   : " + parts.joinToString(" ")
     } catch (t: Throwable) {
         "cloud   : state unavailable (${t.javaClass.simpleName})"
     }
 
-    private fun liveDownloadLine(): String = try {
+    private fun liveDownloadLine(findings: MutableList<String>? = null): String = try {
+        val counts = BatchDownloadQueue.diagnosticCounts()
+        if (counts.failed > 0) {
+            findings?.add("[i] batch download queue has ${counts.failed} failed item(s) — see the download line above")
+        }
+        if (counts.paused) {
+            findings?.add("[i] batch download queue is paused — items wait until resumed")
+        }
+        if (counts.pending > 0 || counts.downloading > 0) {
+            findings?.add("[i] batch download active: pending=${counts.pending} downloading=${counts.downloading}")
+        }
         "download: " + BatchDownloadQueue.diagnosticState()
     } catch (t: Throwable) {
         "download: state unavailable (${t.javaClass.simpleName})"
@@ -279,15 +319,50 @@ object AppSections {
         "accounts: state unavailable (${t.javaClass.simpleName})"
     }
 
-    private fun liveUpdateLine(): String = try {
+    private fun liveUpdateLine(findings: MutableList<String>? = null): String = try {
         val parts = mutableListOf<String>()
         if (BuildVars.isBetaApp()) parts.add("beta=yes") else parts.add("beta=no")
         runCatching {
             UpdateHelper.commitSha?.let { parts.add("commit=" + it.take(8)) }
         }
+        runCatching {
+            if (UpdateHelper.isDownloading()) {
+                val pct = UpdateHelper.getDownloadProgress()?.let { (it * 100).toInt() }
+                parts.add("downloading=" + (pct?.toString() ?: "yes"))
+                findings?.add("[i] an app update APK is downloading right now")
+            }
+        }
         "update  : " + parts.joinToString(" ")
     } catch (t: Throwable) {
         "update  : state unavailable (${t.javaClass.simpleName})"
+    }
+
+    // xgram: push delivery is the fork's most environment-sensitive path — report the transport
+    // setup and flag impossible states (enabled without a distributor app or selection)
+    private fun livePushLine(findings: MutableList<String>? = null): String = try {
+        val parts = mutableListOf<String>()
+        runCatching {
+            parts.add("fg_service=" + bool(XgConfig.FOREGROUND_PUSH_SERVICE.value))
+        }
+        runCatching {
+            val up = UnifiedPushHelper.isEnabled()
+            parts.add("unified_push=" + bool(up))
+            if (up) {
+                // xgram: distributor package names are device metadata — never gateway urls/tokens
+                val distributors = UnifiedPushHelper.distributors()
+                parts.add("distributors=" + distributors.size)
+                val current = UnifiedPushHelper.currentDistributor()
+                parts.add("current=" + (current?.takeIf { it.isNotBlank() } ?: "<none>"))
+                if (distributors.isEmpty()) {
+                    findings?.add("[!] UnifiedPush enabled but no distributor app is installed — push messages will not arrive")
+                } else if (current.isNullOrBlank()) {
+                    findings?.add("[!] UnifiedPush enabled but no distributor selected — pick one in push settings")
+                }
+            }
+        }
+        "push    : " + parts.joinToString(" ")
+    } catch (t: Throwable) {
+        "push    : state unavailable (${t.javaClass.simpleName})"
     }
 
     // ---- flag-driven domains ------------------------------------------------------------

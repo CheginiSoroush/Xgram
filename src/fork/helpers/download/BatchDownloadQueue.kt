@@ -143,6 +143,25 @@ object BatchDownloadQueue {
         "state unavailable (${t.javaClass.simpleName})"
     }
 
+    /**
+     * xgram: structured counts for AppSections findings — same torn-free contract as
+     * [diagnosticState]: no lock, primitives only, a slightly stale value is fine.
+     */
+    data class Counts(val total: Int, val pending: Int, val downloading: Int, val failed: Int, val paused: Boolean)
+
+    @JvmStatic
+    fun diagnosticCounts(): Counts = try {
+        Counts(
+            items.size,
+            items.count { it.state == STATE_PENDING },
+            items.count { it.state == STATE_DOWNLOADING },
+            failedCount,
+            paused,
+        )
+    } catch (t: Throwable) {
+        Counts(0, 0, 0, 0, false)
+    }
+
     private fun contains(account: Int, dialogId: Long, messageId: Int): Boolean =
         items.any { it.account == account && it.dialogId == dialogId && it.messageId == messageId }
 
