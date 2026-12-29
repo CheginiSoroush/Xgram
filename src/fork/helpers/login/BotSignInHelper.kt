@@ -9,7 +9,6 @@ import org.telegram.messenger.BuildVars
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
-import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
@@ -61,7 +60,15 @@ object BotSignInHelper {
     }
 
     private fun send(login: LoginActivity, token: String) {
-        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(
+        // xgram: send on THIS login screen's slot, never on selectedAccount. While the
+        // add-account screen targets a fresh slot, selectedAccount still points at the
+        // already-activated account — auth.importBotAuthorization over that authorized
+        // session re-binds its auth key to the bot, which locks the signed-in account
+        // and leaves the new slot session-less (admin device 2026-12-29). This now
+        // matches the QR and LoginHelper.botTokenLogin paths, which both work.
+        val account = login.currentAccount
+        ConnectionsManager.getInstance(account).cleanup(false)
+        ConnectionsManager.getInstance(account).sendRequest(
             BotAuthRequest(BuildVars.APP_ID, BuildVars.APP_HASH, token),
             { res, err ->
                 AndroidUtilities.runOnUIThread {
@@ -88,7 +95,10 @@ object BotSignInHelper {
                     }
                 }
             },
-            ConnectionsManager.RequestFlagFailOnServerErrors or ConnectionsManager.RequestFlagWithoutLogin,
+            ConnectionsManager.RequestFlagFailOnServerErrors or
+                ConnectionsManager.RequestFlagWithoutLogin or
+                ConnectionsManager.RequestFlagTryDifferentDc or
+                ConnectionsManager.RequestFlagEnableUnauthorized,
         )
     }
 }
