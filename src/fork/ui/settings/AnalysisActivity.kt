@@ -68,6 +68,7 @@ class AnalysisActivity : SettingsPageActivity() {
     private class State(
         val findingsText: String,
         val trendText: String,
+        val planText: String,
         val sections: LinkedHashMap<String, String>,
         val lastReportMs: Long,
         val crashTail: String?,
@@ -92,6 +93,12 @@ class AnalysisActivity : SettingsPageActivity() {
         if (st.trendText.isNotBlank()) {
             items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisTrendTitle)))
             items.add(UItem.asCustom(textRow(ctx, st.trendText)))
+        }
+        // xgram: the action-plan card — one plain "what to do next" line per flagged finding,
+        // the same block the full report carries under "action plan"
+        if (st.planText.isNotBlank()) {
+            items.add(UItem.asHeader(LocaleController.getString(R.string.XgAnalysisPlanTitle)))
+            items.add(UItem.asCustom(textRow(ctx, st.planText)))
         }
         // xgram: the reaction block — every finding the user can act on gets a one-tap action
         // row right under the verdict/trend, instead of the analysis only telling what is wrong
@@ -239,6 +246,7 @@ class AnalysisActivity : SettingsPageActivity() {
         return State(
             sections.remove("analysis").orEmpty(),
             sections.remove("trend").orEmpty(),
+            sections.remove("plan").orEmpty(),
             sections,
             XgConfig.FEEDBACK_DIAG_LAST_TS.value,
             DiagnosticSnapshot.readCrashHead(LOG_TAIL_CHARS),

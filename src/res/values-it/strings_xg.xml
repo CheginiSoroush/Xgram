@@ -170,6 +170,7 @@
     <string name="XgAnalysisActionsTitle">Azioni rapide</string>
     <string name="XgAnalysisCacheCleared">Cache svuotata — %1$s liberati</string>
     <string name="XgAnalysisLogsCleared">File di arresti anomali e debug eliminati</string>
+    <string name="XgAnalysisPlanTitle">Azioni consigliate</string>
     <string name="XgAnimatedAvatars">Avatar animati</string>
     <string name="XgAnimationSpeed">Velocità delle animazioni</string>
     <string name="XgAnimationSpeedInfo">Nota: le animazioni basate su molle (pannelli inferiori, popup, alcune transizioni) e altre animazioni non sono interessate.</string>

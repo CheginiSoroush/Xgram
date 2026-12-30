@@ -169,6 +169,7 @@
     <string name="XgAnalysisActionsTitle">اقدام‌های سریع</string>
     <string name="XgAnalysisCacheCleared">کش برنامه پاک شد — %1$s آزاد شد</string>
     <string name="XgAnalysisLogsCleared">فایل‌های خرابی و دیباگ پاک شدند</string>
+    <string name="XgAnalysisPlanTitle">اقدام پیشنهادی</string>
     <string name="XgAnimatedAvatars">آواتارهای متحرک</string>
     <string name="XgAnimationSpeed">سرعت انیمیشن</string>
     <string name="XgAnimationSpeedInfo">توجه: انیمیشن‌های فنری (برگه‌های پایین، پنجره‌های بازشو، برخی گذارها) و برخی انیمیشن‌های دیگر تأثیر نمی‌گیرند.</string>

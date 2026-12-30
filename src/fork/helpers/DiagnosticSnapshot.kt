@@ -111,9 +111,16 @@ object DiagnosticSnapshot {
             // informational notes ([i]) second — computed during the same single pass, never a
             // second collection round; the config line puts customization depth in front of triage
             append("### analysis (auto-interpreted) — تحلیل خودکار به زبان ساده\n```text\n")
+            append("نمرهٔ سلامت دستگاه: ").append(AnalysisHistory.scoreOf(findings)).append("/100\n")
             append(configStatsLine(findings, metrics))
             append(renderFindings(findings))
             append("```\n")
+            // xgram: the action plan — every flagged finding gets one plain "what to do next"
+            // line; the verdict says what is wrong, the plan says what to do about it
+            val plan = renderActionPlan(findings)
+            if (plan.isNotBlank()) {
+                append("### action plan — اقدام پیشنهادی\n```text\n").append(plan).append("```\n")
+            }
             // xgram: the trend block — this pass is recorded on-device and compared with the
             // previous stored check (deltas on the key metrics, new/resolved problem tags), so
             // the direction of travel ships with the report and lives on in the Analysis screen
@@ -129,7 +136,8 @@ object DiagnosticSnapshot {
      * sectioned for UI rendering. Returns an ordered key -> body map ("device", "memory",
      * "storage", "battery", "network", "apps", "exits", "db") plus a final "analysis" entry
      * holding the rendered findings ([!] problems first, [i] notes, [ok] on a clean device)
-     * and a "trend" entry holding the delta block against the last recorded check.
+     * and a "trend" entry holding the delta block against the last recorded check, and a
+     * "plan" entry holding the rendered "اقدام پیشنهادی" lines for every flagged finding.
      * Findings are collected by the very same section builders the report uses — one pass,
      * never a second collection round, so the screen always matches what the dev receives.
      * `actions` (optional) collects one-word action ids ("cache", "logs", "battery", "proxy")
@@ -153,9 +161,12 @@ object DiagnosticSnapshot {
         out["config"] = rawConfig.substringAfter("```text\n", rawConfig).substringBeforeLast("```").trim()
         // xgram: the same opening stat + findings the report's analysis block carries, so the
         // verdict card on-device matches what the dev receives — config line first, then [!]/[i]
-        out["analysis"] = configStatsLine(findings, metrics) + renderFindings(findings)
+        out["analysis"] = "نمرهٔ سلامت دستگاه: " + AnalysisHistory.scoreOf(findings) + "/100\n" +
+            configStatsLine(findings, metrics) + renderFindings(findings)
         // xgram: the trend card — the same block the report carries, rendered live
         out["trend"] = AnalysisHistory.recordAndRender(findings, metrics)
+        // xgram: the plan card — the same "اقدام پیشنهادی" block the report carries
+        out["plan"] = renderActionPlan(findings)
         return out
     }
 
@@ -872,6 +883,65 @@ object DiagnosticSnapshot {
         "تنظیمات: $customized/$total مورد تغییر کرده\n"
     } catch (t: Throwable) {
         "تنظیمات: وضعیت در دسترس نیست (${t.javaClass.simpleName})\n"
+    }
+
+    // xgram: the action plan — a stable "اقدام:" line per finding the user or the dev can
+    // act on, keyed by the same substrings problemPriority matches on; findings without a
+    // hint simply get no plan line, so the block can never invent advice
+    private fun actionHint(finding: String): String? = when {
+        finding.contains("سالم نیست") ->
+            "بعد از کپی گرفتن از چت‌های مهم، از حساب خارج و دوباره وارد شوید تا دیتابیس از نو ساخته شود؛ اگر رفتار عجیب ماند گزارش بفرستید"
+        finding.contains("باز و بسته می‌شود") || finding.contains("خراب شده است: ") || finding.contains("علت آخرین خرابی") ->
+            "دکمهٔ «ارسال گزارش به توسعه‌دهنده» را بزنید تا لاگ خرابی همراه گزارش برسد"
+        finding.contains("جواب نداده") || finding.contains("کمبود حافظه بسته") ->
+            "اگر تکرار شد دکمهٔ «ارسال گزارش» را بزنید؛ کش برنامه را هم پاک کنید"
+        finding.contains("خودش جواب نمی‌دهد") || finding.contains("هیچ پروکسی‌ای ذخیره نشده") ->
+            "پروکسی سالم را جایگزین کنید یا موقتاً غیرفعالش کنید"
+        finding.contains("سرورهای برنامه جواب نمی‌دهند") ->
+            "پروکسی روشن کنید؛ اگر پروکسی دارید سرورش را عوض کنید"
+        finding.contains("به سرور وصل نیستند") || finding.contains("وصل نمی‌شوند") ->
+            "چند دقیقه صبر کنید؛ نشد، از حساب خارج و دوباره وارد شوید تا اتصال تازه شود"
+        finding.contains("به اینترنت وصل نیست") ->
+            "وای‌فای یا دیتای گوشی را چک کنید و دوباره امتحان کنید"
+        finding.contains("تأیید نشده") ->
+            "مرورگر را باز کنید تا صفحهٔ ورود شبکه (کپتیو پورتال) بالا بیاید و تأیید کنید"
+        finding.contains("خیلی کم است") || finding.contains("حافظهٔ آزاد گوشی کم") ->
+            "فضا یا رم را خالی کنید؛ کش برنامه را از همین صفحه پاک کنید"
+        finding.contains("در دسترس نیست") ->
+            "حافظهٔ جانبی (کارت حافظه) را دوباره جا بزنید"
+        finding.contains("داغ است") || finding.contains("مجبور به کند شدن") ->
+            "از شارژ جدا کنید و برنامه‌های سنگین را ببندید تا خنک شود"
+        finding.contains("حافظهٔ زیادی گرفته") || finding.contains("کمبود جدی حافظه") || finding.contains("فایل‌های بازِ") ->
+            "برنامه‌های پس‌زمینه را ببندید؛ اگر مدام تکرار شد گزارش بفرستید"
+        finding.contains("heap dump") ->
+            "لاگ‌ها و فایل‌های عیب‌یابی را از همین صفحه پاک کنید"
+        finding.contains("ناکام مانده") ->
+            "پلاگین مشکل‌دار را غیرفعال یا به‌روزرسانی کنید و دوباره امتحان کنید"
+        finding.contains("حالت ایمنی") ->
+            "پلاگینی که اخیراً نص یا به‌روزرسانی کردید را حذف یا به نسخهٔ قبل برگردانید"
+        finding.contains("هم‌گامی ابری") ->
+            "در تنظیمات ابر، حساب هم‌گامی را انتخاب کنید"
+        finding.contains("دریافت زندهٔ پیام") ->
+            "برنامهٔ توزیع‌کنندهٔ push را نصب یا در تنظیمات push انتخاب کنید"
+        finding.contains("کش برنامه بزرگ شده است") ->
+            "کش را از همین صفحه پاک کنید — به داده‌های شما آسیب نمی‌زند"
+        finding.contains("بهینه‌سازی باتری") ->
+            "برنامه را از بهینه‌سازی باتری معاف کنید — دکمهٔ تنظیمات باتری همین‌جاست"
+        finding.contains("ژورنال دیتابیس") ->
+            "اگر در چند بررسی بعدی هم بزرگ ماند گزارش بفرستید؛ معمولاً پاک‌سازی خودکار خودش انجامش می‌دهد"
+        else -> null
+    }
+
+    // xgram: findings render as "• finding" + indented "اقدام: hint" lines — problems in
+    // triage order first, then the notes that have an action; empty when nothing is flagged
+    private fun renderActionPlan(findings: List<String>): String = buildString {
+        val problems = findings.filter { it.startsWith("[!]") }.sortedBy { problemPriority(it) }
+        val notes = findings.filter { it.startsWith("[i]") && actionHint(it) != null }
+        for (finding in problems + notes) {
+            val hint = actionHint(finding) ?: continue
+            append("• ").append(finding.removePrefix("[!]").removePrefix("[i]").trim()).append('\n')
+            append("  اقدام: ").append(hint).append('\n')
+        }
     }
 
     // xgram: findings render — hard problems first, informational notes second, and a clean

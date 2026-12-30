@@ -169,6 +169,7 @@
     <string name="XgAnalysisActionsTitle">快捷操作</string>
     <string name="XgAnalysisCacheCleared">缓存已清除 — 已释放 %1$s</string>
     <string name="XgAnalysisLogsCleared">崩溃与调试文件已删除</string>
+    <string name="XgAnalysisPlanTitle">建议操作</string>
     <string name="XgAnimatedAvatars">动态头像</string>
     <string name="XgAnimationSpeed">动画速度</string>
     <string name="XgAnimationSpeedInfo">注意：基于弹簧的动画（底部弹层、弹窗、部分过渡）和某些动画不受影响。</string>

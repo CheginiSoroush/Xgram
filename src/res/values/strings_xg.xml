@@ -170,6 +170,7 @@
     <string name="XgAnalysisActionsTitle">Quick actions</string>
     <string name="XgAnalysisCacheCleared">App cache cleared — %1$s freed</string>
     <string name="XgAnalysisLogsCleared">Crash &amp; debug files deleted</string>
+    <string name="XgAnalysisPlanTitle">Suggested next steps</string>
     <string name="XgAnimatedAvatars">Animated avatars</string>
     <string name="XgAnimationSpeed">Animation speed</string>
     <string name="XgAnimationSpeedInfo">Note: spring-based animations (bottom sheets, popups, some transitions) and some other animations are not affected.</string>

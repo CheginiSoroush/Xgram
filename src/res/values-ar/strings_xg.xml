@@ -169,6 +169,7 @@
     <string name="XgAnalysisActionsTitle">إجراءات سريعة</string>
     <string name="XgAnalysisCacheCleared">تم حذف ذاكرة التخزين المؤقت — تم تحرير %1$s</string>
     <string name="XgAnalysisLogsCleared">تم حذف ملفات الأعطال والتصحيح</string>
+    <string name="XgAnalysisPlanTitle">الخطوات المقترحة</string>
     <string name="XgAnimatedAvatars">الصور الرمزية المتحركة</string>
     <string name="XgAnimationSpeed">سرعة الحركات</string>
     <string name="XgAnimationSpeedInfo">ملاحظة: الحركات النابضية (الأوراق السفلية والنوافذ المنبثقة وبعض الانتقالات) وبعض الحركات الأخرى لا تتأثر.</string>

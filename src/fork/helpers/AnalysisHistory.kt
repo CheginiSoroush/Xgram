@@ -31,7 +31,7 @@ object AnalysisHistory {
 
     private const val PREF_FILE = "xg_analysis_history"
     private const val KEY_ENTRIES = "entries"
-    private const val MAX_ENTRIES = 10
+    private const val MAX_ENTRIES = 20
     private const val MIN_INTERVAL_MS = 2L * 60 * 1000
     private const val SHOWN_ENTRIES = 5
     private const val MAX_TAG_LEN = 72
@@ -42,6 +42,7 @@ object AnalysisHistory {
     private class Metric(val label: String, val unit: String, val epsilon: Long, val badWhenRising: Int)
 
     private val METRICS = mapOf(
+        "score" to Metric("نمرهٔ سلامت", "", 1, -1),
         "ramAvailMb" to Metric("رم آزاد گوشی", "MB", 64, -1),
         "pssKb" to Metric("حافظهٔ برنامه", "MB", 32768, 1),
         "fds" to Metric("فایل‌های باز", "", 25, 1),
@@ -87,10 +88,14 @@ object AnalysisHistory {
         val tags = problemTagsOf(findings)
         val before = readEntries().firstOrNull()
         val appended = before == null || now - before.ts >= MIN_INTERVAL_MS
+        // xgram: the health score rides the metrics map — one number 0..100 that sums up the
+        // whole frame, so both the trend deltas and the report triage compare checks at a glance
+        val withScore = LinkedHashMap(metrics)
+        withScore["score"] = scoreOf(findings).toLong()
         if (appended) {
-            appendEntry(Entry(now, metrics, tags, problemsOf(findings).size, notesOf(findings).size))
+            appendEntry(Entry(now, withScore, tags, problemsOf(findings).size, notesOf(findings).size))
         }
-        render(now, metrics, tags, appended)
+        render(now, withScore, tags, appended)
     } catch (_: Throwable) {
         ""
     }
@@ -114,7 +119,7 @@ object AnalysisHistory {
                 append(if (ageMin <= 0) "کمتر از ۱ دقیقه پیش" else "$ageMin دقیقه پیش")
                 append("):\n")
                 val lines = deltaLines(baseline, metrics) + flipLines(baseline, metrics) +
-                    tagDiffLines(baseline, tags)
+                    tagDiffLines(baseline, tags) + recurrenceLines(tags, entries)
                 if (lines.isEmpty()) {
                     append("  تغییر مهمی نسبت به قبل نبوده\n")
                 } else {
@@ -168,6 +173,19 @@ object AnalysisHistory {
         return lines
     }
 
+    // xgram: recurrence — a problem that keeps coming back across checks is qualitatively
+    // different from a one-off blip; the trend block says so explicitly instead of leaving
+    // the reader to scroll through the per-check lines and notice it themselves
+    private fun recurrenceLines(tags: List<String>, entries: List<Entry>): List<String> {
+        if (tags.isEmpty() || entries.isEmpty()) return emptyList()
+        val lines = mutableListOf<String>()
+        for (tag in tags.distinct()) {
+            val hits = entries.count { it.tags.contains(tag) }
+            if (hits >= 2) lines.add("تکرارشونده: «$tag» — در $hits از ${entries.size} بررسیِ ثبت‌شده حاضر بوده است")
+        }
+        return lines
+    }
+
     // xgram: "new problems" = problem tags present now that were absent at the baseline;
     // "no longer flagged" = the reverse. Notes never escalate into these lines.
     private fun tagDiffLines(baseline: Entry, tags: List<String>): List<String> {
@@ -205,6 +223,7 @@ object AnalysisHistory {
         } else {
             append(" [ok]")
         }
+        entry.metrics["score"]?.let { append(" · نمرهٔ ").append(it) }
     }
 
     private fun entryTime(ts: Long): String = try {
@@ -228,6 +247,40 @@ object AnalysisHistory {
     private fun problemsOf(findings: List<String>): List<String> = findings.filter { it.startsWith("[!]") }
     private fun notesOf(findings: List<String>): List<String> = findings.filter { it.startsWith("[i]") }
     private fun problemTagsOf(findings: List<String>): List<String> = problemsOf(findings).map { tagOf(it) }
+
+    /**
+     * xgram: deterministic health score — starts at 100; every hard problem subtracts by how
+     * disruptive it is (data loss > crashes > stalls > degraded), notes subtract 2, floor 5.
+     * Pure arithmetic over the findings, total (never throws) and stable across devices, so
+     * the score is comparable between checks and between reports.
+     */
+    fun scoreOf(findings: List<String>): Int = try {
+        var score = 100
+        for (problem in problemsOf(findings)) {
+            score -= when {
+                problem.contains("سالم نیست") -> 20
+                problem.contains("باز و بسته می‌شود") || problem.contains("خراب شده است: ") -> 18
+                problem.contains("جواب نداده") || problem.contains("کمبود حافظه بسته") -> 15
+                problem.contains("سرورهای برنامه جواب نمی‌دهند") || problem.contains("به سرور وصل نیستند") ||
+                    problem.contains("خودش جواب نمی‌دهد") || problem.contains("علت آخرین خرابی") -> 12
+                problem.contains("خیلی کم است") || problem.contains("به اینترنت وصل نیست") ||
+                    problem.contains("کمبود جدی حافظه") || problem.contains("هیچ پروکسی‌ای ذخیره نشده") ||
+                    problem.contains("حالت ایمنی") -> 10
+                problem.contains("حافظهٔ زیادی گرفته") || problem.contains("فایل‌های بازِ") ||
+                    problem.contains("داغ است") || problem.contains("مجبور به کند شدن") ||
+                    problem.contains("حافظهٔ آزاد گوشی کم") || problem.contains("ناکام مانده") ||
+                    problem.contains("وصل نمی‌شوند") -> 8
+                problem.contains("تأیید نشده") || problem.contains("در دسترس نیست") ||
+                    problem.contains("heap dump") || problem.contains("هم‌گامی ابری") ||
+                    problem.contains("دریافت زندهٔ پیام") -> 6
+                else -> 10
+            }
+        }
+        score -= notesOf(findings).size * 2
+        score.coerceIn(5, 100)
+    } catch (_: Throwable) {
+        100
+    }
 
     // ---- storage -------------------------------------------------------------------------
 

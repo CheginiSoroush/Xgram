@@ -169,6 +169,7 @@
     <string name="XgAnalysisActionsTitle">Швидкі дії</string>
     <string name="XgAnalysisCacheCleared">Кеш очищено — звільнено %1$s</string>
     <string name="XgAnalysisLogsCleared">Файли збоїв і налагодження видалено</string>
+    <string name="XgAnalysisPlanTitle">Рекомендовані кроки</string>
     <string name="XgAnimatedAvatars">Анімовані аватари</string>
     <string name="XgAnimationSpeed">Швидкість анімацій</string>
     <string name="XgAnimationSpeedInfo">Примітка: пружинні анімації не підпадають під цю настройку.</string>
