@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">گزارش ارسال شد</string>
     <string name="XgAnalysisTrendTitle">تاریخچه و روند</string>
     <string name="XgAnalysisVerdict">تحلیل خودکار</string>
+    <string name="XgAnalysisActionBattery">تنظیمات باتری برنامه</string>
+    <string name="XgAnalysisActionClearCache">پاک‌کردن کش برنامه</string>
+    <string name="XgAnalysisActionClearLogs">پاک‌کردن فایل‌های خرابی و دیباگ</string>
+    <string name="XgAnalysisActionProxy">باز‌کردن تنظیمات پروکسی</string>
+    <string name="XgAnalysisActionsTitle">اقدام‌های سریع</string>
+    <string name="XgAnalysisCacheCleared">کش برنامه پاک شد — %1$s آزاد شد</string>
+    <string name="XgAnalysisLogsCleared">فایل‌های خرابی و دیباگ پاک شدند</string>
     <string name="XgAnimatedAvatars">آواتارهای متحرک</string>
     <string name="XgAnimationSpeed">سرعت انیمیشن</string>
     <string name="XgAnimationSpeedInfo">توجه: انیمیشن‌های فنری (برگه‌های پایین، پنجره‌های بازشو، برخی گذارها) و برخی انیمیشن‌های دیگر تأثیر نمی‌گیرند.</string>

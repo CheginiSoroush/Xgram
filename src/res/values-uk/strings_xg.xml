@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">Звіт надіслано</string>
     <string name="XgAnalysisTrendTitle">Історія та динаміка</string>
     <string name="XgAnalysisVerdict">Автоаналіз</string>
+    <string name="XgAnalysisActionBattery">Налаштування батареї застосунку</string>
+    <string name="XgAnalysisActionClearCache">Очистити кеш застосунку</string>
+    <string name="XgAnalysisActionClearLogs">Видалити файли збоїв і налагодження</string>
+    <string name="XgAnalysisActionProxy">Відкрити налаштування проксі</string>
+    <string name="XgAnalysisActionsTitle">Швидкі дії</string>
+    <string name="XgAnalysisCacheCleared">Кеш очищено — звільнено %1$s</string>
+    <string name="XgAnalysisLogsCleared">Файли збоїв і налагодження видалено</string>
     <string name="XgAnimatedAvatars">Анімовані аватари</string>
     <string name="XgAnimationSpeed">Швидкість анімацій</string>
     <string name="XgAnimationSpeedInfo">Примітка: пружинні анімації не підпадають під цю настройку.</string>

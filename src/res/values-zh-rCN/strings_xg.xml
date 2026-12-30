@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">报告已发送</string>
     <string name="XgAnalysisTrendTitle">历史与趋势</string>
     <string name="XgAnalysisVerdict">自动分析</string>
+    <string name="XgAnalysisActionBattery">应用电池设置</string>
+    <string name="XgAnalysisActionClearCache">清除应用缓存</string>
+    <string name="XgAnalysisActionClearLogs">删除崩溃与调试文件</string>
+    <string name="XgAnalysisActionProxy">打开代理设置</string>
+    <string name="XgAnalysisActionsTitle">快捷操作</string>
+    <string name="XgAnalysisCacheCleared">缓存已清除 — 已释放 %1$s</string>
+    <string name="XgAnalysisLogsCleared">崩溃与调试文件已删除</string>
     <string name="XgAnimatedAvatars">动态头像</string>
     <string name="XgAnimationSpeed">动画速度</string>
     <string name="XgAnimationSpeedInfo">注意：基于弹簧的动画（底部弹层、弹窗、部分过渡）和某些动画不受影响。</string>

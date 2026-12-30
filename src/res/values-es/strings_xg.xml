@@ -163,6 +163,13 @@
     <string name="XgAnalysisSent">Informe enviado</string>
     <string name="XgAnalysisTrendTitle">Historial y tendencias</string>
     <string name="XgAnalysisVerdict">Análisis automático</string>
+    <string name="XgAnalysisActionBattery">Ajustes de batería de la app</string>
+    <string name="XgAnalysisActionClearCache">Borrar caché de la app</string>
+    <string name="XgAnalysisActionClearLogs">Eliminar archivos de fallos y depuración</string>
+    <string name="XgAnalysisActionProxy">Abrir ajustes de proxy</string>
+    <string name="XgAnalysisActionsTitle">Acciones rápidas</string>
+    <string name="XgAnalysisCacheCleared">Caché borrada — %1$s liberados</string>
+    <string name="XgAnalysisLogsCleared">Archivos de fallos y depuración eliminados</string>
     <string name="XgAnimatedAvatars">Avatares animados</string>
     <string name="XgAnimationSpeed">Velocidad de animación</string>
     <string name="XgAnimationSpeedInfo">Nota: las animaciones basadas en resortes y algunas otras no se ven afectadas.</string>

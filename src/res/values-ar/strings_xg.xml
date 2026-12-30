@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">تم إرسال التقرير</string>
     <string name="XgAnalysisTrendTitle">السجل والاتجاهات</string>
     <string name="XgAnalysisVerdict">تحليل تلقائي</string>
+    <string name="XgAnalysisActionBattery">إعدادات بطارية التطبيق</string>
+    <string name="XgAnalysisActionClearCache">حذف ذاكرة التخزين المؤقت للتطبيق</string>
+    <string name="XgAnalysisActionClearLogs">حذف ملفات الأعطال والتصحيح</string>
+    <string name="XgAnalysisActionProxy">فتح إعدادات البروكسي</string>
+    <string name="XgAnalysisActionsTitle">إجراءات سريعة</string>
+    <string name="XgAnalysisCacheCleared">تم حذف ذاكرة التخزين المؤقت — تم تحرير %1$s</string>
+    <string name="XgAnalysisLogsCleared">تم حذف ملفات الأعطال والتصحيح</string>
     <string name="XgAnimatedAvatars">الصور الرمزية المتحركة</string>
     <string name="XgAnimationSpeed">سرعة الحركات</string>
     <string name="XgAnimationSpeedInfo">ملاحظة: الحركات النابضية (الأوراق السفلية والنوافذ المنبثقة وبعض الانتقالات) وبعض الحركات الأخرى لا تتأثر.</string>

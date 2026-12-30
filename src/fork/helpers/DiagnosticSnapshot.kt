@@ -14,6 +14,7 @@ import android.os.Environment
 import android.os.PowerManager
 import android.os.StatFs
 import android.os.SystemClock
+import android.system.Os
 import com.xgram.XgConfig
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.SharedConfig
@@ -22,6 +23,8 @@ import org.telegram.tgnet.ConnectionsManager
 import com.xgram.helpers.update.UpdateHelper
 import java.io.File
 import java.io.RandomAccessFile
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.time.Instant
 
 /**
@@ -69,6 +72,7 @@ object DiagnosticSnapshot {
     private const val CRASH_LOOP_WINDOW_MS = 10L * 60 * 1000
     private const val CRASH_LOOP_COUNT = 3
     private const val EXIT_EVENT_DEDUPE_MS = 2000L
+    private const val PROBE_TIMEOUT_MS = 2500
     private const val FRESH_INSTALL_MS = 2L * 60 * 60 * 1000
     private const val CONFIG_HEAVY_CUSTOMIZED = 20
 
@@ -128,15 +132,17 @@ object DiagnosticSnapshot {
      * and a "trend" entry holding the delta block against the last recorded check.
      * Findings are collected by the very same section builders the report uses — one pass,
      * never a second collection round, so the screen always matches what the dev receives.
+     * `actions` (optional) collects one-word action ids ("cache", "logs", "battery", "proxy")
+     * for findings the user can react to with one tap in the Analysis screen.
      */
-    fun buildUiSections(findings: MutableList<String>): LinkedHashMap<String, String> {
+    fun buildUiSections(findings: MutableList<String>, actions: MutableList<String>? = null): LinkedHashMap<String, String> {
         val out = LinkedHashMap<String, String>()
         val metrics = LinkedHashMap<String, Long>()
         out["device"] = identitySection(findings)
-        out["memory"] = memorySection(findings, metrics)
-        out["storage"] = storageSection(findings, metrics)
-        out["battery"] = batterySection(findings, metrics)
-        out["network"] = networkSection(findings, metrics)
+        out["memory"] = memorySection(findings, metrics, actions)
+        out["storage"] = storageSection(findings, metrics, actions)
+        out["battery"] = batterySection(findings, metrics, actions)
+        out["network"] = networkSection(findings, metrics, actions)
         // xgram: strip the report-level markdown wrapper — the screen renders cards, not fences
         val rawApps = AppSections.build(findings)
         out["apps"] = rawApps.substringAfter("```text\n", rawApps).substringBeforeLast("```").trim()
@@ -297,7 +303,7 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun memorySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
+    private fun memorySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null, actions: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
@@ -308,7 +314,13 @@ object DiagnosticSnapshot {
                 .append("MB low=").append(mi.lowMemory)
                 .append(" threshold=").append(mi.threshold / 1048576).append("MB\n")
             metrics?.put("ramAvailMb", availMb)
-            if (mi.lowMemory) findings?.add("[!] گوشی همین حالا در وضعیت کمبود جدی حافظه است")
+            if (mi.lowMemory) {
+                findings?.add("[!] گوشی همین حالا در وضعیت کمبود جدی حافظه است")
+                // xgram: the app's own safe reaction to real memory pressure — free the image cache
+                if (MemoryTrimHelper.trimNow()) {
+                    findings?.add("[i] واکنش خودکار: برنامه کش حافظه را آزاد کرد تا فشار کم شود")
+                }
+            }
             else if (availMb < RAM_LOW_MB) findings?.add("[!] حافظهٔ آزاد گوشی کم است: فقط ${availMb}MB از رم آزاد است")
         }
         runCatching {
@@ -326,10 +338,16 @@ object DiagnosticSnapshot {
             append("Threads=").append(readProcStatusField("Threads")).append(" FDs=").append(fds).append('\n')
             if (fds >= 0) metrics?.put("fds", fds.toLong())
             if (fds > FD_PRESSURE) findings?.add("[!] شمار فایل‌های بازِ برنامه خیلی بیشتر از حالت عادی است: $fds")
+            // xgram: deeper look — what kind of handles fill the table (sockets vs files) tells
+            // a connection storm and a leak apart without any new permission
+            runCatching {
+                val detail = fdBreakdown()
+                if (detail != null) append("FDs detail ").append(detail).append('\n')
+            }
         }
     }
 
-    private fun storageSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
+    private fun storageSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null, actions: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val sf = StatFs(ctx.filesDir.absolutePath)
@@ -339,6 +357,7 @@ object DiagnosticSnapshot {
             metrics?.put("storageAvailMb", availMb)
             if (availMb < STORAGE_CRITICAL_MB) {
                 findings?.add("[!] فضای خالی حافظهٔ گوشی خیلی کم است: فقط ${availMb}MB — نصب، به‌روزرسانی و نوشتن دیتابیس ممکن است خراب شود")
+                actions?.add("cache")
             } else if (availMb < STORAGE_LOW_MB) {
                 findings?.add("[i] فضای خالی حافظهٔ گوشی کم است: ${availMb}MB")
             }
@@ -349,6 +368,16 @@ object DiagnosticSnapshot {
             metrics?.put("cacheMb", cacheMb)
             if (cacheMb >= CACHE_LARGE_MB) {
                 findings?.add("[i] کش برنامه بزرگ شده است (${cacheMb}MB) — پاک‌کردنش جا خالی می‌کند و به داده‌های شما آسیب نمی‌زند")
+                actions?.add("cache")
+            }
+            // xgram: deeper look — which cache subdirs eat the space, so clearing is informed
+            runCatching {
+                val top = ctx.cacheDir.listFiles()?.filter { it.isDirectory }
+                    ?.map { it.name to dirSize(it) }
+                    ?.sortedByDescending { it.second }?.take(3).orEmpty()
+                if (top.isNotEmpty()) {
+                    append("CacheTop ").append(top.joinToString(" ") { "${it.first}=${it.second / 1048576}MB" }).append('\n')
+                }
             }
         }
         runCatching {
@@ -360,7 +389,7 @@ object DiagnosticSnapshot {
         }
     }
 
-    private fun batterySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
+    private fun batterySection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null, actions: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         runCatching {
             val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
@@ -410,12 +439,16 @@ object DiagnosticSnapshot {
             val exempt = pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true
             append("BatteryOpt=").append(if (exempt) "exempt" else "optimized").append('\n')
             metrics?.put("battOpt", if (exempt) 1L else 0L)
-            if (!exempt) findings?.add("[i] برنامه در فهرست بهینه‌سازی باتری اندروید است — ممکن است پیام‌های پس‌زمینه دیر برسند؛ معاف کردن برنامه از بهینه‌سازی کمک می‌کند")
+            if (!exempt) {
+                findings?.add("[i] برنامه در فهرست بهینه‌سازی باتری اندروید است — ممکن است پیام‌های پس‌زمینه دیر برسند؛ معاف کردن برنامه از بهینه‌سازی کمک می‌کند")
+                actions?.add("battery")
+            }
         }
     }
 
-    private fun networkSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
+    private fun networkSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null, actions: MutableList<String>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
+        var netValidated = false
         runCatching {
             val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
             val caps = cm?.getNetworkCapabilities(cm.activeNetwork)
@@ -434,6 +467,7 @@ object DiagnosticSnapshot {
                 append('\n')
                 metrics?.put("netValidated", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) 1L else 0L)
                 metrics?.put("netMetered", if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) 0L else 1L)
+                netValidated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
                 if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
                     findings?.add("[!] اینترنت وصل است ولی تأیید نشده — احتمالاً صفحهٔ ورود وای‌فای باز است یا اتصال قطع است؛ درخواست‌ها ممکن است بلاتکلیف بمانند")
                 } else if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
@@ -475,6 +509,36 @@ object DiagnosticSnapshot {
             }
         } else if (dcStates.isNotEmpty() && dcStates.none { it.substringAfter('=').endsWith("connected") }) {
             findings?.add("[!] هیچ‌کدام از حساب‌های فعال به سرور وصل نیستند — الان فرستادن و گرفتن پیام متوقف است")
+        }
+        // xgram: deeper look — two bounded read-only probes (Telegram itself, and the first saved
+        // proxy when enabled). ok/fail + latency only; never the proxy host or credentials. The
+        // probe thread is joined with a hard cap so broken DNS can never stall the snapshot.
+        runCatching {
+            val t = probe("web.telegram.org", 443)
+            append("Telegram probe ").append(t).append('\n')
+            if (!t.startsWith("ok")) {
+                if (netValidated) {
+                    findings?.add("[!] اینترنت گوشی تأیید شده ولی سرورهای برنامه جواب نمی‌دهند — معمول‌ترین علت فیلترینگ است؛ روشن کردن پروکسی معمولاً حل می‌کند")
+                    actions?.add("proxy")
+                }
+            } else if (!proxyEnabled && dcStates.isNotEmpty() && dcStates.none { it.substringAfter('=').endsWith("connected") }) {
+                findings?.add("[!] اینترنت و سرورهای برنامه در دسترس‌اند ولی حساب‌ها وصل نمی‌شوند — مشکل داخل تنظیمات اتصال برنامه است")
+                actions?.add("proxy")
+            }
+        }
+        if (proxyEnabled) runCatching {
+            val s = SharedConfig.currentProxy?.settings
+            if (s != null) {
+                val host = s.address
+                if (!host.isNullOrBlank()) {
+                    val r = probe(host, s.port)
+                    append("Proxy probe ").append(r).append('\n')
+                    if (!r.startsWith("ok")) {
+                        findings?.add("[!] پروکسی روشن است ولی خودش جواب نمی‌دهد — تا وقتی پروکسی درست نشود یا عوض شود، اتصال‌ها برقرار نمی‌شوند")
+                        actions?.add("proxy")
+                    }
+                }
+            }
         }
     }
 
@@ -584,6 +648,96 @@ object DiagnosticSnapshot {
     private fun maxExitsInWindow(times: List<Long>): Int =
         times.maxOfOrNull { start -> times.count { it in start..start + CRASH_LOOP_WINDOW_MS } } ?: 0
 
+    // xgram: deeper look — what kind of handles fill the fd table: sockets vs files vs native
+    // libs. A socket-heavy table points to live connections, a file-heavy one to a leak.
+    private fun fdBreakdown(): String? = try {
+        val dir = File("/proc/self/fd")
+        val links = dir.list() ?: return null
+        var socket = 0
+        var pipe = 0
+        var anon = 0
+        var lib = 0
+        var file = 0
+        var other = 0
+        for (name in links) {
+            val target = try {
+                Os.readlink(dir.absolutePath + "/" + name)
+            } catch (_: Throwable) {
+                "?"
+            }
+            when {
+                target.contains("socket:") -> socket++
+                target.contains("pipe:") -> pipe++
+                target.contains("anon_inode:") -> anon++
+                target.endsWith(".so") || target.contains("/lib/") -> lib++
+                target.startsWith("/") -> file++
+                else -> other++
+            }
+        }
+        "socket=$socket file=$file lib=$lib pipe=$pipe anon=$anon other=$other"
+    } catch (_: Throwable) {
+        null
+    }
+
+    // xgram: bounded TCP reachability probe — runs in a daemon thread joined with a hard cap so
+    // a hanging DNS or a dead host can never stall the snapshot builder
+    private fun probe(host: String, port: Int): String {
+        val result = arrayOf("fail (timeout)")
+        val thread = Thread {
+            result[0] = try {
+                Socket().use { socket ->
+                    val start = SystemClock.elapsedRealtime()
+                    socket.connect(InetSocketAddress(host, port), PROBE_TIMEOUT_MS)
+                    "ok (${SystemClock.elapsedRealtime() - start}ms)"
+                }
+            } catch (t: Throwable) {
+                "fail (${t.javaClass.simpleName})"
+            }
+        }
+        thread.isDaemon = true
+        thread.start()
+        try {
+            thread.join(PROBE_TIMEOUT_MS + 1500L)
+        } catch (_: InterruptedException) {
+        }
+        return result[0]
+    }
+
+    // xgram: the root cause of the last crash — the top exception class from the crash log head
+    private fun crashReasonLabel(): String? = try {
+        val head = readCrashHead(2000) ?: return null
+        Regex("[A-Za-z][A-Za-z0-9_\$.]*?(Exception|Error)\\b").find(head)?.value?.substringAfterLast('.')?.take(60)
+    } catch (_: Throwable) {
+        null
+    }
+
+    // xgram: triage order for the [!] problems — the verdict leads with the finding that most
+    // likely explains the user-visible problem, instead of raw section emission order
+    private fun problemPriority(problem: String): Int = when {
+        problem.contains("سالم نیست") -> 0          // db corruption
+        problem.contains("باز و بسته می‌شود") -> 1   // restart loop
+        problem.contains("خراب شده است: ") -> 2      // repeated crashes
+        problem.contains("علت آخرین خرابی") -> 3     // correlated crash root cause
+        problem.contains("جواب نداده") -> 4          // ANR
+        problem.contains("کمبود حافظه بسته") -> 5    // low-memory kill
+        problem.contains("خودش جواب نمی‌دهد") -> 6   // proxy dead
+        problem.contains("سرورهای برنامه جواب نمی‌دهند") -> 7
+        problem.contains("به سرور وصل نیستند") -> 8  // all DCs stalled
+        problem.contains("وصل نمی‌شوند") -> 9        // reachable-but-not-connected
+        problem.contains("به اینترنت وصل نیست") -> 10
+        problem.contains("تأیید نشده") -> 11         // unvalidated network
+        problem.contains("خیلی کم است") -> 12        // storage critical
+        problem.contains("در دسترس نیست") -> 13      // external storage
+        problem.contains("داغ است") -> 14            // hot battery
+        problem.contains("مجبور به کند شدن") -> 15   // thermal severe
+        problem.contains("حافظهٔ زیادی گرفته") -> 16 // heavy PSS
+        problem.contains("کمبود جدی حافظه") -> 17    // low RAM
+        problem.contains("حافظهٔ آزاد گوشی کم") -> 18
+        problem.contains("فایل‌های باز") -> 19       // fd pressure
+        problem.contains("heap dump") -> 20
+        else -> 50
+    }
+
     private fun dbHealthSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
         val ctx = ApplicationLoader.applicationContext
         val dirs = listOfNotNull(ctx.filesDir, ctx.getDatabasePath("x").parentFile).distinct()
@@ -643,7 +797,7 @@ object DiagnosticSnapshot {
     // xgram: presence/size of the fork's own debug artifacts — metadata only here; their contents
     // ship as redacted chunks elsewhere in the report. A big heap dump is both OOM evidence and a
     // storage eater, so it is the one artifact that escalates to a problem.
-    private fun debugArtifactsSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null): String = buildString {
+    private fun debugArtifactsSection(findings: MutableList<String>? = null, metrics: MutableMap<String, Long>? = null, actions: MutableList<String>? = null): String = buildString {
         runCatching {
             val crash = CrashReporter.getLogFile()
             val crashKb = if (crash.isFile && crash.length() > 0) crash.length() / 1024 else 0L
@@ -652,6 +806,18 @@ object DiagnosticSnapshot {
                 append("CrashLog ").append(crashKb).append("KB mtime=")
                     .append(Instant.ofEpochMilli(crash.lastModified())).append('\n')
                 findings?.add("[i] لاگ خرابی روی گوشی موجود است (${crashKb}KB) — ابتدای آن همراه گزارش ارسال می‌شود")
+                actions?.add("logs")
+                // xgram: deeper look — the root cause class of the last crash, straight from the
+                // crash log head; when recent exits show real crashes the two are correlated
+                runCatching {
+                    val reason = crashReasonLabel()
+                    if (reason != null) {
+                        append("CrashReason ").append(reason).append('\n')
+                        if ((metrics?.get("exitCrashes") ?: 0L) > 0L) {
+                            findings?.add("[!] علت آخرین خرابی «$reason» بوده — اگر برنامه پشت‌سرهم بسته می‌شود، ردش همین خرابی است")
+                        }
+                    }
+                }
             } else {
                 append("CrashLog <none>\n")
             }
@@ -665,8 +831,10 @@ object DiagnosticSnapshot {
                 append("HeapDump ").append(mb).append("MB\n")
                 if (mb >= HEAP_DUMP_LARGE_MB) {
                     findings?.add("[!] فایل حافظهٔ برنامه (heap dump) موجود است (${mb}MB) — نشانهٔ کم‌آوردن حافظه در گذشته و جای زیادی می‌گیرد؛ با پاک کردن لاگ‌ها حذف می‌شود")
+                    actions?.add("logs")
                 } else {
                     findings?.add("[i] فایل حافظهٔ برنامه (heap dump) موجود است (${mb}MB) — نشانهٔ کم‌آوردن حافظه در گذشته")
+                    actions?.add("logs")
                 }
             } else {
                 append("HeapDump <none>\n")
@@ -709,7 +877,7 @@ object DiagnosticSnapshot {
     // xgram: findings render — hard problems first, informational notes second, and a clean
     // device gets an explicit ok line so an empty analysis can never be mistaken for a bug
     private fun renderFindings(findings: List<String>): String = buildString {
-        val problems = findings.filter { it.startsWith("[!]") }
+        val problems = findings.filter { it.startsWith("[!]") }.sortedBy { problemPriority(it) }
         val notes = findings.filter { it.startsWith("[i]") }
         if (problems.isEmpty()) {
             append("[ok] هیچ مشکل جدی‌ای دیده نشد — دستگاه، حافظه، فضا، باتری، شبکه، بستن‌های اخیر، دیتابیس، پلاگین‌ها و بخش‌های برنامه همه سالم‌اند\n")

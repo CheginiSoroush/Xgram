@@ -51,10 +51,20 @@ object MemoryTrimHelper {
     }
 
     private fun purge() {
-        if (!XgConfig.MEMORY_TRIM.value) return
+        trimNow()
+    }
+
+    /**
+     * xgram: one guarded manual trim for the diagnostics auto-reaction — honors the user's
+     * MEMORY_TRIM toggle and the anti-storm interval, and reports whether it actually ran.
+     */
+    @JvmStatic
+    fun trimNow(): Boolean {
+        if (!XgConfig.MEMORY_TRIM.value) return false
         val now = SystemClock.elapsedRealtime()
-        if (now - lastPurge < MIN_INTERVAL_MS) return
+        if (now - lastPurge < MIN_INTERVAL_MS) return false
         lastPurge = now
         ImageLoader.getInstance().clearMemory()
+        return true
     }
 }

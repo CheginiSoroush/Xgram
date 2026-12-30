@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">レポートを送信しました</string>
     <string name="XgAnalysisTrendTitle">履歴と推移</string>
     <string name="XgAnalysisVerdict">自動解析</string>
+    <string name="XgAnalysisActionBattery">アプリの電池設定</string>
+    <string name="XgAnalysisActionClearCache">アプリのキャッシュを消去</string>
+    <string name="XgAnalysisActionClearLogs">クラッシュとデバッグファイルを削除</string>
+    <string name="XgAnalysisActionProxy">プロキシ設定を開く</string>
+    <string name="XgAnalysisActionsTitle">クイック操作</string>
+    <string name="XgAnalysisCacheCleared">キャッシュを消去しました — %1$s 解放</string>
+    <string name="XgAnalysisLogsCleared">クラッシュとデバッグファイルを削除しました</string>
     <string name="XgAnimatedAvatars">アニメーションアバター</string>
     <string name="XgAnimationSpeed">アニメーション速度</string>
     <string name="XgAnimationSpeedInfo">注：スプリングベースのアニメーション（ボトムシート、ポップアップ、一部の遷移）と一部のアニメーションは影響を受けません。</string>

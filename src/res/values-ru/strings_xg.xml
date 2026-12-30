@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">Отчёт отправлен</string>
     <string name="XgAnalysisTrendTitle">История и динамика</string>
     <string name="XgAnalysisVerdict">Автоанализ</string>
+    <string name="XgAnalysisActionBattery">Настройки батареи приложения</string>
+    <string name="XgAnalysisActionClearCache">Очистить кэш приложения</string>
+    <string name="XgAnalysisActionClearLogs">Удалить файлы сбоев и отладки</string>
+    <string name="XgAnalysisActionProxy">Открыть настройки прокси</string>
+    <string name="XgAnalysisActionsTitle">Быстрые действия</string>
+    <string name="XgAnalysisCacheCleared">Кэш очищен — освобождено %1$s</string>
+    <string name="XgAnalysisLogsCleared">Файлы сбоев и отладки удалены</string>
     <string name="XgAnimatedAvatars">Анимированные аватары</string>
     <string name="XgAnimationSpeed">Скорость анимаций</string>
     <string name="XgAnimationSpeedInfo">Примечание: пружинные анимации (нижние шторки, всплывающие окна, некоторые переходы) и часть других анимаций не затрагиваются.</string>

@@ -162,6 +162,13 @@
     <string name="XgAnalysisSent">Rapor gönderildi</string>
     <string name="XgAnalysisTrendTitle">Geçmiş ve eğilimler</string>
     <string name="XgAnalysisVerdict">Otomatik analiz</string>
+    <string name="XgAnalysisActionBattery">Uygulama pil ayarları</string>
+    <string name="XgAnalysisActionClearCache">Uygulama önbelleğini temizle</string>
+    <string name="XgAnalysisActionClearLogs">Çökme ve hata ayıklama dosyalarını sil</string>
+    <string name="XgAnalysisActionProxy">Proxy ayarlarını aç</string>
+    <string name="XgAnalysisActionsTitle">Hızlı işlemler</string>
+    <string name="XgAnalysisCacheCleared">Önbellek temizlendi — %1$s boşaltıldı</string>
+    <string name="XgAnalysisLogsCleared">Çökme ve hata ayıklama dosyaları silindi</string>
     <string name="XgAnimatedAvatars">Hareketli profil fotoğrafları</string>
     <string name="XgAnimationSpeed">Animasyon hızı</string>
     <string name="XgAnimationSpeedInfo">Not: esnek yay tabanlı animasyonlar (alt paneller, açılır pencereler, bazı geçişler) ve bazı diğer animasyonlar etkilenmez.</string>
