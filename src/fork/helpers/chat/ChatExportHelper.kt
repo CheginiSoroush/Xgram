@@ -25,6 +25,7 @@ import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.BaseFragment
@@ -108,14 +109,14 @@ object ChatExportHelper {
             finishWithError(session, null)
             return
         }
-        val req = TLRPC.TL_messages_getHistory()
+        val req = TLMethod_messages_getHistory()
         req.peer = peer
         req.offset_id = session.offsetId
         req.limit = PAGE_SIZE
         ConnectionsManager.getInstance(session.account).sendRequest(req) { response, error ->
             AndroidUtilities.runOnUIThread {
                 if (session.aborted || session.finished) return@runOnUIThread
-                if (error != null || response !is TLRPC.messages_Messages) {
+                if (error != null || response !is TLGen_messages_Messages) {
                     FileLog.e("ChatExportHelper: getHistory failed for ${session.dialogId}: ${error?.text}")
                     if (session.collected.isEmpty()) {
                         finishWithError(session, error?.text)

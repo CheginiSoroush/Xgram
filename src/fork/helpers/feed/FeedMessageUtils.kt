@@ -7,6 +7,7 @@ import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesController
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.Components.BulletinFactory
@@ -32,7 +33,7 @@ object FeedMessageUtils {
         if (!ChatObject.isChannel(chat)) {
             return
         }
-        val request = TLRPC.TL_channels_exportMessageLink()
+        val request = TLMethod_channels_exportMessageLink()
         request.id = message.realId
         request.channel = MessagesController.getInputChannel(chat)
         chatActivity.getConnectionsManager().sendRequest(request, RequestDelegate { response, _ ->
@@ -132,7 +133,7 @@ object FeedMessageUtils {
         dialogId: Long,
         isFeedSearch: Boolean,
         message: MessageObject?,
-    ): TLRPC.InputPeer? {
+    ): TLGen_InputPeer? {
         var resolvedDialogId = dialogId
         if (isFeedSearch && message != null) {
             resolvedDialogId = message.dialogId
@@ -174,7 +175,7 @@ object FeedMessageUtils {
             !message.isSponsored
 
     private fun onPostLinkExported(response: TLObject?, chatActivity: ChatActivity) {
-        if (response !is TLRPC.TL_exportedMessageLink) {
+        if (response !is TLGen_ExportedMessageLink) {
             return
         }
         val link = response.link

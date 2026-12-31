@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_stars
 import org.telegram.ui.ActionBar.BaseFragment
@@ -137,7 +138,7 @@ object ParanoiaHelper {
     }
 
     @JvmStatic
-    fun filterStarsStatus(ton: Boolean, status: TL_stars.StarsStatus) {
+    fun filterStarsStatus(ton: Boolean, status: TLGen_payments_StarsStatus) {
         if (!shouldHideStars(ton)) return
         status.balance = filterStarsBalance(ton, status.balance)
         status.history.clear()
@@ -210,19 +211,19 @@ object ParanoiaHelper {
     }
 
     @JvmStatic
-    fun filterTopPeers(account: Int, peers: MutableList<TLRPC.TL_topPeer>) {
+    fun filterTopPeers(account: Int, peers: MutableList<TLGen_TopPeer>) {
         if (!isParanoia()) return
         peers.removeAll { isHidden(account, DialogObject.getPeerDialogId(it.peer)) }
     }
 
     @JvmStatic
-    fun filterDialogs(account: Int, dialogs: ArrayList<TLRPC.Dialog>): ArrayList<TLRPC.Dialog> {
+    fun filterDialogs(account: Int, dialogs: ArrayList<TLGen_Dialog>): ArrayList<TLGen_Dialog> {
         if (!isParanoia()) return dialogs
         return dialogs.filterTo(ArrayList()) { !isHidden(account, it.id) }
     }
 
     @JvmStatic
-    fun filterContacts(account: Int, list: MutableList<TLRPC.TL_contact>) {
+    fun filterContacts(account: Int, list: MutableList<TLGen_Contact>) {
         if (!isParanoia()) return
         list.removeAll { isHidden(account, it.user_id) }
     }
@@ -265,7 +266,7 @@ object ParanoiaHelper {
     private fun getExceptionsKey(account: Int, type: Int): Long = account.toLong() shl 32 or type.toLong()
 
     @JvmStatic
-    fun filterPrivacyRules(account: Int, type: Int, rules: MutableList<TLRPC.PrivacyRule>?) {
+    fun filterPrivacyRules(account: Int, type: Int, rules: MutableList<TLGen_PrivacyRule>?) {
         val key = getExceptionsKey(account, type)
         if (!isParanoia()) {
             strippedExceptions.remove(key)
@@ -276,10 +277,10 @@ object ParanoiaHelper {
         val stripped = StrippedExceptions()
         for (rule in rules) {
             when (rule) {
-                is TLRPC.TL_privacyValueAllowUsers -> stripUsers(account, rule.users, stripped.allowed)
-                is TLRPC.TL_privacyValueDisallowUsers -> stripUsers(account, rule.users, stripped.disallowed)
-                is TLRPC.TL_privacyValueAllowChatParticipants -> stripChats(account, rule.chats, stripped.allowed)
-                is TLRPC.TL_privacyValueDisallowChatParticipants -> stripChats(account, rule.chats, stripped.disallowed)
+                is TLGen_PrivacyRule_privacyValueAllowUsers -> stripUsers(account, rule.users, stripped.allowed)
+                is TLGen_PrivacyRule_privacyValueDisallowUsers -> stripUsers(account, rule.users, stripped.disallowed)
+                is TLGen_PrivacyRule_privacyValueAllowChatParticipants -> stripChats(account, rule.chats, stripped.allowed)
+                is TLGen_PrivacyRule_privacyValueDisallowChatParticipants -> stripChats(account, rule.chats, stripped.disallowed)
             }
         }
         if (stripped.allowed.isEmpty() && stripped.disallowed.isEmpty()) {

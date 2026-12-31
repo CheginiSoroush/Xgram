@@ -8,6 +8,7 @@ import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.tl.TL_account
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.Components.BulletinFactory
+import org.telegram.tlgen.*
 
 object BusinessBotHelper {
     private const val PAUSED_FLAG = 1
@@ -29,7 +30,7 @@ object BusinessBotHelper {
         val paused = flags and PAUSED_FLAG == 0
         prefs.edit().putInt("dialog_botflags$dialogId", if (paused) flags or PAUSED_FLAG else flags and PAUSED_FLAG.inv()).apply()
 
-        val req = TL_account.toggleConnectedBotPaused()
+        val req = TLMethod_account_toggleConnectedBotPaused()
         req.peer = MessagesController.getInstance(account).getInputPeer(dialogId)
         req.paused = paused
         ConnectionsManager.getInstance(account).sendRequest(req, null)

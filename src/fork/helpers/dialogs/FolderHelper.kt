@@ -15,6 +15,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.FilterTabsView
 import org.telegram.ui.Stories.recorder.HintView2
@@ -293,7 +294,7 @@ object FolderHelper {
 
     @JvmStatic
     @JvmOverloads
-    fun shouldExcludeFromCounter(currentAccount: Int, dialogId: Long, user: TLRPC.User? = null): Boolean {
+    fun shouldExcludeFromCounter(currentAccount: Int, dialogId: Long, user: TLGen_User? = null): Boolean {
         if (ParanoiaHelper.isHidden(currentAccount, dialogId)) return true
         val mode = XgConfig.FOLDERS_UNREAD_COUNTER_MODE.value
         if (mode == XgConfig.FoldersUnreadCounterModeItem.EXCLUDE_MUTED_NON_DMS && dialogId > 0) {

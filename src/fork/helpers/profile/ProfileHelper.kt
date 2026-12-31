@@ -45,6 +45,7 @@ import org.telegram.messenger.UserObject
 import org.telegram.messenger.support.LongSparseLongArray
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenuItem
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem
@@ -210,7 +211,7 @@ object ProfileHelper {
         return XgConfig.PROFILE_ID_MODE.value != XgConfig.ProfileIdModeItem.OFF
     }
 
-    private fun getRawDialogWallpaper(currentAccount: Int, dialogId: Long): TLRPC.WallPaper? {
+    private fun getRawDialogWallpaper(currentAccount: Int, dialogId: Long): TLGen_WallPaper? {
         val controller = MessagesController.getInstance(currentAccount)
         return if (dialogId >= 0) controller.getUserFull(dialogId)?.wallpaper
         else controller.getChatFull(-dialogId)?.wallpaper
@@ -529,7 +530,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun formatId(userId: Long, chat: TLRPC.Chat?): String {
+    fun formatId(userId: Long, chat: TLGen_Chat?): String {
         val isBotApi = XgConfig.PROFILE_ID_MODE.value == XgConfig.ProfileIdModeItem.BOT_API_ID
         if (userId != 0L) {
             return userId.toString()
@@ -545,7 +546,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun getIdSubtitle(user: TLRPC.User?, chat: TLRPC.Chat?): String {
+    fun getIdSubtitle(user: TLGen_User?, chat: TLGen_Chat?): String {
         val base = LocaleController.getString(R.string.XgProfileId)
         val dc = getDc(user, chat)
         return if (dc != 0) "$base • DC: $dc" else base
@@ -612,7 +613,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun showStopBotAlert(fragment: BaseFragment, user: TLRPC.User) {
+    fun showStopBotAlert(fragment: BaseFragment, user: TLGen_User) {
         val activity = fragment.parentActivity ?: return
         val dialog = AlertDialog.Builder(activity, fragment.resourceProvider)
             .setTitle(LocaleController.getString(R.string.XgStopBot))
@@ -680,14 +681,14 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun shouldShowRegDateRow(userId: Long, chat: TLRPC.Chat?): Boolean {
+    fun shouldShowRegDateRow(userId: Long, chat: TLGen_Chat?): Boolean {
         if (!XgConfig.SHOW_PROFILE_REG_DATE.value) return false
         if (userId != 0L) return true
         return chat != null && chat.date != 0
     }
 
     @JvmStatic
-    fun getDc(user: TLRPC.User?, chat: TLRPC.Chat?): Int {
+    fun getDc(user: TLGen_User?, chat: TLGen_Chat?): Int {
         if (user?.photo is TLRPC.TL_userProfilePhoto) {
             return (user.photo as TLRPC.TL_userProfilePhoto).dc_id
         }
@@ -701,7 +702,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun getDcString(user: TLRPC.User?, chat: TLRPC.Chat?): String {
+    fun getDcString(user: TLGen_User?, chat: TLGen_Chat?): String {
         return when (getDc(user, chat)) {
             1 -> "DC 1 (Miami)"
             2 -> "DC 2 (Amsterdam)"
@@ -715,25 +716,25 @@ object ProfileHelper {
     private val chatCreated = ConcurrentHashMap<Long, Int>()
     private val chatCreatedPending = ConcurrentHashMap.newKeySet<Long>()
 
-    private fun isJoinDate(chat: TLRPC.Chat): Boolean = ChatObject.isChannel(chat) && !ChatObject.isNotInChat(chat)
+    private fun isJoinDate(chat: TLGen_Chat): Boolean = ChatObject.isChannel(chat) && !ChatObject.isNotInChat(chat)
 
-    private fun creationDate(chat: TLRPC.Chat): Int? {
+    private fun creationDate(chat: TLGen_Chat): Int? {
         if (!isJoinDate(chat)) return chat.date.takeIf { it != 0 }
         chatCreated[chat.id]?.let { return it.takeIf { d -> d != 0 } }
         fetchCreationDate(chat)
         return null
     }
 
-    private fun fetchCreationDate(chat: TLRPC.Chat) {
+    private fun fetchCreationDate(chat: TLGen_Chat) {
         if (!chatCreatedPending.add(chat.id)) return
         val account = UserConfig.selectedAccount
-        val req = TLRPC.TL_channels_getMessages().apply {
+        val req = TLMethod_channels_getMessages().apply {
             channel = MessagesController.getInputChannel(chat)
-            id.add(1)
+            id.add(MessagesController.getInputMessage(1))
         }
         ConnectionsManager.getInstance(account).sendRequest(req) { response, _ ->
-            val date = (response as? TLRPC.messages_Messages)?.messages
-                ?.firstOrNull { it is TLRPC.TL_messageService && it.action is TLRPC.TL_messageActionChannelCreate }?.date
+            val date = (response as? TLGen_messages_Messages)?.messages
+                ?.firstOrNull { it is TLRPC.TL_messageService && it.action is TLGen_MessageAction_messageActionChannelCreate }?.date
             AndroidUtilities.runOnUIThread {
                 chatCreatedPending.remove(chat.id)
                 chatCreated[chat.id] = date ?: 0
@@ -746,7 +747,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun getRegDateValue(userId: Long, chat: TLRPC.Chat?): String {
+    fun getRegDateValue(userId: Long, chat: TLGen_Chat?): String {
         if (userId != 0L) {
             return getRegDate(userId) ?: ""
         }
@@ -758,7 +759,7 @@ object ProfileHelper {
     }
 
     @JvmStatic
-    fun getRegDateSubtitle(userId: Long, chat: TLRPC.Chat?, user: TLRPC.User?): String {
+    fun getRegDateSubtitle(userId: Long, chat: TLGen_Chat?, user: TLGen_User?): String {
         val joinOnly = userId == 0L && chat != null && isJoinDate(chat) && creationDate(chat) == null
         val base = LocaleController.getString(if (joinOnly) R.string.XgProfileJoinDate else R.string.XgProfileRegDate)
         val dc = getDcString(user, chat)

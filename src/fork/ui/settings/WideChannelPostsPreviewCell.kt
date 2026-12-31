@@ -21,6 +21,7 @@ import org.telegram.messenger.MessageObject
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.ActionBar.Theme
@@ -82,8 +83,8 @@ class WideChannelPostsPreviewCell(context: Context, fragment: BaseFragment) : Fr
             }
             views = 1240
             forwards = 18
-            from_id = TLRPC.TL_peerChannel().apply { channel_id = 1 }
-            peer_id = TLRPC.TL_peerChannel().apply { channel_id = 1 }
+            from_id = TLGen_Peer_peerChannel().apply { channel_id = 1 }
+            peer_id = TLGen_Peer_peerChannel().apply { channel_id = 1 }
             post = true
         }
         val messageObject = PreviewMessageObject(account, message, wide) { previewWidth }
@@ -102,8 +103,8 @@ class WideChannelPostsPreviewCell(context: Context, fragment: BaseFragment) : Fr
             id = 10
             message = getString(R.string.XgWideChannelPostsPreviewReply)
             media = TLRPC.TL_messageMediaEmpty()
-            from_id = TLRPC.TL_peerChannel().apply { channel_id = 1 }
-            peer_id = TLRPC.TL_peerChannel().apply { channel_id = 1 }
+            from_id = TLGen_Peer_peerChannel().apply { channel_id = 1 }
+            peer_id = TLGen_Peer_peerChannel().apply { channel_id = 1 }
             post = true
         }
         return MessageObject(account, reply, true, false)

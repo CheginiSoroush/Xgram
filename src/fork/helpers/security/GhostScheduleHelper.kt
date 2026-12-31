@@ -8,6 +8,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.SendMessagesHelper
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import java.util.concurrent.ConcurrentHashMap
 
@@ -74,9 +75,9 @@ object GhostScheduleHelper {
         when (request) {
             is TLRPC.TL_messages_sendMessage -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
             is TLRPC.TL_messages_sendMedia -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
-            is TLRPC.TL_messages_sendMultiMedia -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
-            is TLRPC.TL_messages_forwardMessages -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
-            is TLRPC.TL_messages_sendInlineBotResult -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
+            is TLMethod_messages_sendMultiMedia -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
+            is TLMethod_messages_forwardMessages -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
+            is TLMethod_messages_sendInlineBotResult -> if (request.schedule_date != 0 && request.schedule_date < min) request.schedule_date = ahead
         }
     }
 }

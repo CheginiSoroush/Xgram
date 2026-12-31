@@ -28,6 +28,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.R
 import org.telegram.messenger.UserObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarPopupWindow
 import org.telegram.ui.ActionBar.AlertDialog
@@ -245,8 +246,8 @@ object RecentChatsHelper {
         val controller = MessagesController.getInstance(currentAccount)
         var unresolved = 0
         for (dialogId in dialogs) {
-            val chat: TLRPC.Chat?
-            val user: TLRPC.User?
+            val chat: TLGen_Chat?
+            val user: TLGen_User?
             if (dialogId < 0) {
                 chat = controller.getChat(-dialogId)
                 user = null

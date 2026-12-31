@@ -1,6 +1,7 @@
 package com.xgram.helpers.dialogs
 
 import com.xgram.XgConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 object SuggestionFilter {
@@ -18,7 +19,7 @@ object SuggestionFilter {
     )
 
     @JvmStatic
-    fun filterPromoData(res: TLRPC.TL_help_promoData) {
+    fun filterPromoData(res: TLGen_help_PromoData_promoData) {
         res.pending_suggestions.removeAll { hiddenByFlag[it]?.value == true }
         if (XgConfig.HIDE_SUGGESTION_CUSTOM.value) {
             res.custom_pending_suggestion = null

@@ -15,6 +15,7 @@ import org.telegram.messenger.ImageLocation
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.messenger.WebFile
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.BackupImageView
@@ -77,8 +78,8 @@ class WeatherLocationActivity : SettingsPageActivity() {
     private fun openMapPicker() {
         val fragment = LocationActivity(ChatAttachAlertLocationLayout.LOCATION_TYPE_BIZ)
         if (WeatherLocationHelper.hasPoint()) {
-            val initial = TLRPC.TL_channelLocation()
-            val point = TLRPC.TL_geoPoint()
+            val initial = TLGen_ChannelLocation_channelLocation()
+            val point = TLGen_GeoPoint_geoPoint()
             point.lat = WeatherLocationHelper.latitude()
             point._long = WeatherLocationHelper.longitude()
             initial.geo_point = point

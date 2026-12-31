@@ -10,6 +10,7 @@ import org.telegram.tgnet.tl.TL_stories
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.Stories.StoriesController
 import org.telegram.ui.Stories.StoryViewer
+import org.telegram.tlgen.*
 
 object StoryGhostAlert {
     private var bypass = false
@@ -23,7 +24,7 @@ object StoryGhostAlert {
         peerIds: ArrayList<Long>?,
         position: Int,
         storiesList: StoriesController.StoriesList?,
-        userStories: TL_stories.PeerStories?,
+        userStories: TLGen_PeerStories?,
         placeProvider: StoryViewer.PlaceProvider?,
         reversed: Boolean,
     ): Boolean {

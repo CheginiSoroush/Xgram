@@ -36,7 +36,6 @@ import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLObject
-import org.telegram.tgnet.tl.TL_update
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.AnimatedEmojiDrawable
@@ -47,6 +46,7 @@ import org.telegram.ui.Components.GestureDetector2
 import org.telegram.ui.Components.GestureDetectorFixDoubleTap
 import org.telegram.ui.LaunchActivity
 import org.telegram.ui.LauncherIconController
+import org.telegram.tlgen.*
 
 
 object XgHooks {
@@ -234,7 +234,7 @@ object XgHooks {
 
     @JvmStatic
     fun onUpdate(update: TLObject?, account: Int) {
-        if (update is TL_update.TL_updateUserStatus) {
+        if (update is TLGen_Update_updateUserStatus) {
             com.xgram.helpers.security.PresenceHelper.onStatusUpdate(update, account)
         }
         LoginHelper.onUpdate(update, account)

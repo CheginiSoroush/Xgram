@@ -44,6 +44,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
+import org.telegram.tlgen.*
 
 object MessageDetailsHelper {
 
@@ -60,7 +61,7 @@ object MessageDetailsHelper {
         val itemId: Int = -1,
         val ownerId: Long = 0L,
         val mimeType: String? = null,
-        val inputStickerSet: TLRPC.InputStickerSet? = null,
+        val inputStickerSet: TLGen_InputStickerSet? = null,
         val doc: TLRPC.Document? = null,
     )
 
@@ -361,7 +362,7 @@ object MessageDetailsHelper {
 
     private fun fetchStickerSetAsync(
         account: Int,
-        inputStickerSet: TLRPC.InputStickerSet,
+        inputStickerSet: TLGen_InputStickerSet,
         doc: TLRPC.Document?,
         item: DetailItem,
         subItem: ActionBarMenuSubItem
@@ -411,7 +412,7 @@ object MessageDetailsHelper {
         val media = MessageObject.getMedia(owner)
         val doc = media?.webpage?.document ?: media?.document
         var stickersetId = 0L
-        var inputStickerSet: TLRPC.InputStickerSet? = null
+        var inputStickerSet: TLGen_InputStickerSet? = null
         var associatedEmoji: String? = null
         var isAdaptiveTextColor = false
 
@@ -827,7 +828,7 @@ object MessageDetailsHelper {
         msgObj: MessageObject,
         owner: TLRPC.Message,
         doc: TLRPC.Document?,
-        inputStickerSet: TLRPC.InputStickerSet?,
+        inputStickerSet: TLGen_InputStickerSet?,
         associatedEmoji: String?,
         isAdaptiveTextColor: Boolean,
         filePath: String?,
@@ -966,7 +967,7 @@ object MessageDetailsHelper {
         }
     }
 
-    private fun extractServiceMiddleItems(activity: ChatActivity, items: MutableList<DetailItem>, action: TLRPC.MessageAction) {
+    private fun extractServiceMiddleItems(activity: ChatActivity, items: MutableList<DetailItem>, action: TLGen_MessageAction) {
         items.add(DetailItem(LocaleController.getString(R.string.XgMsgDetailServiceAction), action.javaClass.simpleName, R.drawable.msg_settings))
         readField(action, "title")?.toString()?.takeIf { it.isNotEmpty() }?.let {
             items.add(DetailItem(LocaleController.getString(R.string.XgMsgDetailServiceTitle), it, R.drawable.msg_edit))

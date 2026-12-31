@@ -8,6 +8,7 @@ import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.utils.proxy.ProxySettings
 import java.io.IOException
@@ -51,7 +52,7 @@ object CensorshipHelper {
 
     @JvmStatic
     fun onSendRequest(request: TLObject?) {
-        if (request is TLRPC.TL_upload_getFile && request.cdn_supported && isTunnelActive()) {
+        if (request is TLMethod_upload_getFile && request.cdn_supported && isTunnelActive()) {
             request.cdn_supported = false
         }
     }

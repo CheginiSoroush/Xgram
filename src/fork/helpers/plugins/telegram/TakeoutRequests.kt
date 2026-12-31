@@ -2,8 +2,10 @@ package com.xgram.helpers.plugins.telegram
 
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*
 
 /**
  * Stock android never exports, so `TLRPC.java` has no class for these and the generated tables cannot
@@ -12,7 +14,7 @@ import org.telegram.tgnet.TLRPC
  * Layer 230's ids and layouts, unchanged since layer 100. Flags are computed in serializeToStream since
  * `tl_tables.txt` only covers stock classes.
  */
-class TakeoutInitRequest : TLObject() {
+class TakeoutInitRequest : TLMethod<TLObject>() {
     @JvmField var contacts = false
     @JvmField var messageUsers = false
     @JvmField var messageChats = false
@@ -36,7 +38,7 @@ class TakeoutInitRequest : TLObject() {
         if (files) stream.writeInt64(fileMaxSize)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
         if (constructor != TakeoutSession.CONSTRUCTOR) {
             if (exception) throw RuntimeException("unexpected response 0x${Integer.toHexString(constructor)} for account.initTakeoutSession")
             return null
@@ -44,7 +46,7 @@ class TakeoutInitRequest : TLObject() {
         return TakeoutSession().apply { id = stream.readInt64(exception) }
     }
 
-    override fun toString(): String = "account.initTakeoutSession"
+    override fun getName(): String = "account.initTakeoutSession"
 
     companion object {
         val CONSTRUCTOR = 0x8ef3eab0.toInt()
@@ -68,16 +70,16 @@ class TakeoutSession : TLObject() {
 }
 
 /** must be sent inside [TakeoutWrapper], which is what closes the session */
-class TakeoutFinishRequest(private val success: Boolean) : TLObject() {
+class TakeoutFinishRequest(private val success: Boolean) : TLMethod<TLObject>() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
         stream.writeInt32(if (success) 1 shl 0 else 0)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        TLRPC.Bool.TLdeserialize(stream, constructor, exception)
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+        TLEnumObject(TLGen_Bool.TLdeserialize(stream, constructor, exception))
 
-    override fun toString(): String = "account.finishTakeoutSession"
+    override fun getName(): String = "account.finishTakeoutSession"
 
     companion object {
         const val CONSTRUCTOR = 0x1d2652ee
@@ -85,19 +87,20 @@ class TakeoutFinishRequest(private val success: Boolean) : TLObject() {
 }
 
 /** `invokeWithTakeout#aca9fd2e {X:Type} takeout_id:long query:!X = X`: answers and frees whatever [query] would */
-class TakeoutWrapper(private val takeoutId: Long, @JvmField val query: TLObject) : TLObject() {
+@Suppress("UNCHECKED_CAST")
+class TakeoutWrapper(private val takeoutId: Long, @JvmField val query: TLMethod<*>) : TLMethod<TLObject>() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
         stream.writeInt64(takeoutId)
         query.serializeToStream(stream)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        query.deserializeResponse(stream, constructor, exception)
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+        (query as TLMethod<TLObject>).deserializeResponseT(stream, constructor, exception)
 
     override fun freeResources() = query.freeResources()
 
-    override fun toString(): String = "invokeWithTakeout($query)"
+    override fun getName(): String = "invokeWithTakeout($query)"
 
     companion object {
         val CONSTRUCTOR = 0xaca9fd2e.toInt()

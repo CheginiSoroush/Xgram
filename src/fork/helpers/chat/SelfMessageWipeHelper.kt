@@ -3,6 +3,7 @@ package com.xgram.helpers.chat
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.BaseFragment
@@ -40,13 +41,13 @@ object SelfMessageWipeHelper {
     private fun searchNextPage(fragmentRef: WeakReference<BaseFragment>, currentAccount: Int, dialogId: Long, offsetId: Int) {
         MessageSearchPager.searchPage(
             currentAccount, dialogId, offsetId, PAGE_SIZE, "SelfMessageWipeHelper",
-            configure = { it.from_id = TLRPC.TL_inputPeerSelf() },
+            configure = { it.from_id = TLGen_InputPeer_inputPeerSelf() },
             onEnd = { finish(fragmentRef, dialogId) },
         ) { response ->
             val ids = ArrayList<Int>()
             var minId = Int.MAX_VALUE
             for (message in response.messages) {
-                if (message is TLRPC.TL_messageEmpty || message.action is TLRPC.TL_messageActionHistoryClear) continue
+                if (message is TLRPC.TL_messageEmpty || message.action is TLGen_MessageAction_messageActionHistoryClear) continue
                 ids.add(message.id)
                 if (message.id < minId) minId = message.id
             }

@@ -44,6 +44,7 @@ import org.telegram.messenger.UserConfig
 import com.xgram.helpers.download.BatchDownloadQueue
 import org.telegram.messenger.UserObject
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenu
 import org.telegram.ui.ActionBar.ActionBarMenuItem
@@ -174,7 +175,7 @@ object ChatActionsHelper {
     @JvmStatic
     fun hideNotifyBell(): Boolean = XgConfig.NOTIFY_BELL_IN_MENU.value
 
-    private fun canPostToChannel(chat: TLRPC.Chat?): Boolean =
+    private fun canPostToChannel(chat: TLGen_Chat?): Boolean =
         chat != null && ChatObject.isChannel(chat) && !chat.megagroup &&
             (chat.creator || chat.admin_rights?.post_messages == true)
 
@@ -710,7 +711,7 @@ object ChatActionsHelper {
         activity.presentFragment(ChatActivity(Bundle().apply { putLong("chat_id", linkedId) }))
     }
 
-    private fun canViewAdminLog(chat: TLRPC.Chat?): Boolean {
+    private fun canViewAdminLog(chat: TLGen_Chat?): Boolean {
         if (chat == null) return false
         if (!ChatObject.isChannel(chat) && !chat.gigagroup) return false
         return chat.creator || chat.admin_rights != null
@@ -1323,7 +1324,7 @@ object ChatActionsHelper {
         if (UserObject.isReplyUser(activity.dialogId) || activity.dialogId == UserObject.VERIFY) return false
         return allowPin &&
             msg.id > 0 &&
-            (msg.messageOwner.action == null || msg.messageOwner.action is TLRPC.TL_messageActionEmpty) &&
+            (msg.messageOwner.action == null || msg.messageOwner.action is TLGen_MessageAction_messageActionEmpty) &&
             !msg.isExpiredStory &&
             msg.type != MessageObject.TYPE_STORY_MENTION
     }
@@ -1544,12 +1545,12 @@ object ChatActionsHelper {
 
     private fun restrictPeer(activity: ChatActivity, peerId: Long) {
         val chat = activity.currentChat ?: return
-        val req = TLRPC.TL_channels_getParticipant()
+        val req = TLMethod_channels_getParticipant()
         req.channel = MessagesController.getInputChannel(chat)
         req.participant = activity.messagesController.getInputPeer(peerId)
         activity.connectionsManager.sendRequest(req) { response, _ ->
             AndroidUtilities.runOnUIThread {
-                val participant = (response as? TLRPC.TL_channels_channelParticipant)?.participant
+                val participant = (response as? TLGen_channels_ChannelParticipant)?.participant
                 openRightsEditor(activity, peerId, participant?.banned_rights, participant?.rank)
             }
         }

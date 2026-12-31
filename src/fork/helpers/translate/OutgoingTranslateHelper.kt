@@ -18,6 +18,7 @@ import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.ChatActivityEnterView
 import org.telegram.ui.LaunchActivity
+import org.telegram.tlgen.*
 
 object OutgoingTranslateHelper {
     private const val SPINNER_DELAY_MS = 300L
@@ -81,7 +82,7 @@ object OutgoingTranslateHelper {
             val from = TLRPC.TL_textWithEntities()
             from.entities = MediaDataController.getInstance(account).getEntities(source, true)
             from.text = source[0]?.toString().orEmpty()
-            val request = TLRPC.TL_messages_translateText()
+            val request = TLMethod_messages_translateText()
             request.to_lang = toLang
             request.flags = request.flags or TLObject.FLAG_1
             request.text.add(from)

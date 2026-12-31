@@ -11,8 +11,8 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.UserObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
-import org.telegram.tgnet.tl.TL_update
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -112,7 +112,7 @@ object PresenceHelper {
     }
 
     @JvmStatic
-    fun onStatusUpdate(update: TL_update.TL_updateUserStatus, account: Int) {
+    fun onStatusUpdate(update: TLGen_Update_updateUserStatus, account: Int) {
         if (!UserConfig.getInstance(account).isClientActivated) return
         if (!isWatched(account, update.user_id)) return
         val statusType = statusTypeOf(update.status)
@@ -170,12 +170,12 @@ object PresenceHelper {
         }
     }
 
-    private fun statusTypeOf(status: TLRPC.UserStatus?): String = when (status) {
-        is TLRPC.TL_userStatusOnline -> "online"
-        is TLRPC.TL_userStatusOffline -> "offline"
-        is TLRPC.TL_userStatusRecently -> "recently"
-        is TLRPC.TL_userStatusLastWeek -> "last_week"
-        is TLRPC.TL_userStatusLastMonth -> "last_month"
+    private fun statusTypeOf(status: TLGen_UserStatus?): String = when (status) {
+        is TLGen_UserStatus_userStatusOnline -> "online"
+        is TLGen_UserStatus_userStatusOffline -> "offline"
+        is TLGen_UserStatus_userStatusRecently -> "recently"
+        is TLGen_UserStatus_userStatusLastWeek -> "last_week"
+        is TLGen_UserStatus_userStatusLastMonth -> "last_month"
         else -> "unknown"
     }
 }

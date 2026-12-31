@@ -8,6 +8,7 @@ import com.xgram.helpers.feed.FeedController
 import com.xgram.ui.showInputDialog
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.Components.UItem
@@ -15,7 +16,7 @@ import org.telegram.ui.Components.UniversalAdapter
 import java.util.Locale
 
 class FeedCategoryEditActivity(private val categoryId: String) : SettingsPageActivity() {
-    private val channels = ArrayList<TLRPC.Chat>()
+    private val channels = ArrayList<TLGen_Chat>()
     private var query = ""
     private val categories get() = FeedConfig.getInstance(currentAccount).categories
     private val category get() = categories.categories.firstOrNull { it.id == categoryId }
@@ -59,7 +60,7 @@ class FeedCategoryEditActivity(private val categoryId: String) : SettingsPageAct
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         val current = category ?: return
-        val chat = item.`object` as? TLRPC.Chat
+        val chat = item.`object` as? TLGen_Chat
         when {
             chat != null -> {
                 val included = current.channels.toMutableSet()

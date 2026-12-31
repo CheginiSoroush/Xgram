@@ -4,6 +4,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 object JoinedChannelRepair {
@@ -14,7 +15,7 @@ object JoinedChannelRepair {
         storage.storageQueue.postRunnable {
             val db = storage.database ?: return@postRunnable
             val ids = HashSet<Long>()
-            val chats = ArrayList<TLRPC.Chat>()
+            val chats = ArrayList<TLGen_Chat>()
             try {
                 val cursor = db.queryFinalized("SELECT did FROM dialogs WHERE folder_id = -1 AND did < 0")
                 try {

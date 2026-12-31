@@ -10,6 +10,7 @@ import org.telegram.messenger.FileLog
 import org.telegram.messenger.ImageReceiver
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessagesController
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.AvatarDrawable
 import org.telegram.ui.Components.VectorAvatarThumbDrawable
@@ -39,7 +40,7 @@ object IosProfileHelper {
     }
 
     @JvmStatic
-    fun chatAvatarPeerColor(receiver: ImageReceiver?, account: Int, chat: TLRPC.Chat?): MessagesController.PeerColor? {
+    fun chatAvatarPeerColor(receiver: ImageReceiver?, account: Int, chat: TLGen_Chat?): MessagesController.PeerColor? {
         if (!XgConfig.IOS_PROFILE_AVATAR_BACKDROP.value) return null
         val hasBitmapColor = receiver?.let { avatarColor(it) != 0 } ?: false
         val seed = if (hasBitmapColor || chat == null) null else AvatarDrawable().apply { setInfo(account, chat) }

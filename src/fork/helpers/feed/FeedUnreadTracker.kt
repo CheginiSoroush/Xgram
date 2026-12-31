@@ -6,6 +6,7 @@ import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesController
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 internal class FeedUnreadTracker(
@@ -77,7 +78,7 @@ internal class FeedUnreadTracker(
         val messagesController = MessagesController.getInstance(currentAccount)
         val touchedDialogs = HashSet<Long>()
 
-        val unreadDialogs = ArrayList<TLRPC.Dialog>()
+        val unreadDialogs = ArrayList<TLGen_Dialog>()
         forEachUnreadFeedDialog { unreadDialogs.add(it) }
         for (i in unreadDialogs.indices) {
             val dialog = unreadDialogs[i]
@@ -135,7 +136,7 @@ internal class FeedUnreadTracker(
         }
     }
 
-    private inline fun forEachUnreadFeedDialog(action: (TLRPC.Dialog) -> Unit) {
+    private inline fun forEachUnreadFeedDialog(action: (TLGen_Dialog) -> Unit) {
         val messagesController = MessagesController.getInstance(currentAccount)
         val feedConfig = FeedConfig.getInstance(currentAccount)
         val includeArchived = feedConfig.includeArchived

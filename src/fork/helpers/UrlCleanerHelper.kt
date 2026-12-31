@@ -34,6 +34,7 @@ import org.telegram.messenger.SendMessagesHelper
 import org.telegram.messenger.Utilities
 import org.telegram.messenger.browser.Browser
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
@@ -604,7 +605,7 @@ object UrlCleanerHelper {
             val replaced = when (req) {
                 is TLRPC.TL_messages_sendMessage -> replace(req.message, req.entities, controller.getMaxMessageLength())?.also { req.message = it }
                 is TLRPC.TL_messages_sendMedia -> replace(req.message, req.entities, controller.captionMaxLengthLimit)?.also { req.message = it }
-                is TLRPC.TL_messages_sendMultiMedia -> req.multi_media.find { it.random_id == owner.random_id }?.let { single ->
+                is TLMethod_messages_sendMultiMedia -> req.multi_media.find { it.random_id == owner.random_id }?.let { single ->
                     replace(single.message, single.entities, controller.captionMaxLengthLimit)?.also { single.message = it }
                 }
                 else -> null

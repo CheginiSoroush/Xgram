@@ -7,6 +7,7 @@ import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble
 import java.util.concurrent.ConcurrentHashMap
@@ -68,7 +69,7 @@ object LocalReactionsHelper {
         val locals = entries[key(account, owner)] ?: return
         var reactions = owner.reactions
         if (reactions == null) {
-            reactions = TLRPC.TL_messageReactions()
+            reactions = TLGen_MessageReactions_messageReactions()
             reactions.reactions_as_tags = MessageObject.getDialogId(owner) == UserConfig.getInstance(account).clientUserId
             owner.reactions = reactions
             owner.flags = owner.flags or 1048576

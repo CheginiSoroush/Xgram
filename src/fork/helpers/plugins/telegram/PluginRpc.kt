@@ -42,8 +42,8 @@ import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.SerializedData
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
-import org.telegram.tgnet.tl.TL_update
 import org.telegram.tgnet.WriteToSocketDelegate
 import org.telegram.ui.ChatActivity
 
@@ -228,11 +228,11 @@ object PluginRpc : SessionResource {
     }
 
     /** what a media send's requests share, which their TL classes do not */
-    private class SendFields(val peer: TLRPC.InputPeer?, val replyTo: TLRPC.InputReplyTo?, val silent: Boolean, val scheduleDate: Int)
+    private class SendFields(val peer: TLGen_InputPeer?, val replyTo: TLGen_InputReplyTo?, val silent: Boolean, val scheduleDate: Int)
 
     private fun readSendFields(request: TLObject): SendFields? = when (request) {
         is TLRPC.TL_messages_sendMedia -> SendFields(request.peer, request.reply_to, request.silent, request.schedule_date)
-        is TLRPC.TL_messages_sendMultiMedia -> SendFields(request.peer, request.reply_to, request.silent, request.schedule_date)
+        is TLMethod_messages_sendMultiMedia -> SendFields(request.peer, request.reply_to, request.silent, request.schedule_date)
         else -> null
     }
 
@@ -243,8 +243,8 @@ object PluginRpc : SessionResource {
         }
     }
 
-    internal fun getDialogId(account: Int, peer: TLRPC.InputPeer?): Long =
-        if (peer is TLRPC.TL_inputPeerSelf) UserConfig.getInstance(account).clientUserId else DialogObject.getPeerDialogId(peer)
+    internal fun getDialogId(account: Int, peer: TLGen_InputPeer?): Long =
+        if (peer is TLGen_InputPeer_inputPeerSelf) UserConfig.getInstance(account).clientUserId else DialogObject.getPeerDialogId(peer)
 
     /**
      * stock clears the draft right after this call. Only the key is kept: a dropped send owes the server an
@@ -255,7 +255,7 @@ object PluginRpc : SessionResource {
         if (dialogId == 0L) return null
         val threadId = getDraftThreadId(message.messageOwner)
         val existing = MediaDataController.getInstance(account).getDraft(dialogId, threadId) ?: return null
-        return if (existing is TLRPC.TL_draftMessageEmpty) null else DraftKey(dialogId, threadId)
+        return if (existing is TLGen_DraftMessage_draftMessageEmpty) null else DraftKey(dialogId, threadId)
     }
 
     /** reply header flag bit 1 carries the topic root id */
@@ -427,7 +427,7 @@ object PluginRpc : SessionResource {
                 operation.completed = true
                 Utilities.stageQueue.postRunnable { PluginCompose.onSent(request) }
                 val restructure = operation.restructured
-                val restructured = (chainResponse as? TLRPC.Updates)?.takeIf { restructure != null && chainError == null }
+                val restructured = (chainResponse as? TLGen_Updates)?.takeIf { restructure != null && chainError == null }
                 val dropped = operation.dropped
                 if (restructured != null && restructure != null && optimisticMessages != null) {
                     settleRestructured(optimisticMessages, restructure, operation.request, restructured)
@@ -450,7 +450,7 @@ object PluginRpc : SessionResource {
                     when {
                         onComplete != null -> onComplete.run(response, error)
                         onCompleteTimestamp != null -> onCompleteTimestamp.run(response, error, responseTime)
-                        response is TLRPC.Updates -> {
+                        response is TLGen_Updates -> {
                             KeepAliveJob.finishJob()
                             MessagesController.getInstance(currentAccount).processUpdates(response, false)
                         }
@@ -549,7 +549,7 @@ object PluginRpc : SessionResource {
         val entities = PluginCompose.readEntities(text.optJSONArray("entities"))
         val drawn = optimisticMessages.drawn
         val request = operation.request
-        val captions = (request as? TLRPC.TL_messages_sendMultiMedia)?.multi_media?.map { it.message to it.entities }
+        val captions = (request as? TLMethod_messages_sendMultiMedia)?.multi_media?.map { it.message to it.entities }
         val used = HashSet<Int>()
         val singles = outcome.items.mapIndexed { at, item ->
             if (item.json.optString("_") == "localMedia") {
@@ -557,7 +557,7 @@ object PluginRpc : SessionResource {
             }
             val from = item.from
             val slot = if (from >= 0) drawnAt[from] else -1
-            TLRPC.TL_inputSingleMedia().apply {
+            TLGen_InputSingleMedia().apply {
                 if (slot >= 0 && PluginCompose.isSameJson(item.json, originalItems[from]) && used.add(slot)) {
                     media = drawn[slot].first
                     random_id = drawn[slot].second
@@ -585,7 +585,7 @@ object PluginRpc : SessionResource {
         }
         val paid = when (request) {
             is TLRPC.TL_messages_sendMedia -> request.allow_paid_stars
-            is TLRPC.TL_messages_sendMultiMedia -> request.allow_paid_stars
+            is TLMethod_messages_sendMultiMedia -> request.allow_paid_stars
             else -> 0L
         }
         // the user agreed to a price for the messages the app drew
@@ -603,7 +603,7 @@ object PluginRpc : SessionResource {
         if (silent != original.optBoolean("silent")) {
             when (swapped) {
                 is TLRPC.TL_messages_sendMedia -> swapped.silent = silent
-                is TLRPC.TL_messages_sendMultiMedia -> swapped.silent = silent
+                is TLMethod_messages_sendMultiMedia -> swapped.silent = silent
             }
             AndroidUtilities.runOnUIThread { for (message in optimisticMessages.messages) message.messageOwner.silent = silent }
         }
@@ -614,11 +614,11 @@ object PluginRpc : SessionResource {
      * [request] itself when its class already fits [singles]. Stock sets fields such as `send_as` on every
      * send and leaves them unflagged, so only flags are read off it, never the fields' presence
      */
-    private fun createMediaRequest(request: TLObject, singles: List<TLRPC.TL_inputSingleMedia>): TLObject {
+    private fun createMediaRequest(request: TLObject, singles: List<TLGen_InputSingleMedia>): TLObject {
         val single = singles.singleOrNull()
         if (single != null) {
             val media = request as? TLRPC.TL_messages_sendMedia ?: TLRPC.TL_messages_sendMedia().apply {
-                val album = request as TLRPC.TL_messages_sendMultiMedia
+                val album = request as TLMethod_messages_sendMultiMedia
                 silent = album.silent
                 background = album.background
                 clear_draft = album.clear_draft
@@ -641,7 +641,7 @@ object PluginRpc : SessionResource {
             media.flags = if (single.entities.isNullOrEmpty()) media.flags and TLObject.FLAG_3.inv() else media.flags or TLObject.FLAG_3
             return media
         }
-        val album = request as? TLRPC.TL_messages_sendMultiMedia ?: TLRPC.TL_messages_sendMultiMedia().apply {
+        val album = request as? TLMethod_messages_sendMultiMedia ?: TLMethod_messages_sendMultiMedia().apply {
             val media = request as TLRPC.TL_messages_sendMedia
             silent = media.silent
             background = media.background
@@ -811,7 +811,7 @@ object PluginRpc : SessionResource {
      */
     internal fun sendWithoutInterceptors(
         account: Int,
-        request: TLObject,
+        request: TLMethod<*>,
         flags: Int,
         onDone: (TLObject?, TLRPC.TL_error?) -> Unit,
     ) {
@@ -1125,7 +1125,7 @@ object PluginRpc : SessionResource {
 
     private fun readDrawnMedia(request: TLObject): List<Pair<TLRPC.InputMedia, Long>>? = when (request) {
         is TLRPC.TL_messages_sendMedia -> listOf(request.media to request.random_id)
-        is TLRPC.TL_messages_sendMultiMedia -> request.multi_media.map { it.media to it.random_id }
+        is TLMethod_messages_sendMultiMedia -> request.multi_media.map { it.media to it.random_id }
         else -> null
     }
 
@@ -1150,16 +1150,16 @@ object PluginRpc : SessionResource {
      * files, and its update is taken out of the answer so the chat does not draw it twice. What is
      * left, media the app never drew included, is applied as any other update
      */
-    private fun settleRestructured(optimisticMessages: OptimisticMessages, restructure: Restructure, request: TLObject, response: TLRPC.Updates) {
+    private fun settleRestructured(optimisticMessages: OptimisticMessages, restructure: Restructure, request: TLObject, response: TLGen_Updates) {
         val account = optimisticMessages.account
         val randomIds = readDrawnMedia(request)?.map { it.second } ?: return
-        val ids = response.updates.filterIsInstance<TL_update.TL_updateMessageID>().associate { it.random_id to it.id }
+        val ids = response.updates.filterIsInstance<TLGen_Update_updateMessageID>().associate { it.random_id to it.id }
         val sentById = HashMap<Int, TLRPC.Message>()
         for (update in response.updates) {
             when (update) {
-                is TL_update.TL_updateNewMessage -> sentById[update.message.id] = update.message
-                is TL_update.TL_updateNewChannelMessage -> sentById[update.message.id] = update.message
-                is TL_update.TL_updateNewScheduledMessage -> sentById[update.message.id] = update.message
+                is TLGen_Update_updateNewMessage -> sentById[update.message.id] = update.message
+                is TLGen_Update_updateNewChannelMessage -> sentById[update.message.id] = update.message
+                is TLGen_Update_updateNewScheduledMessage -> sentById[update.message.id] = update.message
             }
         }
         val sentBySlot = randomIds.map { ids[it]?.let(sentById::get) }
@@ -1170,12 +1170,12 @@ object PluginRpc : SessionResource {
         val controller = MessagesController.getInstance(account)
         response.updates.removeAll { update ->
             when (update) {
-                is TL_update.TL_updateMessageID -> update.id in settledIds
-                is TL_update.TL_updateNewMessage -> (update.message.id in settledIds).also { if (it) Utilities.stageQueue.postRunnable { controller.processNewDifferenceParams(-1, update.pts, -1, update.pts_count) } }
-                is TL_update.TL_updateNewChannelMessage -> (update.message.id in settledIds).also {
+                is TLGen_Update_updateMessageID -> update.id in settledIds
+                is TLGen_Update_updateNewMessage -> (update.message.id in settledIds).also { if (it) Utilities.stageQueue.postRunnable { controller.processNewDifferenceParams(-1, update.pts, -1, update.pts_count) } }
+                is TLGen_Update_updateNewChannelMessage -> (update.message.id in settledIds).also {
                     if (it) Utilities.stageQueue.postRunnable { controller.processNewChannelDifferenceParams(update.pts, update.pts_count, update.message.peer_id.channel_id) }
                 }
-                is TL_update.TL_updateNewScheduledMessage -> update.message.id in settledIds
+                is TLGen_Update_updateNewScheduledMessage -> update.message.id in settledIds
                 else -> false
             }
         }
@@ -1236,7 +1236,7 @@ object PluginRpc : SessionResource {
      * goes through `messages.uploadMedia` first. [done] gets what stopped it, on any thread
      */
     internal fun resolveAlbumMedia(account: Int, request: TLObject, done: (TLRPC.TL_error?) -> Unit) {
-        val album = request as? TLRPC.TL_messages_sendMultiMedia
+        val album = request as? TLMethod_messages_sendMultiMedia
         val pending = album?.multi_media.orEmpty().filter {
             it.media is TLRPC.TL_inputMediaUploadedPhoto || it.media is TLRPC.TL_inputMediaUploadedDocument ||
                 it.media is TLRPC.TL_inputMediaPhotoExternal || it.media is TLRPC.TL_inputMediaDocumentExternal
@@ -1245,7 +1245,7 @@ object PluginRpc : SessionResource {
         val left = AtomicInteger(pending.size)
         val failure = AtomicReference<TLRPC.TL_error?>()
         for (single in pending) {
-            val upload = TLRPC.TL_messages_uploadMedia().apply {
+            val upload = TLMethod_messages_uploadMedia().apply {
                 peer = album.peer
                 media = single.media
             }
@@ -1253,7 +1253,7 @@ object PluginRpc : SessionResource {
                 val uploaded = single.media
                 when (response) {
                     is TLRPC.TL_messageMediaPhoto -> single.media = TLRPC.TL_inputMediaPhoto().apply {
-                        id = TLRPC.TL_inputPhoto().apply {
+                        id = TLGen_InputPhoto_inputPhoto().apply {
                             id = response.photo.id
                             access_hash = response.photo.access_hash
                             file_reference = response.photo.file_reference
@@ -1262,7 +1262,7 @@ object PluginRpc : SessionResource {
                         TlReflect.syncFlags(this)
                     }
                     is TLRPC.TL_messageMediaDocument -> single.media = TLRPC.TL_inputMediaDocument().apply {
-                        id = TLRPC.TL_inputDocument().apply {
+                        id = TLGen_InputDocument_inputDocument().apply {
                             id = response.document.id
                             access_hash = response.document.access_hash
                             file_reference = response.document.file_reference
@@ -1280,14 +1280,14 @@ object PluginRpc : SessionResource {
     private fun refreshRandomIds(request: TLObject) {
         when (request) {
             is TLRPC.TL_messages_sendMedia -> request.random_id = Utilities.random.nextLong()
-            is TLRPC.TL_messages_sendMultiMedia -> request.multi_media.forEach { it.random_id = Utilities.random.nextLong() }
+            is TLMethod_messages_sendMultiMedia -> request.multi_media.forEach { it.random_id = Utilities.random.nextLong() }
         }
     }
 
     private fun collectTexts(request: TLObject): List<OptimisticText>? = when (request) {
         is TLRPC.TL_messages_sendMessage -> listOf(OptimisticText(request.message, ArrayList(request.entities)))
         is TLRPC.TL_messages_sendMedia -> listOf(OptimisticText(request.message, ArrayList(request.entities)))
-        is TLRPC.TL_messages_sendMultiMedia -> request.multi_media.map { OptimisticText(it.message, ArrayList(it.entities)) }
+        is TLMethod_messages_sendMultiMedia -> request.multi_media.map { OptimisticText(it.message, ArrayList(it.entities)) }
         else -> null
     }
 
@@ -1469,55 +1469,55 @@ object PluginRpc : SessionResource {
      */
     private fun applyInvokeResult(session: PluginSession, account: Int, request: TLObject, response: TLObject) {
         try {
-            val updates = if (response is TLRPC.Updates) copyUpdates(response) else createAffectedUpdates(request, response) ?: return
+            val updates = if (response is TLGen_Updates) copyUpdates(response) else createAffectedUpdates(request, response) ?: return
             MessagesController.getInstance(account).processUpdates(updates, false)
         } catch (e: Throwable) {
             session.log.e("rpc", "applying the updates an invoke returned failed", e)
         }
     }
 
-    private fun copyUpdates(response: TLRPC.Updates): TLRPC.Updates {
+    private fun copyUpdates(response: TLGen_Updates): TLGen_Updates {
         val data = XgUtils.CleanSerializedData(response.objectSize)
         response.serializeToStream(data)
         val stream = SerializedData(data.toByteArray())
         data.cleanup()
-        return TLRPC.Updates.TLdeserialize(stream, stream.readInt32(false), false)
+        return TLGen_Updates.TLdeserialize(stream, stream.readInt32(false), false)
     }
 
     /**
      * the update the server pushes to the other sessions. A result whose effect has no such update
      * (read history, delete history) is left to the next sync: applying its pts alone would hide the change.
      */
-    private fun createAffectedUpdates(request: TLObject, response: TLObject): TLRPC.Updates? {
-        val update: TLRPC.Update = when {
-            request is TLRPC.TL_messages_deleteMessages && response is TLRPC.TL_messages_affectedMessages ->
-                TL_update.TL_updateDeleteMessages().apply {
+    private fun createAffectedUpdates(request: TLObject, response: TLObject): TLGen_Updates? {
+        val update: TLGen_Update = when {
+            request is TLMethod_messages_deleteMessages && response is TLGen_messages_AffectedMessages ->
+                TLGen_Update_updateDeleteMessages().apply {
                     messages = ArrayList(request.id)
                     pts = response.pts
                     pts_count = response.pts_count
                 }
-            request is TLRPC.TL_channels_deleteMessages && response is TLRPC.TL_messages_affectedMessages ->
-                TL_update.TL_updateDeleteChannelMessages().apply {
+            request is TLMethod_channels_deleteMessages && response is TLGen_messages_AffectedMessages ->
+                TLGen_Update_updateDeleteChannelMessages().apply {
                     channel_id = request.channel.channel_id
                     messages = ArrayList(request.id)
                     pts = response.pts
                     pts_count = response.pts_count
                 }
-            request is TLRPC.TL_messages_readMessageContents && response is TLRPC.TL_messages_affectedMessages ->
-                TL_update.TL_updateReadMessagesContents().apply {
+            request is TLMethod_messages_readMessageContents && response is TLGen_messages_AffectedMessages ->
+                TLGen_Update_updateReadMessagesContents().apply {
                     messages = ArrayList(request.id)
                     pts = response.pts
                     pts_count = response.pts_count
                 }
-            request is TLRPC.TL_messages_deletePhoneCallHistory && response is TLRPC.TL_messages_affectedFoundMessages ->
-                TL_update.TL_updateDeleteMessages().apply {
+            request is TLMethod_messages_deletePhoneCallHistory && response is TLGen_messages_AffectedFoundMessages ->
+                TLGen_Update_updateDeleteMessages().apply {
                     messages = ArrayList(response.messages)
                     pts = response.pts
                     pts_count = response.pts_count
                 }
             else -> return null
         }
-        return TLRPC.TL_updates().apply { updates.add(update) }
+        return TLGen_Updates_updates().apply { updates.add(update) }
     }
 
     private fun invokeAccountOrRefusal(prefix: String, slot: Int, startedOn: Int): Int {
@@ -1627,7 +1627,7 @@ object PluginRpc : SessionResource {
     private fun encodeTakeoutFinished(response: TLObject?, error: TLRPC.TL_error?): String {
         releaseUnowned(response)
         if (error != null) return PluginWire.encodeRpcError(error.code, error.text ?: "")
-        return PluginWire.encodeBool(response is TLRPC.TL_boolTrue)
+        return PluginWire.encodeBool((response as? TLEnumObject<*>)?.value == TLGen_Bool.boolTrue)
     }
 
     private class TlResultError(val error: TLRPC.TL_error) : Exception("${error.code}: ${error.text}")

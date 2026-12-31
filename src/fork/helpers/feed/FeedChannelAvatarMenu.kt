@@ -5,6 +5,7 @@ import org.telegram.messenger.ChatObject
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Cells.ChatMessageCell
 import org.telegram.ui.ChatActivity
@@ -22,7 +23,7 @@ object FeedChannelAvatarMenu {
 
     private fun leaveChannel(
         chatActivity: ChatActivity,
-        chat: TLRPC.Chat,
+        chat: TLGen_Chat,
         onLeft: Runnable?,
         onRowsDeleted: Consumer<ArrayList<Int>>?,
     ) {
@@ -51,7 +52,7 @@ object FeedChannelAvatarMenu {
     fun show(
         chatActivity: ChatActivity?,
         cell: ChatMessageCell?,
-        chat: TLRPC.Chat?,
+        chat: TLGen_Chat?,
         onOpenChat: Runnable?,
         onLeft: Runnable?,
         onRowsDeleted: Consumer<ArrayList<Int>>?,

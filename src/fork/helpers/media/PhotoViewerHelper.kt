@@ -22,6 +22,7 @@ import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenuItem
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem
@@ -160,7 +161,7 @@ object PhotoViewerHelper {
         return "$date • ${LocaleController.getString(markRes)}"
     }
 
-    private fun findUserPhotoById(userFull: TLRPC.UserFull?, photoId: Long): TLRPC.Photo? {
+    private fun findUserPhotoById(userFull: TLGen_UserFull?, photoId: Long): TLRPC.Photo? {
         if (userFull == null || photoId == 0L) return null
         return listOf(userFull.profile_photo, userFull.personal_photo, userFull.fallback_photo)
             .firstOrNull { it is TLRPC.TL_photo && it.id == photoId }
@@ -199,7 +200,7 @@ object PhotoViewerHelper {
     }
 
     @JvmStatic
-    fun setFooter(menuItem: ActionBarMenuItem, botApp: TLRPC.TL_botApp) {
+    fun setFooter(menuItem: ActionBarMenuItem, botApp: TLGen_BotApp_botApp) {
         val dc = botApp.photo?.dc_id?.takeIf { it != 0 } ?: return applyFooter(menuItem, null)
         applyFooter(menuItem, dc, null)
     }

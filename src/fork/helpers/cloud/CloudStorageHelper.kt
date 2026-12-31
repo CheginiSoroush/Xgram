@@ -5,6 +5,7 @@ import com.google.gson.reflect.TypeToken
 import org.telegram.messenger.AccountInstance
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_bots
 import com.xgram.helpers.WebAppHelper
@@ -76,13 +77,13 @@ object CloudStorageHelper {
         // xgram: resolve the helper bot on the account the storage belongs to and pass the
         // resolved user straight through, so a stale cached entry or a recreated bot id can
         // never turn into a blind USER_NOT_FOUND again; real RPC errors are surfaced instead
-        val req = TLRPC.TL_contacts_resolveUsername()
+        val req = TLMethod_contacts_resolveUsername()
         req.username = WebAppHelper.HELPER_BOT_USERNAME
         acc.connectionsManager.sendRequest(req) { res, error ->
             AndroidUtilities.runOnUIThread {
                 if (callback == null) return@runOnUIThread
                 val resolved = when (res) {
-                    is TLRPC.TL_contacts_resolvedPeer -> {
+                    is TLGen_contacts_ResolvedPeer -> {
                         acc.messagesController.putUsers(res.users, false)
                         acc.messagesController.putChats(res.chats, false)
                         res.users.firstOrNull {
@@ -102,7 +103,7 @@ object CloudStorageHelper {
 
     private fun sendCustomMethod(
         acc: AccountInstance,
-        bot: TLRPC.User,
+        bot: TLGen_User,
         method: String,
         data: String,
         callback: Utilities.Callback2<String, String>?,
@@ -112,17 +113,17 @@ object CloudStorageHelper {
             callback?.run(null, "USER_NOT_FOUND")
             return
         }
-        val req = TL_bots.invokeWebViewCustomMethod()
+        val req = TLMethod_bots_invokeWebViewCustomMethod()
         req.bot = input
         req.custom_method = method
-        req.params = TLRPC.TL_dataJSON()
+        req.params = TLGen_DataJSON()
         req.params.data = data
         acc.connectionsManager.sendRequest(req) { res, error ->
             AndroidUtilities.runOnUIThread {
                 if (callback == null) return@runOnUIThread
                 when {
                     error != null -> callback.run(null, error.text)
-                    res is TLRPC.TL_dataJSON -> callback.run(res.data, null)
+                    res is TLGen_DataJSON -> callback.run(res.data, null)
                     else -> callback.run(null, null)
                 }
             }

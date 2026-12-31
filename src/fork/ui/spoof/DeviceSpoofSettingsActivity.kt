@@ -23,6 +23,7 @@ import org.telegram.ui.Cells.NotificationsCheckCell
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
+import org.telegram.tlgen.*
 
 class DeviceSpoofSettingsActivity : SettingsPageActivity() {
 
@@ -115,9 +116,9 @@ class DeviceSpoofSettingsActivity : SettingsPageActivity() {
 
     private fun verify() {
         val ctx = parentActivity ?: return
-        ConnectionsManager.getInstance(currentAccount).sendRequest(TL_account.getAuthorizations()) { response, error ->
+        ConnectionsManager.getInstance(currentAccount).sendRequest(TLMethod_account_getAuthorizations()) { response, error ->
             AndroidUtilities.runOnUIThread {
-                val current = (response as? TL_account.authorizations)?.authorizations?.firstOrNull { it.current }
+                val current = (response as? TLGen_account_Authorizations)?.authorizations?.firstOrNull { it.current }
                 if (error != null || current == null) {
                     BulletinFactory.of(this).createErrorBulletin(getString(R.string.XgDeviceSpoofVerifyFailed)).show()
                     return@runOnUIThread

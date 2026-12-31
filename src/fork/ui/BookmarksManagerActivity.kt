@@ -11,6 +11,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
 import org.telegram.messenger.UserObject
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.ActionBar.AlertDialog
@@ -71,15 +72,15 @@ class BookmarksManagerActivity : SettingsPageActivity() {
     }
 
     private fun tabOf(obj: TLObject): Int = when {
-        obj is TLRPC.Chat && ChatObject.isChannel(obj) && !obj.megagroup -> TAB_CHANNELS
-        obj is TLRPC.Chat -> TAB_GROUPS
-        obj is TLRPC.User && obj.bot -> TAB_BOTS
+        obj is TLGen_Chat && ChatObject.isChannel(obj) && !obj.megagroup -> TAB_CHANNELS
+        obj is TLGen_Chat -> TAB_GROUPS
+        obj is TLGen_User && obj.bot -> TAB_BOTS
         else -> TAB_USERS
     }
 
     private fun titleOf(obj: TLObject): String = when (obj) {
-        is TLRPC.Chat -> obj.title ?: ""
-        is TLRPC.User -> UserObject.getUserName(obj)
+        is TLGen_Chat -> obj.title ?: ""
+        is TLGen_User -> UserObject.getUserName(obj)
         else -> ""
     }
 

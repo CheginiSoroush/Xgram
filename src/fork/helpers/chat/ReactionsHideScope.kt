@@ -9,6 +9,7 @@ import org.telegram.messenger.ChatObject
 import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Cells.ChatActionCell
 import org.telegram.ui.Cells.ChatMessageCell
@@ -50,7 +51,7 @@ object ReactionsHideScope {
         return enabledFor(configured, mo.getDialogId())
     }
 
-    private fun findChat(chatId: Long): TLRPC.Chat? {
+    private fun findChat(chatId: Long): TLGen_Chat? {
         MessagesController.getInstance(UserConfig.selectedAccount).getChat(chatId)?.let { return it }
         for (a in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             MessagesController.getInstance(a).getChat(chatId)?.let { return it }

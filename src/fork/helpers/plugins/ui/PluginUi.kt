@@ -38,6 +38,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.TLObject
 import org.telegram.ui.ActionBar.AlertDialog
@@ -729,8 +730,8 @@ object PluginUi : SessionResource {
 
     @JvmStatic
     fun canSelectPeer(peer: TLObject?, peerTypes: Int): Boolean = when (peer) {
-        is TLRPC.User -> peerTypes and 1 != 0
-        is TLRPC.Chat -> peerTypes and (if (ChatObject.isChannel(peer) && !peer.megagroup) 4 else 2) != 0
+        is TLGen_User -> peerTypes and 1 != 0
+        is TLGen_Chat -> peerTypes and (if (ChatObject.isChannel(peer) && !peer.megagroup) 4 else 2) != 0
         else -> false
     }
 

@@ -36,6 +36,7 @@ import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.CheckBox2
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.RecyclerListView
+import org.telegram.tlgen.*
 
 class ArchiveCacheActivity(
     private var tab: Int = TAB_ALL,
@@ -427,8 +428,8 @@ class ArchiveCacheActivity(
             }
             val drawable = AvatarDrawable()
             when (peer) {
-                is org.telegram.tgnet.TLRPC.User -> drawable.setInfo(peer)
-                is org.telegram.tgnet.TLRPC.Chat -> drawable.setInfo(peer)
+                is org.telegram.tlgen.TLGen_User -> drawable.setInfo(peer)
+                is org.telegram.tlgen.TLGen_Chat -> drawable.setInfo(peer)
                 else -> drawable.setInfo(stat.dialogId, dialogTitle(stat.dialogId), null)
             }
             avatar.setForUserOrChat(peer, drawable)

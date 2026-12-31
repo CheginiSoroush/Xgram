@@ -12,8 +12,8 @@ import org.telegram.messenger.Utilities
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
-import org.telegram.tgnet.tl.TL_aicompose
 import java.io.IOException
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
@@ -203,13 +203,13 @@ object AiComposeHelper {
     /** answers the stock AI editor request with the user's own endpoint, false lets Telegram handle it */
     @JvmStatic
     fun maybeCompose(account: Int, token: Int, tlRequest: TLObject, onComplete: RequestDelegate?, onCompleteTimestamp: RequestDelegateTimestamp?): Boolean {
-        if (tlRequest !is TLRPC.TL_messages_composeMessageWithAI) return false
+        if (tlRequest !is TLMethod_messages_composeMessageWithAI) return false
         val endpoint = activeEndpoint() ?: return false
         val entry = ComposeEntry()
         val key = (account.toLong() shl 32) or (token.toLong() and 0xffffffffL)
         composeRequests[key] = entry
 
-        fun respond(response: TLRPC.TL_composedMessageWithAI?, error: TLRPC.TL_error?) {
+        fun respond(response: TLGen_messages_ComposedMessageWithAI?, error: TLRPC.TL_error?) {
             Utilities.stageQueue.postRunnable {
                 if (composeRequests.remove(key) !== entry || entry.cancelled.get()) return@postRunnable
                 onComplete?.run(response, error)
@@ -232,7 +232,7 @@ object AiComposeHelper {
                 }
                 respond(null, e)
             } else {
-                val res = TLRPC.TL_composedMessageWithAI()
+                val res = TLGen_messages_ComposedMessageWithAI()
                 res.result_text = TLRPC.TL_textWithEntities().apply { text = result }
                 respond(res, null)
             }
@@ -249,7 +249,7 @@ object AiComposeHelper {
         return true
     }
 
-    private fun composePrompt(req: TLRPC.TL_messages_composeMessageWithAI): String {
+    private fun composePrompt(req: TLMethod_messages_composeMessageWithAI): String {
         val base = when {
             req.translate_to_lang != null -> TRANSLATE_PROMPT.format(translateLangName(req.translate_to_lang))
             req.proofread -> FIX_PROMPT
@@ -262,11 +262,9 @@ object AiComposeHelper {
     private fun translateLangName(code: String): String =
         org.telegram.ui.Components.TranslateAlert2.languageName(code) ?: code
 
-    private fun tonePrompt(tone: TL_aicompose.InputAiComposeTone): String = when (tone) {
-        is TL_aicompose.inputAiComposeToneSingleUse -> tone.custom_prompt.orEmpty().trim()
-        is TL_aicompose.TL_aiComposeToneDefault -> STYLE_PROMPT.format(tone.title ?: tone.tone)
-        is TL_aicompose.TL_aiComposeTone -> tone.prompt?.trim()?.takeIf { it.isNotEmpty() }
-            ?: STYLE_PROMPT.format(tone.title ?: tone.slug ?: "")
+    private fun tonePrompt(tone: TLGen_InputAiComposeTone): String = when (tone) {
+        is TLGen_InputAiComposeTone_inputAiComposeToneSingleUse -> tone.custom_prompt.orEmpty().trim()
+        is TLGen_InputAiComposeTone_inputAiComposeToneDefault -> STYLE_PROMPT.format(tone.tone ?: "")
         else -> ""
     }
 }

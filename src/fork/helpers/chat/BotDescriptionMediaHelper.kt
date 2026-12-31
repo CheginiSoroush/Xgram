@@ -9,10 +9,11 @@ import org.telegram.tgnet.tl.TL_iv
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.PhotoViewer
 import java.io.File
+import org.telegram.tlgen.*
 
 object BotDescriptionMediaHelper {
     @JvmStatic
-    fun openMedia(fragment: ChatActivity, botInfo: TL_bots.BotInfo?, provider: PhotoViewer.PhotoViewerProvider) {
+    fun openMedia(fragment: ChatActivity, botInfo: TLGen_BotInfo?, provider: PhotoViewer.PhotoViewerProvider) {
         if (botInfo == null) return
         val media: TLObject = botInfo.description_document ?: botInfo.description_photo ?: return
         val block = when (media) {

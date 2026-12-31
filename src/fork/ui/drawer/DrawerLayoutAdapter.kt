@@ -23,6 +23,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.DrawerLayoutContainer
 import org.telegram.ui.ActionBar.Theme
@@ -183,7 +184,7 @@ class DrawerLayoutAdapter(
         return items[pos]?.id ?: -1
     }
 
-    fun getAttachMenuBot(position: Int): TLRPC.TL_attachMenuBot? {
+    fun getAttachMenuBot(position: Int): TLGen_AttachMenuBot_attachMenuBot? {
         val pos = getMenuIndex(position)
         if (pos < 0 || pos >= items.size) return null
         return items[pos]?.bot
@@ -311,10 +312,10 @@ class DrawerLayoutAdapter(
         val id: Int,
         val text: CharSequence?,
         val icon: Int,
-        val bot: TLRPC.TL_attachMenuBot?,
+        val bot: TLGen_AttachMenuBot_attachMenuBot?,
     ) {
         constructor(id: Int, text: CharSequence, icon: Int) : this(id, text, icon, null)
-        constructor(bot: TLRPC.TL_attachMenuBot) : this((100 + (bot.bot_id shr 16)).toInt(), null, 0, bot)
+        constructor(bot: TLGen_AttachMenuBot_attachMenuBot) : this((100 + (bot.bot_id shr 16)).toInt(), null, 0, bot)
 
         fun bind(actionCell: DrawerActionCell) {
             if (bot != null) actionCell.setBot(bot)

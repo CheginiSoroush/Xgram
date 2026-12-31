@@ -15,6 +15,7 @@ import com.xgram.helpers.feed.FeedHelper
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.ActionBar.ActionBarMenuItem
@@ -27,7 +28,7 @@ import java.util.Locale
 // xgram: channel list layout ported from exteraless (https://github.com/exteraless/exteraless)
 class FeedExcludedChannelsSettingsActivity : SettingsPageActivity(), NotificationCenter.NotificationCenterDelegate {
 
-    private val channels = ArrayList<TLRPC.Chat>()
+    private val channels = ArrayList<TLGen_Chat>()
     private var otherItem: ActionBarMenuItem? = null
     private var query: String? = null
     private var searching = false
@@ -176,7 +177,7 @@ class FeedExcludedChannelsSettingsActivity : SettingsPageActivity(), Notificatio
             presentFragment(FeedCategoryEditActivity(category.id))
             return
         }
-        val chat = item.`object` as? TLRPC.Chat
+        val chat = item.`object` as? TLGen_Chat
         when {
             item.id == CREATE_CATEGORY -> showInputDialog(this, LocaleController.getString(R.string.XgFeedCategoryName)) { title ->
                 if (title.isBlank()) return@showInputDialog false

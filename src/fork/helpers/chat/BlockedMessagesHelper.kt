@@ -14,6 +14,7 @@ import org.telegram.messenger.MessageObject
 import java.util.concurrent.ConcurrentHashMap
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 
@@ -134,13 +135,13 @@ object BlockedMessagesHelper {
     // xgram: gift messages render as ChatActionCell; hide at list level like blocked/regex messages
     private fun isGiftMessage(messageObject: MessageObject?): Boolean {
         val action = messageObject?.messageOwner?.action ?: return false
-        return action is TLRPC.TL_messageActionStarGift ||
-            action is TLRPC.TL_messageActionStarGiftUnique ||
-            action is TLRPC.TL_messageActionStarGiftPurchaseOffer ||
-            action is TLRPC.TL_messageActionGiftStars ||
-            action is TLRPC.TL_messageActionGiftTon ||
-            action is TLRPC.TL_messageActionGiftPremium ||
-            action is TLRPC.TL_messageActionGiftCode
+        return action is TLGen_MessageAction_messageActionStarGift ||
+            action is TLGen_MessageAction_messageActionStarGiftUnique ||
+            action is TLGen_MessageAction_messageActionStarGiftPurchaseOffer ||
+            action is TLGen_MessageAction_messageActionGiftStars ||
+            action is TLGen_MessageAction_messageActionGiftTon ||
+            action is TLGen_MessageAction_messageActionGiftPremium ||
+            action is TLGen_MessageAction_messageActionGiftCode
     }
 
     private fun isPluginFiltering(): Boolean {

@@ -2,9 +2,11 @@ package com.xgram.helpers.account.export
 
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.Vector
+import org.telegram.tlgen.*
 
 /**
  * Stock Android never implemented account takeout, so `TLRPC.java` has no classes for these
@@ -12,7 +14,7 @@ import org.telegram.tgnet.Vector
  * on purpose: the pluginless build excludes the plugins TL sources while this helper is not.
  * Ids and layouts are the official ones (stable since layer 100).
  */
-class TakeoutSessionInit : TLObject() {
+class TakeoutSessionInit : TLMethod<TLObject>() {
     @JvmField var contacts = false
     @JvmField var messageUsers = false
     @JvmField var messageChats = false
@@ -36,7 +38,7 @@ class TakeoutSessionInit : TLObject() {
         if (files) stream.writeInt64(fileMaxSize)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
         if (constructor != TakeoutSessionRef.CONSTRUCTOR) {
             if (exception) throw RuntimeException("unexpected response 0x${Integer.toHexString(constructor)} for account.initTakeoutSession")
             return null
@@ -44,7 +46,7 @@ class TakeoutSessionInit : TLObject() {
         return TakeoutSessionRef().apply { id = stream.readInt64(exception) }
     }
 
-    override fun toString(): String = "account.initTakeoutSession"
+    override fun getName(): String = "account.initTakeoutSession"
 
     companion object {
         val CONSTRUCTOR = 0x8ef3eab0.toInt()
@@ -68,16 +70,16 @@ class TakeoutSessionRef : TLObject() {
 }
 
 /** closes the takeout session; success=false marks the archive as incomplete */
-class TakeoutSessionFinish(private val success: Boolean) : TLObject() {
+class TakeoutSessionFinish(private val success: Boolean) : TLMethod<TLObject>() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
         stream.writeInt32(if (success) 1 shl 0 else 0)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        TLRPC.Bool.TLdeserialize(stream, constructor, exception)
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+        TLEnumObject(TLGen_Bool.TLdeserialize(stream, constructor, exception))
 
-    override fun toString(): String = "account.finishTakeoutSession"
+    override fun getName(): String = "account.finishTakeoutSession"
 
     companion object {
         const val CONSTRUCTOR = 0x1d2652ee
@@ -85,19 +87,20 @@ class TakeoutSessionFinish(private val success: Boolean) : TLObject() {
 }
 
 /** `invokeWithTakeout#aca9fd2e {X:Type} takeout_id:long query:!X = X` */
-class TakeoutInvoke(private val takeoutId: Long, @JvmField val query: TLObject) : TLObject() {
+@Suppress("UNCHECKED_CAST")
+class TakeoutInvoke(private val takeoutId: Long, @JvmField val query: TLMethod<*>) : TLMethod<TLObject>() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
         stream.writeInt64(takeoutId)
         query.serializeToStream(stream)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        query.deserializeResponse(stream, constructor, exception)
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+        (query as TLMethod<TLObject>).deserializeResponseT(stream, constructor, exception)
 
     override fun freeResources() = query.freeResources()
 
-    override fun toString(): String = "invokeWithTakeout($query)"
+    override fun getName(): String = "invokeWithTakeout($query)"
 
     companion object {
         val CONSTRUCTOR = 0xaca9fd2e.toInt()
@@ -108,9 +111,9 @@ class TakeoutInvoke(private val takeoutId: Long, @JvmField val query: TLObject) 
  * `contacts.getSaved#82f1e39f = Vector<savedPhoneContact>`: the server-side contact list,
  * only reachable inside a takeout session.
  */
-class TakeoutGetSavedContacts : TLObject() {
+class TakeoutGetSavedContacts : TLMethod<TLObject>() {
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? {
         return Vector.TLDeserialize(stream, constructor, exception) { s, c, e ->
             TakeoutSavedPhoneContact.TLdeserialize(s, c, e)
         }
@@ -120,7 +123,7 @@ class TakeoutGetSavedContacts : TLObject() {
         stream.writeInt32(CONSTRUCTOR)
     }
 
-    override fun toString(): String = "contacts.getSaved"
+    override fun getName(): String = "contacts.getSaved"
 
     companion object {
         val CONSTRUCTOR = 0x82f1e39f.toInt()

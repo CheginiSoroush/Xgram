@@ -12,6 +12,7 @@ import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import java.io.BufferedReader
 import java.net.HttpURLConnection
@@ -92,13 +93,13 @@ object BadgeRegistry {
     }
 
     @JvmStatic
-    fun applyTo(user: TLRPC.User?) {
+    fun applyTo(user: TLGen_User?) {
         if (user == null) return
         user.bot_verification_icon = resolveIcon(user.id, user.bot_verification_icon)
     }
 
     @JvmStatic
-    fun applyTo(chat: TLRPC.Chat?) {
+    fun applyTo(chat: TLGen_Chat?) {
         if (chat == null) return
         chat.bot_verification_icon = resolveIcon(-chat.id, chat.bot_verification_icon)
     }

@@ -14,6 +14,7 @@ import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 
@@ -62,7 +63,7 @@ class FeedController private constructor(
         }
 
     fun interface ChannelsCallback {
-        fun onChannels(channels: ArrayList<TLRPC.Chat>, includedCount: Int)
+        fun onChannels(channels: ArrayList<TLGen_Chat>, includedCount: Int)
     }
 
     class SavedScrollPosition internal constructor(
@@ -104,11 +105,11 @@ class FeedController private constructor(
 
     private fun createMessageObjects(
         messages: ArrayList<TLRPC.Message>,
-        users: ArrayList<TLRPC.User>,
-        chats: ArrayList<TLRPC.Chat>,
+        users: ArrayList<TLGen_User>,
+        chats: ArrayList<TLGen_Chat>,
     ): ArrayList<MessageObject> {
-        val usersMap = HashMap<Long, TLRPC.User>()
-        val chatsMap = HashMap<Long, TLRPC.Chat>()
+        val usersMap = HashMap<Long, TLGen_User>()
+        val chatsMap = HashMap<Long, TLGen_Chat>()
         for (user in users) {
             usersMap[user.id] = user
         }
@@ -559,7 +560,7 @@ class FeedController private constructor(
     }
 
     private fun updateReplies(
-        repliesArray: LongSparseArray<SparseArray<TLRPC.MessageReplies>>?,
+        repliesArray: LongSparseArray<SparseArray<TLGen_MessageReplies>>?,
         added: Boolean,
         updated: ArrayList<MessageObject>,
     ) {
@@ -578,7 +579,7 @@ class FeedController private constructor(
                 val owner = messageObject.messageOwner
                 if (added) {
                     if (owner.replies == null) {
-                        owner.replies = TLRPC.TL_messageReplies()
+                        owner.replies = TLGen_MessageReplies_messageReplies()
                     }
                     owner.replies.replies += update.replies
                     for (c in 0 until update.recent_repliers.size) {
@@ -912,7 +913,7 @@ class FeedController private constructor(
     fun updateViews(
         views: LongSparseArray<SparseIntArray>?,
         forwards: LongSparseArray<SparseIntArray>?,
-        replies: LongSparseArray<SparseArray<TLRPC.MessageReplies>>?,
+        replies: LongSparseArray<SparseArray<TLGen_MessageReplies>>?,
         addedReplies: Boolean,
     ): ArrayList<MessageObject> {
         val updated = ArrayList<MessageObject>()
@@ -960,7 +961,7 @@ class FeedController private constructor(
         fun peekInstance(account: Int): FeedController? = instances[account]
 
         @JvmStatic
-        fun isEligibleChannel(chat: TLRPC.Chat?): Boolean =
+        fun isEligibleChannel(chat: TLGen_Chat?): Boolean =
             chat != null &&
                 ChatObject.isChannelAndNotMegaGroup(chat) &&
                 !ChatObject.isCommunity(chat) &&

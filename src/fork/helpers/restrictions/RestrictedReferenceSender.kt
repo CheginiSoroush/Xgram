@@ -11,6 +11,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.SendMessagesHelper
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 // xgram: sends copies by server reference (no download, no re-upload) and leaves the rest to the download path, idea from NagramXTurbo (@temporaryna)
@@ -109,7 +110,7 @@ internal object RestrictedReferenceSender {
         if (photo != null) {
             if (photo.id == 0L || photo.access_hash == 0L || photo.file_reference == null || photo.file_reference.isEmpty()) return null
             return TLRPC.TL_inputMediaPhoto().apply {
-                id = TLRPC.TL_inputPhoto().also {
+                id = TLGen_InputPhoto_inputPhoto().also {
                     it.id = photo.id
                     it.access_hash = photo.access_hash
                     it.file_reference = photo.file_reference
@@ -120,7 +121,7 @@ internal object RestrictedReferenceSender {
         val document = media.document as? TLRPC.TL_document ?: return null
         if (document.id == 0L || document.access_hash == 0L || document.file_reference == null || document.file_reference.isEmpty()) return null
         return TLRPC.TL_inputMediaDocument().apply {
-            id = TLRPC.TL_inputDocument().also {
+            id = TLGen_InputDocument_inputDocument().also {
                 it.id = document.id
                 it.access_hash = document.access_hash
                 it.file_reference = document.file_reference
@@ -135,18 +136,18 @@ internal object RestrictedReferenceSender {
         else -> null
     }
 
-    private fun replyTo(account: Int, threadMsg: MessageObject?, mono: Long): TLRPC.InputReplyTo? {
+    private fun replyTo(account: Int, threadMsg: MessageObject?, mono: Long): TLGen_InputReplyTo? {
         val controller = MessagesController.getInstance(account)
         if (mono != 0L) {
             val monoPeer = controller.getInputPeer(mono)
             if (threadMsg != null) {
-                return TLRPC.TL_inputReplyToMessage().apply {
+                return TLGen_InputReplyTo_inputReplyToMessage().apply {
                     reply_to_msg_id = threadMsg.id
                     monoforum_peer_id = monoPeer
                     flags = flags or 32
                 }
             }
-            return TLRPC.TL_inputReplyToMonoForum().apply { monoforum_peer_id = monoPeer }
+            return TLGen_InputReplyTo_inputReplyToMonoForum().apply { monoforum_peer_id = monoPeer }
         }
         return threadMsg?.let { SendMessagesHelper.getInstance(account).createReplyInput(it.id) }
     }
@@ -154,7 +155,7 @@ internal object RestrictedReferenceSender {
     private fun sendUnit(
         account: Int,
         unit: List<MessageObject>,
-        peer: TLRPC.InputPeer,
+        peer: TLGen_InputPeer,
         notify: Boolean,
         scheduleDate: Int,
         threadMsg: MessageObject?,
@@ -189,13 +190,13 @@ internal object RestrictedReferenceSender {
                 }
             }
         } else {
-            TLRPC.TL_messages_sendMultiMedia().also {
+            TLMethod_messages_sendMultiMedia().also {
                 it.peer = peer
                 it.silent = !notify
                 it.invert_media = invert
                 unit.forEachIndexed { i, msg ->
                     it.multi_media.add(
-                        TLRPC.TL_inputSingleMedia().also { single ->
+                        TLGen_InputSingleMedia().also { single ->
                             single.media = inputs[i]
                             single.random_id = helper.nextRandomId
                             single.message = if (hideCaption) "" else msg.messageOwner?.message.orEmpty()
@@ -252,7 +253,7 @@ internal object RestrictedReferenceSender {
         var sent = false
         var errorText: String? = null
         ConnectionsManager.getInstance(account).sendRequest(request) { response, error ->
-            if (error == null && response is TLRPC.Updates) {
+            if (error == null && response is TLGen_Updates) {
                 MessagesController.getInstance(account).processUpdates(response, false)
                 sent = true
             } else {

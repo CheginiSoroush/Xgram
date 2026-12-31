@@ -7,6 +7,7 @@ import org.telegram.messenger.R
 import org.telegram.messenger.TranslateController
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.Components.Bulletin
@@ -130,10 +131,10 @@ object XgramTranslate {
     fun handleWebPage(
         dialogId: Long,
         msgId: Int,
-        original: TLRPC.TL_webPage,
+        original: TLGen_WebPage_webPage,
         parts: List<Pair<Char, String>>,
         toLang: String,
-        callback: Utilities.Callback4<Boolean, Int, TLRPC.TL_webPage, String>,
+        callback: Utilities.Callback4<Boolean, Int, TLGen_WebPage_webPage, String>,
     ): Boolean {
         val effective = resolveProvider(dialogId, UserConfig.selectedAccount) ?: return false
         return TranslateEngine.enqueueWebPage(

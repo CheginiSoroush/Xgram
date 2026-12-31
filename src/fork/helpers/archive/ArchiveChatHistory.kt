@@ -19,6 +19,7 @@ import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.UserObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenuItem
 import org.telegram.ui.ActionBar.AlertDialog
@@ -467,7 +468,7 @@ object ArchiveChatHistory {
         account: Int,
         messages: Collection<TLRPC.Message>,
         peerIds: Collection<Long>,
-    ): Pair<ArrayList<TLRPC.User>, ArrayList<TLRPC.Chat>> {
+    ): Pair<ArrayList<TLGen_User>, ArrayList<TLGen_Chat>> {
         val controller = MessagesController.getInstance(account)
         val users = ArrayList<Long>()
         val chats = ArrayList<Long>()
@@ -475,8 +476,8 @@ object ArchiveChatHistory {
         for (id in peerIds) if (id > 0) users.add(id) else if (id < 0) chats.add(-id)
         val userIds = users.filterTo(HashSet()) { it > 0 && controller.getUser(it) == null }
         val chatIds = chats.filterTo(HashSet()) { it > 0 && controller.getChat(it) == null }
-        val loadedUsers = ArrayList<TLRPC.User>()
-        val loadedChats = ArrayList<TLRPC.Chat>()
+        val loadedUsers = ArrayList<TLGen_User>()
+        val loadedChats = ArrayList<TLGen_Chat>()
         try {
             if (userIds.isNotEmpty()) storage.getUsersInternal(userIds, loadedUsers)
             if (chatIds.isNotEmpty()) storage.getChatsInternal(chatIds.joinToString(","), loadedChats)
@@ -486,7 +487,7 @@ object ArchiveChatHistory {
         return loadedUsers to loadedChats
     }
 
-    internal fun applyPeers(account: Int, peers: Pair<ArrayList<TLRPC.User>, ArrayList<TLRPC.Chat>>) {
+    internal fun applyPeers(account: Int, peers: Pair<ArrayList<TLGen_User>, ArrayList<TLGen_Chat>>) {
         val controller = MessagesController.getInstance(account)
         if (peers.first.isNotEmpty()) controller.putUsers(peers.first, true)
         if (peers.second.isNotEmpty()) controller.putChats(peers.second, true)
@@ -497,8 +498,8 @@ object ArchiveChatHistory {
         if (dialogId > 0 && controller.getUser(dialogId) != null || dialogId < 0 && controller.getChat(-dialogId) != null || dialogId == 0L) return
         val storage = MessagesStorage.getInstance(account)
         val latch = CountDownLatch(1)
-        var user: TLRPC.User? = null
-        var chat: TLRPC.Chat? = null
+        var user: TLGen_User? = null
+        var chat: TLGen_Chat? = null
         storage.storageQueue.postRunnable {
             try {
                 if (dialogId > 0) user = storage.getUser(dialogId) else chat = storage.getChat(-dialogId)

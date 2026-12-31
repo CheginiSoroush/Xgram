@@ -6,6 +6,7 @@ import org.telegram.SQLite.SQLiteCursor
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.UserConfig
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 internal class FeedTimelineLoader(private val currentAccount: Int) {
@@ -24,14 +25,14 @@ internal class FeedTimelineLoader(private val currentAccount: Int) {
         var failed = false
         var hasChannels = false
         val included = ArrayList<ChannelSnapshot>()
-        val channels = ArrayList<TLRPC.Chat>()
+        val channels = ArrayList<TLGen_Chat>()
     }
 
     class ChannelSet(val sessionGen: Int, val configGen: Int) {
         var failed = false
         var hasChannels = false
         val includedRows = ArrayList<LongArray>()
-        val channels = ArrayList<TLRPC.Chat>()
+        val channels = ArrayList<TLGen_Chat>()
     }
 
     class ChannelSnapshot(val dialogId: Long, val readInboxMax: Int, val unreadCount: Int, val topMessage: Int) {
@@ -62,8 +63,8 @@ internal class FeedTimelineLoader(private val currentAccount: Int) {
         var failed = false
         var hasMore = false
         val messages = ArrayList<TLRPC.Message>()
-        val users = ArrayList<TLRPC.User>()
-        val chats = ArrayList<TLRPC.Chat>()
+        val users = ArrayList<TLGen_User>()
+        val chats = ArrayList<TLGen_Chat>()
         val first = Cursor()
     }
 
@@ -73,8 +74,8 @@ internal class FeedTimelineLoader(private val currentAccount: Int) {
         var hasMoreNewer = false
         var lastChunkRowCount = 0
         val messages = ArrayList<TLRPC.Message>()
-        val users = ArrayList<TLRPC.User>()
-        val chats = ArrayList<TLRPC.Chat>()
+        val users = ArrayList<TLGen_User>()
+        val chats = ArrayList<TLGen_Chat>()
         val backfillCandidates = ArrayList<LongArray>()
         val last = Cursor()
         val first = Cursor()
@@ -84,8 +85,8 @@ internal class FeedTimelineLoader(private val currentAccount: Int) {
         var failed = false
         var truncated = false
         val messages = ArrayList<TLRPC.Message>()
-        val users = ArrayList<TLRPC.User>()
-        val chats = ArrayList<TLRPC.Chat>()
+        val users = ArrayList<TLGen_User>()
+        val chats = ArrayList<TLGen_Chat>()
     }
 
     private fun buildChannelSet(feedConfig: FeedConfig.Snapshot, sessionGen: Int, configGen: Int): ChannelSet {
@@ -114,9 +115,9 @@ internal class FeedTimelineLoader(private val currentAccount: Int) {
                 return channelSet
             }
 
-            val chats = ArrayList<TLRPC.Chat?>()
+            val chats = ArrayList<TLGen_Chat?>()
             messagesStorage.getChatsInternal(TextUtils.join(",", chatIds), chats)
-            val chatsById = LongSparseArray<TLRPC.Chat>(chats.size)
+            val chatsById = LongSparseArray<TLGen_Chat>(chats.size)
             for (i in chats.indices) {
                 val chat = chats[i]
                 if (chat != null) {

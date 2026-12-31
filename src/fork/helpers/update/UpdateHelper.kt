@@ -21,6 +21,7 @@ import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_iv
 import java.io.File
@@ -186,14 +187,14 @@ object UpdateHelper {
                     return@runOnUIThread
                 }
                 resolvedChannelId = -peerId
-                val req = TLRPC.TL_channels_getMessages().apply {
+                val req = TLMethod_channels_getMessages().apply {
                     channel = mc.getInputChannel(-peerId)
-                    id.add(messageId)
+                    id.add(MessagesController.getInputMessage(messageId))
                 }
                 ConnectionsManager.getInstance(account).sendRequest(req) { resp, _ ->
                     AndroidUtilities.runOnUIThread {
                         if (!isPendingStart) return@runOnUIThread
-                        val msg = (resp as? TLRPC.messages_Messages)?.messages
+                        val msg = (resp as? TLGen_messages_Messages)?.messages
                             ?.firstOrNull { it.id == messageId }
                         if (msg != null && msg.rich_message?.part == true && extractApkInfo(msg) == null) {
                             loadRichMessage(account, messageId) { full ->
@@ -368,16 +369,16 @@ object UpdateHelper {
         callback: (List<TLRPC.Message>, String?) -> Unit,
     ) {
         val mc = MessagesController.getInstance(account)
-        val req = TLRPC.TL_messages_search().apply {
+        val req = TLMethod_messages_search().apply {
             peer = mc.getInputPeer(peerId)
             q = tag
-            filter = TLRPC.TL_inputMessagesFilterEmpty()
+            filter = TLGen_MessagesFilter_inputMessagesFilterEmpty()
             limit = 10
         }
         val done: (List<TLRPC.Message>) -> Unit = { found -> expandRichParts(account, found) { callback(it, null) } }
         ConnectionsManager.getInstance(account).sendRequest(req) { resp, err ->
             AndroidUtilities.runOnUIThread {
-                if (err != null || resp !is TLRPC.messages_Messages) {
+                if (err != null || resp !is TLGen_messages_Messages) {
                     callback(emptyList(), err?.text ?: "no response")
                     return@runOnUIThread
                 }
@@ -394,14 +395,14 @@ object UpdateHelper {
                         if (delta != 0 && head.id + delta > 0) siblingIds.add(head.id + delta)
                     }
                 }
-                val chReq = TLRPC.TL_channels_getMessages().apply {
+                val chReq = TLMethod_channels_getMessages().apply {
                     channel = mc.getInputChannel(-peerId)
-                    id.addAll(siblingIds)
+                    id.addAll(siblingIds.map { MessagesController.getInputMessage(it) })
                 }
                 ConnectionsManager.getInstance(account).sendRequest(chReq) { chResp, _ ->
                     AndroidUtilities.runOnUIThread {
                         val combined = ArrayList<TLRPC.Message>(messages)
-                        val extra = (chResp as? TLRPC.messages_Messages)?.messages.orEmpty()
+                        val extra = (chResp as? TLGen_messages_Messages)?.messages.orEmpty()
                         for (sib in extra) {
                             if (sib.grouped_id == 0L) continue
                             val head = albumHeads.firstOrNull { it.grouped_id == sib.grouped_id } ?: continue
@@ -440,13 +441,13 @@ object UpdateHelper {
             callback(null)
             return
         }
-        val req = TL_iv.getRichMessage().apply {
+        val req = TLMethod_messages_getRichMessage().apply {
             peer = MessagesController.getInstance(account).getInputPeer(-channelId)
             id = messageId
         }
         ConnectionsManager.getInstance(account).sendRequest(req) { resp, _ ->
             AndroidUtilities.runOnUIThread {
-                callback((resp as? TLRPC.messages_Messages)?.messages?.firstOrNull { it.id == messageId })
+                callback((resp as? TLGen_messages_Messages)?.messages?.firstOrNull { it.id == messageId })
             }
         }
     }
@@ -563,7 +564,7 @@ object UpdateHelper {
         }
     }
 
-    private fun hasOwnChangelog(msg: TLRPC.Message, updateObj: TLRPC.TL_help_appUpdate): Boolean =
+    private fun hasOwnChangelog(msg: TLRPC.Message, updateObj: TLGen_help_AppUpdate_appUpdate): Boolean =
         msg.rich_message != null && !updateObj.text.isNullOrEmpty()
 
     private fun isBetaPost(msg: TLRPC.Message): Boolean = postTags(msg).contains("#prerelease")
@@ -574,13 +575,14 @@ object UpdateHelper {
         return flatBlocks(if (footers.isNotEmpty()) footers else rich.blocks)
     }
 
-    private fun applyUpdate(msg: TLRPC.Message, info: ApkInfo, currentVerCode: Int, isBeta: Boolean): TLRPC.TL_help_appUpdate {
+    private fun applyUpdate(msg: TLRPC.Message, info: ApkInfo, currentVerCode: Int, isBeta: Boolean): TLGen_help_AppUpdate_appUpdate {
         val rich = msg.rich_message
         val labelSource = if (rich != null) flatBlocks(rich.blocks.filter { it !is TL_iv.pageBlockDetails }) else msg.message ?: ""
         XgConfig.UPDATE_PENDING_LABEL.value = LABEL_RE.find(labelSource)
             ?.let { "${it.groupValues[1].lowercase()} ${it.groupValues[2]}" }.orEmpty()
-        val updateObj = TLRPC.TL_help_appUpdate().apply {
-            flags = flags or 2
+        // xgram: the synthesized appUpdate object is in-memory only (never sent upstream),
+        // and the generated class keeps its flag bits private — the UI reads the public fields
+        val updateObj = TLGen_help_AppUpdate_appUpdate().apply {
             id = msg.id
             version = info.verCode.toString()
             text = msg.message ?: ""
@@ -622,7 +624,7 @@ object UpdateHelper {
     }
 
     // the versionCode is YYYYMMDD * 100 + counter * 10, so the day's changelog file is changelogs/<YYYYMMDD>.md
-    private fun fetchChangelog(info: ApkInfo, updateObj: TLRPC.TL_help_appUpdate, onDone: () -> Unit) {
+    private fun fetchChangelog(info: ApkInfo, updateObj: TLGen_help_AppUpdate_appUpdate, onDone: () -> Unit) {
         Utilities.globalQueue.postRunnable {
             var fetchedText: String? = null
             try {
@@ -675,7 +677,7 @@ object UpdateHelper {
         }
     }
 
-    private fun richChangelog(rich: TL_iv.RichMessage): Pair<String, ArrayList<TLRPC.MessageEntity>> {
+    private fun richChangelog(rich: TLGen_RichMessage): Pair<String, ArrayList<TLRPC.MessageEntity>> {
         val inUk = LocaleController.getInstance().currentLocale?.language == "uk"
         val uk = "Що нового"
         val en = "What's new"
@@ -734,15 +736,15 @@ object UpdateHelper {
         }
     }.trim()
 
-    private fun listItemText(item: TL_iv.PageListItem?): String = when (item) {
-        is TL_iv.TL_pageListItemText -> flat(item.text)
-        is TL_iv.TL_pageListItemBlocks -> flatBlocks(item.blocks)
+    private fun listItemText(item: TLGen_PageListItem?): String = when (item) {
+        is TLGen_PageListItem_pageListItemText -> flat(item.text)
+        is TLGen_PageListItem_pageListItemBlocks -> flatBlocks(item.blocks)
         else -> ""
     }
 
-    private fun orderedItemText(item: TL_iv.PageListOrderedItem?): String = when (item) {
-        is TL_iv.TL_pageListOrderedItemText -> flat(item.text)
-        is TL_iv.TL_pageListOrderedItemBlocks -> flatBlocks(item.blocks)
+    private fun orderedItemText(item: TLGen_PageListOrderedItem?): String = when (item) {
+        is TLGen_PageListOrderedItem_pageListOrderedItemText -> flat(item.text)
+        is TLGen_PageListOrderedItem_pageListOrderedItemBlocks -> flatBlocks(item.blocks)
         else -> ""
     }
 
@@ -792,7 +794,7 @@ object UpdateHelper {
         return ApkInfo(verCode, appVerName, doc)
     }
 
-    private fun extractRichApkInfo(rich: TL_iv.RichMessage): ApkInfo? {
+    private fun extractRichApkInfo(rich: TLGen_RichMessage): ApkInfo? {
         for (doc in rich.documents.orEmpty()) {
             val name = doc?.let { FileLoader.getDocumentFileName(it) } ?: continue
             val match = APK_RE.matchEntire(name) ?: continue
@@ -804,7 +806,7 @@ object UpdateHelper {
 
     sealed class CheckResult {
         object UpToDate : CheckResult()
-        data class Updated(val update: TLRPC.TL_help_appUpdate) : CheckResult()
+        data class Updated(val update: TLGen_help_AppUpdate_appUpdate) : CheckResult()
         data class Error(val message: String) : CheckResult()
     }
 

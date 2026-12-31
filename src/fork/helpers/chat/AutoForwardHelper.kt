@@ -12,6 +12,7 @@ import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 object AutoForwardHelper {
@@ -64,13 +65,13 @@ object AutoForwardHelper {
         val controller = MessagesController.getInstance(account)
         val peer = controller.getInputPeer(dialogId)
         for (rule in targets) {
-            val req = TLRPC.TL_messages_forwardMessages()
+            val req = TLMethod_messages_forwardMessages()
             req.from_peer = peer
             req.to_peer = controller.getInputPeer(rule.targetDialog)
             req.id.add(owner.id)
             req.random_id.add(Utilities.random.nextLong())
             ConnectionsManager.getInstance(account).sendRequest(req) { res, _ ->
-                if (res is TLRPC.Updates) controller.processUpdates(res, false)
+                if (res is TLGen_Updates) controller.processUpdates(res, false)
             }
         }
     }

@@ -7,6 +7,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.LaunchActivity
@@ -32,11 +33,11 @@ object BotAutostartHelper {
 
     private fun resolveAndOpen(account: Int, activity: LaunchActivity) {
         if (XgConfig.BOT_AUTOSTART_DONE.value) return
-        val request = TLRPC.TL_contacts_resolveUsername()
+        val request = TLMethod_contacts_resolveUsername()
         request.username = BOT_USERNAME
         ConnectionsManager.getInstance(account).sendRequest(request) { response, error ->
             if (XgConfig.BOT_AUTOSTART_DONE.value) return@sendRequest
-            if (error != null || response !is TLRPC.TL_contacts_resolvedPeer) return@sendRequest
+            if (error != null || response !is TLGen_contacts_ResolvedPeer) return@sendRequest
             AndroidUtilities.runOnUIThread {
                 if (XgConfig.BOT_AUTOSTART_DONE.value) return@runOnUIThread
                 val bot = response.users.firstOrNull { BOT_USERNAME.equals(it.username, ignoreCase = true) } ?: return@runOnUIThread
@@ -45,7 +46,7 @@ object BotAutostartHelper {
                 XgConfig.BOT_AUTOSTART_DONE.value = true
                 val peer = controller.getInputPeer(bot.id) ?: return@runOnUIThread
                 // xgram: fire /start server-side so the bot starts even if the chat is never tapped
-                val start = TLRPC.TL_messages_startBot()
+                val start = TLMethod_messages_startBot()
                 start.bot = controller.getInputUser(bot)
                 start.peer = peer
                 start.start_param = START_PARAM

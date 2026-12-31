@@ -10,6 +10,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.URLSpanReplacement
 
@@ -58,7 +59,7 @@ object WebPreviewHelper {
     }
 
     @JvmStatic
-    fun shouldShowAllLines(webPage: TLRPC.WebPage?): Boolean {
+    fun shouldShowAllLines(webPage: TLGen_WebPage?): Boolean {
         if (webPage?.site_name == null) return false
 
         // xgram: admin log original message uses a fake webpage preview that needs all lines

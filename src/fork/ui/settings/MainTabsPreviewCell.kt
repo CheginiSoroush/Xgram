@@ -24,6 +24,7 @@ import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Cells.DialogCell
@@ -155,7 +156,7 @@ internal class MainTabsPreviewCell(
     private fun refreshChats() {
         chats.removeAllViews()
         MessagesController.getInstance(account).getDialogs(0).asSequence()
-            .filterNot { it is TLRPC.TL_dialogFolder }
+            .filterNot { it is TLGen_Dialog_dialogFolder }
             .take(10)
             .forEach { dialog ->
                 val cell = DialogCell(null, context, false, false, account, provider)

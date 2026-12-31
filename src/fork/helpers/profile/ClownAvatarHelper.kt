@@ -6,6 +6,7 @@ import com.xgram.XgConfig
 import org.telegram.messenger.Emoji
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 object ClownAvatarHelper {
@@ -20,7 +21,7 @@ object ClownAvatarHelper {
     }
 
     @JvmStatic
-    fun isLikelyBlockedMe(user: TLRPC.User?): Boolean {
+    fun isLikelyBlockedMe(user: TLGen_User?): Boolean {
         if (user == null || user.id <= 0 || !XgConfig.CLOWN_AVATAR_BLOCKED_ME.value) return false
         return !UserObject.isDeleted(user) && !user.self && !user.bot && !user.support && !user.min &&
             user.status == null && user.photo == null && !user.apply_min_photo && !user.stories_unavailable

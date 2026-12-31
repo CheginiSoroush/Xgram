@@ -18,6 +18,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.Vector
 import org.telegram.tgnet.tl.TL_account
@@ -143,7 +144,7 @@ object AccountTakeoutHelper {
         // resolved names, rebuilt from responses of each slice
         var lastDialogsOffsetDate = 0
         var lastDialogsOffsetId = 0
-        var lastDialogsPeer: TLRPC.InputPeer? = null
+        var lastDialogsPeer: TLGen_InputPeer? = null
 
         fun has(type: Int) = (types and type) != 0
     }
@@ -201,8 +202,8 @@ object AccountTakeoutHelper {
         }
     }
 
-    private fun send(session: Session, request: TLObject, onResult: (TLObject) -> Unit) {
-        val wrapped: TLObject = if (session.takeoutId != 0L && request !is TakeoutSessionFinish) {
+    private fun send(session: Session, request: TLMethod<*>, onResult: (TLObject) -> Unit) {
+        val wrapped: TLMethod<*> = if (session.takeoutId != 0L && request !is TakeoutSessionFinish) {
             TakeoutInvoke(session.takeoutId, request)
         } else {
             request
@@ -246,13 +247,13 @@ object AccountTakeoutHelper {
     // xgram: a failed category must not stop the remaining ones; resume with the step after the one that owns this request
     private fun nextStepAfterError(session: Session, failedRequest: TLObject): Int {
         val owner = when (failedRequest) {
-            is TLRPC.TL_users_getFullUser -> TYPE_PERSONAL_INFO
-            is TLRPC.TL_messages_getDialogs -> TYPE_DIALOGS
+            is TLMethod_users_getFullUser -> TYPE_PERSONAL_INFO
+            is TLMethod_messages_getDialogs -> TYPE_DIALOGS
             is TakeoutGetSavedContacts -> TYPE_CONTACTS
-            is TL_account.getAuthorizations -> TYPE_SESSIONS
-            is TLRPC.TL_photos_getUserPhotos -> TYPE_USERPICS
-            is TL_stories.TL_stories_getStoriesArchive -> TYPE_STORIES
-            is TLRPC.TL_getSavedMusic -> TYPE_MUSIC
+            is TLMethod_account_getAuthorizations -> TYPE_SESSIONS
+            is TLMethod_photos_getUserPhotos -> TYPE_USERPICS
+            is TLMethod_stories_getStoriesArchive -> TYPE_STORIES
+            is TLMethod_users_getSavedMusic -> TYPE_MUSIC
             else -> 0
         }
         val order = intArrayOf(TYPE_PERSONAL_INFO, TYPE_DIALOGS, TYPE_CONTACTS, TYPE_SESSIONS, TYPE_USERPICS, TYPE_STORIES, TYPE_MUSIC)
@@ -278,11 +279,11 @@ object AccountTakeoutHelper {
     // ---------------------------------------------------------------- personal info
 
     private fun fetchPersonalInfo(session: Session, done: () -> Unit) {
-        val req = TLRPC.TL_users_getFullUser()
-        req.id = TLRPC.TL_inputUserSelf()
+        val req = TLMethod_users_getFullUser()
+        req.id = TLGen_InputUser_inputUserSelf()
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TLRPC.TL_users_userFull) {
+            if (response !is TLGen_users_UserFull) {
                 done()
                 return@send
             }
@@ -334,17 +335,17 @@ object AccountTakeoutHelper {
             return
         }
         val controller = MessagesController.getInstance(session.account)
-        val req = TLRPC.TL_messages_getDialogs()
+        val req = TLMethod_messages_getDialogs()
         req.exclude_pinned = true
         req.folder_id = 0
         req.offset_date = session.lastDialogsOffsetDate
         req.offset_id = session.lastDialogsOffsetId
-        req.offset_peer = session.lastDialogsPeer ?: TLRPC.TL_inputPeerEmpty()
+        req.offset_peer = session.lastDialogsPeer ?: TLGen_InputPeer_inputPeerEmpty()
         req.limit = SLICE_LIMIT
         req.hash = 0L
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TLRPC.messages_Dialogs) {
+            if (response !is TLGen_messages_Dialogs) {
                 writeJson(session, "dialogs.json", jsonIndex("dialogs", session.dialogsTotal, collected))
                 bump(session, TYPE_DIALOGS, session.dialogsTotal)
                 done()
@@ -358,9 +359,9 @@ object AccountTakeoutHelper {
                 done()
                 return@send
             }
-            var lastDialog: TLRPC.TL_dialog? = null
+            var lastDialog: TLGen_Dialog_dialog? = null
             for (dialog in response.dialogs) {
-                if (dialog !is TLRPC.TL_dialog) continue
+                if (dialog !is TLGen_Dialog_dialog) continue
                 val dialogId = peerDialogId(dialog.peer)
                 val entry = JSONObject()
                 entry.put("id", dialogId)
@@ -384,7 +385,7 @@ object AccountTakeoutHelper {
                 val topMsg = response.messages.firstOrNull { it.id == lastId && peerDialogId(it.peer_id) == lastDialogId }
                 session.lastDialogsOffsetId = if (topMsg != null) lastId else 0
                 session.lastDialogsOffsetDate = topMsg?.date ?: 0
-                session.lastDialogsPeer = controller.getInputPeer(lastDialogId) ?: TLRPC.TL_inputPeerEmpty()
+                session.lastDialogsPeer = controller.getInputPeer(lastDialogId) ?: TLGen_InputPeer_inputPeerEmpty()
                 AndroidUtilities.runOnUIThread({ fetchDialogsSlice(session, collected, done) }, SLICE_DELAY_MS)
             } else {
                 writeJson(session, "dialogs.json", jsonIndex("dialogs", session.dialogsTotal, collected))
@@ -422,9 +423,9 @@ object AccountTakeoutHelper {
     // ---------------------------------------------------------------- sessions
 
     private fun fetchSessions(session: Session, done: () -> Unit) {
-        send(session, TL_account.getAuthorizations()) { response ->
+        send(session, TLMethod_account_getAuthorizations()) { response ->
             if (session.aborted || session.finished) return@send
-            val authorizations = (response as? TL_account.authorizations)?.authorizations ?: ArrayList()
+            val authorizations = (response as? TLGen_account_Authorizations)?.authorizations ?: ArrayList()
             val array = JSONArray()
             for (auth in authorizations) {
                 val entry = JSONObject()
@@ -447,7 +448,7 @@ object AccountTakeoutHelper {
             }
             writeJson(session, "sessions.json", JSONObject()
                 .put("generated", isoTime(System.currentTimeMillis() / 1000))
-                .put("authorization_ttl_days", (response as? TL_account.authorizations)?.authorization_ttl_days ?: 0)
+                .put("authorization_ttl_days", (response as? TLGen_account_Authorizations)?.authorization_ttl_days ?: 0)
                 .put("count", authorizations.size)
                 .put("sessions", array)
             )
@@ -464,14 +465,14 @@ object AccountTakeoutHelper {
 
     private fun fetchUserpicsSlice(session: Session, done: () -> Unit) {
         if (session.aborted || session.finished) return
-        val req = TLRPC.TL_photos_getUserPhotos()
-        req.user_id = TLRPC.TL_inputUserSelf()
+        val req = TLMethod_photos_getUserPhotos()
+        req.user_id = TLGen_InputUser_inputUserSelf()
         req.offset = 0
         req.max_id = session.userpicsMaxId
         req.limit = SLICE_LIMIT
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TLRPC.photos_Photos) {
+            if (response !is TLGen_photos_Photos) {
                 done()
                 return@send
             }
@@ -512,13 +513,13 @@ object AccountTakeoutHelper {
 
     private fun fetchStoriesSlice(session: Session, done: () -> Unit) {
         if (session.aborted || session.finished) return
-        val req = TL_stories.TL_stories_getStoriesArchive()
-        req.peer = TLRPC.TL_inputPeerSelf()
+        val req = TLMethod_stories_getStoriesArchive()
+        req.peer = TLGen_InputPeer_inputPeerSelf()
         req.offset_id = session.storiesOffsetId
         req.limit = SLICE_LIMIT
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TL_stories.TL_stories_stories) {
+            if (response !is TLGen_stories_Stories) {
                 done()
                 return@send
             }
@@ -626,14 +627,14 @@ object AccountTakeoutHelper {
 
     private fun fetchMusicSlice(session: Session, done: () -> Unit) {
         if (session.aborted || session.finished) return
-        val req = TLRPC.TL_getSavedMusic()
-        req.id = TLRPC.TL_inputUserSelf()
+        val req = TLMethod_users_getSavedMusic()
+        req.id = TLGen_InputUser_inputUserSelf()
         req.offset = session.musicOffset
         req.limit = SLICE_LIMIT
         req.hash = 0L
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TLRPC.SavedMusic) {
+            if (response !is TLGen_users_SavedMusic) {
                 done()
                 return@send
             }
@@ -667,7 +668,7 @@ object AccountTakeoutHelper {
             session.counts[TYPE_MUSIC] = collected
             session.musicOffset += documents.size
             updateProgress(session)
-            val totalCount = (response as? TLRPC.TL_savedMusic)?.count ?: 0
+            val totalCount = (response as? TLGen_users_SavedMusic_savedMusic)?.count ?: 0
             if (documents.size >= SLICE_LIMIT && (totalCount <= 0 || session.musicOffset < totalCount)) {
                 AndroidUtilities.runOnUIThread({ fetchMusicSlice(session, done) }, SLICE_DELAY_MS)
             } else {
@@ -1042,10 +1043,10 @@ object AccountTakeoutHelper {
         else -> "group/channel"
     }
 
-    private fun peerDialogId(peer: TLRPC.Peer?): Long = when (peer) {
-        is TLRPC.TL_peerUser -> peer.user_id
-        is TLRPC.TL_peerChat -> -peer.chat_id
-        is TLRPC.TL_peerChannel -> -peer.channel_id
+    private fun peerDialogId(peer: TLGen_Peer?): Long = when (peer) {
+        is TLGen_Peer_peerUser -> peer.user_id
+        is TLGen_Peer_peerChat -> -peer.chat_id
+        is TLGen_Peer_peerChannel -> -peer.channel_id
         else -> 0L
     }
 }

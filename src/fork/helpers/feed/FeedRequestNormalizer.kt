@@ -3,6 +3,7 @@ package com.xgram.helpers.feed
 import org.telegram.messenger.DialogObject
 import org.telegram.messenger.MessagesController
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import java.lang.reflect.Field
 import java.lang.reflect.Modifier
@@ -95,7 +96,7 @@ object FeedRequestNormalizer {
         }
         try {
             val value = field.get(request)
-            if (value is TLRPC.InputPeer) {
+            if (value is TLGen_InputPeer) {
                 return DialogObject.getPeerDialogId(value)
             }
         } catch (ignored: Exception) {
@@ -105,13 +106,13 @@ object FeedRequestNormalizer {
 
     private fun getChannelDialogId(field: Field?, request: Any?): Long {
         val value = getFieldValue(field, request)
-        if (value is TLRPC.InputChannel) {
+        if (value is TLGen_InputChannel) {
             return getInputChannelDialogId(value)
         }
         return 0L
     }
 
-    private fun getInputChannelDialogId(inputChannel: TLRPC.InputChannel?): Long {
+    private fun getInputChannelDialogId(inputChannel: TLGen_InputChannel?): Long {
         if (inputChannel == null || inputChannel.channel_id == 0L) {
             return 0L
         }
@@ -149,7 +150,7 @@ object FeedRequestNormalizer {
     }
 
     private fun normalizeInvoice(currentAccount: Int, feedController: FeedController, invoice: Any?) {
-        if (invoice is TLRPC.TL_inputInvoiceMessage) {
+        if (invoice is TLGen_InputInvoice_inputInvoiceMessage) {
             normalizeMessageIds(currentAccount, feedController, invoice)
         }
     }

@@ -6,6 +6,7 @@ import com.xgram.helpers.XgStorageTask
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.MessagesStorage
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
 // xgram: dialogs the server refuses to delete (deleted accounts) stay hidden locally so they do not return on restart
@@ -57,7 +58,7 @@ object HiddenDialogsHelper {
     @JvmStatic
     fun filter(controller: MessagesController, account: Int) {
         val hidden = synchronized(cache) { cache.get(account)?.takeIf { it.isNotEmpty() }?.toSet() } ?: return
-        val pred = { d: TLRPC.Dialog -> hidden.contains(d.id) }
+        val pred = { d: TLGen_Dialog -> hidden.contains(d.id) }
         controller.allDialogs.removeAll(pred)
         for (i in 0 until controller.dialogsByFolder.size()) {
             controller.dialogsByFolder.valueAt(i)?.removeAll(pred)

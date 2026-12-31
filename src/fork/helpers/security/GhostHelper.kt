@@ -21,6 +21,7 @@ import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_account
 import org.telegram.tgnet.tl.TL_phone
@@ -245,7 +246,7 @@ object GhostHelper {
         return if (ChatObject.isChannelAndNotMegaGroup(chat)) XgConfig.GHOST_SCOPE_CHANNELS.value else XgConfig.GHOST_SCOPE_GROUPS.value
     }
 
-    private fun findChat(chatId: Long): TLRPC.Chat? {
+    private fun findChat(chatId: Long): TLGen_Chat? {
         MessagesController.getInstance(UserConfig.selectedAccount).getChat(chatId)?.let { return it }
         for (a in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             MessagesController.getInstance(a).getChat(chatId)?.let { return it }
@@ -431,8 +432,8 @@ object GhostHelper {
     }
 
     @JvmStatic
-    fun preserveDialogRead(account: Int, dialog: TLRPC.Dialog?) {
-        if (dialog == null || dialog.id == 0L || dialog is TLRPC.TL_dialogFolder || DialogObject.isEncryptedDialog(dialog.id) ||
+    fun preserveDialogRead(account: Int, dialog: TLGen_Dialog?) {
+        if (dialog == null || dialog.id == 0L || dialog is TLGen_Dialog_dialogFolder || DialogObject.isEncryptedDialog(dialog.id) ||
             !XgConfig.GHOST_MARK_READ_LOCALLY.value) return
         val r = loadLocalRead(account, dialog.id, 0L) ?: return
         if (dialog.read_inbox_max_id >= r.localMax) return
@@ -468,9 +469,9 @@ object GhostHelper {
         when (request) {
             is TLRPC.TL_messages_sendMessage -> request.silent = true
             is TLRPC.TL_messages_sendMedia -> request.silent = true
-            is TLRPC.TL_messages_sendMultiMedia -> request.silent = true
-            is TLRPC.TL_messages_sendInlineBotResult -> request.silent = true
-            is TLRPC.TL_messages_forwardMessages -> request.silent = true
+            is TLMethod_messages_sendMultiMedia -> request.silent = true
+            is TLMethod_messages_sendInlineBotResult -> request.silent = true
+            is TLMethod_messages_forwardMessages -> request.silent = true
             else -> {}
         }
     }
@@ -486,8 +487,8 @@ object GhostHelper {
         val dialogId = extractDialogId(request)
 
         return when (request) {
-            is TLRPC.TL_messages_setTyping,
-            is TLRPC.TL_messages_setEncryptedTyping -> {
+            is TLMethod_messages_setTyping,
+            is TLMethod_messages_setEncryptedTyping -> {
                 if (shouldSuppress(dialogId, SuppressKind.TYPING)) {
                     if (onComplete != null) onComplete.run(null, null)
                     else onCompleteTimestamp?.run(null, null, 0L)
@@ -496,20 +497,20 @@ object GhostHelper {
                     false
                 }
             }
-            is TLRPC.TL_channels_readHistory,
-            is TLRPC.TL_messages_readHistory,
-            is TLRPC.TL_messages_readEncryptedHistory,
-            is TLRPC.TL_messages_readDiscussion,
-            is TLRPC.TL_messages_readSavedHistory,
-            is TLRPC.TL_messages_readMentions,
-            is TLRPC.TL_messages_markDialogUnread -> {
+            is TLMethod_channels_readHistory,
+            is TLMethod_messages_readHistory,
+            is TLMethod_messages_readEncryptedHistory,
+            is TLMethod_messages_readDiscussion,
+            is TLMethod_messages_readSavedHistory,
+            is TLMethod_messages_readMentions,
+            is TLMethod_messages_markDialogUnread -> {
                 shouldSuppress(dialogId, SuppressKind.READ)
             }
-            is TLRPC.TL_messages_readMessageContents,
-            is TLRPC.TL_channels_readMessageContents -> {
+            is TLMethod_messages_readMessageContents,
+            is TLMethod_channels_readMessageContents -> {
                 val ids = when (request) {
-                    is TLRPC.TL_messages_readMessageContents -> request.id
-                    else -> (request as TLRPC.TL_channels_readMessageContents).id
+                    is TLMethod_messages_readMessageContents -> request.id
+                    else -> (request as TLMethod_channels_readMessageContents).id
                 }
                 val now = android.os.SystemClock.elapsedRealtime()
                 val mediaView = ids.isNotEmpty() && ids.all { id ->
@@ -518,7 +519,7 @@ object GhostHelper {
                 }
                 if (mediaView) {
                     false
-                } else if (request is TLRPC.TL_messages_readMessageContents && ids.isNotEmpty()) {
+                } else if (request is TLMethod_messages_readMessageContents && ids.isNotEmpty()) {
                     // xgram: the private variant has no peer, so extractDialogId returns 0L and the
                     // per-chat overrides were silently ignored. Resolve each mid's dialog from the
                     // markMessageContentAsRead registry: any known dialog that suppresses takes the
@@ -534,15 +535,15 @@ object GhostHelper {
                     shouldSuppress(dialogId, SuppressKind.VOICE_READ)
                 }
             }
-            is TL_stories.TL_stories_readStories,
-            is TL_stories.TL_stories_incrementStoryViews -> {
+            is TLMethod_stories_readStories,
+            is TLMethod_stories_incrementStoryViews -> {
                 shouldSuppress(dialogId, SuppressKind.STORY_READ)
             }
-            is TLRPC.TL_messages_getMessagesViews -> {
+            is TLMethod_messages_getMessagesViews -> {
                 if (shouldSuppress(dialogId, SuppressKind.POST_VIEW)) request.increment = false
                 false
             }
-            is TL_account.updateStatus -> {
+            is TLMethod_account_updateStatus -> {
                 if (shouldSuppress(0L, SuppressKind.ONLINE)) {
                     request.offline = true
                 }
@@ -550,12 +551,12 @@ object GhostHelper {
             }
             is TLRPC.TL_messages_sendMessage,
             is TLRPC.TL_messages_sendMedia,
-            is TLRPC.TL_messages_sendMultiMedia,
-            is TLRPC.TL_messages_sendInlineBotResult,
-            is TLRPC.TL_messages_sendReaction,
-            is TLRPC.TL_messages_forwardMessages,
-            is TLRPC.TL_messages_sendVote,
-            is TLRPC.TL_messages_sendQuickReplyMessages -> {
+            is TLMethod_messages_sendMultiMedia,
+            is TLMethod_messages_sendInlineBotResult,
+            is TLMethod_messages_sendReaction,
+            is TLMethod_messages_forwardMessages,
+            is TLMethod_messages_sendVote,
+            is TLMethod_messages_sendQuickReplyMessages -> {
                 applySilent(request, dialogId)
                 if (dialogId != 0L && XgConfig.GHOST_READ_ON_SEND.value && shouldSuppress(dialogId, SuppressKind.READ)) {
                     AndroidUtilities.runOnUIThread {
@@ -574,7 +575,7 @@ object GhostHelper {
         if (error != null || !XgConfig.GHOST_MODE_ENABLED.value) return
         val mode = presenceMode()
         if (mode == XgConfig.GhostPresenceModeItem.NORMAL) return
-        if (request is TL_account.updateStatus) {
+        if (request is TLMethod_account_updateStatus) {
             if (!request.offline && mode == XgConfig.GhostPresenceModeItem.DELAYED) scheduleOffline(account)
             return
         }
@@ -587,61 +588,61 @@ object GhostHelper {
     private fun isActivityRequest(request: TLObject): Boolean = when (request) {
         is TLRPC.TL_messages_sendMessage,
         is TLRPC.TL_messages_sendMedia,
-        is TLRPC.TL_messages_sendMultiMedia,
-        is TLRPC.TL_messages_sendInlineBotResult,
-        is TLRPC.TL_messages_sendReaction,
-        is TLRPC.TL_messages_sendPaidReaction,
-        is TLRPC.TL_messages_forwardMessages,
-        is TLRPC.TL_messages_sendVote,
-        is TLRPC.TL_messages_sendQuickReplyMessages,
-        is TLRPC.TL_messages_sendScreenshotNotification,
-        is TLRPC.TL_messages_sendEncrypted,
-        is TLRPC.TL_messages_sendEncryptedFile,
-        is TLRPC.TL_messages_sendEncryptedService,
-        is TLRPC.TL_messages_readHistory,
-        is TLRPC.TL_channels_readHistory,
-        is TLRPC.TL_messages_readDiscussion,
-        is TLRPC.TL_messages_readEncryptedHistory,
-        is TLRPC.TL_messages_updatePinnedMessage,
-        is TLRPC.TL_messages_createChat,
-        is TLRPC.TL_channels_createChannel,
-        is TL_phone.requestCall,
-        is TL_phone.acceptCall,
-        is TL_stories.TL_stories_sendStory,
-        is TL_stories.TL_stories_sendReaction,
-        is TL_stories.TL_stories_readStories -> true
+        is TLMethod_messages_sendMultiMedia,
+        is TLMethod_messages_sendInlineBotResult,
+        is TLMethod_messages_sendReaction,
+        is TLMethod_messages_sendPaidReaction,
+        is TLMethod_messages_forwardMessages,
+        is TLMethod_messages_sendVote,
+        is TLMethod_messages_sendQuickReplyMessages,
+        is TLMethod_messages_sendScreenshotNotification,
+        is TLMethod_messages_sendEncrypted,
+        is TLMethod_messages_sendEncryptedFile,
+        is TLMethod_messages_sendEncryptedService,
+        is TLMethod_messages_readHistory,
+        is TLMethod_channels_readHistory,
+        is TLMethod_messages_readDiscussion,
+        is TLMethod_messages_readEncryptedHistory,
+        is TLMethod_messages_updatePinnedMessage,
+        is TLMethod_messages_createChat,
+        is TLMethod_channels_createChannel,
+        is TLMethod_phone_requestCall,
+        is TLMethod_phone_acceptCall,
+        is TLMethod_stories_sendStory,
+        is TLMethod_stories_sendReaction,
+        is TLMethod_stories_readStories -> true
         else -> false
     }
 
     private fun extractDialogId(request: TLObject): Long {
         return when (request) {
-            is TLRPC.TL_messages_setTyping -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_setEncryptedTyping -> request.peer?.chat_id?.toLong() ?: 0L
-            is TLRPC.TL_messages_readHistory -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_readDiscussion -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_readMentions -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_getMessagesViews -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_channels_readHistory -> {
+            is TLMethod_messages_setTyping -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_setEncryptedTyping -> request.peer?.chat_id?.toLong() ?: 0L
+            is TLMethod_messages_readHistory -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_readDiscussion -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_readMentions -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_getMessagesViews -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_channels_readHistory -> {
                 val channelId = request.channel?.channel_id ?: 0L
                 if (channelId != 0L) -channelId else 0L
             }
-            is TLRPC.TL_channels_readMessageContents -> {
+            is TLMethod_channels_readMessageContents -> {
                 val channelId = request.channel?.channel_id ?: 0L
                 if (channelId != 0L) -channelId else 0L
             }
             is TLRPC.TL_messages_sendMessage -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
             is TLRPC.TL_messages_sendMedia -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendMultiMedia -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendInlineBotResult -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendReaction -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendPaidReaction -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendScreenshotNotification -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_updatePinnedMessage -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_forwardMessages -> request.to_peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendVote -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TLRPC.TL_messages_sendQuickReplyMessages -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TL_stories.TL_stories_readStories -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
-            is TL_stories.TL_stories_incrementStoryViews -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendMultiMedia -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendInlineBotResult -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendReaction -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendPaidReaction -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendScreenshotNotification -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_updatePinnedMessage -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_forwardMessages -> request.to_peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendVote -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_messages_sendQuickReplyMessages -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_stories_readStories -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
+            is TLMethod_stories_incrementStoryViews -> request.peer?.let { DialogObject.getPeerDialogId(it) } ?: 0L
             else -> 0L
         }
     }
@@ -653,7 +654,7 @@ object GhostHelper {
     }
 
     @JvmStatic
-    fun effectiveMentions(dialog: TLRPC.Dialog?): Int =
+    fun effectiveMentions(dialog: TLGen_Dialog?): Int =
         if (dialog == null) 0 else effectiveMentions(dialog.unread_count, dialog.unread_mentions_count)
 
     @JvmStatic
@@ -661,7 +662,7 @@ object GhostHelper {
         if (topic == null) 0 else effectiveMentions(topic.unread_count, topic.unread_mentions_count)
 
     @JvmStatic
-    fun onLocalRead(account: Int, dialog: TLRPC.Dialog) {
+    fun onLocalRead(account: Int, dialog: TLGen_Dialog) {
         if (dialog.unread_mentions_count > 0 && effectiveMentions(dialog) == 0) {
             if (shouldSuppressRead(dialog.id)) dialog.unread_mentions_count = 0
             NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.updateMentionsCount, dialog.id, 0L, 0)
@@ -691,13 +692,13 @@ object GhostHelper {
         val chat = if (DialogObject.isChatDialog(dialogId)) controller.getChat(-dialogId) else null
         val req: TLObject = if (chat != null && ChatObject.isChannel(chat)) {
             val inputChannel = controller.getInputChannel(-dialogId) ?: return
-            TLRPC.TL_channels_readHistory().apply {
+            TLMethod_channels_readHistory().apply {
                 channel = inputChannel
                 max_id = effectiveMaxId
             }
         } else {
             val inputPeer = controller.getInputPeer(dialogId) ?: return
-            TLRPC.TL_messages_readHistory().apply {
+            TLMethod_messages_readHistory().apply {
                 peer = inputPeer
                 max_id = effectiveMaxId
             }
@@ -731,7 +732,7 @@ object GhostHelper {
 
     @JvmStatic
     fun sendStatus(account: Int, offline: Boolean) {
-        val req = TL_account.updateStatus()
+        val req = TLMethod_account_updateStatus()
         req.offline = offline
         try {
             ConnectionsManager.getInstance(account).sendRequest(req) { _, _ -> }

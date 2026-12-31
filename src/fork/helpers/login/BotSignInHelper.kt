@@ -12,7 +12,9 @@ import org.telegram.messenger.R
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.LoginActivity
@@ -72,7 +74,7 @@ object BotSignInHelper {
             BotAuthRequest(BuildVars.APP_ID, BuildVars.APP_HASH, token),
             { res, err ->
                 AndroidUtilities.runOnUIThread {
-                    if (res is TLRPC.TL_auth_authorization) {
+                    if (res is TLGen_auth_Authorization_authorization) {
                         login.onAuthSuccess(res)
                     } else {
                         val context = login.parentActivity ?: return@runOnUIThread
@@ -104,7 +106,7 @@ object BotSignInHelper {
 }
 
 /** auth.importBotAuthorization#67a3ff2c flags:# api_id:int api_hash:string bot_auth_token:string = auth_Authorization */
-class BotAuthRequest(private val apiId: Int, private val apiHash: String, private val botAuthToken: String) : TLObject() {
+class BotAuthRequest(private val apiId: Int, private val apiHash: String, private val botAuthToken: String) : TLMethod<TLObject>() {
     override fun serializeToStream(stream: OutputSerializedData) {
         stream.writeInt32(CONSTRUCTOR)
         stream.writeInt32(0)
@@ -113,10 +115,10 @@ class BotAuthRequest(private val apiId: Int, private val apiHash: String, privat
         stream.writeString(botAuthToken)
     }
 
-    override fun deserializeResponse(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+    override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
         TLRPC.auth_Authorization.TLdeserialize(stream, constructor, exception)
 
-    override fun toString(): String = "auth.importBotAuthorization"
+    override fun getName(): String = "auth.importBotAuthorization"
 
     companion object {
         // xgram: 0x67a3ff2c per the official TL schema (all layers) — matches LoginHelper.botTokenLogin;

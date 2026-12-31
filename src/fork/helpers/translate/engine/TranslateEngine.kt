@@ -7,6 +7,7 @@ import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.TranslateController
 import org.telegram.messenger.Utilities
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.Bulletin
 import org.json.JSONException
@@ -136,11 +137,11 @@ object TranslateEngine {
     private class WebPageJob(
         key: JobKey,
         provider: TranslationProvider,
-        val original: TLRPC.TL_webPage,
+        val original: TLGen_WebPage_webPage,
         val parts: List<Pair<Char, String>>,
         toLang: String,
         epoch: Int,
-        val callback: Utilities.Callback4<Boolean, Int, TLRPC.TL_webPage, String>,
+        val callback: Utilities.Callback4<Boolean, Int, TLGen_WebPage_webPage, String>,
     ) : BaseJob(key, provider, toLang, epoch) {
 
         override fun run(): Any {
@@ -172,12 +173,12 @@ object TranslateEngine {
         }
 
         override fun deliver(result: Any?) {
-            callback.run(false, key.msgId, result as? TLRPC.TL_webPage, toLang)
+            callback.run(false, key.msgId, result as? TLGen_WebPage_webPage, toLang)
         }
     }
 
-    private fun cloneWebPage(wp: TLRPC.TL_webPage): TLRPC.TL_webPage? {
-        return com.xgram.helpers.XgUtils.cloneTLObject(wp, TLRPC.WebPage::TLdeserialize) as? TLRPC.TL_webPage
+    private fun cloneWebPage(wp: TLGen_WebPage_webPage): TLGen_WebPage_webPage? {
+        return com.xgram.helpers.XgUtils.cloneTLObject(wp, TLGen_WebPage::TLdeserialize) as? TLGen_WebPage_webPage
     }
 
     private const val MAX_ATTEMPTS = 2
@@ -237,11 +238,11 @@ object TranslateEngine {
     fun enqueueWebPage(
         dialogId: Long,
         msgId: Int,
-        original: TLRPC.TL_webPage,
+        original: TLGen_WebPage_webPage,
         parts: List<Pair<Char, String>>,
         toLang: String,
         provider: TranslationProvider,
-        callback: Utilities.Callback4<Boolean, Int, TLRPC.TL_webPage, String>,
+        callback: Utilities.Callback4<Boolean, Int, TLGen_WebPage_webPage, String>,
     ): Boolean {
         val key = JobKey(dialogId, msgId, KIND_WEBPAGE)
         synchronized(lock) {

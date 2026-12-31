@@ -7,6 +7,7 @@ import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.R
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.BaseFragment
@@ -69,7 +70,7 @@ object SelfReactionWipeHelper {
                 nextTarget()
                 return
             }
-            val req = TLRPC.TL_messages_getHistory().apply {
+            val req = TLMethod_messages_getHistory().apply {
                 this.peer = peer
                 offset_id = offsetId
                 limit = PAGE_SIZE
@@ -81,7 +82,7 @@ object SelfReactionWipeHelper {
                         AndroidUtilities.runOnUIThread({ scan(offsetId) }, wait * 1000L)
                         return@runOnUIThread
                     }
-                    if (response !is TLRPC.messages_Messages) {
+                    if (response !is TLGen_messages_Messages) {
                         FileLog.e("SelfReactionWipeHelper: history failed for $did: ${error?.text}")
                         nextTarget()
                         return@runOnUIThread
@@ -112,12 +113,12 @@ object SelfReactionWipeHelper {
                 remove(index + 1)
                 return
             }
-            val req = TLRPC.TL_messages_sendReaction().apply {
+            val req = TLMethod_messages_sendReaction().apply {
                 this.peer = peer
                 msg_id = msgId
             }
             ConnectionsManager.getInstance(account).sendRequest(req) { response, error ->
-                if (response is TLRPC.Updates) controller.processUpdates(response, false)
+                if (response is TLGen_Updates) controller.processUpdates(response, false)
                 AndroidUtilities.runOnUIThread {
                     val wait = floodWait(error)
                     if (wait > 0) {

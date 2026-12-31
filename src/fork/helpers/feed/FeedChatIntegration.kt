@@ -12,8 +12,8 @@ import org.telegram.messenger.R
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.TLObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
-import org.telegram.tgnet.tl.TL_update
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.Components.BulletinFactory
 
@@ -198,7 +198,7 @@ class FeedChatIntegration(
             return
         }
         for (i in 0 until pendingReactionIds.size()) {
-            val request = TLRPC.TL_messages_getMessagesReactions()
+            val request = TLMethod_messages_getMessagesReactions()
             request.peer = MessagesController.getInstance(currentAccount).getInputPeer(pendingReactionIds.keyAt(i))
             request.id.addAll(pendingReactionIds.valueAt(i))
             val requestToken = ConnectionsManager.getInstance(currentAccount)
@@ -209,12 +209,12 @@ class FeedChatIntegration(
     }
 
     private fun onReactionsLoaded(response: TLObject?) {
-        if (response !is TLRPC.Updates) {
+        if (response !is TLGen_Updates) {
             return
         }
         for (i in response.updates.indices) {
             val update = response.updates[i]
-            if (update is TL_update.TL_updateMessageReactions) {
+            if (update is TLGen_Update_updateMessageReactions) {
                 update.updateUnreadState = false
             }
         }

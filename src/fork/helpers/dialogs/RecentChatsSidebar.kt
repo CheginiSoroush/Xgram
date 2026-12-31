@@ -18,6 +18,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserObject
+import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.ActionBar.BaseFragment
@@ -114,12 +115,12 @@ object RecentChatsSidebar {
         avatar.setRoundRadius(dp(size / 2f))
         val drawable = AvatarDrawable()
         val name: String
-        if (obj is TLRPC.Chat) {
+        if (obj is TLGen_Chat) {
             drawable.setInfo(obj)
             avatar.setForUserOrChat(obj, drawable)
             name = obj.title ?: ""
         } else {
-            obj as TLRPC.User
+            obj as TLGen_User
             drawable.setInfo(obj)
             avatar.setForUserOrChat(obj, drawable)
             name = UserObject.getFirstName(obj)
