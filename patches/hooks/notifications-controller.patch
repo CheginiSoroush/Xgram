@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 25 May 2026 19:59:57 +0400
-Subject: hooks inside NotificationsController
+Date: Thu, 31 Dec 2026 13:46:28 +0000
+Subject: hooks/notifications-controller.patch
 
 ---
  .../org/telegram/messenger/NotificationsController.java  | 9 +++++----
@@ -26,8 +26,8 @@ index 0000000..0000000 100644
                  MessageObject messageObject = messageObjects.get(a);
 +                if (com.xgram.helpers.NotificationsHelper.shouldSuppressMessageNotification(messageObject)) continue;
                  if (messageObject.messageOwner != null && (messageObject.isImportedForward() ||
-                         messageObject.messageOwner.action instanceof TLRPC.TL_messageActionSetMessagesTTL ||
-                         messageObject.messageOwner.silent && (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionContactSignUp || messageObject.messageOwner.action instanceof TLRPC.TL_messageActionUserJoined)) ||
+                         messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionSetMessagesTTL ||
+                         messageObject.messageOwner.silent && (messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionContactSignUp || messageObject.messageOwner.action instanceof TLRPC.TL_messageActionUserJoined)) ||
 @@ -4178,7 +4179,7 @@ public class NotificationsController extends BaseController implements Notificat
      }
  

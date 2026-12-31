@@ -1,13 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 6 Sep 2026 00:39:15 +0300
-Subject: launcher icons: concept set, round icon, old alias and splash theme
+Date: Thu, 31 Dec 2026 15:06:36 +0000
+Subject: appearance/concept-launcher-icons.patch
 
 ---
- TMessagesProj/src/main/AndroidManifest.xml    | 333 +++++++++++++++++-
+ TMessagesProj/src/main/AndroidManifest.xml    | 348 +++++++++++++++++-
  .../ui/Cells/AppIconsSelectorCell.java        |   2 +-
- .../telegram/ui/LauncherIconController.java   |  29 ++
- 3 files changed, 362 insertions(+), 2 deletions(-)
+ .../telegram/ui/LauncherIconController.java   |  30 ++
+ 3 files changed, 378 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
 index 0000000..0000000 100644
@@ -428,7 +428,7 @@ index 0000000..0000000 100644
          STOCK("StockIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, R.string.XgAppIconStock),
          VINTAGE("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, R.string.AppIconVintage),
          AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),
-@@ -49,6 +72,7 @@ public class LauncherIconController {
+@@ -49,6 +73,7 @@ public class LauncherIconController {
          public final int foreground;
          public final int title;
          public final boolean premium;
@@ -436,7 +436,7 @@ index 0000000..0000000 100644
  
          private ComponentName componentName;
  
-@@ -64,6 +88,11 @@ public class LauncherIconController {
+@@ -64,6 +89,11 @@ public class LauncherIconController {
          }
  
          LauncherIcon(String key, int background, int foreground, int title, boolean premium) {

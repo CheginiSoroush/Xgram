@@ -1,18 +1,38 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 31 Aug 2026 05:05:44 +0400
-Subject: fix channel reaction configuration page - all->off and vice versa
+Date: Thu, 31 Dec 2026 14:42:16 +0000
+Subject: bugfix/channel-reactions-toggle.patch
 
 ---
+ .../org/telegram/ui/ChatActivity.java.rej     | 12 ---------
  .../ChatCustomReactionsEditActivity.java      | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+-@@ -31636,6 +31651,9 @@ public class ChatActivity extends BaseFragment implements
+-
+-                 }
+-                 if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
+-                     if (!message.isVoice() && !message.isRoundVideo()) {
+-+                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
+-+                            FileLog.d("XgMn[" + classGuid + "] preview read mid=" + message.getId() + " count=" + newMentionsCount + " view=[" + view.getTop() + "," + view.getBottom() + "] list=" + chatListView.getHeight() + " visible=[" + chatLayoutManager.findFirstVisibleItemPosition() + "," + chatLayoutManager.findLastVisibleItemPosition() + "] manualScroll=" + wasManualScroll + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
+-+                        }
+-                         newMentionsCount--;
+-                         if (newMentionsCount <= 0) {
+-                             newMentionsCount = 0;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
 @@ -109,6 +109,7 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
-     private final List<TLRPC.TL_availableReaction> allAvailableReactions = new ArrayList<>();
+     private final List<TLGen_AvailableReaction> allAvailableReactions = new ArrayList<>();
      private boolean initialPaid;
      private int initialSelectedType;
 +    private boolean initialEnabled;

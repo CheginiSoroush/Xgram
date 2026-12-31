@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 17 Jul 2026 00:36:33 +0400
-Subject: fix crash when opening a profile whose note was removed server-side
+Date: Thu, 31 Dec 2026 14:13:42 +0000
+Subject: bugfix/profile-note-npe.patch
 
 ---
  .../java/org/telegram/ui/ProfileActivity.java     | 15 +++++++++------
@@ -11,17 +11,17 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -14525,8 +14525,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
-                         TLRPC.Chat c = chatId != 0 ? getMessagesController().getChat(chatId) : null;
+@@ -14277,8 +14277,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                         TLGen_Chat c = chatId != 0 ? getMessagesController().getChat(chatId) : null;
                          detailCell.setTextAndValue(ProfileHelper.getRegDateValue(userId, c), ProfileHelper.getRegDateSubtitle(userId, c, u), false);
                      } else if (position == noteRow) {
--                        final TLRPC.UserFull userInfo = getMessagesController().getUserFull(userId);
+-                        final TLGen_UserFull userInfo = getMessagesController().getUserFull(userId);
 -                        if (userInfo == null) return;
 +                        if (userInfo == null || userInfo.note == null) return;
                          TLRPC.TL_textWithEntities note = userInfo.note;
                          CharSequence text;
                          if (!UserConfig.getInstance(currentAccount).isPremium()) {
-@@ -17302,8 +17301,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -17085,8 +17084,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          final ItemOptions o = ItemOptions.makeOptions(this, view);
          o.setScrimViewBackground(listView.getClipBackground(view));
          o.setLongPressSelectionEnabled(false);
@@ -32,12 +32,12 @@ index 0000000..0000000 100644
              final CharSequence text = MessageObject.formatTextWithEntities(userInfo.note, false);
              AndroidUtilities.addToClipboard(text);
              BulletinFactory.of(ProfileActivity.this)
-@@ -17321,11 +17320,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -17104,11 +17103,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  .setTitle(getString(R.string.ProfileNotesRemoveTitle))
                  .setMessage(getString(R.string.ProfileNotesRemoveText))
                  .setPositiveButton(getString(R.string.Delete), (di, w) -> {
--                    final TLRPC.UserFull userInfo = getMessagesController().getUserFull(userId);
-+                    final TLRPC.UserFull cachedUserInfo = getMessagesController().getUserFull(userId);
+-                    final TLGen_UserFull userInfo = getMessagesController().getUserFull(userId);
++                    final TLGen_UserFull cachedUserInfo = getMessagesController().getUserFull(userId);
 +                    if (cachedUserInfo != null) {
 +                        cachedUserInfo.flags2 &=~ TLObject.FLAG_22;
 +                        cachedUserInfo.note = null;
@@ -49,4 +49,4 @@ index 0000000..0000000 100644
 -                        getMessagesStorage().updateUserInfo(userInfo, true);
                      }
  
-                     final TLRPC.TL_updateContactNote req = new TLRPC.TL_updateContactNote();
+                     final TLMethod_contacts_updateContactNote req = new TLMethod_contacts_updateContactNote();

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 12 May 2026 13:21:08 +0200
-Subject: show custom emoji after regular in :shortcode emoji suggestion popup
+Date: Thu, 31 Dec 2026 13:39:39 +0000
+Subject: feature/custom-emoji-after-regular.patch
 
 ---
  .../main/java/org/telegram/messenger/MediaDataController.java | 4 ++++

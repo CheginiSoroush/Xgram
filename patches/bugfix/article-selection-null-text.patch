@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 6 Oct 2026 16:08:40 +0400
-Subject: fix crash copying multi-block article selection with empty blocks
+Date: Thu, 31 Dec 2026 14:54:17 +0000
+Subject: bugfix/article-selection-null-text.patch
 
 ---
  .../java/org/telegram/ui/Cells/TextSelectionHelper.java     | 6 +++++-

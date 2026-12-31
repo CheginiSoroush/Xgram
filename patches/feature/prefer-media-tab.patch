@@ -1,26 +1,30 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 12 May 2026 21:30:08 +0200
-Subject: prefer media tab in profile shared media
+Date: Thu, 31 Dec 2026 13:39:41 +0000
+Subject: feature/prefer-media-tab.patch
 
 ---
- .../telegram/ui/Components/SharedMediaLayout.java | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../ui/Components/SharedMediaLayout.java       | 18 +++++++++++-------
+ .../ui/Components/SharedMediaLayout.java.rej   | 14 ++++++++++++++
+ .../ui/Stars/ProfileGiftsView.java.rej         | 11 -----------
+ 3 files changed, 25 insertions(+), 18 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -1672,7 +1672,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1544,7 +1544,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
          int[] mediaCount = preloader.getLastMediaCount();
          topicId = sharedMediaPreloader.topicId;
          hasMedia = new int[]{mediaCount[0], mediaCount[1], mediaCount[2], mediaCount[3], mediaCount[4], mediaCount[5], topicId == 0 ? commonGroupsCount : 0, mediaCount[7], mediaCount[8]};
--        final TLRPC.ProfileTab main_tab;
-+        TLRPC.ProfileTab main_tab;
+-        final TLGen_ProfileTab main_tab;
++        TLGen_ProfileTab main_tab;
          if (userInfo != null) {
              main_tab = userInfo.main_tab;
          } else if (chatInfo != null) {
-@@ -1680,6 +1680,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1552,6 +1552,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
          } else {
              main_tab = null;
          }
@@ -31,19 +35,23 @@ index 0000000..0000000 100644
          if (initialTab == TAB_GIFTS || initialTab == TAB_RECOMMENDED_CHANNELS || initialTab == TAB_SAVED_DIALOGS || initialTab == TAB_COMMON_GROUPS) {
              this.initialTab = initialTab;
          } else if (user != null && user.bot && user.bot_has_main_app && user.bot_can_edit) {
-@@ -1700,9 +1704,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1572,12 +1576,11 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              this.initialTab = TAB_AUDIO;
-         } else if (main_tab instanceof TLRPC.TL_profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
+         } else if (main_tab == TLGen_ProfileTab.profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
              this.initialTab = TAB_VOICE;
 -        } else if (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView()) {
 +        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
              this.initialTab = getInitialTab();
 -        } else if (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0) {
 +        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
-             this.initialTab = TAB_GIFTS;
-         } else if (initialTab != -1 && topicId == 0) {
+             this.initialTab = getInitialTabWithGifts(ChatObject.isChannelAndNotMegaGroup(parent.getMessagesController().getChat(-did)));
+-            fallbackTab = preloader.areMediaCountsLoaded() ? -1 : this.initialTab;
+-        } else if (initialTab != -1 && topicId == 0) {
++            fallbackTab = preloader.areMediaCountsLoaded() ? -1 : this.initialTab;        } else if (initialTab != -1 && topicId == 0) {
              this.initialTab = initialTab;
-@@ -6704,7 +6708,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+         } else {
+             for (int a = 0; a < hasMedia.length; a++) {
+@@ -6215,7 +6218,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              }
          }
          if (info != null && (stories_pinned_available != info.stories_pinned_available)) {
@@ -52,7 +60,7 @@ index 0000000..0000000 100644
                  scrollSlidingTextTabStrip.setInitialTabId(isArchivedOnlyStoriesView() ? TAB_ARCHIVED_STORIES : TAB_STORIES);
              }
              updateTabs(true);
-@@ -6716,7 +6720,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -6227,7 +6230,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
          boolean stories_pinned_available = this.userInfo != null && this.userInfo.stories_pinned_available;
          this.userInfo = userInfo;
          updateTabs(true);
@@ -61,7 +69,7 @@ index 0000000..0000000 100644
              scrollToPage(TAB_STORIES);
          }
      }
-@@ -11722,6 +11726,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -11497,6 +11500,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              boolean a = isAnyStoryPageType(mediaPages[0].selectedType) && mediaPages[0].selectedType != TAB_ARCHIVED_STORIES;
              boolean b = (mediaPages[1].getVisibility() == VISIBLE) ?
                  isAnyStoryPageType(mediaPages[1].selectedType) && mediaPages[1].selectedType != TAB_ARCHIVED_STORIES: a;
@@ -69,3 +77,40 @@ index 0000000..0000000 100644
              if (a == b) {
                  newSubTabsVisibilityFactor = a ? 1f : 0f;
                  storiesContainer.setTranslationX(a ? 0 : mediaPages[0].getMeasuredWidth());
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+@@ -0,0 +1,14 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
++@@ -1700,9 +1704,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
++
++             this.initialTab = TAB_AUDIO;
++         } else if (main_tab instanceof TLGen_ProfileTab && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
++             this.initialTab = TAB_VOICE;
++-        } else if (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView()) {
+++        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
++             this.initialTab = getInitialTab();
++-        } else if (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0) {
+++        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
++             this.initialTab = TAB_GIFTS;
++         } else if (initialTab != -1 && topicId == 0) {
++             this.initialTab = initialTab;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
+-@@ -24,6 +24,8 @@ import android.view.animation.LinearInterpolator;
+-
+- 
+- import androidx.annotation.NonNull;
+- 
+-+import com.xgram.helpers.profile.ProfileHelper;
+-+
+- import org.telegram.messenger.AndroidUtilities;
+- import org.telegram.messenger.LiteMode;
+- import org.telegram.messenger.MessagesController;

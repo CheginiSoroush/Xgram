@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -33324,6 +33324,22 @@ public class ChatActivity extends BaseFragment implements
+@@ -33755,6 +33755,22 @@ public class ChatActivity extends BaseFragment implements
          return false;
      }
  
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -8817,17 +8817,18 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -8951,17 +8951,18 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                          showVoiceChatTooltip(mute ? UndoView.ACTION_VOIP_SOUND_MUTED : UndoView.ACTION_VOIP_SOUND_UNMUTED);
                      }
                  }
@@ -66,7 +66,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -9228,9 +9228,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -9248,9 +9248,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          return insets.left;
      }
  
@@ -79,7 +79,7 @@ index 0000000..0000000 100644
  
      private void dismissInternal() {
          if (activityVisibilityController != null) {
-@@ -24615,6 +24615,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -24651,6 +24651,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              int keyCode = event.getKeyCode();
              if (!muteVideo && sendPhotoType != SELECT_TYPE_AVATAR && isCurrentVideo && videoPlayer != null && event.getRepeatCount() == 0 && event.getAction() == KeyEvent.ACTION_DOWN && (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP || event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN)) {
                  videoPlayer.setVolume(1.0f);

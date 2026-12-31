@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 9 Nov 2026 23:03:02 +0200
-Subject: Attach photo layout: square camera and preview caption reorder.
+Date: Thu, 31 Dec 2026 15:11:18 +0000
+Subject: media/attach-photo-layout.patch
 
 ---
  .../ChatAttachAlertPhotoLayout.java           | 54 ++++++++++++++-----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-@@ -1301,6 +1301,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -1386,6 +1386,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
  
          counterTextView = new TextView(context);
          counterTextView.setBackgroundResource(R.drawable.photos_rounded);
@@ -19,34 +19,34 @@ index 0000000..0000000 100644
          counterTextView.setVisibility(View.GONE);
          counterTextView.setTextColor(0xffffffff);
          counterTextView.setGravity(Gravity.CENTER);
-@@ -2618,7 +2619,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -2703,7 +2704,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
          cameraPanel.setTag(null);
          animateCameraValues[0] = 0;
          animateCameraValues[1] = itemSize;
--        animateCameraValues[2] = itemSize * 2 + dp(GAP);
+-        animateCameraValues[2] = itemSize * 2 + gridSpacing.getGap();
 +        animateCameraValues[2] = com.xgram.helpers.chat.AttachCameraHelper.cameraTileHeight(itemSize, dp(GAP));
          additionCloseCameraY = 0;
          cameraExpanded = true;
          if (cameraView != null) {
-@@ -3155,7 +3156,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -3241,7 +3242,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
          }
          if (xg_cameraOutsideGrid) animated = false;
          animateCameraValues[1] = itemSize;
--        animateCameraValues[2] = itemSize * 2 + dp(GAP);
+-        animateCameraValues[2] = itemSize * 2 + gridSpacing.getGap();
 +        animateCameraValues[2] = com.xgram.helpers.chat.AttachCameraHelper.cameraTileHeight(itemSize, dp(GAP));
          if (zoomControlHideRunnable != null) {
              AndroidUtilities.cancelRunOnUIThread(zoomControlHideRunnable);
              zoomControlHideRunnable = null;
-@@ -3465,7 +3466,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -3553,7 +3554,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                  // cameraView.setTranslationY(cameraViewLocation[1]);
              }
              int finalWidth = itemSize;
--            int finalHeight = itemSize * 2 + dp(GAP);
+-            int finalHeight = itemSize * 2 + gridSpacing.getGap();
 +            int finalHeight = com.xgram.helpers.chat.AttachCameraHelper.cameraTileHeight(itemSize, dp(GAP));
- 
-             LayoutParams layoutParams;
-             if (!cameraOpened) {
-@@ -3496,10 +3497,24 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+             if (isZooming()) {
+                 // the camera renders at its view's size: while zooming at the largest tile, drawn scaled to the tile
+                 final int largest = gridZoom.getModel().getCellSize(MIN_COLUMNS);
+@@ -3592,10 +3593,24 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
      }
  
      public void updateSelected(HashMap<Object, Object> newSelectedPhotos, ArrayList<Object> newPhotosOrder, boolean updateLayout) {
@@ -71,7 +71,7 @@ index 0000000..0000000 100644
          if (updateLayout) {
              updatePhotosCounter(false);
              updateCheckedPhotoIndices();
-@@ -3935,23 +3950,34 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -4035,23 +4050,34 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
  
      @Override
      public void applyCaption(CharSequence text) {
@@ -113,7 +113,7 @@ index 0000000..0000000 100644
                      o = photoEntry1;
                  }
                  selectedPhotos.put(key, o);
-@@ -5001,7 +5027,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -5506,7 +5532,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
              }
              photosEndRow = count;
  
@@ -122,25 +122,25 @@ index 0000000..0000000 100644
                  hasCameraSpaceRow = true;
                  count++;
              }
-@@ -5369,7 +5395,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -5903,7 +5929,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
              if (viewHolder != null) {
                  top = viewHolder.itemView.getTop();
              } else {
 -                viewHolder = parent.findViewHolderForAdapterPosition(itemsPerRow);
 +                viewHolder = com.xgram.helpers.chat.AttachCameraHelper.isSquareTile() ? null : parent.findViewHolderForAdapterPosition(itemsPerRow);
                  if (viewHolder != null) {
-                     top = viewHolder.itemView.getTop() - dp(GAP) - itemSize;
+                     top = viewHolder.itemView.getTop() - gridSpacing.getGap() - itemSize;
                  } else {
-@@ -5382,7 +5408,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -5916,7 +5942,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
  
              final int left = viewHolder.itemView.getLeft();
              final int right = left + itemSize;
--            final int bottom = top + itemSize * 2 + dp(GAP);
+-            final int bottom = top + itemSize * 2 + gridSpacing.getGap();
 +            final int bottom = top + com.xgram.helpers.chat.AttachCameraHelper.cameraTileHeight(itemSize, dp(GAP));
  
              if (builder != null) {
                  builder.add(left);
-@@ -5525,7 +5551,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -6113,7 +6139,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
              if (bitmap != null) {
                  placeholderDrawable = new BitmapDrawable(getContext().getResources(), bitmap);
              } else {

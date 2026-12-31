@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 9 Oct 2026 02:45:43 +0200
-Subject: customizable edit date mode (send date vs edit date)
+Date: Thu, 31 Dec 2026 15:01:47 +0000
+Subject: feature/edited-message-date.patch
 
 ---
  .../main/java/org/telegram/ui/Cells/ChatMessageCell.java    | 6 +++---
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -15694,13 +15694,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -16532,13 +16532,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
          } else if (current.isRepostPreview) {
              return LocaleController.formatSmallDateChat(message.messageOwner.date) + ", " + LocaleController.getInstance().getFormatterDay().format((long) (message.messageOwner.date) * 1000);
          } else if (edited) {
@@ -33,7 +33,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePriva
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePrivateSeenView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePrivateSeenView.java
-@@ -90,7 +90,7 @@ public class MessagePrivateSeenView extends FrameLayout {
+@@ -89,7 +89,7 @@ public class MessagePrivateSeenView extends FrameLayout {
          addView(iconView, LayoutHelper.createFrame(24, 24, Gravity.LEFT | Gravity.CENTER_VERTICAL, 11, 0, 0, 0));
          int icon;
          if (type == TYPE_EDIT) {
@@ -42,7 +42,7 @@ index 0000000..0000000 100644
                  R.drawable.outline_message_time_24:
                  R.drawable.menu_edited_stamp;
          } else if (type == TYPE_FORWARD) {
-@@ -137,7 +137,7 @@ public class MessagePrivateSeenView extends FrameLayout {
+@@ -136,7 +136,7 @@ public class MessagePrivateSeenView extends FrameLayout {
              valueLayout.setAlpha(1f);
              loadingView.setAlpha(0f);
              premiumTextView.setVisibility(View.GONE);

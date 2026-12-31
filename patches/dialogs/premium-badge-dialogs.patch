@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 7 Oct 2026 12:58:00 +0300
-Subject: Show premium badges in chat titles and dialogs
+Date: Thu, 31 Dec 2026 15:09:07 +0000
+Subject: dialogs/premium-badge-dialogs.patch
 
 ---
  .../main/java/org/telegram/messenger/MessagesController.java | 2 ++
@@ -13,27 +13,27 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -4814,6 +4814,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4844,6 +4844,7 @@ public class MessagesController extends BaseController implements NotificationCe
              return false;
          }
          com.xgram.helpers.LocalPremiumHelper.applyToSelfUser(user, currentAccount);
 +        com.xgram.helpers.badges.BadgeRegistry.applyTo(user);
          fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
-         TLRPC.User oldUser = users.get(user.id);
+         TLGen_User oldUser = users.get(user.id);
          if (oldUser == user && !force) {
-@@ -4969,6 +4970,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4999,6 +5000,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (chat == null) {
              return;
          }
 +        com.xgram.helpers.badges.BadgeRegistry.applyTo(chat);
-         TLRPC.Chat oldChat = chats.get(chat.id);
+         TLGen_Chat oldChat = chats.get(chat.id);
          if (oldChat == chat) {
              return;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
-@@ -1285,6 +1285,9 @@ public class AnimatedEmojiDrawable extends Drawable {
+@@ -1278,6 +1278,9 @@ public class AnimatedEmojiDrawable extends Drawable {
                      if (((AnimatedEmojiDrawable) drawables[0]).imageReceiver != null) {
                          ((AnimatedEmojiDrawable) drawables[0]).imageReceiver.setRoundRadius(dp(4));
                      }
@@ -43,7 +43,7 @@ index 0000000..0000000 100644
                      if (progress < 1) {
                          float scale = overshootInterpolator.getInterpolation(progress);
                          canvas.scale(scale, scale, bounds.centerX(), bounds.centerY());
-@@ -1564,4 +1567,4 @@ public class AnimatedEmojiDrawable extends Drawable {
+@@ -1557,4 +1560,4 @@ public class AnimatedEmojiDrawable extends Drawable {
              }
          }
      }
@@ -54,7 +54,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2990,7 +2990,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2988,7 +2988,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
          Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
          statusDrawableGiftId = null;
@@ -63,7 +63,7 @@ index 0000000..0000000 100644
              final boolean isCollectible = user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible;
              statusDrawable.set(emojiStatusId, animated);
              statusDrawable.setParticles(isCollectible, animated);
-@@ -3005,7 +3005,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3003,7 +3003,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  showSelectStatusDialog();
              });
              SelectAnimatedEmojiDialog.preload(currentAccount);

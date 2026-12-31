@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 24 Aug 2026 02:18:56 +0300
-Subject: publish album name in media session metadata for streamed music
+Date: Thu, 31 Dec 2026 14:35:27 +0000
+Subject: bugfix/music-session-album.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MediaController.java  | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -1963,6 +1963,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -1824,6 +1824,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                          try {
                              File cacheFile = FileLoader.getInstance(UserConfig.selectedAccount).getPathToMessage(playingMessageObject.messageOwner);
                              audioInfo = AudioInfo.getAudioInfo(cacheFile);

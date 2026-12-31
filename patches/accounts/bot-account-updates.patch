@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 16 Oct 2026 02:27:47 +0300
-Subject: bot account updates after long gap
+Date: Thu, 31 Dec 2026 15:17:03 +0000
+Subject: accounts/bot-account-updates.patch
 
 ---
  .../main/java/org/telegram/messenger/MessagesController.java | 5 +++++
@@ -11,9 +11,9 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -15220,6 +15220,11 @@ public class MessagesController extends BaseController implements NotificationCe
-                 TLRPC.updates_Difference res = (TLRPC.updates_Difference) response;
-                 if (res instanceof TLRPC.TL_updates_differenceTooLong) {
+@@ -15337,6 +15337,11 @@ public class MessagesController extends BaseController implements NotificationCe
+                 TLGen_updates_Difference res = (TLGen_updates_Difference) response;
+                 if (res instanceof TLGen_updates_Difference_differenceTooLong) {
                      AndroidUtilities.runOnUIThread(() -> {
 +                        if (com.xgram.helpers.accounts.BotAccountHelper.applyDifferenceTooLong(currentAccount, res.pts, date, qts)) {
 +                            gettingDifference = false;

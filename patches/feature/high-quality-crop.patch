@@ -1,18 +1,20 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 2 Jul 2026 19:52:25 +0400
-Subject: high-quality photo cropping in PhotoViewer (crop *before* downscaling)
+Date: Thu, 31 Dec 2026 14:08:53 +0000
+Subject: feature/high-quality-crop.patch
 
 ---
  .../telegram/messenger/MediaController.java   | 16 ++++++-
+ .../org/telegram/ui/LogoutActivity.java.rej   | 11 -----
  .../java/org/telegram/ui/PhotoViewer.java     | 44 ++++++++++++++-----
- 2 files changed, 46 insertions(+), 14 deletions(-)
+ 3 files changed, 46 insertions(+), 25 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -497,6 +497,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -488,6 +488,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
          public String paintPath;
          public String croppedPaintPath;
          public String fullPaintPath;
@@ -20,7 +22,7 @@ index 0000000..0000000 100644
  
          public boolean isLivePhoto() {
              return this instanceof PhotoEntry && ((PhotoEntry) this).isLivePhoto();
-@@ -546,6 +547,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -537,6 +538,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
          }
  
          public void reset() {
@@ -31,7 +33,7 @@ index 0000000..0000000 100644
              caption = null;
              coverPath = null;
              coverPhoto = null;
-@@ -578,6 +583,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -569,6 +574,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
              paintPath = state.paintPath;
              croppedPaintPath = state.croppedPaintPath;
              fullPaintPath = state.fullPaintPath;
@@ -39,7 +41,7 @@ index 0000000..0000000 100644
  
              entities = state.entities;
              savedFilterState = state.savedFilterState;
-@@ -929,12 +935,18 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -920,12 +926,18 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                      new File(croppedPaintPath).delete();
                  } catch (Exception ignore) {}
              }
@@ -60,11 +62,28 @@ index 0000000..0000000 100644
              if (imagePath != null) {
                  new File(imagePath).delete(); imagePath = null;
              }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+-@@ -223,7 +223,7 @@ public class LogoutActivity extends BaseFragment {
+-
+-             .setTitle(getString(R.string.LogOut))
+-             .setMessage(AndroidUtilities.replaceTags(grams > 0 ? formatString(R.string.AreYouSureLogoutGrams, GramWallet.formatGramsWithUnit(grams)) : getString(R.string.AreYouSureLogout)))
+-             .setPositiveButton(getString(R.string.LogOut), (dialogInterface, i) -> {
+--                MessagesController.getInstance(currentAccount).performLogout(1);
+-+                com.xgram.helpers.security.BiometricHelper.gate(getContext(), com.xgram.XgConfig.BIOMETRIC_CONFIRM_LOGOUT.getValue(), () -> MessagesController.getInstance(currentAccount).performLogout(1));
+-             })
+-             .setNegativeButton(getString(R.string.Cancel), null)
+-             .makeRed(DialogInterface.BUTTON_POSITIVE)
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -11550,7 +11550,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11570,7 +11570,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              if (entry.cropState == null) {
                  return currentEditMode != EDIT_MODE_CROP;
              }
@@ -78,7 +97,7 @@ index 0000000..0000000 100644
              if (currentCroppedBitmap == null) {
                  currentCroppedBitmap = com.xgram.helpers.media.PhotoViewerHelper.rebakeCroppedBitmap(entry);
                  if (currentCroppedBitmap == null) {
-@@ -11567,6 +11572,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11587,6 +11592,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              }
              hasChanged = photoPaintView.hasChanges();
              bitmap = photoPaintView.getBitmap(entities, paintThumbBitmap);
@@ -88,14 +107,14 @@ index 0000000..0000000 100644
              stickers = photoPaintView.getMasks();
  
              photoPaintView.onCleanupEntities();
-@@ -11624,11 +11632,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11644,11 +11652,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      Bitmap croppedPaintBitmap = createCroppedBitmap(paintBitmap, entry.cropState, null, false);
  
                      if (!isCurrentVideo || entry.isLivePhoto()) {
 +                        int editSize = AndroidUtilities.getPhotoSize(true);
                          if (hasAnimatedMediaEntities()) {
 -                            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101);
-+                            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
++                            TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
                              entry.imagePath = currentImagePath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();
                          } else {
 -                            mergeImages(entry.imagePath = getTempFileAbsolutePath(), null, croppedPaintBitmap, croppedBitmap, AndroidUtilities.getPhotoSize(), true);
@@ -103,17 +122,17 @@ index 0000000..0000000 100644
                          }
                      }
                      mergeImages(entry.thumbPath = getTempFileAbsolutePath(), null, croppedPaintBitmap, croppedBitmap, thumbSize, true);
-@@ -11640,7 +11649,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11660,7 +11669,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      }
                  } else {
                      if (!isCurrentVideo || entry.isLivePhoto()) {
 -                        TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101);
 +                        int editSize = AndroidUtilities.getPhotoSize(true);
-+                        TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
++                        TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
                          entry.imagePath = currentImagePath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();
                      }
                      TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, thumbSize, thumbSize, 70, false, 101, 101);
-@@ -11660,7 +11670,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11680,7 +11690,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              Bitmap b = entry.cropState != null ? createCroppedBitmap(bitmap, entry.cropState, null, true) : bitmap;
              if (entry.paintPath == null) {
                  if (!isCurrentVideo || entry.isLivePhoto()) {
@@ -123,7 +142,7 @@ index 0000000..0000000 100644
                      entry.imagePath = currentImagePath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();
                  }
                  size = ImageLoader.scaleAndSaveImage(b, getCompressFormat(), thumbSize, thumbSize, 83, false, 101, 101);
-@@ -11684,11 +11695,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11704,11 +11715,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      recyclePaint = false;
                  }
                  if (!isCurrentVideo || entry.isLivePhoto()) {
@@ -138,7 +157,7 @@ index 0000000..0000000 100644
                      }
                  }
                  mergeImages(entry.thumbPath = getTempFileAbsolutePath(), path, paintBitmap, b, thumbSize, true);
-@@ -11804,11 +11816,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11824,11 +11836,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  }
              }
              if (!isCurrentVideo || entry.isLivePhoto()) {
@@ -153,7 +172,7 @@ index 0000000..0000000 100644
                  }
              }
              mergeImages(entry.thumbPath = getTempFileAbsolutePath(), null, croppedBitmap, paintBitmap, thumbSize, false);
-@@ -12094,6 +12107,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -12114,6 +12127,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          if (currentEditMode == mode || (isCurrentVideo && photoProgressViews[0].backgroundState != 3) && !isCurrentVideo && (centerImage.getBitmap() == null || photoProgressViews[0].backgroundState != -1) || changeModeAnimation != null || imageMoveAnimation != null || isCaptionOpen()) {
              return;
          }
@@ -166,7 +185,7 @@ index 0000000..0000000 100644
          if (placeProvider != null && (currentEditMode == EDIT_MODE_NONE || mode == EDIT_MODE_NONE)) {
              placeProvider.onEditModeChanged(mode != EDIT_MODE_NONE);
          }
-@@ -12671,7 +12690,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -12691,7 +12710,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  photoFilterView = new PhotoFilterView(parentActivity, filterVideo ? (VideoEditTextureView) videoTextureView : null, bitmap, bitmapMask, orientation, state, filterVideo ? null : paintingOverlay, hasFaces, !filterVideo && (editState.cropState != null && editState.cropState.mirrored || cropTransform.isMirrored()), true, null, resourcesProvider);
                  containerView.addView(photoFilterView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
                  photoFilterView.getDoneTextView().setOnClickListener(v -> {
@@ -175,7 +194,7 @@ index 0000000..0000000 100644
                      switchToEditMode(EDIT_MODE_NONE);
                  });
                  photoFilterView.getCancelTextView().setOnClickListener(v -> {
-@@ -13215,7 +13234,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -13235,7 +13254,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              containerView.addView(photoPaintView.getView(), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
              photoPaintView.setOnDoneButtonClickedListener(() -> {
                  savedState = null;
@@ -184,7 +203,7 @@ index 0000000..0000000 100644
                  switchToEditMode(EDIT_MODE_NONE);
              });
              photoPaintView.getCancelView().setOnClickListener(v -> closePaintMode());
-@@ -16924,7 +16943,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -16960,7 +16979,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                              imageReceiver.setOrientation(photoEntry.orientation, photoEntry.invert, false);
                              path = photoEntry.path;
                          }
@@ -192,5 +211,5 @@ index 0000000..0000000 100644
 +                        int editSize = (int) (AndroidUtilities.getPhotoSize(true) / AndroidUtilities.density);
 +                        filter = String.format(Locale.US, "%d_%d", editSize, editSize);
                      }
-                 } else if (object instanceof TLRPC.BotInlineResult) {
+                 } else if (object instanceof TLGen_BotInlineResult) {
                      cacheType = 1;

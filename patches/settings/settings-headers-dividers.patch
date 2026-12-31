@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 1 Nov 2026 22:29:32 +0200
-Subject: settings headers in card and hide dividers
+Date: Thu, 31 Dec 2026 15:28:09 +0000
+Subject: settings/settings-headers-dividers.patch
 
 ---
  .../java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java | 5 +++++
@@ -36,7 +36,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalAda
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalAdapter.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalAdapter.java
-@@ -608,6 +608,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
+@@ -609,6 +609,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
      }
  
      private boolean hasDivider(int position) {
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
          if (com.xgram.helpers.theme.M3SectionsHelper.isEnabled() && listView != null && listView.hasSections()) return false;
          UItem item = getItem(position);
          UItem nextItem = getItem(position + 1);
-@@ -615,7 +616,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
+@@ -616,7 +617,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
      }
  
      public static boolean isShadow(int viewType) {
@@ -53,7 +53,7 @@ index 0000000..0000000 100644
          if (viewType >= UItem.factoryViewTypeStartsWith) {
              UItem.UItemFactory<?> factory = UItem.findFactory(viewType);
              return factory != null && factory.isShadow();
-@@ -645,7 +646,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
+@@ -646,7 +647,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
              com.xgram.helpers.theme.M3SectionsHelper.markMerged(
                  holder.itemView,
                  item.pad > 0,

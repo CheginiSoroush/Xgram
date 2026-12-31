@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 18 Oct 2026 15:34:45 +0300
-Subject: fix media lost after restart when saved to public dir
+Date: Thu, 31 Dec 2026 15:19:17 +0000
+Subject: media/public-media-lookup.patch
 
 ---
  .../org/telegram/messenger/FileLoader.java    | 49 ++++++++++++++++++-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java 
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
-@@ -261,6 +261,36 @@ public class FileLoader extends BaseController {
+@@ -262,6 +262,36 @@ public class FileLoader extends BaseController {
          return mediaDirs.get(type);
      }
  
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
      public static File getDirectory(int type) {
          File dir = mediaDirs.get(type);
          if (dir == null && type != FileLoader.MEDIA_DIR_CACHE) {
-@@ -778,9 +808,15 @@ public class FileLoader extends BaseController {
+@@ -787,9 +817,15 @@ public class FileLoader extends BaseController {
          f = new File(getDirectory(MEDIA_DIR_IMAGE), fileName);
          if (f.exists()) return f;
  
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
          f = new File(getDirectory(MEDIA_DIR_FILES), fileName);
          if (f.exists()) return f;
  
-@@ -972,6 +1008,16 @@ public class FileLoader extends BaseController {
+@@ -981,6 +1017,16 @@ public class FileLoader extends BaseController {
                          }
                      }
  
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
                      if (saveCustomPath) {
                          operation.pathSaveData = new FilePathDatabase.PathData(documentId, dcId, type);
                      }
-@@ -1458,7 +1504,8 @@ public class FileLoader extends BaseController {
+@@ -1467,7 +1513,8 @@ public class FileLoader extends BaseController {
                  return new File(path);
              }
          }
@@ -96,7 +96,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -12408,6 +12408,9 @@ public class MessageObject {
+@@ -12636,6 +12636,9 @@ public class MessageObject {
                  if (!mediaExists) {
                      mediaExists = FilePathDatabase.fileExists(file);
                  }

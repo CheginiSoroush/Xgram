@@ -1,18 +1,18 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: xmogdemaybe <xmogdelegenda@gmail.com>
-Date: Fri, 13 Nov 2026 01:01:04 +0200
-Subject: Add zoom-ratio API to the round recorder engine
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 15:35:04 +0000
+Subject: media/round-video-zoom-ratio.patch
 
 ---
- .../round/RoundVideoCameraController.java     | 40 +++++++++++++++++--
- .../recorder/round/RoundVideoSession.java     | 32 ++++++++++++++-
- 2 files changed, 67 insertions(+), 5 deletions(-)
+ .../round/RoundVideoCameraController.java     | 40 ++++++++++++--
+ .../recorder/round/RoundVideoSession.java     | 53 ++++++++++++++++++-
+ 2 files changed, 88 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -138,7 +138,8 @@ final class RoundVideoCameraController {
+@@ -145,7 +145,8 @@ final class RoundVideoCameraController {
      private static final int MAXIMUM_SOURCE_SHORT_SIDE = 1088;
      private static final int MAXIMUM_SOURCE_LONG_SIDE = 1920;
      private static final int MAXIMUM_CROP_OVERSIZE_PERCENT = 15;
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
      private static final long FRAME_METRICS_PERIOD_NS = 5_000_000_000L;
      private static final long FRAME_GAP_WARNING_NS = 50_000_000L;
      private static final long FRAME_GAP_SEVERE_NS = 100_000_000L;
-@@ -188,6 +189,9 @@ final class RoundVideoCameraController {
+@@ -195,6 +196,9 @@ final class RoundVideoCameraController {
      private long timelineOffsetUs;
      private volatile float zoomProgress;
      private float maximumZoomRatio = 1f;
@@ -30,9 +30,9 @@ index 0000000..0000000 100644
 +    private volatile float minimumZoomRatio = 1f;
 +    private volatile float requestedZoomRatio = Float.NaN;
      private boolean torchEnabled;
-     private volatile float requestedExposureEv;
-     private volatile boolean aeLocked = com.xgram.XgConfig.ROUND_RECORDER_LOCK_EXPOSURE.getValue();
-@@ -382,6 +386,7 @@ final class RoundVideoCameraController {
+     private boolean standbyTorchEnabled;
+     private boolean torchVerificationPending;
+@@ -508,6 +512,7 @@ final class RoundVideoCameraController {
  
      boolean setZoom(float progress) {
          zoomProgress = clamp(progress, 0f, 1f);
@@ -40,7 +40,7 @@ index 0000000..0000000 100644
          Handler handler = cameraHandler;
          if (!active || handler == null) return false;
          handler.removeCallbacks(applyZoomRunnable);
-@@ -389,6 +394,24 @@ final class RoundVideoCameraController {
+@@ -515,6 +520,24 @@ final class RoundVideoCameraController {
          return true;
      }
  
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
      boolean setTorchEnabled(boolean enabled) {
          Handler handler = cameraHandler;
          if (!active || handler == null) return false;
-@@ -636,7 +659,7 @@ final class RoundVideoCameraController {
+@@ -759,7 +782,7 @@ final class RoundVideoCameraController {
       * concurrently, so the first zoom ends dual-active and is applied once the standby closed.
       */
      private void applyZoomRequest() {
@@ -74,15 +74,15 @@ index 0000000..0000000 100644
              if (!active || switchingCamera || captureSession == null
                      || !activeDualSessionConfigured) {
                  return;
-@@ -898,6 +921,7 @@ final class RoundVideoCameraController {
-         torchEnabled = false;
+@@ -1048,6 +1071,7 @@ final class RoundVideoCameraController {
+         standbyTorchEnabled = false;
          torchVerificationPending = false;
          zoomProgress = 0f;
 +        requestedZoomRatio = Float.NaN;
          callback.onCameraSwitchStarted(facing);
          cameraSwitchStartedNs = SystemClock.elapsedRealtimeNanos();
          diagnostics.log("camera device switch started: from=" + activeFacing + ", to=" + facing);
-@@ -1977,7 +2001,7 @@ final class RoundVideoCameraController {
+@@ -2131,7 +2155,7 @@ final class RoundVideoCameraController {
  
      private void applyZoom(@NonNull CaptureRequest.Builder builder) {
          // Zoom is applied only after dual-active ended, see applyZoomRequest().
@@ -91,7 +91,7 @@ index 0000000..0000000 100644
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
              Range<Float> range = characteristics == null
                      ? null
-@@ -2144,6 +2168,7 @@ final class RoundVideoCameraController {
+@@ -2298,6 +2322,7 @@ final class RoundVideoCameraController {
          sourceCropSize = pair.cropSize;
          activeCameraResolution = pair.cameraResolution;
          maximumZoomRatio = readMaximumZoomRatio(selectedCharacteristics);
@@ -99,7 +99,7 @@ index 0000000..0000000 100644
          long recordingMinFrameDurationNs = getMinimumFrameDurationNs(
                  selectedCharacteristics,
                  recordingSize
-@@ -2209,6 +2234,7 @@ final class RoundVideoCameraController {
+@@ -2363,6 +2388,7 @@ final class RoundVideoCameraController {
          activeFpsRange = selection.fpsRange;
          regularFallbackPair = selection.regularFallbackPair;
          maximumZoomRatio = selection.maximumZoomRatio;
@@ -107,7 +107,7 @@ index 0000000..0000000 100644
          frameRateFallbackAttempted = false;
          resetCaptureFpsMeasurement();
      }
-@@ -2356,6 +2382,14 @@ final class RoundVideoCameraController {
+@@ -2517,6 +2543,14 @@ final class RoundVideoCameraController {
          return clamp(maximum, 1f, MAXIMUM_UI_ZOOM_RATIO);
      }
  
@@ -126,7 +126,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-@@ -422,6 +422,8 @@ public final class RoundVideoSession {
+@@ -442,6 +442,8 @@ public final class RoundVideoSession {
          private final FrameRate activeFrameRate;
          private final FlashType flashType;
          private final float maximumZoomRatio;
@@ -135,7 +135,7 @@ index 0000000..0000000 100644
  
          private CameraCapabilities(
                  CameraFacing requestedFacing,
-@@ -431,7 +433,8 @@ public final class RoundVideoSession {
+@@ -451,7 +453,8 @@ public final class RoundVideoSession {
                  FrameRate requestedFrameRate,
                  FrameRate activeFrameRate,
                  FlashType flashType,
@@ -145,7 +145,7 @@ index 0000000..0000000 100644
          ) {
              this.requestedFacing = requestedFacing;
              this.activeFacing = activeFacing;
-@@ -441,6 +444,7 @@ public final class RoundVideoSession {
+@@ -461,6 +464,7 @@ public final class RoundVideoSession {
              this.activeFrameRate = activeFrameRate;
              this.flashType = flashType;
              this.maximumZoomRatio = maximumZoomRatio;
@@ -153,7 +153,7 @@ index 0000000..0000000 100644
          }
  
          /** Returns the camera requested for the current or next segment. */
-@@ -467,6 +471,9 @@ public final class RoundVideoSession {
+@@ -487,6 +491,9 @@ public final class RoundVideoSession {
          /** Returns the maximum zoom ratio exposed by the normalized zoom control. */
          public float getMaximumZoomRatio() { return maximumZoomRatio; }
  
@@ -163,34 +163,55 @@ index 0000000..0000000 100644
          /** Returns whether the configured camera supports zoom. */
          public boolean isZoomSupported() { return maximumZoomRatio > 1f; }
      }
-@@ -773,6 +780,26 @@ public final class RoundVideoSession {
-         return cameraController.setZoom(zoomProgress);
+@@ -978,6 +985,47 @@ public final class RoundVideoSession {
+         cameraController.setStandbyTorchEnabled(on && target == CameraFacing.BACK && target != activeFacing);
      }
  
-+    // xgram: zoom-ratio API для слайдера зуму; ratio нижче 1 потрапляє в ультраширик, якщо камера дозволяє
-+
-+    /** Applies an absolute zoom ratio clamped to the camera's zoom-ratio range. */
++    /** Applies exposure compensation in human EV units, ignoring stops the camera cannot reach. */
 +    @MainThread
-+    public boolean setZoomRatio(float ratio) {
++    public boolean setExposureEv(float ev) {
 +        requireMainThread();
 +        if (state != State.RECORDING || cameraSwitching) return false;
-+        return cameraController.setZoomRatio(ratio);
++        return cameraController.setExposureEv(ev);
 +    }
 +
-+    /** Returns the zoom ratio currently requested from the camera. */
-+    public float getZoomRatio() {
-+        return cameraController.getZoomRatio();
++    /** Returns the exposure compensation currently requested from the camera. */
++    public float getExposureEv() {
++        return cameraController.getExposureEv();
 +    }
 +
-+    /** Returns the minimum zoom ratio exposed by the zoom-ratio control. */
-+    public float getMinimumZoomRatio() {
-+        return cameraController.getMinimumZoomRatio();
++    /** Freezes auto-exposure for the rest of the recording. */
++    @MainThread
++    public boolean setAeLocked(boolean locked) {
++        requireMainThread();
++        if (state != State.RECORDING || cameraSwitching) return false;
++        return cameraController.setAeLocked(locked);
 +    }
 +
-     /** Enables the rear torch or requests front-camera screen flash. */
++    /** Returns whether auto-exposure is frozen. */
++    public boolean isAeLocked() {
++        return cameraController.isAeLocked();
++    }
++
++    /** Returns whether the configured camera faces the user. */
++    public boolean isFrontFacing() {
++        return cameraController.isFrontFacing();
++    }
++
++    /** Returns the device compensation range, or null when the camera has no exposure control. */
++    public @Nullable Range<Integer> getExposureCompensationRange() {
++        return cameraController.getExposureCompensationRange();
++    }
++
++    /** Returns the device compensation step, or null when the camera has no exposure control. */
++    public @Nullable Rational getExposureCompensationStep() {
++        return cameraController.getExposureCompensationStep();
++    }
++
+     /** Finalizes the selected recording and optionally removes its audio track. */
      @MainThread
-     public boolean setFlashEnabled(boolean enabled) {
-@@ -1497,7 +1524,8 @@ public final class RoundVideoSession {
+     public boolean finish(boolean includeAudio) {
+@@ -1737,7 +1785,8 @@ public final class RoundVideoSession {
                  requestedFrameRate,
                  activeFrameRate,
                  flashType,

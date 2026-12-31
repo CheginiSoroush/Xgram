@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -2259,6 +2259,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2258,6 +2258,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
              return 0;
          }
          int sendResult = 0;
@@ -25,7 +25,7 @@ index 0000000..0000000 100644
          long myId = getUserConfig().getClientUserId();
          boolean isChannel = false;
          if (!DialogObject.isEncryptedDialog(peer)) {
-@@ -4496,6 +4502,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -4489,6 +4495,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                  sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
          String message = sendMessageParams.message;
@@ -33,27 +33,27 @@ index 0000000..0000000 100644
          String caption = sendMessageParams.caption;
          TLRPC.MessageMedia location = sendMessageParams.location;
          TLRPC.TL_photo photo = sendMessageParams.photo;
-@@ -7817,6 +7824,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -7815,6 +7822,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
      }
  
-     protected void performSendMessageRequestMulti(final TLObject request, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, final ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled) {
+     protected void performSendMessageRequestMulti(final TLMethod<?> request, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, final ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled) {
 +        com.xgram.helpers.security.GhostScheduleHelper.keepAhead(currentAccount, request, scheduled);
          for (int a = 0, size = msgObjs.size(); a < size; a++) {
              putToSendingMessages(msgObjs.get(a).messageOwner, scheduled);
          }
-@@ -8166,6 +8174,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -8164,6 +8172,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
      }
  
-     protected void performSendMessageRequest(final TLObject req, final MessageObject msgObj, final String originalPath, DelayedMessage parentMessage, boolean check, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled) {
+     protected void performSendMessageRequest(final TLMethod<?> req, final MessageObject msgObj, final String originalPath, DelayedMessage parentMessage, boolean check, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled) {
 +        com.xgram.helpers.security.GhostScheduleHelper.keepAhead(currentAccount, req, scheduled);
-         if (req instanceof TLRPC.TL_messages_addPollAnswer) {
-             TLRPC.TL_messages_addPollAnswer r = (TLRPC.TL_messages_addPollAnswer) req;
+         if (req instanceof TLMethod_messages_addPollAnswer) {
+             TLMethod_messages_addPollAnswer r = (TLMethod_messages_addPollAnswer) req;
              if (r.answer.input_media instanceof TLRPC.TL_inputMediaUploadedDocument || r.answer.input_media instanceof TLRPC.TL_inputMediaUploadedPhoto) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -24123,6 +24123,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -24523,6 +24523,7 @@ public class ChatActivity extends BaseFragment implements
              long did = (Long) args[0];
              ArrayList<MessageObject> arr = (ArrayList<MessageObject>) args[1];
              if (isInsideContainer) return;

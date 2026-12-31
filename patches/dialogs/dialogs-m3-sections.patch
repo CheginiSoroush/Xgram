@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 4 Nov 2026 12:49:36 +0200
-Subject: Material 3 sections in dialogs
+Date: Thu, 31 Dec 2026 15:32:42 +0000
+Subject: dialogs/dialogs-m3-sections.patch
 
 ---
  .../src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java | 1 +
@@ -24,7 +24,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2023,7 +2023,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2021,7 +2021,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              canvas.save();
                          }
                          canvas.translate(view.getX(), view.getY());
@@ -33,7 +33,7 @@ index 0000000..0000000 100644
                          view.draw(canvas);
                          canvas.restore();
                      }
-@@ -4178,6 +4178,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4176,6 +4176,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              viewPage.listView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA);
              viewPage.listView.setClipToPadding(false);
              viewPage.listView.setPivotY(0);

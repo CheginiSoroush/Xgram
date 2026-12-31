@@ -1,21 +1,68 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 7 Oct 2026 12:57:44 +0300
-Subject: keep screen on while recording
+Date: Thu, 31 Dec 2026 15:16:58 +0000
+Subject: media/keep-screen-on-recording.patch
 
 ---
- .../java/org/telegram/ui/Components/ChatActivityEnterView.java   | 1 +
- 1 file changed, 1 insertion(+)
+ .../org/telegram/ui/ChatActivity.java.rej     | 21 -------------------
+ .../ui/Components/ChatActivityEnterView.java  |  1 +
+ .../Components/ChatActivityEnterView.java.rej | 10 +++++++++
+ 3 files changed, 11 insertions(+), 21 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+-@@ -9801,7 +9808,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-         hint3MessageObject.contentType = 1;
+-     }
+- 
+--    private void updateFilteredMessages(boolean notify) {
+-+    public void updateFilteredMessages(boolean notify) {
+-         ArrayList<MessageObject> results = new ArrayList<>(MediaDataController.getInstance(currentAccount).getFoundMessageObjects());
+-         if (filteredMessagesDict == null) {
+-             filteredMessagesDict = new LongSparseArray<>();
+-@@ -46323,7 +46399,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-         int lastBottom;
+-     }
+- 
+--    private class RecyclerListViewInternal extends RecyclerListView implements StoriesListPlaceProvider.ClippedView {
+-+    public class RecyclerListViewInternal extends RecyclerListView implements StoriesListPlaceProvider.ClippedView {
+-         public RecyclerListViewInternal(Context context, ThemeDelegate themeDelegate) {
+-             super(context, themeDelegate);
+-         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -13524,6 +13524,7 @@ public class ChatActivityEnterView extends FrameLayout implements
-     protected void updateRecordInterface(int recordState, boolean animated) {
+@@ -14132,6 +14132,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+         }
          sendAppearSuppressUntil = SystemClock.uptimeMillis() + 1500; // [DICTATION]
          voiceLiveOnRecordState(recordState); // [VOICE-LIVE]
 +        com.xgram.helpers.chat.VoiceRecorderHelper.onRecordState(this, recordState);
          if (moveToSendStateRunnable != null) {
              AndroidUtilities.cancelRunOnUIThread(moveToSendStateRunnable);
              moveToSendStateRunnable = null;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+@@ -0,0 +1,10 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
++@@ -13524,6 +13524,7 @@ public class ChatActivityEnterView extends FrameLayout implements
++
++     protected void updateRecordInterface(int recordState, boolean animated) {
++         sendAppearSuppressUntil = SystemClock.uptimeMillis() + 1500; // [DICTATION]
++         voiceLiveOnRecordState(recordState); // [VOICE-LIVE]
+++        com.xgram.helpers.chat.VoiceRecorderHelper.onRecordState(this, recordState);
++         if (moveToSendStateRunnable != null) {
++             AndroidUtilities.cancelRunOnUIThread(moveToSendStateRunnable);
++             moveToSendStateRunnable = null;

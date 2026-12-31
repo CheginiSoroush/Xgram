@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 4 Jul 2026 03:43:31 +0400
-Subject: fix blurry filtered images decoded below the requested size
+Date: Thu, 31 Dec 2026 14:11:02 +0000
+Subject: bugfix/image-filter-downsample.patch
 
 ---
  .../src/main/java/org/telegram/messenger/ImageLoader.java     | 4 ++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -1361,9 +1361,9 @@ public class ImageLoader {
+@@ -1363,9 +1363,9 @@ public class ImageLoader {
                              opts.inJustDecodeBounds = false;
                              if (scaleFactor > 1.0f && (photoW > w_filter || photoH > h_filter)) {
                                  int sample = 1;

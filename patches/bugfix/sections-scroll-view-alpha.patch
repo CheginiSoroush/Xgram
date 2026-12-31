@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 31 Aug 2026 05:04:53 +0400
-Subject: respect container alpha when drawing section backgrounds
+Date: Thu, 31 Dec 2026 14:42:16 +0000
+Subject: bugfix/sections-scroll-view-alpha.patch
 
 ---
  .../org/telegram/ui/Components/SectionsScrollView.java    | 8 ++++++--

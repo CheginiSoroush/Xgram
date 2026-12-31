@@ -36,8 +36,8 @@ index 0000000..0000000 100644
 +import org.telegram.messenger.SharedConfig;
  import org.telegram.messenger.UserConfig;
  import org.telegram.tgnet.TLRPC;
- import org.telegram.ui.ActionBar.Theme;
-@@ -60,6 +64,37 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+ import org.telegram.tlgen.*;
+@@ -61,6 +65,37 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      private BackupImageView backupImageView;
      private Theme.ResourcesProvider resourcesProvider;
      private final Paint paintCounterBackground = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -75,7 +75,7 @@ index 0000000..0000000 100644
      private final AnimatedTextView.AnimatedTextDrawable counter;
  
      private static final int ANIMATOR_ID_IS_SELECTED = 0;
-@@ -172,6 +207,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -173,6 +208,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
              M3MainTabsHelper.drawIndicator(canvas, paintCounterBackground, viewWidth, colorSelected, selectedFactor);
          }
  
@@ -92,7 +92,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -438,6 +438,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -439,6 +439,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                      return;
                  }
  

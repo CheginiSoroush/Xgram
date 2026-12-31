@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 10 Apr 2026 05:03:51 +0300
-Subject: disable the "only show go to bottom button when scrolling up" behavior in chat
+Date: Thu, 31 Dec 2026 13:16:37 +0000
+Subject: debloat/always-show-go-to-down.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java  | 12 +++++++++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -7106,7 +7106,13 @@ public class ChatActivity extends BaseFragment implements
+@@ -7076,7 +7076,13 @@ public class ChatActivity extends BaseFragment implements
                                  }
                              }
                          } else {
@@ -26,7 +26,7 @@ index 0000000..0000000 100644
                                  totalDy += dy;
                                  if (totalDy < -scrollValue) {
                                      canShowPagedownButton = false;
-@@ -16478,6 +16484,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -16582,6 +16588,10 @@ public class ChatActivity extends BaseFragment implements
              }
              chatLayoutManager.scrollToPositionWithOffset(position, 0);
              chatListView.stopScroll();

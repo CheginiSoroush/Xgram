@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 24 Oct 2026 20:10:15 +0400
-Subject: show own account in members list when members are hidden
+Date: Thu, 31 Dec 2026 15:21:31 +0000
+Subject: bugfix/hidden-members-self.patch
 
 ---
  .../java/org/telegram/ui/ProfileActivity.java | 48 +++++++++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -511,6 +511,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -509,6 +509,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      private boolean loadingUsers;
      private LongSparseArray<TLRPC.ChatParticipant> participantsMap = new LongSparseArray<>();
      private boolean usersEndReached;
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  
      private long banFromGroup;
      private float backwardTransitionFromExtraHeight;
-@@ -8530,10 +8531,56 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8191,10 +8192,56 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              loadingUsers = false;
              saveScrollPosition();
              updateListAnimated(true);
@@ -40,7 +40,7 @@ index 0000000..0000000 100644
 +                return;
 +            }
 +        }
-+        final TLRPC.ChatParticipant loaded = participantsMap.get(selfId);
++        final TLGen_ChatParticipant loaded = participantsMap.get(selfId);
 +        if (loaded != null) {
 +            chatInfo.participants.participants.add(loaded);
 +            saveScrollPosition();
@@ -51,15 +51,15 @@ index 0000000..0000000 100644
 +            return;
 +        }
 +        xg_loadingSelfParticipant = true;
-+        final TLRPC.TL_channels_getParticipant req = new TLRPC.TL_channels_getParticipant();
++        final TLMethod_channels_getParticipant req = new TLMethod_channels_getParticipant();
 +        req.channel = getMessagesController().getInputChannel(chatId);
 +        req.participant = getMessagesController().getInputPeer(selfId);
 +        final int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
 +            xg_loadingSelfParticipant = false;
-+            if (!(response instanceof TLRPC.TL_channels_channelParticipant) || participantsMap == null) {
++            if (!(response instanceof TLGen_channels_ChannelParticipant) || participantsMap == null) {
 +                return;
 +            }
-+            final TLRPC.TL_channels_channelParticipant res = (TLRPC.TL_channels_channelParticipant) response;
++            final TLGen_channels_ChannelParticipant res = (TLGen_channels_ChannelParticipant) response;
 +            getMessagesController().putUsers(res.users, false);
 +            getMessagesController().putChats(res.chats, false);
 +            final TLRPC.TL_chatChannelParticipant participant = new TLRPC.TL_chatChannelParticipant();
@@ -76,7 +76,7 @@ index 0000000..0000000 100644
      private AnimatorSet headerAnimatorSet;
      private AnimatorSet headerShadowAnimatorSet;
      private float mediaHeaderAnimationProgress;
-@@ -10215,6 +10262,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9860,6 +9907,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (currentChat.megagroup && (loadChannelParticipants || !byChannelUsers)) {
                      getChannelParticipants(true);
                  }

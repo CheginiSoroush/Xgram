@@ -1,28 +1,30 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 15:43:20 +0200
-Subject: Send videos and photos in HD
+Date: Thu, 31 Dec 2026 15:26:04 +0000
+Subject: media/send-videos-hd.patch
 
 ---
- .../src/main/java/org/telegram/messenger/MediaController.java | 4 ++--
- .../main/java/org/telegram/messenger/SendMessagesHelper.java  | 4 ++--
- TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java  | 3 +++
- 3 files changed, 7 insertions(+), 4 deletions(-)
+ .../java/org/telegram/messenger/MediaController.java   |  4 ++--
+ .../org/telegram/messenger/SendMessagesHelper.java     |  4 ++--
+ .../messenger/video/MediaCodecVideoConvertor.java.rej  | 10 ----------
+ .../src/main/java/org/telegram/ui/PhotoViewer.java     |  3 +++
+ 4 files changed, 7 insertions(+), 14 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -973,7 +973,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -964,7 +964,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                  }
              }
              if (fullPaintPath == null) {
 -                TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(b, compressFormat, AndroidUtilities.getPhotoSize(highQuality), AndroidUtilities.getPhotoSize(highQuality), highQuality ? 99 : 87, false, 101, 101);
-+                TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(b, compressFormat, AndroidUtilities.getPhotoSize(highQuality), AndroidUtilities.getPhotoSize(highQuality), 87, false, 101, 101);
++                TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(b, compressFormat, AndroidUtilities.getPhotoSize(highQuality), AndroidUtilities.getPhotoSize(highQuality), 87, false, 101, 101);
                  imagePath = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(size, true).toString();
              } else {
                  Bitmap paintBitmap;
-@@ -994,7 +994,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -985,7 +985,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                      canvas.drawBitmap(paintBitmap, 0, 0, bitmapPaint);
  
                      imagePath = getTempFileAbsolutePath();
@@ -35,7 +37,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -9501,7 +9501,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -9497,7 +9497,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
              sizes.add(size);
          }
          if (highQuality) {
@@ -53,11 +55,27 @@ index 0000000..0000000 100644
              selectedCompression = compressionsCount;
          }
          boolean needCompress = false;
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
+-@@ -3,6 +3,7 @@ package org.telegram.messenger.video;
+-
+- import android.annotation.TargetApi;
+- import android.media.MediaCodec;
+- import android.media.MediaCodecInfo;
+-+import android.media.MediaCodecList;
+- import android.media.MediaExtractor;
+- import android.media.MediaFormat;
+- import android.media.MediaMuxer;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -22336,6 +22336,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -22372,6 +22372,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      }
  
      private int selectCompression() {

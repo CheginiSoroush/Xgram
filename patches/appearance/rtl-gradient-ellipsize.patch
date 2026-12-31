@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 01:17:42 +0200
-Subject: Show the logical start of truncated RTL text in gradient-ellipsized views
+Date: Thu, 31 Dec 2026 15:26:04 +0000
+Subject: appearance/rtl-gradient-ellipsize.patch
 
 ---
  .../java/org/telegram/ui/ActionBar/SimpleTextView.java     | 7 ++++++-
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
      private float scrollingOffset;
      private long lastUpdateTime;
      private int currentScrollDelay;
-@@ -277,7 +278,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -282,7 +283,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
          if (forceEllipsizeByGradientLeft != null) {
              ellipsizeLeft = forceEllipsizeByGradientLeft;
          } else {
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
  //            ellipsizeLeft = getAlignment() == Layout.Alignment.ALIGN_NORMAL && LocaleController.isRTL || getAlignment() == Layout.Alignment.ALIGN_OPPOSITE && !LocaleController.isRTL;
          }
          if ((fadeEllpsizePaint == null || fadeEllpsizePaintWidth != dp(ellipsizeByGradientWidthDp) || ellipsizeByGradientLeft != ellipsizeLeft) && ellipsizeByGradient) {
-@@ -370,6 +371,10 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -375,6 +376,10 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  }
              }
              textDoesNotFit = textWidth + rightDrawableWidth > (width - paddingRight);

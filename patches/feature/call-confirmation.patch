@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 12 Apr 2026 16:37:02 +0300
-Subject: confirmation before calling
+Date: Thu, 31 Dec 2026 13:14:34 +0000
+Subject: feature/call-confirmation.patch
 
 ---
  .../telegram/ui/Components/voip/VoIPHelper.java  | 16 +++++++++++++++-
@@ -11,20 +11,20 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPHel
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPHelper.java
-@@ -74,7 +74,11 @@ public class VoIPHelper {
+@@ -73,7 +73,11 @@ public class VoIPHelper {
  
  	private static final int VOIP_SUPPORT_ID = 4244000;
  
--	public static void startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance) {
-+    public static void startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance) {
+-	public static void startCall(TLGen_User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLGen_UserFull userFull, AccountInstance accountInstance) {
++    public static void startCall(TLGen_User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLGen_UserFull userFull, AccountInstance accountInstance) {
 +        xg_startCall(user, videoCall, canVideoCall, activity, userFull, accountInstance, false);
 +    }
 +
-+	public static void xg_startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance, boolean confirmed) {
++	public static void xg_startCall(TLGen_User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLGen_UserFull userFull, AccountInstance accountInstance, boolean confirmed) {
  		if (accountInstance == null ? MessagesController.getInstance(UserConfig.selectedAccount).isFrozen() : accountInstance.getMessagesController().isFrozen()) {
  			AccountFrozenAlert.show(accountInstance == null ? UserConfig.selectedAccount : accountInstance.getCurrentAccount());
  			return;
-@@ -103,6 +107,16 @@ public class VoIPHelper {
+@@ -102,6 +106,16 @@ public class VoIPHelper {
  			return;
  		}
  

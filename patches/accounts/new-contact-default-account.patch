@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 24 Sep 2026 09:00:50 +0300
-Subject: don't crash saving a new contact on cloud-default devices
+Date: Thu, 31 Dec 2026 15:09:19 +0000
+Subject: accounts/new-contact-default-account.patch
 
 ---
  .../java/org/telegram/ui/NewContactBottomSheet.java  | 12 +++++++-----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java
-@@ -1340,10 +1340,8 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
+@@ -1341,10 +1341,8 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
          if (into != null) {
              builder.withValue(ContactsContract.RawContacts.ACCOUNT_TYPE, into.type);
              builder.withValue(ContactsContract.RawContacts.ACCOUNT_NAME, into.name);
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
  
          ops.add(builder.build());
  
-@@ -1355,7 +1353,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
+@@ -1356,7 +1354,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
              op = op.withValue(ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME, firstName);
          }
          if (!TextUtils.isEmpty(lastName)) {
@@ -32,7 +32,7 @@ index 0000000..0000000 100644
          }
          ops.add(op.build());
  
-@@ -1383,8 +1381,12 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
+@@ -1384,8 +1382,12 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
              final ContentResolver resolver = context.getContentResolver();
              resolver.applyBatch(ContactsContract.AUTHORITY, ops);
              return true;

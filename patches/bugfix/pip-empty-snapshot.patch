@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 20 Jun 2026 16:21:05 +0400
-Subject: hopefully fix pip opening with failed red snapshot
+Date: Thu, 31 Dec 2026 14:08:49 +0000
+Subject: bugfix/pip-empty-snapshot.patch
 
 ---
  .../telegram/messenger/AndroidUtilities.java  |  5 +--
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
-@@ -1144,12 +1144,13 @@ public class AndroidUtilities {
+@@ -1145,12 +1145,13 @@ public class AndroidUtilities {
      }
  
      @RequiresApi(api = Build.VERSION_CODES.N)
@@ -32,7 +32,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -6703,8 +6703,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -6721,8 +6721,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
                  if (usedSurfaceView) {
                      Bitmap toBitmap = Bitmap.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
                      });
                  } else {
                      Bitmap src = videoTextureView.getBitmap(videoTextureView.getWidth(), videoTextureView.getHeight());
-@@ -9164,8 +9168,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -9184,8 +9188,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      try {
                          if (usedSurfaceView) {
                              Bitmap toBitmap = Bitmap.createBitmap(bitmap);
@@ -58,7 +58,7 @@ index 0000000..0000000 100644
                                  animation.replaceAnimatedBitmap(toBitmap);
                                  animation.invalidateInternal();
                              });
-@@ -9240,27 +9244,23 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -9260,27 +9264,23 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  Bitmap bitmap = Bitmaps.createBitmap(videoSurfaceView.getWidth(), videoSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
                  awaitBeforeAnimation = true;
                  final boolean[] started = new boolean[1];

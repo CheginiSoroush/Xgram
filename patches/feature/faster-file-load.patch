@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 16 May 2026 16:08:00 +0400
-Subject: faster upload&download by tweaking chunk size params
+Date: Thu, 31 Dec 2026 14:28:40 +0000
+Subject: feature/faster-file-load.patch
 
 ---
  .../telegram/messenger/FileLoadOperation.java    |  2 +-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperatio
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-@@ -299,7 +299,7 @@ public class FileLoadOperation {
+@@ -302,7 +302,7 @@ public class FileLoadOperation {
      }
  
      private void updateParams() {
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
      private int uploadConnectionsCount = 4;
      private final int[] uploadRequestsPerConnection = new int[ConnectionsManager.UploadConnectionsCountPremium];
      private int uploadChunkSize = 64 * 1024;
-@@ -328,7 +332,8 @@ public class FileUploadOperation {
+@@ -334,7 +338,8 @@ public class FileUploadOperation {
                  if (AccountInstance.getInstance(currentAccount).getUserConfig().isPremium() && totalFileSize > FileLoader.DEFAULT_MAX_FILE_SIZE) {
                      maxUploadParts = MessagesController.getInstance(currentAccount).config.uploadMaxFilePartsPremium.get();
                  }
@@ -60,7 +60,7 @@ index 0000000..0000000 100644
                  if (1024 % uploadChunkSize != 0) {
                      int chunkSize = 64;
                      while (uploadChunkSize > chunkSize) {
-@@ -337,6 +342,7 @@ public class FileUploadOperation {
+@@ -343,6 +348,7 @@ public class FileUploadOperation {
                      uploadChunkSize = chunkSize;
                  }
                  maxRequestsCount = Math.max(1, (slowNetwork ? maxUploadingSlowNetworkKBytes : maxUploadingKBytes) / uploadChunkSize);
@@ -68,7 +68,7 @@ index 0000000..0000000 100644
                  // TDLib uploads premium files over 8 sessions.
                  uploadConnectionsCount = AccountInstance.getInstance(currentAccount).getUserConfig().isPremium() ? ConnectionsManager.UploadConnectionsCountPremium : 4;
  
-@@ -477,6 +483,9 @@ public class FileUploadOperation {
+@@ -483,6 +489,9 @@ public class FileUploadOperation {
                  }
              }
  
@@ -78,7 +78,7 @@ index 0000000..0000000 100644
              if (estimatedSize != 0) {
                  if (readBytesCount + uploadChunkSize > availableSize) {
                      return;
-@@ -577,7 +586,7 @@ public class FileUploadOperation {
+@@ -583,7 +592,7 @@ public class FileUploadOperation {
          }
          final int requestConnectionNum = connectionType >> 16;
          uploadRequestsPerConnection[requestConnectionNum]++;
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
          int[] requestToken = new int[1];
          requestToken[0] = ConnectionsManager.getInstance(currentAccount).sendRequest(finalRequest, (response, error) -> {
              if (currentOperationGuid != operationGuid) {
-@@ -610,6 +619,9 @@ public class FileUploadOperation {
+@@ -616,6 +625,9 @@ public class FileUploadOperation {
                  if (state != 1) {
                      return;
                  }

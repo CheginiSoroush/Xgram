@@ -1,21 +1,22 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
 Date: Mon, 14 Dec 2026 10:19:15 +0000
-Subject:
+Subject: bugfix/emoji-comment-button-over-reply: emoji comment button over reply
 
 ---
- .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java     | 1 +
- 1 file changed, 1 insertion(+)
+ .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -19283,6 +19283,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-             } else {
-                 sideStartY = 0;
+@@ -19820,7 +19820,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+                     end = backgroundDrawableLeft + backgroundDrawableRight;
+                 }
              }
-+            sideStartY += namesOffset;
-         }
-         if (!currentMessageObject.isOutOwner() && isRoundVideo && !hasLinkPreview) {
-             float offsetSize = isAvatarVisible ? ((AndroidUtilities.roundPlayingMessageSize(isSideMenued, isCompactMode()) - AndroidUtilities.roundMessageSize) * 0.7f) : dp(50);
+-            if (isCompactIn() && !currentMessageObject.shouldDrawWithoutBackground()) {
++            if (isCompactIn()) {
+                 // the topic chip ends 12dp from the chat edge, matching the time
+                 end = getCompactRight() + dp(11);
+             }

@@ -3,7 +3,6 @@ bugfix/photo-viewer-crop.patch
 xgram/branding.patch
 misc/remove-play.patch
 misc/settings-ui.patch
-misc/defaults.patch
 debloat/hide-trending-stickers.patch
 feature/show-seconds.patch
 debloat/disable-rounding.patch
@@ -242,7 +241,6 @@ bugfix/profile-menu-duplicate-actions.patch
 bugfix/album-caption-link-ripple.patch
 bugfix/recyclerview-prelayout-space-change.patch
 bugfix/save-uncached-documents-to-downloads.patch
-media/save-stories.patch
 translation/ai-compose.patch
 feature/faster-file-load.patch
 bugfix/album-caption-spoiler-reset.patch
@@ -290,7 +288,6 @@ bugfix/reply-preview-shared-emoji-spans.patch
 bugfix/video-stream-cancel-restart.patch
 feature/hd-bluetooth-call-audio.patch
 bugfix/video-bubble-progress.patch
-bugfix/glass-panel-keyboard-tint.patch
 feature/bot-stop-without-delete.patch
 feature/long-tap-chip-profile.patch
 bugfix/custom-emoji-reaction-litemode.patch
@@ -365,7 +362,6 @@ feature/attachment-preview-resolution.patch
 feature/optimized-attachment-menu.patch
 bugfix/sticker-mask-alpha.patch
 bugfix/sent-message-server-entities.patch
-bugfix/tgnet-session-reset.patch
 bugfix/background-pending-requests.patch
 bugfix/emoji-status-tabs.patch
 bugfix/case-insensitive-settings-search.patch
@@ -515,7 +511,6 @@ bugfix/sent-message-server-order.patch
 bugfix/settings-camera-button-clip.patch
 bugfix/settings-header-avatar.patch
 feature/animated-avatars.patch
-misc/experimental-settings-in-release.patch
 bugfix/suggest-photo-notification.patch
 bugfix/rich-message-auto-entities.patch
 bugfix/slowmode-blocks-media-edit.patch
@@ -526,8 +521,6 @@ bugfix/article-sheet-observers-leak.patch
 bugfix/profile-channel-stale-post.patch
 bugfix/hidden-members-self.patch
 bugfix/profile-member-tap-mismatch.patch
-bugfix/tgnet-msg-id-checks.patch
-misc/tgnet-msg-id-binary-search.patch
 bugfix/hashtag-search.patch
 bugfix/transcribe-icon-stuck.patch
 bugfix/file-load-resume-holes.patch
@@ -607,7 +600,6 @@ feature/send-sticker-without-pack.patch
 feature/send-server-error-bulletin.patch
 bugfix/video-auto-quality.patch
 bugfix/video-auto-quality-label.patch
-bugfix/video-quality-menu-check-color.patch
 bugfix/glass-lite-mode-blur.patch
 feature/dont-autoplay-widgets.patch
 feature/compact-mode-per-chat-type.patch
@@ -745,8 +737,6 @@ media/keep-captions-with-photos.patch
 xgram/share-sheet-forward-options.patch
 privacy/ghost-read-mentions.patch
 bugfix/star-gift-upgrade-peer.patch
-bugfix/reconnect-on-foreground.patch
-bugfix/compact-sticker-name-status.patch
 bugfix/emoji-comment-button-over-reply.patch
 bugfix/iv-emoji-loaded.patch
 bugfix/forum-mark-as-read.patch
@@ -771,8 +761,6 @@ feature/camera-qol.patch
 feature/glass-effects.patch
 feature/vosk-dependency.patch
 feature/plugin-web-tab-strip.patch
-
-# == xg.ui.hooks (stage D view hooks) ==
 hooks/ui-hooks-selection.patch
 hooks/ui-hooks-search.patch
 hooks/ui-hooks-share.patch

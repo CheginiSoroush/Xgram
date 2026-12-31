@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 16 Oct 2026 23:48:14 +0300
-Subject: bot command color in reply quotes
+Date: Thu, 31 Dec 2026 15:17:04 +0000
+Subject: chat/reply-quote-command-color.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java | 5 +++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -16947,6 +16947,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -17833,6 +17833,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                  sb.removeSpan(span);
                              }
                          }

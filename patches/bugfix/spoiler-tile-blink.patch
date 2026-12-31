@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 24 Jun 2026 20:44:34 +0400
-Subject: fix 12.8 issue where spoilers blink when scrolling
+Date: Thu, 31 Dec 2026 14:08:51 +0000
+Subject: bugfix/spoiler-tile-blink.patch
 
 ---
  .../spoilers/SpoilerEffectBitmapFactory.java   | 18 ++++++++++++++++--

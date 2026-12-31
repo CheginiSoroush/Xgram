@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 24 Oct 2026 22:54:09 +0300
-Subject: Let the plugin cli write plugin-dev files through a provider
+Date: Thu, 31 Dec 2026 15:26:03 +0000
+Subject: misc/plugin-dev-provider.patch
 
 ---
  TMessagesProj/src/main/AndroidManifest.xml | 2 ++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -1045,6 +1045,8 @@
+@@ -1061,6 +1061,8 @@
              </intent-filter>
          </receiver>
  

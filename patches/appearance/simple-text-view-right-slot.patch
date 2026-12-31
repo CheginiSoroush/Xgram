@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Sep 2026 11:06:00 +0300
-Subject: Add a second right-drawable slot with its own click target to SimpleTextView
+Date: Thu, 31 Dec 2026 14:30:54 +0000
+Subject: appearance/simple-text-view-right-slot.patch
 
 ---
  .../telegram/ui/ActionBar/SimpleTextView.java | 72 +++++++++++++++++--
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextVie
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-@@ -972,7 +972,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -977,7 +977,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  int dh = (int) (rightDrawable2.getIntrinsicHeight() * rightDrawableScale);
                  int x = textOffsetX + textWidth + drawablePadding + (int) -scrollingOffset + nextScrollX;
                  if (rightDrawable != null) {
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
                  }
                  int y;
                  if ((gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.CENTER_VERTICAL) {
-@@ -981,6 +982,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -986,6 +987,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
                      y = getPaddingTop() + (textHeight - dh) / 2 + rightDrawableTopPadding;
                  }
                  rightDrawable2.setBounds(x, y, x + dw, y + dh);
@@ -31,7 +31,7 @@ index 0000000..0000000 100644
                  rightDrawable2.draw(canvas);
              }
          }
-@@ -1143,7 +1146,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1148,7 +1151,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
                      getMaxTextWidth() - paddingRight + drawablePadding
              );
              if (rightDrawable != null) {
@@ -41,7 +41,7 @@ index 0000000..0000000 100644
              }
              int dw = (int) (rightDrawable2.getIntrinsicWidth() * rightDrawableScale);
              int dh = (int) (rightDrawable2.getIntrinsicHeight() * rightDrawableScale);
-@@ -1154,6 +1158,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1159,6 +1163,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  y = getPaddingTop() + (textHeight - dh) / 2 + rightDrawableTopPadding;
              }
              rightDrawable2.setBounds(x, y, x + dw, y + dh);
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
              rightDrawable2.draw(canvas);
          }
      }
-@@ -1166,6 +1172,14 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1171,6 +1177,14 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return rightDrawableY;
      }
  
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
      public int getMaxTextWidth() {
          return getMeasuredWidth() - (rightDrawableOutside && rightDrawable != null ? rightDrawable.getIntrinsicWidth() + drawablePadding : 0) - (rightDrawableOutside && rightDrawable2 != null ? rightDrawable2.getIntrinsicWidth() + drawablePadding : 0);
      }
-@@ -1233,12 +1247,16 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1238,12 +1252,16 @@ public class SimpleTextView extends View implements Drawable.Callback {
      }
  
      private void updateScrollAnimation() {
@@ -84,7 +84,7 @@ index 0000000..0000000 100644
              dt = 17;
          }
          if (currentScrollDelay > 0) {
-@@ -1255,14 +1273,13 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1260,14 +1278,13 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  pixelsPerSecond = PIXELS_PER_SECOND;
              }
              scrollingOffset += dt / 1000.0f * dp(pixelsPerSecond);
@@ -100,7 +100,7 @@ index 0000000..0000000 100644
      }
  
      @Override
-@@ -1329,10 +1346,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1334,10 +1351,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return rightDrawableOutside;
      }
  
@@ -123,7 +123,7 @@ index 0000000..0000000 100644
      @Override
      public boolean onTouchEvent(MotionEvent event) {
          if (rightDrawableOnClickListener != null && rightDrawable != null) {
-@@ -1364,7 +1393,36 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1369,7 +1398,36 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  getParent().requestDisallowInterceptTouchEvent(false);
              }
          }
@@ -165,7 +165,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarCo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
-@@ -1007,6 +1007,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1008,6 +1008,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
              titleTextView.setRightDrawable(null);
              rightDrawableContentDescription = null;
          }

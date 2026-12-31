@@ -5,7 +5,7 @@ Subject: Show locally saved timed media in profiles
 
 ---
  .../messenger/MediaDataController.java        | 21 +++++++++++++------
- .../messenger/MessagesStorage.java            |  8 ++++++++
+ .../telegram/messenger/MessagesStorage.java   |  8 +++++++
  2 files changed, 23 insertions(+), 6 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
                  } else {
 +                    final int[] xgTimedCounts = com.xgram.helpers.security.TimedProfileMedia.counts(currentAccount, dialogId, topicId);
                      boolean missing = false;
-                     TLRPC.TL_messages_getSearchCounters req = new TLRPC.TL_messages_getSearchCounters();
+                     TLMethod_messages_getSearchCounters req = new TLMethod_messages_getSearchCounters();
                      req.peer = getMessagesController().getInputPeer(dialogId);
 @@ -4419,12 +4420,12 @@ public class MediaDataController extends BaseController {
                                      putMediaCountDatabase(dialogId, topicId, type, counts[type]);
@@ -48,8 +48,8 @@ index 0000000..0000000 100644
          }
      }
  
--    private void processLoadedMedia(TLRPC.messages_Messages res, long dialogId, int count, int max_id, int min_id, int type, long topicId, int fromCache, int classGuid, boolean isChannel, boolean topReached, int requestIndex) {
-+    private void processLoadedMedia(TLRPC.messages_Messages res, long dialogId, int count, int max_id, int min_id, int type, long topicId, int fromCache, int classGuid, boolean isChannel, boolean topReached, int requestIndex, boolean includeTimed) {
+-    private void processLoadedMedia(TLGen_messages_Messages res, long dialogId, int count, int max_id, int min_id, int type, long topicId, int fromCache, int classGuid, boolean isChannel, boolean topReached, int requestIndex) {
++    private void processLoadedMedia(TLGen_messages_Messages res, long dialogId, int count, int max_id, int min_id, int type, long topicId, int fromCache, int classGuid, boolean isChannel, boolean topReached, int requestIndex, boolean includeTimed) {
          if (BuildVars.LOGS_ENABLED) {
              int messagesCount = 0;
              if (res != null && res.messages != null) {
@@ -59,9 +59,9 @@ index 0000000..0000000 100644
  
 -            Utilities.searchQueue.postRunnable(() -> {
 +            Runnable dispatch = () -> Utilities.searchQueue.postRunnable(() -> {
-                 LongSparseArray<TLRPC.User> usersDict = new LongSparseArray<>();
+                 LongSparseArray<TLGen_User> usersDict = new LongSparseArray<>();
                  for (int a = 0; a < res.users.size(); a++) {
-                     TLRPC.User u = res.users.get(a);
+                     TLGen_User u = res.users.get(a);
 @@ -4608,6 +4609,14 @@ public class MediaDataController extends BaseController {
                      notify.run();
                  }
@@ -87,19 +87,20 @@ index 0000000..0000000 100644
              }
          };
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -13144,6 +13144,9 @@
+@@ -13214,6 +13214,9 @@ public class MessagesStorage extends BaseController {
  
      private void putMessagesInternal(ArrayList<TLRPC.Message> messages, boolean withTransaction, boolean doNotUpdateDialogDate, int downloadMask, boolean ifNoLastMessage, int mode, long threadMessageId) {
          if (messages != null) {
 +            // xgram: an incoming timed media row changes the preserved set once it lands, so the 30s
 +            // count cache must not outlive it
 +            com.xgram.helpers.security.TimedProfileMedia.maybeInvalidate(currentAccount, messages);
-             ArrayList<TL_ephemeral.EphemeralMessage> ephemeralMessages = null;
+             ArrayList<TLGen_EphemeralMessage> ephemeralMessages = null;
              for (TLRPC.Message message : messages) {
                  if (MessageObject.isEphemeralAndNotWelcome(message) && message.id > 0) {
-@@ -16416,6 +16419,11 @@
+@@ -16488,6 +16491,11 @@ public class MessagesStorage extends BaseController {
                      getMessagesController().getTopicsController().processUpdate(topicUpdatesInUi);
                  }
              }

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 19 Oct 2026 20:56:03 +0300
-Subject: Infinite folder swipe
+Date: Thu, 31 Dec 2026 15:19:18 +0000
+Subject: dialogs/infinite-folder-swipe.patch
 
 ---
  .../org/telegram/ui/Components/FilterTabsView.java     | 10 +++++++++-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsVi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
-@@ -1401,7 +1401,15 @@ public class FilterTabsView extends FrameLayout {
+@@ -1402,7 +1402,15 @@ public class FilterTabsView extends FrameLayout {
      }
  
      public int getNextPageId(boolean forward) {
@@ -33,7 +33,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13917,6 +13917,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13922,6 +13922,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              return true;
          }
  

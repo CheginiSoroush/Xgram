@@ -4,14 +4,14 @@ Date: Sat, 28 Nov 2026 10:19:46 +0400
 Subject: fix unsent messages bunching and skipping history after jumping to a message
 
 ---
- .../telegram/messenger/MessagesStorage.java   | 114 ++++++++++++++----
- 1 file changed, 93 insertions(+), 21 deletions(-)
+ .../telegram/messenger/MessagesStorage.java   | 95 ++++++++++++++++---
+ 1 file changed, 82 insertions(+), 13 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -10047,6 +10047,57 @@ public class MessagesStorage extends BaseController {
+@@ -10181,6 +10181,57 @@ public class MessagesStorage extends BaseController {
          });
      }
  
@@ -31,7 +31,7 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    private SQLiteCursor xg_queryTrailingUnsent(String messageSelect, long dialogId, long threadMessageId, int pageMaxId, ArrayList<TLRPC.Message> loaded) throws SQLiteException {
++    private SQLiteCursor xg_queryTrailingUnsent(String messageSelect, long dialogId, long threadMessageId, int pageMaxId, ArrayList<TLGen_Message> loaded) throws SQLiteException {
 +        if (pageMaxId <= 0 || pageMaxId != xg_queryPositiveMessages("max(mid)", dialogId, threadMessageId, 1, Integer.MAX_VALUE)) {
 +            return null;
 +        }
@@ -51,7 +51,7 @@ index 0000000..0000000 100644
 +            }
 +        }
 +        StringBuilder loadedUnsent = new StringBuilder();
-+        for (TLRPC.Message message : loaded) {
++        for (TLGen_Message message : loaded) {
 +            if (message.id < 0) {
 +                if (loadedUnsent.length() > 0) {
 +                    loadedUnsent.append(',');
@@ -67,45 +67,9 @@ index 0000000..0000000 100644
 +    }
 +
      public Runnable getMessagesInternal(long dialogId, long mergeDialogId, int count, int max_id, int offset_date, int minDate, int classGuid, int load_type, int mode, long threadMessageId, int loadIndex, boolean processMessages, boolean isTopic, Timer loaderLogger) {
-         TLRPC.TL_messages_messages res = new TLRPC.TL_messages_messages();
+         TLGen_messages_Messages_messages res = new TLGen_messages_Messages_messages();
          long currentUserId = getUserConfig().clientUserId;
-@@ -10551,24 +10602,27 @@ public class MessagesStorage extends BaseController {
-                             }
-                             cursor.dispose();
-                             cursor = null;
-+                            int xg_anchorDate = xg_queryPositiveMessages("max(date)", dialogId, threadMessageId, 1, messageMaxId);
-+                            String xg_unsentOlder = "m.mid < 0 AND m.date <= " + xg_anchorDate + (holeMessageMinId != 1 ? " AND m.date >= " + xg_queryPositiveMessages("min(date)", dialogId, threadMessageId, holeMessageMinId, Integer.MAX_VALUE) : "");
-+                            String xg_unsentNewer = "m.mid < 0 AND m.date > " + xg_anchorDate + (holeMessageMaxId != 0 ? " AND m.date <= " + xg_queryPositiveMessages("max(date)", dialogId, threadMessageId, 1, holeMessageMaxId) : "");
-                             if (holeMessageMaxId != 0 || holeMessageMinId != 1) {
-                                 if (holeMessageMaxId == 0) {
-                                     holeMessageMaxId = 1000000000;
-                                 }
-                                 if (threadMessageId != 0) {
--                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND m.mid <= %d AND (m.mid >= %d OR m.mid < 0) ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
--                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND m.mid > %d AND (m.mid <= %d OR m.mid < 0) ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, threadMessageId, messageMaxId, holeMessageMinId, count_query / 2, dialogId, threadMessageId, messageMaxId, holeMessageMaxId, count_query / 2));
-+                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND (m.mid <= %d AND m.mid >= %d OR " + xg_unsentOlder + ") ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
-+                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND (m.mid > %d AND m.mid <= %d OR " + xg_unsentNewer + ") ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, threadMessageId, messageMaxId, holeMessageMinId, count_query / 2, dialogId, threadMessageId, messageMaxId, holeMessageMaxId, count_query / 2));
-                                 } else {
--                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.mid <= %d AND (m.mid >= %d OR m.mid < 0) ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
--                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.mid > %d AND (m.mid <= %d OR m.mid < 0) ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, messageMaxId, holeMessageMinId, count_query / 2, dialogId, messageMaxId, holeMessageMaxId, count_query / 2));
-+                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND (m.mid <= %d AND m.mid >= %d OR " + xg_unsentOlder + ") ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
-+                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND (m.mid > %d AND m.mid <= %d OR " + xg_unsentNewer + ") ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, messageMaxId, holeMessageMinId, count_query / 2, dialogId, messageMaxId, holeMessageMaxId, count_query / 2));
-                                 }
-                             } else {
-                                 if (threadMessageId != 0) {
--                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND m.mid <= %d ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
--                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND m.mid > %d ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, threadMessageId, messageMaxId, count_query / 2, dialogId, threadMessageId, messageMaxId, count_query / 2));
-+                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND (m.mid > 0 AND m.mid <= %d OR " + xg_unsentOlder + ") ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
-+                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.topic_id = %d AND (m.mid > %d OR " + xg_unsentNewer + ") ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, threadMessageId, messageMaxId, count_query / 2, dialogId, threadMessageId, messageMaxId, count_query / 2));
-                                 } else {
--                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.mid <= %d ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
--                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND m.mid > %d ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, messageMaxId, count_query / 2, dialogId, messageMaxId, count_query / 2));
-+                                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND (m.mid > 0 AND m.mid <= %d OR " + xg_unsentOlder + ") ORDER BY m.date DESC, m.mid DESC LIMIT %d) UNION " +
-+                                            "SELECT * FROM (" + messageSelect + " WHERE m.uid = %d AND (m.mid > %d OR " + xg_unsentNewer + ") ORDER BY m.date ASC, m.mid ASC LIMIT %d)", dialogId, messageMaxId, count_query / 2, dialogId, messageMaxId, count_query / 2));
-                                 }
-                             }
-                         } else {
-@@ -10586,12 +10640,13 @@ public class MessagesStorage extends BaseController {
+@@ -10732,12 +10783,13 @@ public class MessagesStorage extends BaseController {
                                  cursor = null;
                                  if (existingUnreadCount == count_unread) {
                                      unreadCountIsLocal = true;
@@ -123,7 +87,7 @@ index 0000000..0000000 100644
                                      }
                                  }
                              }
-@@ -10610,15 +10665,15 @@ public class MessagesStorage extends BaseController {
+@@ -10756,15 +10808,15 @@ public class MessagesStorage extends BaseController {
                          cursor = null;
                          if (threadMessageId != 0) {
                              if (holeMessageId != 0) {
@@ -143,7 +107,7 @@ index 0000000..0000000 100644
                              }
                          }
                      } else if (minDate != 0) {
-@@ -10637,13 +10692,13 @@ public class MessagesStorage extends BaseController {
+@@ -10783,13 +10835,13 @@ public class MessagesStorage extends BaseController {
                              cursor = null;
                              if (threadMessageId != 0) {
                                  if (holeMessageId != 0) {
@@ -159,7 +123,7 @@ index 0000000..0000000 100644
                                  } else {
                                      cursor = database.queryFinalized(String.format(Locale.US, "" + messageSelect + " WHERE m.uid = %d AND m.date <= %d AND m.mid < %d ORDER BY m.date DESC, m.mid DESC LIMIT %d", dialogId, minDate, messageMaxId, count_query));
                                  }
-@@ -10681,13 +10736,13 @@ public class MessagesStorage extends BaseController {
+@@ -10827,13 +10879,13 @@ public class MessagesStorage extends BaseController {
                          cursor = null;
                          if (threadMessageId != 0) {
                              if (holeMessageId != 0) {
@@ -175,7 +139,7 @@ index 0000000..0000000 100644
                              } else {
                                  cursor = database.queryFinalized(String.format(Locale.US, "" + messageSelect + " WHERE m.uid = %d ORDER BY m.date DESC, m.mid DESC LIMIT %d,%d", dialogId, offset_query, count_query));
                              }
-@@ -10785,8 +10840,9 @@ public class MessagesStorage extends BaseController {
+@@ -10931,8 +10983,9 @@ public class MessagesStorage extends BaseController {
                  int minId = Integer.MAX_VALUE;
                  int maxId = Integer.MIN_VALUE;
                  ArrayList<Long> messageIdsToFix = null;
@@ -186,7 +150,7 @@ index 0000000..0000000 100644
                      while (cursor.next()) {
                          messagesCount++;
                          if (!processMessages) {
-@@ -10913,6 +10969,10 @@ public class MessagesStorage extends BaseController {
+@@ -11059,6 +11112,10 @@ public class MessagesStorage extends BaseController {
                      }
                      cursor.dispose();
                      cursor = null;
@@ -197,13 +161,13 @@ index 0000000..0000000 100644
                  }
  
                  if (withEphemeralMessages && dialogId < 0) {
-@@ -11116,6 +11176,18 @@ public class MessagesStorage extends BaseController {
+@@ -11262,6 +11319,18 @@ public class MessagesStorage extends BaseController {
                  runnable.run();
              };
          } else {*/
 +        if (processMessages && load_type == LOAD_FORWARD && !scheduled && !DialogObject.isEncryptedDialog(dialogId)) {
 +            boolean xg_hasPositive = false;
-+            for (TLRPC.Message message : res.messages) {
++            for (TLGen_Message message : res.messages) {
 +                if (message.id > 0 && !MessageObject.isEphemeralMessageId(message.id)) {
 +                    xg_hasPositive = true;
 +                    break;

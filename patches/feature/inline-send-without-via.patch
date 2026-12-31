@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 17 Nov 2026 22:24:48 +0200
-Subject: send inline bot results as regular messages
+Date: Thu, 31 Dec 2026 15:40:13 +0000
+Subject: feature/inline-send-without-via.patch
 
 ---
  .../telegram/ui/Adapters/MentionsAdapter.java |  3 ++
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
      private int channelReqId;
      private boolean isSearchingMentions;
 @@ -574,6 +575,8 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
-                 TLRPC.Chat chat = parentFragment.getCurrentChat();
+                 TLGen_Chat chat = parentFragment.getCurrentChat();
                  if (chat != null) {
                      inlineMediaEnabled = ChatObject.xg_canSendInline(chat);
 +                    xg_viaRestricted = !inlineMediaEnabled;
@@ -42,12 +42,12 @@ index 0000000..0000000 100644
  import com.xgram.helpers.chat.MentionHelper;
  
  @SuppressWarnings("unchecked")
-@@ -1697,7 +1698,22 @@ public class ChatActivity extends BaseFragment implements
+@@ -1705,7 +1706,22 @@ public class ChatActivity extends BaseFragment implements
              if (index < 0 || index >= botContextResults.size()) {
                  return;
              }
--            sendBotInlineResult((TLRPC.BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0);
-+            xg_sendBotInlineResult((TLRPC.BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0, xg_sendWithoutVia);
+-            sendBotInlineResult((TLGen_BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0);
++            xg_sendBotInlineResult((TLGen_BotInlineResult) botContextResults.get(index), notify, scheduleDate, 0, xg_sendWithoutVia);
 +        }
 +
 +        private boolean xg_sendWithoutVia;
@@ -57,7 +57,7 @@ index 0000000..0000000 100644
 +            if (index < 0 || index >= botContextResults.size()) {
 +                return;
 +            }
-+            InlineResultHelper.addSendWithoutViaItem(options, (TLRPC.BotInlineResult) botContextResults.get(index), xg_sendWithoutVia, checked -> xg_sendWithoutVia = checked);
++            InlineResultHelper.addSendWithoutViaItem(options, (TLGen_BotInlineResult) botContextResults.get(index), xg_sendWithoutVia, checked -> xg_sendWithoutVia = checked);
 +        }
 +
 +        @Override
@@ -66,32 +66,32 @@ index 0000000..0000000 100644
          }
      };
  
-@@ -7712,6 +7728,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -7671,6 +7687,9 @@ public class ChatActivity extends BaseFragment implements
                      return;
                  }
-                 TLRPC.BotInlineResult result = (TLRPC.BotInlineResult) object;
+                 TLGen_BotInlineResult result = (TLGen_BotInlineResult) object;
 +                if (mentionContainer.getAdapter().xg_viaRestricted && InlineResultHelper.maybeConfirmSendWithoutVia(this, result, true, () -> xg_sendBotInlineResultWithoutVia(result, view))) {
 +                    return;
 +                }
                  if (currentEncryptedChat != null) {
                      int error = 0;
-                     if (result.send_message instanceof TLRPC.TL_botInlineMessageMediaAuto && "game".equals(result.type)) {
-@@ -7796,6 +7815,10 @@ public class ChatActivity extends BaseFragment implements
+                     if (result.send_message instanceof TLGen_BotInlineMessage_botInlineMessageMediaAuto && "game".equals(result.type)) {
+@@ -7755,6 +7774,10 @@ public class ChatActivity extends BaseFragment implements
                  int len = mentionContainer.getAdapter().getResultLength();
-                 return ChatHelper.maybeHandleMentionLongTap(this, chatActivityEnterView, (TLRPC.User) object, start, len);
+                 return ChatHelper.maybeHandleMentionLongTap(this, chatActivityEnterView, (TLGen_User) object, start, len);
              }
-+            if (object instanceof TLRPC.BotInlineResult && currentEncryptedChat == null) {
-+                TLRPC.BotInlineResult result = (TLRPC.BotInlineResult) object;
++            if (object instanceof TLGen_BotInlineResult && currentEncryptedChat == null) {
++                TLGen_BotInlineResult result = (TLGen_BotInlineResult) object;
 +                return InlineResultHelper.maybeConfirmSendWithoutVia(this, result, mentionContainer.getAdapter().xg_viaRestricted, () -> xg_sendBotInlineResultWithoutVia(result, view));
 +            }
              if (!mentionContainer.getAdapter().isLongClickEnabled()) {
                  return false;
              }
-@@ -13337,7 +13360,24 @@ public class ChatActivity extends BaseFragment implements
+@@ -13448,7 +13471,24 @@ public class ChatActivity extends BaseFragment implements
          }
      }
  
-+    private void xg_sendBotInlineResultWithoutVia(TLRPC.BotInlineResult result, View view) {
++    private void xg_sendBotInlineResultWithoutVia(TLGen_BotInlineResult result, View view) {
 +        if (chatActivityEnterView.getFieldText() == null || chatMode != MODE_SCHEDULED && checkSlowMode(view)) {
 +            return;
 +        }
@@ -104,15 +104,15 @@ index 0000000..0000000 100644
 +        });
 +    }
 +
-     private void sendBotInlineResult(TLRPC.BotInlineResult result, boolean notify, int scheduleDate, long stars) {
+     private void sendBotInlineResult(TLGen_BotInlineResult result, boolean notify, int scheduleDate, long stars) {
 +        xg_sendBotInlineResult(result, notify, scheduleDate, stars, false);
 +    }
 +
-+    private void xg_sendBotInlineResult(TLRPC.BotInlineResult result, boolean notify, int scheduleDate, long stars, boolean withoutVia) {
++    private void xg_sendBotInlineResult(TLGen_BotInlineResult result, boolean notify, int scheduleDate, long stars, boolean withoutVia) {
          if (mentionContainer == null) {
              return;
          }
-@@ -13347,6 +13387,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -13458,6 +13498,10 @@ public class ChatActivity extends BaseFragment implements
          params.put("query_id", "" + result.query_id);
          params.put("bot", "" + uid);
          params.put("bot_name", mentionContainer.getAdapter().getContextBotName());
@@ -127,7 +127,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -3020,6 +3020,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -3033,6 +3033,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
      public interface PhotoViewerProvider {
          default void xg_spoilerToggled() { }
@@ -135,7 +135,7 @@ index 0000000..0000000 100644
          PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index, boolean needPreview, boolean closing);
          ImageReceiver.BitmapHolder getThumbForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index);
          void willSwitchFromPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index);
-@@ -7654,6 +7655,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7672,6 +7673,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      entry.hasSpoiler = !entry.hasSpoiler;
                      if (placeProvider != null) placeProvider.xg_spoilerToggled();
                  });

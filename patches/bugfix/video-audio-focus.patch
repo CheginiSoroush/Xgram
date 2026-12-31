@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 17 Jul 2026 21:18:03 +0400
-Subject: system-level transient audio focus when playing videos
+Date: Thu, 31 Dec 2026 14:15:57 +0000
+Subject: bugfix/video-audio-focus.patch
 
 ---
  .../main/java/org/telegram/ui/Components/VideoPlayer.java | 8 ++++++++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
-@@ -1350,6 +1350,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -1435,6 +1435,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
  
      public void releasePlayer(boolean async) {
          activePlayers.remove(playerId);
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
          if (player != null) {
              player.release();
              player = null;
-@@ -1643,6 +1644,12 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -1732,6 +1733,12 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
      }
  
  
@@ -33,7 +33,7 @@ index 0000000..0000000 100644
      private boolean handleAudioFocus = false;
      public void handleAudioFocus(boolean handleAudioFocus) {
          this.handleAudioFocus = handleAudioFocus;
-@@ -1688,6 +1695,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -1777,6 +1784,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
      @Override
      public void onPlayerStateChanged(boolean playWhenReady, int playbackState) {
          maybeReportPlayerState();
@@ -45,7 +45,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -10649,6 +10649,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -10669,6 +10669,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      }
                  };
                  videoPlayer.setOnQualityChangeListener(this::updateQualityItems);

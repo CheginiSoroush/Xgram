@@ -1,44 +1,66 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 26 Jul 2026 17:53:34 +0400
-Subject: fix sticky date pill in chat jumping when sticking
+Date: Thu, 31 Dec 2026 14:16:04 +0000
+Subject: bugfix/sticky-date-jump.patch
 
 ---
- .../java/org/telegram/ui/Cells/ChatActionCell.java  | 13 +++----------
- .../src/main/java/org/telegram/ui/ChatActivity.java |  5 ++---
- 2 files changed, 5 insertions(+), 13 deletions(-)
+ .../org/telegram/ui/Cells/ChatActionCell.java |  3 +--
+ .../telegram/ui/Cells/ChatActionCell.java.rej | 24 +++++++++++++++++++
+ .../java/org/telegram/ui/ChatActivity.java    |  5 ++--
+ .../org/telegram/ui/ChatActivity.java.rej     | 21 ++++++++++++++++
+ 4 files changed, 48 insertions(+), 5 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
-@@ -3908,18 +3908,11 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
+@@ -1076,8 +1076,7 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
+         setServiceFillOrigin(0, 0);
  
-         int oldAlpha = -1;
-         int oldAlpha2 = -1;
+         float backgroundAlpha = 1f;
 -        // compact mode has a solid background, keep the floating date opaque too
 -        final float floatingAlpha = isFloating() && !Theme.isCompactMode(themeDelegate) ? .75f : 1f;
--        if (fromParent && (getAlpha() != 1f || isFloating())) {
-+        if (fromParent && getAlpha() != 1f) {
-             oldAlpha = backgroundPaint.getAlpha();
-             oldAlpha2 = darkenBackgroundPaint.getAlpha();
--            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha() * floatingAlpha));
--            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha() * floatingAlpha));
--        } else if (isFloating()) {
--            oldAlpha = backgroundPaint.getAlpha();
--            oldAlpha2 = darkenBackgroundPaint.getAlpha();
--            backgroundPaint.setAlpha((int) (oldAlpha * floatingAlpha));
--            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * floatingAlpha));
-+            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha()));
-+            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha()));
-         }
-         if (currentMessageObject == null || !currentMessageObject.isRepostPreview) {
-             canvas.drawPath(backgroundPath, backgroundPaint);
++        final float floatingAlpha = 1f; // the sticky date stays fully opaque (xg): no floating fade
+         if (fromParent && (getAlpha() != 1f || isFloating())) {
+             backgroundAlpha = getAlpha() * floatingAlpha;
+         } else if (isFloating()) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
+@@ -0,0 +1,24 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
++@@ -3908,18 +3908,11 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
++
++ 
++         int oldAlpha = -1;
++         int oldAlpha2 = -1;
++-        // compact mode has a solid background, keep the floating date opaque too
++-        final float floatingAlpha = isFloating() && !Theme.isCompactMode(themeDelegate) ? .75f : 1f;
++-        if (fromParent && (getAlpha() != 1f || isFloating())) {
+++        if (fromParent && getAlpha() != 1f) {
++             oldAlpha = backgroundPaint.getAlpha();
++             oldAlpha2 = darkenBackgroundPaint.getAlpha();
++-            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha() * floatingAlpha));
++-            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha() * floatingAlpha));
++-        } else if (isFloating()) {
++-            oldAlpha = backgroundPaint.getAlpha();
++-            oldAlpha2 = darkenBackgroundPaint.getAlpha();
++-            backgroundPaint.setAlpha((int) (oldAlpha * floatingAlpha));
++-            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * floatingAlpha));
+++            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha()));
+++            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha()));
++         }
++         if (currentMessageObject == null || !currentMessageObject.isRepostPreview) {
++             canvas.drawPath(backgroundPath, backgroundPaint);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -7320,7 +7320,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -7279,7 +7279,6 @@ public class ChatActivity extends BaseFragment implements
              protected void onDraw(Canvas canvas) {
                  if (scrimBlurBitmap != null) return;
                  float clipTop = chatListView.getY() + chatListViewPaddingTop - getY();
@@ -46,21 +68,48 @@ index 0000000..0000000 100644
                  if (actionBar.getVisibility() == View.VISIBLE || parentChatActivity != null) {
                      // the header buttons don't reach the bottom of the action bar: hide the date under them, not below them
                      clipTop -= ActionBar.getCurrentActionBarHeight() / 2f;
-@@ -12790,7 +12789,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -12872,7 +12871,7 @@ public class ChatActivity extends BaseFragment implements
          }
  
          if (floatingDateView != null) {
 -            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
 +            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset);
+             updateFloatingDateServicePosition();
          }
          updateFloatingTopicView();
- 
-@@ -17661,7 +17660,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -17926,7 +17925,7 @@ public class ChatActivity extends BaseFragment implements
          }
          if (floatingDateView != null) {
              floatingDateView.setTranslationX(getSideMenuWidth() / 2f);
 -            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
 +            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset);
+             updateFloatingDateServicePosition();
          }
          updateFloatingTopicView();
-         invalidateChatListViewTopPadding();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+@@ -0,0 +1,21 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++@@ -12790,7 +12789,7 @@ public class ChatActivity extends BaseFragment implements
++
++         }
++ 
++         if (floatingDateView != null) {
++-            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
+++            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset);
++         }
++         updateFloatingTopicView();
++ 
++@@ -17661,7 +17660,7 @@ public class ChatActivity extends BaseFragment implements
++
++         }
++         if (floatingDateView != null) {
++             floatingDateView.setTranslationX(getSideMenuWidth() / 2f);
++-            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
+++            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset);
++         }
++         updateFloatingTopicView();
++         invalidateChatListViewTopPadding();

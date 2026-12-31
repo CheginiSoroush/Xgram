@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 21 Oct 2026 12:28:58 +0300
-Subject: optional accounts list on the settings screen
+Date: Thu, 31 Dec 2026 15:09:19 +0000
+Subject: settings/settings-accounts.patch
 
 ---
  .../src/main/java/org/telegram/ui/SettingsActivity.java    | 7 +++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -798,6 +798,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -816,6 +816,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
  
          // xg: the accounts list is hidden entirely - switching happens from the drawer/avatar
          // (ported from xgram PR #34, made unconditional)

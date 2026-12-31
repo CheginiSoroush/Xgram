@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 10 Oct 2026 22:18:49 +0200
-Subject: fix forum bot command menu layering
+Date: Thu, 31 Dec 2026 15:04:12 +0000
+Subject: bugfix/forum-bot-menu-layering.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 3 ++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -18893,7 +18893,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -19238,7 +19238,8 @@ public class ChatActivity extends BaseFragment implements
          @Override
          public void addView(View child, int index, ViewGroup.LayoutParams params) {
              if (chatActivityEnterView != null && child == chatActivityEnterView.botCommandsMenuContainer) {

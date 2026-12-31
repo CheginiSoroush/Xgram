@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 12 Sep 2026 18:03:38 +0300
-Subject: preserve and restore archived media
+Date: Thu, 31 Dec 2026 15:09:07 +0000
+Subject: archive/restore-archived-media.patch
 
 ---
- .../src/main/java/org/telegram/messenger/FileLoader.java        | 2 ++
- 1 file changed, 2 insertions(+)
+ .../main/java/org/telegram/messenger/FileLoader.java  |  2 ++
+ .../telegram/messenger/SendMessagesHelper.java.rej    | 11 -----------
+ 2 files changed, 2 insertions(+), 11 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
-@@ -1307,6 +1307,7 @@ public class FileLoader extends BaseController {
+@@ -1316,6 +1316,7 @@ public class FileLoader extends BaseController {
                      File encCacheRes = new File(cacheRes.getPath() + ".enc");
                      if (encCacheRes.exists()) return encCacheRes;
                  }
@@ -19,7 +21,7 @@ index 0000000..0000000 100644
                  return res;
              } else if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaPhoto) {
                  ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).photo.sizes;
-@@ -1323,6 +1324,7 @@ public class FileLoader extends BaseController {
+@@ -1332,6 +1333,7 @@ public class FileLoader extends BaseController {
                              File encCacheRes = new File(cacheRes.getPath() + ".enc");
                              if (encCacheRes.exists()) return encCacheRes;
                          }
@@ -27,3 +29,20 @@ index 0000000..0000000 100644
                          return res;
                      }
                  }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+-@@ -3570,7 +3570,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+-
+-                         request.flags |= 2048;
+-                         request.no_webpage = !messageObject.editingMessageSearchWebPage;
+-                         if (messageObject.editingMessageEntities != null) {
+--                            request.entities = messageObject.editingMessageEntities;
+-+                            request.entities = com.xgram.helpers.chat.LocalCustomEmojiHelper.replaceCustomEmojis(currentAccount, messageObject.getDialogId(), messageObject.editingMessageEntities);
+-                             request.flags |= 8;
+-                         } else {
+-                             CharSequence[] message = new CharSequence[]{messageObject.editingMessage};

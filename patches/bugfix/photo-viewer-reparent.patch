@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 15 Oct 2026 22:29:51 +0200
-Subject: hopefully fix crop, captions and pip breaking randomly
+Date: Thu, 31 Dec 2026 15:17:04 +0000
+Subject: bugfix/photo-viewer-reparent.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java | 4 ++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -4856,6 +4856,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -4869,6 +4869,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          animatingImageView.setAnimationValues(animationValues, false, false);
          windowView.addView(animatingImageView, LayoutHelper.createFrame(40, 40));
  

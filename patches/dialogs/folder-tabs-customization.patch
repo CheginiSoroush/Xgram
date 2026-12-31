@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 00:01:13 +0200
-Subject: Add folder tab customization: indicator stroke, bottom placement, hide archive from chat list
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: dialogs/folder-tabs-customization.patch
 
 ---
  .../org/telegram/messenger/MessagesController.java    |  3 +++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -7998,6 +7998,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8026,6 +8026,9 @@ public class MessagesController extends BaseController implements NotificationCe
          if (dialogs == null) {
              return new ArrayList<>();
          }
@@ -26,7 +26,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsVi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
-@@ -138,7 +138,7 @@ public class FilterTabsView extends FrameLayout {
+@@ -139,7 +139,7 @@ public class FilterTabsView extends FrameLayout {
              int width = titleWidth = FolderHelper.getContentWidth(title, textPaint);
              int c;
              if (store) {
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
                  if (c < 0) {
                      c = 0;
                  }
-@@ -1674,6 +1674,13 @@ public class FilterTabsView extends FrameLayout {
+@@ -1675,6 +1675,13 @@ public class FilterTabsView extends FrameLayout {
                  counterVisible = tabView.tabCounterVisible;
              }
          }
@@ -49,7 +49,7 @@ index 0000000..0000000 100644
          if (indicatorWidth != 0) {
              canvas.save();
              canvas.translate(listView.getTranslationX(), 0);
-@@ -1686,7 +1693,7 @@ public class FilterTabsView extends FrameLayout {
+@@ -1687,7 +1694,7 @@ public class FilterTabsView extends FrameLayout {
              } else {
                  final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
                  selectorDrawable.setBounds((int) (indicatorX - dp(FolderHelper.getTabInternalPadding()) - add), y, (int) (indicatorX + indicatorWidth + dp(FolderHelper.getTabInternalPadding()) + add), y + dp(28));

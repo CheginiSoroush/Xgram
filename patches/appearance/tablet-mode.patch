@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 5 Nov 2026 12:38:58 +0200
-Subject: tablet mode: on, off or automatic
+Date: Thu, 31 Dec 2026 15:32:43 +0000
+Subject: appearance/tablet-mode.patch
 
 ---
  .../java/org/telegram/messenger/AndroidUtilities.java     | 8 +++++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
-@@ -3098,7 +3098,9 @@ public class AndroidUtilities {
+@@ -3102,7 +3102,9 @@ public class AndroidUtilities {
      }
  
      public static boolean isTabletForce() {
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
      }
  
      public static boolean isTabletInternal() {
-@@ -3108,6 +3110,10 @@ public class AndroidUtilities {
+@@ -3112,6 +3114,10 @@ public class AndroidUtilities {
          return isTablet;
      }
  

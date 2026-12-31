@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 13 Aug 2026 01:16:50 +0400
-Subject: Dont flash the dialogs list over the lockscreen after ending a call
+Date: Thu, 31 Dec 2026 14:33:01 +0000
+Subject: bugfix/call-end-lockscreen-flash.patch
 
 ---
  .../telegram/ui/Components/voip/VoIPWindowView.java   | 11 +++++++++++
@@ -57,7 +57,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -7308,6 +7308,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7435,6 +7435,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      @Override
      protected void onResume() {
          super.onResume();

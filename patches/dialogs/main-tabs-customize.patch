@@ -1,19 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 22 Aug 2026 01:30:15 +0300
-Subject: Add customizable bottom tabs: independent Contacts/Settings/Calls/Profile reorder and show/hide
+Date: Thu, 31 Dec 2026 14:30:56 +0000
+Subject: dialogs/main-tabs-customize.patch
 
 ---
  .../java/org/telegram/ui/CallLogActivity.java | 873 +++++++++---------
  .../java/org/telegram/ui/DialogsActivity.java |   2 +-
- .../org/telegram/ui/MainTabsActivity.java     | 230 +----
- 3 files changed, 471 insertions(+), 634 deletions(-)
+ .../org/telegram/ui/MainTabsActivity.java     | 231 +----
+ 3 files changed, 472 insertions(+), 634 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
-@@ -681,402 +681,402 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -680,402 +680,402 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
              }
  }
  
@@ -243,7 +243,7 @@ index 0000000..0000000 100644
 -		if (hasActiveCalls) {
 -			for (Long chatId : activeGroupCalls) {
 -				if (chatId == null) continue;
--				final TLRPC.Chat chat = getMessagesController().getChat(chatId);
+-				final TLGen_Chat chat = getMessagesController().getChat(chatId);
 -				if (chat == null) continue;
 -				items.add(GroupCallCell.Factory.of(chat, this::onGroupCallClick));
 -			}
@@ -264,28 +264,28 @@ index 0000000..0000000 100644
 -	private View.OnClickListener onCallClick(CallLogRow row) {
 -		return view -> {
 -			if (row.users.size() == 1) {
--				final TLRPC.User user = row.users.get(0);
--				final TLRPC.UserFull userFull = getMessagesController().getUserFull(user.id);
+-				final TLGen_User user = row.users.get(0);
+-				final TLGen_UserFull userFull = getMessagesController().getUserFull(user.id);
 -				VoIPHelper.startCall(lastCallUser = user, row.video, row.video || userFull != null && userFull.video_calls_available, getParentActivity(), null, getAccountInstance());
 -			} else {
 -				final boolean video = row.video;
 -				final HashSet<Long> participants = new HashSet<>();
--				for (TLRPC.User user : row.users) {
+-				for (TLGen_User user : row.users) {
 -					participants.add(user.id);
 -				}
 -
--				final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
+-				final TLGen_InputGroupCall_inputGroupCallInviteMessage inputGroupCall = new TLGen_InputGroupCall_inputGroupCallInviteMessage();
 -				inputGroupCall.msg_id = row.calls.get(0).id;
 -
 -				final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
 -
--				final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
+-				final TLMethod_phone_getGroupCall req = new TLMethod_phone_getGroupCall();
 -				req.call = inputGroupCall;
 -				req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
 -				final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
 -					progressDialog.dismiss();
--					if (res instanceof TL_phone.groupCall) {
--						final TL_phone.groupCall r = (TL_phone.groupCall) res;
+-					if (res instanceof TLGen_phone_GroupCall) {
+-						final TLGen_phone_GroupCall r = (TLGen_phone_GroupCall) res;
 -						getMessagesController().putUsers(r.users, false);
 -						getMessagesController().putChats(r.chats, false);
 -						if (r.participants.isEmpty()) {
@@ -333,22 +333,22 @@ index 0000000..0000000 100644
 -			} else if (row.call_id != 0 && !row.calls.isEmpty()) {
 -				final boolean video = row.video;
 -				final HashSet<Long> participants = new HashSet<>();
--				for (TLRPC.User user : row.users) {
+-				for (TLGen_User user : row.users) {
 -					participants.add(user.id);
 -				}
 -
--				final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
+-				final TLGen_InputGroupCall_inputGroupCallInviteMessage inputGroupCall = new TLGen_InputGroupCall_inputGroupCallInviteMessage();
 -				inputGroupCall.msg_id = row.calls.get(0).id;
 -
 -				final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
 -
--				final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
+-				final TLMethod_phone_getGroupCall req = new TLMethod_phone_getGroupCall();
 -				req.call = inputGroupCall;
 -				req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
 -				final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
 -					progressDialog.dismiss();
--					if (res instanceof TL_phone.groupCall) {
--						final TL_phone.groupCall r = (TL_phone.groupCall) res;
+-					if (res instanceof TLGen_phone_GroupCall) {
+-						final TLGen_phone_GroupCall r = (TLGen_phone_GroupCall) res;
 -						getMessagesController().putUsers(r.users, false);
 -						getMessagesController().putChats(r.chats, false);
 -						if (r.participants.isEmpty()) {
@@ -639,7 +639,7 @@ index 0000000..0000000 100644
 +                if (hasActiveCalls) {
 +                        for (Long chatId : activeGroupCalls) {
 +                                if (chatId == null) continue;
-+                                final TLRPC.Chat chat = getMessagesController().getChat(chatId);
++                                final TLGen_Chat chat = getMessagesController().getChat(chatId);
 +                                if (chat == null) continue;
 +                                items.add(GroupCallCell.Factory.of(chat, this::onGroupCallClick));
 +                        }
@@ -660,28 +660,28 @@ index 0000000..0000000 100644
 +        private View.OnClickListener onCallClick(CallLogRow row) {
 +                return view -> {
 +                        if (row.users.size() == 1) {
-+                                final TLRPC.User user = row.users.get(0);
-+                                final TLRPC.UserFull userFull = getMessagesController().getUserFull(user.id);
++                                final TLGen_User user = row.users.get(0);
++                                final TLGen_UserFull userFull = getMessagesController().getUserFull(user.id);
 +                                VoIPHelper.startCall(lastCallUser = user, row.video, row.video || userFull != null && userFull.video_calls_available, getParentActivity(), null, getAccountInstance());
 +                        } else {
 +                                final boolean video = row.video;
 +                                final HashSet<Long> participants = new HashSet<>();
-+                                for (TLRPC.User user : row.users) {
++                                for (TLGen_User user : row.users) {
 +                                        participants.add(user.id);
 +                                }
 +
-+                                final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
++                                final TLGen_InputGroupCall_inputGroupCallInviteMessage inputGroupCall = new TLGen_InputGroupCall_inputGroupCallInviteMessage();
 +                                inputGroupCall.msg_id = row.calls.get(0).id;
 +
 +                                final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
 +
-+                                final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
++                                final TLMethod_phone_getGroupCall req = new TLMethod_phone_getGroupCall();
 +                                req.call = inputGroupCall;
 +                                req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
 +                                final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
 +                                        progressDialog.dismiss();
-+                                        if (res instanceof TL_phone.groupCall) {
-+                                                final TL_phone.groupCall r = (TL_phone.groupCall) res;
++                                        if (res instanceof TLGen_phone_GroupCall) {
++                                                final TLGen_phone_GroupCall r = (TLGen_phone_GroupCall) res;
 +                                                getMessagesController().putUsers(r.users, false);
 +                                                getMessagesController().putChats(r.chats, false);
 +                                                if (r.participants.isEmpty()) {
@@ -729,22 +729,22 @@ index 0000000..0000000 100644
 +                        } else if (row.call_id != 0 && !row.calls.isEmpty()) {
 +                                final boolean video = row.video;
 +                                final HashSet<Long> participants = new HashSet<>();
-+                                for (TLRPC.User user : row.users) {
++                                for (TLGen_User user : row.users) {
 +                                        participants.add(user.id);
 +                                }
 +
-+                                final TLRPC.TL_inputGroupCallInviteMessage inputGroupCall = new TLRPC.TL_inputGroupCallInviteMessage();
++                                final TLGen_InputGroupCall_inputGroupCallInviteMessage inputGroupCall = new TLGen_InputGroupCall_inputGroupCallInviteMessage();
 +                                inputGroupCall.msg_id = row.calls.get(0).id;
 +
 +                                final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
 +
-+                                final TL_phone.getGroupCall req = new TL_phone.getGroupCall();
++                                final TLMethod_phone_getGroupCall req = new TLMethod_phone_getGroupCall();
 +                                req.call = inputGroupCall;
 +                                req.limit = getMessagesController().config.conferenceCallSizeLimit.get();
 +                                final int reqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
 +                                        progressDialog.dismiss();
-+                                        if (res instanceof TL_phone.groupCall) {
-+                                                final TL_phone.groupCall r = (TL_phone.groupCall) res;
++                                        if (res instanceof TLGen_phone_GroupCall) {
++                                                final TLGen_phone_GroupCall r = (TLGen_phone_GroupCall) res;
 +                                                getMessagesController().putUsers(r.users, false);
 +                                                getMessagesController().putChats(r.chats, false);
 +                                                if (r.participants.isEmpty()) {
@@ -812,7 +812,7 @@ index 0000000..0000000 100644
      private void showDeleteAlert(boolean all) {
                  AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
  
-@@ -1429,42 +1429,42 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -1428,42 +1428,42 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
  
          private void checkUi_floatingButton() {
          floatingButton.setTranslationY(-navigationBarHeight - additionFloatingButtonOffset - additionalFloatingTranslation);
@@ -891,7 +891,7 @@ index 0000000..0000000 100644
          ArrayList<ThemeDescription> themeDescriptions = new ArrayList<>();
  
          ThemeDescription.ThemeDescriptionDelegate cellDelegate = this::cellDelegateThemeColors;
-@@ -1867,16 +1867,13 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -1866,16 +1866,13 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
          }
  
          private void setCallsTabVisible(boolean visible) {
@@ -915,7 +915,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -13957,7 +13957,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13962,7 +13962,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
          }
@@ -928,7 +928,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -97,57 +97,24 @@ import me.vkryl.android.animator.FactorAnimator;
+@@ -98,57 +98,24 @@ import me.vkryl.android.animator.FactorAnimator;
  public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
  
      public static final int TABS_COUNT = 4;
@@ -1000,7 +1000,7 @@ index 0000000..0000000 100644
  
      private static final int ANIMATOR_ID_TABS_VISIBLE = 0;
      private final BoolAnimator animatorTabsVisible = new BoolAnimator(ANIMATOR_ID_TABS_VISIBLE,
-@@ -174,9 +141,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -175,9 +142,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
          iBlur3SourceColor = new GlassSourceColor();
  
@@ -1010,7 +1010,7 @@ index 0000000..0000000 100644
  
          Bulletin.Delegate delegate = new Bulletin.Delegate() {
              @Override
-@@ -338,8 +302,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -339,8 +303,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          blur3_updateColors();
          checkContactsTabBadge();
          checkUnreadCount(true);
@@ -1019,7 +1019,7 @@ index 0000000..0000000 100644
  
          Bulletin.Delegate delegate = new Bulletin.Delegate() {
              @Override
-@@ -359,7 +321,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -360,7 +322,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          if (tabsView == null || tabs[INDEX_CONTACTS] == null) {
              return;
          }
@@ -1028,7 +1028,7 @@ index 0000000..0000000 100644
              tabs[INDEX_CONTACTS].setCounter(null, true, false);
              return;
          }
-@@ -389,7 +351,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -390,7 +352,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
          final boolean compact = MainTabsHelper.isCompact();
          final int mainTabsMargin = MainTabsHelper.getMainTabsMargin();
@@ -1036,7 +1036,7 @@ index 0000000..0000000 100644
          final int tabsViewWidth = MainTabsHelper.getTabsViewWidth();
  
          tabsView = new MainTabsLayout(context, resourceProvider);
-@@ -401,27 +362,26 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -402,27 +363,26 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
          tabs = new GlassTabView[INDEX_PROFILE + 1];
          tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
@@ -1068,7 +1068,7 @@ index 0000000..0000000 100644
              final GlassTabView view = tabs[index];
  
              final int position = indexToPosition(index);
-@@ -447,10 +407,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -448,10 +408,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              });
  
              tabsView.addView(tabs[index]);
@@ -1080,7 +1080,7 @@ index 0000000..0000000 100644
  
          selectTab(viewPager.getCurrentPosition(), false);
  
-@@ -510,7 +468,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -511,7 +469,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              return;
          }
  
@@ -1089,16 +1089,17 @@ index 0000000..0000000 100644
          if (unreadCount > 0) {
              final String unreadCountFmt = LocaleController.formatNumber(unreadCount, ',');
              tabs[INDEX_CHATS].setCounter(unreadCountFmt, false, animated);
-@@ -542,7 +500,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -543,7 +501,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
      /** [NEWS-SETTINGS] A long press on News opens its settings, through the feed when it is open (it follows a change). */
      private boolean openNewsSettings(View anchor) {
 -        if (getContext() == null || getParentActivity() == null || !newsTabShown) return false;
-+        if (getContext() == null || getParentActivity() == null || !getMessagesController().newsFeedAllowed()) return false;
-         anchor.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS, android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
++        if (getContext() == null || getParentActivity() == null || !newsTabShown && !getMessagesController().newsFeedAllowed()) return false;
++        anchor.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS, android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
          for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
              final BaseFragment fragment = fragmentsArr.valueAt(a).fragment;
-@@ -559,10 +517,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             if (fragment instanceof NewsActivity) {
+@@ -559,10 +518,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          if (getContext() == null || getParentActivity() == null) return false;
          final ItemOptions o = ItemOptions.makeOptions(this, anchor);
          o.add(R.drawable.menu_call_create, getString(R.string.GroupCallCreate2), () -> CallLogActivity.openCreateCall(this));
@@ -1109,7 +1110,7 @@ index 0000000..0000000 100644
          o.setBlur(true);
          o.translate(0, -dp(4));
          final ShapeDrawable bg = Theme.createRoundRectDrawable(dp(28), getThemedColor(Theme.key_windowBackgroundWhite));
-@@ -839,13 +793,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -839,13 +794,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
          if (viewPager != null) {
              final int currentPosition = viewPager.getCurrentPosition();
@@ -1124,7 +1125,7 @@ index 0000000..0000000 100644
              if (currentPosition != profile) {
                  dropFragmentAtPosition(profile);
              }
-@@ -854,11 +802,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -854,11 +803,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                  pendingFolderId = null;
              }
          }
@@ -1136,7 +1137,7 @@ index 0000000..0000000 100644
      }
  
      @Override
-@@ -920,34 +863,29 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -920,34 +864,29 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
      @Override
      protected BaseFragment createBaseFragmentAt(int position) {
@@ -1181,7 +1182,7 @@ index 0000000..0000000 100644
              Bundle args = new Bundle();
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
              args.putBoolean("my_profile", true);
-@@ -1134,17 +1072,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1134,17 +1073,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              }
          } else if (id == NotificationCenter.needSetDayNightTheme) {
              clearAllHiddenFragments();
@@ -1199,7 +1200,7 @@ index 0000000..0000000 100644
          } else if (id == NotificationCenter.mainUserInfoChanged) {
              if (tabs != null && tabs[INDEX_PROFILE] != null) {
                  tabs[INDEX_PROFILE].updateUserAvatar(currentAccount);
-@@ -1152,90 +1079,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1152,90 +1080,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          } else if (id == NotificationCenter.contactsPermissionBadgeCheck) {
              checkContactsTabBadge();
          } else if (id == NotificationCenter.appConfigUpdated || id == NotificationCenter.currentUserPremiumStatusChanged || id == NotificationCenter.callTabsVisibleToggled) {
@@ -1291,7 +1292,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -1259,10 +1103,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1259,10 +1104,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              .addGlobal(NotificationCenter.appUpdateLoading)
              .addGlobal(NotificationCenter.needSetDayNightTheme);
  
@@ -1302,7 +1303,7 @@ index 0000000..0000000 100644
          return super.onFragmentCreate();
      }
  
-@@ -1300,7 +1140,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1300,7 +1141,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
  
          final float animatedPosition = viewPager.getPositionAnimated();

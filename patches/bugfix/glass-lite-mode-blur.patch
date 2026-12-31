@@ -4,16 +4,18 @@ Date: Sat, 7 Nov 2026 23:41:00 +0400
 Subject: respect lite mode blur setting in glass panels
 
 ---
- .../telegram/ui/Components/ProfileButtonsGlass.java |  7 ++++---
- .../main/java/org/telegram/ui/ProfileActivity.java  |  4 ++--
- .../utils/glass/source/GlassSourceRenderNode.java   | 13 +++++++++++++
- 3 files changed, 19 insertions(+), 5 deletions(-)
+ .../ui/Components/ProfileButtonsGlass.java    |  7 +++--
+ .../ui/Components/VideoPlayer.java.rej        | 31 -------------------
+ .../java/org/telegram/ui/ProfileActivity.java |  4 +--
+ .../glass/source/GlassSourceRenderNode.java   | 13 ++++++++
+ 4 files changed, 19 insertions(+), 36 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
-@@ -324,10 +324,11 @@ public final class ProfileButtonsGlass {
+@@ -270,10 +270,11 @@ public final class ProfileButtonsGlass {
              final float photoProgress = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade() ? 0f : ProfileButtonsGlass.this.photoProgress;
              if (simple < 1f) {
                  // the photo ignores the blur setting: the button color over the photo is a blot (white in the light theme)
@@ -27,7 +29,7 @@ index 0000000..0000000 100644
                      dimPaint.setColor(Theme.multAlpha(0xFF000000, (1f - PHOTO_BRIGHTNESS) * photoProgress));
                      canvas.drawRect(left, top, right, bottom, dimPaint);
                  }
-@@ -364,7 +365,7 @@ public final class ProfileButtonsGlass {
+@@ -310,7 +311,7 @@ public final class ProfileButtonsGlass {
          @Override
          public boolean isDownsampledSourceSupported() {
              final GlassFadeBlurredDrawable.GlassFadeDownsampledSource photo = photoDownsampled(), simple = simpleDownsampled();
@@ -36,21 +38,58 @@ index 0000000..0000000 100644
                  && (simpleSource == null || simple != null && simple.isDownsampledSourceSupported());
          }
  
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
++++ /dev/null
+@@ -1,31 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
+-@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+-
+-     public int getCurrentQualityIndex() {
+-         if (selectedQualityIndex == QUALITY_AUTO) {
+-             try {
+--                if (autoIsOriginal) {
+--                    for (int j = 0; j < getQualitiesCount(); ++j) {
+--                        final Quality q = getQuality(j);
+--                        if (q.original) {
+--                            return j;
+--                        }
+--                    }
+-+                if (!currentStreamIsHls && videoQualityToSelect != null && videoQualities != null) {
+-+                    return videoQualities.indexOf(videoQualityToSelect);
+-                 }
+- 
+-                 if (player == null) return -1;
+-                 final Format format = player.getVideoFormat();
+-                 if (format == null) return -1;
+-                 for (int j = 0; j < getQualitiesCount(); ++j) {
+--                    final Quality q = getQuality(j);
+--                    if (!q.original && format.width == q.width && format.height == q.height && format.bitrate == (int) Math.floor(q.uris.get(0).bitrate * 8)) {
+--                        return j;
+-+                    for (VideoUri uri : getQuality(j).uris) {
+-+                        if (uri.docId == format.documentId) {
+-+                            return j;
+-+                        }
+-                     }
+-                 }
+- 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -6616,12 +6616,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6302,12 +6302,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
          @Override
          public int getStrokeColorTop() {
--            return ColorUtils.blendARGB(0x20FFFFFF, headerMenuGlassColors.getStrokeColorTop(), getHeaderButtonsSimpleFactor());
+-            return ColorUtils.blendARGB(0x20FFFFFF, headerMenuGlassColors.getStrokeColorTop(), getHeaderSimpleFactor());
 +            return ColorUtils.blendARGB(Theme.multAlpha(0x20FFFFFF, org.telegram.utils.glass.GlassEngine.getCurrentGlassSettings().isBlurEnabled ? 1f : 1f - buttonsPhotoProgress), headerMenuGlassColors.getStrokeColorTop(), getHeaderSimpleFactor());
          }
  
          @Override
          public int getStrokeColorBottom() {
--            return ColorUtils.blendARGB(0x14FFFFFF, headerMenuGlassColors.getStrokeColorBottom(), getHeaderButtonsSimpleFactor());
+-            return ColorUtils.blendARGB(0x14FFFFFF, headerMenuGlassColors.getStrokeColorBottom(), getHeaderSimpleFactor());
 +            return ColorUtils.blendARGB(Theme.multAlpha(0x14FFFFFF, org.telegram.utils.glass.GlassEngine.getCurrentGlassSettings().isBlurEnabled ? 1f : 1f - buttonsPhotoProgress), headerMenuGlassColors.getStrokeColorBottom(), getHeaderSimpleFactor());
          }
      };

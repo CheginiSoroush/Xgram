@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 14 Sep 2026 10:02:42 +0300
-Subject: Allow displaying GIFs as compact 120dp thumbnails
+Date: Thu, 31 Dec 2026 15:09:08 +0000
+Subject: media/small-gifs.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java   | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -9326,6 +9326,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -9975,6 +9975,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                      if (w == 0 || h == 0) {
                          w = h = dp(150);
                      }

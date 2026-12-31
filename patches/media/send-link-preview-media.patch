@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 2 Nov 2026 21:49:30 +0200
-Subject: Send media from the link preview menu
+Date: Thu, 31 Dec 2026 15:32:40 +0000
+Subject: media/send-link-preview-media.patch
 
 ---
  .../java/org/telegram/ui/ChatActivity.java    | 25 +++++++++++++++++++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -11916,6 +11916,31 @@ public class ChatActivity extends BaseFragment implements
+@@ -12009,6 +12009,31 @@ public class ChatActivity extends BaseFragment implements
                  fallbackFieldPanel();
              }
  
@@ -48,7 +48,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePrevi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
-@@ -1155,6 +1155,19 @@ public class MessagePreviewView extends FrameLayout {
+@@ -1156,6 +1156,19 @@ public class MessagePreviewView extends FrameLayout {
                  applyChanges.setOnClickListener(v -> dismiss(true));
                  menu.addView(applyChanges, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
  
@@ -68,7 +68,7 @@ index 0000000..0000000 100644
                  ActionBarMenuSubItem deleteLink = new ActionBarMenuSubItem(context, true, false, true, resourcesProvider);
                  deleteLink.setTextAndIcon(LocaleController.getString(R.string.DoNotLinkPreview), R.drawable.msg_delete);
                  deleteLink.setColorKeys(Theme.key_text_RedBold, Theme.key_text_RedRegular);
-@@ -2043,6 +2056,10 @@ public class MessagePreviewView extends FrameLayout {
+@@ -2044,6 +2057,10 @@ public class MessagePreviewView extends FrameLayout {
  
      }
  

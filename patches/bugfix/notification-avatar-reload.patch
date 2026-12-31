@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 12 Oct 2026 03:11:40 +0200
-Subject: download missing notification avatars and update the notification once loaded
+Date: Thu, 31 Dec 2026 15:04:13 +0000
+Subject: bugfix/notification-avatar-reload.patch
 
 ---
  .../messenger/NotificationsController.java    | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ .../NotificationsController.java.rej          | 10 ++++++
+ 2 files changed, 38 insertions(+), 7 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
 index 0000000..0000000 100644
@@ -17,8 +19,8 @@ index 0000000..0000000 100644
  import org.telegram.tgnet.ConnectionsManager;
 +import org.telegram.tgnet.TLObject;
  import org.telegram.tgnet.TLRPC;
- import org.telegram.tgnet.tl.TL_account;
  import org.telegram.tgnet.tl.TL_keyboard;
+ import org.telegram.tlgen.*;
 @@ -119,6 +120,7 @@ public class NotificationsController extends BaseController implements Notificat
      private final LongSparseArray<Integer> lastWearNotifiedMessageId = new LongSparseArray<>();
      private final LongSparseArray<Integer> pushDialogsOverrideMention = new LongSparseArray<>();
@@ -88,13 +90,13 @@ index 0000000..0000000 100644
                              }
 @@ -5635,12 +5644,12 @@ public class NotificationsController extends BaseController implements Notificat
                                  if (uid >= 0) {
-                                     TLRPC.User sender = getMessagesController().getUser(uid);
+                                     TLGen_User sender = getMessagesController().getUser(uid);
                                      if (sender != null && sender.photo != null && sender.photo.photo_small != null && sender.photo.photo_small.volume_id != 0 && sender.photo.photo_small.local_id != 0) {
 -                                        avatar = getFileLoader().getPathToAttach(sender.photo.photo_small, true);
 +                                        avatar = xg_getAvatarFile(sender.photo.photo_small, sender);
                                      }
                                  } else {
-                                     TLRPC.Chat sender = getMessagesController().getChat(-uid);
+                                     TLGen_Chat sender = getMessagesController().getChat(-uid);
                                      if (sender != null && sender.photo != null && sender.photo.photo_small != null && sender.photo.photo_small.volume_id != 0 && sender.photo.photo_small.local_id != 0) {
 -                                        avatar = getFileLoader().getPathToAttach(sender.photo.photo_small, true);
 +                                        avatar = xg_getAvatarFile(sender.photo.photo_small, sender);
@@ -115,7 +117,7 @@ index 0000000..0000000 100644
      }
  
 +    // the system evicts cache files oldest-download-first (noatime), regardless of recent use
-+    private File xg_getAvatarFile(TLRPC.FileLocation location, TLObject owner) {
++    private File xg_getAvatarFile(TLGen_FileLocation location, TLObject owner) {
 +        File file = getFileLoader().getPathToAttach(location, true);
 +        if (!file.exists()) {
 +            ImageLocation imageLocation = ImageLocation.getForUserOrChat(currentAccount, owner, ImageLocation.TYPE_SMALL);
@@ -129,3 +131,19 @@ index 0000000..0000000 100644
      public static Person.Builder loadRoundAvatar(long dialogId, File avatar, Person.Builder personBuilder) {
          if (dialogId == UserObject.OAUTH) {
              personBuilder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.ic_launcher_dr));
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
+@@ -0,0 +1,10 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++@@ -71,6 +71,7 @@ import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
++
++ import org.telegram.messenger.utils.tlutils.TlUtils;
++ import org.telegram.messenger.voip.VoIPGroupNotification;
++ import org.telegram.tgnet.ConnectionsManager;
+++import org.telegram.tgnet.TLObject;
++ import org.telegram.tgnet.TLRPC;
++ import org.telegram.tgnet.tl.TL_account;
++ import org.telegram.tgnet.tl.TL_keyboard;

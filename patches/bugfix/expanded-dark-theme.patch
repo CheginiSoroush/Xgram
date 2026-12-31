@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 20 Oct 2026 02:35:08 +0400
-Subject: opt out of android 16 expanded dark theme
+Date: Thu, 31 Dec 2026 15:19:19 +0000
+Subject: bugfix/expanded-dark-theme.patch
 
 ---
  .../main/java/org/telegram/messenger/AndroidUtilities.java  | 4 ++++
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
-@@ -6538,6 +6538,10 @@ public class AndroidUtilities {
+@@ -6542,6 +6542,10 @@ public class AndroidUtilities {
          if (context == null) {
              return;
          }

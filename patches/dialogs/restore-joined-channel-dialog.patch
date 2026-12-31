@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -5771,6 +5771,8 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5801,6 +5801,8 @@ public class MessagesController extends BaseController implements NotificationCe
                              dialog.view_forum_as_messages = res.full_chat.view_forum_as_messages;
                              getMessagesStorage().setDialogViewThreadAsMessages(dialogId, res.full_chat.view_forum_as_messages);
                          }
@@ -21,22 +21,22 @@ index 0000000..0000000 100644
                      }
                  });
              } else {
-@@ -11004,6 +11006,14 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -11093,6 +11095,14 @@ public class MessagesController extends BaseController implements NotificationCe
          getNotificationsController().deleteAllNotificationChannels();
      }
  
 +    public void xg_loadMissingJoinedChannelDialog(long channelId) {
-+        TLRPC.Chat chat = getChat(channelId);
-+        if (dialogs_dict.get(-channelId) == null && chat instanceof TLRPC.TL_channel &&
++        TLGen_Chat chat = getChat(channelId);
++        if (dialogs_dict.get(-channelId) == null && chat instanceof TLGen_Chat_channel &&
 +                !chat.min && chat.access_hash != 0 && !ChatObject.isNotInChat(chat) && !ChatObject.isMonoForum(chat)) {
 +            loadUnknownDialog(getInputPeer(-channelId), 0);
 +        }
 +    }
 +
-     protected void loadUnknownDialog(final TLRPC.InputPeer peer, long taskId) {
+     protected void loadUnknownDialog(final TLGen_InputPeer peer, long taskId) {
          if (peer == null) {
              return;
-@@ -15416,6 +15426,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -15530,6 +15540,7 @@ public class MessagesController extends BaseController implements NotificationCe
              channelPts = channelsPts.get(channelId);
              if (channelPts != 0) {
                  AndroidUtilities.runOnUIThread(() -> {
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
                      NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onReceivedChannelDifference, channelId);
                  });
                  return;
-@@ -16427,6 +16438,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -16544,6 +16555,7 @@ public class MessagesController extends BaseController implements NotificationCe
          pushMessages.add(obj);
  
          getMessagesStorage().putMessages(messagesArr, true, true, false, 0, 0, 0);
@@ -56,7 +56,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -18927,6 +18927,18 @@ public class MessagesStorage extends BaseController {
+@@ -19248,6 +19248,18 @@ public class MessagesStorage extends BaseController {
          });
      }
  
@@ -72,6 +72,6 @@ index 0000000..0000000 100644
 +        });
 +    }
 +
-     public void updateDialogData(TLRPC.Dialog dialog) {
+     public void updateDialogData(TLGen_Dialog dialog) {
          if (dialog == null) {
              return;

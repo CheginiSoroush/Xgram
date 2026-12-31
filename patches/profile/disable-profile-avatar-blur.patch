@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 24 Sep 2026 19:32:29 +0300
-Subject: Add a toggle to disable the profile avatar blur/frost effect
+Date: Thu, 31 Dec 2026 15:09:19 +0000
+Subject: profile/disable-profile-avatar-blur.patch
 
 ---
  .../org/telegram/ui/Components/ProfileGalleryBlurView.java     | 3 ++-

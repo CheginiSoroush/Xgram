@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 13 May 2026 18:49:11 +0200
-Subject: Expose foreground translation and unified touch coords on swipeback popup
+Date: Thu, 31 Dec 2026 13:30:30 +0000
+Subject: hooks/popup-swipeback.patch
 
 ---
  .../ui/ActionBar/ActionBarMenuItem.java       |  5 ++
@@ -15,7 +15,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
-@@ -2845,6 +2845,11 @@ public class ActionBarMenuItem extends FrameLayout {
+@@ -2846,6 +2846,11 @@ public class ActionBarMenuItem extends FrameLayout {
          item.swipeBackViewFactory = viewFactory;
          return putLazyItem(item);
      }
@@ -61,7 +61,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -34334,6 +34334,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -34733,6 +34733,9 @@ public class ChatActivity extends BaseFragment implements
              } else {
                  popupY = inBubbleMode ? 0 : AndroidUtilities.statusBarHeight;
              }

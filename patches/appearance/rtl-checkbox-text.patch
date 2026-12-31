@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 3 Oct 2026 21:33:19 +0300
-Subject: fix clipped checkbox text in rtl
+Date: Thu, 31 Dec 2026 15:14:35 +0000
+Subject: appearance/rtl-checkbox-text.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/CheckBoxCell.java     | 4 ++--

@@ -1,18 +1,20 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 31 Aug 2026 19:21:50 +0400
-Subject: fix blank cells in shared media grid after opening a photo
+Date: Thu, 31 Dec 2026 14:42:18 +0000
+Subject: bugfix/shared-media-blank-cells.patch
 
 ---
  .../ui/Cells/SharedPhotoVideoCell2.java       |  8 ++++
+ .../ui/Cells/SharedPhotoVideoCell2.java.rej   | 16 ++++++++
  .../java/org/telegram/ui/PhotoViewer.java     | 37 ++++++++++++++++++-
- 2 files changed, 43 insertions(+), 2 deletions(-)
+ 3 files changed, 59 insertions(+), 2 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
-@@ -265,6 +265,7 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
+@@ -268,6 +268,7 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
          }
  
          int oldParentColumnsCount = currentParentColumnsCount;
@@ -20,9 +22,9 @@ index 0000000..0000000 100644
          currentParentColumnsCount = parentColumnsCount;
          if (currentMessageObject == null && messageObject == null) {
              return;
-@@ -283,6 +284,13 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
-             return;
-         }
+@@ -289,6 +290,13 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
+         final boolean resized = !fullSize && oldParentColumnsCount != parentColumnsCount && currentMessageObject != null && messageObject != null
+             && currentMessageObject.getId() == messageObject.getId() && currentMessageObject.getDialogId() == messageObject.getDialogId();
          currentMessageObject = messageObject;
 +        // PhotoViewer hides the source cell's receiver during its transition and restores it by
 +        // re-resolving the cell later. if this cell got recycled onto another message in between,
@@ -34,11 +36,33 @@ index 0000000..0000000 100644
          isStory = currentMessageObject != null && currentMessageObject.isStory();
          isStoryUploading = currentMessageObject != null && currentMessageObject.uploadingStory != null;
          updateSpoilers2();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
+@@ -0,0 +1,16 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
++@@ -283,6 +284,13 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
++
++             return;
++         }
++         currentMessageObject = messageObject;
+++        // PhotoViewer hides the source cell's receiver during its transition and restores it by
+++        // re-resolving the cell later. if this cell got recycled onto another message in between,
+++        // that restore lands elsewhere and this receiver would stay invisible forever - the flag
+++        // belongs to the (cell, message) pair, so drop it whenever the message changes.
+++        if (messageObject == null || xg_prevMsgId != messageObject.getId()) {
+++            this.imageReceiver.setVisible(true, false);
+++        }
++         isStory = currentMessageObject != null && currentMessageObject.isStory();
++         isStoryUploading = currentMessageObject != null && currentMessageObject.uploadingStory != null;
++         updateSpoilers2();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -1991,6 +1991,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -1992,6 +1992,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      private boolean currentVideoFinishedLoading;
      private TL_iv.PageBlock currentPageBlock;
      private ImageReceiver.BitmapHolder currentThumb;
@@ -46,7 +70,7 @@ index 0000000..0000000 100644
      private boolean ignoreDidSetImage;
      private boolean dontAutoPlay;
      boolean fromCamera;
-@@ -2804,6 +2805,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -2817,6 +2818,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
      public static class PlaceProviderObject {
          public ImageReceiver imageReceiver;
@@ -54,7 +78,7 @@ index 0000000..0000000 100644
          public int viewX;
          public int viewY;
          public int viewY2;
-@@ -16216,6 +16218,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -16252,6 +16254,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  currentPlaceObject.imageReceiver.setVisible(false, true);
              } else {
                  hideAfterAnimation = currentPlaceObject;
@@ -62,7 +86,7 @@ index 0000000..0000000 100644
              }
          }
  
-@@ -18131,7 +18134,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18167,7 +18170,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          if (showAfterAnimation != null) {
                              showAfterAnimation.imageReceiver.setVisible(true, true);
                          }
@@ -71,7 +95,7 @@ index 0000000..0000000 100644
                              hideAfterAnimation.imageReceiver.setVisible(false, true);
                          }
                          if (photos != null && sendPhotoType != 3 && sendPhotoType != SELECT_TYPE_AVATAR) {
-@@ -18211,9 +18214,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18247,9 +18250,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                              photoCropView.setAlpha(1.0f);
                          }
                      }
@@ -84,7 +108,7 @@ index 0000000..0000000 100644
                              object.imageReceiver.setVisible(false, true);
                          }
                      };
-@@ -18976,6 +18981,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19012,6 +19017,21 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          }
      }
  
@@ -106,7 +130,7 @@ index 0000000..0000000 100644
      private ClippingImageView[] getAnimatingImageViews(PlaceProviderObject object) {
          final boolean hasSecondAnimatingImageView = !AndroidUtilities.isTablet() && object != null && object.animatingImageView != null;
          final ClippingImageView[] animatingImageViews = new ClippingImageView[1 + (hasSecondAnimatingImageView ? 1 : 0)];
-@@ -19131,6 +19151,19 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19167,6 +19187,19 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          shownControlsByEnd = false;
          videoCutStart = 0;
          videoCutEnd = 1f;

@@ -1,31 +1,60 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 3 Jul 2026 21:04:40 +0400
-Subject: fix avatar hit area on messages below a topic separator
+Date: Thu, 31 Dec 2026 14:08:54 +0000
+Subject: bugfix/topic-separator-avatar-hitbox.patch
 
 ---
- .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../telegram/ui/Cells/ChatMessageCell.java    |  4 ++--
+ .../ui/Cells/ChatMessageCell.java.rej         | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -4611,7 +4611,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -5199,7 +5199,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              final float y = getEventY(event);
              if (event.getAction() == MotionEvent.ACTION_DOWN) {
                  if (delegate == null || delegate.canPerformActions()) {
--                    if (isAvatarVisible && avatarImage.isInsideImage(x, y + getTop())) {
-+                    if (isAvatarVisible && avatarImage.isInsideImage(x, event.getY() + getTop())) {
+-                    if (isAvatarVisible && avatarImage.isInsideImage(x, y + getTop()) || isInsideCompactColumnAvatar(x, y)) {
++                    if (isAvatarVisible && avatarImage.isInsideImage(x, event.getY() + getTop()) || isInsideCompactColumnAvatar(x, y)) {
                          avatarPressed = true;
                          result = true;
                      } else if (psaButtonVisible && hasPsaHint && x >= psaHelpX && x <= psaHelpX + dp(40) && y >= psaHelpY && y <= psaHelpY + dp(40)) {
-@@ -4708,7 +4708,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -5296,7 +5296,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                      } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
                          avatarPressed = false;
                      } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
--                        if (isAvatarVisible && !avatarImage.isInsideImage(x, y + getTop())) {
-+                        if (isAvatarVisible && !avatarImage.isInsideImage(x, event.getY() + getTop())) {
+-                        if (isAvatarVisible && !avatarImage.isInsideImage(x, y + getTop()) || compactColumnAvatarDrawn && !isInsideCompactColumnAvatar(x, y)) {
++                        if (isAvatarVisible && !avatarImage.isInsideImage(x, event.getY() + getTop()) || compactColumnAvatarDrawn && !isInsideCompactColumnAvatar(x, y)) {
                              avatarPressed = false;
                          }
                      }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+@@ -0,0 +1,21 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
++@@ -4611,7 +4611,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
++
++             final float y = getEventY(event);
++             if (event.getAction() == MotionEvent.ACTION_DOWN) {
++                 if (delegate == null || delegate.canPerformActions()) {
++-                    if (isAvatarVisible && avatarImage.isInsideImage(x, y + getTop())) {
+++                    if (isAvatarVisible && avatarImage.isInsideImage(x, event.getY() + getTop())) {
++                         avatarPressed = true;
++                         result = true;
++                     } else if (psaButtonVisible && hasPsaHint && x >= psaHelpX && x <= psaHelpX + dp(40) && y >= psaHelpY && y <= psaHelpY + dp(40)) {
++@@ -4708,7 +4708,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
++
++                     } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
++                         avatarPressed = false;
++                     } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
++-                        if (isAvatarVisible && !avatarImage.isInsideImage(x, y + getTop())) {
+++                        if (isAvatarVisible && !avatarImage.isInsideImage(x, event.getY() + getTop())) {
++                             avatarPressed = false;
++                         }
++                     }

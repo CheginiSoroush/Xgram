@@ -431,7 +431,7 @@ object BlockedMessagesHelper {
 
     @JvmStatic
     fun getViewType(adapter: ChatActivity.ChatActivityAdapter, msg: MessageObject): Int =
-        if (msg in adapter.xg_hiddenMessages) VIEW_TYPE_HIDDEN else msg.contentType
+        if (msg in adapter.xg_hiddenMessages) VIEW_TYPE_HIDDEN else org.telegram.ui.Cells.Messages.ChatItemType.of(msg).viewType()
 
     class HiddenMessageView(context: Context) : View(context) {
         @JvmField var messageObject: MessageObject? = null

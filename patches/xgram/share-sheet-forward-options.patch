@@ -56,7 +56,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -2238,6 +2238,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2237,6 +2237,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          return sendMessage(messages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, 0, replyToTopMsg, video_timestamp, payStars, 0, null);
      }
  
@@ -72,7 +72,7 @@ index 0000000..0000000 100644
      public int sendMessage(
          ArrayList<MessageObject> messages,
          final long peer,
-@@ -2252,6 +2261,13 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2251,6 +2260,13 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          long monoForumPeerId,
          MessageSuggestionParams suggestionParams
      ) {
@@ -86,7 +86,7 @@ index 0000000..0000000 100644
          if (messages == null || messages.isEmpty()) {
              return 0;
          }
-@@ -2262,6 +2278,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2261,6 +2277,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          if (scheduleDate == 0) {
              final int xg_date = com.xgram.helpers.security.GhostScheduleHelper.forwardDate(currentAccount, peer, scheduleDate, scheduleRepeatPeriod, payStars, monoForumPeerId, suggestionParams);
              if (xg_date != 0) {
@@ -95,7 +95,7 @@ index 0000000..0000000 100644
                  return sendMessage(messages, peer, forwardFromMyName, hideCaption, notify, xg_date, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, payStars, monoForumPeerId, suggestionParams);
              }
          }
-@@ -2289,6 +2307,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2288,6 +2306,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
              if (currentPayStars != payStars) {
                  final ArrayList<MessageObject> xg_forwardMessages = messages;
                  AlertsCreator.ensurePaidMessageConfirmation(currentAccount, peer, Math.max(1, messages.size()), newPayStars -> {
@@ -104,7 +104,7 @@ index 0000000..0000000 100644
                      sendMessage(xg_forwardMessages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, newPayStars, monoForumPeerId, suggestionParams);
                  });
                  return 0;
-@@ -2891,6 +2911,39 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2890,6 +2910,39 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                                  continue;
                                              }
                                              MessageObject msgObj1 = newMsgArr.get(index);
@@ -116,14 +116,14 @@ index 0000000..0000000 100644
 +                                            if (fwdCaptionEditText != null && fwdCaptionEditSourceId != 0 && newMsgObj1.fwd_msg_id == fwdCaptionEditSourceId) {
 +                                                message.message = fwdCaptionEditText;
 +                                                CharSequence[] fwdEditSource = new CharSequence[]{fwdCaptionEditText};
-+                                                ArrayList<TLRPC.MessageEntity> fwdEditEntities = getMediaDataController().getEntities(fwdEditSource, true);
++                                                ArrayList<TLGen_MessageEntity> fwdEditEntities = getMediaDataController().getEntities(fwdEditSource, true);
 +                                                if (fwdEditEntities != null && !fwdEditEntities.isEmpty()) {
 +                                                    message.message = fwdEditSource[0].toString();
 +                                                    message.entities = fwdEditEntities;
 +                                                } else {
 +                                                    message.entities = null;
 +                                                }
-+                                                TLRPC.TL_messages_editMessage fwdEditReq = new TLRPC.TL_messages_editMessage();
++                                                TLMethod_messages_editMessage fwdEditReq = new TLMethod_messages_editMessage();
 +                                                fwdEditReq.id = message.id;
 +                                                fwdEditReq.peer = getMessagesController().getInputPeer(peer);
 +                                                fwdEditReq.message = message.message;
@@ -137,7 +137,7 @@ index 0000000..0000000 100644
 +                                                    if (fwdEditError != null) {
 +                                                        FileLog.e("xgram: forward caption edit failed: " + fwdEditError.text);
 +                                                    } else {
-+                                                        getMessagesController().processUpdates((TLRPC.Updates) fwdEditResponse, false);
++                                                        getMessagesController().processUpdates((TLGen_Updates) fwdEditResponse, false);
 +                                                    }
 +                                                });
 +                                            }
@@ -156,7 +156,7 @@ index 0000000..0000000 100644
  import android.widget.ImageView;
  import android.widget.LinearLayout;
  import android.widget.TextView;
-@@ -111,6 +112,7 @@ import org.telegram.ui.Cells.ProfileSearchCell;
+@@ -112,6 +113,7 @@ import org.telegram.ui.Cells.ProfileSearchCell;
  import org.telegram.ui.Cells.ShareDialogCell;
  import org.telegram.ui.Cells.ShareTopicCell;
  import org.telegram.ui.ChatActivity;
@@ -164,9 +164,9 @@ index 0000000..0000000 100644
  import org.telegram.ui.Components.Forum.ForumUtilities;
  import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
  import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
-@@ -178,6 +180,33 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-     protected LongSparseArray<TLRPC.Dialog> selectedDialogs = new LongSparseArray<>();
-     protected Map<TLRPC.Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
+@@ -179,6 +181,33 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+     protected LongSparseArray<TLGen_Dialog> selectedDialogs = new LongSparseArray<>();
+     protected Map<TLGen_Dialog, TLRPC.TL_forumTopic> selectedDialogTopics = new HashMap<>();
      private SwitchView switchView;
 +
 +    // ── xgram: forward hub — folder filters + forward options, docked in the header ──
@@ -198,7 +198,7 @@ index 0000000..0000000 100644
      private int containerViewTop = -1;
      private boolean fullyShown = false;
      private boolean includeStory;
-@@ -667,15 +696,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -668,15 +697,19 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  int availableHeight = totalHeight - getPaddingTop();
  
                  int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
@@ -222,7 +222,7 @@ index 0000000..0000000 100644
                  if (NonIslandHelper.chatElements() && pickerBottom != null && timestampFrameLayout == null) {
                      final LayoutParams lp = (LayoutParams) pickerBottom.getLayoutParams();
                      lp.height = dp(48) + systemInsets.bottom;
-@@ -1076,7 +1109,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1077,7 +1110,88 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              AndroidUtilities.showKeyboard(searchView.editText);
          });
  
@@ -312,7 +312,7 @@ index 0000000..0000000 100644
          topicsBackActionBar = new ActionBar(context);
          topicsBackActionBar.setOccupyStatusBar(false);
          topicsBackActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-@@ -1153,7 +1267,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1154,7 +1268,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -321,7 +321,7 @@ index 0000000..0000000 100644
              }
  
              @Override
-@@ -1233,7 +1347,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1234,7 +1348,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
              @Override
              protected boolean allowSelectChildAtPosition(float x, float y) {
@@ -330,7 +330,7 @@ index 0000000..0000000 100644
              }
  
              @Override
-@@ -1334,14 +1448,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1335,14 +1449,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          containerView.addView(bottomFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 300, Gravity.BOTTOM));
  
          FrameLayout.LayoutParams frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.TOP | Gravity.LEFT);
@@ -347,7 +347,7 @@ index 0000000..0000000 100644
  
          frameLayoutParams = new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.BOTTOM | Gravity.LEFT);
          frameLayoutParams.bottomMargin = dp(48);
-@@ -1749,7 +1863,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1750,7 +1864,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          writeButton.setCirclePadding(dp(1), dp(6));
          writeButton.newCounterPos = true;
          writeButtonContainer.addView(writeButton, LayoutHelper.createFrameMatchParent());
@@ -356,23 +356,23 @@ index 0000000..0000000 100644
          writeButton.setOnLongClickListener(v -> {
              return onSendLongClick(writeButton);
          });
-@@ -2013,6 +2127,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
-             TLRPC.Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
+@@ -2014,6 +2128,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+             TLGen_Chat fChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
              if (isBotForumWithNotEmptyTopics(fUser) || DialogObject.isChatDialog(dialog.id) && (ChatObject.isForum(fChat) || ChatObject.isMonoForum(fChat) && ChatObject.canManageMonoForum(currentAccount, fChat))) {
                  selectedTopicDialog = dialog;
 +                updateFwdHubVisibility();
                  topicsLayoutManager.scrollToPositionWithOffset(0, scrollOffsetY - topicsGridView.getPaddingTop());
                  AtomicReference<Runnable> timeoutRef = new AtomicReference<>();
                  NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
-@@ -2144,6 +2259,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2145,6 +2260,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          }
-         TLRPC.Dialog dialog = selectedTopicDialog;
+         TLGen_Dialog dialog = selectedTopicDialog;
          selectedTopicDialog = null;
 +        updateFwdHubVisibility();
  
          View cell = null;
          for (int i = 0; i < getMainGridView().getChildCount(); i++) {
-@@ -2356,7 +2472,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2357,7 +2473,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -381,7 +381,7 @@ index 0000000..0000000 100644
          });
          ActionBarMenuSubItem sendMessage = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
          if (darkTheme) {
-@@ -2370,7 +2486,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2371,7 +2487,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
              if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                  sendPopupWindow.dismiss();
              }
@@ -390,7 +390,7 @@ index 0000000..0000000 100644
          });
          setupThemedRadialSelectors(sendPopupLayout2, Theme.key_dialogButtonSelector, resourcesProvider);
  
-@@ -2504,14 +2620,29 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2505,14 +2621,29 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                      if (replyTopMsg != null) {
                          replyTopMsg.isTopicMainMessage = true;
                      }
@@ -422,7 +422,7 @@ index 0000000..0000000 100644
                      if (result != 0) {
                          removeKeys.add(key);
                      }
-@@ -2668,6 +2799,474 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2669,6 +2800,474 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return false;
      }
  
@@ -693,24 +693,24 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    private boolean matchesShareFilter(TLRPC.Dialog dialog) {
++    private boolean matchesShareFilter(TLGen_Dialog dialog) {
 +        if (shareFilterType == SHARE_FILTER_USERS) {
 +            if (!DialogObject.isUserDialog(dialog.id)) {
 +                return false;
 +            }
-+            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
 +            return user != null && !user.bot && !user.self;
 +        } else if (shareFilterType == SHARE_FILTER_BOTS) {
 +            if (!DialogObject.isUserDialog(dialog.id)) {
 +                return false;
 +            }
-+            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
++            TLGen_User user = MessagesController.getInstance(currentAccount).getUser(dialog.id);
 +            return user != null && user.bot;
 +        }
 +        if (DialogObject.isUserDialog(dialog.id)) {
 +            return false;
 +        }
-+        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
++        TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
 +        if (chat == null) {
 +            return false;
 +        }
@@ -897,13 +897,13 @@ index 0000000..0000000 100644
      int lastOffset = Integer.MAX_VALUE;
  
      @SuppressLint("NewApi")
-@@ -2971,6 +3570,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -2972,6 +3571,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  }
              }
              dialogs.addAll(archivedDialogs);
 +            if (shareFilterType != SHARE_FILTER_ALL) {
 +                for (int a = dialogs.size() - 1; a >= 0; a--) {
-+                    TLRPC.Dialog dialog = dialogs.get(a);
++                    TLGen_Dialog dialog = dialogs.get(a);
 +                    if (dialog.id == Long.MAX_VALUE) {
 +                        continue;
 +                    }
@@ -915,7 +915,7 @@ index 0000000..0000000 100644
              if (parentFragment != null) {
                  switch (parentFragment.shareAlertDebugMode) {
                      case ChatActivity.DEBUG_SHARE_ALERT_MODE_LESS:
-@@ -3033,7 +3643,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3034,7 +3644,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  case 1:
                  default: {
                      view = new View(context);
@@ -924,7 +924,7 @@ index 0000000..0000000 100644
                      break;
                  }
              }
-@@ -3580,7 +4190,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3581,7 +4191,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                  default:
                  case 1: {
                      view = new View(context);
@@ -933,7 +933,7 @@ index 0000000..0000000 100644
                      break;
                  }
                  case 2: {
-@@ -3825,6 +4435,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -3826,6 +4436,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          if (searchIsVisible != searchVisibleLocal || force) {
              searchIsVisible = searchVisibleLocal;

@@ -15,7 +15,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -8893,6 +8893,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8930,6 +8930,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                      minExpireTime = Math.min(minExpireTime, mediaPoll.poll.close_date - currentServerTime);
                                  }
                              }
@@ -23,8 +23,8 @@ index 0000000..0000000 100644
                              if (Math.abs(time - messageObject.pollLastCheckTime) < timeout) {
                                  if (!messageObject.pollVisibleOnScreen && !expired) {
                                      array.remove(messageObject.getId());
-@@ -8904,7 +8905,8 @@ public class MessagesController extends BaseController implements NotificationCe
-                                 TLRPC.TL_messages_getPollResults req = new TLRPC.TL_messages_getPollResults();
+@@ -8941,7 +8942,8 @@ public class MessagesController extends BaseController implements NotificationCe
+                                 TLMethod_messages_getPollResults req = new TLMethod_messages_getPollResults();
                                  req.peer = getInputPeer(messageObject.getDialogId());
                                  req.msg_id = messageObject.getId();
 -                                req.poll_hash = messageObject.getPollHash();
@@ -32,15 +32,15 @@ index 0000000..0000000 100644
 +                                req.poll_hash = xgForcePollResultsBeforeVoting ? 0 : messageObject.getPollHash();
                                  getConnectionsManager().sendRequest(req, (response, error) -> {
                                      if (error == null) {
-                                         TLRPC.Updates updates = (TLRPC.Updates) response;
-@@ -8920,6 +8922,17 @@ public class MessagesController extends BaseController implements NotificationCe
+                                         TLGen_Updates updates = (TLGen_Updates) response;
+@@ -8957,6 +8959,17 @@ public class MessagesController extends BaseController implements NotificationCe
                                              }
                                          }
                                          processUpdates(updates, false);
 +                                        if (xgForcePollResultsBeforeVoting) {
 +                                            for (int i = 0; i < updates.updates.size(); i++) {
-+                                                TLRPC.Update update = updates.updates.get(i);
-+                                                if (update instanceof TL_update.TL_updateMessagePoll messagePoll) {
++                                                TLGen_Update update = updates.updates.get(i);
++                                                if (update instanceof TLGen_Update_updateMessagePoll messagePoll) {
 +                                                    if (messagePoll.poll_id == mediaPoll.poll.id && messagePoll.results != null && messagePoll.results.results.isEmpty() && messagePoll.results.total_voters > 0) {
 +                                                        AndroidUtilities.runOnUIThread(() -> xgFetchPollResultsBeforeVotingIfNeeded(messageObject, mediaPoll, SystemClock.elapsedRealtime(), messagePoll.results.total_voters));
 +                                                        break;
@@ -51,7 +51,7 @@ index 0000000..0000000 100644
                                      }
                                  });
                              }
-@@ -12742,6 +12755,51 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12849,6 +12862,51 @@ public class MessagesController extends BaseController implements NotificationCe
          });
      }
  
@@ -83,7 +83,7 @@ index 0000000..0000000 100644
 +            return false;
 +        }
 +        messageObject.pollLastCheckTime = time;
-+        var chosenAnswer = new ArrayList<TLRPC.PollAnswer>();
++        var chosenAnswer = new ArrayList<TLGen_PollAnswer>();
 +        chosenAnswer.add(mediaPoll.poll.answers.get(0));
 +
 +        var sendHelper = SendMessagesHelper.getInstance(currentAccount);
@@ -103,7 +103,7 @@ index 0000000..0000000 100644
      public void addToPollsQueue(long dialogId, ArrayList<MessageObject> visibleObjects) {
          SparseArray<MessageObject> array = pollsToCheck.get(dialogId);
          if (array == null) {
-@@ -12776,6 +12834,11 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12883,6 +12941,11 @@ public class MessagesController extends BaseController implements NotificationCe
              } else {
                  array.put(id, messageObject);
              }
@@ -119,24 +119,24 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -4010,6 +4010,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -4006,6 +4006,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
      }
  
      public int sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable) {
 +        return sendVote(messageObject, answers, finishRunnable, true);
 +    }
 +
-+    public int sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable, boolean processUpdates) {
++    public int sendVote(final MessageObject messageObject, final ArrayList<TLGen_PollAnswer> answers, final Runnable finishRunnable, boolean processUpdates) {
          if (messageObject == null) {
              return 0;
          }
-@@ -4036,7 +4040,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -4032,7 +4036,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          return getConnectionsManager().sendRequest(req, (response, error) -> {
              if (error == null) {
                  voteSendTime.put(messageObject.getPollId(), 0L);
--                getMessagesController().processUpdates((TLRPC.Updates) response, false);
+-                getMessagesController().processUpdates((TLGen_Updates) response, false);
 +                if (processUpdates) {
-+                    getMessagesController().processUpdates((TLRPC.Updates) response, false);
++                    getMessagesController().processUpdates((TLGen_Updates) response, false);
 +                }
                  voteSendTime.put(messageObject.getPollId(), SystemClock.elapsedRealtime());
              }
@@ -145,9 +145,9 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -6378,11 +6378,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-             ArrayList<TLRPC.PollAnswerVoters> newResults = null;
-             TLRPC.Poll newPoll = null;
+@@ -6989,11 +6989,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+             ArrayList<TLGen_PollAnswerVoters> newResults = null;
+             TLGen_Poll newPoll = null;
              int newVoters = 0;
 +            boolean newPollResultsPreview = false;
              if (MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaPoll) {
@@ -159,7 +159,7 @@ index 0000000..0000000 100644
              }
              if (newResults != null && lastPollResults != null && newVoters != lastPollResultsVoters) {
                  pollChanged = true;
-@@ -6390,7 +6392,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -7001,7 +7003,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              if (!pollChanged && newResults != lastPollResults) {
                  pollChanged = true;
              }
@@ -168,7 +168,7 @@ index 0000000..0000000 100644
                  pollChanged = true;
              }
              if (lastPoll != newPoll && (lastPoll != null && lastPoll.closed) != newPoll.closed) {
-@@ -6403,7 +6405,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -7014,7 +7016,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              animatePollAvatars = false;
              if (pollChanged && attachedToWindow) {
                  pollAnimationProgressTime = 0.0f;
@@ -181,7 +181,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessagePoll.java
-@@ -142,6 +142,23 @@ class ChatMessagePoll {
+@@ -143,6 +143,23 @@ class ChatMessagePoll {
          this.cell = cell;
      }
  
@@ -205,7 +205,7 @@ index 0000000..0000000 100644
      void setMessageContentIfPoll(final MessageObject messageObject, boolean messageIdChanged) {
          if (cell.timerParticles == null) {
              cell.timerParticles = new TimerParticles();
-@@ -168,7 +185,7 @@ class ChatMessagePoll {
+@@ -169,7 +186,7 @@ class ChatMessagePoll {
              total_voters = media.results.total_voters;
              timerTransitionProgress = media.poll.close_date - ConnectionsManager.getInstance(cell.currentAccount).getCurrentTime() < 60 ? 0.0f : 1.0f;
              cell.pollClosed = media.poll.closed;
@@ -214,7 +214,7 @@ index 0000000..0000000 100644
              hideResults = media.poll.hide_results_until_close;
              title = media.poll.question;
              if (cell.pollClosed) {
-@@ -722,6 +739,14 @@ class ChatMessagePoll {
+@@ -723,6 +740,14 @@ class ChatMessagePoll {
              }
          }
          normalizePollPercents(hasDifferent, restPercent, sortedPollButtons);
@@ -229,16 +229,16 @@ index 0000000..0000000 100644
          int width = cell.backgroundWidth - dp(76);
          for (int b = 0, N2 = cell.pollButtons.size(); b < N2; b++) {
              PollButton button = cell.pollButtons.get(b);
-@@ -823,7 +848,7 @@ class ChatMessagePoll {
+@@ -824,7 +849,7 @@ class ChatMessagePoll {
          }
  
-         final TLRPC.PollResults results = media.results;
+         final TLGen_PollResults results = media.results;
 -        final boolean canViewHiddenResultsWithoutVote = !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
 +        final boolean canViewHiddenResultsWithoutVote = !cell.pollResultsPreview && !cell.pollVoted && !cell.pollClosed && hasResults && results != null && results.total_voters != 0 && media.poll.creator; //pollHideResults;
          final boolean canVote = !cell.pollVoted && !cell.pollClosed && !hasVoteRestrictions;
          final boolean isAnonymousPoll = !media.poll.public_voters;
  
-@@ -1699,6 +1724,13 @@ class ChatMessagePoll {
+@@ -1700,6 +1725,13 @@ class ChatMessagePoll {
          final boolean todoAllowed = todo && cell.currentMessageObject.canCompleteTodo();
          final boolean isVotedButHiddenResults = cell.pollVoted && !hasResults && hideResults;
          final int buttonAlpha = (int) (animateAnswerAlpha && !isVotedButHiddenResults ? 255 * Math.min((cell.pollUnvoteInProgress ? 1.0f - animationProgress : animationProgress) / 0.3f, 1.0f) : 255);
@@ -252,7 +252,7 @@ index 0000000..0000000 100644
  
          for (int a = Math.max(cell.firstVisiblePollButton, 0); a <= Math.min(cell.lastVisiblePollButton == -1 ? Integer.MAX_VALUE : cell.lastVisiblePollButton, cell.pollButtons.size() - 1); a++) {
              PollButton button = cell.pollButtons.get(a);
-@@ -1801,20 +1833,21 @@ class ChatMessagePoll {
+@@ -1802,20 +1834,21 @@ class ChatMessagePoll {
                      Theme.chat_docBackPaint.setAlpha((int) (buttonAlpha * oldAlpha));
                  }
  
@@ -280,7 +280,7 @@ index 0000000..0000000 100644
                      Theme.chat_docBackPaint.setColor(ColorUtils.setAlphaComponent(color1, 16 * lineAlpha / 255));
                      cell.rect.set(Math.max(lineWidth * currentPercentProgress - dp(2), 0), bh + dp(6), lineWidth, bh + dp(11));
                      canvas.drawRoundRect(cell.rect, dp(2), dp(2), Theme.chat_docBackPaint);
-@@ -1851,7 +1884,7 @@ class ChatMessagePoll {
+@@ -1852,7 +1885,7 @@ class ChatMessagePoll {
              }
  
  
@@ -289,7 +289,7 @@ index 0000000..0000000 100644
                  if (cell.isDrawSelectionBackground()) {
                      Theme.chat_replyLinePaint.setColor(cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outVoiceSeekbarSelected : Theme.key_chat_inVoiceSeekbarSelected));
                  } else {
-@@ -1983,7 +2016,7 @@ class ChatMessagePoll {
+@@ -1984,7 +2017,7 @@ class ChatMessagePoll {
                  canvas.restore();
              }
  
@@ -302,7 +302,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/poll/buttons/PollButtonDrawable.java
-@@ -268,7 +268,20 @@ public class PollButtonDrawable extends Drawable implements DownloadController.F
+@@ -269,7 +269,20 @@ public class PollButtonDrawable extends Drawable implements DownloadController.F
  
  
      public void setVotersCount(int count, boolean animated) {

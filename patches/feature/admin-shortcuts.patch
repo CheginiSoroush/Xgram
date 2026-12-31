@@ -2,7 +2,8 @@ From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
 Date: Mon, 14 Dec 2026 22:58:08 +0000
 Subject: admin shortcuts: quick row for permissions, admins, members, recent
- actions
+
+actions
 
 custom lazy view support in ActionBarMenuItem plus the row wiring in
 ChatActivity's header menu, gated by the quick_admin_shortcuts config item
@@ -12,10 +13,10 @@ ChatActivity's header menu, gated by the quick_admin_shortcuts config item
  2 files changed, 69 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
-index 5a1d6ffc2..6f3cbdec1 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
-@@ -2640,6 +2640,7 @@ public class ActionBarMenuItem extends FrameLayout {
+@@ -2641,6 +2641,7 @@ public class ActionBarMenuItem extends FrameLayout {
      public static final int VIEW_TYPE_COLORED_GAP = 1;
      public static final int VIEW_TYPE_SWIPEBACKITEM = 2;
      public static final int VIEW_TYPE_TEXT = 3;
@@ -23,7 +24,7 @@ index 5a1d6ffc2..6f3cbdec1 100644
  
      private ArrayList<Item> lazyList;
      private HashMap<Integer, Item> lazyMap;
-@@ -2696,6 +2697,17 @@ public class ActionBarMenuItem extends FrameLayout {
+@@ -2697,6 +2698,17 @@ public class ActionBarMenuItem extends FrameLayout {
              return item;
          }
  
@@ -41,7 +42,7 @@ index 5a1d6ffc2..6f3cbdec1 100644
          private View add(ActionBarMenuItem parent) {
              parent.createPopupLayout();
              if (view != null) {
-@@ -2782,6 +2794,14 @@ public class ActionBarMenuItem extends FrameLayout {
+@@ -2783,6 +2795,14 @@ public class ActionBarMenuItem extends FrameLayout {
                  textView.setMaxWidth(dp(200));
                  parent.popupLayout.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 8, 0, 0));
                  view = textView;
@@ -56,7 +57,7 @@ index 5a1d6ffc2..6f3cbdec1 100644
              }
              if (view != null) {
                  view.setVisibility(visibility);
-@@ -2884,6 +2904,11 @@ public class ActionBarMenuItem extends FrameLayout {
+@@ -2885,6 +2905,11 @@ public class ActionBarMenuItem extends FrameLayout {
          return putLazyItem(Item.asText(text, textSizeDp));
      }
  
@@ -69,10 +70,10 @@ index 5a1d6ffc2..6f3cbdec1 100644
          if (item == null) {
              return item;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-index 77a93731a..5d4288fd0 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1900,6 +1900,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -1908,6 +1908,11 @@ public class ChatActivity extends BaseFragment implements
      private final static int chat_menu_attach = 14;
      private final static int chat_menu_search = -1;
      private final static int chat_menu_options = -2;
@@ -84,7 +85,7 @@ index 77a93731a..5d4288fd0 100644
      public final static int clear_history = 15;
      private final static int xg_add_to_folder = 9101;
      public final static int delete_chat = 16;
-@@ -4954,6 +4959,16 @@ public class ChatActivity extends BaseFragment implements
+@@ -4992,6 +4997,16 @@ public class ChatActivity extends BaseFragment implements
          if (headerItem != null && chatMode == 0) {
              ChatActionsHelper.addItems(this, headerItem);
          }
@@ -101,7 +102,7 @@ index 77a93731a..5d4288fd0 100644
          menu.setVisibility(inMenuMode ? View.GONE : View.VISIBLE);
  
          updateTitle(false);
-@@ -21800,6 +21815,35 @@ public class ChatActivity extends BaseFragment implements
+@@ -22162,6 +22177,35 @@ public class ChatActivity extends BaseFragment implements
          updateTitleIcons(false);
      }
  

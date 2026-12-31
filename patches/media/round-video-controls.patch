@@ -1,25 +1,25 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: xmogdemaybe <xmogdelegenda@gmail.com>
-Date: Fri, 13 Nov 2026 01:01:58 +0200
-Subject: Zoom slider, exposure rail and pinch controls for round video recording.
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 15:37:50 +0000
+Subject: media/round-video-controls.patch
 
 ---
- .../ui/Components/InstantCameraView2.java     | 75 ++++---------------
- 1 file changed, 16 insertions(+), 59 deletions(-)
+ .../ui/Components/InstantCameraView2.java     | 66 +++++--------------
+ 1 file changed, 15 insertions(+), 51 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-@@ -31,7 +31,6 @@ import android.widget.LinearLayout;
- 
- import androidx.annotation.NonNull;
+@@ -56,7 +56,6 @@ import androidx.annotation.NonNull;
+ import androidx.annotation.RequiresApi;
+ import androidx.core.graphics.ColorUtils;
  
 -import com.xgram.helpers.chat.ExposureLevelButtonsView;
  import com.xgram.helpers.chat.RoundRecorderHelper;
  import com.xgram.helpers.chat.VoiceRecorderHelper;
  import org.telegram.messenger.AndroidUtilities;
-@@ -63,7 +62,6 @@ import java.util.ArrayList;
+@@ -93,7 +92,6 @@ import java.util.Arrays;
  public final class InstantCameraView2 extends InstantCameraViewBase {
  
      private static final long MINIMUM_DURATION_MS = 800L;
@@ -27,15 +27,15 @@ index 0000000..0000000 100644
      private static final int SWITCH_PREVIEW_BITMAP_SIZE = 180;
      private static final long UI_FRAME_FALLBACK_DELAY_NS = 70_000_000L;
      private static final long CAMERA_FLIP_MINIMUM_DURATION_MS = 580L;
-@@ -103,7 +101,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -136,7 +134,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
      /** The host destroyed the view while a send was finishing; the session completes detached. */
      private boolean sendDetached;
      private AnimatorSet visibilityAnimator;
 -    private ValueAnimator zoomResetAnimator;
      private ValueAnimator cameraFlipAnimator;
-     private RLottieDrawable switchCameraDrawable;
-     private RLottieDrawable flashOnDrawable;
-@@ -128,15 +125,13 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+     private boolean startedNotificationSent;
+     private boolean stopNotificationSent;
+@@ -157,15 +154,13 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
      private float panTranslationY;
      private float animationTranslationY;
      private float pinchStartDistance;
@@ -53,8 +53,8 @@ index 0000000..0000000 100644
      private boolean heavyOperationsStopped;
      private float previousWindowBrightness = Float.NaN;
      private int textureViewSize;
-@@ -252,8 +247,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-                 0
+@@ -339,8 +334,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+                 Gravity.LEFT | Gravity.TOP
          ));
  
 -        xg_zoomSlider = RoundRecorderHelper.attachZoomSlider(this, t -> xg_setZoomT(t));
@@ -62,39 +62,23 @@ index 0000000..0000000 100644
          switchCameraButton = new FlashViews.ImageViewInvertable(context);
          switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
          switchCameraButton.setContentDescription(
-@@ -267,13 +260,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-         buttonsLayout.addView(flashButton, LayoutHelper.createLinear(44, 44));
-         flashButton.setOnClickListener(view -> toggleFlash());
- 
--        xg_exposureButtons = RoundRecorderHelper.attachExposureButtons(this, ev -> {
--            if (session == null) return;
--            if (session.setExposureEv(ev)) {
--                RoundRecorderHelper.rememberExposure(session, ev);
--            }
--            if (xg_exposureButtons != null) xg_exposureButtons.setActiveLevel(ev);
--        });
+@@ -415,6 +408,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+             }
+             if (xg_exposureButtons != null) xg_exposureButtons.setActiveLevel(ev);
+         });
 +        xg_controls = new com.xgram.helpers.chat.RoundCameraControls(this, resourcesProvider, () -> session);
          xg_aeButton = RoundRecorderHelper.attachRoundAeLockButton(buttonsLayout, () -> session);
+         updateFlashIcon();
  
-         buttonIconSize = dp(isNewDesign ? 24 : 28);
-@@ -314,6 +301,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-         drawable.setPadding(dp(6));
-         drawable.setRadius(dp(21));
-         buttonsLayout.setBackground(drawable);
-+        if (xg_controls != null) xg_controls.applyGlass(factory, colorProvider);
-     }
- 
-     @Override
-@@ -349,7 +337,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-     public void destroy(boolean async) {
-         setRecordingUiFrameClockActive(false);
+@@ -509,6 +503,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
          cancelCameraFlipAnimation();
--        if (zoomResetAnimator != null) zoomResetAnimator.cancel();
+         if (zoomResetAnimator != null) zoomResetAnimator.cancel();
+         if (zoomDialAnimator != null) zoomDialAnimator.cancel();
 +        if (xg_controls != null) xg_controls.release();
          if (session != null && isSendFinishing()) {
              // The output is still being produced: the session keeps finishing on its own and
              // the message is sent from onCompleted, so neither the session nor the upload goes.
-@@ -781,15 +769,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -2252,15 +2247,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              if (info.isPreviewPlaying() && getWindowVisibility() != VISIBLE) {
                  AndroidUtilities.runOnUIThread(InstantCameraView2.this::pauseForHiddenWindow);
              }
@@ -111,9 +95,9 @@ index 0000000..0000000 100644
          }
  
          @Override
-@@ -801,13 +785,13 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-                 SharedSettings.roundVideoLastCamera.set(cameraCapabilities.getActiveFacing());
+@@ -2274,13 +2265,13 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              }
+             if (isDualRuledOut()) updateDualAvailability();
              updateButtons();
 -            xg_syncZoomSlider();
 -            RoundRecorderHelper.syncExposureButtons(xg_exposureButtons, session);
@@ -127,7 +111,7 @@ index 0000000..0000000 100644
              startCameraFlipAnimation(facing);
          }
  
-@@ -816,6 +800,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -2289,6 +2280,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              cameraFlipSessionReady = true;
              FileLog.d("RoundVideo camera flip session ready: facing=" + facing
                      + ", elapsedMs=" + getCameraFlipElapsedMs());
@@ -135,15 +119,15 @@ index 0000000..0000000 100644
              maybeFinishCameraFlip();
          }
  
-@@ -1092,7 +1077,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-             return false;
+@@ -2776,7 +2768,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+             return true;
          }
          if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
 -            if (zoomResetAnimator != null) zoomResetAnimator.cancel();
              pinchZoomActive = false;
              zoomPointerId1 = event.getPointerId(0);
              zoomPointerId2 = -1;
-@@ -1108,7 +1092,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -2792,7 +2783,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              zoomPointerId2 = event.getPointerId(1);
              pinchStartDistance = pointerDistance(event, 0, 1);
              pinchZoomActive = pinchStartDistance > 0f;
@@ -152,7 +136,7 @@ index 0000000..0000000 100644
              return true;
          }
          if (event.getActionMasked() == MotionEvent.ACTION_MOVE && pinchZoomActive) {
-@@ -1118,8 +1102,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -2802,8 +2793,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                  finishZoomGesture();
                  return true;
              }
@@ -162,7 +146,7 @@ index 0000000..0000000 100644
              return true;
          }
          if (event.getActionMasked() == MotionEvent.ACTION_POINTER_UP && pinchZoomActive) {
-@@ -1134,6 +1117,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -2818,6 +2808,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              finishZoomGesture();
              return true;
          }
@@ -173,9 +157,9 @@ index 0000000..0000000 100644
          return true;
      }
  
-@@ -1147,39 +1134,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-     private void finishZoomGesture() {
+@@ -2832,39 +2826,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
          if (!pinchZoomActive) return;
+         zoomDial.endHoldDial();
          pinchZoomActive = false;
 +        if (xg_controls != null) xg_controls.pinchEnd();
          zoomPointerId1 = -1;

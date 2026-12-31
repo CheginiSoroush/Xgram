@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 29 Apr 2026 18:48:53 +0300
-Subject: disable scroll snapping in profile
+Date: Thu, 31 Dec 2026 13:33:04 +0000
+Subject: debloat/profile-scroll-snap.patch
 
 ---
  .../src/main/java/org/telegram/ui/ProfileActivity.java | 10 +++++++++-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -4555,6 +4555,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -4215,6 +4215,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
              private VelocityTracker velocityTracker;
  
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
              @Override
              protected boolean canHighlightChildAt(View child, float x, float y) {
                  return !(child instanceof AboutLinkCell);
-@@ -6733,7 +6741,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6357,7 +6365,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              } else {
                  listView.smoothScrollBy(0, firstRow.getTop() - getHeaderExtraHeight(), CubicBezierInterpolator.EASE_OUT_QUINT);
              }
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -688,7 +688,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -705,7 +705,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
  
      /** The list does not stop with the avatar half hidden: it scrolls on to the shown or the hidden avatar. */
      private void snapAvatarHide() {

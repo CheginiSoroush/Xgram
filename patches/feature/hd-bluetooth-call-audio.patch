@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 13 Aug 2026 03:02:26 +0400
-Subject: Play call audio as media on Bluetooth to avoid the low-quality HFP profile
+Date: Thu, 31 Dec 2026 14:33:01 +0000
+Subject: feature/hd-bluetooth-call-audio.patch
 
 ---
  .../telegram/messenger/voip/VoIPService.java  | 39 +++++++++++++++----
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService
 index 0000000..0000000 100755
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
-@@ -511,7 +511,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -509,7 +509,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  				if (BuildVars.LOGS_ENABLED) {
  					FileLog.e("Bluetooth SCO state updated: " + state);
  				}
@@ -22,7 +22,7 @@ index 0000000..0000000 100755
  					if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? VoipAudioManager.get().findBluetoothDevice() == null : (!btAdapter.isEnabled() || !PermissionRequest.hasPermission(Manifest.permission.BLUETOOTH_CONNECT) || btAdapter.getProfileConnectionState(BluetoothProfile.HEADSET) != BluetoothProfile.STATE_CONNECTED)) {
  						updateBluetoothHeadsetState(false);
  						return;
-@@ -4153,6 +4153,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -4149,6 +4149,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  					break;
  			}
  		} else if (audioConfigured && !USE_CONNECTION_SERVICE) {
@@ -36,7 +36,7 @@ index 0000000..0000000 100755
  			switch (which) {
  				case 2:
  					if (!bluetoothScoActive) {
-@@ -4218,6 +4225,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -4214,6 +4221,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  			int route = systemCallConnection.getCallAudioState().getRoute();
  			return hasEarpiece() ? route == CallAudioState.ROUTE_SPEAKER : route == CallAudioState.ROUTE_BLUETOOTH;
  		} else if (audioConfigured && !USE_CONNECTION_SERVICE) {
@@ -46,7 +46,7 @@ index 0000000..0000000 100755
  			VoipAudioManager vam = VoipAudioManager.get();
  			return hasEarpiece() ? vam.isSpeakerphoneOn() : vam.isBluetoothOn();
  		}
-@@ -4240,6 +4250,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -4236,6 +4246,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  			return audioRouteToSet;
  		}
  		if (audioConfigured) {
@@ -56,7 +56,7 @@ index 0000000..0000000 100755
  			VoipAudioManager vam = VoipAudioManager.get();
  			if (vam.isBluetoothOn()) {
  				return AUDIO_ROUTE_BLUETOOTH;
-@@ -5042,6 +5055,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5040,6 +5053,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  	}
  
  	private void checkUpdateBluetoothHeadset() {
@@ -64,7 +64,7 @@ index 0000000..0000000 100755
  		if (!USE_CONNECTION_SERVICE && btAdapter != null && btAdapter.isEnabled()) {
  			try {
  				MediaRouter mr = (MediaRouter) getSystemService(Context.MEDIA_ROUTER_SERVICE);
-@@ -5080,11 +5094,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5078,11 +5092,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  	}
  
  	private void loadResources() {
@@ -78,7 +78,7 @@ index 0000000..0000000 100755
  			spConnectingId = soundPool.load(this, R.raw.voip_connecting, 1);
  			spRingbackID = soundPool.load(this, R.raw.voip_ringback, 1);
  			spFailedID = soundPool.load(this, R.raw.voip_failed, 1);
-@@ -5145,9 +5160,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5143,9 +5158,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  		if (BuildVars.LOGS_ENABLED) {
  			FileLog.d("configureDeviceForCall, route to set = " + audioRouteToSet);
  		}
@@ -90,7 +90,7 @@ index 0000000..0000000 100755
  		}
  
  		needPlayEndSound = true;
-@@ -5166,7 +5182,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5164,7 +5180,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  						return;
  					}
  
@@ -99,7 +99,7 @@ index 0000000..0000000 100755
  				} catch (Exception e) {
  					FileLog.e(e);
  				}
-@@ -5174,7 +5190,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5172,7 +5188,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  					int focusResult = am.requestAudioFocus(VoIPService.this, AudioManager.STREAM_VOICE_CALL, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
  					hasAudioFocus = focusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
  					final VoipAudioManager vam = VoipAudioManager.get();
@@ -111,7 +111,7 @@ index 0000000..0000000 100755
  						switch (audioRouteToSet) {
  							case AUDIO_ROUTE_BLUETOOTH:
  								if (!bluetoothScoActive) {
-@@ -5295,6 +5314,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5293,6 +5312,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  	}
  
  	public boolean isBluetoothHeadsetConnected() {
@@ -121,7 +121,7 @@ index 0000000..0000000 100755
  		if (USE_CONNECTION_SERVICE && systemCallConnection != null && systemCallConnection.getCallAudioState() != null) {
  			return (systemCallConnection.getCallAudioState().getSupportedRouteMask() & CallAudioState.ROUTE_BLUETOOTH) != 0;
  		}
-@@ -5324,7 +5346,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5322,7 +5344,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  				if (BuildVars.LOGS_ENABLED) {
  					FileLog.d("SCO already active, setting audio routing");
  				}
@@ -130,7 +130,7 @@ index 0000000..0000000 100755
  					am.setSpeakerphoneOn(false);
  					vam.setBluetoothOn(true);
  				}
-@@ -5332,7 +5354,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5330,7 +5352,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  				if (BuildVars.LOGS_ENABLED) {
  					FileLog.d("startBluetoothSco");
  				}
@@ -139,7 +139,7 @@ index 0000000..0000000 100755
  					needSwitchToBluetoothAfterScoActivates = true;
  					AndroidUtilities.runOnUIThread(() -> {
  						try {
-@@ -5824,6 +5846,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -5821,6 +5843,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  	}
  
  	public boolean isBluetoothOn() {
@@ -153,7 +153,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/VoIPFragment.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/VoIPFragment.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/VoIPFragment.java
-@@ -2752,7 +2752,7 @@ public class VoIPFragment implements
+@@ -2753,7 +2753,7 @@ public class VoIPFragment implements
          final int icon;
          if (service.isBluetoothOn()) {
              icon = R.drawable.calls_bluetooth;
@@ -162,7 +162,7 @@ index 0000000..0000000 100644
              icon = R.drawable.calls_speaker;
          } else {
              if (service.isHeadsetPlugged()) {
-@@ -2776,7 +2776,7 @@ public class VoIPFragment implements
+@@ -2777,7 +2777,7 @@ public class VoIPFragment implements
          if (service.isBluetoothOn()) {
              selectedSpeaker = 2;
              bottomButton.setType(VoIpSwitchLayout.Type.BLUETOOTH, false);

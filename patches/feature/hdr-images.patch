@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Dubzer <me@dubzer.dev>
-Date: Tue, 25 Aug 2026 16:13:37 +0300
-Subject: Display Ultra HDR images on supported screens
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 14:39:52 +0000
+Subject: feature/hdr-images.patch
 
 ---
  .../src/main/java/org/telegram/ui/PhotoViewer.java   | 12 +++++++++---
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -888,7 +888,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -889,7 +889,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
      public BlurringShader.BlurManager blurManager;
      private BlurringShader.StoryBlurDrawer shadowBlurer;
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
      public FrameLayoutDrawer containerView;
      private PhotoViewerWebView photoViewerWebView;
      public FrameLayout windowView;
-@@ -1962,8 +1962,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -1963,8 +1963,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      private BlurringShader.ThumbBlurer centerBlur = new BlurringShader.ThumbBlurer(1, this::invalidateBlur);
      private BlurringShader.ThumbBlurer rightBlur = new BlurringShader.ThumbBlurer(1, this::invalidateBlur);
      private boolean leftImageIsVideo;
@@ -31,7 +31,7 @@ index 0000000..0000000 100644
      private boolean rightImageIsVideo;
      private boolean centerImageTransformLocked = false;
      private Matrix centerImageTransform = new Matrix();
-@@ -7922,6 +7922,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7940,6 +7940,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  if (paintingOverlay.getVisibility() == View.VISIBLE) {
                      containerView.requestLayout();
                  }
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
              }
              if (imageReceiver == centerImage && set && placeProvider != null && placeProvider.scaleToFill() && !ignoreDidSetImage && sendPhotoType != SELECT_TYPE_AVATAR && sendPhotoType != SELECT_TYPE_STICKER) {
                  if (!wasLayout) {
-@@ -16154,6 +16155,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -16190,6 +16191,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          }
  
          if (!sameImage) {
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
              draggingDown = false;
              translationX = 0;
              translationY = 0;
-@@ -16311,6 +16313,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -16347,6 +16349,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  videoFrameBitmap = null;
              }
          }
@@ -55,7 +55,7 @@ index 0000000..0000000 100644
          currentImageHasFace = 0;
          currentImageFaceKey = null;
          xg_waitingForFacesOpen = false;
-@@ -18389,6 +18392,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -18425,6 +18428,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              qualityPicker.cancelButton.callOnClick();
              return;
          }
@@ -63,7 +63,7 @@ index 0000000..0000000 100644
          isVisibleOrAnimating = false;
          openedFullScreenVideo = false;
          try {
-@@ -19085,6 +19089,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19121,6 +19125,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
  
      public void onResume() {
          redraw(0); //workaround for camera bug
@@ -71,7 +71,7 @@ index 0000000..0000000 100644
          if (videoPlayer != null) {
              videoPlayer.seekTo(videoPlayer.getCurrentPosition() + 1);
              if (playerLooping) {
-@@ -19099,6 +19104,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19135,6 +19140,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      public void onConfigurationChanged(Configuration newConfig) {}
  
      public void onPause() {

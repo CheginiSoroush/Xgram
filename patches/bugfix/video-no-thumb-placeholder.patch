@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 6 Oct 2026 18:00:08 +0400
-Subject: black placeholder blinking on videos without thumbs
+Date: Thu, 31 Dec 2026 14:54:19 +0000
+Subject: bugfix/video-no-thumb-placeholder.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -17188,6 +17188,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -17224,6 +17224,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          if (currentThumb != null) {
                              imageReceiver.setOrientation(currentThumb.orientation, false);
                          }

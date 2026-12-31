@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 12 Aug 2026 22:16:30 +0400
-Subject: remember last used poll creation settings + reasonable defaults
+Date: Thu, 31 Dec 2026 14:33:00 +0000
+Subject: feature/remember-poll-settings.patch
 
 ---
  .../ui/Components/ChatAttachAlertPollLayout.java    | 13 +++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPollLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPollLayout.java
-@@ -297,6 +297,12 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
+@@ -298,6 +298,12 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
              allowAddingOptions = !quizPoll;
              allowRevoting = !quizPoll;
          }
@@ -24,7 +24,7 @@ index 0000000..0000000 100644
          updateRows();
  
          checkboxPaint.setColor(getThemedColor(Theme.key_telegram_color));
-@@ -877,6 +883,13 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
+@@ -878,6 +884,13 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
          poll.poll.open_answers = allowAddingOptions;
          poll.poll.revoting_disabled = !allowRevoting;
          poll.poll.shuffle_answers = shuffleOptions;

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 11:31:53 +0200
-Subject: Delete single entries from the settings search history with a long tap
+Date: Thu, 31 Dec 2026 15:26:04 +0000
+Subject: settings/settings-search-history.patch
 
 ---
  .../java/org/telegram/ui/ProfileActivity.java | 23 +++++++++++++++++++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -16276,6 +16276,29 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16059,6 +16059,29 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              MessagesController.getGlobalMainSettings().edit().putStringSet("settingsSearchRecent2", toSave).commit();
          }
  
@@ -46,7 +46,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -1044,6 +1044,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1068,6 +1068,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              return true;
          }
  

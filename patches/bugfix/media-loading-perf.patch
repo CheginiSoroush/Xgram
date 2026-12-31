@@ -1,13 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 24 Apr 2026 13:06:22 +0300
-Subject: a very experimental patch that might actually break a lot and might not actually be that much worth it, but theoretically should reduce background cpu usage
+Date: Thu, 31 Dec 2026 13:33:01 +0000
+Subject: bugfix/media-loading-perf.patch
 
 ---
  .../org/telegram/DispatchQueuePriority.java   |  2 +-
  .../telegram/messenger/FileLoadOperation.java | 18 ++++++++++--
  .../org/telegram/messenger/ImageLoader.java   | 29 ++++++++++++++-----
- 3 files changed, 37 insertions(+), 12 deletions(-)
+ .../telegram/ui/Cells/ChatActionCell.java.rej | 11 -------
+ .../ui/Cells/GroupCallInvitedCell.java.rej    | 13 ---------
+ .../ui/Cells/MemberRequestCell.java.rej       | 12 --------
+ 6 files changed, 37 insertions(+), 48 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/DispatchQueuePriority.java b/TMessagesProj/src/main/java/org/telegram/DispatchQueuePriority.java
 index 0000000..0000000 100644
@@ -26,7 +32,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperatio
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-@@ -656,6 +656,11 @@ public class FileLoadOperation {
+@@ -658,6 +658,11 @@ public class FileLoadOperation {
                              filePartsStream.write(filesQueueByteBuffer.buf, 0, bufferSize);
                              writingToFilePartsStream = false;
                              if (closeFilePartsStreamOnWriteEnd) {
@@ -38,7 +44,7 @@ index 0000000..0000000 100644
                                  try {
                                      filePartsStream.getChannel().close();
                                  } catch (Exception e) {
-@@ -1186,7 +1191,7 @@ public class FileLoadOperation {
+@@ -1189,7 +1194,7 @@ public class FileLoadOperation {
                      cacheFileParts.delete();
                  }
                  try {
@@ -47,7 +53,7 @@ index 0000000..0000000 100644
                      long len = filePartsStream.length();
                      if (len % 8 == 4) {
                          len -= 4;
-@@ -1252,7 +1257,7 @@ public class FileLoadOperation {
+@@ -1255,7 +1260,7 @@ public class FileLoadOperation {
              if (fileNameIv != null) {
                  cacheIvTemp = new File(tempPath, fileNameIv);
                  try {
@@ -56,7 +62,7 @@ index 0000000..0000000 100644
                      if (downloadedBytes != 0 && !newKeyGenerated) {
                          long len = cacheIvTemp.length();
                          if (len > 0 && len % 64 == 0) {
-@@ -1279,7 +1284,7 @@ public class FileLoadOperation {
+@@ -1282,7 +1287,7 @@ public class FileLoadOperation {
              }
              updateProgress();
              try {
@@ -65,7 +71,7 @@ index 0000000..0000000 100644
                  if (downloadedBytes != 0) {
                      fileOutputStream.seek(downloadedBytes);
                  }
-@@ -1544,6 +1549,11 @@ public class FileLoadOperation {
+@@ -1524,6 +1529,11 @@ public class FileLoadOperation {
              if (filePartsStream != null) {
                  synchronized (FileLoadOperation.this) {
                      if (!writingToFilePartsStream) {
@@ -77,7 +83,7 @@ index 0000000..0000000 100644
                          try {
                              filePartsStream.getChannel().close();
                          } catch (Exception e) {
-@@ -1994,6 +2004,7 @@ public class FileLoadOperation {
+@@ -2085,6 +2095,7 @@ public class FileLoadOperation {
                      }
                      FileChannel channel = fileOutputStream.getChannel();
                      channel.write(bytes.buffer);
@@ -85,7 +91,7 @@ index 0000000..0000000 100644
                      addPart(notLoadedBytesRanges, requestInfo.offset, requestInfo.offset + currentBytesSize, true);
                      if (BuildVars.LOGS_ENABLED && FULL_LOGS) {
                          FileLog.d(fileName + " add part " + requestInfo.offset + " " + (requestInfo.offset + currentBytesSize));
-@@ -2057,6 +2068,7 @@ public class FileLoadOperation {
+@@ -2093,6 +2104,7 @@ public class FileLoadOperation {
                      if (fiv != null) {
                          fiv.seek(0);
                          fiv.write(iv);
@@ -97,7 +103,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -137,8 +137,6 @@ public class ImageLoader {
+@@ -139,8 +139,6 @@ public class ImageLoader {
      private HashMap<String, Integer> forceLoadingImages = new HashMap<>();
      private static ThreadLocal<byte[]> bytesLocal = new ThreadLocal<>();
      private static ThreadLocal<byte[]> bytesThumbLocal = new ThreadLocal<>();
@@ -106,7 +112,7 @@ index 0000000..0000000 100644
      private int currentHttpTasksCount = 0;
      private int currentArtworkTasksCount = 0;
      private boolean canForce8888;
-@@ -173,11 +171,24 @@ public class ImageLoader {
+@@ -175,11 +173,24 @@ public class ImageLoader {
          return false;
      }
  
@@ -132,7 +138,7 @@ index 0000000..0000000 100644
              }
          }
          return null;
-@@ -888,6 +899,8 @@ public class ImageLoader {
+@@ -890,6 +901,8 @@ public class ImageLoader {
      private class CacheOutTask implements Runnable {
          private Thread runningThread;
          private final Object sync = new Object();
@@ -141,7 +147,7 @@ index 0000000..0000000 100644
  
          private CacheImage cacheImage;
          private boolean isCancelled;
-@@ -2121,14 +2134,14 @@ public class ImageLoader {
+@@ -2123,14 +2136,14 @@ public class ImageLoader {
          int memoryClass = ((ActivityManager) ApplicationLoader.applicationContext.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryClass();
          int maxSize;
          if (canForce8888 = memoryClass >= 192) {
@@ -161,3 +167,57 @@ index 0000000..0000000 100644
  
          memCache = new LruCache<BitmapDrawable>(commonCacheSize) {
              @Override
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
+-@@ -1900,6 +1900,8 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
+-
+- 
+-             text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null,
+-                 DynamicDrawableSpan.ALIGN_BOTTOM, 0.85f, 0);
+-+        } else {
+-+            text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null);
+-         }
+- 
+-         textLayout = new StaticLayout(text, paint, maxWidth,
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
+-@@ -11,8 +11,10 @@ import android.widget.FrameLayout;
+-
+- import android.widget.ImageView;
+- 
+- import org.telegram.messenger.AndroidUtilities;
+-+import org.telegram.messenger.Emoji;
+- import org.telegram.messenger.LocaleController;
+- import org.telegram.messenger.MessagesController;
+-+import org.telegram.messenger.NotificationCenter;
+- import org.telegram.messenger.R;
+- import org.telegram.messenger.UserObject;
+- import org.telegram.tgnet.TLRPC;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
+-@@ -12,7 +12,9 @@ import android.widget.TextView;
+-
+- import androidx.annotation.NonNull;
+- 
+- import org.telegram.messenger.AndroidUtilities;
+-+import org.telegram.messenger.Emoji;
+- import org.telegram.messenger.LocaleController;
+-+import org.telegram.messenger.NotificationCenter;
+- import org.telegram.messenger.R;
+- import org.telegram.messenger.UserObject;
+- import org.telegram.tgnet.TLRPC;

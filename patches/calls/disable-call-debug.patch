@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugTo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPDebugToSend.java
-@@ -34,6 +34,9 @@ public class VoIPDebugToSend {
+@@ -33,6 +33,9 @@ public class VoIPDebugToSend {
      private final HashMap<Long, Data> pending = new HashMap<>();
  
      public void push(long callId, long access_hash, Instance.FinalState state, String logPath) {
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
          if (TextUtils.isEmpty(state.debugLog)) {
              try {
                  state.debugLog = getStringFromFile(VoIPHelper.getLogFilePath("" + callId, true));
-@@ -50,6 +53,10 @@ public class VoIPDebugToSend {
+@@ -49,6 +52,10 @@ public class VoIPDebugToSend {
      }
  
      public void done(long callId, boolean need_debug) {

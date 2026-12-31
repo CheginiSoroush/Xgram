@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLog.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLog.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLog.java
-@@ -617,30 +617,44 @@ public class FileLog {
+@@ -636,30 +636,44 @@ public class FileLog {
      }
  
      public static void cleanupLogs() {

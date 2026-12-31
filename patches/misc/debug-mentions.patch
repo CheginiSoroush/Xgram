@@ -1,21 +1,22 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 6 Nov 2026 22:06:50 +0400
-Subject: temporary patch with extra debug logs for mentions
+Date: Thu, 31 Dec 2026 14:42:11 +0000
+Subject: misc/debug-mentions.patch
 
 ---
  .../messenger/MessagesController.java         | 21 ++++++++
  .../telegram/messenger/MessagesStorage.java   | 52 +++++++++++++++++++
  .../java/org/telegram/ui/ChatActivity.java    | 27 ++++++++++
- 3 files changed, 100 insertions(+)
+ .../org/telegram/ui/ChatActivity.java.rej     | 18 +++----
+ 4 files changed, 109 insertions(+), 9 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -12142,6 +12142,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12249,6 +12249,9 @@ public class MessagesController extends BaseController implements NotificationCe
                      long dialogId = dialogsMentionsToUpdate.keyAt(a);
-                     TLRPC.Dialog currentDialog = dialogs_dict.get(dialogId);
+                     TLGen_Dialog currentDialog = dialogs_dict.get(dialogId);
                      if (currentDialog != null) {
 +                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
 +                            FileLog.d("XgMn dialog read update did=" + dialogId + " " + currentDialog.unread_mentions_count + " -> " + dialogsMentionsToUpdate.valueAt(a));
@@ -23,7 +24,7 @@ index 0000000..0000000 100644
                          currentDialog.unread_mentions_count = dialogsMentionsToUpdate.valueAt(a);
                          if (createdDialogMainThreadIds.contains(currentDialog.id)) {
                              getNotificationCenter().postNotificationName(NotificationCenter.updateMentionsCount, currentDialog.id, 0L, currentDialog.unread_mentions_count);
-@@ -12432,6 +12435,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12539,6 +12542,9 @@ public class MessagesController extends BaseController implements NotificationCe
                          }
                          currentDialog.unread_count = value.unread_count;
                          if (currentDialog.unread_mentions_count != value.unread_mentions_count) {
@@ -33,7 +34,7 @@ index 0000000..0000000 100644
                              currentDialog.unread_mentions_count = value.unread_mentions_count;
                              if (createdDialogMainThreadIds.contains(currentDialog.id)) {
                                  getNotificationCenter().postNotificationName(NotificationCenter.updateMentionsCount, currentDialog.id, 0L, currentDialog.unread_mentions_count);
-@@ -12638,6 +12644,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12745,6 +12751,9 @@ public class MessagesController extends BaseController implements NotificationCe
              return;
          }
          ArrayList<Integer> arrayList = new ArrayList<>();
@@ -43,7 +44,7 @@ index 0000000..0000000 100644
          if (messageObject.messageOwner.mentioned) {
              getMessagesStorage().markMentionMessageAsRead(-messageObject.messageOwner.peer_id.channel_id, messageObject.getId(), messageObject.getDialogId());
          }
-@@ -12672,6 +12681,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12779,6 +12788,9 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public void markMentionMessageAsRead(int mid, long channelId, long did) {
@@ -52,8 +53,8 @@ index 0000000..0000000 100644
 +        }
          getMessagesStorage().markMentionMessageAsRead(-channelId, mid, did);
          if (channelId != 0) {
-             TLRPC.TL_channels_readMessageContents req = new TLRPC.TL_channels_readMessageContents();
-@@ -12902,6 +12914,9 @@ public class MessagesController extends BaseController implements NotificationCe
+             TLMethod_channels_readMessageContents req = new TLMethod_channels_readMessageContents();
+@@ -13009,6 +13021,9 @@ public class MessagesController extends BaseController implements NotificationCe
          if (DialogObject.isEncryptedDialog(dialogId) || dialogId == getUserConfig().getClientUserId()) {
              return;
          }
@@ -61,22 +62,22 @@ index 0000000..0000000 100644
 +            FileLog.d("XgMn mark all read did=" + dialogId + " topic=" + topicId + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
 +        }
          getMessagesStorage().resetMentionsCount(dialogId, topicId, 0);
-         TLRPC.TL_messages_readMentions req = new TLRPC.TL_messages_readMentions();
+         TLMethod_messages_readMentions req = new TLMethod_messages_readMentions();
          req.peer = getInputPeer(dialogId);
-@@ -17051,6 +17066,9 @@ public class MessagesController extends BaseController implements NotificationCe
-                 stakeDiceInfo = ((TL_update.TL_updateEmojiGameInfo) baseUpdate).info;
-             } else if (baseUpdate instanceof TL_update.TL_updateReadMessagesContents) {
-                 TL_update.TL_updateReadMessagesContents update = (TL_update.TL_updateReadMessagesContents) baseUpdate;
+@@ -17176,6 +17191,9 @@ public class MessagesController extends BaseController implements NotificationCe
+                 stakeDiceInfo = ((TLGen_Update_updateEmojiGameInfo) baseUpdate).info;
+             } else if (baseUpdate instanceof TLGen_Update_updateReadMessagesContents) {
+                 TLGen_Update_updateReadMessagesContents update = (TLGen_Update_updateReadMessagesContents) baseUpdate;
 +                if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
 +                    FileLog.d("XgMn update read contents ids=" + update.messages);
 +                }
                  markContentAsReadMessagesDate = update.date;
                  if (markContentAsReadMessages == null) {
                      markContentAsReadMessages = new LongSparseArray<>();
-@@ -17063,6 +17081,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -17188,6 +17206,9 @@ public class MessagesController extends BaseController implements NotificationCe
                  ids.addAll(update.messages);
-             } else if (baseUpdate instanceof TL_update.TL_updateChannelReadMessagesContents) {
-                 TL_update.TL_updateChannelReadMessagesContents update = (TL_update.TL_updateChannelReadMessagesContents) baseUpdate;
+             } else if (baseUpdate instanceof TLGen_Update_updateChannelReadMessagesContents) {
+                 TLGen_Update_updateChannelReadMessagesContents update = (TLGen_Update_updateChannelReadMessagesContents) baseUpdate;
 +                if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
 +                    FileLog.d("XgMn update channel read contents channel=" + update.channel_id + " ids=" + update.messages);
 +                }
@@ -87,7 +88,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -6735,6 +6735,9 @@ public class MessagesStorage extends BaseController {
+@@ -6869,6 +6869,9 @@ public class MessagesStorage extends BaseController {
                  cursor.dispose();
                  cursor = null;
                  database.executeFast(String.format(Locale.US, "UPDATE dialogs SET unread_count_i = %d WHERE did = %d", old_mentions_count, did)).stepThis().dispose();
@@ -97,7 +98,7 @@ index 0000000..0000000 100644
                  LongSparseIntArray sparseArray = new LongSparseIntArray(1);
                  sparseArray.put(did, old_mentions_count);
                  if (old_mentions_count == 0) {
-@@ -6869,6 +6872,9 @@ public class MessagesStorage extends BaseController {
+@@ -7003,6 +7006,9 @@ public class MessagesStorage extends BaseController {
      }
  
      public void resetMentionsCount(long did, long topicId, int count) {
@@ -107,7 +108,7 @@ index 0000000..0000000 100644
          storageQueue.postRunnable(() -> {
              SQLiteCursor cursor = null;
              try {
-@@ -6880,6 +6886,9 @@ public class MessagesStorage extends BaseController {
+@@ -7014,6 +7020,9 @@ public class MessagesStorage extends BaseController {
                      }
                      cursor.dispose();
                      cursor = null;
@@ -117,7 +118,7 @@ index 0000000..0000000 100644
                      if (prevUnreadCount != 0 || count != 0) {
                          if (count == 0) {
                              database.executeFast(String.format(Locale.US, "UPDATE messages_v2 SET read_state = read_state | 2 WHERE uid = %d AND mention = 1 AND read_state IN(0, 1)", did)).stepThis().dispose();
-@@ -7896,6 +7905,9 @@ public class MessagesStorage extends BaseController {
+@@ -8030,6 +8039,9 @@ public class MessagesStorage extends BaseController {
                          while (cursor.next()) {
                              long did = cursor.longValue(0);
                              notFoundMentions.remove((Integer) cursor.intValue(4));
@@ -127,7 +128,7 @@ index 0000000..0000000 100644
                              if (cursor.intValue(1) < 2 && cursor.intValue(2) == 0 && cursor.intValue(3) == 1) {
                                  int unread_count = dialogsToUpdateMentions.get(did, -1);
                                  if (unread_count < 0) {
-@@ -7913,6 +7925,9 @@ public class MessagesStorage extends BaseController {
+@@ -8047,6 +8059,9 @@ public class MessagesStorage extends BaseController {
                              channelId = cursor.longValue(5);
                          }
                          cursor.dispose();
@@ -137,7 +138,7 @@ index 0000000..0000000 100644
                          if (!notFoundMentions.isEmpty() && channelId != 0) {
                              if (!channelMentionsToReload.contains(channelId)) {
                                  channelMentionsToReload.add(channelId);
-@@ -9948,6 +9963,9 @@ public class MessagesStorage extends BaseController {
+@@ -10082,6 +10097,9 @@ public class MessagesStorage extends BaseController {
                  } else {
                      result = 0;
                  }
@@ -147,7 +148,7 @@ index 0000000..0000000 100644
                  cursor.dispose();
                  AndroidUtilities.runOnUIThread(() -> callback.run(result));
              } catch (Exception e) {
-@@ -14066,6 +14084,9 @@ public class MessagesStorage extends BaseController {
+@@ -14210,6 +14228,9 @@ public class MessagesStorage extends BaseController {
                          mentions_count = 0;
                      } else {
                          mentionCounts.put(key, mentions_count + old_mentions_count);
@@ -157,7 +158,7 @@ index 0000000..0000000 100644
                      }
                      int messageId = message != null ? message.id : last_mid;
                      if (message != null) {
-@@ -15356,6 +15377,25 @@ public class MessagesStorage extends BaseController {
+@@ -15500,6 +15521,25 @@ public class MessagesStorage extends BaseController {
          }
      }
  
@@ -183,7 +184,7 @@ index 0000000..0000000 100644
      private void markMessagesAsReadInternal(LongSparseIntArray inbox, LongSparseIntArray outbox, SparseIntArray encryptedMessages) {
          SQLitePreparedStatement state = null;
          try {
-@@ -15365,6 +15405,9 @@ public class MessagesStorage extends BaseController {
+@@ -15509,6 +15549,9 @@ public class MessagesStorage extends BaseController {
                      long key = inbox.keyAt(b);
                      int messageId = inbox.get(key);
                      database.executeFast(String.format(Locale.US, "UPDATE messages_v2" + unreadIndexedBy + " SET read_state = read_state | 1 WHERE uid = %d AND mid > 0 AND mid <= %d AND read_state IN(0,2) AND out = 0", key, messageId)).stepThis().dispose();
@@ -193,7 +194,7 @@ index 0000000..0000000 100644
  
                      state.requery();
                      state.bindLong(1, key);
-@@ -15893,6 +15936,9 @@ public class MessagesStorage extends BaseController {
+@@ -16037,6 +16080,9 @@ public class MessagesStorage extends BaseController {
                      state.requery();
                      state.bindInteger(1, Math.max(0, old_unread_count - counts[0]));
                      state.bindInteger(2, Math.max(0, old_mentions_count - counts[1]));
@@ -203,7 +204,7 @@ index 0000000..0000000 100644
                      state.bindLong(3, did);
                      state.step();
                      state.dispose();
-@@ -16509,6 +16555,9 @@ public class MessagesStorage extends BaseController {
+@@ -16653,6 +16699,9 @@ public class MessagesStorage extends BaseController {
                  state.requery();
                  state.bindInteger(1, Math.max(0, old_unread_count - counts[0]));
                  state.bindInteger(2, Math.max(0, old_mentions_count - counts[1]));
@@ -213,7 +214,7 @@ index 0000000..0000000 100644
                  state.bindLong(3, did);
                  state.step();
                  state.dispose();
-@@ -17761,6 +17810,9 @@ public class MessagesStorage extends BaseController {
+@@ -18077,6 +18126,9 @@ public class MessagesStorage extends BaseController {
                      putChatsInternal(messages.chats);
  
                      if (mentionCountUpdate != Integer.MAX_VALUE) {
@@ -227,7 +228,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -22276,6 +22276,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -22645,6 +22645,9 @@ public class ChatActivity extends BaseFragment implements
          } else if (first) {
              hasAllMentionsLocal = true;
          }
@@ -237,7 +238,7 @@ index 0000000..0000000 100644
          if (load_type == 4) {
              startLoadFromMessageId = loaded_max_id;
  
-@@ -25247,6 +25250,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -25674,6 +25677,9 @@ public class ChatActivity extends BaseFragment implements
                  MessageObject currentMessage = messagesDict[0].get(mid);
                  if (currentMessage != null) {
                      currentMessage.setContentIsRead();
@@ -247,7 +248,7 @@ index 0000000..0000000 100644
                      if (currentMessage.messageOwner.mentioned) {
                          newMentionsCount--;
                          if (newMentionsCount <= 0) {
-@@ -25731,6 +25737,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -26159,6 +26165,9 @@ public class ChatActivity extends BaseFragment implements
              long topicId = (Long) args[1];
              if (dialog_id == dialogId && this.getTopicId() == topicId) {
                  int count = (int) args[2];
@@ -257,7 +258,7 @@ index 0000000..0000000 100644
                  if (newMentionsCount > count) {
                      newMentionsCount = count;
                      if (newMentionsCount <= 0) {
-@@ -27348,6 +27357,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -27784,6 +27793,9 @@ public class ChatActivity extends BaseFragment implements
  
                  if (threadMessageId == 0 || isTopic) {
                      if (obj.messageOwner.mentioned && obj.isContentUnread()) {
@@ -267,7 +268,7 @@ index 0000000..0000000 100644
                          newMentionsCount++;
                      }
                  }
-@@ -27723,6 +27735,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -28159,6 +28171,9 @@ public class ChatActivity extends BaseFragment implements
                  }
                  if (threadMessageId == 0 || isTopic) {
                      if (!obj.isOut() && obj.messageOwner.mentioned && obj.isContentUnread()) {
@@ -277,8 +278,8 @@ index 0000000..0000000 100644
                          newMentionsCount++;
                      }
                  }
-@@ -31636,6 +31651,9 @@ public class ChatActivity extends BaseFragment implements
-                 }
+@@ -32072,6 +32087,9 @@ public class ChatActivity extends BaseFragment implements
+                 final MessageObject message = ChatCells.getMessageObject(view);
                  if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
                      if (!message.isVoice() && !message.isRoundVideo()) {
 +                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
@@ -287,7 +288,7 @@ index 0000000..0000000 100644
                          newMentionsCount--;
                          if (newMentionsCount <= 0) {
                              newMentionsCount = 0;
-@@ -40235,6 +40253,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -40700,6 +40718,9 @@ public class ChatActivity extends BaseFragment implements
                  if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
                      if (!inPreviewMode && chatMode == 0) {
                          if (!message.isVoice() && !message.isRoundVideo()) {
@@ -297,7 +298,7 @@ index 0000000..0000000 100644
                              newMentionsCount--;
                              if (newMentionsCount <= 0) {
                                  newMentionsCount = 0;
-@@ -48789,6 +48810,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -49311,6 +49332,9 @@ public class ChatActivity extends BaseFragment implements
  
      private void loadLastUnreadMention() {
          wasManualScroll = true;
@@ -307,13 +308,39 @@ index 0000000..0000000 100644
          if (hasAllMentionsLocal) {
              getMessagesStorage().getUnreadMention(dialog_id, getTopicId(), newMentionsCount, param -> {
                  if (param == 0) {
-@@ -48810,6 +48834,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -49332,6 +49356,9 @@ public class ChatActivity extends BaseFragment implements
              req.add_offset = newMentionsCount - 1;
              getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                 TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                 TLGen_messages_Messages res = (TLGen_messages_Messages) response;
 +                if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
 +                    FileLog.d("XgMn[" + classGuid + "] next server did=" + dialog_id + " error=" + (error == null ? null : error.text) + " serverCount=" + (res == null ? -1 : res.count) + " mid=" + (res == null || res.messages.isEmpty() ? 0 : res.messages.get(0).id));
 +                }
                  if (error != null || res.messages.isEmpty()) {
                      if (res != null) {
                          newMentionsCount = res.count;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+@@ -1,12 +1,12 @@
+ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+-@@ -24789,6 +24798,9 @@ public class ChatActivity extends BaseFragment implements
++@@ -31636,6 +31651,9 @@ public class ChatActivity extends BaseFragment implements
+ 
+-                     }
+                  }
+-                 MessageObject messageObject = messagesDict[did == dialog_id ? 0 : 1].get(msgId);
+-+                if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
+-+                    FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions_messageReactions) args[2]));
+-+                }
+-                 if (messageObject != null) {
+-                     MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions_messageReactions) args[2]);
+-                     messageObject.forceUpdate = true;
++                 if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
++                     if (!message.isVoice() && !message.isRoundVideo()) {
+++                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
+++                            FileLog.d("XgMn[" + classGuid + "] preview read mid=" + message.getId() + " count=" + newMentionsCount + " view=[" + view.getTop() + "," + view.getBottom() + "] list=" + chatListView.getHeight() + " visible=[" + chatLayoutManager.findFirstVisibleItemPosition() + "," + chatLayoutManager.findLastVisibleItemPosition() + "] manualScroll=" + wasManualScroll + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
+++                        }
++                         newMentionsCount--;
++                         if (newMentionsCount <= 0) {
++                             newMentionsCount = 0;

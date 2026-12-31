@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-@@ -2016,6 +2016,8 @@ public class Theme {
+@@ -2009,6 +2009,8 @@ public class Theme {
      public static int currentColor;
      private static Drawable wallpaper;
      private static Drawable themedWallpaper;
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
      private static int themedWallpaperFileOffset;
      private static String themedWallpaperLink;
      private static boolean isWallpaperMotion;
-@@ -9336,13 +9338,16 @@ public class Theme {
+@@ -9315,13 +9317,16 @@ public class Theme {
      }
  
      public static void reloadWallpaper(boolean async) {
@@ -43,7 +43,7 @@ index 0000000..0000000 100644
          loadWallpaper(async);
      }
  
-@@ -9364,8 +9369,12 @@ public class Theme {
+@@ -9343,8 +9348,12 @@ public class Theme {
      }
  
      public static void loadWallpaper(boolean async) {
@@ -58,7 +58,7 @@ index 0000000..0000000 100644
          }
          boolean defaultTheme = currentTheme.firstAccentIsDefault && currentTheme.currentAccentId == DEFALT_THEME_ACCENT_ID;
          String patternSlug;
-@@ -9397,7 +9406,11 @@ public class Theme {
+@@ -9376,7 +9385,11 @@ public class Theme {
          TLRPC.Document finalWallpaperDocument = wallpaperDocument;
          if (async) {
              Utilities.themeQueue.postRunnable(wallpaperLoadTask = () -> {
@@ -71,7 +71,7 @@ index 0000000..0000000 100644
                  AndroidUtilities.runOnUIThread(() -> {
                      wallpaperLoadTask = null;
                      createCommonChatResources();
-@@ -9409,7 +9422,11 @@ public class Theme {
+@@ -9388,7 +9401,11 @@ public class Theme {
                  });
              });
          } else {
@@ -84,12 +84,12 @@ index 0000000..0000000 100644
              createCommonChatResources();
              if (!disallowChangeServiceMessageColor) {
                  applyChatServiceMessageColor(null, null, drawable);
-@@ -9419,7 +9436,12 @@ public class Theme {
+@@ -9398,7 +9415,12 @@ public class Theme {
          }
      }
  
 -    private static Drawable loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLRPC.Document finalWallpaperDocument, boolean defaultTheme) {
-+    private static BackgroundDrawableSettings loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLRPC.Document finalWallpaperDocument, boolean defaultTheme, int generation) {
++    private static BackgroundDrawableSettings loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLGen_Document finalWallpaperDocument, boolean defaultTheme, int generation) {
 +        synchronized (xg_wallpaperLock) {
 +            if (generation != xg_wallpaperGeneration) {
 +                return null;
@@ -98,7 +98,7 @@ index 0000000..0000000 100644
          BackgroundDrawableSettings settings = createBackgroundDrawable(
                  currentTheme,
                  overrideWallpaper,
-@@ -9434,17 +9456,21 @@ public class Theme {
+@@ -9413,17 +9435,21 @@ public class Theme {
                  isApplyingAccent,
                  wallpaperMotion,
                  finalWallpaperDocument,
@@ -130,7 +130,7 @@ index 0000000..0000000 100644
      }
  
  
-@@ -9552,8 +9578,11 @@ public class Theme {
+@@ -9531,8 +9557,11 @@ public class Theme {
                      }
                      Bitmap bitmap = loadScreenSizedBitmap(new FileInputStream(file), themedWallpaperFileOffset);
                      if (bitmap != null) {

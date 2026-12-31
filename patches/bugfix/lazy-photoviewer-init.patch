@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 21 Apr 2026 20:37:24 +0300
-Subject: avoid running face detect eagerly for every photo, instead do that right when the filters tab is opened, to avoid overhead for the most common case + lazy chromecast init in photoviewer
+Date: Thu, 31 Dec 2026 13:30:31 +0000
+Subject: bugfix/lazy-photoviewer-init.patch
 
 ---
  .../ui/Components/PhotoFilterView.java        | 25 ++++++++
@@ -48,7 +48,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -918,6 +918,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -919,6 +919,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      private ActionBarMenuItem deleteItem;
      private ActionBarMenuSubItem castItem;
      private CastMediaRouteButton castItemButton;
@@ -56,7 +56,7 @@ index 0000000..0000000 100644
      private LinearLayout itemsLayout;
      private SpeedButtonsLayout chooseSpeedLayout;
      private ChooseDownloadQualityLayout chooseDownloadQualityLayout;
-@@ -1942,6 +1943,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -1943,6 +1944,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
      }
  
      private int currentImageHasFace;
@@ -64,7 +64,7 @@ index 0000000..0000000 100644
      private String currentImageFaceKey;
      private PaintingOverlay paintingOverlay;
      private PaintingOverlay leftPaintingOverlay;
-@@ -5184,6 +5186,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -5197,6 +5199,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          dialog.setTextColor(getThemedColor(Theme.key_voipgroup_actionBarItems));
                      }
                  } else if (id == gallery_menu_chromecast) {
@@ -81,7 +81,7 @@ index 0000000..0000000 100644
                      ChromecastController.getInstance().setCurrentMediaAndCastIfNeeded(getCurrentChromecastMedia());
                      castItemButton.performClick();
                  } else if (id == gallery_menu_showall) {
-@@ -5920,20 +5932,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -5936,20 +5948,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  }
              }
          };
@@ -106,7 +106,7 @@ index 0000000..0000000 100644
  
          videoItem.redrawPopup(0xf9222222);
          videoItem.setOnMenuDismiss(byClick -> checkProgress(0, false, false));
-@@ -7815,7 +7818,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7833,7 +7836,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                      return;
                  }
              }
@@ -124,7 +124,7 @@ index 0000000..0000000 100644
          });
          tuneItem.setContentDescription(getString("AccDescrPhotoAdjust", R.string.AccDescrPhotoAdjust));
  
-@@ -7901,7 +7913,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7919,7 +7931,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  if (paintingOverlay.getVisibility() == View.VISIBLE) {
                      containerView.requestLayout();
                  }
@@ -132,7 +132,7 @@ index 0000000..0000000 100644
              }
              if (imageReceiver == centerImage && set && placeProvider != null && placeProvider.scaleToFill() && !ignoreDidSetImage && sendPhotoType != SELECT_TYPE_AVATAR && sendPhotoType != SELECT_TYPE_STICKER) {
                  if (!wasLayout) {
-@@ -11959,6 +11970,14 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -11979,6 +11990,14 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
          }
      }
  
@@ -147,7 +147,7 @@ index 0000000..0000000 100644
      private void detectFaces() {
          if (centerImage.getAnimation() != null || imagesArrLocals.isEmpty() || sendPhotoType == SELECT_TYPE_AVATAR) {
              return;
-@@ -11992,6 +12011,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -12012,6 +12031,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                          if (key.equals(imageKey)) {
                              currentImageHasFace = hasFaces ? 1 : 0;
                              currentImageFaceKey = key;
@@ -158,7 +158,7 @@ index 0000000..0000000 100644
                          }
                      });
                  } else {
-@@ -12005,6 +12028,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -12025,6 +12048,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                              currentImageHasFace = 2;
                              currentImageFaceKey = key;
                          }
@@ -166,7 +166,7 @@ index 0000000..0000000 100644
                      });
                  }
              } catch (Exception e) {
-@@ -16207,7 +16231,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -16243,7 +16267,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  videoFrameBitmap = null;
              }
          }

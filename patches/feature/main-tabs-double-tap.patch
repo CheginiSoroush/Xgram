@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 4 May 2026 22:21:21 +0200
-Subject: double-tap the account tab to quickly switch account to the next one
+Date: Thu, 31 Dec 2026 13:33:05 +0000
+Subject: feature/main-tabs-double-tap.patch
 
 ---
  .../src/main/java/org/telegram/ui/MainTabsActivity.java    | 7 +++++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -424,13 +424,16 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -425,13 +425,16 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          for (final int index : TABS_ORDER) {
              final GlassTabView view = tabs[index];
  

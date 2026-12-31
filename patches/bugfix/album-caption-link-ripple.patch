@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 29 Jul 2026 06:33:41 +0400
-Subject: fix link ripple in album captions
+Date: Thu, 31 Dec 2026 14:21:02 +0000
+Subject: bugfix/album-caption-link-ripple.patch
 
 ---
  .../java/org/telegram/ui/Cells/ChatMessageCell.java   | 11 +++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -21528,6 +21528,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -22447,6 +22447,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              invalidate();
          }
          canvas.restore();

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
 Date: Mon, 14 Dec 2026 10:19:16 +0000
-Subject:
+Subject: bugfix/stop-media-session: stop media session
 
 ---
  .../org/telegram/messenger/MusicPlayerService.java    | 11 +++++++----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MusicPlayerServi
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MusicPlayerService.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MusicPlayerService.java
-@@ -226,7 +226,8 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
+@@ -227,7 +227,8 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
  
                  @Override
                  public void onStop() {
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
                  }
              });
              mediaSession.setActive(true);
-@@ -245,12 +246,13 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
+@@ -246,12 +247,13 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
          try {
              if (intent != null && (getPackageName() + ".STOP_PLAYER").equals(intent.getAction())) {
                  MediaController.getInstance().cleanupPlayer(true, true);
@@ -37,7 +37,7 @@ index 0000000..0000000 100644
              }
              if (supportLockScreenControls) {
                  ComponentName remoteComponentName = new ComponentName(getApplicationContext(), MusicPlayerReceiver.class.getName());
-@@ -819,6 +821,7 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
+@@ -820,6 +822,7 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
          unregisterReceiver(headsetPlugReceiver);
          super.onDestroy();
          stopForeground(true);
@@ -45,7 +45,7 @@ index 0000000..0000000 100644
          if (remoteControlClient != null) {
              RemoteControlClient.MetadataEditor metadataEditor = remoteControlClient.editMetadata(true);
              metadataEditor.clear();
-@@ -875,4 +878,4 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
+@@ -876,4 +879,4 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
              }
          }
      }

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 10 Oct 2026 03:34:44 +0200
-Subject: keep edited message object in sync with replacements
+Date: Thu, 31 Dec 2026 15:01:47 +0000
+Subject: chat/edit-stale-message-object.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java       | 8 ++++++++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -28722,6 +28722,14 @@ public class ChatActivity extends BaseFragment implements
+@@ -29159,6 +29159,14 @@ public class ChatActivity extends BaseFragment implements
                      com.xgram.helpers.chat.ReactionDebugHelper.onMessageObjectReplaced(old, messageObject);
                      messageObject.copyStableParams(old);
                      messages.set(index, messageObject);
@@ -31,7 +31,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -780,7 +780,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -791,7 +791,7 @@ public class ChatActivityEnterView extends FrameLayout implements
  
      private boolean destroyed;
  
@@ -39,4 +39,4 @@ index 0000000..0000000 100644
 +    public MessageObject editingMessageObject;
      private boolean editingCaption;
  
-     private TL_account.TL_businessChatLink editingBusinessLink;
+     private TLGen_BusinessChatLink editingBusinessLink;

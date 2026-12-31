@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 20 Apr 2026 00:37:37 +0300
-Subject: prevent the app from getting stuck when closing the attach panel before it fully opens
+Date: Thu, 31 Dec 2026 13:21:53 +0000
+Subject: bugfix/attach-panel-close.patch
 
 ---
  .../ui/Components/ChatAttachAlert.java        | 42 ++++++++++---------
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -6471,37 +6471,41 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -6472,37 +6472,41 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          currentSheetAnimation.setInterpolator(openInterpolator);
          AnimationNotificationsLocker locker = new AnimationNotificationsLocker();
          BottomSheet.BottomSheetDelegateInterface delegate = super.delegate;

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 22 Apr 2026 07:55:37 +0300
-Subject: enable "instant tap" mode in recyclerlistview by default
+Date: Thu, 31 Dec 2026 13:30:31 +0000
+Subject: debloat/recyclerview-instant-tap.patch
 
 ---
  .../main/java/org/telegram/ui/Components/RecyclerListView.java  | 2 +-

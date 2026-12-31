@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 25 Oct 2026 21:58:13 +0400
-Subject: fix frozen account bar overlapping message search
+Date: Thu, 31 Dec 2026 15:26:00 +0000
+Subject: bugfix/frozen-overlay-search.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java       | 8 ++++----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -30042,9 +30042,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -30479,9 +30479,6 @@ public class ChatActivity extends BaseFragment implements
              bottomChannelButtonsLayout.setVisibility(View.INVISIBLE);
              chatActivityEnterView.setFieldFocused(false);
              chatActivityEnterView.setVisibility(View.INVISIBLE);
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
          } else if (searchItem != null && searchItemVisible) {
              createSearchContainer();
              if (searchContainer == null) {
-@@ -30136,7 +30133,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -30573,7 +30570,10 @@ public class ChatActivity extends BaseFragment implements
                      muteItemGap.setVisibility(View.VISIBLE);
                  }
              }

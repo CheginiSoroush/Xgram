@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 3 Aug 2026 14:59:06 +0400
-Subject: Don't request the admin list for communities where we're not an admin
+Date: Thu, 31 Dec 2026 14:28:40 +0000
+Subject: bugfix/community-admin-list-spam.patch
 
 ---
  .../main/java/org/telegram/messenger/MessagesController.java | 5 +++++
@@ -11,12 +11,12 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -5567,6 +5567,11 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5597,6 +5597,11 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public void loadChannelAdmins(long chatId, boolean cache) {
 +        // server rejects channelParticipantsAdmins with COMMUNITY_FILTER_INVALID for non-admins of a community
-+        final TLRPC.Chat adminsChat = getChat(chatId);
++        final TLGen_Chat adminsChat = getChat(chatId);
 +        if (ChatObject.isCommunity(adminsChat) && !ChatObject.hasAdminRights(adminsChat)) {
 +            return;
 +        }

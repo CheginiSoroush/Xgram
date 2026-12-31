@@ -537,7 +537,7 @@ index 0000000..0000000 100644
      private float touchDownX, touchDownY;
  
      private AnimatedEmojiSpan.EmojiGroupedSpans emojiStack;
-@@ -208,6 +213,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -213,6 +218,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
              return;
          }
          textPaint.setTextSize(newSize);
@@ -545,7 +545,7 @@ index 0000000..0000000 100644
          if (!recreateLayoutMaybe()) {
              invalidate();
          }
-@@ -305,6 +311,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -310,6 +316,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
  
      public void setTypeface(Typeface typeface) {
          textPaint.setTypeface(typeface);
@@ -553,7 +553,7 @@ index 0000000..0000000 100644
      }
  
      public int getSideDrawablesSize() {
-@@ -323,6 +330,12 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -328,6 +335,12 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return size;
      }
  
@@ -566,7 +566,7 @@ index 0000000..0000000 100644
      public TextPaint getPaint() {
          return textPaint;
      }
-@@ -343,7 +356,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -348,7 +361,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
  
              layoutOffsetX = 0;
              if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL) {
@@ -576,7 +576,7 @@ index 0000000..0000000 100644
                  layoutOffsetX = -(int) layout.getLineLeft(0);
              } else if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT) {
                  if (firstLineLayout != null) {
-@@ -713,6 +727,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -718,6 +732,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
              return false;
          }
          text = value;
@@ -584,7 +584,7 @@ index 0000000..0000000 100644
          currentScrollDelay = SCROLL_DELAY_MS;
          recreateLayoutMaybe();
          return true;
-@@ -1189,17 +1204,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1194,17 +1209,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return getMeasuredWidth() - (rightDrawableOutside && rightDrawable != null ? rightDrawable.getIntrinsicWidth() + drawablePadding : 0) - (rightDrawableOutside && rightDrawable2 != null ? rightDrawable2.getIntrinsicWidth() + drawablePadding : 0);
      }
  
@@ -612,7 +612,7 @@ index 0000000..0000000 100644
      }
  
      private void drawLayout(Canvas canvas) {
-@@ -1351,14 +1371,6 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1356,14 +1376,6 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return rightDrawableOutside;
      }
  
@@ -627,7 +627,7 @@ index 0000000..0000000 100644
      public void setRightDrawableOnClick(OnClickListener onClickListener) {
          rightDrawableOnClickListener = onClickListener;
      }
-@@ -1369,9 +1381,27 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1374,9 +1386,27 @@ public class SimpleTextView extends View implements Drawable.Callback {
  
      @Override
      public boolean onTouchEvent(MotionEvent event) {
@@ -658,7 +658,7 @@ index 0000000..0000000 100644
                  maybeClick = true;
                  touchDownX = event.getX();
                  touchDownY = event.getY();
-@@ -1379,28 +1409,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1384,28 +1414,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  if (rightDrawable instanceof PressableDrawable) {
                      ((PressableDrawable) rightDrawable).setPressed(true);
                  }
@@ -688,7 +688,7 @@ index 0000000..0000000 100644
                  maybeClick2 = true;
                  touchDownX = event.getX();
                  touchDownY = event.getY();
-@@ -1408,24 +1417,38 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1413,24 +1422,38 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  if (rightDrawable2 instanceof PressableDrawable) {
                      ((PressableDrawable) rightDrawable2).setPressed(true);
                  }
@@ -745,7 +745,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4297,6 +4297,16 @@ public class ChatActivity extends BaseFragment implements
+@@ -4335,6 +4335,16 @@ public class ChatActivity extends BaseFragment implements
                  return false;
              }
  
@@ -762,7 +762,7 @@ index 0000000..0000000 100644
              @Override
              protected boolean useAnimatedSubtitle() {
                  return chatMode == MODE_SAVED;
-@@ -4476,6 +4486,39 @@ public class ChatActivity extends BaseFragment implements
+@@ -4514,6 +4524,39 @@ public class ChatActivity extends BaseFragment implements
              headerItem.xg_reorderable = true;
              otherIcon.addView(headerItem.getIconView());
              headerItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
@@ -802,7 +802,7 @@ index 0000000..0000000 100644
  
              if (currentUser != null && currentUser.self && chatMode != MODE_SAVED) {
                  savedChatsItem = headerItem.lazilyAddSubItem(view_as_topics, R.drawable.msg_topics, LocaleController.getString(R.string.SavedViewAsChats));
-@@ -4697,7 +4740,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -4735,7 +4778,11 @@ public class ChatActivity extends BaseFragment implements
  
          if (chatMode == 0 && (!isThreadChat() || isTopic) && !isReport()) {
              attachItem = menu.lazilyAddItem(chat_menu_attach, otherIcon, themeDelegate);
@@ -815,7 +815,7 @@ index 0000000..0000000 100644
              attachItem.setOverrideMenuClick(true);
              attachItem.setAllowCloseAnimation(false);
              attachItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
-@@ -4764,6 +4811,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -4802,6 +4849,9 @@ public class ChatActivity extends BaseFragment implements
              avatarContainer.setActionBar(actionBar);
          }
  
@@ -825,7 +825,7 @@ index 0000000..0000000 100644
          chatInputViewsContainer = new ChatInputViewsContainer(context);
          chatInputViewsContainer.setClipChildren(false);
          chatInputViewsContainer.setWindowInsetsProvider(windowInsetsStateHolder);
-@@ -32071,10 +32121,45 @@ public class ChatActivity extends BaseFragment implements
+@@ -32507,10 +32557,45 @@ public class ChatActivity extends BaseFragment implements
  
      Bulletin.Delegate bulletinDelegate;
  
@@ -887,7 +887,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarCo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
-@@ -277,17 +277,20 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -278,17 +278,20 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
                      openProfile(true);
                  }
              });
@@ -911,7 +911,7 @@ index 0000000..0000000 100644
          titleTextView.setPadding(0, dp(6), 0, dp(12));
          addView(titleTextView);
  
-@@ -298,17 +301,16 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -299,17 +302,16 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
              ThemeBind.textColor(animatedSubtitleTextView, Theme.key_actionBarDefaultSubtitle, resourcesProvider);
              animatedSubtitleTextView.setTag(Theme.key_actionBarDefaultSubtitle);
              animatedSubtitleTextView.setTextSize(dp(14));
@@ -931,7 +931,7 @@ index 0000000..0000000 100644
              subtitleTextView.setPadding(0, 0, dp(10), 0);
              addView(subtitleTextView);
          }
-@@ -428,28 +430,34 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -429,28 +431,34 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          canvas.restore();
      }
  
@@ -974,7 +974,7 @@ index 0000000..0000000 100644
                  canvas.restore();
                  return b;
              }
-@@ -476,6 +484,10 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -477,6 +485,10 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          return false;
      }
  
@@ -985,7 +985,7 @@ index 0000000..0000000 100644
      public void setOverrideSubtitleColor(Integer overrideSubtitleColor) {
          this.overrideSubtitleColor = overrideSubtitleColor;
      }
-@@ -675,14 +687,38 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -676,14 +688,38 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          subtitleTextView.setTag(subtitle);
      }
  
@@ -1028,7 +1028,7 @@ index 0000000..0000000 100644
          } else if (animatedSubtitleTextView != null) {
              animatedSubtitleTextView.measure(MeasureSpec.makeMeasureSpec(availableWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(dp(20), MeasureSpec.AT_MOST));
          }
-@@ -757,7 +793,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -758,7 +794,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
              if (subtitleTextLargerCopyView2 != null) {
                  removeView(subtitleTextLargerCopyView2);
                  this.subtitleTextLargerCopyView.set(null);
@@ -1037,7 +1037,7 @@ index 0000000..0000000 100644
                      setClipChildren(true);
                  }
              }
-@@ -779,55 +815,339 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -780,55 +816,339 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          glassMode = true;
      }
  
@@ -1392,7 +1392,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -841,6 +1161,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -842,6 +1162,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
  
      public void setRightAvatarPadding(int value) {
          rightAvatarPadding = value;
@@ -1400,7 +1400,7 @@ index 0000000..0000000 100644
      }
  
      public void setCommunityItemVisible(boolean visible) {
-@@ -934,10 +1255,11 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -935,10 +1256,11 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          if (!rightDrawableIsScamOrVerified && !rightDrawableIsScam) {
              if (mutedIcon != null) {
                  rightDrawable2ContentDescription = getString(R.string.NotificationsMuted);
@@ -1413,7 +1413,7 @@ index 0000000..0000000 100644
          }
          checkActionBar(true);
      }
-@@ -964,6 +1286,10 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -965,6 +1287,10 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          if (value != null) {
              value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
          }
@@ -1424,7 +1424,7 @@ index 0000000..0000000 100644
          titleTextView.setText(value);
          rightDrawableIsScam = false;
          if (scam || fake || spam) {
-@@ -1559,6 +1885,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1560,6 +1886,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      @Override
      protected void onAttachedToWindow() {
          super.onAttachedToWindow();
@@ -1432,7 +1432,7 @@ index 0000000..0000000 100644
          if (parentFragment != null) {
              NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.didUpdateConnectionState);
              NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.emojiLoaded);
-@@ -1633,6 +1960,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1634,6 +1961,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          if (title == null) {
              if (lastSubtitle != null) {
                  if (subtitleTextView != null) {
@@ -1442,7 +1442,7 @@ index 0000000..0000000 100644
                      subtitleTextView.setText(lastSubtitle);
                      lastSubtitle = null;
                      if (overrideSubtitleColor != null) {
-@@ -1772,8 +2102,12 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1773,8 +2103,12 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      private void checkActionBar(boolean animated) {
@@ -1455,7 +1455,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -1793,7 +2127,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1794,7 +2128,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          if (hasVisibleAvatar()) {
              width += dp(52 + 18);
          } else {
@@ -1468,7 +1468,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3236,6 +3236,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3234,6 +3234,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -1483,7 +1483,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -9858,7 +9858,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9500,7 +9500,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  final float avatarBottom = (float) Math.floor(endNameY) + (avatarContainer.getHeight() * avatarContainer.getScaleY() + dpf2(8)) * (openAnimationInProgress ? avatarAnimationProgress : diff);
                  nameY = avatarBottom + dp(1.3f) + dp(7) * diff + titleAnimationsYDiff * (1f - avatarAnimationProgress);
                  onlineY = avatarBottom + dp(24) + (float) Math.floor(11 * AndroidUtilities.density) * diff;
@@ -1493,7 +1493,7 @@ index 0000000..0000000 100644
  
                  if (showStatusButton != null) {
                      showStatusButton.setAlpha((int) (0xFF * diff));
-@@ -11056,6 +11057,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10706,6 +10707,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      boolean profileTransitionInProgress;
  
      private float prevAvatarTranslation;
@@ -1516,7 +1516,7 @@ index 0000000..0000000 100644
  
      @Override
      public AnimatorSet onCustomTransitionAnimation(final boolean isOpen, final Runnable callback) {
-@@ -11125,6 +11142,24 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10775,6 +10792,24 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
          if (isOpen) {
              prevAvatarTranslation = 0;

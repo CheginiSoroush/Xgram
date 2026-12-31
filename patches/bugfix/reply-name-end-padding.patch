@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 1 Jun 2026 18:10:09 +0400
-Subject: fix not enough padding at the end of reply layout when title is longer than subtitle
+Date: Thu, 31 Dec 2026 13:59:05 +0000
+Subject: bugfix/reply-name-end-padding.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java    | 2 +-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -16967,7 +16967,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -17856,7 +17856,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                          animatedEmojiReplyStack = AnimatedEmojiSpan.update(AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, false, animatedEmojiReplyStack, replyTextLayout);
                      }
                      if (replyNameWidth > replyTextWidth) {

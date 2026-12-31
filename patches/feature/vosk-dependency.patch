@@ -8,7 +8,7 @@ Subject: vosk: add offline speech recognition dependency
  1 file changed, 3 insertions(+)
 
 diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
-index 7b2a52f68..3fd2aaf1f 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
 +++ b/TMessagesProj/build.gradle
 @@ -68,6 +68,9 @@ dependencies {

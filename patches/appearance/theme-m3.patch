@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Sep 2026 23:23:01 +0300
-Subject: Theme: AMOLED theme and Monet M3 style.
+Date: Thu, 31 Dec 2026 15:04:15 +0000
+Subject: appearance/theme-m3.patch
 
 ---
  .../java/org/telegram/ui/ActionBar/Theme.java | 29 ++++++++++++++++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-@@ -1388,7 +1388,7 @@ public class Theme {
+@@ -1405,7 +1405,7 @@ public class Theme {
              if (isDark != UNKNOWN) {
                  return isDark == DARK;
              }
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                  isDark = DARK;
              } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                  isDark = LIGHT;
-@@ -3840,6 +3840,32 @@ public class Theme {
+@@ -3828,6 +3828,32 @@ public class Theme {
          themes.add(themeInfo);
          themesDict.put("Night", themeInfo);
  
@@ -53,7 +53,7 @@ index 0000000..0000000 100644
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
              themeInfo = new ThemeInfo();
              themeInfo.name = "Monet Light";
-@@ -7058,6 +7084,7 @@ public class Theme {
+@@ -7035,6 +7061,7 @@ public class Theme {
      }
  
      public static File getAssetFile(String assetName) {

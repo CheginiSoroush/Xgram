@@ -1,17 +1,21 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 19 Dec 2026 17:40:00 +0000
-Subject: hooks: xg.ui.hooks selection listener — dispatch multi-select
- enter/update/exit through PluginHooks (stage D)
+Date: Sat, 19 Dec 2026 17:40:00 +0000
+Subject: =?UTF-8?q?hooks:=20xg.ui.hooks=20selection=20listener=20=E2=80=94?= =?UTF-8?q?=20dispatch=20multi-select?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+enter/update/exit through PluginHooks (stage D)
 ---
- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 6 ++++++
- 1 file changed, 6 insertions(+), 0 deletions(-)
+ .../src/main/java/org/telegram/ui/ChatActivity.java         | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -21623,6 +21623,9 @@
+@@ -21984,6 +21984,9 @@ public class ChatActivity extends BaseFragment implements
              if (selectedMessagesCountTextView != null && (selectedMessagesIds[0].size() != 0 || selectedMessagesIds[1].size() != 0)) {
                  selectedMessagesCountTextView.setText(NonIslandHelper.chatElements() ? String.valueOf(selectedMessagesIds[0].size() + selectedMessagesIds[1].size()) : LocaleController.formatPluralString("MessagesSelected", selectedMessagesIds[0].size() + selectedMessagesIds[1].size()), true);
              }
@@ -21,7 +25,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
          } else {
              int size = selectedMessagesIds[0].size() + selectedMessagesIds[1].size();
              if (size == 0) {
-@@ -33653,6 +33656,9 @@
+@@ -34084,6 +34087,9 @@ public class ChatActivity extends BaseFragment implements
              actionBar.hideActionMode();
          }
          cantDeleteMessagesCount = 0;

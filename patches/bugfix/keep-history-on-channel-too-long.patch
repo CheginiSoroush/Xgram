@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 18 Oct 2026 00:54:43 +0200
-Subject: keep cached channel history on updateChannelDifferenceTooLong and drop messages missing from loaded history
+Date: Thu, 31 Dec 2026 15:19:18 +0000
+Subject: bugfix/keep-history-on-channel-too-long.patch
 
 ---
  .../telegram/messenger/MediaController.java   |  3 +-
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -2001,7 +2001,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -1862,7 +1862,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
              }
          } else if (id == NotificationCenter.removeAllMessagesFromDialog) {
              long did = (Long) args[0];
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -9998,6 +9998,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -10035,6 +10035,9 @@ public class MessagesController extends BaseController implements NotificationCe
                          if (res.messages.size() > count) {
                              res.messages.remove(0);
                          }
@@ -41,7 +41,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -12554,7 +12554,7 @@ public class MessagesStorage extends BaseController {
+@@ -12696,7 +12696,7 @@ public class MessagesStorage extends BaseController {
  
                  database.executeFast("DELETE FROM chat_pinned_count WHERE uid = " + did).stepThis().dispose();
                  database.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + did).stepThis().dispose();
@@ -50,11 +50,11 @@ index 0000000..0000000 100644
                  database.executeFast("DELETE FROM bot_keyboard WHERE uid = " + did).stepThis().dispose();
                  database.executeFast("DELETE FROM bot_keyboard_topics WHERE uid = " + did).stepThis().dispose();
                  database.executeFast("UPDATE media_counts_v2 SET old = 1 WHERE uid = " + did).stepThis().dispose();
-@@ -12609,6 +12609,59 @@ public class MessagesStorage extends BaseController {
+@@ -12751,6 +12751,59 @@ public class MessagesStorage extends BaseController {
          });
      }
  
-+    private void xg_keepStaleChannelHistory(long did, TLRPC.Dialog dialog) throws Exception {
++    private void xg_keepStaleChannelHistory(long did, TLGen_Dialog dialog) throws Exception {
 +        database.executeFast(String.format(Locale.US, "DELETE FROM messages_v2 WHERE uid = %d AND mid > %d", did, dialog.top_message)).stepThis().dispose();
 +        database.executeFast(String.format(Locale.US, "UPDATE messages_v2 SET read_state = read_state | 1 WHERE uid = %d AND mid > 0 AND mid <= %d AND read_state IN(0,2) AND out = 0", did, dialog.read_inbox_max_id)).stepThis().dispose();
 +        database.executeFast(String.format(Locale.US, "UPDATE messages_v2 SET read_state = read_state | 1 WHERE uid = %d AND mid > 0 AND mid <= %d AND read_state IN(0,2) AND out = 1", did, dialog.read_outbox_max_id)).stepThis().dispose();
@@ -63,11 +63,11 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    public void xg_deleteMessagesMissingFromHistory(long dialogId, ArrayList<TLRPC.Message> history) {
++    public void xg_deleteMessagesMissingFromHistory(long dialogId, ArrayList<TLGen_Message> history) {
 +        HashSet<Integer> ids = new HashSet<>();
 +        int minId = Integer.MAX_VALUE;
 +        int maxId = 0;
-+        for (TLRPC.Message message : history) {
++        for (TLGen_Message message : history) {
 +            if (message.id > 0) {
 +                ids.add(message.id);
 +                minId = Math.min(minId, message.id);
@@ -80,7 +80,7 @@ index 0000000..0000000 100644
 +        final int fromId = minId;
 +        final int toId = maxId;
 +        storageQueue.postRunnable(() -> {
-+            TL_update.TL_updateDeleteChannelMessages update = new TL_update.TL_updateDeleteChannelMessages();
++            TLGen_Update_updateDeleteChannelMessages update = new TLGen_Update_updateDeleteChannelMessages();
 +            update.channel_id = -dialogId;
 +            SQLiteCursor cursor = null;
 +            try {
@@ -101,16 +101,16 @@ index 0000000..0000000 100644
 +            if (update.messages.isEmpty()) {
 +                return;
 +            }
-+            ArrayList<TLRPC.Update> updates = new ArrayList<>();
++            ArrayList<TLGen_Update> updates = new ArrayList<>();
 +            updates.add(update);
 +            Utilities.stageQueue.postRunnable(() -> getMessagesController().processUpdateArray(updates, null, null, false, 0));
 +        });
 +    }
 +
-     public void putChannelViews(LongSparseArray<SparseIntArray> channelViews, LongSparseArray<SparseIntArray> channelForwards, LongSparseArray<SparseArray<TLRPC.MessageReplies>> channelReplies, boolean addReply) {
+     public void putChannelViews(LongSparseArray<SparseIntArray> channelViews, LongSparseArray<SparseIntArray> channelForwards, LongSparseArray<SparseArray<TLGen_MessageReplies>> channelReplies, boolean addReply) {
          if (isEmpty(channelViews) && isEmpty(channelForwards) && isEmpty(channelReplies)) {
              return;
-@@ -17396,8 +17449,9 @@ public class MessagesStorage extends BaseController {
+@@ -17710,8 +17763,9 @@ public class MessagesStorage extends BaseController {
  
                      if (load_type == LOAD_BACKWARD) {
                          int minId = messages.messages.get(messages.messages.size() - 1).id;

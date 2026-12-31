@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 10 Oct 2026 10:46:17 +0300
-Subject: scope system notification channel mutes
+Date: Thu, 31 Dec 2026 15:17:00 +0000
+Subject: notifications/notifications-channel-scope.patch
 
 ---
  .../telegram/messenger/NotificationsController.java   | 11 ++++++-----

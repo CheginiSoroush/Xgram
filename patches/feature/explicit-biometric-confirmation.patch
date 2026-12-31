@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Uladzislau Hramyka <awayfromgalaxy@gmail.com>
-Date: Sun, 20 Sep 2026 00:55:31 +0300
-Subject: Allow configuring explicit biometric confirmation
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 14:44:59 +0000
+Subject: feature/explicit-biometric-confirmation.patch
 
 ---
  .../src/main/java/org/telegram/ui/Components/PasscodeView.java   | 1 +
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
-@@ -1414,6 +1414,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
+@@ -1413,6 +1413,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
                      final BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
                              .setTitle(LocaleController.getString(R.string.UnlockToUse))
                              .setNegativeButtonText(LocaleController.getString(R.string.UsePIN))

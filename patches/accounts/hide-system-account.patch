@@ -32,7 +32,7 @@ index 0000000..0000000 100644
                      } catch (Exception ignore) {
  
                      }
-@@ -2953,7 +2957,7 @@ public class ContactsController extends BaseController {
+@@ -2952,7 +2956,7 @@ public class ContactsController extends BaseController {
      }
  
      public void createOrUpdateConnectionServiceContact(long id, String firstName, String lastName) {
@@ -41,7 +41,7 @@ index 0000000..0000000 100644
              return;
          }
          try {
-@@ -3045,7 +3049,7 @@ public class ContactsController extends BaseController {
+@@ -3044,7 +3048,7 @@ public class ContactsController extends BaseController {
      }
  
      public void deleteConnectionServiceContact() {

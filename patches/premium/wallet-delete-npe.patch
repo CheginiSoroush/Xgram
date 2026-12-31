@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 23 Oct 2026 15:26:38 +0300
-Subject: wallet delete crash
+Date: Thu, 31 Dec 2026 15:26:03 +0000
+Subject: premium/wallet-delete-npe.patch
 
 ---
  .../java/org/telegram/ui/Wallet/WalletKeysBackupFragment.java   | 2 +-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletKeysBackup
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletKeysBackupFragment.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletKeysBackupFragment.java
-@@ -587,7 +587,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
+@@ -586,7 +586,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                          new AlertDialog.Builder(getContext(), getResourceProvider())
                              .setTitle(LocaleController.getString(R.string.WalletReplaceWalletTitle))
                              .setPositiveButton(LocaleController.getString(R.string.WalletCreateNew), (di2, w2) -> {

@@ -1,32 +1,34 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 3 Oct 2026 14:09:06 +0300
-Subject: Local names, photos and bios
+Date: Thu, 31 Dec 2026 15:14:34 +0000
+Subject: profile/local-names.patch
 
 ---
  .../org/telegram/messenger/ImageLocation.java |  6 ++++++
  .../messenger/MessagesController.java         |  7 +++++++
+ .../ui/Cells/ChatMessageCell.java.rej         | 20 ------------------
  .../ui/Components/ProfileGalleryView.java     | 21 +++++++++++++++----
- 3 files changed, 30 insertions(+), 4 deletions(-)
+ 4 files changed, 30 insertions(+), 24 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java
-@@ -165,6 +165,9 @@ public class ImageLocation {
+@@ -166,6 +166,9 @@ public class ImageLocation {
      }
  
-     public static ImageLocation getForUser(int currentAccount, TLRPC.User user, int type) {
+     public static ImageLocation getForUser(int currentAccount, TLGen_User user, int type) {
 +        if (user != null && com.xgram.helpers.profile.LocalNameHelper.hasAvatar(currentAccount, user.id)) {
 +            return com.xgram.helpers.profile.LocalNameHelper.avatarLocation(currentAccount, user.id, type);
 +        }
          if (user == null || user.photo == null) {
              return null;
          }
-@@ -247,6 +250,9 @@ public class ImageLocation {
+@@ -248,6 +251,9 @@ public class ImageLocation {
          return getForChat(UserConfig.selectedAccount, chat, type);
      }
-     public static ImageLocation getForChat(int currentAccount, TLRPC.Chat chat, int type) {
+     public static ImageLocation getForChat(int currentAccount, TLGen_Chat chat, int type) {
 +        if (chat != null && com.xgram.helpers.profile.LocalNameHelper.hasAvatar(currentAccount, -chat.id)) {
 +            return com.xgram.helpers.profile.LocalNameHelper.avatarLocation(currentAccount, -chat.id, type);
 +        }
@@ -37,23 +39,23 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -4815,6 +4815,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4845,6 +4845,7 @@ public class MessagesController extends BaseController implements NotificationCe
          }
          com.xgram.helpers.LocalPremiumHelper.applyToSelfUser(user, currentAccount);
          com.xgram.helpers.badges.BadgeRegistry.applyTo(user);
 +        com.xgram.helpers.profile.LocalNameHelper.applyTo(user, currentAccount);
          fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
-         TLRPC.User oldUser = users.get(user.id);
+         TLGen_User oldUser = users.get(user.id);
          if (oldUser == user && !force) {
-@@ -4971,6 +4972,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5001,6 +5002,7 @@ public class MessagesController extends BaseController implements NotificationCe
              return;
          }
          com.xgram.helpers.badges.BadgeRegistry.applyTo(chat);
 +        com.xgram.helpers.profile.LocalNameHelper.applyTo(chat, currentAccount);
-         TLRPC.Chat oldChat = chats.get(chat.id);
+         TLGen_Chat oldChat = chats.get(chat.id);
          if (oldChat == chat) {
              return;
-@@ -5702,6 +5704,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5732,6 +5734,7 @@ public class MessagesController extends BaseController implements NotificationCe
                      if (old != null) {
                          res.full_chat.inviterId = old.inviterId;
                      }
@@ -61,7 +63,7 @@ index 0000000..0000000 100644
                      fullChats.put(chatId, res.full_chat);
                      getTranslateController().updateDialogFull(-chatId);
  
-@@ -5826,6 +5829,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -5856,6 +5859,7 @@ public class MessagesController extends BaseController implements NotificationCe
                              getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
                          }
                      }
@@ -69,15 +71,15 @@ index 0000000..0000000 100644
                      fullUsers.put(user.id, userFull);
                      final boolean contactBlockedChanged = syncUserContactBlocked(user.id, userFull);
                      getTranslateController().updateDialogFull(user.id);
-@@ -8605,6 +8609,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8636,6 +8640,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
-     public void putChatFull(TLRPC.ChatFull chatFull) {
+     public void putChatFull(TLGen_ChatFull chatFull) {
 +        com.xgram.helpers.profile.LocalNameHelper.applyTo(chatFull, currentAccount);
          fullChats.put(chatFull.id, chatFull);
          getTranslateController().updateDialogFull(-chatFull.id);
      }
-@@ -8618,6 +8623,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8649,6 +8654,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  }
              }
              if (info != null) {
@@ -85,7 +87,7 @@ index 0000000..0000000 100644
                  if (fullChats.get(chatId) == null) {
                      fullChats.put(chatId, info);
                      getTranslateController().updateDialogFull(-chatId);
-@@ -8666,6 +8672,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8697,6 +8703,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  }
              }
              if (info != null) {
@@ -93,11 +95,37 @@ index 0000000..0000000 100644
                  if (fullUsers.get(user.id) == null) {
                      fullUsers.put(user.id, info);
                      getTranslateController().updateDialogFull(user.id);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+-@@ -14193,9 +14193,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-                 final float blockRtl = (block.isRtl() ? rtlOffset - (block.quote ? dp(10) : 0) : 0);
+-                 canvas.translate(textX - blockRtl, textY + block.textYOffset(textLayoutBlocks, transitionParams) + transitionYOffsetForDrawables + block.padTop);
+-                 if (a == linkBlockNum && !explanation || a == linkExplanationBlockNum && explanation) {
+-+                    final boolean xg_clipLinks = block.quote && block.quoteCollapse && block.height > block.collapsedHeight;
+-+                    if (xg_clipLinks) {
+-+                        canvas.save();
+-+                        canvas.clipRect(-dp(16), -block.padTop, getMeasuredWidth(), block.height(transitionParams));
+-+                    }
+-                     if (!drawOnlyText && links.draw(canvas)) {
+-                         invalidate();
+-                     }
+-+                    if (xg_clipLinks) {
+-+                        canvas.restore();
+-+                    }
+-                     drawProgressLoadingLink(canvas, a);
+-                 }
+-                 float collapsed = 1f;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
-@@ -587,7 +587,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -588,7 +588,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
          if (imageLocation == null || thumbLocation == null || settingMainPhoto != 0) {
              return false;
          }
@@ -106,7 +134,7 @@ index 0000000..0000000 100644
              if (!imagesLocations.isEmpty()) {
                  prevImageLocation = imageLocation;
                  if (reload && dialogPhotos != null) {
-@@ -745,7 +745,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -746,7 +746,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
              ArrayList<ImageLocation> arrayList = b == 0 ? thumbsLocations : imagesLocations;
              for (int a = 0, N = arrayList.size(); a < N; a++) {
                  ImageLocation loc = arrayList.get(a);
@@ -115,7 +143,7 @@ index 0000000..0000000 100644
                      continue;
                  }
                  if (loc.dc_id == thumbLocation.dc_id && loc.location.local_id == thumbLocation.location.local_id && loc.location.volume_id == thumbLocation.location.volume_id ||
-@@ -971,7 +971,20 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -972,7 +972,20 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
                          imagesUploadProgress.add(null);
                      }
                  }
@@ -137,7 +165,7 @@ index 0000000..0000000 100644
                      TLRPC.Photo photo = arrayList.get(a);
                      if (photo == null || photo instanceof TLRPC.TL_photoEmpty || photo.sizes == null) {
                          photos.add(null);
-@@ -997,7 +1010,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -998,7 +1011,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
                          boolean cont = false;
                          for (int b = 0, N = photo.sizes.size(); b < N; b++) {
                              TLRPC.PhotoSize size = photo.sizes.get(b);

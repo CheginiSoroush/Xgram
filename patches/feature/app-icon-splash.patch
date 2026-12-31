@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Dubzer <me@dubzer.dev>
-Date: Wed, 14 Oct 2026 19:37:05 +0300
-Subject: match splash screen to the selected app icon and monet theme
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 15:19:18 +0000
+Subject: feature/app-icon-splash.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java | 1 +
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -7695,6 +7695,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7827,6 +7827,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                  checkNavigationBarColor = (boolean) args[1];
              }
              checkSystemBarColors(args.length > 2 && (boolean) args[2], true, checkNavigationBarColor && !isNavigationBarColorFrozen && !actionBarLayout.isTransitionAnimationInProgress());

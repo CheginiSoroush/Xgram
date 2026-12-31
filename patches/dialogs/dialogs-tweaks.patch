@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 5 Oct 2026 20:17:44 +0300
-Subject: Dialogs list: forum search back, avatar tap opens profile, hidden banners and no story overscroll.
+Date: Thu, 31 Dec 2026 15:04:15 +0000
+Subject: dialogs/dialogs-tweaks.patch
 
 ---
  .../src/main/java/org/telegram/ui/DialogsActivity.java    | 8 ++++----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -4297,7 +4297,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4295,7 +4295,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              if (undoView[0] != null && undoView[0].getVisibility() == View.VISIBLE) {
                                  undoView[0].hide(true, 1);
                              }
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                              if (scrollYOffset == 0) {
                                  viewPage.listView.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
                              } else {
-@@ -4389,7 +4389,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4387,7 +4387,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          if (firstView != null) {
                              firstView.invalidate();
                          }
@@ -29,7 +29,7 @@ index 0000000..0000000 100644
                              float newOverScroll = storiesOverscroll - dy * AndroidUtilities.lerp( 0.2f, 0.5f, dialogStoriesCell.overscrollProgress());
                              setStoriesOvercroll(viewPage, newOverScroll);
                          }
-@@ -4397,7 +4397,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4395,7 +4395,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      }
  
                      int scrolled = super.scrollVerticallyBy(measuredDy, recycler, state);
@@ -38,7 +38,7 @@ index 0000000..0000000 100644
                          float newOverScroll = storiesOverscroll - dy * dialogStoriesCell.getOverScrollCoef();
                          setStoriesOvercroll(viewPage, newOverScroll);
                      }
-@@ -7505,7 +7505,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7502,7 +7502,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          if (hasShownSheet()) {
              if (invoked) closeSheet();
              return false;

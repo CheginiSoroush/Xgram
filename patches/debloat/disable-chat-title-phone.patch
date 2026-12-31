@@ -1,24 +1,40 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 17 Apr 2026 22:43:33 +0300
-Subject: disable showing phone number instead of the display name in chat title
+Date: Thu, 31 Dec 2026 13:21:50 +0000
+Subject: debloat/disable-chat-title-phone.patch
 
 ---
- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../org/telegram/messenger/MessagesController.java.rej | 10 ----------
+ .../src/main/java/org/telegram/ui/ChatActivity.java    |  2 +-
+ 2 files changed, 1 insertion(+), 11 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+-@@ -9007,6 +9007,7 @@ public class MessagesController extends BaseController implements NotificationCe
+-
+-                 AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(null, null, null));
+-             } else if (response instanceof TLRPC.TL_help_promoData) {
+-                 TLRPC.TL_help_promoData res = (TLRPC.TL_help_promoData) response;
+-+                com.xgram.helpers.dialogs.SuggestionFilter.filterPromoData(res);
+- 
+-                 long did;
+-                 if (res.peer == null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -20906,8 +20906,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -21256,7 +21256,7 @@ public class ChatActivity extends BaseFragment implements
                  final boolean spam = isSpamMarkedDialog();
                  final boolean premium = !spam && getMessagesController().isPremiumUser(currentUser);
                  final TLRPC.EmojiStatus emojiStatus = !spam && !titleEmojiStatusHidden ? currentUser.emoji_status : null;
 -                if (!TextUtils.isEmpty(currentUser.phone)) {
--                    avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
 +                if (!TextUtils.isEmpty(currentUser.phone) && !XgConfig.DISABLE_CHAT_TITLE_PHONE.getValue()) {
-+                    avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
+                     avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
                  } else {
                      avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
-                 }

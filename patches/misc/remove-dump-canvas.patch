@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 23 Aug 2026 22:32:39 +0300
-Subject: Remove the debug-only "Dump Canvas" menu entries
+Date: Thu, 31 Dec 2026 14:32:59 +0000
+Subject: misc/remove-dump-canvas.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java         | 6 ------
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4168,8 +4168,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -4206,8 +4206,6 @@ public class ChatActivity extends BaseFragment implements
                      openTopicsPanel();
                  } else if (id == chat_menu_topic_create) {
                      presentFragment(TopicCreateFragment.create(-dialog_id, 0).setOpenInChatActivity(ChatActivity.this));
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
                  } else if (id == 889) {
                      sendDebugRichMessage();
                  }
-@@ -4652,10 +4650,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -4690,10 +4688,6 @@ public class ChatActivity extends BaseFragment implements
              }
          }
  
@@ -36,7 +36,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -705,7 +705,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -706,7 +706,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          }
  
          if (BuildConfig.DEBUG_PRIVATE_VERSION) {

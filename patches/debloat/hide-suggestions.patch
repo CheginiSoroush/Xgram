@@ -1,18 +1,55 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 10 Apr 2026 05:40:19 +0300
-Subject: hide server-pushed suggestions throughout the app
+Date: Thu, 31 Dec 2026 13:19:28 +0000
+Subject: debloat/hide-suggestions.patch
 
 ---
- .../src/main/java/org/telegram/messenger/BirthdayController.java | 1 +
- .../src/main/java/org/telegram/messenger/MessagesController.java | 1 +
- 2 files changed, 2 insertions(+)
+ TMessagesProj/jni/tgnet/Defines.h.rej         | 15 -------
+ .../messenger/BirthdayController.java         |  1 +
+ .../messenger/MessagesController.java         |  1 +
+ .../messenger/MessagesController.java.rej     | 10 +++++
+ .../ui/Cells/ChatMessageCell.java.rej         | 16 --------
+ .../org/telegram/ui/ChatActivity.java.rej     | 39 ------------------
+ .../Components/ChatActivityEnterView.java.rej | 17 --------
+ .../org/telegram/ui/MainTabsActivity.java.rej | 18 --------
+ .../org/telegram/ui/SettingsActivity.java.rej | 41 -------------------
+ .../ui/TwoStepVerificationActivity.java.rej   | 13 ------
+ 10 files changed, 12 insertions(+), 159 deletions(-)
+ delete mode 100644 TMessagesProj/jni/tgnet/Defines.h.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java.rej
 
+diff --git a/TMessagesProj/jni/tgnet/Defines.h.rej b/TMessagesProj/jni/tgnet/Defines.h.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/jni/tgnet/Defines.h.rej
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/TMessagesProj/jni/tgnet/Defines.h b/TMessagesProj/jni/tgnet/Defines.h
+-@@ -28,7 +28,7 @@
+-
+-
+-
+-
+-
+- #define DOWNLOAD_CONNECTIONS_COUNT 8
+- #define UPLOAD_CONNECTIONS_COUNT 8
+- #define CONNECTION_BACKGROUND_KEEP_TIME 10000
+--#define MAX_ACCOUNT_COUNT 5
+-+#define MAX_ACCOUNT_COUNT 16
+- #define USE_DELEGATE_HOST_RESOLVE
+- 
+- #define USE_IPV4_ONLY 0
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BirthdayController.java b/TMessagesProj/src/main/java/org/telegram/messenger/BirthdayController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/BirthdayController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BirthdayController.java
-@@ -131,6 +131,7 @@ public class BirthdayController {
+@@ -130,6 +130,7 @@ public class BirthdayController {
      }
  
      public boolean contains() {
@@ -24,11 +61,207 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -9007,6 +9007,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -9044,6 +9044,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(null, null, null));
-             } else if (response instanceof TLRPC.TL_help_promoData) {
-                 TLRPC.TL_help_promoData res = (TLRPC.TL_help_promoData) response;
+             } else if (response instanceof TLGen_help_PromoData_promoData) {
+                 TLGen_help_PromoData_promoData res = (TLGen_help_PromoData_promoData) response;
 +                com.xgram.helpers.dialogs.SuggestionFilter.filterPromoData(res);
  
                  long did;
                  if (res.peer == null) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+@@ -0,0 +1,10 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++@@ -9007,6 +9007,7 @@ public class MessagesController extends BaseController implements NotificationCe
++
++                 AndroidUtilities.runOnUIThread(() -> applyServerSuggestions(null, null, null));
++             } else if (response instanceof TLRPC.TL_help_promoData) {
++                 TLRPC.TL_help_promoData res = (TLRPC.TL_help_promoData) response;
+++                com.xgram.helpers.dialogs.SuggestionFilter.filterPromoData(res);
++ 
++                 long did;
++                 if (res.peer == null) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+-@@ -21868,7 +21884,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-
+-
+-
+-
+-
+-             }
+-             float y1 = timeY - dp(23);
+-             float timeHeight = Math.max(dp(17), Theme.chat_timePaint.getTextSize() + dp(5));
+--            rect.set(x1 - offsetX, y1, offsetX + x1 + timeWidth + dp((bigRadius ? 12 : 8) + (currentMessageObject.isOutOwner() ? 20 + (currentMessageObject.type == MessageObject.TYPE_EMOJIS ? 4 : 0) : 0)), y1 + timeHeight);
+-+            rect.set(x1 - offsetX, y1, offsetX + x1 + timeWidth + dp((bigRadius ? 12 : compactStickerTime ? 4 : 8) + (currentMessageObject.isOutOwner() ? 20 + (currentMessageObject.type == MessageObject.TYPE_EMOJIS ? 4 : 0) : 0)), y1 + timeHeight);
+- 
+-             if (groupMedia != null) {
+-                 groupMedia.drawBlurRect(canvas, rect, r, .5f * timeAlpha * alpha);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
++++ /dev/null
+@@ -1,39 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+-@@ -34325,7 +34325,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-             businessLinksEmptyView = new BusinessLinksEmptyView(getContext(), this, businessLink, getResourceProvider());
+-             businessLinksEmptyView.setBackground(Theme.createServiceDrawable(AndroidUtilities.dp(24), businessLinksEmptyView, contentView, getThemedPaint(Theme.key_paint_chatActionBackground)));
+-             emptyViewContainer.addView(businessLinksEmptyView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER));
+--        } else if (preloadedGreetingsSticker != null && currentUser != null && !userBlocked || userInfo != null && getDialogId() != getUserConfig().getClientUserId() && (userInfo.contact_require_premium && !getUserConfig().isPremium() || userInfo.send_paid_messages_stars > StarsController.getInstance(currentAccount).getBalance().amount)) {
+-+        } else if (preloadedGreetingsSticker != null && currentUser != null && !userBlocked && !(XgConfig.DISABLE_INTRO_STICKER.getValue() && (userInfo == null || userInfo.business_intro == null)) || userInfo != null && getDialogId() != getUserConfig().getClientUserId() && (userInfo.contact_require_premium && !getUserConfig().isPremium() || userInfo.send_paid_messages_stars > StarsController.getInstance(currentAccount).getBalance().amount)) {
+-             greetingsViewContainer = new ChatGreetingsView(getContext(), currentUser, currentAccount, preloadedGreetingsSticker, themeDelegate) {
+-                 @Override
+-                 protected void onLayout(boolean changed, int l, int t, int r, int b) {
+-@@ -34335,6 +34335,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-             };
+-             updateGreetingLock();
+-             greetingsViewContainer.setListener((sticker) -> {
+-+                if (XgConfig.DISABLE_INTRO_STICKER.getValue()) return;
+-                 animatingDocuments.put(sticker, 0);
+-                 SendMessagesHelper.getInstance(currentAccount).sendSticker(sticker, null, dialog_id, null, null, null, replyingQuote, null, true, 0, 0, false, null, getMessageChatSendParams(), 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+-             });
+-@@ -34373,6 +34374,8 @@ public class ChatActivity extends BaseFragment implements
+-
+-                     emptyMessage = LocaleController.getString(R.string.GotAQuestion);
+-                 } else if (chatMode != MODE_SUGGESTIONS && (currentUser == null || currentUser.self || currentUser.deleted || userBlocked)) {
+-                     emptyMessage = LocaleController.getString(R.string.NoMessages);
+-+                } else if (XgConfig.DISABLE_INTRO_STICKER.getValue() && (userInfo == null || userInfo.business_intro == null)) {
+-+                    emptyMessage = LocaleController.getString(R.string.NoMessages);
+-                 }
+-                 if (emptyMessage == null) {
+-                     greetingsViewContainer = new ChatGreetingsView(getContext(), currentUser, currentAccount, preloadedGreetingsSticker, themeDelegate) {
+-@@ -34384,6 +34387,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-                     };
+-                     updateGreetingLock();
+-                     greetingsViewContainer.setListener((sticker) -> {
+-+                        if (XgConfig.DISABLE_INTRO_STICKER.getValue()) return;
+-                         animatingDocuments.put(sticker, 0);
+-                         SendMessagesHelper.getInstance(currentAccount).sendSticker(sticker, null, dialog_id, null, null, null, replyingQuote, null, true, 0, 0, false, null, getMessageChatSendParams(), 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+-                     });
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+-@@ -8791,7 +8791,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+-
+-
+-
+-
+-
+-
+-
+- 
+-     private boolean shownAiButton;
+-     private void showAiButton(boolean show_) {
+--        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
+-+        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) && !com.xgram.XgConfig.HIDE_AI_EDITOR.getValue(); // [DICTATION] the styles island replaces it
+- 
+-         if (shownAiButton == show) return;
+-         if (show) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+-@@ -1326,7 +1384,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+-
+-
+-
+-
+-
+-
+-
+-
+-     private boolean accountSwitchHintShown;
+- 
+-     private void showAccountChangeHint() {
+--        if (accountSwitchHintShown) return;
+-+        if (accountSwitchHintShown || MainTabsHelper.isHidden()) return;
+- 
+-         if (accountSwitchHint == null && HintsController.Hint.AccountSwitchHint.show()) {
+-             AndroidUtilities.runOnUIThread(() -> {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
++++ /dev/null
+@@ -1,41 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+-@@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+- import org.telegram.messenger.SharedPrefsHelper;
+- import org.telegram.utils.glass.BaseFragmentSimpleGlass;
+- import org.telegram.ui.Cells.TextCell;
+-+import org.telegram.utils.settings.SharedSettings;
+- import org.telegram.ui.Wallet.GramWallet;
+- import org.telegram.ui.Wallet.WalletActivity;
+- import org.telegram.messenger.UserConfig;
+-@@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-             items.add(UItem.asShadow(null));
+-         }
+- 
+-+        if (!com.xgram.helpers.security.ParanoiaHelper.shouldHideSettings()) {
+-+            items.add(SettingCell.Factory.of(99, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.icon_settings_xg, getString(R.string.XgSettings), getString(R.string.XgSettingsInfo)));
+-+            items.add(UItem.asShadow(null));
+-+        }
+-+
+-         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
+-         if (walletAbove && getMessagesController().config.walletAvailable.get()) {
+-             final GramWallet wallet = GramWallet.getInstance(currentAccount);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java.rej
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java
+-@@ -274,6 +274,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
+-
+-
+-
+-
+-         passwordEditText.setBackground(null);
+-         passwordEditText.setSingleLine(true);
+-         passwordEditText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+-+        com.xgram.helpers.XgUtils.setAutofillHint(passwordEditText, View.AUTOFILL_HINT_PASSWORD);
+-         passwordEditText.setTransformationMethod(PasswordTransformationMethod.getInstance());
+-         passwordEditText.setTypeface(Typeface.DEFAULT);
+-         ThemeBind.cursorColor(passwordEditText, Theme.key_windowBackgroundWhiteInputFieldActivated);

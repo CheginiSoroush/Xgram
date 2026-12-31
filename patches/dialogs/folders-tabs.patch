@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 7 Oct 2026 12:57:59 +0300
-Subject: Folder tabs: keep drawer options menu, empty folder on switch, iOS chats tab first folder and remember selected folder.
+Date: Thu, 31 Dec 2026 14:39:53 +0000
+Subject: dialogs/folders-tabs.patch
 
 ---
  .../main/java/org/telegram/ui/DialogsActivity.java | 14 +++++++++-----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3425,7 +3425,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3423,7 +3423,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          });
          fragmentSearchFieldWatcher.setDoNotCloseAfterFieldEmpty();
  
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
              optionsItem = menu.addItem(4, R.drawable.ic_ab_other);
              optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
              optionsItem.setOnClickListener(v -> {
-@@ -6920,6 +6920,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6917,6 +6917,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
              viewPages[a].listView.setScrollEnabled(true);
              getMessagesController().selectDialogFilter(filter, viewPages[a].dialogsType == 8 ? 1 : 0);
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
          }
  
          if (viewPages.length > 1) {
-@@ -11384,10 +11385,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -11389,10 +11390,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          dialogsListFrozen = frozen;
          viewPages[0].dialogsAdapter.setDialogsListFrozen(frozen);
          if (!frozen && notify) {

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 25 May 2026 03:24:36 +0400
-Subject: hopefully fix phantom non-joined chats (from channels/comments) appearing in the dialogs list
+Date: Thu, 31 Dec 2026 13:46:28 +0000
+Subject: bugfix/phantom-peek-dialogs.patch
 
 ---
  .../messenger/MessagesController.java         |  4 +++-
@@ -12,13 +12,13 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -9867,13 +9867,15 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -9904,13 +9904,15 @@ public class MessagesController extends BaseController implements NotificationCe
                              if (!res.dialogs.isEmpty()) {
-                                 TLRPC.Dialog dialog = res.dialogs.get(0);
+                                 TLGen_Dialog dialog = res.dialogs.get(0);
  
 -                                if (dialog.top_message != 0) {
 +                                if (dialog.top_message != 0 && (chat == null || !ChatObject.isNotInChat(chat))) {
-                                     TLRPC.TL_messages_dialogs dialogs = new TLRPC.TL_messages_dialogs();
+                                     TLGen_messages_Dialogs_dialogs dialogs = new TLGen_messages_Dialogs_dialogs();
                                      dialogs.chats = res.chats;
                                      dialogs.users = res.users;
                                      dialogs.dialogs = res.dialogs;
@@ -33,7 +33,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -18622,6 +18622,27 @@ public class MessagesStorage extends BaseController {
+@@ -18938,6 +18938,27 @@ public class MessagesStorage extends BaseController {
          }
      }
  
@@ -58,6 +58,6 @@ index 0000000..0000000 100644
 +        });
 +    }
 +
-     public void updateDialogData(TLRPC.Dialog dialog) {
+     public void updateDialogData(TLGen_Dialog dialog) {
          if (dialog == null) {
              return;

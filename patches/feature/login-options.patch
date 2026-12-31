@@ -1,13 +1,17 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 5 May 2026 17:49:44 +0200
-Subject: support patch for passkey and qr login
+Date: Thu, 31 Dec 2026 13:36:26 +0000
+Subject: feature/login-options.patch
 
 ---
  TMessagesProj/src/main/AndroidManifest.xml    |  4 ++++
  .../messenger/MessagesController.java         |  1 +
+ .../messenger/MessagesController.java.rej     | 10 +++++++++
  .../messenger/PasskeysController.java         | 22 +++++++++++++++----
- 3 files changed, 23 insertions(+), 4 deletions(-)
+ .../org/telegram/ui/LoginActivity.java.rej    | 11 ----------
+ 5 files changed, 33 insertions(+), 15 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
 index 0000000..0000000 100644
@@ -35,14 +39,30 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -16694,6 +16694,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -16819,6 +16819,7 @@ public class MessagesController extends BaseController implements NotificationCe
              if (BuildVars.LOGS_ENABLED && baseUpdate != null) {
-                 FileLog.d("process update " + baseUpdate.getClass().getSimpleName());
+                 FileLog.d("process update " + baseUpdate.getName());
              }
 +            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
-             if (baseUpdate instanceof TL_update.TL_updateNewMessage || baseUpdate instanceof TL_update.TL_updateNewChannelMessage || baseUpdate instanceof TL_update.TL_updateNewScheduledMessage) {
+             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
                  TLRPC.Message message;
-                 if (baseUpdate instanceof TL_update.TL_updateNewMessage) {
+                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+@@ -0,0 +1,10 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++@@ -16694,6 +16694,7 @@ public class MessagesController extends BaseController implements NotificationCe
++
++             if (BuildVars.LOGS_ENABLED && baseUpdate != null) {
++                 FileLog.d("process update " + baseUpdate.getClass().getSimpleName());
++             }
+++            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
++             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
++                 TLGen_Message message;
++                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java b/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
@@ -55,7 +75,7 @@ index 0000000..0000000 100644
  import org.json.JSONObject;
  import org.telegram.tgnet.ConnectionsManager;
  import org.telegram.tgnet.TLObject;
-@@ -56,10 +57,16 @@ public class PasskeysController {
+@@ -55,10 +56,16 @@ public class PasskeysController {
                  }
  
                  final String requestJson;
@@ -72,7 +92,7 @@ index 0000000..0000000 100644
                  } catch (Exception e) {
                      FileLog.e(e);
                      done.run(null, e.getMessage());
-@@ -67,7 +74,7 @@ public class PasskeysController {
+@@ -66,7 +73,7 @@ public class PasskeysController {
                  }
  
                  final CreatePublicKeyCredentialRequest credentialRequest =
@@ -81,16 +101,16 @@ index 0000000..0000000 100644
  
                  try {
                      credentialManager.createCredential(context, credentialRequest, ktxCallback((res2, err2) -> {
-@@ -102,7 +109,7 @@ public class PasskeysController {
+@@ -101,7 +108,7 @@ public class PasskeysController {
                              final JSONObject response = json.getJSONObject("response");
-                             final TL_account.inputPasskeyResponseRegister passkeyResponse = new TL_account.inputPasskeyResponseRegister();
-                             passkeyResponse.client_data = new TLRPC.TL_dataJSON();
+                             final TLGen_InputPasskeyResponse_inputPasskeyResponseRegister passkeyResponse = new TLGen_InputPasskeyResponse_inputPasskeyResponseRegister();
+                             passkeyResponse.client_data = new TLGen_DataJSON();
 -                            passkeyResponse.client_data.data = new String(Base64.decode(response.getString("clientDataJSON"), Base64.URL_SAFE));
 +                            passkeyResponse.client_data.data = clientDataJSON;
                              passkeyResponse.attestation_object = Base64.decode(response.getString("attestationObject"), Base64.URL_SAFE);
  
                              FileLog.d("AAGUID: " + bytesToHex(Arrays.copyOfRange(passkeyResponse.attestation_object, 67, 67 + 16)));
-@@ -164,20 +171,27 @@ public class PasskeysController {
+@@ -163,20 +170,27 @@ public class PasskeysController {
              }
  
              final String requestJson;
@@ -119,12 +139,29 @@ index 0000000..0000000 100644
                      .build();
  
              try {
-@@ -203,7 +217,7 @@ public class PasskeysController {
+@@ -202,7 +216,7 @@ public class PasskeysController {
                              final JSONObject response = json.getJSONObject("response");
-                             final TL_account.inputPasskeyResponseLogin passkeyResponse = new TL_account.inputPasskeyResponseLogin();
-                             passkeyResponse.client_data = new TLRPC.TL_dataJSON();
+                             final TLGen_InputPasskeyResponse_inputPasskeyResponseLogin passkeyResponse = new TLGen_InputPasskeyResponse_inputPasskeyResponseLogin();
+                             passkeyResponse.client_data = new TLGen_DataJSON();
 -                            passkeyResponse.client_data.data = new String(Base64.decode(response.getString("clientDataJSON"), Base64.URL_SAFE));
 +                            passkeyResponse.client_data.data = clientDataJSON;
  
                              passkeyResponse.authenticator_data = Base64.decode(response.getString("authenticatorData"), Base64.URL_SAFE);
                              passkeyResponse.signature = Base64.decode(response.getString("signature"), Base64.URL_SAFE);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+-@@ -235,7 +236,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+-
+-             MODE_CHANGE_PHONE_NUMBER = 2,
+-             MODE_CHANGE_LOGIN_EMAIL = 3;
+- 
+--    private final static int VIEW_PHONE_INPUT = 0,
+-+    public final static int VIEW_PHONE_INPUT = 0,
+-             VIEW_CODE_MESSAGE = 1,
+-             VIEW_CODE_SMS = 2,
+-             VIEW_CODE_FLASH_CALL = 3,

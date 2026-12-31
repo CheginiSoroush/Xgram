@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 10 Oct 2026 14:44:13 +0300
-Subject: movable chats tab in bottom tabs
+Date: Thu, 31 Dec 2026 15:17:00 +0000
+Subject: dialogs/movable-chats-tab.patch
 
 ---
  .../org/telegram/ui/MainTabsActivity.java     | 29 ++++++++-----------
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -101,7 +101,6 @@ import me.vkryl.android.animator.FactorAnimator;
+@@ -102,7 +102,6 @@ import me.vkryl.android.animator.FactorAnimator;
  public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
  
      public static final int TABS_COUNT = 4;
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  
      private static final int INDEX_CHATS = 0;
      private static final int INDEX_CONTACTS = 1;
-@@ -115,10 +114,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -116,10 +115,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          return MainTabsHelper.indexToPosition(index);
      }
  
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
      // xg: the tab pager follows MainTabsHelper's order; upstream's dynamic News/Calls page swapping is dropped
      // (the fork's own feed feature and tab editor cover it)
  
-@@ -431,9 +426,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -432,9 +427,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                          searchLongPressHandled[0] = false;
                          return;
                      }
@@ -43,7 +43,7 @@ index 0000000..0000000 100644
                      }
                      if (dialogsActivity != null && dialogsActivity.searchItem != null) {
                          dialogsActivity.searchItem.performClick();
-@@ -746,15 +741,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -747,15 +742,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      private void openFolder(int folderId) {
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -884,7 +879,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -885,7 +880,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              if (currentPosition != profile) {
                  dropFragmentAtPosition(profile);
              }
@@ -71,7 +71,7 @@ index 0000000..0000000 100644
                  dialogsActivity.scrollToFolder(pendingFolderId);
                  pendingFolderId = null;
              }
-@@ -916,7 +911,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -917,7 +912,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
      @Override
      protected int getStartPosition() {
@@ -80,7 +80,7 @@ index 0000000..0000000 100644
      }
  
      private DialogsActivity dialogsActivity;
-@@ -944,7 +939,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -945,7 +940,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          bundle.putBoolean("hasMainTabs", true);
          dialogsActivity = new DialogsActivity(bundle);
          dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
@@ -89,7 +89,7 @@ index 0000000..0000000 100644
          return dialogsActivity;
      }
  
-@@ -1006,9 +1001,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1007,9 +1002,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      public void xg_openChatsAtFilter(int filterIndex) {

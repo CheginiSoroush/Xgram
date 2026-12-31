@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 30 Sep 2026 16:27:38 +0300
-Subject: device spoof
+Date: Thu, 31 Dec 2026 15:09:21 +0000
+Subject: privacy/device-spoof.patch
 
 ---
- .../main/java/org/telegram/tgnet/ConnectionsManager.java    | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../java/org/telegram/tgnet/ConnectionsManager.java   |  6 ++++++
+ .../main/java/org/telegram/ui/ChatActivity.java.rej   | 11 -----------
+ 2 files changed, 6 insertions(+), 11 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -725,6 +725,11 @@ public class ConnectionsManager extends BaseController {
+@@ -686,6 +686,11 @@ public class ConnectionsManager extends BaseController {
      }
  
      public void init(int version, int layer, int apiId, String deviceModel, String systemVersion, String appVersion, String langCode, String systemLangCode, String configPath, String logPath, String regId, String cFingerprint, int timezoneOffset, long userId, boolean userPremium, boolean enablePushConnection) {
@@ -23,11 +25,28 @@ index 0000000..0000000 100644
          final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
          final ProxySettings proxySettings = ProxySettings.fromSharedPreferences(preferences);
          if (preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) {
-@@ -767,6 +772,7 @@ public class ConnectionsManager extends BaseController {
+@@ -728,6 +733,7 @@ public class ConnectionsManager extends BaseController {
              packageId = "";
          }
  
 +        installer = com.xgram.helpers.spoof.DeviceIdentityProvider.installer(installer);
-         // Server config: the account's sessions run on the Rust MTProto engine (jni/tgnet/EngineHost.h).
-         // Read at each account's first init, so a change takes effect after a restart.
-         native_setRustEngine(currentAccount, isMtprotoEngineEnabled(currentAccount));
+         native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
+         checkConnection();
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+-@@ -31195,7 +31195,7 @@ public class ChatActivity extends BaseFragment implements
+-
+-         boolean showRestartTopic = !isInPreviewMode() && forumTopic != null && forumTopic.closed && !forumTopic.hidden && ChatObject.canManageTopic(currentAccount, currentChat, forumTopic);
+-         boolean showTranslate = !getMessagesController().getTranslateController().isTranslateDialogHidden(getDialogId()) && (getMessagesController().getTranslateController().isDialogTranslatable(getDialogId()) || getMessagesController().getTranslateController().isTranslatingDialog(getDialogId())) || DEBUG_TOP_PANELS;
+-         boolean showAddProfilePicture = UserObject.isBot(currentUser) && currentUser.bot_can_edit && currentUser.photo == null;
+--        boolean showBizBot = currentEncryptedChat == null && preferences.getLong("dialog_botid" + did, 0) != 0 || DEBUG_TOP_PANELS;
+-+        boolean showBizBot = !com.xgram.XgConfig.HIDE_BUSINESS_BOT_BANNER.getValue() && currentEncryptedChat == null && preferences.getLong("dialog_botid" + did, 0) != 0 || DEBUG_TOP_PANELS;
+-         boolean showBotAd = currentUser != null && currentUser.bot && messages.size() >= 2 && botSponsoredMessage != null;
+-         if (showRestartTopic) {
+-             shownRestartTopic = true;

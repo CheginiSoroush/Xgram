@@ -1,10 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 00:43:40 +0200
-Subject: build support stuff for fork-specific code: - added kotlin - bumped min sdk to 26, removed desugaring - versioning
+Date: Thu, 31 Dec 2026 12:49:42 +0000
+Subject: xgram/xg-build-support.patch
 
 ---
- .gitmodules                                   | 119 +++++------
+ .gitmodules.rej                               | 149 ++++++++++++++
  TMessagesProj/build.gradle                    | 176 ++++++++++------
  TMessagesProj/proguard-rules.pro              |  15 ++
  TMessagesProj/src/main/AndroidManifest.xml    |   7 +
@@ -14,168 +14,170 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  .../org/telegram/ui/SettingsActivity.java     |  24 +--
  TMessagesProj_App/build.gradle                | 191 ++++++++++++++----
  TMessagesProj_App/jni/CMakeLists.txt          |  10 +
- TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   5 +-
  build.gradle                                  |  17 +-
  .../telegram/plugin/TelegramBuildAppPlugin.kt |  12 +-
  gradle.properties                             |   2 +-
  settings.gradle                               |  43 +++-
- 16 files changed, 437 insertions(+), 227 deletions(-)
+ 15 files changed, 524 insertions(+), 169 deletions(-)
+ create mode 100644 .gitmodules.rej
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
- create mode 160000 TMessagesProj_App/jni/lsplant
 
-diff --git a/.gitmodules b/.gitmodules
-index 0000000..0000000 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -1,86 +1,89 @@
- [submodule "TMessagesProj/jni/tlottie"]
--	path = TMessagesProj/jni/tlottie
--	url = https://github.com/dkaraush/tlottie.git
-+        path = TMessagesProj/jni/tlottie
-+        url = https://github.com/dkaraush/tlottie.git
- [submodule "TMessagesProj/jni/third_party/libvpx"]
--	path = TMessagesProj/jni/third_party/libvpx
--	url = https://github.com/webmproject/libvpx.git
-+        path = TMessagesProj/jni/third_party/libvpx
-+        url = https://github.com/webmproject/libvpx.git
- [submodule "TMessagesProj/jni/third_party/dav1d"]
--	path = TMessagesProj/jni/third_party/dav1d
--	url = https://github.com/videolan/dav1d.git
-+        path = TMessagesProj/jni/third_party/dav1d
-+        url = https://github.com/videolan/dav1d.git
- [submodule "TMessagesProj/jni/third_party/ffmpeg"]
--	path = TMessagesProj/jni/third_party/ffmpeg
--	url = https://github.com/FFmpeg/FFmpeg.git
-+        path = TMessagesProj/jni/third_party/ffmpeg
-+        url = https://github.com/FFmpeg/FFmpeg.git
- [submodule "TMessagesProj/lib/jlatexmath"]
--	path = TMessagesProj_Modules/jlatexmath
--	url = https://github.com/dkaraush/jlatexmath-android.git
-+        path = TMessagesProj_Modules/jlatexmath
-+        url = https://github.com/dkaraush/jlatexmath-android.git
- [submodule "TMessagesProj/jni/third_party/xiph/ogg"]
--	path = TMessagesProj/jni/third_party/xiph/ogg
--	url = https://github.com/xiph/ogg.git
-+        path = TMessagesProj/jni/third_party/xiph/ogg
-+        url = https://github.com/xiph/ogg.git
- [submodule "TMessagesProj/jni/third_party/xiph/opusfile"]
--	path = TMessagesProj/jni/third_party/xiph/opusfile
--	url = https://github.com/xiph/opusfile.git
-+        path = TMessagesProj/jni/third_party/xiph/opusfile
-+        url = https://github.com/xiph/opusfile.git
- [submodule "TMessagesProj/jni/third_party/xiph/opus"]
--	path = TMessagesProj/jni/third_party/xiph/opus
--	url = https://github.com/xiph/opus.git
-+        path = TMessagesProj/jni/third_party/xiph/opus
-+        url = https://github.com/xiph/opus.git
- [submodule "TMessagesProj/jni/third_party/libyuv"]
--	path = TMessagesProj/jni/third_party/libyuv
--	url = https://chromium.googlesource.com/libyuv/libyuv
-+        path = TMessagesProj/jni/third_party/libyuv
-+        url = https://chromium.googlesource.com/libyuv/libyuv
- [submodule "TMessagesProj/jni/third_party/openh264"]
--	path = TMessagesProj/jni/third_party/openh264
--	url = https://github.com/cisco/openh264.git
-+        path = TMessagesProj/jni/third_party/openh264
-+        url = https://github.com/cisco/openh264.git
- [submodule "TMessagesProj/jni/third_party/boringssl"]
--	path = TMessagesProj/jni/third_party/boringssl
--	url = https://github.com/google/boringssl.git
-+        path = TMessagesProj/jni/third_party/boringssl
-+        url = https://github.com/google/boringssl.git
- [submodule "TMessagesProj/jni/td"]
--	path = TMessagesProj/jni/td
--	url = https://github.com/tdlib/td.git
-+        path = TMessagesProj/jni/td
-+        url = https://github.com/tdlib/td.git
- [submodule "TMessagesProj_Modules/media"]
--	path = TMessagesProj_Modules/media
--	url = https://github.com/Arseny271/media.git
-+        path = TMessagesProj_Modules/media
-+        url = https://github.com/Arseny271/media.git
- [submodule "TMessagesProj/jni/third_party/absl"]
--	path = TMessagesProj/jni/third_party/absl
--	url = https://github.com/abseil/abseil-cpp.git
-+        path = TMessagesProj/jni/third_party/absl
-+        url = https://github.com/abseil/abseil-cpp.git
- [submodule "TMessagesProj/jni/tgcalls"]
--	path = TMessagesProj/jni/tgcalls
--	url = https://github.com/TelegramMessenger/tgcalls.git
-+        path = TMessagesProj/jni/tgcalls
-+        url = https://github.com/TelegramMessenger/tgcalls.git
- [submodule "TMessagesProj/jni/wallet-engine"]
--	path = TMessagesProj/jni/wallet-engine
--	url = https://github.com/dkaraush/wallet-engine.git
-+        path = TMessagesProj/jni/wallet-engine
-+        url = https://github.com/dkaraush/wallet-engine.git
- [submodule "TMessagesProj/jni/third_party/boost-regex"]
--	path = TMessagesProj/jni/third_party/boost-regex
--	url = https://github.com/boostorg/regex.git
-+        path = TMessagesProj/jni/third_party/boost-regex
-+        url = https://github.com/boostorg/regex.git
- [submodule "TMessagesProj/jni/third_party/libprisma"]
--	path = TMessagesProj/jni/third_party/libprisma
--	url = https://github.com/TelegramMessenger/libprisma.git
-+        path = TMessagesProj/jni/third_party/libprisma
-+        url = https://github.com/TelegramMessenger/libprisma.git
- [submodule "TMessagesProj/jni/tinylid"]
--	path = TMessagesProj/jni/tinylid
--	url = https://github.com/dkaraush/tinylid.git
-+        path = TMessagesProj/jni/tinylid
-+        url = https://github.com/dkaraush/tinylid.git
- [submodule "TMessagesProj/jni/twidget/widget-sandbox"]
--	path = TMessagesProj/jni/twidget/widget-sandbox
--	url = https://github.com/TelegramMessenger/widget-sandbox.git
-+        path = TMessagesProj/jni/twidget/widget-sandbox
-+        url = https://github.com/TelegramMessenger/widget-sandbox.git
- [submodule "TMessagesProj/jni/twidget/twidget"]
--	path = TMessagesProj/jni/twidget/twidget
--	url = https://github.com/TelegramMessenger/twidget.git
-+        path = TMessagesProj/jni/twidget/twidget
-+        url = https://github.com/TelegramMessenger/twidget.git
- [submodule "TMessagesProj/jni/tinyasr"]
--	path = TMessagesProj/jni/tinyasr
--	url = https://github.com/dkaraush/tinyasr.git
-+        path = TMessagesProj/jni/tinyasr
-+        url = https://github.com/dkaraush/tinyasr.git
- [submodule "TMessagesProj/jni/twidget/nova"]
--	path = TMessagesProj/jni/twidget/nova-safe
--	url = https://github.com/TelegramMessenger/nova-safe.git
--	branch = tdesktop-perf
-+        path = TMessagesProj/jni/twidget/nova-safe
-+        url = https://github.com/TelegramMessenger/nova-safe.git
-+        branch = tdesktop-perf
- [submodule "TMessagesProj/jni/voip/webrtc"]
--	path = TMessagesProj/jni/voip/webrtc
--	url = https://github.com/ali-fareed/webrtc.git
--	branch = telegram-m159
-+        path = TMessagesProj/jni/voip/webrtc
-+        url = https://github.com/ali-fareed/webrtc.git
-+        branch = telegram-m159
- [submodule "TMessagesProj/jni/third_party/libsrtp"]
--	path = TMessagesProj/jni/third_party/libsrtp
--	url = https://chromium.googlesource.com/chromium/deps/libsrtp
-+        path = TMessagesProj/jni/third_party/libsrtp
-+        url = https://chromium.googlesource.com/chromium/deps/libsrtp
- [submodule "TMessagesProj/jni/third_party/sframe"]
--	path = TMessagesProj/jni/third_party/sframe
--	url = https://github.com/cisco/sframe
-+        path = TMessagesProj/jni/third_party/sframe
-+        url = https://github.com/cisco/sframe
- [submodule "TMessagesProj/jni/third_party/sqlite"]
--	path = TMessagesProj/jni/third_party/sqlite
--	url = https://github.com/sqlite/sqlite.git
-+        path = TMessagesProj/jni/third_party/sqlite
-+        url = https://github.com/sqlite/sqlite.git
- [submodule "TMessagesProj/jni/mtproto-engine"]
--	path = TMessagesProj/jni/mtproto-engine
--	url = https://github.com/TelegramMessenger/mtproto-engine.git
-+        path = TMessagesProj/jni/mtproto-engine
-+        url = https://github.com/TelegramMessenger/mtproto-engine.git
-+[submodule "TMessagesProj_App/jni/lsplant"]
-+        path = TMessagesProj_App/jni/lsplant
-+        url = https://github.com/LSPosed/LSPlant.git
+diff --git a/.gitmodules.rej b/.gitmodules.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/.gitmodules.rej
+@@ -0,0 +1,149 @@
++diff a/.gitmodules b/.gitmodules	(rejected hunks)
++@@ -1,86 +1,89 @@
++ [submodule "TMessagesProj/jni/tlottie"]
++-	path = TMessagesProj/jni/tlottie
++-	url = https://github.com/dkaraush/tlottie.git
+++        path = TMessagesProj/jni/tlottie
+++        url = https://github.com/dkaraush/tlottie.git
++ [submodule "TMessagesProj/jni/third_party/libvpx"]
++-	path = TMessagesProj/jni/third_party/libvpx
++-	url = https://github.com/webmproject/libvpx.git
+++        path = TMessagesProj/jni/third_party/libvpx
+++        url = https://github.com/webmproject/libvpx.git
++ [submodule "TMessagesProj/jni/third_party/dav1d"]
++-	path = TMessagesProj/jni/third_party/dav1d
++-	url = https://github.com/videolan/dav1d.git
+++        path = TMessagesProj/jni/third_party/dav1d
+++        url = https://github.com/videolan/dav1d.git
++ [submodule "TMessagesProj/jni/third_party/ffmpeg"]
++-	path = TMessagesProj/jni/third_party/ffmpeg
++-	url = https://github.com/FFmpeg/FFmpeg.git
+++        path = TMessagesProj/jni/third_party/ffmpeg
+++        url = https://github.com/FFmpeg/FFmpeg.git
++ [submodule "TMessagesProj/lib/jlatexmath"]
++-	path = TMessagesProj_Modules/jlatexmath
++-	url = https://github.com/dkaraush/jlatexmath-android.git
+++        path = TMessagesProj_Modules/jlatexmath
+++        url = https://github.com/dkaraush/jlatexmath-android.git
++ [submodule "TMessagesProj/jni/third_party/xiph/ogg"]
++-	path = TMessagesProj/jni/third_party/xiph/ogg
++-	url = https://github.com/xiph/ogg.git
+++        path = TMessagesProj/jni/third_party/xiph/ogg
+++        url = https://github.com/xiph/ogg.git
++ [submodule "TMessagesProj/jni/third_party/xiph/opusfile"]
++-	path = TMessagesProj/jni/third_party/xiph/opusfile
++-	url = https://github.com/xiph/opusfile.git
+++        path = TMessagesProj/jni/third_party/xiph/opusfile
+++        url = https://github.com/xiph/opusfile.git
++ [submodule "TMessagesProj/jni/third_party/xiph/opus"]
++-	path = TMessagesProj/jni/third_party/xiph/opus
++-	url = https://github.com/xiph/opus.git
+++        path = TMessagesProj/jni/third_party/xiph/opus
+++        url = https://github.com/xiph/opus.git
++ [submodule "TMessagesProj/jni/third_party/libyuv"]
++-	path = TMessagesProj/jni/third_party/libyuv
++-	url = https://chromium.googlesource.com/libyuv/libyuv
+++        path = TMessagesProj/jni/third_party/libyuv
+++        url = https://chromium.googlesource.com/libyuv/libyuv
++ [submodule "TMessagesProj/jni/third_party/openh264"]
++-	path = TMessagesProj/jni/third_party/openh264
++-	url = https://github.com/cisco/openh264.git
+++        path = TMessagesProj/jni/third_party/openh264
+++        url = https://github.com/cisco/openh264.git
++ [submodule "TMessagesProj/jni/third_party/boringssl"]
++-	path = TMessagesProj/jni/third_party/boringssl
++-	url = https://github.com/google/boringssl.git
+++        path = TMessagesProj/jni/third_party/boringssl
+++        url = https://github.com/google/boringssl.git
++ [submodule "TMessagesProj/jni/td"]
++-	path = TMessagesProj/jni/td
++-	url = https://github.com/tdlib/td.git
+++        path = TMessagesProj/jni/td
+++        url = https://github.com/tdlib/td.git
++ [submodule "TMessagesProj_Modules/media"]
++-	path = TMessagesProj_Modules/media
++-	url = https://github.com/Arseny271/media.git
+++        path = TMessagesProj_Modules/media
+++        url = https://github.com/Arseny271/media.git
++ [submodule "TMessagesProj/jni/third_party/absl"]
++-	path = TMessagesProj/jni/third_party/absl
++-	url = https://github.com/abseil/abseil-cpp.git
+++        path = TMessagesProj/jni/third_party/absl
+++        url = https://github.com/abseil/abseil-cpp.git
++ [submodule "TMessagesProj/jni/tgcalls"]
++-	path = TMessagesProj/jni/tgcalls
++-	url = https://github.com/TelegramMessenger/tgcalls.git
+++        path = TMessagesProj/jni/tgcalls
+++        url = https://github.com/TelegramMessenger/tgcalls.git
++ [submodule "TMessagesProj/jni/wallet-engine"]
++-	path = TMessagesProj/jni/wallet-engine
++-	url = https://github.com/dkaraush/wallet-engine.git
+++        path = TMessagesProj/jni/wallet-engine
+++        url = https://github.com/dkaraush/wallet-engine.git
++ [submodule "TMessagesProj/jni/third_party/boost-regex"]
++-	path = TMessagesProj/jni/third_party/boost-regex
++-	url = https://github.com/boostorg/regex.git
+++        path = TMessagesProj/jni/third_party/boost-regex
+++        url = https://github.com/boostorg/regex.git
++ [submodule "TMessagesProj/jni/third_party/libprisma"]
++-	path = TMessagesProj/jni/third_party/libprisma
++-	url = https://github.com/TelegramMessenger/libprisma.git
+++        path = TMessagesProj/jni/third_party/libprisma
+++        url = https://github.com/TelegramMessenger/libprisma.git
++ [submodule "TMessagesProj/jni/tinylid"]
++-	path = TMessagesProj/jni/tinylid
++-	url = https://github.com/dkaraush/tinylid.git
+++        path = TMessagesProj/jni/tinylid
+++        url = https://github.com/dkaraush/tinylid.git
++ [submodule "TMessagesProj/jni/twidget/widget-sandbox"]
++-	path = TMessagesProj/jni/twidget/widget-sandbox
++-	url = https://github.com/TelegramMessenger/widget-sandbox.git
+++        path = TMessagesProj/jni/twidget/widget-sandbox
+++        url = https://github.com/TelegramMessenger/widget-sandbox.git
++ [submodule "TMessagesProj/jni/twidget/twidget"]
++-	path = TMessagesProj/jni/twidget/twidget
++-	url = https://github.com/TelegramMessenger/twidget.git
+++        path = TMessagesProj/jni/twidget/twidget
+++        url = https://github.com/TelegramMessenger/twidget.git
++ [submodule "TMessagesProj/jni/tinyasr"]
++-	path = TMessagesProj/jni/tinyasr
++-	url = https://github.com/dkaraush/tinyasr.git
+++        path = TMessagesProj/jni/tinyasr
+++        url = https://github.com/dkaraush/tinyasr.git
++ [submodule "TMessagesProj/jni/twidget/nova"]
++-	path = TMessagesProj/jni/twidget/nova-safe
++-	url = https://github.com/TelegramMessenger/nova-safe.git
++-	branch = tdesktop-perf
+++        path = TMessagesProj/jni/twidget/nova-safe
+++        url = https://github.com/TelegramMessenger/nova-safe.git
+++        branch = tdesktop-perf
++ [submodule "TMessagesProj/jni/voip/webrtc"]
++-	path = TMessagesProj/jni/voip/webrtc
++-	url = https://github.com/ali-fareed/webrtc.git
++-	branch = telegram-m159
+++        path = TMessagesProj/jni/voip/webrtc
+++        url = https://github.com/ali-fareed/webrtc.git
+++        branch = telegram-m159
++ [submodule "TMessagesProj/jni/third_party/libsrtp"]
++-	path = TMessagesProj/jni/third_party/libsrtp
++-	url = https://chromium.googlesource.com/chromium/deps/libsrtp
+++        path = TMessagesProj/jni/third_party/libsrtp
+++        url = https://chromium.googlesource.com/chromium/deps/libsrtp
++ [submodule "TMessagesProj/jni/third_party/sframe"]
++-	path = TMessagesProj/jni/third_party/sframe
++-	url = https://github.com/cisco/sframe
+++        path = TMessagesProj/jni/third_party/sframe
+++        url = https://github.com/cisco/sframe
++ [submodule "TMessagesProj/jni/third_party/sqlite"]
++-	path = TMessagesProj/jni/third_party/sqlite
++-	url = https://github.com/sqlite/sqlite.git
+++        path = TMessagesProj/jni/third_party/sqlite
+++        url = https://github.com/sqlite/sqlite.git
++ [submodule "TMessagesProj/jni/mtproto-engine"]
++-	path = TMessagesProj/jni/mtproto-engine
++-	url = https://github.com/TelegramMessenger/mtproto-engine.git
+++        path = TMessagesProj/jni/mtproto-engine
+++        url = https://github.com/TelegramMessenger/mtproto-engine.git
+++[submodule "TMessagesProj_App/jni/lsplant"]
+++        path = TMessagesProj_App/jni/lsplant
+++        url = https://github.com/LSPosed/LSPlant.git
 diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj/build.gradle
@@ -197,7 +199,7 @@ index 0000000..0000000 100644
      implementation 'com.google.mlkit:language-id:17.0.6'
      implementation 'com.android.billingclient:billing:8.0.0'
      implementation 'com.google.code.gson:gson:2.11.0'
-@@ -119,11 +120,78 @@ dependencies {
+@@ -121,11 +122,78 @@ dependencies {
      api project(':TMessagesProj_Modules:jlatexmath')
      api project(':TMessagesProj_Modules:webrtc')
  
@@ -277,7 +279,7 @@ index 0000000..0000000 100644
  }
  
  android {
-@@ -131,10 +199,20 @@ android {
+@@ -133,10 +201,20 @@ android {
      buildToolsVersion '36.0.0'
      ndkVersion "27.2.12479018"
  
@@ -298,7 +300,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -151,22 +229,31 @@ android {
+@@ -153,22 +231,31 @@ android {
      compileOptions {
          sourceCompatibility JavaVersion.VERSION_17
          targetCompatibility JavaVersion.VERSION_17
@@ -335,7 +337,7 @@ index 0000000..0000000 100644
              }
          }
      }
-@@ -177,64 +264,13 @@ android {
+@@ -179,64 +266,13 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
@@ -404,7 +406,7 @@ index 0000000..0000000 100644
          }
  
          release {
-@@ -242,12 +278,13 @@ android {
+@@ -244,12 +280,13 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
@@ -421,7 +423,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -265,7 +302,6 @@ def getProps(String propName) {
+@@ -267,7 +304,6 @@ def getProps(String propName) {
          return "";
      }
  }
@@ -429,7 +431,7 @@ index 0000000..0000000 100644
  
  task checkVisibility {
      doFirst {
-@@ -287,4 +323,10 @@ task checkVisibility {
+@@ -289,4 +325,10 @@ task checkVisibility {
      }
  }
  
@@ -445,7 +447,7 @@ diff --git a/TMessagesProj/proguard-rules.pro b/TMessagesProj/proguard-rules.pro
 index 0000000..0000000 100644
 --- a/TMessagesProj/proguard-rules.pro
 +++ b/TMessagesProj/proguard-rules.pro
-@@ -94,6 +94,21 @@
+@@ -96,6 +96,21 @@
  -keep class ru.noties.jlatexmath.** { *; }
  -dontwarn org.scilab.forge.jlatexmath.**
  
@@ -480,7 +482,7 @@ index 0000000..0000000 100644
      <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
      <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  
-@@ -636,6 +637,12 @@
+@@ -637,6 +638,12 @@
  
          <receiver android:name=".NotificationDismissReceiver" android:exported="false"/>
  
@@ -529,7 +531,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -1102,7 +1102,7 @@ public class ConnectionsManager extends BaseController {
+@@ -1017,7 +1017,7 @@ public class ConnectionsManager extends BaseController {
          if (Build.VERSION.SDK_INT < 19) {
              return USE_IPV4_ONLY;
          }
@@ -558,7 +560,7 @@ index 0000000..0000000 100644
  
  import org.json.JSONArray;
  import org.json.JSONException;
-@@ -2984,7 +2982,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -2985,7 +2983,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                              put("parameters", new JSONObject() {{
                                  put("gateway", "stripe");
                                  put("stripe:publishableKey", providerApiKey);
@@ -567,7 +569,7 @@ index 0000000..0000000 100644
                              }});
                          }
                      }});
-@@ -3419,7 +3417,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3420,7 +3418,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                                  cardName = "Android Pay";
                              }
                          } else {
@@ -576,7 +578,7 @@ index 0000000..0000000 100644
                              paymentJson = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", t.getType(), t.getId());
                              Card card = t.getCard();
                              cardName = card.getBrand() + " *" + card.getLast4();
-@@ -3908,16 +3906,16 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3909,16 +3907,16 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
              month = null;
              year = null;
          }
@@ -600,7 +602,7 @@ index 0000000..0000000 100644
          cardName = card.getBrand() + " *" + card.getLast4();
  
          boolean skipDateCheck = false;
-@@ -3934,7 +3932,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3935,7 +3933,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
          if (!card.validateNumber()) {
              shakeField(FIELD_CARD);
              return false;
@@ -609,7 +611,7 @@ index 0000000..0000000 100644
              shakeField(FIELD_EXPIRE_DATE);
              return false;
          } else if (need_card_name && inputFields[FIELD_CARDNAME].length() == 0) {
-@@ -3953,8 +3951,8 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3954,8 +3952,8 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
          showEditDoneProgress(true, true);
          try {
              if ("stripe".equals(paymentForm.native_provider)) {
@@ -624,7 +626,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -1016,29 +1016,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1039,29 +1039,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
      }
  
      public String getVersionName() {
@@ -950,13 +952,6 @@ index 0000000..0000000
 +
 +set(LSPLANT_BUILD_SHARED ON CACHE BOOL "" FORCE)
 +add_subdirectory(lsplant/lsplant/src/main/jni)
-diff --git a/TMessagesProj_App/jni/lsplant b/TMessagesProj_App/jni/lsplant
-new file mode 160000
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj_App/jni/lsplant
-@@ -0,0 +1 @@
-+Subproject commit 61e10e51eb99dca00dd873f48c28a674dd2b4c4c
 diff --git a/TMessagesProj_AppTests/build.gradle b/TMessagesProj_AppTests/build.gradle
 index 0000000..0000000 100644
 --- a/TMessagesProj_AppTests/build.gradle
@@ -981,7 +976,7 @@ diff --git a/build.gradle b/build.gradle
 index 0000000..0000000 100644
 --- a/build.gradle
 +++ b/build.gradle
-@@ -33,4 +33,19 @@ subprojects {
+@@ -36,4 +36,19 @@ subprojects {
              }
          }
      }

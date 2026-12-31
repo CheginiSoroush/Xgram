@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 21 Apr 2026 11:36:42 +0300
-Subject: hide the current user's phone number from the ui
+Date: Thu, 31 Dec 2026 13:33:02 +0000
+Subject: feature/hide-my-phone.patch
 
 ---
  .../src/main/java/org/telegram/ui/ProfileActivity.java          | 2 +-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -14410,7 +14410,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -14162,7 +14162,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                          if (user != null && !TextUtils.isEmpty(vcardPhone)) {
                              text = PhoneFormat.getInstance().format("+" + vcardPhone);
                              phoneNumber = vcardPhone;
@@ -25,7 +25,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -535,7 +535,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -551,7 +551,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          titleView.setText(Emoji.replaceEmoji(UserObject.getUserName(user), titleView.getPaint().getFontMetricsInt(), false));
          final StringBuilder sb = new StringBuilder();
          if (user != null) {

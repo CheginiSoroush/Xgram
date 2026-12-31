@@ -1,18 +1,20 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 9 Apr 2026 03:23:55 +0300
-Subject: settings ui
+Date: Thu, 31 Dec 2026 12:57:06 +0000
+Subject: misc/settings-ui.patch
 
 ---
  .../java/org/telegram/ui/ProfileActivity.java |  4 +--
  .../org/telegram/ui/SettingsActivity.java     | 32 ++++++++++++++++++-
- 2 files changed, 33 insertions(+), 3 deletions(-)
+ .../org/telegram/ui/SettingsActivity.java.rej | 23 +++++++++++++
+ 3 files changed, 56 insertions(+), 3 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -15438,7 +15438,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -15209,7 +15209,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          private static SearchResult[] onCreateSearchArray(final BaseFragment f) {
              final int currentAccount = f.getCurrentAccount();
              final Theme.ResourcesProvider resourcesProvider = f.getResourceProvider();
@@ -21,7 +23,7 @@ index 0000000..0000000 100644
                      new SearchResult(500, getString(R.string.EditName), 0, () -> f.presentFragment(new ChangeNameActivity(resourcesProvider))),
                      new SearchResult(501, getString(R.string.ChangePhoneNumber), 0, () -> f.presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER))).withLink("tg://settings/edit/change-number"),
                      new SearchResult(502, getString(R.string.AddAnotherAccount), 0, () -> {
-@@ -15711,7 +15711,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -15482,7 +15482,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      new SearchResult(402, getString(R.string.AskAQuestion), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> f.showDialog(AlertsCreator.createSupportAlert(f, null))).withLink("tg://settings/ask-question"),
                      new SearchResult(403, getString(R.string.TelegramFAQ), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), getString(R.string.TelegramFaqUrl))).withLink("tg://settings/faq"),
                      new SearchResult(404, getString(R.string.PrivacyPolicy), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), getString(R.string.PrivacyPolicyUrl))).withLink("tg://settings/privacy-policy"),
@@ -40,9 +42,9 @@ index 0000000..0000000 100644
  import org.telegram.ui.Cells.TextCell;
 +import org.telegram.utils.settings.SharedSettings;
  import org.telegram.ui.Wallet.GramWallet;
+ import org.telegram.ui.Wallet.GramWalletStaking;
  import org.telegram.ui.Wallet.WalletActivity;
- import org.telegram.messenger.UserConfig;
-@@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -804,6 +805,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              items.add(UItem.asShadow(null));
          }
  
@@ -53,8 +55,8 @@ index 0000000..0000000 100644
 +
          final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
          if (walletAbove && getMessagesController().config.walletAvailable.get()) {
-             final GramWallet wallet = GramWallet.getInstance(currentAccount);
-@@ -840,7 +846,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             final long balance = GramWalletStaking.getInstance(currentAccount).getTotalBalance();
+@@ -860,7 +866,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          items.add(SettingCell.Factory.of(23, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_features, getString(R.string.TelegramFeatures)));
          items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, getString(R.string.PrivacyPolicy)));
  
@@ -71,7 +73,7 @@ index 0000000..0000000 100644
              items.add(UItem.asShadow(null));
              items.add(UItem.asHeader(getString(R.string.SettingsDebug)));
              items.add(SettingCell.Factory.of(20, 0xFF55CA47, 0xFF27B434, 0, getString(R.string.DebugSendLogs)));
-@@ -981,6 +995,22 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1004,6 +1018,22 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                  }
                  break;
              }
@@ -94,3 +96,32 @@ index 0000000..0000000 100644
          }
      }
  
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+@@ -0,0 +1,23 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++@@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
++
++ import org.telegram.messenger.SharedPrefsHelper;
++ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
++ import org.telegram.ui.Cells.TextCell;
+++import org.telegram.utils.settings.SharedSettings;
++ import org.telegram.ui.Wallet.GramWallet;
++ import org.telegram.ui.Wallet.WalletActivity;
++ import org.telegram.messenger.UserConfig;
++@@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
++
++             items.add(UItem.asShadow(null));
++         }
++ 
+++        if (!com.xgram.helpers.security.ParanoiaHelper.shouldHideSettings()) {
+++            items.add(SettingCell.Factory.of(99, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.icon_settings_xg, getString(R.string.XgSettings), getString(R.string.XgSettingsInfo)));
+++            items.add(UItem.asShadow(null));
+++        }
+++
++         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
++         if (walletAbove && getMessagesController().config.walletAvailable.get()) {
++             final GramWallet wallet = GramWallet.getInstance(currentAccount);

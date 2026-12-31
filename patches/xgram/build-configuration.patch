@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 1 Sep 2026 11:12:44 +0300
-Subject: Xgram build configuration
+Date: Thu, 31 Dec 2026 15:04:17 +0000
+Subject: xgram/build-configuration.patch
 
 ---
  .gitignore                                    |   3 +
@@ -10,13 +10,15 @@ Subject: Xgram build configuration
  TMessagesProj/jni/exports.map                 |   1 +
  TMessagesProj/proguard-rules.pro              |  13 ++-
  TMessagesProj/src/main/AndroidManifest.xml    |   6 -
+ .../tgnet/ConnectionsManager.java.rej         |  10 --
  .../java/org/telegram/ui/LaunchActivity.java  |  21 ----
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++---
  TMessagesProj_App/build.gradle                | 104 ++++++++++--------
- build.gradle                                  |  56 +++++++++-
+ build.gradle                                  |  55 ++++++++-
  gradle.properties                             |   2 +-
  settings.gradle                               |   3 +-
- 12 files changed, 188 insertions(+), 110 deletions(-)
+ 13 files changed, 187 insertions(+), 120 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
 
 diff --git a/.gitignore b/.gitignore
 index 0000000..0000000 100644
@@ -49,7 +51,7 @@ index 0000000..0000000 100644
      implementation 'androidx.exifinterface:exifinterface:1.3.6'
      implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
 @@ -66,12 +66,11 @@ dependencies {
-     implementation 'com.google.zxing:core:3.5.4'
+     implementation 'com.google.zxing:core:3.6.0'
      implementation 'com.neovisionaries:nv-websocket-client:2.14'
  
 -    implementation 'androidx.car.app:app:1.4.0'
@@ -96,7 +98,7 @@ index 0000000..0000000 100644
  
      implementation "io.noties.markwon:core:4.6.2"
      implementation "io.noties.markwon:ext-strikethrough:4.6.2"
-@@ -118,9 +128,8 @@ dependencies {
+@@ -120,9 +130,8 @@ dependencies {
      api project(':TMessagesProj_Modules:webrtc')
  
      // xg
@@ -108,7 +110,7 @@ index 0000000..0000000 100644
      implementation 'com.caverock:androidsvg-aar:1.4'
      implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
      androidTestImplementation 'androidx.test:runner:1.6.2'
-@@ -209,9 +218,7 @@ android {
+@@ -211,9 +220,7 @@ android {
      }
  
      // xg
@@ -119,7 +121,7 @@ index 0000000..0000000 100644
      // end xg
  
      externalNativeBuild {
-@@ -236,9 +243,6 @@ android {
+@@ -238,9 +245,6 @@ android {
          targetCompatibility JavaVersion.VERSION_17
      }
  
@@ -129,7 +131,7 @@ index 0000000..0000000 100644
  
      defaultConfig {
          buildConfigField "boolean", "XG_PLUGINLESS", rootProject.ext.xgPluginless.toString()
-@@ -248,7 +252,12 @@ android {
+@@ -250,7 +254,12 @@ android {
          targetSdkVersion 36
  
          ndk {
@@ -143,7 +145,7 @@ index 0000000..0000000 100644
          }
  
          externalNativeBuild {
-@@ -256,6 +265,9 @@ android {
+@@ -258,6 +267,9 @@ android {
                  version '3.22.1'
                  arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                  targets 'tmessages.49', 'twidget'
@@ -153,7 +155,7 @@ index 0000000..0000000 100644
                  if (rootProject.ext.ccachePath) {
                      arguments += ["-DCMAKE_C_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}", "-DCMAKE_CXX_COMPILER_LAUNCHER=${rootProject.ext.ccachePath}"]
                  }
-@@ -268,6 +280,7 @@ android {
+@@ -270,6 +282,7 @@ android {
              jniDebuggable true
              shrinkResources false
              multiDexEnabled true
@@ -161,7 +163,7 @@ index 0000000..0000000 100644
              ndk.debugSymbolLevel = 'FULL'
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
-@@ -280,9 +293,15 @@ android {
+@@ -282,9 +295,15 @@ android {
  
          release {
              jniDebuggable false
@@ -178,7 +180,7 @@ index 0000000..0000000 100644
              buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
              buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
              buildConfigField "String", "XG_BUILD_TYPE", "\"" + (System.getenv('XG_BUILD_TYPE') ?: 'debug') + "\""
-@@ -293,6 +312,10 @@ android {
+@@ -295,6 +314,10 @@ android {
          }
      }
  
@@ -193,8 +195,8 @@ diff --git a/TMessagesProj/jni/CMakeLists.txt b/TMessagesProj/jni/CMakeLists.txt
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/CMakeLists.txt
 +++ b/TMessagesProj/jni/CMakeLists.txt
-@@ -189,6 +189,10 @@ set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_OPTIONS
-         -fno-strict-aliasing -Oz)
+@@ -175,6 +175,10 @@ set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_OPTIONS
+         -fno-strict-aliasing)
  set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_DEFINITIONS
          NULL=0 SOCKLEN_T=socklen_t LOCALE_NOT_USED ANDROID_NDK DISABLE_IMPORTGL AVOID_TABLES ANDROID_TILE_BASED_DECODE HAVE_STRCHRNUL=0 ANDROID_ARMV6_IDCT)
 +if(XG_EXPORT_SQLITE)
@@ -235,7 +237,7 @@ index 0000000..0000000 100644
  -keep class org.telegram.messenger.time.* { *; }
  -keep class org.telegram.messenger.video.* { *; }
  -keep class org.telegram.messenger.voip.* { *; }
-@@ -102,9 +101,19 @@
+@@ -104,9 +103,19 @@
  -dontwarn javax.naming.**
  -dontwarn org.bouncycastle.cert.**
  -dontwarn org.bouncycastle.openssl.**
@@ -259,7 +261,7 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -673,12 +673,6 @@
+@@ -674,12 +674,6 @@
              </intent-filter>
          </receiver>
  
@@ -272,11 +274,27 @@ index 0000000..0000000 100644
          <receiver android:name=".WearReplyReceiver" android:enabled="true"/>
  
          <service
+diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+-@@ -515,6 +518,7 @@ public class ConnectionsManager extends BaseController {
+-
+-                     final TLObject finalResponse = resp;
+-                     final TLRPC.TL_error finalError = error;
+-                     Utilities.stageQueue.postRunnable(() -> {
+-+                        com.xgram.helpers.security.GhostHelper.onResponse(object, currentAccount, finalError);
+-                         if (onComplete != null) {
+-                             onComplete.run(finalResponse, finalError);
+-                         } else if (onCompleteTimestamp != null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -94,9 +94,6 @@ import androidx.core.view.ViewCompat;
+@@ -97,9 +97,6 @@ import androidx.core.view.ViewCompat;
  
  import com.google.android.gms.common.api.Status;
  import com.google.common.primitives.Longs;
@@ -286,7 +304,7 @@ index 0000000..0000000 100644
  
  import org.telegram.PhoneFormat.PhoneFormat;
  import org.telegram.messenger.AccountInstance;
-@@ -1992,15 +1989,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -2098,15 +2095,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
  
                      final LinkManager linkManager = new LinkManager(this, intentAccount[0], progress, openedTelegram);
                      if (linkManager.handle(data)) {
@@ -302,7 +320,7 @@ index 0000000..0000000 100644
                          return true;
                      }
  
-@@ -2924,15 +2912,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -3044,15 +3032,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                  }
                              }
                          }
@@ -338,7 +356,7 @@ index 0000000..0000000 100644
  
  import org.json.JSONArray;
  import org.json.JSONException;
-@@ -2982,7 +2984,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -2983,7 +2985,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                              put("parameters", new JSONObject() {{
                                  put("gateway", "stripe");
                                  put("stripe:publishableKey", providerApiKey);
@@ -347,7 +365,7 @@ index 0000000..0000000 100644
                              }});
                          }
                      }});
-@@ -3417,7 +3419,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3418,7 +3420,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                                  cardName = "Android Pay";
                              }
                          } else {
@@ -356,7 +374,7 @@ index 0000000..0000000 100644
                              paymentJson = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", t.getType(), t.getId());
                              Card card = t.getCard();
                              cardName = card.getBrand() + " *" + card.getLast4();
-@@ -3906,16 +3908,16 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3907,16 +3909,16 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
              month = null;
              year = null;
          }
@@ -380,7 +398,7 @@ index 0000000..0000000 100644
          cardName = card.getBrand() + " *" + card.getLast4();
  
          boolean skipDateCheck = false;
-@@ -3932,7 +3934,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3933,7 +3935,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
          if (!card.validateNumber()) {
              shakeField(FIELD_CARD);
              return false;
@@ -389,7 +407,7 @@ index 0000000..0000000 100644
              shakeField(FIELD_EXPIRE_DATE);
              return false;
          } else if (need_card_name && inputFields[FIELD_CARDNAME].length() == 0) {
-@@ -3951,8 +3953,8 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
+@@ -3952,8 +3954,8 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
          showEditDoneProgress(true, true);
          try {
              if ("stripe".equals(paymentForm.native_provider)) {
@@ -599,7 +617,7 @@ index 0000000..0000000 100644
          classpath 'com.huawei.agconnect:agcp:1.9.6.301'
          classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.8'
          classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10"
-@@ -17,6 +17,13 @@ repositories {
+@@ -17,6 +17,12 @@ repositories {
      google()
  }
  
@@ -609,11 +627,10 @@ index 0000000..0000000 100644
 +        options.compilerArgs << "-Xlint:-options"
 +    }
 +}
-+
- // Strip JLatexMath fonts we don't ship (transitive AAR assets from
- // io.noties.markwon:ext-latex -> ru.noties:jlatexmath-android, ~764 KB total under
- // assets/org/scilab/forge/jlatexmath/fonts/). Has to live in the APK modules — a
-@@ -39,13 +46,54 @@ def xgBuildProperties = new Properties()
+ // TL scheme code generation: ./gradlew tlgenAnalyze classifies the hand-written classes (see TMessagesProj/src/main/tlgen/README.md)
+ apply plugin: 'org.telegram.tlgen'
+ 
+@@ -42,13 +48,54 @@ def xgBuildProperties = new Properties()
  def xgBuildFile = file('xg-build.properties')
  if (xgBuildFile.exists()) xgBuildFile.withInputStream { xgBuildProperties.load(it) }
  

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 9 Oct 2026 02:37:01 +0200
-Subject: make settings search case-insensitive
+Date: Thu, 31 Dec 2026 15:01:46 +0000
+Subject: bugfix/case-insensitive-settings-search.patch
 
 ---
  .../src/main/java/org/telegram/ui/ProfileActivity.java      | 6 +++---
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -16230,7 +16230,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16010,7 +16010,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  ArrayList<SearchResult> results = new ArrayList<>();
                  ArrayList<MessagesController.FaqSearchResult> faqResults = new ArrayList<>();
                  ArrayList<CharSequence> names = new ArrayList<>();
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                  String[] translitArgs = new String[searchArgs.length];
                  for (int a = 0; a < searchArgs.length; a++) {
                      translitArgs[a] = LocaleController.getInstance().getTranslitString(searchArgs[a]);
-@@ -16244,7 +16244,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16024,7 +16024,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      if (result == null) {
                          continue;
                      }
@@ -29,7 +29,7 @@ index 0000000..0000000 100644
                      SpannableStringBuilder stringBuilder = null;
                      for (int i = 0; i < searchArgs.length; i++) {
                          if (searchArgs[i].length() != 0) {
-@@ -16287,7 +16287,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16067,7 +16067,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (faqWebPage != null) {
                      for (int a = 0, N = faqSearchArray.size(); a < N; a++) {
                          MessagesController.FaqSearchResult result = faqSearchArray.get(a);

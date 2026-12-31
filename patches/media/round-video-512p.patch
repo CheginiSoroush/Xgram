@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: xmogdemaybe <xmogdelegenda@gmail.com>
-Date: Thu, 5 Nov 2026 01:18:01 +0400
-Subject: Add 512p round video output resolution
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 15:35:04 +0000
+Subject: media/round-video-512p.patch
 
 ---
  .../utils/recorder/round/RoundVideoCameraController.java      | 4 ++++
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -2970,6 +2970,10 @@ final class RoundVideoCameraController {
+@@ -3145,6 +3145,10 @@ final class RoundVideoCameraController {
              return outputResolution.getSize();
          }
          if (outputResolution == RoundVideoSession.OutputResolution.P720) return 720;
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-@@ -41,7 +41,8 @@ public final class RoundVideoSession {
+@@ -49,7 +49,8 @@ public final class RoundVideoSession {
          P480(480),
          /** 360 x 360 output. */
          P360(360),

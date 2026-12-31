@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 26 Jul 2026 17:23:13 +0400
-Subject: Avoid crash when recycling stale RecyclerView children
+Date: Thu, 31 Dec 2026 14:16:03 +0000
+Subject: bugfix/recyclerview-null-holder.patch
 
 ---
  .../main/java/androidx/recyclerview/widget/RecyclerView.java  | 4 ++++

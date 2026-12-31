@@ -1,17 +1,17 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 10 Apr 2026 09:36:00 +0300
-Subject: fork-specific database migration hook
+Date: Thu, 31 Dec 2026 13:14:31 +0000
+Subject: misc/database.patch
 
 ---
- .../main/java/org/telegram/messenger/MessagesStorage.java | 17 +++++++++++++++++
+ .../org/telegram/messenger/MessagesStorage.java | 17 +++++++++++++++++
  1 file changed, 17 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -391,6 +391,7 @@ public class MessagesStorage extends BaseController {
+@@ -386,6 +386,7 @@ public class MessagesStorage extends BaseController {
                      }
                  }
              }
@@ -19,12 +19,7 @@ index 0000000..0000000 100644
              databaseCreated = true;
          } catch (Exception e) {
              FileLog.e(e);
-@@ -1238,10 +1239,26 @@ public class MessagesStorage extends BaseController {
-         buildDeferredIndexesDuringMigration();
- 
-         FileLog.d("MessagesStorage db migration finished to varsion " + version + " in " + (System.currentTimeMillis() - migrationStart) + "ms");
-         AndroidUtilities.runOnUIThread(() -> {
-             databaseMigrationInProgress = false;
+@@ -1319,6 +1320,22 @@ public class MessagesStorage extends BaseController {
              NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onDatabaseMigration, false);
          });
      }
@@ -46,3 +41,4 @@ index 0000000..0000000 100644
 +    }
  
      private void cleanupInternal(boolean deleteFiles) {
+         if (deleteFiles) {

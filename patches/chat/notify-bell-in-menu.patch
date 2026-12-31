@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 31 Oct 2026 23:26:24 +0200
-Subject: move the silent broadcast bell to the chat menu
+Date: Thu, 31 Dec 2026 15:26:08 +0000
+Subject: chat/notify-bell-in-menu.patch
 
 ---
  .../ui/Components/ChatActivityEnterView.java        | 13 ++++++++++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -756,6 +756,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -767,6 +767,12 @@ public class ChatActivityEnterView extends FrameLayout implements
      protected View topView;
      private BotKeyboardView botKeyboardView;
      private ImageView notifyButton;
@@ -24,7 +24,7 @@ index 0000000..0000000 100644
      @Nullable
      private ImageView scheduledButton;
      @Nullable
-@@ -4191,7 +4197,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4487,7 +4493,12 @@ public class ChatActivityEnterView extends FrameLayout implements
              attachLayout.setTranslationX(VoiceRecorderHelper.attachTranslationXOffset());
  
              if (chatMode != ChatActivity.MODE_WELCOME_MESSAGES) {
@@ -35,6 +35,6 @@ index 0000000..0000000 100644
 +                        super.setVisibility(com.xgram.helpers.chat.ChatActionsHelper.hideNotifyBell() ? GONE : visibility);
 +                    }
 +                };
-                 notifySilentDrawable = new CrossOutDrawable(context, R.drawable.input_notify_on, Theme.key_glass_defaultIcon);
+                 notifySilentDrawable = new CrossOutDrawable(context, R.drawable.input_notify_on, -1);
                  notifyButton.setImageDrawable(notifySilentDrawable);
                  notifySilentDrawable.setCrossOut(silent, false);

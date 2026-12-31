@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 1 Oct 2026 20:48:44 +0300
-Subject: fix crash when recycling AnimatedFileDrawable off-thread
+Date: Thu, 31 Dec 2026 15:11:18 +0000
+Subject: media/animated-file-drawable-recycle-crash.patch
 
 ---
  .../ui/Components/AnimatedFileDrawable.java      | 16 ++++++++++++++--
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  import android.util.Log;
  import android.view.View;
  
-@@ -218,8 +219,19 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
+@@ -216,8 +217,19 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
  
      @UiThread
      public void invalidateInternal() {

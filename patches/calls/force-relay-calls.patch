@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 20 Aug 2026 00:45:08 +0300
-Subject: Force calls to relay through Telegram's servers instead of P2P
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: calls/force-relay-calls.patch
 
 ---
  .../src/main/java/org/telegram/messenger/voip/VoIPService.java | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService
 index 0000000..0000000 100755
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
-@@ -3718,6 +3718,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+@@ -3714,6 +3714,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
  			final boolean enableNs = !(sysNsAvailable && serverConfig.useSystemNs);
  			final String logFilePath = BuildVars.DEBUG_VERSION ? VoIPHelper.getLogFilePath("voip" + privateCall.id) : VoIPHelper.getLogFilePath("" + privateCall.id, false);
  			final String statsLogFilePath = VoIPHelper.getLogFilePath("" + privateCall.id, true);

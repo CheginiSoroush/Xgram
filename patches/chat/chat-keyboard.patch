@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 7 Oct 2026 12:57:41 +0300
-Subject: Chat keyboard: scroll on typing and quote keyboard.
+Date: Thu, 31 Dec 2026 15:16:57 +0000
+Subject: chat/chat-keyboard.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java        | 7 ++++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -7082,7 +7082,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -7054,7 +7054,7 @@ public class ChatActivity extends BaseFragment implements
                          wasManualScroll = true;
                          scrollingChatListView = true;
                      } else if (newState == RecyclerView.SCROLL_STATE_DRAGGING) {
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                              if (isKeyboardVisible()) {
                                  AndroidUtilities.hideKeyboard(getParentActivity().getCurrentFocus());
                              } else if (chatActivityEnterView != null) {
-@@ -36798,6 +36798,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -37214,6 +37214,11 @@ public class ChatActivity extends BaseFragment implements
                              }
                          };
                          chatActivity.showFieldPanelForReplyQuote(replyingMessageObject, replyingQuote);

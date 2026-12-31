@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 20 Aug 2026 00:00:00 +0300
-Subject: Allow opening user profile by numeric ID from message numbers
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: chat/open-by-user-id.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java        | 7 +++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -46829,6 +46829,13 @@ public class ChatActivity extends BaseFragment implements
+@@ -47346,6 +47346,13 @@ public class ChatActivity extends BaseFragment implements
                      AndroidUtilities.addToClipboard(phone);
                      BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.PhoneCopied)).show();
                  });

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 27 Sep 2026 22:39:03 +0300
-Subject: clock format
+Date: Thu, 31 Dec 2026 15:09:20 +0000
+Subject: appearance/clock-format.patch
 
 ---
  .../main/java/org/telegram/messenger/LocaleController.java    | 4 ++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
-@@ -731,7 +731,7 @@ public class LocaleController {
+@@ -732,7 +732,7 @@ public class LocaleController {
          }
  
          systemDefaultLocale = Locale.getDefault();
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
          LocaleInfo currentInfo = null;
          boolean override = false;
  
-@@ -2092,7 +2092,7 @@ public class LocaleController {
+@@ -2093,7 +2093,7 @@ public class LocaleController {
          if (changingConfiguration) {
              return;
          }

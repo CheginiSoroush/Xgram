@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 16 May 2026 18:28:00 +0400
-Subject: cycle forward mode by long-tapping the bar (similar to rmb in tdesktop)
+Date: Thu, 31 Dec 2026 13:41:42 +0000
+Subject: feature/cycle-forward-mode.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java       | 8 ++++----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -8449,6 +8449,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -8408,6 +8408,8 @@ public class ChatActivity extends BaseFragment implements
                          scrollToMessageId(replyingMessageObject.getId(), 0, true, 0, true, 0);
                          return true;
                      }
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                  }
              }
              return false;
-@@ -16336,11 +16338,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -16440,11 +16442,9 @@ public class ChatActivity extends BaseFragment implements
                          text = LocaleController.formatPluralString("Stories", messageObjectsToForward.size());
                      }
                  }

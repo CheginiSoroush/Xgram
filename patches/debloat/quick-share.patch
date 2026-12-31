@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 29 May 2026 00:05:33 +0400
-Subject: disable channels quick share on long tap
+Date: Thu, 31 Dec 2026 13:53:21 +0000
+Subject: debloat/quick-share.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java   | 3 ++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -10948,7 +10948,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -11630,7 +11630,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              } else if (sideButtonPressed) {
                  if (pressedSideButton != SIDE_BUTTON_SPONSORED_CLOSE &&
                      pressedSideButton != SIDE_BUTTON_SPONSORED_MORE &&

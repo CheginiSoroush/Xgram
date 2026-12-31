@@ -18,7 +18,7 @@ index 0000000..0000000 100644
 +                    if (com.xgram.XgConfig.IGNORE_MUTED_MENTIONS.getValue() && getMessagesController().isDialogMuted(originalDialogId, topicId)) {
 +                        continue;
 +                    }
-                     if (!allowPinned && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionPinMessage) {
+                     if (!allowPinned && messageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionPinMessage) {
                          if (BuildVars.LOGS_ENABLED) {
                              FileLog.d("skipped message because message is mention of pinned");
 @@ -1713,6 +1716,9 @@ public class NotificationsController extends BaseController implements Notificat

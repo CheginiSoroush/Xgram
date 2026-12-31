@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 23 Oct 2026 14:04:40 +0400
-Subject: fix instant view sheets never unregistering observers
+Date: Thu, 31 Dec 2026 15:21:31 +0000
+Subject: bugfix/article-sheet-observers-leak.patch
 
 ---
  .../src/main/java/org/telegram/ui/ArticleViewer.java     | 9 +++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java b/TM
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
-@@ -16054,6 +16054,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -16055,6 +16055,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
          @Override
          public void release() {
              released = true;

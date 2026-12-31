@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataControl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
-@@ -134,6 +134,8 @@ public class MediaDataController extends BaseController {
+@@ -131,6 +131,8 @@ public class MediaDataController extends BaseController {
              SPOILER_PATTERN = Pattern.compile("\\|\\|(.+?)\\|\\|"),
              STRIKE_PATTERN = Pattern.compile("~~(.+?)~~");
  
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
 +                    boolean inside = false;
 +                    if (entities != null) {
 +                        for (int i = 0; i < entities.size(); ++i) {
-+                            TLRPC.MessageEntity e = entities.get(i);
++                            TLGen_MessageEntity e = entities.get(i);
 +                            if (matcher.start() < e.offset + e.length && e.offset < matcher.end()) {
 +                                inside = true;
 +                                break;

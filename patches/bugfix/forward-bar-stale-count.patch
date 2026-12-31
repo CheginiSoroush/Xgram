@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 17 Jul 2026 21:03:06 +0400
-Subject: Update forward bar count after deselecting messages in forward options
+Date: Thu, 31 Dec 2026 14:15:57 +0000
+Subject: bugfix/forward-bar-stale-count.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java        | 7 +++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -16242,6 +16242,13 @@ public class ChatActivity extends BaseFragment implements
+@@ -16346,6 +16346,13 @@ public class ChatActivity extends BaseFragment implements
                  if (messagePreviewParams.isEmpty() && editingMessageObject == null) {
                      messagePreviewParams = null;
                  }

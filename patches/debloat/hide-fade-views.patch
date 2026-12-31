@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 13 Apr 2026 03:28:49 +0300
-Subject: hide fade views
+Date: Thu, 31 Dec 2026 13:19:27 +0000
+Subject: debloat/hide-fade-views.patch
 
 ---
  .../org/telegram/ui/Components/ChatAttachAlert.java  |  2 +-
@@ -16,7 +16,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -2668,7 +2668,6 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -2669,7 +2669,6 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          iBlur3FactoryFrostedLiquidGlass.setGlassEngine(glassEngine);
          iBlur3FactoryFade.setGlassEngine(glassEngine);
  
@@ -24,7 +24,7 @@ index 0000000..0000000 100644
          topFadeDrawable = (GlassFadeBlurredDrawable) BaseFragmentSimpleGlass.createActionBarFadeDrawable(glassEngine, glassBlurredSource, iBlur3SourceColor, fadeHost);
          // the content fades out behind the tabs and the caption, blurred more and more towards the bottom
          bottomFadeDrawable = BaseFragmentSimpleGlass.createBottomFadeDrawable(glassEngine, glassBlurredSource, iBlur3SourceColor,
-@@ -9271,6 +9270,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -9272,6 +9271,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          @Override
          protected void onDraw(@NonNull Canvas canvas) {
              updateBounds();
@@ -48,7 +48,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-@@ -1306,6 +1306,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+@@ -1307,6 +1307,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          bottomFadeView = new View(context) {
              @Override
              public void draw(@NonNull Canvas canvas) {
@@ -84,7 +84,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -478,7 +478,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -479,7 +479,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
          contentView.addView(fadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM));
  

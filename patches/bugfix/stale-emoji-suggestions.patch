@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 24 Aug 2026 02:34:03 +0300
-Subject: ignore late emoji suggestion results after input changed
+Date: Thu, 31 Dec 2026 14:35:28 +0000
+Subject: bugfix/stale-emoji-suggestions.patch
 
 ---
  .../main/java/org/telegram/ui/Adapters/MentionsAdapter.java | 6 ++++++
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
      private boolean lastForSearch;
      private boolean lastUsernameOnly;
      private int lastPosition;
-@@ -972,6 +973,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
+@@ -971,6 +972,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
              searchGlobalRunnable = null;
          }
          com.xgram.helpers.search.SearchFromHelper.cancel();
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
          if (checkAgainRunnable != null) {
              AndroidUtilities.cancelRunOnUIThread(checkAgainRunnable);
              checkAgainRunnable = null;
-@@ -1613,7 +1615,11 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
+@@ -1612,7 +1614,11 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
                  MediaDataController.getInstance(currentAccount).fetchNewEmojiKeywords(newLanguage);
              }
              lastSearchKeyboardLanguage = newLanguage;

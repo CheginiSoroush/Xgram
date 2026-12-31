@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 20 Aug 2026 00:00:00 +0300
-Subject: Allow folders to include more chats than Telegram's server-side
+Date: Thu, 31 Dec 2026 14:30:54 +0000
+Subject: dialogs/unlimited-folder-chats.patch
 
 ---
  .../messenger/MessagesController.java         |  3 ++
@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -1168,6 +1168,9 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -1170,6 +1170,9 @@ public class MessagesController extends BaseController implements NotificationCe
              if (alwaysShow.contains(dialogId)) {
                  return true;
              }
@@ -28,7 +28,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3946,7 +3946,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3944,7 +3944,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      FiltersListBottomSheet sheet = new FiltersListBottomSheet(DialogsActivity.this, selectedDialogs);
                      sheet.setDelegate((filter, checked) -> {
                          ArrayList<Long> alwaysShow = FiltersListBottomSheet.getDialogsCount(DialogsActivity.this, filter, selectedDialogs, true, false);
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
                              int currentCount;
                              if (filter != null) {
                                  currentCount = filter.alwaysShow.size();
-@@ -3964,6 +3966,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3962,6 +3964,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                  for (int a = 0; a < selectedDialogs.size(); a++) {
                                      filter.neverShow.add(selectedDialogs.get(a));
                                      filter.alwaysShow.remove(selectedDialogs.get(a));
@@ -47,7 +47,7 @@ index 0000000..0000000 100644
                                  }
                                  FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
                                  long did;
-@@ -3981,7 +3984,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3979,7 +3982,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      for (int a = 0; a < alwaysShow.size(); a++) {
                                          filter.neverShow.remove(alwaysShow.get(a));
                                      }
@@ -63,7 +63,7 @@ index 0000000..0000000 100644
                                      FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
                                  }
                                  long did;
-@@ -4021,6 +4031,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4019,6 +4029,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              Long did = neverShow.get(a);
                              filter.alwaysShow.remove(did);
                              filter.pinnedDialogs.delete(did);
@@ -75,7 +75,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
-@@ -330,6 +330,11 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -331,6 +331,11 @@ public class FilterCreateActivity extends BaseFragment {
                  );
              }
          }
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
          items.add(ItemInner.asShadow(LocaleController.getString(R.string.FilterIncludeInfo)));
          if (!filter.isChatlist()) {
              items.add(ItemInner.asHeader(LocaleController.getString(R.string.FilterExclude)));
-@@ -879,7 +884,13 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -880,7 +885,13 @@ public class FilterCreateActivity extends BaseFragment {
      }
  
      private void selectChatsFor(boolean include) {
@@ -102,7 +102,7 @@ index 0000000..0000000 100644
          UsersSelectActivity fragment = new UsersSelectActivity(include, arrayList, newFilterFlags);
          fragment.noChatTypes = filter.isChatlist();
          fragment.setDelegate((ids, flags) -> {
-@@ -890,6 +901,22 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -891,6 +902,22 @@ public class FilterCreateActivity extends BaseFragment {
                  for (int a = 0; a < newAlwaysShow.size(); a++) {
                      newNeverShow.remove(newAlwaysShow.get(a));
                  }
@@ -125,7 +125,7 @@ index 0000000..0000000 100644
                  ArrayList<Long> toRemove = new ArrayList<>();
                  for (int a = 0, N = newPinned.size(); a < N; a++) {
                      Long did = newPinned.keyAt(a);
-@@ -1038,6 +1065,9 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -1039,6 +1066,9 @@ public class FilterCreateActivity extends BaseFragment {
                  newFilterFlags &=~ item.flags;
              } else {
                  (include ? newAlwaysShow : newNeverShow).remove((Long) item.did);

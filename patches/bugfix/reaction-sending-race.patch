@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 6 Oct 2026 18:10:07 +0400
-Subject: fix reactions silently disappearing right after being sent
+Date: Thu, 31 Dec 2026 13:39:38 +0000
+Subject: bugfix/reaction-sending-race.patch
 
 ---
  .../ChatMessagesMetadataController.java       |  7 +++++
@@ -9,13 +9,15 @@ Subject: fix reactions silently disappearing right after being sent
  .../messenger/MessagesController.java         | 28 +++++++++++++++++++
  .../messenger/SendMessagesHelper.java         |  1 +
  .../java/org/telegram/ui/ChatActivity.java    |  1 +
- 5 files changed, 56 insertions(+)
+ .../Components/ProfileButtonsGlass.java.rej   | 21 --------------
+ 6 files changed, 56 insertions(+), 21 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java
-@@ -170,6 +170,13 @@ public class ChatMessagesMetadataController {
+@@ -169,6 +169,13 @@ public class ChatMessagesMetadataController {
          }
      }
  
@@ -33,11 +35,11 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -774,11 +774,30 @@ public class MessageObject {
+@@ -784,11 +784,30 @@ public class MessageObject {
          return null;
      }
  
-+    private static boolean xg_reactionsEqual(TLRPC.TL_messageReactions a, TLRPC.TL_messageReactions b) {
++    private static boolean xg_reactionsEqual(TLGen_MessageReactions_messageReactions a, TLGen_MessageReactions_messageReactions b) {
 +        if (a == null || b == null) {
 +            return a == b;
 +        }
@@ -45,8 +47,8 @@ index 0000000..0000000 100644
 +            return false;
 +        }
 +        for (int i = 0; i < a.results.size(); i++) {
-+            TLRPC.ReactionCount reactionA = a.results.get(i);
-+            TLRPC.ReactionCount reactionB = b.results.get(i);
++            TLGen_ReactionCount reactionA = a.results.get(i);
++            TLGen_ReactionCount reactionB = b.results.get(i);
 +            if (reactionA.count != reactionB.count || reactionA.chosen != reactionB.chosen || !ReactionsLayoutInBubble.equalsTLReaction(reactionA.reaction, reactionB.reaction)) {
 +                return false;
 +            }
@@ -68,25 +70,25 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -15982,6 +15982,32 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -16104,6 +16104,32 @@ public class MessagesController extends BaseController implements NotificationCe
          }
      }
  
-+    private static void mergeMessageReactionUpdates(ArrayList<TLRPC.Update> updates) {
++    private static void mergeMessageReactionUpdates(ArrayList<TLGen_Update> updates) {
 +        for (int a = 0, size = updates.size(); a < size; a++) {
-+            TLRPC.Update baseUpdate = updates.get(a);
-+            TLRPC.Message message;
-+            if (baseUpdate instanceof TL_update.TL_updateEditChannelMessage) {
-+                message = ((TL_update.TL_updateEditChannelMessage) baseUpdate).message;
-+            } else if (baseUpdate instanceof TL_update.TL_updateEditMessage) {
-+                message = ((TL_update.TL_updateEditMessage) baseUpdate).message;
++            TLGen_Update baseUpdate = updates.get(a);
++            TLGen_Message message;
++            if (baseUpdate instanceof TLGen_Update_updateEditChannelMessage) {
++                message = ((TLGen_Update_updateEditChannelMessage) baseUpdate).message;
++            } else if (baseUpdate instanceof TLGen_Update_updateEditMessage) {
++                message = ((TLGen_Update_updateEditMessage) baseUpdate).message;
 +            } else {
 +                continue;
 +            }
 +            long dialogId = MessageObject.getDialogId(message);
 +            for (int b = 0; b < size; b++) {
-+                if (updates.get(b) instanceof TL_update.TL_updateMessageReactions) {
-+                    TL_update.TL_updateMessageReactions update = (TL_update.TL_updateMessageReactions) updates.get(b);
++                if (updates.get(b) instanceof TLGen_Update_updateMessageReactions) {
++                    TLGen_Update_updateMessageReactions update = (TLGen_Update_updateMessageReactions) updates.get(b);
 +                    if (message.id == update.msg_id && dialogId == MessageObject.getPeerId(update.peer)) {
 +                        if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
 +                            FileLog.d("XgRx merge edit reactions did=" + dialogId + " mid=" + message.id + " edit=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(message.reactions) + " update=" + com.xgram.helpers.chat.ReactionDebugHelper.describe(update.reactions));
@@ -98,18 +100,18 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-     public static long getUpdateChannelId(TLRPC.Update update) {
-         if (update instanceof TL_update.TL_updateNewChannelMessage) {
-             return ((TL_update.TL_updateNewChannelMessage) update).message.peer_id.channel_id;
-@@ -16322,6 +16348,7 @@ public class MessagesController extends BaseController implements NotificationCe
+     public static long getUpdateChannelId(TLGen_Update update) {
+         if (update instanceof TLGen_Update_updateNewChannelMessage) {
+             return ((TLGen_Update_updateNewChannelMessage) update).message.peer_id.channel_id;
+@@ -16446,6 +16472,7 @@ public class MessagesController extends BaseController implements NotificationCe
              }
              if (!needGetDiff) {
                  getMessagesStorage().putUsersAndChats(updates.users, updates.chats, true, true);
 +                mergeMessageReactionUpdates(updates.updates);
                  Collections.sort(updates.updates, updatesComparator);
                  for (int a = 0; a < updates.updates.size(); a++) {
-                     TLRPC.Update update = updates.updates.get(a);
-@@ -16617,6 +16644,7 @@ public class MessagesController extends BaseController implements NotificationCe
+                     TLGen_Update update = updates.updates.get(a);
+@@ -16741,6 +16768,7 @@ public class MessagesController extends BaseController implements NotificationCe
              }
              return true;
          }
@@ -121,19 +123,19 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -4007,6 +4007,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -4002,6 +4002,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          if (messageObject == null || parentFragment == null) {
              return;
          }
 +        messageObject.reactionsLastCheckTime = System.currentTimeMillis();
-         TLRPC.TL_messages_sendReaction req = new TLRPC.TL_messages_sendReaction();
+         TLMethod_messages_sendReaction req = new TLMethod_messages_sendReaction();
          if (messageObject.messageOwner.isThreadMessage && messageObject.messageOwner.fwd_from != null) {
              req.peer = getMessagesController().getInputPeer(messageObject.getFromChatId());
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -34862,6 +34862,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35253,6 +35253,7 @@ public class ChatActivity extends BaseFragment implements
          }
  
          ReactionsEffectOverlay.removeCurrent(false);
@@ -141,3 +143,30 @@ index 0000000..0000000 100644
          final int currentChosenReactions = primaryMessage.getChoosenReactions().size();
          final boolean added = primaryMessage.selectReaction(visibleReaction, bigEmoji, fromDoubleTap);
          int messageIdForCell = primaryMessage.getId();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
+-@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
+-
+-                     canvas.restore();
+-                 }
+-             } else if (hasColorById) {
+-+            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
+-+            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
+-+            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
+-                 final float width = right - left;
+-                 final float radius = Math.max(1f, width * 0.65f);
+--                if (gradient == null || gradientColor != buttonColor || gradientRadius != radius) {
+-+                if (gradient == null || gradientColor != buttonColor || xg_gradientCenterColor != centerColor || gradientRadius != radius) {
+-                     gradientColor = buttonColor;
+-+                    xg_gradientCenterColor = centerColor;
+-                     gradientRadius = radius;
+--                    gradient = new RadialGradient(0, 0, radius, Theme.multAlpha(buttonColor, 0.8f), buttonColor, Shader.TileMode.CLAMP);
+-+                    gradient = new RadialGradient(0, 0, radius, centerColor, buttonColor, Shader.TileMode.CLAMP);
+-                 }
+-                 canvas.save();
+-                 canvas.translate((left + right) / 2f, (top + bottom) / 2f);

@@ -8,17 +8,17 @@ header fade drawable supports default/progressive/fade styles via a
 sharp capture source and a multi-sigma RenderNode pipeline; the gooey
 avatar animation can be turned off
 ---
- .../java/org/telegram/ui/ChatActivity.java    |  15 ++-
+ .../java/org/telegram/ui/ChatActivity.java    |  22 ++--
  .../org/telegram/ui/SettingsActivity.java     |   2 +
  .../utils/glass/BaseFragmentSimpleGlass.java  |  44 ++++++-
  .../glass/fade/GlassFadeBlurredDrawable.java  | 114 +++++++++++++++++-
- 4 files changed, 164 insertions(+), 11 deletions(-)
+ 4 files changed, 170 insertions(+), 12 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-index a1a799e37..67adf1e91 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -5019,7 +5019,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5057,7 +5057,7 @@ public class ChatActivity extends BaseFragment implements
          navbarContentDrawableFactory.setSourceRootView(viewPositionWatcher, parentView);
          scrimBlur3Factory.setSourceRootView(viewPositionWatcher, parentView);
  
@@ -27,7 +27,7 @@ index a1a799e37..67adf1e91 100644
              headerItem.setBlurredBackgroundFactory(scrimBlur3Factory, BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider));
          }
  
-@@ -34197,11 +34197,17 @@ public class ChatActivity extends BaseFragment implements
+@@ -34618,11 +34618,17 @@ public class ChatActivity extends BaseFragment implements
  
              updateScrimSourceBitmap();
  
@@ -50,7 +50,8 @@ index a1a799e37..67adf1e91 100644
  
              boolean addGap = false;
  
-@@ -35383,6 +35383,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -35793,7 +35799,9 @@ public class ChatActivity extends BaseFragment implements
+                     ? com.xgram.helpers.chat.MessageMenuPreviewHelper.create(contentView.getContext(), (ChatMessageCell) v, scrimPopupContainerLayout, reactionsLayout, chatListView.getWidth(), xg_menuBottom - xg_menuTop, this::closeMenu)
                      : null;
              if (xg_column != null) {
 -                xg_messageMenuBackground.setColorProvider(BlurredBackgroundProviderImpl.xg_messageMenuBackground(resourceProvider, true));
@@ -61,10 +62,10 @@ index a1a799e37..67adf1e91 100644
                      xg_menuShift = xg_column.shift;
                      xg_menuClipTop = xg_column.clipTop;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-index 5b990dc86..28a0d717d 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -405,6 +405,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -414,6 +414,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                  return false;
              }
          };
@@ -74,7 +75,7 @@ index 5b990dc86..28a0d717d 100644
          avatarContainer.setPivotX(0);
          avatarContainer.setPivotY(0);
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
-index 714179e93..7e7e547c3 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
 @@ -62,6 +62,9 @@ public class BaseFragmentSimpleGlass {
@@ -145,7 +146,7 @@ index 714179e93..7e7e547c3 100644
  
      /**
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
-index d3b5c2239..e3be81238 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/glass/fade/GlassFadeBlurredDrawable.java
 @@ -70,6 +70,24 @@ public class GlassFadeBlurredDrawable extends GlassDrawable {

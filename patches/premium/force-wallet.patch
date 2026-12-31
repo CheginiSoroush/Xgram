@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 00:08:31 +0200
-Subject: force wallet availability
+Date: Thu, 31 Dec 2026 15:17:02 +0000
+Subject: premium/force-wallet.patch
 
 ---
  .../src/main/java/org/telegram/messenger/AppGlobalConfig.java  | 3 ++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-@@ -208,7 +208,8 @@ public class AppGlobalConfig {
+@@ -212,7 +212,8 @@ public class AppGlobalConfig {
          @androidx.annotation.NonNull
          public String key() { return walletAvailableServer.key(); }
          @Override

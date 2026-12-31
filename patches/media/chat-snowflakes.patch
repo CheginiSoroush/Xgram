@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 14 Oct 2026 18:08:15 +0300
-Subject: snowflakes in chats toggle
+Date: Thu, 31 Dec 2026 15:17:02 +0000
+Subject: media/chat-snowflakes.patch
 
 ---
  .../src/main/java/org/telegram/ui/ActionBar/ActionBar.java      | 2 +-
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-@@ -4514,7 +4514,7 @@ public class Theme {
+@@ -4502,7 +4502,7 @@ public class Theme {
                  canStartHolidayAnimation = false;
              }
              if (dialogs_holidayDrawable == null) {
@@ -40,7 +40,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifier
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
-@@ -664,7 +664,7 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
+@@ -701,7 +701,7 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
      }
  
      private void checkSnowflake(Canvas canvas) {

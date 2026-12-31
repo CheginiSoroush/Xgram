@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 6 May 2026 21:48:27 +0200
-Subject: our own google maps token + support for maplibre
+Date: Thu, 31 Dec 2026 13:36:28 +0000
+Subject: feature/maps.patch
 
 ---
  .../src/main/java/org/telegram/ui/LocationActivity.java         | 2 +-

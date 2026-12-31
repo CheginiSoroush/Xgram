@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 13 Nov 2026 00:59:23 +0200
-Subject: mirror the front round video camera
+Date: Thu, 31 Dec 2026 15:28:11 +0000
+Subject: media/mirror-front-video-message.patch
 
 ---
- .../recorder/round/RoundVideoCameraController.java |  6 +++++-
- .../recorder/round/RoundVideoGlProcessor.java      |  7 +++++++
+ .../recorder/round/RoundVideoCameraController.java |  7 ++++++-
+ .../recorder/round/RoundVideoGlProcessor.java      |  6 ++++++
  .../recorder/round/RoundVideoOverlayRenderer.java  | 14 ++++++++++++--
  3 files changed, 24 insertions(+), 3 deletions(-)
 
@@ -13,15 +13,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -799,6 +799,7 @@ final class RoundVideoCameraController {
-         });
-         appliedDisplayRotation = displayRotationDegrees();
-         glProcessor.setDisplayRotation(appliedDisplayRotation);
+@@ -989,6 +989,8 @@ final class RoundVideoCameraController {
+         glProcessor.setKeyframeListener(AndroidUtilities.dp(56),
+                 (presentationTimeUs, bitmap) -> callback.onKeyframe(keyframeOffsetUs + presentationTimeUs, bitmap));
+         glProcessor.setPreviewReveal(timelineOffsetUs == 0);
++        glProcessor.setMirrorOutput(com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(selectedFacing == RoundVideoSession.CameraFacing.FRONT));
 +        glProcessor.setMirrorOutput(com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(selectedFacing == RoundVideoSession.CameraFacing.FRONT));
          recordingSurface = glProcessor.start();
          if (dualActiveMode) {
              CameraSelection secondarySelection = selectionForFacing(
-@@ -1474,7 +1475,10 @@ final class RoundVideoCameraController {
+@@ -1668,7 +1670,10 @@ final class RoundVideoCameraController {
                      try {
                          activeFacing = selectedFacing;
                          repeatingBuilder = createRepeatingRequestBuilder(true);
@@ -37,7 +38,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
-@@ -124,6 +124,7 @@ final class RoundVideoGlProcessor {
+@@ -212,6 +212,7 @@ final class RoundVideoGlProcessor {
      /** Display rotation applied to the camera quad; see RoundVideoOverlayRenderer. */
      private volatile int displayRotation;
      private volatile boolean recordingStarted;
@@ -45,7 +46,7 @@ index 0000000..0000000 100644
      private volatile Runnable firstFrameListener;
      private Runnable dualSwitchFrameListener;
      private boolean firstFrameReported;
-@@ -281,6 +282,10 @@ final class RoundVideoGlProcessor {
+@@ -635,6 +636,10 @@ final class RoundVideoGlProcessor {
      }
  
      @NonNull
@@ -56,15 +57,7 @@ index 0000000..0000000 100644
      public Surface getSecondaryCameraSurface() {
          if (!dualInputEnabled || secondaryCameraSurface == null) {
              throw new IllegalStateException("Secondary GL camera surface is unavailable");
-@@ -337,6 +342,7 @@ final class RoundVideoGlProcessor {
-             cameraSwitchStartNs = switchStageStartNs = SystemClock.elapsedRealtimeNanos();
-             switchFromFacing = from;
-             switchToFacing = to;
-+            mirrorOutput = com.xgram.helpers.chat.RoundRecorderHelper.shouldMirrorFront(to == RoundVideoSession.CameraFacing.FRONT);
-             configureSwitchTiming(RoundVideoSwitchTimingStore.getAverageMs(from, to));
-             diagnostics.log("synthetic camera switch started: from=" + from
-                     + ", to=" + to
-@@ -663,6 +669,7 @@ final class RoundVideoGlProcessor {
+@@ -1326,6 +1331,7 @@ final class RoundVideoGlProcessor {
              int cameraTexture = secondary ? secondaryTextureId : textureId;
              surfaceTexture.updateTexImage();
              surfaceTexture.getTransformMatrix(matrix);
@@ -76,7 +69,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
-@@ -256,6 +256,8 @@ final class RoundVideoOverlayRenderer {
+@@ -281,6 +281,8 @@ final class RoundVideoOverlayRenderer {
      private final Program watermarkProgram;
      private final FloatBuffer vertexBuffer;
      private final FloatBuffer textureBuffer;
@@ -85,7 +78,7 @@ index 0000000..0000000 100644
      private FloatBuffer cameraTextureBuffer;
      private FloatBuffer rotatedCameraTextureBuffer;
      /**
-@@ -313,6 +315,9 @@ final class RoundVideoOverlayRenderer {
+@@ -342,6 +344,9 @@ final class RoundVideoOverlayRenderer {
  
          float[] vertexData = new float[48];
          setVertexCoordinates(vertexData, VERTEX_NORMAL, -1f, 1f, 1f, -1f);
@@ -95,7 +88,7 @@ index 0000000..0000000 100644
          updateCameraTextureBuffers();
  
          GLES20.glGenTextures(textures.length, textures, 0);
-@@ -417,6 +422,10 @@ final class RoundVideoOverlayRenderer {
+@@ -501,6 +506,10 @@ final class RoundVideoOverlayRenderer {
          lastHistoryFrameNs = 0;
      }
  
@@ -106,7 +99,7 @@ index 0000000..0000000 100644
      void captureSwitchFrame(
              int cameraTexture,
              @NonNull float[] textureMatrix,
-@@ -789,14 +798,15 @@ final class RoundVideoOverlayRenderer {
+@@ -934,14 +943,15 @@ final class RoundVideoOverlayRenderer {
  
      private void bindCameraProgram(CameraProgram program, float[] textureMatrix) {
          GLES20.glUseProgram(program.program);

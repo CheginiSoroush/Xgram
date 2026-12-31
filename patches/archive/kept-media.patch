@@ -71,7 +71,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java 
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
-@@ -1800,6 +1800,9 @@ public class FileLoader extends BaseController {
+@@ -1809,6 +1809,9 @@ public class FileLoader extends BaseController {
          fileLoaderQueue.postRunnable(() -> {
              for (int a = 0; a < files.size(); a++) {
                  File file = files.get(a);

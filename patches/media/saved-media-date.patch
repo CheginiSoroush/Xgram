@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 17 Oct 2026 23:04:23 +0300
-Subject: message date in saved file names
+Date: Thu, 31 Dec 2026 15:17:05 +0000
+Subject: media/saved-media-date.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java       | 6 +++---
@@ -12,16 +12,16 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -35525,7 +35525,7 @@ public class ChatActivity extends BaseFragment implements
-                 return;
-             }
+@@ -35940,7 +35940,7 @@ public class ChatActivity extends BaseFragment implements
+             });
+             return;
          }
--        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, null, null);
-+        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, com.xgram.helpers.media.SavedMediaNameHelper.name(messageObject, path, null, messageObject.isVideo()), null);
+-        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, null, null);
++        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, com.xgram.helpers.media.SavedMediaNameHelper.name(messageObject, path, null, messageObject.isVideo()), null);
      }
  
      public void processSelectedOption(int option) {
-@@ -35829,7 +35829,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -36246,7 +36246,7 @@ public class ChatActivity extends BaseFragment implements
                          break;
                      }
                  }
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
                  BulletinFactory.createSaveToGalleryBulletin(this, selectedObject.isVideo() && !selectedObject.isLivePhoto(), selectedObject.isLivePhoto(), themeDelegate).show();
                  break;
              }
-@@ -35977,7 +35977,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -36394,7 +36394,7 @@ public class ChatActivity extends BaseFragment implements
                              path = f.getPath();
                          }
                      }
@@ -43,7 +43,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -5069,7 +5069,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -5082,7 +5082,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                                  showDownloadAlert();
                              }
                          } else if (f != null && f.exists()) {
@@ -52,7 +52,7 @@ index 0000000..0000000 100644
                          } else {
                              showDownloadAlert();
                          }
-@@ -5127,7 +5127,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -5140,7 +5140,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                                              showDownloadAlert();
                                          }
                                      } else if (f != null && f.exists()) {
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
                                      } else {
                                          showDownloadAlert();
                                      }
-@@ -5173,11 +5173,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -5186,11 +5186,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                                              if (videoFileForLivePhoto != null && videoFileForLivePhoto.exists()) {
                                                  MediaController.saveFile(f.toString(), videoFileForLivePhoto.toString(), parentActivity, uri -> AndroidUtilities.runOnUIThread(bulletin));
                                              } else {

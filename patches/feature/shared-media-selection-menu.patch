@@ -1,18 +1,18 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 10 Oct 2026 16:04:13 +0200
-Subject: add three-dot menu to shared media selection
+Date: Thu, 31 Dec 2026 15:01:48 +0000
+Subject: feature/shared-media-selection-menu.patch
 
 ---
- .../src/main/java/org/telegram/ui/ChatActivity.java       | 8 ++++++--
- .../org/telegram/ui/Components/SharedMediaLayout.java     | 7 ++++++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ .../src/main/java/org/telegram/ui/ChatActivity.java        | 6 +++++-
+ .../java/org/telegram/ui/Components/SharedMediaLayout.java | 7 ++++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -35328,6 +35328,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -35734,6 +35734,10 @@ public class ChatActivity extends BaseFragment implements
      }
  
      public void saveMessageToGallery(MessageObject messageObject) {
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
          String path = messageObject.messageOwner.attachPath;
          if (!TextUtils.isEmpty(path)) {
              File temp = new File(path);
-@@ -35371,11 +35375,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -35777,7 +35781,7 @@ public class ChatActivity extends BaseFragment implements
                  }
              }
              if (!TextUtils.isEmpty(videoPath)) {
@@ -32,16 +32,11 @@ index 0000000..0000000 100644
                  return;
              }
          }
--        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, null, null);
-+        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, null, null);
-     }
- 
-     public void processSelectedOption(int option) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -768,6 +768,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -651,6 +651,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
      private ActionBarMenuItem gotoItem;
      private ActionBarMenuItem pinItem;
      private ActionBarMenuItem unpinItem;
@@ -49,15 +44,15 @@ index 0000000..0000000 100644
      private int searchItemState;
      private Drawable pinnedHeaderShadowDrawable;
      private boolean ignoreSearchCollapse;
-@@ -2045,6 +2046,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1917,6 +1918,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              updateForwardItem();
          }
          deleteItem = createActionModeItem(context, delete, R.drawable.msg_delete, getString("Delete", R.string.Delete));
 +        xg_selectionMenu = com.xgram.helpers.chat.ChatActionsHelper.createSharedMediaMenu(this, profileActivity, dialog_id, topicId, selectedFiles, actionModeLayout, actionModeViews, v -> onActionBarItemClick(v, forward));
  
-         photoVideoAdapter = new SharedPhotoVideoAdapter(context) {
-             @Override
-@@ -5245,6 +5247,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+         photoVideoAdapter = new SharedPhotoVideoAdapter(context);
+         documentsAdapter = new SharedDocumentsAdapter(context, 1);
+@@ -4747,6 +4749,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                  cantDeleteMessagesCount = 0;
              }, null, resourcesProvider);
          } else if (id == forward) {
@@ -65,7 +60,7 @@ index 0000000..0000000 100644
              if (userInfo != null) {
                  if (profileActivity.getMessagesController().isUserNoForwards(userInfo)) {
                      if (fwdRestrictedHint != null) {
-@@ -5306,8 +5309,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -4808,8 +4811,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                          if (message != null) {
                              profileActivity.getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, true, 0, 0, null, false));
                          }
@@ -76,7 +71,7 @@ index 0000000..0000000 100644
                      fragment1.finishFragment();
                      UndoView undoView = null;
                      if (profileActivity instanceof ProfileActivity) {
-@@ -6084,6 +6088,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -5589,6 +5593,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
      }
  
      private void updateStoriesPinButton() {

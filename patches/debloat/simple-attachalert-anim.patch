@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 17 Apr 2026 05:33:20 +0300
-Subject: remove the bouncy animation in ChatAttachAlert
+Date: Thu, 31 Dec 2026 13:19:28 +0000
+Subject: debloat/simple-attachalert-anim.patch
 
 ---
  .../ui/Components/ChatAttachAlert.java        | 21 +++++++++++++++++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -4635,6 +4635,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -4636,6 +4636,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
              updateLayout(currentAttachLayout, true, 0);
          };
  
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
          if (!(currentAttachLayout instanceof ChatAttachAlertPhotoLayoutPreview || nextAttachLayout instanceof ChatAttachAlertPhotoLayoutPreview)) {
              if (animated) {
                  // the sheet's edge goes from where it is down past the next layout's top, then springs to it; the layouts
-@@ -4696,6 +4697,14 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -4697,6 +4698,14 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                  ATTACH_ALERT_LAYOUT_TRANSLATION.set(currentAttachLayout, 0f);
                  animator.start();
              } else {
@@ -34,7 +34,7 @@ index 0000000..0000000 100644
                  currentAttachLayout.setAlpha(0.0f);
                  onEnd.run();
                  updateSelectedPosition();
-@@ -6440,8 +6449,16 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -6441,8 +6450,16 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
          }
          appearSpringAnimation = new SpringAnimation(super.containerView, DynamicAnimation.TRANSLATION_Y, 0);
          // a sheet opened over another one (the poll's attach) rises with a smaller overshoot, in about the same time

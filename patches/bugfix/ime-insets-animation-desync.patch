@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 23 Jul 2026 07:02:27 +0400
-Subject: Fix chat permanently not following keyboard during predictive back
+Date: Thu, 31 Dec 2026 14:15:59 +0000
+Subject: bugfix/ime-insets-animation-desync.patch
 
 ---
  .../inset/WindowAnimatedInsetsProvider.java   | 71 +++++++++++++++++--
@@ -122,7 +122,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/inset/Window
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowInsetsStateHolder.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/inset/WindowInsetsStateHolder.java
-@@ -373,7 +373,7 @@ public class WindowInsetsStateHolder implements WindowInsetsProvider, WindowInse
+@@ -377,7 +377,7 @@ public class WindowInsetsStateHolder implements WindowInsetsProvider, WindowInse
                      // forgotten by reset()
                      return;
                  }

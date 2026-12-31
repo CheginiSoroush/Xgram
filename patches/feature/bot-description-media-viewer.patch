@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 6 Oct 2026 17:17:14 +0400
-Subject: open bot description photo/video in photo viewer
+Date: Thu, 31 Dec 2026 14:54:18 +0000
+Subject: feature/bot-description-media-viewer.patch
 
 ---
  .../org/telegram/ui/Cells/BotHelpCell.java    | 20 +++++++++++++++++++
@@ -57,7 +57,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -21584,6 +21584,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -21952,6 +21952,8 @@ public class ChatActivity extends BaseFragment implements
                          }
                      }
                  }
@@ -66,7 +66,7 @@ index 0000000..0000000 100644
              }
  
              if (imageReceiver != null) {
-@@ -21594,6 +21596,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -21962,6 +21964,9 @@ public class ChatActivity extends BaseFragment implements
                  view.getLocationInWindow(coords);
                  PhotoViewer.PlaceProviderObject object = new PhotoViewer.PlaceProviderObject();
                  object.viewX = coords[0];
@@ -76,13 +76,13 @@ index 0000000..0000000 100644
                  object.viewY = coords[1] - 0 + view.getPaddingTop();
                  object.parentView = chatListView;
                  object.animatingImageView = null;
-@@ -39580,6 +39585,12 @@ public class ChatActivity extends BaseFragment implements
+@@ -40035,6 +40040,12 @@ public class ChatActivity extends BaseFragment implements
                          return ChatActivity.this.getSideMenuWidth();
                      }
                  };
 +                ((BotHelpCell) view).xg_onPhotoClick = () -> com.xgram.helpers.chat.BotDescriptionMediaHelper.openMedia(ChatActivity.this, currentUser == null ? null : botInfo.get(currentUser.id), new PhotoViewer.EmptyPhotoViewerProvider() {
 +                    @Override
-+                    public PhotoViewer.PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index, boolean needPreview, boolean closing) {
++                    public PhotoViewer.PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLGen_FileLocation fileLocation, int index, boolean needPreview, boolean closing) {
 +                        return ChatActivity.this.getPlaceForPhoto(null, null, index, needPreview, true);
 +                    }
 +                });

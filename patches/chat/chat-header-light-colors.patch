@@ -148,7 +148,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextVie
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-@@ -251,7 +251,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -256,7 +256,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
      }
  
      public void setEllipsizeByGradient(boolean value, Boolean forceLeft) {
@@ -161,7 +161,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4504,19 +4504,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -4542,19 +4542,9 @@ public class ChatActivity extends BaseFragment implements
                          }
                          return;
                      }
@@ -183,7 +183,7 @@ index 0000000..0000000 100644
                  xg_updateMenuSlotAvatar();
              }
  
-@@ -18998,6 +18988,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -19343,6 +19333,9 @@ public class ChatActivity extends BaseFragment implements
              }
              invalidateAllGlassAttachedViews();
              checkSystemBarColors();
@@ -193,7 +193,7 @@ index 0000000..0000000 100644
          }
  
          int inputFieldHeight = 0;
-@@ -45823,22 +45816,26 @@ public class ChatActivity extends BaseFragment implements
+@@ -46350,22 +46343,26 @@ public class ChatActivity extends BaseFragment implements
                      return compactColor;
                  }
              }
@@ -236,7 +236,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarCo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
-@@ -272,19 +272,15 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -273,19 +273,15 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
              if (chat != null && chat.linked_community_id != 0) {
                  ScaleStateListAnimator.apply(avatarImageView, .05f, 1.2f);
              }
@@ -259,7 +259,7 @@ index 0000000..0000000 100644
          ThemeBind.textColor(titleTextView, Theme.key_actionBarDefaultTitle, resourcesProvider);
          titleTextView.setTextSize(18);
          titleTextView.setTypeface(AndroidUtilities.bold());
-@@ -695,7 +691,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -696,7 +692,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          int width = MeasureSpec.getSize(widthMeasureSpec);
          boolean centerChatTitle = isCenteredTitle();
          xg_lastMeasureCentered = centerChatTitle;
@@ -269,7 +269,7 @@ index 0000000..0000000 100644
          final int availableWidth;
          if (centerChatTitle && xg_hasPillBand()) {
              // xgram: measure text to the exact pill band so an overlong subtitle ellipsizes at the pill edge, not past it.
-@@ -833,8 +830,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -834,8 +831,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      // xgram: gravity is a field, not re-derived per pass -- re-assert it every onMeasure so a centering toggle flipped in the back stack doesn't leave text half-centered.
@@ -280,7 +280,7 @@ index 0000000..0000000 100644
          if (titleTextView != null) {
              titleTextView.setGravity(gravity);
          }
-@@ -848,16 +845,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -849,16 +846,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      // xgram: pill width = max(title, subtitle) measured width + each view's own horizontal padding, not SimpleTextView#getTextWidth (stale after a post-measure setText).
@@ -297,7 +297,7 @@ index 0000000..0000000 100644
          float width = 0;
          if (titleTextView != null) {
              width = Math.max(width, titleTextView.getExactWidthIncludeDrawables()
-@@ -873,7 +861,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -874,7 +862,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
              width = Math.max(width, animatedSubtitleTextView.getDrawable().getAnimateToWidth()
                      + animatedSubtitleTextView.getPaddingLeft() + animatedSubtitleTextView.getPaddingRight());
          }
@@ -305,7 +305,7 @@ index 0000000..0000000 100644
          return width;
      }
  
-@@ -977,7 +964,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -978,7 +965,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      // xgram: Saved Messages centers like any other chat header now; only non-chat headers (no dialog yet, reply-comments, Replies pseudo-user) stay excluded.
@@ -314,7 +314,7 @@ index 0000000..0000000 100644
          return parentFragment != null
                  && !parentFragment.isReplyChatComment()
                  && parentFragment.getDialogId() != 0
-@@ -1005,6 +992,28 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1006,6 +993,28 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          return isCenteredTitle() && com.xgram.helpers.XgUtils.chatAvatarInMenuSlot() && hasVisibleAvatar();
      }
  
@@ -343,7 +343,7 @@ index 0000000..0000000 100644
      // xgram: avatar stays at its non-centered (post-back-button) position while title/subtitle center; action bar reserves its room instead.
      public boolean xg_isStaticAvatar() {
          return isCenteredTitle() && com.xgram.helpers.XgUtils.chatAvatarStatic() && hasVisibleAvatar();
-@@ -1161,7 +1170,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1162,7 +1171,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
  
      public void setRightAvatarPadding(int value) {
          rightAvatarPadding = value;
@@ -351,7 +351,7 @@ index 0000000..0000000 100644
      }
  
      public void setCommunityItemVisible(boolean visible) {
-@@ -1288,7 +1296,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -1289,7 +1297,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
          }
          boolean marquee = com.xgram.XgConfig.CHAT_TITLE_MARQUEE.getValue();
          titleTextView.setScrollNonFitText(marquee);
@@ -360,7 +360,7 @@ index 0000000..0000000 100644
          titleTextView.setRightDrawableOutside(xg_titleRightDrawableOutside(marquee));
          titleTextView.setText(value);
          rightDrawableIsScam = false;
-@@ -2044,7 +2052,12 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -2045,7 +2053,12 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      private int getThemedColor(int key) {
@@ -374,7 +374,7 @@ index 0000000..0000000 100644
      }
  
      // updateColors runs on every theme frame: reuse the filters while their color is unchanged
-@@ -2062,6 +2075,15 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -2063,6 +2076,15 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      /** also called on every theme update (Theme.Colorable) */
      @Override
      public void updateColors() {
@@ -390,7 +390,7 @@ index 0000000..0000000 100644
          if (currentTypingDrawable != null) {
              currentTypingDrawable.setColor(getThemedColor(Theme.key_chat_status));
          }
-@@ -2102,7 +2124,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
+@@ -2103,7 +2125,6 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
      }
  
      private void checkActionBar(boolean animated) {

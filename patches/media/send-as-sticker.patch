@@ -1,29 +1,31 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 21 Oct 2026 12:30:41 +0300
-Subject: send photo as sticker
+Date: Thu, 31 Dec 2026 15:17:02 +0000
+Subject: media/send-as-sticker.patch
 
 ---
  .../messenger/SendMessagesHelper.java         | 21 +++++++++++++------
  .../ui/Components/ChatActivityEnterView.java  | 19 ++++++++++-------
+ .../Components/ChatActivityEnterView.java.rej | 10 ---------
  .../ui/Components/ChatAttachAlert.java        | 12 +++++++++++
  .../java/org/telegram/ui/PhotoViewer.java     |  4 ++++
- 4 files changed, 42 insertions(+), 14 deletions(-)
+ 5 files changed, 42 insertions(+), 24 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -9520,7 +9520,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -9516,7 +9516,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
      private final static int ERROR_TYPE_UNSUPPORTED = 1;
      private final static int ERROR_TYPE_FILE_TOO_LARGE = 2;
  
--    private static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLRPC.MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex, boolean xg_mp4AsVideo) {
-+    private static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLRPC.MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex, boolean xg_mp4AsVideo, boolean xg_keyboardSticker) {
+-    private static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TLGen_StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLGen_MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex, boolean xg_mp4AsVideo) {
++    private static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TLGen_StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLGen_MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex, boolean xg_mp4AsVideo, boolean xg_keyboardSticker) {
          final long forcedPollGroupId = pollSendParams != null ? pollSendParams.groupId : 0;
  
          if ((path == null || path.length() == 0) && uri == null) {
-@@ -9548,7 +9548,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -9544,7 +9544,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
              } else {
                  hasExt = true;
              }
@@ -37,7 +39,7 @@ index 0000000..0000000 100644
              if (path == null) {
                  return ERROR_TYPE_UNSUPPORTED;
              }
-@@ -10253,7 +10258,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -10249,7 +10254,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                      mediaCount++;
                      long prevGroupId = groupId[0];
                      final boolean isGroupFinal = !forcedPollDoNotSendFinal && (pollSendParams == null && mediaCount == 10 || a == count - 1);
@@ -46,7 +48,7 @@ index 0000000..0000000 100644
                      first = false;
                      if (prevGroupId != groupId[0] || groupId[0] == -1) {
                          mediaCount = 1;
-@@ -10283,7 +10288,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -10279,7 +10284,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                      mediaCount++;
                      long prevGroupId = groupId[0];
                      final boolean isGroupFinal = !forcedPollDoNotSendFinal && (pollSendParams == null && mediaCount == 10 || a == count - 1);
@@ -75,7 +77,7 @@ index 0000000..0000000 100644
                      handleError(error, accountInstance);
                  }
              }
-@@ -12435,7 +12444,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -12438,7 +12447,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                      }
                  });
              } else {
@@ -88,7 +90,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -8050,11 +8050,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8440,11 +8440,12 @@ public class ChatActivityEnterView extends FrameLayout implements
                  return;
              }
              ClipDescription description = inputContentInfo.getDescription();
@@ -106,7 +108,7 @@ index 0000000..0000000 100644
              if (delegate != null) {
                  delegate.onMessageSend(null, true, scheduleDate, scheduleRepeatPeriod, 0);
              }
-@@ -8083,15 +8084,17 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8473,15 +8474,17 @@ public class ChatActivityEnterView extends FrameLayout implements
                              return false;
                          }
                      }
@@ -127,11 +129,27 @@ index 0000000..0000000 100644
                      }
                      return true;
                  };
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+-@@ -13524,6 +13524,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+-
+-     protected void updateRecordInterface(int recordState, boolean animated) {
+-         sendAppearSuppressUntil = SystemClock.uptimeMillis() + 1500; // [DICTATION]
+-         voiceLiveOnRecordState(recordState); // [VOICE-LIVE]
+-+        com.xgram.helpers.chat.VoiceRecorderHelper.onRecordState(this, recordState);
+-         if (moveToSendStateRunnable != null) {
+-             AndroidUtilities.cancelRunOnUIThread(moveToSendStateRunnable);
+-             moveToSendStateRunnable = null;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
-@@ -3975,6 +3975,18 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+@@ -3976,6 +3976,18 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                      }).show();
                  });
              }
@@ -154,7 +172,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -7632,6 +7632,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -7650,6 +7650,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              final ItemOptions options = ItemOptions.makeOptions(containerView, new DarkThemeResourceProvider(), view)
                  .addIf(showSendAsFile, R.drawable.msg_sendfile, getString(multipleSelected ? R.string.SendAsFiles : R.string.SendAsFile), () -> sendPressed(true, 0, 0, false, true, false))
                  .addIf(showSendAsRound, R.drawable.xgram_circle, getString(R.string.XgSendAsRoundVideo), this::xg_sendAsRoundVideoPressed)

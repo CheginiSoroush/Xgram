@@ -1,17 +1,21 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 19 Dec 2026 17:40:00 +0000
-Subject: hooks: xg.ui.hooks share listener — dispatch the share payload shape on
- sheet open and honor suppressStock (stage D)
+Date: Sat, 19 Dec 2026 17:40:00 +0000
+Subject: =?UTF-8?q?hooks:=20xg.ui.hooks=20share=20listener=20=E2=80=94=20d?= =?UTF-8?q?ispatch=20the=20share=20payload=20shape=20on?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+sheet open and honor suppressStock (stage D)
 ---
- TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java | 9 +++++++++
- 1 file changed, 9 insertions(+), 0 deletions(-)
+ .../main/java/org/telegram/ui/Components/ShareAlert.java | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-@@ -404,6 +404,14 @@
+@@ -405,6 +405,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
          return new ShareAlert(context, null, arrayList, text, null, channel, copyLink, null, fullScreen, false);
      }
  
@@ -26,7 +30,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.j
      public ShareAlert(final Context context, ArrayList<MessageObject> messages, final String text, boolean channel, final String copyLink, boolean fullScreen) {
          this(context, messages, text, channel, copyLink, fullScreen, null);
      }
-@@ -457,6 +465,7 @@
+@@ -458,6 +466,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
  
          this.resourcesProvider = theme;
          this.includeStory = includeStory;

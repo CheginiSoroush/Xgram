@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 1 Jun 2026 18:25:43 +0400
-Subject: hopefully fix memory leak in ImageLoader
+Date: Thu, 31 Dec 2026 13:59:05 +0000
+Subject: bugfix/image-loader-leak.patch
 
 ---
  .../org/telegram/messenger/ImageLoader.java   | 66 +++++++++++--------
- 1 file changed, 38 insertions(+), 28 deletions(-)
+ .../ui/Cells/ChatMessageCell.java.rej         | 38 -----------
+ 2 files changed, 38 insertions(+), 66 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -137,6 +137,7 @@ public class ImageLoader {
+@@ -139,6 +139,7 @@ public class ImageLoader {
      private HashMap<String, Integer> forceLoadingImages = new HashMap<>();
      private static ThreadLocal<byte[]> bytesLocal = new ThreadLocal<>();
      private static ThreadLocal<byte[]> bytesThumbLocal = new ThreadLocal<>();
@@ -19,7 +21,7 @@ index 0000000..0000000 100644
      private int currentHttpTasksCount = 0;
      private int currentArtworkTasksCount = 0;
      private boolean canForce8888;
-@@ -171,6 +172,23 @@ public class ImageLoader {
+@@ -173,6 +174,23 @@ public class ImageLoader {
          return false;
      }
  
@@ -43,7 +45,7 @@ index 0000000..0000000 100644
      private static final android.util.LruCache<Integer, BitmapDrawable> xg_strippedCache = new android.util.LruCache<>(64);
  
      public static Drawable createStripedBitmap(ArrayList<TLRPC.PhotoSize> thumbs) {
-@@ -1303,12 +1321,7 @@ public class ImageLoader {
+@@ -1305,12 +1323,7 @@ public class ImageLoader {
                                  if (secureDocumentKey != null) {
                                      RandomAccessFile f = new RandomAccessFile(cacheFileFinal, "r");
                                      int len = (int) f.length();
@@ -57,7 +59,7 @@ index 0000000..0000000 100644
                                      f.readFully(data, 0, len);
                                      f.close();
                                      EncryptedFileInputStream.decryptBytesWithKeyFile(data, 0, len, secureDocumentKey);
-@@ -1401,12 +1414,7 @@ public class ImageLoader {
+@@ -1403,12 +1416,7 @@ public class ImageLoader {
                              RandomAccessFile f = new RandomAccessFile(cacheFileFinal, "r");
                              int len = (int) f.length();
                              int offset = 0;
@@ -71,7 +73,7 @@ index 0000000..0000000 100644
                              f.readFully(data, 0, len);
                              f.close();
                              boolean error = false;
-@@ -1509,20 +1517,23 @@ public class ImageLoader {
+@@ -1511,20 +1519,23 @@ public class ImageLoader {
                          }
  
                          opts.inDither = false;
@@ -99,7 +101,7 @@ index 0000000..0000000 100644
                              if (image == null) {
                                  FileInputStream is;
                                  if (secureDocumentKey != null) {
-@@ -1556,12 +1567,7 @@ public class ImageLoader {
+@@ -1558,12 +1569,7 @@ public class ImageLoader {
                                      RandomAccessFile f = new RandomAccessFile(cacheFileFinal, "r");
                                      int len = (int) f.length();
                                      int offset = 0;
@@ -113,7 +115,7 @@ index 0000000..0000000 100644
                                      f.readFully(data, 0, len);
                                      f.close();
                                      boolean error = false;
-@@ -1706,6 +1712,15 @@ public class ImageLoader {
+@@ -1708,6 +1714,15 @@ public class ImageLoader {
              return finalBitmap;
          }
  
@@ -129,7 +131,7 @@ index 0000000..0000000 100644
          private void loadLastFrame(RLottieDrawable lottieDrawable, int w, int h, boolean lastFrame, boolean reaction) {
              Bitmap bitmap;
              Canvas canvas;
-@@ -1857,12 +1872,7 @@ public class ImageLoader {
+@@ -1859,12 +1874,7 @@ public class ImageLoader {
  
          try {
              int len = photoBytes.length - 3 + Bitmaps.header.length + Bitmaps.footer.length;
@@ -143,3 +145,47 @@ index 0000000..0000000 100644
              System.arraycopy(Bitmaps.header, 0, data, 0, Bitmaps.header.length);
              System.arraycopy(photoBytes, 3, data, Bitmaps.header.length, photoBytes.length - 3);
              System.arraycopy(Bitmaps.footer, 0, data, Bitmaps.header.length + photoBytes.length - 3, Bitmaps.footer.length);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+-@@ -10883,7 +10883,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-                 replyBounce.setPressed(false);
+-             }
+-             playSoundEffect(SoundEffectConstants.CLICK);
+--            if (delegate != null && (currentMessageObject.hasValidReplyMessageObject() || currentMessageObject.isReplyToStory() || hasReplyQuote || currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.reply_to != null && currentMessageObject.messageOwner.reply_to.reply_from != null)) {
+-+            if (delegate != null && (currentMessageObject.hasValidReplyMessageObject() || currentMessageObject.isReplyToStory() || hasReplyQuote || currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.reply_to != null && currentMessageObject.messageOwner.reply_to.reply_from != null || currentMessageObject.xg_isReplyToDeletedMessage())) {
+-                 delegate.didPressReplyMessage(this, currentMessageObject.getReplyMsgId(), replyBounceX, replyBounceY, true);
+-             }
+-             return true;
+-@@ -16495,7 +16495,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-                 CharSequence stringFinalText = null;
+- 
+-                 CharSequence name = null;
+--                hasReplyQuote = messageObject.messageOwner.reply_to != null && (messageObject.messageOwner.reply_to.flags & 64) != 0 && messageObject.messageOwner.reply_to.quote_text != null;
+-+                hasReplyQuote = messageObject.messageOwner.reply_to != null && (messageObject.messageOwner.reply_to.flags & 64) != 0 && messageObject.messageOwner.reply_to.quote_text != null && !messageObject.xg_isReplyToDeletedMessage();
+-                 isReplyQuote = hasReplyQuote && messageObject.messageOwner.reply_to.quote;
+-                 final boolean showQuote = isReplyQuote && messageObject.messageOwner.reply_to.quote;
+-                 if (isReplyQuote && showQuote && replyQuoteDrawable == null) {
+-@@ -16784,6 +16786,15 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-                             MediaDataController.addTextStyleRuns(messageObject.replyMessageObject, (Spannable) stringFinalText);
+-                             stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
+-                         }
+-+                    } else if (messageObject.xg_isReplyToDeletedMessage()) {
+-+                        SpannableStringBuilder sb = new SpannableStringBuilder(LocaleController.formatString(R.string.XgDeletedMessageIdFormat, messageObject.messageOwner.reply_to.reply_to_msg_id));
+-+                        sb.setSpan(new CharacterStyle() {
+-+                            @Override
+-+                            public void updateDrawState(TextPaint tp) {
+-+                                tp.setAlpha((int) (tp.getAlpha() * 0.6f));
+-+                            }
+-+                        }, 0, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+-+                        stringFinalText = sb;
+-                     }
+-                 } else {
+-                     replyImageReceiver.setImageBitmap((Drawable) null);

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 25 Oct 2026 17:41:02 +0400
-Subject: fix text overflowing bubble with audio link preview above text
+Date: Thu, 31 Dec 2026 15:25:59 +0000
+Subject: bugfix/link-preview-above-audio-height.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/ChatMessageCell.java  | 4 ++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-@@ -7985,7 +7985,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -8619,7 +8619,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                              if (MessageObject.isVoiceDocument(document)) {
                                  createDocumentLayout(backgroundWidth - dp(10), messageObject);
                                  mediaOffsetY = (linkPreviewAbove ? 0 : currentMessageObject.textHeight(transitionParams)) + dp(8) + linkPreviewHeight;
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                                  linkPreviewHeight += dp(44 + (hasLinkPreview ? 4 : 0));
  
                                  maxWidth = maxWidth - dp(86);
-@@ -7998,7 +7998,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -8632,7 +8632,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                              } else if (MessageObject.isMusicDocument(document)) {
                                  int durationWidth = createDocumentLayout(backgroundWidth - dp(10), messageObject);
                                  mediaOffsetY = (linkPreviewAbove ? 0 : currentMessageObject.textHeight(transitionParams)) + dp(8) + linkPreviewHeight;

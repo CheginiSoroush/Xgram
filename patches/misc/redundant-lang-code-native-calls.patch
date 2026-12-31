@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 29 Aug 2026 11:01:51 +0300
-Subject: Remove redundant per-account loop around ConnectionsManager.setLangCode
+Date: Thu, 31 Dec 2026 15:09:04 +0000
+Subject: misc/redundant-lang-code-native-calls.patch
 
 ---
- .../main/java/org/telegram/messenger/LocaleController.java    | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../org/telegram/messenger/LocaleController.java    |  4 +---
+ .../telegram/messenger/LocaleController.java.rej    | 13 +++++++++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
-@@ -3616,9 +3616,7 @@ public class LocaleController {
+@@ -3619,9 +3619,7 @@ public class LocaleController {
                      }), ConnectionsManager.RequestFlagWithoutLogin);
                      request.token = requestId;
                  } else {
@@ -20,5 +22,24 @@ index 0000000..0000000 100644
 -                    }
 +                    ConnectionsManager.setLangCode(localeInfo.getLangCode());
                      FileLog.d("applyRemoteLanguage getLangPack");
-                     TLRPC.TL_langpack_getLangPack req = new TLRPC.TL_langpack_getLangPack();
-                     req.lang_code = localeInfo.getLangCode();
+                     TLMethod_langpack_getLangPack req = new TLMethod_langpack_getLangPack();
+                     req.lang_pack = "android";
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
+@@ -0,0 +1,13 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
++@@ -3616,9 +3616,7 @@ public class LocaleController {
++
++                     }), ConnectionsManager.RequestFlagWithoutLogin);
++                     request.token = requestId;
++                 } else {
++-                    for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++-                        ConnectionsManager.setLangCode(localeInfo.getLangCode());
++-                    }
+++                    ConnectionsManager.setLangCode(localeInfo.getLangCode());
++                     FileLog.d("applyRemoteLanguage getLangPack");
++                     TLRPC.TL_langpack_getLangPack req = new TLRPC.TL_langpack_getLangPack();
++                     req.lang_code = localeInfo.getLangCode();

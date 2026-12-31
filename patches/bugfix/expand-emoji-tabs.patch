@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 25 May 2026 20:37:37 +0400
-Subject: expand emoji tabs when there's enough space to fit without scrolling
+Date: Thu, 31 Dec 2026 13:48:53 +0000
+Subject: bugfix/expand-emoji-tabs.patch
 
 ---
  .../ui/Components/EmojiTabsStrip.java         | 22 +++++++++++++++++++

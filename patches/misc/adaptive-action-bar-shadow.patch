@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 25 Oct 2026 22:43:30 +0400
-Subject: reduce action bar shadow
+Date: Thu, 31 Dec 2026 15:26:00 +0000
+Subject: misc/adaptive-action-bar-shadow.patch
 
 ---
  .../src/main/java/org/telegram/ui/ActionBar/ActionBar.java      | 2 +-

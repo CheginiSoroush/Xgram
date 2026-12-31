@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 16 Aug 2026 13:59:50 +0300
-Subject: Unlock local premium features and client restrictions
+Date: Thu, 31 Dec 2026 14:32:59 +0000
+Subject: premium/local-premium.patch
 
 ---
  .../org/telegram/messenger/MessagesController.java     | 10 ++++++++--
@@ -15,7 +15,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -746,7 +746,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -741,7 +741,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public int getMaxUserReactionsCount() {
@@ -24,10 +24,10 @@ index 0000000..0000000 100644
      }
  
      public int getChatReactionsCount() {
-@@ -762,10 +762,13 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -757,10 +757,13 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
-     public boolean isPremiumUser(TLRPC.User currentUser) {
+     public boolean isPremiumUser(TLGen_User currentUser) {
 -        return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
 +        return currentUser != null && (currentUser.premium || (currentUser.self && com.xgram.XgConfig.LOCAL_PREMIUM.getValue())) && !isSupportUser(currentUser);
      }
@@ -39,8 +39,8 @@ index 0000000..0000000 100644
          return transcribeButtonPressed >= 2;
      }
  
-@@ -2468,6 +2471,8 @@ public class MessagesController extends BaseController implements NotificationCe
-             TLRPC.User user = getUserConfig().getCurrentUser();
+@@ -2470,6 +2473,8 @@ public class MessagesController extends BaseController implements NotificationCe
+             TLGen_User user = getUserConfig().getCurrentUser();
              if (user != null) {
                  user.emoji_status = new_emoji_status;
 +                com.xgram.helpers.LocalPremiumHelper.persistEmojiStatus(new_emoji_status, currentAccount);
@@ -48,34 +48,34 @@ index 0000000..0000000 100644
                  getNotificationCenter().postNotificationName(NotificationCenter.userEmojiStatusUpdated, user);
              }
          } else {
-@@ -4801,6 +4806,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4831,6 +4836,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (user == null) {
              return false;
          }
 +        com.xgram.helpers.LocalPremiumHelper.applyToSelfUser(user, currentAccount);
          fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
-         TLRPC.User oldUser = users.get(user.id);
+         TLGen_User oldUser = users.get(user.id);
          if (oldUser == user && !force) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
-@@ -262,6 +262,7 @@ public class UserConfig extends BaseController {
-     public void setCurrentUser(TLRPC.User user) {
+@@ -261,6 +261,7 @@ public class UserConfig extends BaseController {
+     public void setCurrentUser(TLGen_User user) {
          synchronized (sync) {
-             TLRPC.User oldUser = currentUser;
+             TLGen_User oldUser = currentUser;
 +            com.xgram.helpers.LocalPremiumHelper.applyToSelfUser(user, currentAccount);
              currentUser = user;
              clientUserId = user.id;
              checkPremiumSelf(oldUser, user);
-@@ -573,6 +574,9 @@ public class UserConfig extends BaseController {
+@@ -582,6 +583,9 @@ public class UserConfig extends BaseController {
      }
  
      public boolean isPremium() {
 +        if (com.xgram.XgConfig.LOCAL_PREMIUM.getValue()) {
 +            return true;
 +        }
-         TLRPC.User user = currentUser;
+         TLGen_User user = currentUser;
          if (user == null) {
              return false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/StatusBadgeComponent.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/StatusBadgeComponent.java
@@ -96,7 +96,7 @@ index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
 @@ -2065,6 +2065,8 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
-             for (TL_account.updateColor req : colorRequests) {
+             for (TLMethod_account_updateColor req : colorRequests) {
                  sendColorRequest(req);
              }
 +            com.xgram.helpers.LocalPremiumHelper.onSelfColorsApplied(me, currentAccount);
@@ -115,7 +115,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-@@ -1199,7 +1199,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -1222,7 +1222,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              emojiStatusDrawable.setColor(Theme.getColor(Theme.key_profile_verifiedBackground, resourcesProvider));
              if (emojiStatusId != null) {
                  emojiStatusDrawable.set(emojiStatusId, false);

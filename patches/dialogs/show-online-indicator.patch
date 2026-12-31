@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 2 Nov 2026 01:36:19 +0200
-Subject: Add a toggle to hide the online indicator everywhere
+Date: Thu, 31 Dec 2026 15:28:10 +0000
+Subject: dialogs/show-online-indicator.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/DialogCell.java        | 3 +++
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-@@ -881,6 +881,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+@@ -885,6 +885,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
      }
  
      private boolean isOnline() {
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/HintDialogCell.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/HintDialogCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/HintDialogCell.java
-@@ -244,7 +244,7 @@ public class HintDialogCell extends FrameLayout implements Theme.Colorable {
+@@ -243,7 +243,7 @@ public class HintDialogCell extends FrameLayout implements Theme.Colorable {
      protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
          boolean result = super.drawChild(canvas, child, drawingTime);
          if (child == imageView) {

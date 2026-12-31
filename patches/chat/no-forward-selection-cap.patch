@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 21 Sep 2026 13:00:00 +0300
-Subject: lift 100-message selection cap in search and profile media
+Date: Thu, 31 Dec 2026 15:09:12 +0000
+Subject: chat/no-forward-selection-cap.patch
 
 ---
  .../java/org/telegram/ui/Components/SearchViewPager.java    | 3 ---
@@ -26,7 +26,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaL
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -2218,9 +2218,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -2076,9 +2076,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                      if (messageObject == null) return false;
                      final int loadIndex = messageObject.getDialogId() == dialog_id ? 0 : 1;
                      if (selectedFiles[loadIndex].indexOfKey(messageObject.getId()) < 0) {
@@ -36,7 +36,7 @@ index 0000000..0000000 100644
                          selectedFiles[loadIndex].put(messageObject.getId(), messageObject);
                          if (!messageObject.canDeleteMessage(false, null)) {
                              cantDeleteMessagesCount++;
-@@ -7811,9 +7808,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -7328,9 +7325,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                      cantDeleteMessagesCount--;
                  }
              } else {

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 27 Jul 2026 19:36:38 +0300
-Subject: Enable Premium purchase via invoice and PremiumBot
+Date: Thu, 31 Dec 2026 14:30:53 +0000
+Subject: premium/enable-premium-purchase.patch
 
 ---
  .../src/main/java/org/telegram/messenger/BuildVars.java        | 2 +-

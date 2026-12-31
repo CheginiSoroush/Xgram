@@ -1,18 +1,22 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 19 Dec 2026 13:30:00 +0000
-Subject: web tabs: C.2 host tab strip — chip row under the chat header for
- xg.web persistent tabs (bot/chat scope pinning, tap opens via the live
- session with the bridge attached)
+Date: Sat, 19 Dec 2026 13:30:00 +0000
+Subject: =?UTF-8?q?web=20tabs:=20C.2=20host=20tab=20strip=20=E2=80=94=20ch?= =?UTF-8?q?ip=20row=20under=20the=20chat=20header=20for?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+xg.web persistent tabs (bot/chat scope pinning, tap opens via the live
+ session with the bridge attached)
 ---
- TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 5 +++++
+ .../src/main/java/org/telegram/ui/ChatActivity.java          | 5 +++++
  1 file changed, 5 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1193,6 +1193,7 @@
+@@ -1196,6 +1196,7 @@ public class ChatActivity extends BaseFragment implements
      // xgram: swipe actions (ported from exteraGram's swipe system; stock swipe-to-reply
      // stays untouched while the master toggle is off)
      private com.xgram.ui.swipe.XgSwipeActionsHelper swipeActionsHelper;
@@ -20,7 +24,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
  
      private boolean xgSwipeActionsEnabled() {
          return com.xgram.XgConfig.SWIPE_ACTIONS_ENABLED.getValue() && swipeActionsHelper != null;
-@@ -3669,6 +3670,7 @@
+@@ -3671,6 +3672,7 @@ public class ChatActivity extends BaseFragment implements
          }
          AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
          if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
@@ -28,7 +32,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
          TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
          getMessagesController().setSkipPeerDialogOnLoad(classGuid, false);
          super.onFragmentDestroy();
-@@ -8457,6 +8459,8 @@
+@@ -8416,6 +8418,8 @@ public class ChatActivity extends BaseFragment implements
              contentView.addView(hashtagSearchTabs, LayoutHelper.createFrameMarginPx(LayoutHelper.MATCH_PARENT, NonIslandHelper.chatElements() ? NonIslandHelper.FOLDERS_BAR_HEIGHT_DP : 50, Gravity.FILL_HORIZONTAL | Gravity.TOP, 0, NonIslandHelper.chatElements() ? 0 : -dp(5), 0, 0));
          }
          contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP));
@@ -37,7 +41,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
  
          contentView.addView(actionBar);
  
-@@ -32703,6 +32707,7 @@
+@@ -33139,6 +33143,7 @@ public class ChatActivity extends BaseFragment implements
          checkShowBlur(false);
          xg_updateMenuSlotAvatar();
          com.xgram.helpers.chat.AttachMinimizeHelper.syncBadge(this);

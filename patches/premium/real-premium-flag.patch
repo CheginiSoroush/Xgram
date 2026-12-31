@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesControll
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -757,7 +757,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -752,7 +752,7 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public int getMaxUserReactionsCount() {
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
      }
  
      public int getChatReactionsCount() {
-@@ -4827,7 +4827,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4857,7 +4857,7 @@ public class MessagesController extends BaseController implements NotificationCe
          if (user == null) {
              return false;
          }

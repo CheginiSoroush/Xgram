@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 29 May 2026 04:40:12 +0400
-Subject: large emoji shrinking after opening message statistics
+Date: Thu, 31 Dec 2026 13:55:47 +0000
+Subject: bugfix/statistics-shared-message-text.patch
 
 ---
  .../src/main/java/org/telegram/ui/MessageStatisticActivity.java | 2 +-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MessageStatisticActivit
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MessageStatisticActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MessageStatisticActivity.java
-@@ -499,7 +499,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
+@@ -500,7 +500,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                  if (message.length() > 150) {
                      message = message.subSequence(0, 150);
                  }

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 20 Sep 2026 23:05:51 +0300
-Subject:
+Date: Thu, 31 Dec 2026 15:09:11 +0000
+Subject: dialogs/folder-icons.patch
 
 ---
  .../org/telegram/ui/FilterCreateActivity.java | 19 +++++++++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
-@@ -132,6 +132,7 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -133,6 +133,7 @@ public class FilterCreateActivity extends BaseFragment {
      private boolean newFilterAnimations = true;
      private int newFilterFlags;
      private int newFilterColor;
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
      private ArrayList<Long> newAlwaysShow;
      private ArrayList<Long> newNeverShow;
      private LongSparseIntArray newPinned;
-@@ -223,6 +224,7 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -224,6 +225,7 @@ public class FilterCreateActivity extends BaseFragment {
          AnimatedEmojiDrawable.toggleAnimations(currentAccount, newFilterAnimations);
          newFilterFlags = filter.flags;
          newFilterColor = filter.color;
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
          newAlwaysShow = new ArrayList<>(filter.alwaysShow);
          if (alwaysShow != null) {
              newAlwaysShow.addAll(alwaysShow);
-@@ -376,6 +378,19 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -377,6 +379,19 @@ public class FilterCreateActivity extends BaseFragment {
              items.add(ItemInner.asShadow(LocaleController.getString(R.string.FilterExcludeInfo)));
          }
  
@@ -47,13 +47,13 @@ index 0000000..0000000 100644
          if (getMessagesController().folderTags || !getUserConfig().isPremium()) {
              items.add(new ItemInner(VIEW_TYPE_HEADER_COLOR_PREVIEW, false));
              items.add(new ItemInner(VIEW_TYPE_COLOR, false));
-@@ -1176,6 +1191,7 @@ public class FilterCreateActivity extends BaseFragment {
+@@ -1177,6 +1192,7 @@ public class FilterCreateActivity extends BaseFragment {
              fragment.getMessagesController().onFilterUpdate(filter);
          }
          fragment.getMessagesStorage().saveDialogFilter(filter, atBegin, true);
 +        com.xgram.helpers.dialogs.LocalFoldersHelper.saveIconsLater(fragment.getMessagesStorage(), fragment.getMessagesController().getDialogFilters());
          if (atBegin) {
-             TLRPC.TL_messages_updateDialogFiltersOrder req = new TLRPC.TL_messages_updateDialogFiltersOrder();
+             TLMethod_messages_updateDialogFiltersOrder req = new TLMethod_messages_updateDialogFiltersOrder();
              ArrayList<MessagesController.DialogFilter> filters = fragment.getMessagesController().getDialogFilters();
 @@ -1338,6 +1354,9 @@ public class FilterCreateActivity extends BaseFragment {
          if (filter.color != newFilterColor) {

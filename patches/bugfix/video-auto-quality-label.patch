@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 6 Nov 2026 21:39:55 +0400
-Subject: show the playing quality next to auto in the video quality menu
+Date: Thu, 31 Dec 2026 15:42:59 +0000
+Subject: bugfix/video-auto-quality-label.patch
 
 ---
- .../telegram/ui/Components/VideoPlayer.java   | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../telegram/ui/Components/VideoPlayer.java   | 24 ++++++++------
+ .../ui/Components/VideoPlayer.java.rej        | 31 +++++++++++++++++++
+ 2 files changed, 45 insertions(+), 10 deletions(-)
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
-@@ -42,6 +42,7 @@ import androidx.media3.common.util.UnstableApi;
+@@ -43,6 +43,7 @@ import androidx.media3.common.util.UnstableApi;
  import androidx.media3.datasource.DataSource;
  import androidx.media3.datasource.DataSpec;
  import androidx.media3.datasource.TransferListener;
@@ -19,7 +21,7 @@ index 0000000..0000000 100644
  import androidx.media3.exoplayer.DefaultLoadControl;
  import androidx.media3.exoplayer.DefaultRenderersFactory;
  import androidx.media3.exoplayer.ExoPlayer;
-@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -712,13 +713,8 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
      public int getCurrentQualityIndex() {
          if (selectedQualityIndex == QUALITY_AUTO) {
              try {
@@ -35,6 +37,7 @@ index 0000000..0000000 100644
                  }
  
                  if (player == null) return -1;
+@@ -737,9 +733,10 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
                  final Format format = player.getVideoFormat();
                  if (format == null) return -1;
                  for (int j = 0; j < getQualitiesCount(); ++j) {
@@ -48,7 +51,7 @@ index 0000000..0000000 100644
                      }
                  }
  
-@@ -2069,6 +2066,13 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
+@@ -2165,6 +2162,13 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
          isStory = true;
      }
  
@@ -62,3 +65,40 @@ index 0000000..0000000 100644
      @Override
      public void onTracksChanged(Tracks tracks) {
          Player.Listener.super.onTracksChanged(tracks);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
+@@ -0,0 +1,31 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
++@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
++
++     public int getCurrentQualityIndex() {
++         if (selectedQualityIndex == QUALITY_AUTO) {
++             try {
++-                if (autoIsOriginal) {
++-                    for (int j = 0; j < getQualitiesCount(); ++j) {
++-                        final Quality q = getQuality(j);
++-                        if (q.original) {
++-                            return j;
++-                        }
++-                    }
+++                if (!currentStreamIsHls && videoQualityToSelect != null && videoQualities != null) {
+++                    return videoQualities.indexOf(videoQualityToSelect);
++                 }
++ 
++                 if (player == null) return -1;
++                 final Format format = player.getVideoFormat();
++                 if (format == null) return -1;
++                 for (int j = 0; j < getQualitiesCount(); ++j) {
++-                    final Quality q = getQuality(j);
++-                    if (!q.original && format.width == q.width && format.height == q.height && format.bitrate == (int) Math.floor(q.uris.get(0).bitrate * 8)) {
++-                        return j;
+++                    for (VideoUri uri : getQuality(j).uris) {
+++                        if (uri.docId == format.documentId) {
+++                            return j;
+++                        }
++                     }
++                 }
++ 

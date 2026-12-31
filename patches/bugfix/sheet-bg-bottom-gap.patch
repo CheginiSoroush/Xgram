@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 30 May 2026 18:27:35 +0400
-Subject: fix bottom transparent gap in some bottom sheets
+Date: Thu, 31 Dec 2026 13:55:48 +0000
+Subject: bugfix/sheet-bg-bottom-gap.patch
 
 ---
  .../java/org/telegram/ui/Components/FiltersListBottomSheet.java  | 1 -
@@ -26,7 +26,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookSha
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
-@@ -442,7 +442,6 @@ public class PhonebookShareAlert extends BottomSheet {
+@@ -443,7 +443,6 @@ public class PhonebookShareAlert extends BottomSheet {
  
                  if (Build.VERSION.SDK_INT >= 21) {
                      top += AndroidUtilities.statusBarHeight;

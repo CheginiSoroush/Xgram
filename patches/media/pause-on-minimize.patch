@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -7059,6 +7059,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7186,6 +7186,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
          if (PhotoViewer.hasInstance() && PhotoViewer.getInstance().isVisible()) {
              PhotoViewer.getInstance().onStop();
          }
@@ -24,7 +24,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -19343,7 +19343,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19379,7 +19379,9 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              return;
          }
          if (videoPlayer != null ? isPlaying : photoViewerWebView != null && photoViewerWebView.isControllable() && photoViewerWebView.isPlaying()) {

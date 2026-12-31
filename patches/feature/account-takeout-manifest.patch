@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -1149,6 +1149,8 @@
+@@ -1165,6 +1165,8 @@
              </intent-filter>
          </service>
  

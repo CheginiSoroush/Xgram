@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoade
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -735,6 +735,9 @@ public class ApplicationLoader extends Application {
+@@ -736,6 +736,9 @@ public class ApplicationLoader extends Application {
      }
  
      public static void logDualCamera(boolean success, boolean vendor) {
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FeedReports.java
-@@ -147,6 +147,10 @@ public final class FeedReports {
+@@ -146,6 +146,10 @@ public final class FeedReports {
          }
  
          private void flush() {
@@ -48,29 +48,29 @@ index 0000000..0000000 100644
      public static void sentShowScreenStat(String source) {
 +        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
          ConnectionsManager connectionsManager = ConnectionsManager.getInstance(UserConfig.selectedAccount);
-         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
-         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         TLMethod_help_saveAppLog req = new TLMethod_help_saveAppLog();
+         TLGen_InputAppEvent event = new TLGen_InputAppEvent();
 @@ -2334,6 +2335,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
      }
  
      public static void sentPremiumButtonClick() {
 +        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
-         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
-         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         TLMethod_help_saveAppLog req = new TLMethod_help_saveAppLog();
+         TLGen_InputAppEvent event = new TLGen_InputAppEvent();
          event.time = ConnectionsManager.getInstance(UserConfig.selectedAccount).getCurrentTime();
 @@ -2347,6 +2349,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
      }
  
      public static void sentPremiumBuyCanceled() {
 +        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
-         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
-         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         TLMethod_help_saveAppLog req = new TLMethod_help_saveAppLog();
+         TLGen_InputAppEvent event = new TLGen_InputAppEvent();
          event.time = ConnectionsManager.getInstance(UserConfig.selectedAccount).getCurrentTime();
 @@ -2360,6 +2363,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
      }
  
      public static void sentShowFeaturePreview(int currentAccount, int type) {
 +        if (com.xgram.XgConfig.DISABLE_ANALYTICS.getValue()) return;
-         TLRPC.TL_help_saveAppLog req = new TLRPC.TL_help_saveAppLog();
-         TLRPC.TL_inputAppEvent event = new TLRPC.TL_inputAppEvent();
+         TLMethod_help_saveAppLog req = new TLMethod_help_saveAppLog();
+         TLGen_InputAppEvent event = new TLGen_InputAppEvent();
          event.time = ConnectionsManager.getInstance(currentAccount).getCurrentTime();

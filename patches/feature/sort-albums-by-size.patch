@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 30 Aug 2026 22:32:01 +0400
-Subject: sort attach panel albums by photo count
+Date: Thu, 31 Dec 2026 14:42:05 +0000
+Subject: feature/sort-albums-by-size.patch
 
 ---
  .../org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAl
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
-@@ -1970,6 +1970,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+@@ -2056,6 +2056,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                  } else if (o1.bucketId != 0 && o2.bucketId == 0) {
                      return 1;
                  }

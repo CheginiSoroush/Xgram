@@ -1,18 +1,41 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 9 Sep 2026 16:01:53 +0300
-Subject: Send premium custom emoji as local emoji links
+Date: Thu, 31 Dec 2026 15:09:05 +0000
+Subject: chat/local-custom-emoji.patch
 
 ---
- .../main/java/org/telegram/messenger/MessageObject.java   | 8 +++++---
- .../java/org/telegram/messenger/SendMessagesHelper.java   | 8 ++++----
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ .../telegram/messenger/LocaleController.java.rej    | 13 -------------
+ .../java/org/telegram/messenger/MessageObject.java  |  8 +++++---
+ .../org/telegram/messenger/SendMessagesHelper.java  |  6 +++---
+ .../telegram/messenger/SendMessagesHelper.java.rej  | 11 +++++++++++
+ 4 files changed, 19 insertions(+), 19 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+-@@ -3616,9 +3616,7 @@ public class LocaleController {
+-
+-                     }), ConnectionsManager.RequestFlagWithoutLogin);
+-                     request.token = requestId;
+-                 } else {
+--                    for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+--                        ConnectionsManager.setLangCode(localeInfo.getLangCode());
+--                    }
+-+                    ConnectionsManager.setLangCode(localeInfo.getLangCode());
+-                     FileLog.d("applyRemoteLanguage getLangPack");
+-                     TLRPC.TL_langpack_getLangPack req = new TLRPC.TL_langpack_getLangPack();
+-                     req.lang_code = localeInfo.getLangCode();
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -6939,7 +6939,7 @@ public class MessageObject {
+@@ -6952,7 +6952,7 @@ public class MessageObject {
          if (messageOwner == null || messageOwner.entities == null)
              return false;
          for (int i = 0; i < messageOwner.entities.size(); ++i)
@@ -21,7 +44,7 @@ index 0000000..0000000 100644
                  return true;
          return false;
      }
-@@ -8371,8 +8371,9 @@ public class MessageObject {
+@@ -8490,8 +8490,9 @@ public class MessageObject {
          for (int i = 0; i < entities.size(); ++i) {
              if (limitCount <= 0) break;
              TLRPC.MessageEntity messageEntity = entities.get(i);
@@ -33,7 +56,7 @@ index 0000000..0000000 100644
                  for (int j = 0; j < emojiSpans.length; ++j) {
                      Emoji.EmojiSpan span = emojiSpans[j];
                      if (span != null) {
-@@ -8671,6 +8672,7 @@ public class MessageObject {
+@@ -8790,6 +8791,7 @@ public class MessageObject {
                  }
                  spannable.setSpan(new URLSpanNoUnderline("tel:" + tel, run), run.start, run.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
              } else if (run.urlEntity instanceof TLRPC.TL_messageEntityTextUrl) {
@@ -45,16 +68,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -3570,7 +3570,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
-                         request.flags |= 2048;
-                         request.no_webpage = !messageObject.editingMessageSearchWebPage;
-                         if (messageObject.editingMessageEntities != null) {
--                            request.entities = messageObject.editingMessageEntities;
-+                            request.entities = com.xgram.helpers.chat.LocalCustomEmojiHelper.replaceCustomEmojis(currentAccount, messageObject.getDialogId(), messageObject.editingMessageEntities);
-                             request.flags |= 8;
-                         } else {
-                             CharSequence[] message = new CharSequence[]{messageObject.editingMessage};
-@@ -3656,7 +3656,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -3652,7 +3652,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
              req.flags |= 131072;
          }
          if (entities != null) {
@@ -63,7 +77,7 @@ index 0000000..0000000 100644
              req.flags |= 8;
          }
          if (scheduleDate != 0) {
-@@ -4510,7 +4510,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -4502,7 +4502,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          TLRPC.TL_messageMediaWebPage mediaWebPage = sendMessageParams.mediaWebPage;
          boolean searchLinks = sendMessageParams.searchLinks;
          MessageObject retryMessageObject = sendMessageParams.retryMessageObject;
@@ -72,7 +86,7 @@ index 0000000..0000000 100644
          TLRPC.ReplyMarkup replyMarkup = sendMessageParams.replyMarkup;
          HashMap<String, String> params = sendMessageParams.params;
          boolean notify = sendMessageParams.notify;
-@@ -5956,7 +5956,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -5952,7 +5952,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                              req.silent = newMsg.silent;
                              req.message = pollSendParams.caption;
                              if (pollSendParams.entities != null && !pollSendParams.entities.isEmpty()) {
@@ -81,3 +95,20 @@ index 0000000..0000000 100644
                                  req.flags |= 8;
                              }
                              if (payStars > 0) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
+@@ -0,0 +1,11 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
++@@ -3570,7 +3570,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
++
++                         request.flags |= 2048;
++                         request.no_webpage = !messageObject.editingMessageSearchWebPage;
++                         if (messageObject.editingMessageEntities != null) {
++-                            request.entities = messageObject.editingMessageEntities;
+++                            request.entities = com.xgram.helpers.chat.LocalCustomEmojiHelper.replaceCustomEmojis(currentAccount, messageObject.getDialogId(), messageObject.editingMessageEntities);
++                             request.flags |= 8;
++                         } else {
++                             CharSequence[] message = new CharSequence[]{messageObject.editingMessage};

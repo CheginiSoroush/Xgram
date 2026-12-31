@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 13 Oct 2026 10:43:08 +0300
-Subject: Edit message text locally
+Date: Thu, 31 Dec 2026 15:17:02 +0000
+Subject: chat/local-message-edit.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MessageObject.java     | 1 +
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -2114,6 +2114,7 @@ public class MessageObject {
+@@ -2126,6 +2126,7 @@ public class MessageObject {
  
          currentAccount = accountNum;
          messageOwner = message;
@@ -24,7 +24,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -495,7 +495,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -496,7 +496,7 @@ public class ChatActivity extends BaseFragment implements
      public ChatListRecyclerView chatListView;
      private ChatListItemAnimator chatListItemAnimator;
      private GridLayoutManagerFixed chatLayoutManager;

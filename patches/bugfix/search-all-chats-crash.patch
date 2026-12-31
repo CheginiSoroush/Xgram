@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 25 Oct 2026 23:09:03 +0400
-Subject: fix crash on 'search in all chats' after empty filtered search
+Date: Thu, 31 Dec 2026 15:26:00 +0000
+Subject: bugfix/search-all-chats-crash.patch
 
 ---
  .../java/org/telegram/ui/Adapters/DialogsSearchAdapter.java  | 5 ++---
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchA
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java
-@@ -1715,9 +1715,8 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+@@ -1716,9 +1716,8 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                  view = messagesEmptyLayout = new EmptyLayout(mContext, resourcesProvider, () -> {
                      currentMessagesFilter = Filter.All;
                      searchResultMessages.clear();

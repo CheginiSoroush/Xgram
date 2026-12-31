@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 6 May 2026 15:34:00 +0200
-Subject: open archive when pulling up in the dialogs list
+Date: Thu, 31 Dec 2026 13:36:27 +0000
+Subject: feature/open-archive-on-pull.patch
 
 ---
  .../java/org/telegram/ui/DialogsActivity.java   | 17 +++++++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2277,6 +2277,23 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2275,6 +2275,23 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              disableActionBarScrolling = true;
                              smoothScrollBy(0, diff, CubicBezierInterpolator.EASE_OUT_QUINT);
                              parentPage.archivePullViewState = ARCHIVE_ITEM_STATE_HIDDEN;

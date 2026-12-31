@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 14 Sep 2026 11:22:54 +0300
-Subject: Guard against messages without a formatting list
+Date: Thu, 31 Dec 2026 15:09:08 +0000
+Subject: chat/null-entities-guard.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MessageObject.java    | 3 ++-
@@ -12,12 +12,12 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -8942,7 +8942,8 @@ public class MessageObject {
+@@ -9117,7 +9117,8 @@ public class MessageObject {
          if (messageOwner.send_state != MESSAGE_SEND_STATE_SENT) {
              hasEntities = false;
          } else {
 -            hasEntities = !getEntities().isEmpty();
-+            ArrayList<TLRPC.MessageEntity> entities = getEntities();
++            ArrayList<TLGen_MessageEntity> entities = getEntities();
 +            hasEntities = entities != null && !entities.isEmpty();
          }
  
@@ -26,7 +26,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -2617,7 +2617,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2616,7 +2616,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                          newMsg.flags &=~ 64;
                      }
                  }

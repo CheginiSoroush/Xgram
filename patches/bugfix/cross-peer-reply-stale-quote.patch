@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 24 May 2026 23:35:50 +0400
-Subject: hopefully fix stale state issue with cross-chat replies after cross-chat quote replies
+Date: Thu, 31 Dec 2026 13:46:27 +0000
+Subject: bugfix/cross-peer-reply-stale-quote.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 1 +
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -35638,6 +35638,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -36042,6 +36042,7 @@ public class ChatActivity extends BaseFragment implements
                          }
                      }
                      replyingMessageObject = messageObject;

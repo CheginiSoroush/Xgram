@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 28 Jul 2026 14:37:29 +0400
-Subject: fix hashes crash in RecyclerListView.SectionsAdapter
+Date: Thu, 31 Dec 2026 14:21:02 +0000
+Subject: bugfix/sections-adapter-first-diff.patch
 
 ---
  .../java/org/telegram/ui/Components/RecyclerListView.java    | 5 ++++-

@@ -1,24 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Soroushchq <81967465+Soroushchq@users.noreply.github.com>
 Date: Mon, 14 Dec 2026 22:58:14 +0000
-Subject: camera: wire keep-zoom on pinch release and wide-angle lens
- preference
+Subject: camera: wire keep-zoom on pinch release and wide-angle lens preference
 
-finishZoomGesture now resets round video zoom to 1x by default, honoring
-the existing round_recorder_keep_zoom opt-in; the back-lens preference
-comparator prefers the widest focal length when start-with-wide-angle
-is enabled
 ---
  .../ui/Components/InstantCameraView2.java     |  5 +++++
  .../round/RoundVideoCameraController.java     | 21 +++++++++++++++++++
  2 files changed, 26 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-index 86afe040b..0c4c3bdf6 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-@@ -1135,6 +1135,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-         if (!pinchZoomActive) return;
+@@ -2827,6 +2827,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+         zoomDial.endHoldDial();
          pinchZoomActive = false;
          if (xg_controls != null) xg_controls.pinchEnd();
 +        // xgram: keep-zoom opt-in; by default the round video zoom resets when fingers release
@@ -30,10 +25,10 @@ index 86afe040b..0c4c3bdf6 100644
          zoomPointerId2 = -1;
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-index 0f08c5a20..df795d90f 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -2416,11 +2416,32 @@ final class RoundVideoCameraController {
+@@ -2577,11 +2577,32 @@ final class RoundVideoCameraController {
              @NonNull CameraCandidate current,
              @NonNull RoundVideoSession.CameraFacing facing
      ) {

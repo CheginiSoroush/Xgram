@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 11 Oct 2026 17:41:40 +0200
-Subject: fix deleted bot bottom overlay
+Date: Thu, 31 Dec 2026 15:04:12 +0000
+Subject: bugfix/deleted-bot-bottom-overlay.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 4 ++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -29860,7 +29860,11 @@ public class ChatActivity extends BaseFragment implements
+@@ -30297,7 +30297,11 @@ public class ChatActivity extends BaseFragment implements
                      sentBotStart = true;
                  }
              } else {

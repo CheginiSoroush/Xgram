@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 9 Oct 2026 19:17:01 +0200
-Subject: serialize forum type cache access
+Date: Thu, 31 Dec 2026 15:01:47 +0000
+Subject: bugfix/forum-cache-race.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MessagesStorage.java | 4 ++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -20438,7 +20438,7 @@ public class MessagesStorage extends BaseController {
+@@ -20816,7 +20816,7 @@ public class MessagesStorage extends BaseController {
          return isForum(dialogId, FORUM_TYPE_DIRECT);
      }
  
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
          int value = dialogIsForumTyped.get(dialogId, -1);
          if (value == -1) {
              value = 0;
-@@ -20478,7 +20478,7 @@ public class MessagesStorage extends BaseController {
+@@ -20856,7 +20856,7 @@ public class MessagesStorage extends BaseController {
          return (value & type) != 0;
      }
  

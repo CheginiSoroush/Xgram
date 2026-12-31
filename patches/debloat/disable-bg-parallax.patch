@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 23 Apr 2026 09:25:42 +0300
-Subject: Add a toggle to disable wallpaper parallax (gyro-driven background motion)
+Date: Thu, 31 Dec 2026 13:30:32 +0000
+Subject: debloat/disable-bg-parallax.patch
 
 ---
  .../org/telegram/ui/Components/SizeNotifierFrameLayout.java     | 2 +-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifier
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
-@@ -483,7 +483,7 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
+@@ -495,7 +495,7 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
      }
  
      private void checkMotion() {

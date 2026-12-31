@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 1 Oct 2026 13:50:40 +0300
-Subject: Hide the fullscreen reaction overlay
+Date: Thu, 31 Dec 2026 15:11:18 +0000
+Subject: chat/hide-reactions-overlay.patch
 
 ---
  .../Components/Reactions/ChatSelectionReactionMenuOverlay.java  | 2 +-
@@ -25,7 +25,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/Re
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsEffectOverlay.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsEffectOverlay.java
-@@ -801,7 +801,7 @@ public class ReactionsEffectOverlay {
+@@ -802,7 +802,7 @@ public class ReactionsEffectOverlay {
              return;
          }
          boolean animationEnabled = MessagesController.getGlobalMainSettings().getBoolean("view_animations", true);

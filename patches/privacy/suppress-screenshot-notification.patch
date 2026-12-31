@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 20 Aug 2026 01:29:27 +0300
-Subject: Don't notify the other side when you screenshot a secret chat
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: privacy/suppress-screenshot-notification.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MediaController.java | 4 +++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -1929,7 +1929,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -1790,7 +1790,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
          }
          if (send) {
              if (lastSecretChat != null) {

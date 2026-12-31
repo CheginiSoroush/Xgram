@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 26 May 2026 00:31:00 +0400
-Subject: confirm sending reactions when not a member
+Date: Thu, 31 Dec 2026 13:48:53 +0000
+Subject: feature/reaction-confirm-non-member.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 2 ++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -34897,6 +34897,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -35288,6 +35288,8 @@ public class ChatActivity extends BaseFragment implements
              return;
          }
  

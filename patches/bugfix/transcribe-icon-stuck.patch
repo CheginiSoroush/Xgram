@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 25 Oct 2026 16:59:03 +0400
-Subject: fix voice transcribe icon animation getting stuck midway
+Date: Thu, 31 Dec 2026 15:23:48 +0000
+Subject: bugfix/transcribe-icon-stuck.patch
 
 ---
  .../main/java/org/telegram/ui/Components/TranscribeButton.java   | 1 +
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeBu
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java
-@@ -89,6 +89,7 @@ public class TranscribeButton {
+@@ -90,6 +90,7 @@ public class TranscribeButton {
          outIconDrawable = new RLottieDrawable(R.raw.transcribe_out, dp(26), dp(26));
          outIconDrawable.setCurrentFrame(0);
          outIconDrawable.setCallback(parent);

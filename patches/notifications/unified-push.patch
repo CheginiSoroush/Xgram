@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 24 Sep 2026 09:15:38 +0300
-Subject: UnifiedPush as a push provider
+Date: Thu, 31 Dec 2026 15:09:19 +0000
+Subject: notifications/unified-push.patch
 
 ---
  TMessagesProj/build.gradle                                  | 1 +
@@ -26,7 +26,7 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -1121,6 +1121,12 @@
+@@ -1137,6 +1137,12 @@
              android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
              android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
  
@@ -43,7 +43,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoade
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
-@@ -113,6 +113,9 @@ public class ApplicationLoader extends Application {
+@@ -114,6 +114,9 @@ public class ApplicationLoader extends Application {
      }
  
      public static PushListenerController.IPushListenerServiceProvider getPushProvider() {
@@ -57,7 +57,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerCont
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java
-@@ -34,11 +34,13 @@ import java.util.concurrent.CountDownLatch;
+@@ -35,11 +35,13 @@ import java.util.concurrent.CountDownLatch;
  @Keep
  public class PushListenerController {
      public static final int PUSH_TYPE_FIREBASE = 2,

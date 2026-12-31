@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 21 Aug 2026 19:48:20 +0300
-Subject: Gate opening Archived Chats behind biometric auth
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: archive/archive-biometric-lock.patch
 
 ---
  .../main/java/org/telegram/ui/DialogsActivity.java  | 13 +++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -7172,6 +7172,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7169,6 +7169,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      public void onResume() {
          super.onResume();
          listViewTick();

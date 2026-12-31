@@ -1,23 +1,44 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 9 Apr 2026 06:16:26 +0300
-Subject: show all recent stickers
+Date: Thu, 31 Dec 2026 13:01:52 +0000
+Subject: feature/all-recent-stickers.patch
 
 ---
  .../main/java/org/telegram/messenger/MediaDataController.java  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../src/main/java/org/telegram/ui/SettingsActivity.java.rej    | 2 ++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
-@@ -918,7 +918,8 @@ public class MediaDataController extends BaseController {
+@@ -915,7 +915,8 @@ public class MediaDataController extends BaseController {
          if (type == TYPE_PREMIUM_STICKERS) {
              return new ArrayList<>(recentStickers[type]);
          }
 -        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), 20)));
 +        int limit = com.xgram.XgConfig.SHOW_ALL_RECENT_STICKERS.getValue() ? arrayList.size() : 20;
-+        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), limit)));
++        ArrayList<TLGen_Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), limit)));
          if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR) {
              result.add(0, new TLRPC.TL_documentEmpty());
          }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+@@ -1,6 +1,7 @@
+ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+ @@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
+ 
++
+  import org.telegram.messenger.SharedPrefsHelper;
+  import org.telegram.utils.glass.BaseFragmentSimpleGlass;
+  import org.telegram.ui.Cells.TextCell;
+@@ -10,6 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
+  import org.telegram.messenger.UserConfig;
+ @@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+ 
++
+              items.add(UItem.asShadow(null));
+          }
+  

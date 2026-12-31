@@ -1,28 +1,20 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 5 Nov 2026 22:32:41 +0400
-Subject: show a bulletin when the server keeps failing to deliver a message
+Date: Thu, 31 Dec 2026 15:40:14 +0000
+Subject: feature/send-server-error-bulletin.patch
 
 ---
- TMessagesProj/jni/TgNetWrapper.cpp                    | 11 +++++++++++
- TMessagesProj/jni/tgnet/ConnectionsManager.cpp        |  7 +++++--
- TMessagesProj/jni/tgnet/Defines.h                     |  1 +
- .../java/org/telegram/tgnet/ConnectionsManager.java   |  5 +++++
- 4 files changed, 22 insertions(+), 2 deletions(-)
+ TMessagesProj/jni/TgNetWrapper.cpp                     | 10 ++++++++++
+ TMessagesProj/jni/tgnet/ConnectionsManager.cpp         |  4 ++++
+ TMessagesProj/jni/tgnet/Defines.h                      |  1 +
+ .../java/org/telegram/tgnet/ConnectionsManager.java    |  5 +++++
+ 4 files changed, 20 insertions(+)
 
 diff --git a/TMessagesProj/jni/TgNetWrapper.cpp b/TMessagesProj/jni/TgNetWrapper.cpp
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/TgNetWrapper.cpp
 +++ b/TMessagesProj/jni/TgNetWrapper.cpp
-@@ -38,6 +38,7 @@ jmethodID jclass_ConnectionsManager_onProxyError;
- jmethodID jclass_ConnectionsManager_getHostByName;
- jmethodID jclass_ConnectionsManager_getInitFlags;
- jmethodID jclass_ConnectionsManager_onPremiumFloodWait;
-+jmethodID jclass_ConnectionsManager_xg_onSendServerError;
- jmethodID jclass_ConnectionsManager_onIntegrityCheckClassic;
- jmethodID jclass_ConnectionsManager_onCaptchaCheck;
- 
-@@ -401,6 +402,12 @@ class Delegate : public ConnectiosManagerDelegate {
+@@ -393,6 +393,12 @@ class Delegate : public ConnectiosManagerDelegate {
          jniEnv[instanceNum]->CallStaticVoidMethod(jclass_ConnectionsManager, jclass_ConnectionsManager_onPremiumFloodWait, instanceNum, requestToken, isUpload);
      }
  
@@ -35,7 +27,7 @@ index 0000000..0000000 100644
      void onIntegrityCheckClassic(int32_t instanceNum, int32_t requestToken, std::string project, std::string nonce) {
          jstring projectStr = jniEnv[instanceNum]->NewStringUTF(project.c_str());
          jstring nonceStr = jniEnv[instanceNum]->NewStringUTF(nonce.c_str());
-@@ -698,6 +705,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
+@@ -651,6 +657,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
      if (jclass_ConnectionsManager_onPremiumFloodWait == 0) {
          return JNI_FALSE;
      }
@@ -50,7 +42,7 @@ diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp b/TMessagesProj/jni/
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
 +++ b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
-@@ -1260,6 +1260,10 @@ bool ConnectionsManager::processRequestResult(Request *request, std::unique_ptr<
+@@ -663,6 +663,10 @@ bool ConnectionsManager::processRequestResult(Request *request, std::unique_ptr<
                              request->minStartTime = request->startTime + (request->serverFailureCount > 10 ? 10 : request->serverFailureCount);
                          }
                          request->serverFailureCount++;
@@ -61,33 +53,23 @@ index 0000000..0000000 100644
                      }
                      discardResponse = true;
                  } else if (failServerErrors && error->error_code == -504) {
-@@ -1617,8 +1621,7 @@ void ConnectionsManager::processServerResponse(TLObject *message, int64_t messag
-                 continue;
-             }
-             if (request->sentDatacenterId != datacenter->getDatacenterId()) {
--                if (LOGS_ENABLED) DEBUG_E("connection(%p, account%u, dc%u) rpc_result for request %d sent to dc%u, ignored", connection, instanceNum, datacenter->getDatacenterId(), request->requestToken, request->sentDatacenterId);
--                break;
-+                if (LOGS_ENABLED) DEBUG_E("connection(%p, account%u, dc%u) rpc_result for request %d sent to dc%u, ignored", connection, instanceNum, datacenter->getDatacenterId(), request->requestToken, request->sentDatacenterId);                break;
-             }
-             if (error != nullptr && error->error_code == 303) {
-                 uint32_t migrateToDatacenterId = parseMigrateError(error->error_message);
 diff --git a/TMessagesProj/jni/tgnet/Defines.h b/TMessagesProj/jni/tgnet/Defines.h
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/tgnet/Defines.h
 +++ b/TMessagesProj/jni/tgnet/Defines.h
-@@ -158,6 +158,7 @@ typedef struct ConnectiosManagerDelegate {
+@@ -127,6 +127,7 @@ typedef struct ConnectiosManagerDelegate {
+     virtual void onBytesSent(int32_t amount, int32_t networkType, int32_t instanceNum) = 0;
+     virtual void onBytesReceived(int32_t amount, int32_t networkType, int32_t instanceNum) = 0;
+     virtual void onRequestNewServerIpAndPort(int32_t second, int32_t instanceNum) = 0;
++    virtual void xg_onSendServerError(int32_t instanceNum, int32_t code, std::string message) = 0;
+     virtual int32_t getInitFlags(int32_t instanceNum) = 0;
      virtual void onPremiumFloodWait(int32_t instanceNum, int32_t requestToken, bool isUpload) = 0;
      virtual void onIntegrityCheckClassic(int32_t instanceNum, int32_t requestToken, std::string project, std::string nonce) = 0;
-     virtual void onCaptchaCheck(int32_t instanceNum, int32_t requestToken, int32_t generation, std::string action, std::string key_id) = 0;
-+    virtual void xg_onSendServerError(int32_t instanceNum, int32_t code, std::string message) = 0;
- } ConnectiosManagerDelegate;
- 
- typedef struct HandshakeDelegate {
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -1583,6 +1583,11 @@ public class ConnectionsManager extends BaseController {
+@@ -1392,6 +1392,11 @@ public class ConnectionsManager extends BaseController {
          }
      }
  

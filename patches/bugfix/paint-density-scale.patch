@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 4 Nov 2026 19:27:37 +0400
-Subject: fix drawings on HD photos shrinking into a corner on low-end devices
+Date: Thu, 31 Dec 2026 15:40:13 +0000
+Subject: bugfix/paint-density-scale.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MediaController.java    | 1 +
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -988,6 +988,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -979,6 +979,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                      final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
                      final Bitmap resultBitmap = Bitmap.createBitmap(b.getWidth(), b.getHeight(), Bitmap.Config.ARGB_8888);
                      final Canvas canvas = new Canvas(resultBitmap);

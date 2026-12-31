@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 16 May 2026 17:18:03 +0400
-Subject: fix sticker send animation drawing on top of the side controls
+Date: Thu, 31 Dec 2026 13:41:41 +0000
+Subject: bugfix/sticker-over-side-controls.patch
 
 ---
  TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java | 3 +++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -19214,6 +19214,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -19560,6 +19560,9 @@ public class ChatActivity extends BaseFragment implements
                      canvas.restore();
                  }
              }

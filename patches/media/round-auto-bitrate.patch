@@ -11,15 +11,15 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
-@@ -308,6 +308,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
+@@ -354,6 +354,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
          MediaCodecInfo.VideoCapabilities capabilities = videoCodec.getCodecInfo()
                  .getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_AVC)
                  .getVideoCapabilities();
 +        com.xgram.helpers.chat.RoundBitrateBudget.begin(videoBitrate, capabilities.getBitrateRange());
-         if (!capabilities.isSizeSupported(outputSize, outputSize)
+         if (!capabilities.isSizeSupported(outputWidth, outputHeight)
                  || !capabilities.areSizeAndRateSupported(
-                 outputSize,
-@@ -355,6 +356,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
+                 outputWidth,
+@@ -401,6 +402,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
                          if (info.presentationTimeUs < stopPresentationTimeUs) {
                              videoBuffers++;
                              videoBytes += info.size;

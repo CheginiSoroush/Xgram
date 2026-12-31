@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 6 Nov 2026 21:39:55 +0400
-Subject: fix auto video quality sticking to the lowest track
+Date: Thu, 31 Dec 2026 15:42:58 +0000
+Subject: bugfix/video-auto-quality.patch
 
 ---
  .../java/org/telegram/messenger/FileStreamLoadOperation.java | 5 ++---
@@ -49,7 +49,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -501,10 +501,7 @@ public class ConnectionsManager extends BaseController {
+@@ -453,10 +453,7 @@ public class ConnectionsManager extends BaseController {
                          }
                      }
                      if ((connectionType & ConnectionTypeDownload) != 0 && VideoPlayer.activePlayers.isEmpty()) {

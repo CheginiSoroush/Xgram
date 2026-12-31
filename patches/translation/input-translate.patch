@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 19 Sep 2026 16:23:19 +0300
-Subject: Input message translation and enter view actions
+Date: Thu, 31 Dec 2026 15:09:11 +0000
+Subject: translation/input-translate.patch
 
 ---
  .../java/org/telegram/ui/ChatActivity.java    | 22 +++++++++++--
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -15357,6 +15357,22 @@ public class ChatActivity extends BaseFragment implements
+@@ -15472,6 +15472,22 @@ public class ChatActivity extends BaseFragment implements
          }
      }
  
@@ -33,10 +33,10 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-     private void requestLinkPreview(TL_account.getWebPagePreview req, Utilities.Callback2<Boolean, TLRPC.WebPage> done) {
+     private void requestLinkPreview(TLMethod_messages_getWebPagePreview req, Utilities.Callback2<Boolean, TLGen_WebPage> done) {
          cancelSearchLinks();
          linkSearchRequestId = getConnectionsManager().sendRequestTyped(req, AndroidUtilities::runOnUIThread, (response, error) -> {
-@@ -29640,9 +29656,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -30077,9 +30093,9 @@ public class ChatActivity extends BaseFragment implements
          if (chat && encryptedChat == null) {
              menu.add(R.id.menu_groupbolditalic, R.id.menu_date, order++, LocaleController.getString(R.string.FormattedDate));
          }
@@ -53,7 +53,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -4270,6 +4270,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -4566,6 +4566,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              attachButton.setContentDescription(getString(R.string.AccDescrAttachButton));
              updateFieldRight(1);
          }
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
  
          aiButton = new ImageView(context);
          aiButton.setImageDrawable(aiButtonIcon = new AiButtonDrawable(context));
-@@ -10704,6 +10705,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11117,6 +11118,12 @@ public class ChatActivityEnterView extends FrameLayout implements
          setRecordVideoButtonVisible(!isInVideoMode(), true);
      }
  
@@ -74,7 +74,7 @@ index 0000000..0000000 100644
      public void xg_startRecordingLocked(boolean video) {
          createRecordCircle();
          setRecordVideoButtonVisible(video, false);
-@@ -13425,6 +13432,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -14017,6 +14024,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                  suggestButton.setTranslationX(shownSendButton ? -Math.max(0, sendButton.width() - dp(64)) : dp(42));
              }
          }
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
      }
  
      private void setSlowModeButtonVisible(boolean visible) {
-@@ -13457,8 +13465,15 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -14049,8 +14057,15 @@ public class ChatActivityEnterView extends FrameLayout implements
              if (suggestButtonVisible) {
                  layoutParams.rightMargin += dp(48);
              }
@@ -99,7 +99,7 @@ index 0000000..0000000 100644
                  layoutParams.rightMargin = dp(50);
              } else {
                  layoutParams.rightMargin = dp(2);
-@@ -13479,6 +13494,15 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -14077,6 +14092,15 @@ public class ChatActivityEnterView extends FrameLayout implements
              layoutParams2.rightMargin = editingMessageObject == null ? Math.max(0, sendButton.width() - dp(DEFAULT_HEIGHT)) : 0;
              recordedAudioPanel.setLayoutParams(layoutParams2);
          }
@@ -119,7 +119,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAle
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert3.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert3.java
-@@ -534,7 +534,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -531,7 +531,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
  
              layout1 = new LinearLayout(context);
              layout1.setOrientation(LinearLayout.HORIZONTAL);
@@ -128,7 +128,7 @@ index 0000000..0000000 100644
  
              text1View = new TextView(context);
              text1View.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-@@ -578,14 +578,14 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -575,14 +575,14 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
              emojifyTextView.setTypeface(AndroidUtilities.bold());
              emojifyTextView.setText(LocaleController.getString(R.string.AIEditorEmojify));
              emojifyContainer.addView(emojifyTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 3, -1, 2, 0));
@@ -145,7 +145,7 @@ index 0000000..0000000 100644
              ScaleStateListAnimator.apply(anotherExample, 0.025f, 1.5f);
  
              anotherExampleIcon = new ImageView(context);
-@@ -746,7 +746,11 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -743,7 +743,11 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
                  @Override
                  protected void onDraw(Canvas canvas) {
                      final int w = moreView.getWidth() + dp(8);
@@ -158,7 +158,7 @@ index 0000000..0000000 100644
  
                      super.onDraw(canvas);
  
-@@ -755,8 +759,13 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -752,8 +756,13 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
                      SquigglyLinesSpan.drawOnText(canvas, getLayout());
                      canvas.restore();
  
@@ -174,7 +174,7 @@ index 0000000..0000000 100644
                      canvas.restore();
                  }
              };
-@@ -785,7 +794,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -782,7 +791,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
              final Paint.FontMetrics sfm = shortTextView.getPaint().getFontMetrics();
              shortTextView.getPaint().getTextBounds("x", 0, 1, xb);
              final float lineXCentre = (shortTextView.getIncludeFontPadding() ? -sfm.top : -sfm.ascent) + xb.top / 2f; // px from the row top
@@ -183,7 +183,7 @@ index 0000000..0000000 100644
  
              textView = new SpoilersTextView(context) {
                  @Override
-@@ -808,7 +817,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -805,7 +814,7 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
              copyButton.setScaleType(ImageView.ScaleType.CENTER);
              copyButton.setContentDescription(getString(R.string.Copy));
              ScaleStateListAnimator.apply(copyButton);
@@ -192,7 +192,7 @@ index 0000000..0000000 100644
              copyButton.setVisibility(View.GONE);
  
              updateColors();
-@@ -892,6 +901,9 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -889,6 +898,9 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
              moreView.setOnClickListener(click);
              setClipChildren(collapsed);
  
@@ -202,7 +202,7 @@ index 0000000..0000000 100644
              shortTextView.setText(text);
              textView.setText(text);
              textView.setTextIsSelectable(!noforwards && (spans == null || spans.length == 0));
-@@ -935,6 +947,9 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+@@ -932,6 +944,9 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
              if (copyButton.getVisibility() != View.VISIBLE) return false;
              final Layout layout = textView.getLayout();
              if (layout.getLineCount() <= 0) return false;

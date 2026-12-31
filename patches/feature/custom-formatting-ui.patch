@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 20 Apr 2026 09:36:16 +0300
-Subject: custom formatting ui for rich text fields with better ux
+Date: Thu, 31 Dec 2026 13:30:31 +0000
+Subject: feature/custom-formatting-ui.patch
 
 ---
  .../ui/Components/ChatActivityEnterView.java       |  2 +-
@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -17734,7 +17734,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -19417,7 +19417,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          if (emojiButton == null) {
              return;
          }

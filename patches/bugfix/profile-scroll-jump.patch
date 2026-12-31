@@ -1,12 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 5 May 2026 15:32:29 +0200
-Subject: fix profile scroll position jumping when opening uncached user
+Date: Thu, 31 Dec 2026 13:36:24 +0000
+Subject: bugfix/profile-scroll-jump.patch
 
 ---
  .../ui/Components/ProfileGalleryBlurView.java |  1 +
+ .../ui/GroupCreateFinalActivity.java.rej      | 47 -------------
  .../java/org/telegram/ui/ProfileActivity.java | 70 ++++++++++++++++---
- 2 files changed, 61 insertions(+), 10 deletions(-)
+ .../org/telegram/ui/ProfileActivity.java.rej  | 13 ++++
+ 4 files changed, 74 insertions(+), 57 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
 index 0000000..0000000 100644
@@ -20,11 +24,64 @@ index 0000000..0000000 100644
          }
          this.actionSize = size;
          this.size = (int) (dp(64) * 1.5f);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
++++ /dev/null
+@@ -1,47 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java
+-@@ -626,6 +627,14 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
+-
+-                 });
+-                 presentFragment(fragment);
+-             }
+-+            if (view instanceof TextCell) {
+-+                int pos = listView.getChildAdapterPosition(view);
+-+                if (pos >= 0 && adapter.getItemViewType(pos) == GroupCreateAdapter.XG_VIEW_TYPE_MEGAGROUP_TOGGLE) {
+-+                    xg_asMegagroup = !xg_asMegagroup;
+-+                    ((TextCell) view).setChecked(xg_asMegagroup);
+-+                    return;
+-+                }
+-+            }
+-             if (view instanceof TextCell && chatType != ChatObject.CHAT_TYPE_FORUM) {
+-                 if (popupWindow != null && popupWindow.isShowing()) {
+-                     return;
+-@@ -684,7 +693,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
+-
+-                 createAfterUpload = true;
+-             } else {
+-                 showEditDoneProgress(true);
+--                reqId = getMessagesController().createChat(editText.getText().toString(), selectedContacts, null, chatType, forImport, currentGroupCreateLocation, currentGroupCreateAddress, ttlPeriod, GroupCreateFinalActivity.this);
+-+                reqId = getMessagesController().createChat(editText.getText().toString(), selectedContacts, null, xg_asMegagroup ? ChatObject.CHAT_TYPE_MEGAGROUP : chatType, forImport, currentGroupCreateLocation, currentGroupCreateAddress, ttlPeriod, GroupCreateFinalActivity.this);
+-             }
+-         });
+- 
+-@@ -904,6 +913,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
+-
+-         private final static int VIEW_TYPE_TEXT_INFO_CELL = 5;
+-         private final static int VIEW_TYPE_TOPICS = 6;
+-         private final static int VIEW_TYPE_LAST_EMPTY_VIEW = 7;
+-+        private final static int XG_VIEW_TYPE_MEGAGROUP_TOGGLE = 100;
+- 
+-         ArrayList<InnerItem> items = new ArrayList<>();
+- 
+-@@ -982,6 +996,9 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
+-
+-                     view = new View(context);
+-                     view.setTag(RecyclerListView.TAG_NOT_SECTION);
+-                     break;
+-+                case XG_VIEW_TYPE_MEGAGROUP_TOGGLE:
+-+                    view = new TextCell(context, 23, false, true, getResourceProvider());
+-+                    break;
+-             }
+-             return new RecyclerListView.Holder(view);
+-         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -1680,6 +1680,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1386,6 +1386,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  color1Animated.set(color1, true);
                  color2Animated.set(color2, true);
              }
@@ -33,9 +90,9 @@ index 0000000..0000000 100644
 +                    - 21 * AndroidUtilities.density
 +                    + actionBar.getTranslationY();
              invalidate();
-             updateContentLight(animated);
          }
-@@ -3714,12 +3718,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+ 
+@@ -3374,12 +3378,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                          layout = true;
                      } else if (invalidateScroll || currentPaddingTop != paddingTop) {
                          if (savedScrollPosition >= 0) {
@@ -60,7 +117,7 @@ index 0000000..0000000 100644
                              layout = true;
                          } else {
                              layoutManager.scrollToPositionWithOffset(0, getHeaderExtraHeight() - paddingTop);
-@@ -4747,7 +4760,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -4404,7 +4417,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              public int scrollVerticallyBy(int dy, RecyclerView.Recycler recycler, RecyclerView.State state) {
                  final View view = layoutManager.findViewByPosition(0);
                  if (view != null && !openingAvatar) {
@@ -69,7 +126,7 @@ index 0000000..0000000 100644
                      if (!allowPullingDown && canScroll > dy) {
                          dy = canScroll;
                          if (avatarsViewPager.hasImages() && avatarImage.getImageReceiver().hasNotThumb() && !AndroidUtilities.isAccessibilityScreenReaderEnabled() && (!isInLandscapeMode && !AndroidUtilities.isTablet() || hasMainTabs)) {
-@@ -8996,7 +9009,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8637,7 +8650,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              }
          }
          RecyclerListView.Holder holder = child == null ? null : (RecyclerListView.Holder) listView.findContainingViewHolder(child);
@@ -78,7 +135,7 @@ index 0000000..0000000 100644
          int adapterPosition = holder != null ? holder.getAdapterPosition() : RecyclerView.NO_POSITION;
          if (top >= 0 && adapterPosition == 0) {
              newOffset = top;
-@@ -12176,6 +12189,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -11915,6 +11928,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              musicView.invalidate();
              balanceView.invalidate();
          }
@@ -101,7 +158,7 @@ index 0000000..0000000 100644
      }
  
      private Drawable getScamDrawable(int type) {
-@@ -16363,37 +16392,58 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16143,37 +16172,58 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              listAdapter.notifyDataSetChanged();
          }
          if (savedScrollPosition >= 0) {
@@ -165,3 +222,22 @@ index 0000000..0000000 100644
              }
          }
      }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
+@@ -0,0 +1,13 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++@@ -1680,6 +1680,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
++
++                 color1Animated.set(color1, true);
++                 color2Animated.set(color2, true);
++             }
+++            backgroundGradientY = (actionBar.getOccupyStatusBar() ? AndroidUtilities.statusBarHeight : 0)
+++                    + ActionBar.getCurrentActionBarHeight()
+++                    - 21 * AndroidUtilities.density
+++                    + actionBar.getTranslationY();
++             invalidate();
++             updateContentLight(animated);
++         }

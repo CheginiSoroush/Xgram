@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 20 Oct 2026 05:16:13 +0400
-Subject: reorder media bubbles locally after they are sent to match server-side order
+Date: Thu, 31 Dec 2026 15:19:20 +0000
+Subject: bugfix/sent-message-server-order.patch
 
 ---
  .../java/org/telegram/ui/ChatActivity.java    | 23 +++++++++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -24288,6 +24288,29 @@ public class ChatActivity extends BaseFragment implements
+@@ -24707,6 +24707,29 @@ public class ChatActivity extends BaseFragment implements
                  if (currentEncryptedChat == null && chatMode != MODE_QUICK_REPLIES) {
                      getMediaDataController().loadReplyMessagesForMessages(messArr, dialog_id, chatMode, 0, null, classGuid, null);
                  }

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 9 Sep 2026 16:22:18 +0300
-Subject: Show an info bulletin when tapping a dev badge in a profile
+Date: Thu, 31 Dec 2026 15:09:07 +0000
+Subject: dialogs/badge-tap-bulletin.patch
 
 ---
  .../main/java/org/telegram/ui/ProfileActivity.java | 14 ++++++++++++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -12725,8 +12725,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12462,8 +12462,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (leftIcon == null && currentEncryptedChat == null && user.bot_verification_icon != 0) {
                      nameTextView.setLeftDrawableOutside(true);
                      leftIcon = getBotVerificationDrawable(user.bot_verification_icon, false);
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
                  }
                  nameTextView.setLeftDrawable(leftIcon);
                  if (rightIconIsStatus || rightIconIsPremium) {
-@@ -12999,8 +13006,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12736,8 +12743,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (chat.bot_verification_icon != 0) {
                      nameTextView.setLeftDrawableOutside(true);
                      nameTextView.setLeftDrawable(getBotVerificationDrawable(chat.bot_verification_icon, false));

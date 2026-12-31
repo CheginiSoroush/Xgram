@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 10 Apr 2026 04:23:15 +0300
-Subject: fix for a bug causing images pasted from gboard to be sent directly, without PhotoViewer
+Date: Thu, 31 Dec 2026 13:14:31 +0000
+Subject: bugfix/keyboard-image-paste.patch
 
 ---
  .../java/org/telegram/ui/Components/ChatActivityEnterView.java | 3 ++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -7963,7 +7963,8 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8353,7 +8353,8 @@ public class ChatActivityEnterView extends FrameLayout implements
                              return false;
                          }
                      }

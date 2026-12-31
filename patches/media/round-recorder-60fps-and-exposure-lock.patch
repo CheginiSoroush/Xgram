@@ -1,27 +1,47 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 26 Oct 2026 00:05:22 +0200
-Subject: Round recorder frame rate and exposure lock
+Date: Thu, 31 Dec 2026 15:06:38 +0000
+Subject: media/round-recorder-60fps-and-exposure-lock.patch
 
 ---
- .../org/telegram/ui/Components/InstantCameraView2.java    | 8 ++++----
- .../utils/recorder/round/RoundVideoCameraController.java  | 1 +
- .../utils/recorder/round/RoundVideoCodecRecorder.java     | 4 ++--
- .../telegram/utils/recorder/round/RoundVideoSession.java  | 3 ++-
- 4 files changed, 9 insertions(+), 7 deletions(-)
+ .../org/telegram/messenger/MessageObject.java.rej     | 11 -----------
+ .../telegram/ui/Components/InstantCameraView2.java    |  8 ++++----
+ .../recorder/round/RoundVideoCameraController.java    |  1 +
+ .../utils/recorder/round/RoundVideoCodecRecorder.java |  4 ++--
+ .../utils/recorder/round/RoundVideoSession.java       |  3 ++-
+ 5 files changed, 9 insertions(+), 18 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+-@@ -6980,7 +6980,7 @@ public class MessageObject {
+-
+-                 }
+-             } else if (hasExtendedMediaPreview()) {
+-                 type = TYPE_EXTENDED_MEDIA_PREVIEW;
+--            } else if (getMedia(messageOwner).ttl_seconds != 0 && (getMedia(messageOwner).photo instanceof TLRPC.TL_photoEmpty || getDocumentFast() instanceof TLRPC.TL_documentEmpty || getMedia(messageOwner) instanceof TLRPC.TL_messageMediaDocument && getDocumentFast() == null || forceExpired)) {
+-+            } else if (getMedia(messageOwner).ttl_seconds != 0 && !com.xgram.helpers.security.SelfDestructHelper.shouldPreserveMedia(getDialogId()) && (getMedia(messageOwner).photo instanceof TLRPC.TL_photoEmpty || getDocumentFast() instanceof TLRPC.TL_documentEmpty || getMedia(messageOwner) instanceof TLRPC.TL_messageMediaDocument && getDocumentFast() == null || forceExpired)) {
+-                 contentType = 1;
+-                 type = TYPE_DATE;
+-             } else if (getMedia(messageOwner) instanceof TLRPC.TL_messageMediaGiveaway) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-@@ -395,14 +395,14 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-         progressView.setProgress(0f);
+@@ -636,15 +636,15 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
          showInitialPlaceholder();
+         updatePlainRound();
          upload = new TelegramRoundVideoUpload(currentAccount, secretChat);
 -        activeOutputResolution = SharedSettings.roundVideoOutputResolution.get();
 +        activeOutputResolution = com.xgram.helpers.chat.RoundRecorderHelper.outputResolution(SharedSettings.roundVideoOutputResolution.get());
          session = new RoundVideoSession.Builder(getContext(), textureView)
-                 .setOutputDirectory(new File(ApplicationLoader.getFilesDirFixed(), "cache"))
+                 // the media cache: a sent file is moved from it to the document's place, and clearing the cache reaches what a crash left
+                 .setOutputDirectory(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE))
 -                .setInitialFacing(VoiceRecorderHelper.nextCameraFront ? RoundVideoSession.CameraFacing.FRONT : RoundVideoSession.CameraFacing.BACK)
 +                .setInitialFacing(fromPaused ? SharedSettings.roundVideoLastCamera.get() : com.xgram.helpers.chat.VoiceRecorderHelper.initialRoundFacing())
                  .setOutputResolution(activeOutputResolution)
@@ -32,12 +52,12 @@ index 0000000..0000000 100644
 +                .setFrameRate(com.xgram.helpers.chat.RoundRecorderHelper.frameRate(activeOutputResolution, SharedSettings.roundVideoFrameRate.get()))
                  .setCompositionEnabled(SharedSettings.roundVideoComposition.get())
                  .setAppendOnlyOutput(secretChat)
-                 .setListener(sessionListener)
+                 .setDisplayMetadataEnabled(!plainRound)
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -2903,6 +2903,7 @@ final class RoundVideoCameraController {
+@@ -3122,6 +3122,7 @@ final class RoundVideoCameraController {
          if (cameraResolution == RoundVideoSession.CameraResolution.LOW) {
              return outputResolution.getSize();
          }
@@ -49,7 +69,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
-@@ -329,7 +329,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
+@@ -375,7 +375,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
          int audioBufferSize = Math.max(minBufferSize * 4, 16_384);
          MediaFormat format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, AUDIO_SAMPLE_RATE, 1);
          format.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
@@ -58,7 +78,7 @@ index 0000000..0000000 100644
          format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, audioBufferSize);
          audioCodec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
          diagnostics.log("audio encoder configure: codec=" + audioCodec.getName()
-@@ -337,7 +337,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
+@@ -383,7 +383,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
                  + ", minBufferSize=" + minBufferSize
                  + ", audioBufferSize=" + audioBufferSize);
          audioCodec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
@@ -71,7 +91,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/Round
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-@@ -38,7 +38,8 @@ public final class RoundVideoSession {
+@@ -46,7 +46,8 @@ public final class RoundVideoSession {
          /** 480 x 480 output. */
          P480(480),
          /** 360 x 360 output. */

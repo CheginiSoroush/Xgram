@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 6 Nov 2026 22:06:02 +0400
-Subject: fix stale unread mention from breaking "jump to mention" button
+Date: Thu, 31 Dec 2026 13:41:41 +0000
+Subject: bugfix/stale-unread-mention.patch
 
 ---
  .../telegram/messenger/MessagesStorage.java   | 124 +++++++++++++++++-
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -6703,11 +6703,19 @@ public class MessagesStorage extends BaseController {
+@@ -6837,11 +6837,19 @@ public class MessagesStorage extends BaseController {
          storageQueue.postRunnable(() -> {
              SQLiteCursor cursor = null;
              try {
@@ -33,7 +33,7 @@ index 0000000..0000000 100644
                  }
                  cursor.dispose();
                  cursor = null;
-@@ -6737,7 +6745,7 @@ public class MessagesStorage extends BaseController {
+@@ -6871,7 +6879,7 @@ public class MessagesStorage extends BaseController {
                      int topicMentionsCount = 0;
                      cursor = database.queryFinalized(String.format(Locale.US, "SELECT unread_mentions FROM topics WHERE did = %d AND topic_id = %d", did, topicId));
                      if (cursor.next()) {
@@ -42,14 +42,14 @@ index 0000000..0000000 100644
                      }
                      cursor.dispose();
                      cursor = null;
-@@ -6757,6 +6765,84 @@ public class MessagesStorage extends BaseController {
+@@ -6891,6 +6899,84 @@ public class MessagesStorage extends BaseController {
          });
      }
  
-+    private void xg_applyOverwrittenMentionReads(ArrayList<TLRPC.Message> messages) throws Exception {
++    private void xg_applyOverwrittenMentionReads(ArrayList<TLGen_Message> messages) throws Exception {
 +        LongSparseArray<ArrayList<Integer>> readMentions = new LongSparseArray<>();
 +        for (int a = 0; a < messages.size(); a++) {
-+            TLRPC.Message message = messages.get(a);
++            TLGen_Message message = messages.get(a);
 +            if (message == null || !message.mentioned || message.media_unread || MessageObject.isOut(message)) {
 +                continue;
 +            }
@@ -127,7 +127,7 @@ index 0000000..0000000 100644
      public void markMessageAsMention(long dialogId, int mid) {
          storageQueue.postRunnable(() -> {
              try {
-@@ -7114,6 +7200,7 @@ public class MessagesStorage extends BaseController {
+@@ -7248,6 +7334,7 @@ public class MessagesStorage extends BaseController {
                  if (idx1 == 1) {
                      archivedDialogs.put(user.id, true);
                  }
@@ -135,7 +135,7 @@ index 0000000..0000000 100644
                  if (isUserCollapsedInCommunity(chatsDict, user)) {
                      communities[idx1][idx2]++;
                  } else if (user.bot) {
-@@ -7123,6 +7210,7 @@ public class MessagesStorage extends BaseController {
+@@ -7257,6 +7344,7 @@ public class MessagesStorage extends BaseController {
                  } else {
                      nonContacts[idx1][idx2]++;
                  }
@@ -143,7 +143,7 @@ index 0000000..0000000 100644
                  usersDict.put(user.id, user);
              }
          }
-@@ -9829,17 +9917,18 @@ public class MessagesStorage extends BaseController {
+@@ -9963,17 +10051,18 @@ public class MessagesStorage extends BaseController {
          return result[0];
      }
  
@@ -166,7 +166,7 @@ index 0000000..0000000 100644
                      result = cursor.intValue(0);
                  } else {
                      result = 0;
-@@ -13485,6 +13574,7 @@ public class MessagesStorage extends BaseController {
+@@ -13627,6 +13716,7 @@ public class MessagesStorage extends BaseController {
                      }
                  }
  
@@ -174,7 +174,7 @@ index 0000000..0000000 100644
                  if (!messageIdsMap.isEmpty()) {
                      for (int b = 0, N2 = messageIdsMap.size(); b < N2; b++) {
                          long dialogId = messageIdsMap.keyAt(b);
-@@ -13649,7 +13739,12 @@ public class MessagesStorage extends BaseController {
+@@ -13792,7 +13882,12 @@ public class MessagesStorage extends BaseController {
                          if (isTopic) {
                              statement.bindLong(pointer++, topicId);
                          }
@@ -188,7 +188,7 @@ index 0000000..0000000 100644
                          statement.bindInteger(pointer++, message.send_state);
                          statement.bindInteger(pointer++, message.date);
                          statement.bindByteBuffer(pointer++, data);
-@@ -17323,6 +17418,21 @@ public class MessagesStorage extends BaseController {
+@@ -17638,6 +17733,21 @@ public class MessagesStorage extends BaseController {
                                          }
                                      }
                                  }
@@ -214,7 +214,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -48780,7 +48780,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -49289,7 +49289,7 @@ public class ChatActivity extends BaseFragment implements
      private void loadLastUnreadMention() {
          wasManualScroll = true;
          if (hasAllMentionsLocal) {

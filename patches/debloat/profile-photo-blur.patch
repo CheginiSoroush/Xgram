@@ -1,18 +1,38 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 11 May 2026 20:53:33 +0200
-Subject: disable profile photo blur, replacing it with a simple fade gradient
+Date: Thu, 31 Dec 2026 13:36:28 +0000
+Subject: debloat/profile-photo-blur.patch
 
 ---
+ .../messenger/MessagesController.java.rej     | 10 ---------
  .../ui/Components/ProfileActionsView.java     |  5 ++++-
  .../ui/Components/ProfileBalanceView.java     |  2 +-
  .../ui/Components/ProfileButtonsGlass.java    | 11 ++++++++--
- .../ui/Components/ProfileGalleryBlurView.java |  8 ++++++--
+ .../Components/ProfileButtonsGlass.java.rej   | 21 +++++++++++++++++++
+ .../ui/Components/ProfileGalleryBlurView.java |  8 +++++--
  .../ui/Components/ProfileGalleryView.java     |  7 ++++---
  .../ui/Components/ProfileMusicView.java       |  2 +-
- .../java/org/telegram/ui/ProfileActivity.java | 20 ++++++++++++-------
- 7 files changed, 38 insertions(+), 17 deletions(-)
+ .../java/org/telegram/ui/ProfileActivity.java | 20 +++++++++++-------
+ 9 files changed, 59 insertions(+), 27 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+-@@ -16694,6 +16694,7 @@ public class MessagesController extends BaseController implements NotificationCe
+-
+-             if (BuildVars.LOGS_ENABLED && baseUpdate != null) {
+-                 FileLog.d("process update " + baseUpdate.getClass().getSimpleName());
+-             }
+-+            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
+-             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
+-                 TLGen_Message message;
+-                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
@@ -46,7 +66,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButto
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
-@@ -306,6 +306,7 @@ public final class ProfileButtonsGlass {
+@@ -252,6 +252,7 @@ public final class ProfileButtonsGlass {
          private final Paint dimPaint = new Paint();
          private RadialGradient gradient;
          private int gradientColor;
@@ -54,7 +74,7 @@ index 0000000..0000000 100644
          private float gradientRadius;
  
          private Source(@Nullable GlassSource simpleSource) {
-@@ -320,6 +321,7 @@ public final class ProfileButtonsGlass {
+@@ -266,6 +267,7 @@ public final class ProfileButtonsGlass {
          @Override
          public void draw(@NonNull Canvas canvas, float left, float top, float right, float bottom) {
              final float simple = simpleSource != null ? simpleProgress : 0f;
@@ -62,7 +82,7 @@ index 0000000..0000000 100644
              if (simple < 1f) {
                  // the photo ignores the blur setting: the button color over the photo is a blot (white in the light theme)
                  final boolean photo = photoSource != null && canvas.isHardwareAccelerated();
-@@ -389,6 +391,7 @@ public final class ProfileButtonsGlass {
+@@ -335,6 +337,7 @@ public final class ProfileButtonsGlass {
          @Override
          public void drawDownsampled(@NonNull Canvas canvas, @NonNull RectF boundsRelativeRoot, int targetDownsample, float targetOriginX, float targetOriginY) {
              final float simple = simpleSource != null ? simpleProgress : 0f;
@@ -70,10 +90,10 @@ index 0000000..0000000 100644
              if (simple < 1f) {
                  photoDownsampled().drawDownsampled(canvas, boundsRelativeRoot, targetDownsample, targetOriginX, targetOriginY);
                  final float fill = 1f - photoProgress;
-@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
-                     canvas.restore();
-                 }
-             } else if (hasColorById) {
+@@ -361,12 +364,16 @@ public final class ProfileButtonsGlass {
+         /** The button over the colored header, as {@link ProfileActionsView} had it; the rect goes beyond its bounds by outset. */
+         private void drawFill(Canvas canvas, float left, float top, float right, float bottom, float alpha, float outset) {
+             if (hasColorById) {
 +            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
 +            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
 +            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
@@ -89,6 +109,33 @@ index 0000000..0000000 100644
                  }
                  canvas.save();
                  canvas.translate((left + right) / 2f, (top + bottom) / 2f);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
+@@ -0,0 +1,21 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
++@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
++
++                     canvas.restore();
++                 }
++             } else if (hasColorById) {
+++            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
+++            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
+++            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
++                 final float width = right - left;
++                 final float radius = Math.max(1f, width * 0.65f);
++-                if (gradient == null || gradientColor != buttonColor || gradientRadius != radius) {
+++                if (gradient == null || gradientColor != buttonColor || xg_gradientCenterColor != centerColor || gradientRadius != radius) {
++                     gradientColor = buttonColor;
+++                    xg_gradientCenterColor = centerColor;
++                     gradientRadius = radius;
++-                    gradient = new RadialGradient(0, 0, radius, Theme.multAlpha(buttonColor, 0.8f), buttonColor, Shader.TileMode.CLAMP);
+++                    gradient = new RadialGradient(0, 0, radius, centerColor, buttonColor, Shader.TileMode.CLAMP);
++                 }
++                 canvas.save();
++                 canvas.translate((left + right) / 2f, (top + bottom) / 2f);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
@@ -133,7 +180,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalle
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
-@@ -377,7 +377,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -378,7 +378,7 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
      public void setAlpha(float alpha) {
          super.setAlpha(alpha);
          if (blurView != null) {
@@ -142,7 +189,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -483,10 +483,11 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
+@@ -484,10 +484,11 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
              isSwipingViewPager = true;
              scrolledByUser = true;
              downPoint.set(ev.getX(), ev.getY());
@@ -173,7 +220,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -1060,6 +1060,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1064,6 +1064,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              blurSizeFraction = value;
              this.avatarScale = avatarScale;
              this.isPulledDown = isPulledDown;
@@ -181,7 +228,7 @@ index 0000000..0000000 100644
          }
  
          public void setRoundRadiusCollapse(int roundRadiusCollapse) {
-@@ -1162,7 +1163,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1166,7 +1167,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  }
              }
  
@@ -190,7 +237,7 @@ index 0000000..0000000 100644
                  canvas.translate(inset, inset + thisHeight);
                  float fraction = !isPulledDown && !blurView.isUsingRenderNode() && avatarsViewPager.getRealPosition() != 0 ? 1f : (1f - blurSizeFraction);
                  blurView.draw(canvas, this, thisWidth - inset * 2f, thisHeight - inset * 2f, true, fraction, alpha);
-@@ -1740,11 +1741,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1445,11 +1446,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          private void updateBackgroundPaint() {
              final int color1 = color1Animated.set(this.color1);
              final int color2 = color2Animated.set(this.color2);
@@ -205,7 +252,7 @@ index 0000000..0000000 100644
              }
              if (buttonsGlass != null) {
                  buttonsGlass.setButtonColor(btnColor, hasColorById);
-@@ -2029,14 +2031,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1700,14 +1702,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              for (int i = 0; i < 2; i++) {
                  if (pressedOverlayAlpha[i] > 0f) {
                      pressedOverlayGradient[i].setAlpha((int) (pressedOverlayAlpha[i] * 255));
@@ -225,7 +272,7 @@ index 0000000..0000000 100644
  
              int count = avatarsViewPager.getRealCount();
              selectedPosition = avatarsViewPager.getRealPosition();
-@@ -3610,6 +3615,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -3270,6 +3275,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                          if (giftsView != null) {
                              giftsView.setExpandProgress(1f);
                          }
@@ -233,7 +280,7 @@ index 0000000..0000000 100644
                          if (actionsView != null) {
                              actionsView.setParentExpanded(1f);
                          }
-@@ -12356,7 +12362,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12093,7 +12099,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              actionsView.clipHeight = -1;
              float bottom = extraHeight + newTop - dp(hasMusic || hasBalance ? 25 : 0);
              float height = Math.min(dp(74), bottom - newTop);
@@ -242,7 +289,7 @@ index 0000000..0000000 100644
          }
  
          if (callToActionItem != null && callToActionItem.getTag() != null) {
-@@ -12390,7 +12396,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12127,7 +12133,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  //            musicView.clipHeight = -1;
              float bottom = extraHeight + newTop + dp(74);
              float height = Math.min(getActionsExtraHeight(), bottom - newTop);

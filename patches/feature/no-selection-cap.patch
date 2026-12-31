@@ -1,18 +1,30 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Tue, 26 May 2026 21:05:23 +0400
-Subject: remove 100 messages selection cap + add 100-batching when deleting messages
+Date: Thu, 31 Dec 2026 13:48:53 +0000
+Subject: feature/no-selection-cap.patch
 
 ---
- .../org/telegram/messenger/MessagesController.java |  9 +++++++++
- .../main/java/org/telegram/ui/ChatActivity.java    | 14 +-------------
- 2 files changed, 10 insertions(+), 13 deletions(-)
+ .../messenger/MessagesController.java         |  9 ++++++++
+ .../ui/Adapters/DialogsSearchAdapter.java.rej | 19 -----------------
+ .../telegram/ui/Cells/SessionCell.java.rej    | 13 ------------
+ .../java/org/telegram/ui/ChatActivity.java    | 14 +------------
+ .../org/telegram/ui/ChatActivity.java.rej     | 15 +++++++++++++
+ .../ui/Components/SharedMediaLayout.java.rej  | 21 -------------------
+ .../org/telegram/ui/LogoutActivity.java.rej   | 11 ----------
+ .../ui/PrivacyControlActivity.java.rej        | 19 -----------------
+ 8 files changed, 25 insertions(+), 96 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java.rej
+ create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -7432,6 +7432,15 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -7460,6 +7460,15 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, boolean forAll, int mode, boolean cacheOnly, long taskId, TLObject taskRequest, int topicId, boolean movedToScheduled, int movedToScheduledMessageId) {
@@ -28,14 +40,58 @@ index 0000000..0000000 100644
          final boolean scheduled = mode == ChatActivity.MODE_SCHEDULED;
          final boolean quickReplies = mode == ChatActivity.MODE_QUICK_REPLIES;
          final boolean welcomeMessages = mode == ChatActivity.MODE_WELCOME_MESSAGES;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java.rej
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java
+-@@ -468,6 +470,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+-
+-                         for (int a = 0; a < res.messages.size(); a++) {
+-                             TLGen_Message message = res.messages.get(a);
+-                             long did = MessageObject.getDialogId(message);
+-+                            if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, did)) continue;
+-                             int maxId = MessagesController.getInstance(currentAccount).deletedHistory.get(did);
+-                             if (maxId != 0 && message.id <= maxId) {
+-                                 continue;
+-@@ -626,6 +629,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+-
+-                         for (int a = 0; a < res.messages.size(); a++) {
+-                             TLGen_Message message = res.messages.get(a);
+-                             long did = MessageObject.getDialogId(message);
+-+                            if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, did)) continue;
+-                             int maxId = MessagesController.getInstance(currentAccount).deletedHistory.get(did);
+-                             if (maxId != 0 && message.id <= maxId) {
+-                                 continue;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java.rej
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java
+-@@ -254,6 +254,10 @@ public class SessionCell extends FrameLayout {
+-
+-             stringBuilder.append(session.app_name);
+-             stringBuilder.append(" ").append(session.app_version);
+- 
+-+            if (session.current && com.xgram.helpers.security.ParanoiaHelper.isDisguised()) {
+-+                stringBuilder = new StringBuilder("Telegram Android " + com.xgram.helpers.update.UpdateHelper.getStockVersionName());
+-+            }
+-+
+-             detailTextView.setText(stringBuilder);
+-         } else if (object instanceof TLGen_WebAuthorization) {
+-             TLGen_WebAuthorization session = (TLGen_WebAuthorization) object;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -1835,11 +1835,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -1843,11 +1843,7 @@ public class ChatActivity extends BaseFragment implements
                          return;
                      }
-                     if (messageObject.contentType == 0) {
+                     if (messageObject.contentType == ChatItemType.MESSAGE) {
 -                        if (selected && selectedMessagesIds[0].size() + selectedMessagesIds[1].size() >= 100) {
 -                            limitReached = true;
 -                        } else {
@@ -45,7 +101,7 @@ index 0000000..0000000 100644
                          RecyclerView.ViewHolder holder = chatListView.findViewHolderForAdapterPosition(position);
                          if (holder != null && holder.itemView instanceof ChatMessageCell) {
                              processRowSelect(holder.itemView, false, x, y);
-@@ -20609,14 +20605,6 @@ public class ChatActivity extends BaseFragment implements
+@@ -20959,14 +20955,6 @@ public class ChatActivity extends BaseFragment implements
                      }
                  }
              } else {
@@ -60,3 +116,93 @@ index 0000000..0000000 100644
                  selectedMessagesIds[index].put(messageObject.getId(), messageObject);
                  if (!isReport()) {
                      if ((messageObject.type == MessageObject.TYPE_TEXT || messageObject.isAnimatedEmoji() || messageObject.caption != null) && !(messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+@@ -0,0 +1,15 @@
++diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++@@ -1835,11 +1835,7 @@ public class ChatActivity extends BaseFragment implements
++
++                         return;
++                     }
++                     if (messageObject.contentType == 0) {
++-                        if (selected && selectedMessagesIds[0].size() + selectedMessagesIds[1].size() >= 100) {
++-                            limitReached = true;
++-                        } else {
++-                            limitReached = false;
++-                        }
+++                        limitReached = false;
++                         RecyclerView.ViewHolder holder = chatListView.findViewHolderForAdapterPosition(position);
++                         if (holder != null && holder.itemView instanceof ChatMessageCell) {
++                             processRowSelect(holder.itemView, false, x, y);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
+-@@ -1690,7 +1690,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+-
+-             this.initialTab = TAB_BOT_PREVIEWS;
+-         } else if (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) {
+-             this.initialTab = TAB_STORIES;
+--        } else if (main_tab instanceof TLGen_ProfileTab && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+-+        } else if (main_tab instanceof TLGen_ProfileTab && (userInfo != null && userInfo.stories_pinned_available && !com.xgram.helpers.security.ParanoiaHelper.hidesStoriesOf(parent.getCurrentAccount(), userInfo.id) || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+-             this.initialTab = TAB_STORIES;
+-         } else if (main_tab instanceof TLGen_ProfileTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
+-             this.initialTab = TAB_GIFTS;
+-@@ -1704,7 +1704,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+-
+-             this.initialTab = TAB_AUDIO;
+-         } else if (main_tab instanceof TLGen_ProfileTab && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
+-             this.initialTab = TAB_VOICE;
+--        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+-+        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stories_pinned_available && !com.xgram.helpers.security.ParanoiaHelper.hidesStoriesOf(parent.getCurrentAccount(), userInfo.id) || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+-             this.initialTab = getInitialTab();
+-         } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
+-             this.initialTab = TAB_GIFTS;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+-@@ -203,7 +203,7 @@ public class LogoutActivity extends BaseFragment {
+-
+-         GramWallet.ensureLocalWalletBalances(currentAccount, () -> {
+-             progressDialog.dismiss();
+-             long localGramBalance = 0L;
+--            if (MessagesController.getInstance(currentAccount).config.walletAvailable.get()) {
+-+            if (MessagesController.getInstance(currentAccount).config.walletAvailableServer.get()) {
+-                 final GramWallet wallet = GramWallet.getInstance(currentAccount);
+-                 if (wallet.getBalance() > 0 && !wallet.isBackupEnabled() && !wallet.cantAccessWallet()) {
+-                     localGramBalance += wallet.getBalance();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java.rej
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java
+-@@ -959,6 +959,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
+-
+-                 Collections.sort(currentPlus);
+-                 if (!initialPlus.equals(currentPlus)) {
+-                     done[0] = false;
+-+                    com.xgram.helpers.security.ParanoiaHelper.restorePrivacyExceptions(currentAccount, ContactsController.PRIVACY_RULES_TYPE_NO_PAID_MESSAGES, currentPlus, currentMinus);
+-                     TLMethod_account_setPrivacy req = new TLMethod_account_setPrivacy();
+-                     req.key = new TLGen_InputPrivacyKey();
+-                     req.rules.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+-@@ -1098,6 +1100,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
+-
+-         } else {
+-             req.key = new TLGen_InputPrivacyKey();
+-         }
+-+        com.xgram.helpers.security.ParanoiaHelper.restorePrivacyExceptions(currentAccount, rulesType, currentPlus, currentMinus);
+-         if (currentType != 0 && currentPlus.size() > 0) {
+-             TLGen_InputPrivacyRule_inputPrivacyValueAllowUsers usersRule = new TLGen_InputPrivacyRule_inputPrivacyValueAllowUsers();
+-             TLGen_InputPrivacyRule_inputPrivacyValueAllowChatParticipants chatsRule = new TLGen_InputPrivacyRule_inputPrivacyValueAllowChatParticipants();

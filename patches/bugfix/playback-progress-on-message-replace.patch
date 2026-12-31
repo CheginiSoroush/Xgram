@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 26 Aug 2026 19:55:29 +0400
-Subject: persist playback position when message object is replaced (e.g. first reaction)
+Date: Thu, 31 Dec 2026 14:37:31 +0000
+Subject: bugfix/playback-progress-on-message-replace.patch
 
 ---
  .../src/main/java/org/telegram/ui/ChatActivity.java        | 7 +++++++
@@ -11,10 +11,10 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -28470,6 +28470,13 @@ public class ChatActivity extends BaseFragment implements
-             com.xgram.helpers.translate.TranslateHelper.carryTranslation(old, messageObject);
+@@ -28901,6 +28901,13 @@ public class ChatActivity extends BaseFragment implements
  
              addToPolls(messageObject, old);
+             MessageObject.keepViaBot(old.messageOwner, messageObject.messageOwner);
 +            if (MediaController.getInstance().isPlayingMessage(messageObject)) {
 +                MessageObject player = MediaController.getInstance().getPlayingMessageObject();
 +                messageObject.audioProgress = player.audioProgress;
@@ -22,6 +22,6 @@ index 0000000..0000000 100644
 +                messageObject.audioPlayerDuration = player.audioPlayerDuration;
 +                messageObject.bufferedProgress = player.bufferedProgress;
 +            }
-             if (old.richCheckboxEcho && messageObject.type == MessageObject.TYPE_ARTICLE && old.richLayout != null && messageObject.messageOwner != null) {
-                 messageObject.richLayout = old.richLayout;
-                 messageObject.messageOwner.rich_message = old.messageOwner.rich_message;
+             if (old.messageOwner.voiceTranscriptionExpanded && messageObject.hasSavedTranscription()) {
+                 // transcribed (or opened) by hand, then the message came with that text saved in it: it stays as it is
+                 // shown, not collapsed into the "Show transcript" preview

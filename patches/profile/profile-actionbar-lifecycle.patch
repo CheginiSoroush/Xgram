@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sun, 16 Aug 2026 19:48:50 +0300
-Subject: Fix profile crashes and shared media scroll
+Date: Thu, 31 Dec 2026 14:30:53 +0000
+Subject: profile/profile-actionbar-lifecycle.patch
 
 ---
  .../src/main/java/org/telegram/ui/ProfileActivity.java | 10 ++++++++--
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -2222,7 +2222,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1893,7 +1893,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  if (target == listView && sharedMediaLayoutAttached) {
                      RecyclerListView innerListView = sharedMediaLayout.getCurrentListView();
                      int top = sharedMediaLayout.getTop();
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
                          consumed[1] = dyUnconsumed;
                          innerListView.scrollBy(0, dyUnconsumed);
                      }
-@@ -4743,6 +4743,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -4400,6 +4400,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                  return 0;
              }
  
@@ -33,7 +33,7 @@ index 0000000..0000000 100644
              @Override
              protected void onMoveAnimationUpdate(RecyclerView.ViewHolder holder) {
                  super.onMoveAnimationUpdate(holder);
-@@ -12271,7 +12277,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -12010,7 +12016,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              avatarsViewPager.setPadding(0, 0, 0, getActionsExtraHeight());
          }
          if (isPulledDown && listView != null) {

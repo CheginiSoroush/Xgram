@@ -1,17 +1,19 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 20 Aug 2026 00:27:43 +0300
-Subject: Remove the local storage cap on favorite stickers and GIFs
+Date: Thu, 31 Dec 2026 14:30:54 +0000
+Subject: media/unlimited-fav-stickers.patch
 
 ---
  .../org/telegram/messenger/MediaDataController.java | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../org/telegram/ui/Cells/ChatMessageCell.java.rej  | 11 -----------
+ 2 files changed, 8 insertions(+), 16 deletions(-)
+ delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
-@@ -1004,7 +1004,7 @@ public class MediaDataController extends BaseController {
+@@ -1001,7 +1001,7 @@ public class MediaDataController extends BaseController {
                      AndroidUtilities.runOnUIThread(() -> getMediaDataController().loadRecents(MediaDataController.TYPE_FAVE, false, false, true));
                  }
              });
@@ -20,7 +22,7 @@ index 0000000..0000000 100644
          } else {
              if (type == TYPE_IMAGE && remove) {
                  NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REMOVED_FROM_RECENT);
-@@ -1118,7 +1118,7 @@ public class MediaDataController extends BaseController {
+@@ -1115,7 +1115,7 @@ public class MediaDataController extends BaseController {
          if (!found) {
              recentGifs.add(0, document);
          }
@@ -29,16 +31,16 @@ index 0000000..0000000 100644
              TLRPC.Document old = recentGifs.remove(recentGifs.size() - 1);
              getMessagesStorage().getStorageQueue().postRunnable(() -> {
                  try {
-@@ -2022,7 +2022,7 @@ public class MediaDataController extends BaseController {
+@@ -2019,7 +2019,7 @@ public class MediaDataController extends BaseController {
                      ArrayList<TLRPC.Document> arrayList = null;
-                     if (response instanceof TLRPC.TL_messages_savedGifs) {
-                         TLRPC.TL_messages_savedGifs res = (TLRPC.TL_messages_savedGifs) response;
+                     if (response instanceof TLGen_messages_SavedGifs_savedGifs) {
+                         TLGen_messages_SavedGifs_savedGifs res = (TLGen_messages_SavedGifs_savedGifs) response;
 -                        arrayList = res.gifs;
 +                        arrayList = com.xgram.helpers.FaveStickersHelper.mergeWithLocal(res.gifs, recentGifs);
                      }
                      processLoadedRecentDocuments(type, arrayList, true, 0, true);
                  });
-@@ -2066,6 +2066,9 @@ public class MediaDataController extends BaseController {
+@@ -2063,6 +2063,9 @@ public class MediaDataController extends BaseController {
                              arrayList = res.stickers;
                          }
                      }
@@ -48,7 +50,7 @@ index 0000000..0000000 100644
                      processLoadedRecentDocuments(type, arrayList, false, 0, true);
                  });
              }
-@@ -2093,12 +2096,12 @@ public class MediaDataController extends BaseController {
+@@ -2090,12 +2093,12 @@ public class MediaDataController extends BaseController {
                      SQLiteDatabase database = getMessagesStorage().getDatabase();
                      int maxCount;
                      if (gif) {
@@ -63,3 +65,20 @@ index 0000000..0000000 100644
                          } else {
                              maxCount = getMessagesController().maxRecentStickersCount;
                          }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+deleted file mode 100644
+index 0000000..0000000
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+-@@ -11265,6 +11265,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+-
+-             (
+-                 UserConfig.getInstance(currentAccount).isPremium()
+-                 ||
+-+                com.xgram.XgConfig.AI_TRANSCRIBE_ENABLED.getValue()
+-+                ||
+-                 TranscribeButton.isFreeTranscribeInChat(currentMessageObject)
+-                 ||
+-                 TranscribeButton.useLocal(currentMessageObject) // [DICTATION]

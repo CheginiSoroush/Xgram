@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 9 Oct 2026 12:16:28 +0300
-Subject: app icon picker
+Date: Thu, 31 Dec 2026 15:17:00 +0000
+Subject: appearance/app-icon-picker.patch
 
 ---
  .../main/java/org/telegram/ui/ThemeActivity.java  | 15 ++++++++++-----
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java b/TM
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
-@@ -779,9 +779,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+@@ -1099,9 +1099,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
              chatListRow = rowCount++;
              chatListInfoRow = rowCount++;
  
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
  
              swipeGestureHeaderRow = rowCount++;
              swipeGestureRow = rowCount++;
-@@ -1001,8 +1001,12 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+@@ -1321,8 +1321,12 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                  listAdapter.notifyItemChanged(themeAccentListRow, new Object());
              }
          } else if (id == NotificationCenter.showBulletin) {
@@ -38,7 +38,7 @@ index 0000000..0000000 100644
              }
          } else if (id == NotificationCenter.themeListUpdated) {
              updateRows(true);
-@@ -2569,7 +2573,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+@@ -2904,7 +2908,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                      view = new RadioButtonCell(mContext);
                      break;
                  case TYPE_APP_ICON:

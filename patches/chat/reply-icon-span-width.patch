@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Fri, 21 Aug 2026 14:35:53 +0300
-Subject: Fix reply-header icon span reserving less width than it draws
+Date: Thu, 31 Dec 2026 14:30:55 +0000
+Subject: chat/reply-icon-span-width.patch
 
 ---
  .../src/main/java/org/telegram/messenger/MessageObject.java  | 5 ++++-
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-@@ -13040,7 +13040,10 @@ public class MessageObject {
+@@ -13278,7 +13278,10 @@ public class MessageObject {
          if (userSpan[a] == null) {
              userSpan[a] = new SpannableStringBuilder("u");
              ColoredImageSpan span = new ColoredImageSpan(R.drawable.mini_reply_user);

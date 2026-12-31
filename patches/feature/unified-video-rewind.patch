@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Mon, 3 Aug 2026 15:41:47 +0400
-Subject: Always use the modern rewind UI in the video player.
+Date: Thu, 31 Dec 2026 14:28:40 +0000
+Subject: feature/unified-video-rewind.patch
 
 ---
  .../main/java/org/telegram/ui/PhotoViewer.java   | 16 ++--------------
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -21164,20 +21164,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -21200,20 +21200,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
              }
              float x = longPressX;
              int width = getContainerViewWidth();

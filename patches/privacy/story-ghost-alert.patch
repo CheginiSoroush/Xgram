@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.jav
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
-@@ -376,6 +376,9 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -377,6 +377,9 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
              doOnAnimationReadyRunnables.clear();
              return;
          }

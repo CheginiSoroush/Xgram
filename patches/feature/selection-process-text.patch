@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Wed, 28 Oct 2026 17:33:08 +0400
-Subject: actions from other apps in message text selection menu
+Date: Thu, 31 Dec 2026 15:26:01 +0000
+Subject: feature/selection-process-text.patch
 
 ---
  TMessagesProj/src/main/AndroidManifest.xml                | 8 ++++++++

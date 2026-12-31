@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -4886,7 +4886,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -5195,7 +5195,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                          com.xgram.helpers.chat.IosInputGlass.drawCorner(canvas, xg_glass.voice, getMeasuredWidth(), getMeasuredHeight(), DEFAULT_HEIGHT, s * audioVideoSendButton.getAlpha(), audioVideoSendButton.getScaleX());
                      } else {
                          final float r = dpf2(19);
@@ -23,7 +23,7 @@ index 0000000..0000000 100644
                          final float margin = dpf2(3);
                          final float height = dpf2(38);
                          final float width = dpf2(38);
-@@ -15626,7 +15626,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17307,7 +17307,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          if (!isIosInputAppearance() && (audioVideoButtonContainerForbidden || com.xgram.helpers.theme.NonIslandHelper.chatElements())) {
              return getThemedColor(Theme.key_glass_defaultIcon);
          }
@@ -32,7 +32,7 @@ index 0000000..0000000 100644
      }
  
      private void updateAudioVideoSendButtonColor() {
-@@ -20999,10 +20999,26 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -22746,10 +22746,26 @@ public class ChatActivityEnterView extends FrameLayout implements
  
          private int drawableColor, inactiveDrawableColor, drawableInverseColor;
  
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
              if (color != drawableColor || c != inactiveDrawableColor || inverseColor != drawableInverseColor) {
                  drawableColor = color;
                  inactiveDrawableColor = c;
-@@ -21011,7 +21027,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -22758,7 +22774,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                  inactiveDrawable.setColorFilter(new PorterDuffColorFilter(Color.argb(0xb4, Color.red(c), Color.green(c), Color.blue(c)), PorterDuff.Mode.SRC_IN));
                  drawableInverse.setColorFilter(new PorterDuffColorFilter(inverseColor, PorterDuff.Mode.SRC_IN));
              }
@@ -76,7 +76,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MessageSendPreview.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MessageSendPreview.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MessageSendPreview.java
-@@ -1321,6 +1321,10 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
+@@ -1322,6 +1322,10 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
                  return anchorSendButton.shouldDrawInternalCircle() || anchorSendButton.getActionBubbleColorProvider() == null;
              }
              @Override
@@ -91,7 +91,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java b/TM
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
-@@ -1001,7 +1001,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
+@@ -1002,7 +1002,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
                  return !com.xgram.helpers.chat.IosInputHelper.isAppearance();
              }
          };

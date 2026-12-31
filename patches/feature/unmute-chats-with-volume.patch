@@ -11,10 +11,10 @@ existing launch volume branch, shows the standard unmute bulletin
  2 files changed, 19 insertions(+)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-index 5d4288fd0..a1a799e37 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -33577,6 +33577,22 @@ public class ChatActivity extends BaseFragment implements
+@@ -34008,6 +34008,22 @@ public class ChatActivity extends BaseFragment implements
          return true;
      }
  
@@ -38,10 +38,10 @@ index 5d4288fd0..a1a799e37 100644
      public void onConfigurationChanged(android.content.res.Configuration newConfig) {
          fixLayout();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 9f4a3bdc4..be5a17738 100644
+index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -8825,6 +8825,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -8959,6 +8959,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                      if (!resumed && com.xgram.XgConfig.UNMUTE_VIDEOS_WITH_VOLUME.getValue() && ((ChatActivity) fragment).xgMaybeUnmuteMutedVideo()) {
                          return true;
                      }

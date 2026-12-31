@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Sat, 29 Aug 2026 10:37:17 +0300
-Subject: Bypass GIF-only chat restrictions by sending as video
+Date: Thu, 31 Dec 2026 14:39:53 +0000
+Subject: media/gif-restriction-bypass.patch
 
 ---
  .../main/java/org/telegram/messenger/SendMessagesHelper.java | 5 +++++
@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelp
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-@@ -2080,6 +2080,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
+@@ -2079,6 +2079,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
          if (document == null) {
              return;
          }

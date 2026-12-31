@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 21 May 2026 02:21:56 +0400
-Subject: support patch for material 3 stylized switches and fabs
+Date: Thu, 31 Dec 2026 13:41:44 +0000
+Subject: feature/md3-components.patch
 
 ---
  .../java/org/telegram/ui/Cells/AvailableReactionCell.java | 2 +-
@@ -41,7 +41,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
-@@ -212,7 +212,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
+@@ -216,7 +216,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
              valueImageView.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(height, MeasureSpec.AT_MOST));
          }
          if (checkBox != null) {

@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-@@ -4095,11 +4095,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+@@ -3997,11 +3997,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                      public void onVisualizerUpdate(boolean playing, boolean animate, float[] values) {
                          Theme.getCurrentAudiVisualizerDrawable().setWaveform(playing, animate, values);
                          com.xgram.helpers.profile.IosProfileMusic.onVisualizer(playing, values);

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 13 Aug 2026 00:50:48 +0400
-Subject: proper edge-to-edge for instant view
+Date: Thu, 31 Dec 2026 14:33:01 +0000
+Subject: bugfix/edge-to-edge-iv.patch
 
 ---
  .../telegram/ui/ActionBar/ActionBarLayout.java | 18 ++++++++++--------
@@ -13,7 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
-@@ -268,6 +268,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+@@ -269,6 +269,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                  drawerLayoutContainer.getInternalNavbarPaint().getColor() :
                  Theme.getColor(Theme.key_windowBackgroundGray);
  
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
              if (this == sheetContainer) {
                  final float hasSheets = hasSheetsAnimator.set(sheetFragment != null && sheetFragment.hasSheet());
                  if (hasSheets > 0) {
-@@ -277,26 +278,27 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+@@ -278,26 +279,27 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                  final BaseFragment fragment = getLastFragment();
                  if (fragment != null && !fragment.inPreviewMode) {
                      boolean drawNavbar = false;
@@ -56,7 +56,7 @@ index 0000000..0000000 100644
          }
  
          private void drawInsets(Canvas canvas, int color, boolean drawNavigationBar) {
-@@ -353,7 +355,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+@@ -354,7 +356,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                  View child = getChildAt(a);
                  if (!(child instanceof ActionBar)) {
                      if (child instanceof BaseFragment.AttachedSheetWindow) {
@@ -69,7 +69,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
-@@ -143,7 +143,11 @@ public abstract class BaseFragment {
+@@ -146,7 +146,11 @@ public abstract class BaseFragment {
          }
      }
  
@@ -86,7 +86,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java b/TM
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
-@@ -4352,6 +4352,9 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -4353,6 +4353,9 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
          }
          bulletinContainer = new FrameLayout(activity);
          containerView.addView(bulletinContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, !BOTTOM_ACTION_BAR && sheet != null && !sheet.halfSize() ? 56 : 0, 0, BOTTOM_ACTION_BAR && sheet != null && !sheet.halfSize() ? 24 : 0));
@@ -96,7 +96,7 @@ index 0000000..0000000 100644
  
          headerPaint.setColor(0xff000000);
          statusBarPaint.setColor(0xff000000);
-@@ -4991,8 +4994,14 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -4992,8 +4995,14 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
          searchPanel.setClickable(true);
          searchPanel.setPadding(0, dp(3), 0, 0);
          containerView.addView(searchPanel, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 51, Gravity.BOTTOM));
@@ -111,7 +111,7 @@ index 0000000..0000000 100644
              searchPanel.setTranslationY((searchPanelTranslation = -keyboardHeight) + dp(51) * (1f - searchPanelAlpha));
          });
  
-@@ -15071,7 +15080,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -15072,7 +15081,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
              if (BOTTOM_ACTION_BAR) {
                  listView.setPadding(0, (int) (AndroidUtilities.statusBarHeight * 1.25f), 0, dp(24));
              } else {
@@ -120,7 +120,7 @@ index 0000000..0000000 100644
                  listView.setTopGlowOffset(dp(56));
              }
              ((DefaultItemAnimator) listView.getItemAnimator()).setDelayAnimations(false);
-@@ -15109,7 +15118,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -15110,7 +15119,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                      ignoreLayout = true;
                      setOffsetY(MeasureSpec.getSize(heightMeasureSpec) * .4f);
                      ignoreLayout = false;
@@ -129,7 +129,7 @@ index 0000000..0000000 100644
                  }
                  @Override
                  public void requestLayout() {
-@@ -16352,6 +16361,11 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
+@@ -16353,6 +16362,11 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                  super(context);
              }
  

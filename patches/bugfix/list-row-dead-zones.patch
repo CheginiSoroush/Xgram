@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
-Date: Thu, 23 Jul 2026 07:36:20 +0400
-Subject: fix dead zones in list rows from hidden clickable children.
+Date: Thu, 31 Dec 2026 14:16:00 +0000
+Subject: bugfix/list-row-dead-zones.patch
 
 ---
  .../src/main/java/org/telegram/ui/Cells/UserCell.java          | 1 +
@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java b/T
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java
-@@ -326,6 +326,7 @@ public class UserCell extends FrameLayout implements NotificationCenter.Notifica
+@@ -327,6 +327,7 @@ public class UserCell extends FrameLayout implements NotificationCenter.Notifica
              adminTextView.setTranslationX(0);
              adminTextView.setBackground(null);
              adminTextView.setOnClickListener(onClick);

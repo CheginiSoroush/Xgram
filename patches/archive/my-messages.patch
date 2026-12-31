@@ -11,12 +11,12 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -12372,7 +12372,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -12465,7 +12465,7 @@ public class ChatActivity extends BaseFragment implements
          }
      }
  
--    private void searchUserMessages(TLRPC.User user, TLRPC.Chat chat) {
-+    public void searchUserMessages(TLRPC.User user, TLRPC.Chat chat) {
+-    private void searchUserMessages(TLGen_User user, TLGen_Chat chat) {
++    public void searchUserMessages(TLGen_User user, TLGen_Chat chat) {
          searchingUserMessages = user;
          searchingChatMessages = chat;
          if (searchItem == null || mentionContainer == null || searchingUserMessages == null && searchingChatMessages == null) {
