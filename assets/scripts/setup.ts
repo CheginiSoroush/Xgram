@@ -25,6 +25,7 @@ import {
   step,
   success,
   syncSubmodules,
+  warn,
 } from './lib.js'
 import { svgBodyToVectorDrawable } from './svg-to-vector.js'
 
@@ -303,6 +304,19 @@ if (!pluginless) await cd(worktreeDir)`git config submodule.TMessagesProj_App/jn
 await cd(worktreeDir)`git config submodule.TMessagesProj/jni/wallet-engine.ignore dirty`
 const linkedAny = await linkForkSource(worktreeDir, pluginless)
 const generatedAny = await generateIconDrawables(worktreeDir)
-const generatedTl = pluginless ? false : await generateTl()
+// xgram: upstream 13.5.0 replaced the hand-written TL classes with build-time codegen
+// (TMessagesProj/src/main/tlgen + the buildSrc tlgen plugin reading TMessagesProj_AppTests/tlscheme
+// dumps). generate-tl still parses the legacy java sources, which now hold almost nothing, so it
+// would fail its sanity floors on every setup. Until it learns the tlscheme dumps, skip it and
+// keep the committed sdk tables instead of failing the whole setup.
+const tlgenCodegen = await fs.stat(join(worktreeDir, 'TMessagesProj/src/main/tlgen/README.md')).catch(() => null)
+let generatedTl = false
+if (!pluginless) {
+  if (tlgenCodegen) {
+    warn('generate-tl skipped: upstream 13.5.0 generates the TL classes at build time (src/main/tlgen); the committed sdk tables are shipped as-is until generate-tl learns the tlscheme dumps')
+  } else {
+    generatedTl = await generateTl()
+  }
+}
 const generatedGrants = pluginless ? false : await generateGrants()
 success(configuredBuild || taggedCache || linkedAny || generatedAny || generatedTl || generatedGrants || syncedSubmodules || patchedSubmodules || vendoredCrates ? 'Setup complete' : 'Up to date')
