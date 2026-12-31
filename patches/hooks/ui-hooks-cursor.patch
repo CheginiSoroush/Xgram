@@ -11,8 +11,10 @@ glow line per the declarative spec (stage D, 30/s throttled)
  .gitmodules                                   |   3 +
  .gitmodules.rej                               | 149 ------------------
  .../ui/Components/EditTextEffects.java        |   4 +
- 3 files changed, 7 insertions(+), 149 deletions(-)
+ TMessagesProj_App/jni/lsplant                 |   1 +
+ 4 files changed, 8 insertions(+), 149 deletions(-)
  delete mode 100644 .gitmodules.rej
+ create mode 160000 TMessagesProj_App/jni/lsplant
 
 diff --git a/.gitmodules b/.gitmodules
 index 0000000..0000000 100644
@@ -202,3 +204,10 @@ index 0000000..0000000 100644
      }
  
      public void updateAnimatedEmoji(boolean force) {
+diff --git a/TMessagesProj_App/jni/lsplant b/TMessagesProj_App/jni/lsplant
+new file mode 160000
+index 0000000..0000000
+--- /dev/null
++++ b/TMessagesProj_App/jni/lsplant
+@@ -0,0 +1 @@
++Subproject commit 61e10e51eb99dca00dd873f48c28a674dd2b4c4c
