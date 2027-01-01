@@ -22,7 +22,7 @@ index 0000000..0000000 100644
          deleteMessages(messages, randoms, encryptedChat, dialogId, forAll, mode, cacheOnly, taskId, taskRequest, topicId, false, 0);
      }
  
-+    public void deleteMessagesFromUser(ArrayList<Integer> messages, ArrayList<Long> randoms, TLGen_EncryptedChat encryptedChat, long dialogId, int topicId, boolean forAll, int mode) {
++    public void deleteMessagesFromUser(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, int topicId, boolean forAll, int mode) {
 +        deleteMessages(messages, randoms, encryptedChat, dialogId, forAll, mode, false, 0, null, topicId, false, 0, true);
 +    }
 +
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
 +        deleteMessages(messages, randoms, encryptedChat, dialogId, forAll, mode, cacheOnly, taskId, taskRequest, topicId, movedToScheduled, movedToScheduledMessageId, false);
 +    }
 +
-+    public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLGen_EncryptedChat encryptedChat, long dialogId, boolean forAll, int mode, boolean cacheOnly, long taskId, TLObject taskRequest, int topicId, boolean movedToScheduled, int movedToScheduledMessageId, boolean userInitiated) {
++    public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, boolean forAll, int mode, boolean cacheOnly, long taskId, TLObject taskRequest, int topicId, boolean movedToScheduled, int movedToScheduledMessageId, boolean userInitiated) {
          // xg_ chunk to dodge server 100-id limit on TL_*_deleteMessages; secret-chat randoms only travel with first chunk
          if (taskId == 0 && taskRequest == null && !cacheOnly && messages != null && messages.size() > 100) {
              int total = messages.size();

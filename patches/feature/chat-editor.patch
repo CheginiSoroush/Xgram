@@ -49,7 +49,7 @@ index 0000000..0000000 100644
                  count++;
              }
 +            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-+                TLGen_ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
++                TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
 +                if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin || channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
 +                    count++;
 +                }

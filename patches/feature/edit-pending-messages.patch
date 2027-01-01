@@ -150,7 +150,7 @@ index 0000000..0000000 100644
      private final HashMap<String, ArrayList<DelayedMessage>> delayedMessages = new HashMap<>();
      private final SparseArray<MessageObject> unsentMessages = new SparseArray<>();
 -    private final SparseArray<TLRPC.Message> sendingMessages = new SparseArray<>();
-+    public final SparseArray<TLGen_Message> sendingMessages = new SparseArray<>();
++    public final SparseArray<TLRPC.Message> sendingMessages = new SparseArray<>();
      private final SparseArray<TLRPC.Message> editingMessages = new SparseArray<>();
      private final SparseArray<TLRPC.Message> uploadMessages = new SparseArray<>();
      private final LongSparseArray<Integer> sendingMessagesIdDialogs = new LongSparseArray<>();

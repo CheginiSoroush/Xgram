@@ -50,7 +50,7 @@ index 0000000..0000000
 -@@ -468,6 +470,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 -
 -                         for (int a = 0; a < res.messages.size(); a++) {
--                             TLGen_Message message = res.messages.get(a);
+-                             TLRPC.Message message = res.messages.get(a);
 -                             long did = MessageObject.getDialogId(message);
 -+                            if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, did)) continue;
 -                             int maxId = MessagesController.getInstance(currentAccount).deletedHistory.get(did);
@@ -59,7 +59,7 @@ index 0000000..0000000
 -@@ -626,6 +629,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 -
 -                         for (int a = 0; a < res.messages.size(); a++) {
--                             TLGen_Message message = res.messages.get(a);
+-                             TLRPC.Message message = res.messages.get(a);
 -                             long did = MessageObject.getDialogId(message);
 -+                            if (com.xgram.helpers.security.ParanoiaHelper.isHidden(currentAccount, did)) continue;
 -                             int maxId = MessagesController.getInstance(currentAccount).deletedHistory.get(did);

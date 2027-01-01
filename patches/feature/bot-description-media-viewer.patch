@@ -82,7 +82,7 @@ index 0000000..0000000 100644
                  };
 +                ((BotHelpCell) view).xg_onPhotoClick = () -> com.xgram.helpers.chat.BotDescriptionMediaHelper.openMedia(ChatActivity.this, currentUser == null ? null : botInfo.get(currentUser.id), new PhotoViewer.EmptyPhotoViewerProvider() {
 +                    @Override
-+                    public PhotoViewer.PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLGen_FileLocation fileLocation, int index, boolean needPreview, boolean closing) {
++                    public PhotoViewer.PlaceProviderObject getPlaceForPhoto(MessageObject messageObject, TLRPC.FileLocation fileLocation, int index, boolean needPreview, boolean closing) {
 +                        return ChatActivity.this.getPlaceForPhoto(null, null, index, needPreview, true);
 +                    }
 +                });

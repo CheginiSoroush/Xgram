@@ -21,6 +21,7 @@ import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.TLObject
+import org.telegram.tgnet.TLMethod
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_account
@@ -690,7 +691,7 @@ object GhostHelper {
         }
 
         val chat = if (DialogObject.isChatDialog(dialogId)) controller.getChat(-dialogId) else null
-        val req: TLObject = if (chat != null && ChatObject.isChannel(chat)) {
+        val req: TLMethod<*> = if (chat != null && ChatObject.isChannel(chat)) {
             val inputChannel = controller.getInputChannel(-dialogId) ?: return
             TLMethod_channels_readHistory().apply {
                 channel = inputChannel

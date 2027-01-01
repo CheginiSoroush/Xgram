@@ -13,6 +13,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tgnet.TLMethod
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ContentPreviewViewer
@@ -142,7 +143,7 @@ object StickerSendHelper {
     private fun fetchSentMessage(accountId: Int, dialogId: Long, messageId: Int, callback: (TLRPC.Message?) -> Unit) {
         val controller = MessagesController.getInstance(accountId)
         val chat = if (DialogObject.isChatDialog(dialogId)) controller.getChat(-dialogId) else null
-        val req: TLObject = if (ChatObject.isChannel(chat)) {
+        val req: TLMethod<*> = if (ChatObject.isChannel(chat)) {
             TLMethod_channels_getMessages().apply {
                 channel = controller.getInputChannel(-dialogId)
                 id.add(MessagesController.getInputMessage(messageId))

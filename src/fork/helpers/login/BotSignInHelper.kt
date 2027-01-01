@@ -16,6 +16,7 @@ import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.TLGen_auth_Authorization
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.LoginActivity
 
@@ -116,7 +117,7 @@ class BotAuthRequest(private val apiId: Int, private val apiHash: String, privat
     }
 
     override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        TLRPC.auth_Authorization.TLdeserialize(stream, constructor, exception)
+        TLGen_auth_Authorization.TLdeserialize(stream, constructor, exception)
 
     override fun getName(): String = "auth.importBotAuthorization"
 

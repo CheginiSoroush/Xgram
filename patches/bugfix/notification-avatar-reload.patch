@@ -117,7 +117,7 @@ index 0000000..0000000 100644
      }
  
 +    // the system evicts cache files oldest-download-first (noatime), regardless of recent use
-+    private File xg_getAvatarFile(TLGen_FileLocation location, TLObject owner) {
++    private File xg_getAvatarFile(TLRPC.FileLocation location, TLObject owner) {
 +        File file = getFileLoader().getPathToAttach(location, true);
 +        if (!file.exists()) {
 +            ImageLocation imageLocation = ImageLocation.getForUserOrChat(currentAccount, owner, ImageLocation.TYPE_SMALL);

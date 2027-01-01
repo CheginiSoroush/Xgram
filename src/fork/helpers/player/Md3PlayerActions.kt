@@ -28,6 +28,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
@@ -288,7 +289,7 @@ object Md3PlayerActions {
     private fun refetch(messageObject: MessageObject, callback: (MessageObject?) -> Unit) {
         val account = messageObject.currentAccount
         val msgId = messageObject.id
-        val request: TLObject = if (messageObject.dialogId >= 0) {
+        val request: TLMethod<*> = if (messageObject.dialogId >= 0) {
             TLMethod_messages_getMessages().apply { id.add(MessagesController.getInputMessage(msgId)) }
         } else {
             TLMethod_channels_getMessages().apply {

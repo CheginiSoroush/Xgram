@@ -220,7 +220,7 @@ object ProfileHelper {
     @Suppress("DEPRECATION")
     private fun hasRawDialogTheme(currentAccount: Int, dialogId: Long): Boolean {
         val controller = MessagesController.getInstance(currentAccount)
-        val emoticon = if (dialogId >= 0) controller.getUserFull(dialogId)?.theme_emoticon
+        val emoticon = if (dialogId >= 0) (controller.getUserFull(dialogId)?.theme as? TLGen_ChatTheme_chatTheme)?.emoticon
         else controller.getChatFull(-dialogId)?.theme_emoticon
         return !emoticon.isNullOrEmpty()
     }

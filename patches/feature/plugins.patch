@@ -418,7 +418,7 @@ index 0000000..0000000 100644
      }
  
 -    protected TLRPC.Message removeFromSendingMessages(int mid, boolean scheduled) {
-+    public TLGen_Message removeFromSendingMessages(int mid, boolean scheduled) {
++    public TLRPC.Message removeFromSendingMessages(int mid, boolean scheduled) {
          TLRPC.Message message;
          if (mid > 0) {
              message = editingMessages.get(mid);
@@ -465,7 +465,7 @@ index 0000000..0000000 100644
      }
  
 -    private void updateMediaPaths(MessageObject newMsgObj, TLRPC.Message sentMessage, int newMsgId, String originalPath, boolean post, HashMap<String, String> params) {
-+    public void updateMediaPaths(MessageObject newMsgObj, TLGen_Message sentMessage, int newMsgId, String originalPath, boolean post, HashMap<String, String> params) {
++    public void updateMediaPaths(MessageObject newMsgObj, TLRPC.Message sentMessage, int newMsgId, String originalPath, boolean post, HashMap<String, String> params) {
          updateMediaPaths(newMsgObj, sentMessage, newMsgId, Collections.singletonList(originalPath), post, -1, params);
      }
  

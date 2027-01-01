@@ -23,7 +23,7 @@ index 0000000..0000000
 -         if (inputMedia != null) {
 -             TLRPC.TL_messages_uploadMedia req = new TLRPC.TL_messages_uploadMedia();
 -             req.media = inputMedia;
--+            TLGen_Message sendingMessage = null;
+-+            TLRPC.Message sendingMessage = null;
 -             if (message.sendRequest instanceof TLMethod_messages_sendMultiMedia) {
 -                 TLMethod_messages_sendMultiMedia multiMedia = (TLMethod_messages_sendMultiMedia) message.sendRequest;
 -                 req.peer = multiMedia.peer;

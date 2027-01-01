@@ -1340,7 +1340,7 @@ index 0000000..0000000 100644
  
 -    public static TranslateAlert2 showAlert(Context context, BaseFragment fragment, int currentAccount, TLGen_InputPeer peer, int msgId, boolean sum, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLRPC.MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss) {
 -        TranslateAlert2 alert = new TranslateAlert2(context, fromLanguage, toLanguage, text, entities, peer, msgId, sum, null, null) {
-+    public static TranslateAlert2 showAlert(Context context, BaseFragment fragment, int currentAccount, TLGen_InputPeer peer, int msgId, boolean sum, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLGen_MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, String xg_provider) {
++    public static TranslateAlert2 showAlert(Context context, BaseFragment fragment, int currentAccount, TLGen_InputPeer peer, int msgId, boolean sum, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLRPC.MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, String xg_provider) {
 +        TranslateAlert2 alert = new TranslateAlert2(context, fromLanguage, toLanguage, text, entities, peer, msgId, sum, null, xg_provider, null) {
              @Override
              public void dismiss() {

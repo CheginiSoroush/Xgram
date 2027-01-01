@@ -61,7 +61,7 @@ index 0000000..0000000
 +             }
 ++            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
 +             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
-+                 TLGen_Message message;
++                 TLRPC.Message message;
 +                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java b/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
 index 0000000..0000000 100644

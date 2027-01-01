@@ -31,7 +31,7 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    private SQLiteCursor xg_queryTrailingUnsent(String messageSelect, long dialogId, long threadMessageId, int pageMaxId, ArrayList<TLGen_Message> loaded) throws SQLiteException {
++    private SQLiteCursor xg_queryTrailingUnsent(String messageSelect, long dialogId, long threadMessageId, int pageMaxId, ArrayList<TLRPC.Message> loaded) throws SQLiteException {
 +        if (pageMaxId <= 0 || pageMaxId != xg_queryPositiveMessages("max(mid)", dialogId, threadMessageId, 1, Integer.MAX_VALUE)) {
 +            return null;
 +        }
@@ -51,7 +51,7 @@ index 0000000..0000000 100644
 +            }
 +        }
 +        StringBuilder loadedUnsent = new StringBuilder();
-+        for (TLGen_Message message : loaded) {
++        for (TLRPC.Message message : loaded) {
 +            if (message.id < 0) {
 +                if (loadedUnsent.length() > 0) {
 +                    loadedUnsent.append(',');
@@ -167,7 +167,7 @@ index 0000000..0000000 100644
          } else {*/
 +        if (processMessages && load_type == LOAD_FORWARD && !scheduled && !DialogObject.isEncryptedDialog(dialogId)) {
 +            boolean xg_hasPositive = false;
-+            for (TLGen_Message message : res.messages) {
++            for (TLRPC.Message message : res.messages) {
 +                if (message.id > 0 && !MessageObject.isEphemeralMessageId(message.id)) {
 +                    xg_hasPositive = true;
 +                    break;

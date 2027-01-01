@@ -35,7 +35,7 @@ index 0000000..0000000 100644
 +                    boolean inside = false;
 +                    if (entities != null) {
 +                        for (int i = 0; i < entities.size(); ++i) {
-+                            TLGen_MessageEntity e = entities.get(i);
++                            TLRPC.MessageEntity e = entities.get(i);
 +                            if (matcher.start() < e.offset + e.length && e.offset < matcher.end()) {
 +                                inside = true;
 +                                break;

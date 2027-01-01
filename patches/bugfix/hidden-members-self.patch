@@ -40,7 +40,7 @@ index 0000000..0000000 100644
 +                return;
 +            }
 +        }
-+        final TLGen_ChatParticipant loaded = participantsMap.get(selfId);
++        final TLRPC.ChatParticipant loaded = participantsMap.get(selfId);
 +        if (loaded != null) {
 +            chatInfo.participants.participants.add(loaded);
 +            saveScrollPosition();

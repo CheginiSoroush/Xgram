@@ -16,6 +16,7 @@ import org.telegram.messenger.Utilities
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.TLMethod
+import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
@@ -42,11 +43,15 @@ object TranslationProviderHelper {
         val messages: List<TLGen_RichMessage>,
         val languages: List<String?>,
         val toLanguage: String,
-    ) : TLMethod<TLObject>()
+    ) : TLMethod<TLObject>() {
+        override fun getName(): String = "xgram.translateRich"
+
+        override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
+            TLGen_messages_TranslatedRichMessage.TLdeserialize(stream, constructor, exception)
+    }
 
     @JvmStatic
     fun setSourceLanguage(text: TLRPC.TL_textWithEntities, language: String?) {
-        override fun getName(): String = "xgram.translateRich"
         // #if PLUGINS
         if (language.isNullOrEmpty() || language == TranslateController.UNKNOWN_LANGUAGE) sourceLanguages.remove(text)
         else sourceLanguages[text] = language

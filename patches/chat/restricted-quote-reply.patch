@@ -15,7 +15,7 @@ index 0000000..0000000 100644
              return;
          }
  
-+        ArrayList<TLGen_MessageEntity> xg_replyEntities = entities != null ? entities : new ArrayList<>();
++        ArrayList<TLRPC.MessageEntity> xg_replyEntities = entities != null ? entities : new ArrayList<>();
 +        String xg_replyPrefix = com.xgram.helpers.restrictions.RestrictedFeaturesHelper.restrictedReplyPrefix(currentAccount, replyQuote, peer, xg_replyEntities);
 +        if (xg_replyPrefix != null) {
 +            entities = xg_replyEntities;

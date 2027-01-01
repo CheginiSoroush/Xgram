@@ -89,7 +89,7 @@ index 0000000..0000000 100644
      }
  
 -    private static Drawable loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLRPC.Document finalWallpaperDocument, boolean defaultTheme) {
-+    private static BackgroundDrawableSettings loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLGen_Document finalWallpaperDocument, boolean defaultTheme, int generation) {
++    private static BackgroundDrawableSettings loadWallpaperInternal(OverrideWallpaperInfo overrideWallpaper, String patternSlug, int intensity, boolean wallpaperMotion, TLRPC.Document finalWallpaperDocument, boolean defaultTheme, int generation) {
 +        synchronized (xg_wallpaperLock) {
 +            if (generation != xg_wallpaperGeneration) {
 +                return null;

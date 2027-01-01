@@ -19,7 +19,7 @@ index 0000000..0000000 100644
                      ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).webpage.photo.sizes;
                      if (sizes.size() > 0) {
 -                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize());
-+                        TLGen_PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
++                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
                          if (sizeFull != null) {
                              return getAttachFileName(sizeFull);
                          }
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
                      ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).webpage.photo.sizes;
                      if (sizes.size() > 0) {
 -                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize());
-+                        TLGen_PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
++                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
                          if (sizeFull != null) {
                              return getPathToAttach(sizeFull, null, forceCache, useFileDatabaseQueue);
                          }

@@ -840,9 +840,9 @@ index 0000000..0000000 100644
 +                        Iterator<CallLogRow> itrtr = calls.iterator();
 +                        while (itrtr.hasNext()) {
 +                                CallLogRow row = itrtr.next();
-+                                Iterator<TLGen_Message> msgs = row.calls.iterator();
++                                Iterator<TLRPC.Message> msgs = row.calls.iterator();
 +                                while (msgs.hasNext()) {
-+                                        TLGen_Message msg = msgs.next();
++                                        TLRPC.Message msg = msgs.next();
 +                                        if (ids.contains(msg.id)) {
 +                                                didChange = true;
 +                                                msgs.remove();
@@ -948,7 +948,7 @@ index 0000000..0000000 100644
 +
 +                public void set(CallLogRow row, View.OnClickListener imageOnClick) {
 +                        imageView.setImageResource(row.video ? R.drawable.menu_videocall : R.drawable.menu_call_create_2_24);
-+                        TLGen_Message last = row.calls.get(0);
++                        TLRPC.Message last = row.calls.get(0);
 +                        SpannableString subtitle;
 +                        String ldir = LocaleController.isRTL ? "\u202b" : "";
 +                        if (row.calls.size() == 1) {
@@ -2299,7 +2299,7 @@ index 0000000..0000000 100644
 +                listView.adapter.update(true);
 +        }
 +
-+        private boolean isSelected(ArrayList<TLGen_Message> messages) {
++        private boolean isSelected(ArrayList<TLRPC.Message> messages) {
 +                for (int a = 0, N = messages.size(); a < N; a++) {
 +                        if (selectedIds.contains(messages.get(a).id)) {
 +                                return true;
@@ -2318,7 +2318,7 @@ index 0000000..0000000 100644
 +                actionMode.addItemWithWidth(delete, R.drawable.msg_delete, AndroidUtilities.dp(54), getString(R.string.Delete));
 +        }
 +
-+        private boolean addOrRemoveSelectedDialog(ArrayList<TLGen_Message> messages, CallCell cell) {
++        private boolean addOrRemoveSelectedDialog(ArrayList<TLRPC.Message> messages, CallCell cell) {
 +                if (messages.isEmpty()) {
 +                        return false;
 +                }
@@ -2382,7 +2382,7 @@ index 0000000..0000000 100644
 +                                endReached = msgs.messages.isEmpty();
 +                                CallLogRow currentRow = !calls.isEmpty() ? calls.get(calls.size() - 1) : null;
 +                                for (int a = 0; a < msgs.messages.size(); a++) {
-+                                        TLGen_Message msg = msgs.messages.get(a);
++                                        TLRPC.Message msg = msgs.messages.get(a);
 +                                        if (msg.action == null || msg.action instanceof TLGen_MessageAction_messageActionHistoryClear) {
 +                                                continue;
 +                                        }
@@ -2589,7 +2589,7 @@ index 0000000..0000000 100644
 +        private static class CallLogRow {
 +                public long call_id;
 +                public final ArrayList<TLGen_User> users = new ArrayList<>();
-+                public final ArrayList<TLGen_Message> calls = new ArrayList<>();
++                public final ArrayList<TLRPC.Message> calls = new ArrayList<>();
 +                public int type;
 +                public boolean video;
 +        }

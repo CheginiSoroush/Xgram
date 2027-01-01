@@ -77,7 +77,7 @@ class TakeoutSessionFinish(private val success: Boolean) : TLMethod<TLObject>() 
     }
 
     override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        TLEnumObject(TLGen_Bool.TLdeserialize(stream, constructor, exception))
+        TLGen_Bool.TLdeserialize(stream, constructor, exception)
 
     override fun getName(): String = "account.finishTakeoutSession"
 

@@ -139,7 +139,7 @@ index 0000000..0000000 100644
      protected TLGen_Chat currentChat;
      protected TLGen_User currentUser;
 -    protected TLRPC.EncryptedChat currentEncryptedChat;
-+    public TLGen_EncryptedChat currentEncryptedChat;
++    public TLRPC.EncryptedChat currentEncryptedChat;
      private boolean userBlocked;
  
      private long chatInviterId;

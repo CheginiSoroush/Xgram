@@ -8,6 +8,7 @@ import androidx.core.graphics.ColorUtils
 import com.xgram.XgConfig
 import org.telegram.messenger.MessagesController
 import org.telegram.ui.ActionBar.Theme
+import org.telegram.ui.ActionBar.ServiceBackground
 
 class IosProfileResources private constructor(val base: Theme.ResourcesProvider?) : Theme.ResourcesProvider {
     private var gray = 0
@@ -52,10 +53,8 @@ class IosProfileResources private constructor(val base: Theme.ResourcesProvider?
 
     override fun isDark(): Boolean = base?.isDark() ?: Theme.isCurrentThemeDark()
 
-    override fun applyServiceShaderMatrix(w: Int, h: Int, translationX: Float, translationY: Float) {
-        if (base != null) base.applyServiceShaderMatrix(w, h, translationX, translationY)
-        else Theme.applyServiceShaderMatrix(w, h, translationX, translationY)
-    }
+    override fun getServiceBackground(): ServiceBackground =
+        base?.getServiceBackground() ?: Theme.getServiceBackground()
 
     override fun getAnimatedEmojiColorFilter(): ColorFilter? = base?.getAnimatedEmojiColorFilter() ?: Theme.chat_animatedEmojiTextColorFilter
 

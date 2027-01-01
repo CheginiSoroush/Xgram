@@ -47,8 +47,8 @@ index 0000000..0000000 100644
 +            return false;
 +        }
 +        for (int i = 0; i < a.results.size(); i++) {
-+            TLGen_ReactionCount reactionA = a.results.get(i);
-+            TLGen_ReactionCount reactionB = b.results.get(i);
++            TLRPC.ReactionCount reactionA = a.results.get(i);
++            TLRPC.ReactionCount reactionB = b.results.get(i);
 +            if (reactionA.count != reactionB.count || reactionA.chosen != reactionB.chosen || !ReactionsLayoutInBubble.equalsTLReaction(reactionA.reaction, reactionB.reaction)) {
 +                return false;
 +            }
@@ -77,7 +77,7 @@ index 0000000..0000000 100644
 +    private static void mergeMessageReactionUpdates(ArrayList<TLGen_Update> updates) {
 +        for (int a = 0, size = updates.size(); a < size; a++) {
 +            TLGen_Update baseUpdate = updates.get(a);
-+            TLGen_Message message;
++            TLRPC.Message message;
 +            if (baseUpdate instanceof TLGen_Update_updateEditChannelMessage) {
 +                message = ((TLGen_Update_updateEditChannelMessage) baseUpdate).message;
 +            } else if (baseUpdate instanceof TLGen_Update_updateEditMessage) {

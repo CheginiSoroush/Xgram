@@ -145,7 +145,7 @@ index 0000000..0000000 100644
 +                if (dialogs.dialogs.isEmpty()) {
 +                    return;
 +                }
-+                ArrayList<TLGen_EncryptedChat> encryptedChats = new ArrayList<>();
++                ArrayList<TLRPC.EncryptedChat> encryptedChats = new ArrayList<>();
 +                if (!encryptedToLoad.isEmpty()) {
 +                    getEncryptedChatsInternal(TextUtils.join(",", encryptedToLoad), encryptedChats, usersToLoad);
 +                }

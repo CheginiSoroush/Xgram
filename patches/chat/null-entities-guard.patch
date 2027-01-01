@@ -17,7 +17,7 @@ index 0000000..0000000 100644
              hasEntities = false;
          } else {
 -            hasEntities = !getEntities().isEmpty();
-+            ArrayList<TLGen_MessageEntity> entities = getEntities();
++            ArrayList<TLRPC.MessageEntity> entities = getEntities();
 +            hasEntities = entities != null && !entities.isEmpty();
          }
  

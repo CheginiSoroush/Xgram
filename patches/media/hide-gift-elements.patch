@@ -149,7 +149,7 @@ index 0000000..0000000 100644
              avatarDrawable.setInfo(currentAccount, user);
              final TLRPC.EmojiStatus emojiStatus = getMessagesController().isSuspiciousPeer(user.id) ? null : user.emoji_status;
  
-+            final TLGen_EmojiStatus xgUserStatus = com.xgram.XgConfig.HIDE_COLLECTIBLE_STATUS.getValue() ? null : user.emoji_status;
++            final TLRPC.EmojiStatus xgUserStatus = com.xgram.XgConfig.HIDE_COLLECTIBLE_STATUS.getValue() ? null : user.emoji_status;
              final MessagesController.PeerColor wasPeerColor = peerColor;
 -            peerColor = MessagesController.PeerColor.fromCollectible(emojiStatus);
 +            peerColor = MessagesController.PeerColor.fromCollectible(xgUserStatus);
@@ -198,7 +198,7 @@ index 0000000..0000000 100644
                  flagSecure.invalidate();
              }
  
-+            final TLGen_EmojiStatus xgChatStatus = com.xgram.XgConfig.HIDE_COLLECTIBLE_STATUS.getValue() ? null : chat.emoji_status;
++            final TLRPC.EmojiStatus xgChatStatus = com.xgram.XgConfig.HIDE_COLLECTIBLE_STATUS.getValue() ? null : chat.emoji_status;
              final MessagesController.PeerColor wasPeerColor = peerColor;
 -            peerColor = MessagesController.PeerColor.fromCollectible(chat.emoji_status);
 +            peerColor = MessagesController.PeerColor.fromCollectible(xgChatStatus);

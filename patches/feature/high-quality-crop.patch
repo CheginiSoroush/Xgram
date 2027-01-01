@@ -114,7 +114,7 @@ index 0000000..0000000 100644
 +                        int editSize = AndroidUtilities.getPhotoSize(true);
                          if (hasAnimatedMediaEntities()) {
 -                            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101);
-+                            TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
++                            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
                              entry.imagePath = currentImagePath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();
                          } else {
 -                            mergeImages(entry.imagePath = getTempFileAbsolutePath(), null, croppedPaintBitmap, croppedBitmap, AndroidUtilities.getPhotoSize(), true);
@@ -128,7 +128,7 @@ index 0000000..0000000 100644
                      if (!isCurrentVideo || entry.isLivePhoto()) {
 -                        TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101);
 +                        int editSize = AndroidUtilities.getPhotoSize(true);
-+                        TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
++                        TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, getCompressFormat(), editSize, editSize, 99, false, 101, 101);
                          entry.imagePath = currentImagePath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();
                      }
                      TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(croppedBitmap, thumbSize, thumbSize, 70, false, 101, 101);

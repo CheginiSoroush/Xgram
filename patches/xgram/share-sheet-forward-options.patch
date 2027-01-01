@@ -116,7 +116,7 @@ index 0000000..0000000 100644
 +                                            if (fwdCaptionEditText != null && fwdCaptionEditSourceId != 0 && newMsgObj1.fwd_msg_id == fwdCaptionEditSourceId) {
 +                                                message.message = fwdCaptionEditText;
 +                                                CharSequence[] fwdEditSource = new CharSequence[]{fwdCaptionEditText};
-+                                                ArrayList<TLGen_MessageEntity> fwdEditEntities = getMediaDataController().getEntities(fwdEditSource, true);
++                                                ArrayList<TLRPC.MessageEntity> fwdEditEntities = getMediaDataController().getEntities(fwdEditSource, true);
 +                                                if (fwdEditEntities != null && !fwdEditEntities.isEmpty()) {
 +                                                    message.message = fwdEditSource[0].toString();
 +                                                    message.entities = fwdEditEntities;

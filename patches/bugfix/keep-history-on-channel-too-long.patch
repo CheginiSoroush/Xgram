@@ -63,11 +63,11 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    public void xg_deleteMessagesMissingFromHistory(long dialogId, ArrayList<TLGen_Message> history) {
++    public void xg_deleteMessagesMissingFromHistory(long dialogId, ArrayList<TLRPC.Message> history) {
 +        HashSet<Integer> ids = new HashSet<>();
 +        int minId = Integer.MAX_VALUE;
 +        int maxId = 0;
-+        for (TLGen_Message message : history) {
++        for (TLRPC.Message message : history) {
 +            if (message.id > 0) {
 +                ids.add(message.id);
 +                minId = Math.min(minId, message.id);

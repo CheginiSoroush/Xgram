@@ -141,11 +141,11 @@ class SearchFilterHelper(
     private fun isSearchingByUser(): Boolean =
         fragment.searchingUserMessages != null || fragment.searchingChatMessages != null
 
-    fun getFilter(): MessagesFilter = if (isSearchingByUser()) {
+    fun getFilter(): TLGen_MessagesFilter = if (isSearchingByUser()) {
         TLGen_MessagesFilter_inputMessagesFilterEmpty()
     } else selectedFilter()
 
-    private fun selectedFilter(): MessagesFilter = when (selection) {
+    private fun selectedFilter(): TLGen_MessagesFilter = when (selection) {
         setOf(FilterItem.GIFS) -> TLGen_MessagesFilter_inputMessagesFilterGif()
         setOf(FilterItem.MUSIC) -> TLGen_MessagesFilter_inputMessagesFilterMusic()
         setOf(FilterItem.PHOTOS) -> TLGen_MessagesFilter_inputMessagesFilterPhotos()
@@ -360,7 +360,7 @@ class SearchFilterHelper(
         }
 
         @JvmStatic
-        fun filterForGuid(classGuid: Int): MessagesFilter =
+        fun filterForGuid(classGuid: Int): TLGen_MessagesFilter =
             registry[classGuid]?.get()?.getFilter() ?: TLGen_MessagesFilter_inputMessagesFilterEmpty()
 
         @JvmStatic

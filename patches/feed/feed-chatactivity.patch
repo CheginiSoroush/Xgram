@@ -83,7 +83,7 @@ index 0000000..0000000 100644
              try {
                  database.beginTransaction();
 -                TLRPC.Message message = getMessageWithCustomParamsOnlyInternal(saveFromMessage.id, dialogId);
-+                TLGen_Message message = getMessageWithCustomParamsOnlyInternal(mid, dialogId);
++                TLRPC.Message message = getMessageWithCustomParamsOnlyInternal(mid, dialogId);
                  MessageCustomParamsHelper.copyParams(saveFromMessage, message);
  
                  for (int i = 0; i < 2; i++) {

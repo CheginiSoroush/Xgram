@@ -11,6 +11,7 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.SendMessagesHelper
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tgnet.TLMethod
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 
@@ -248,7 +249,7 @@ internal object RestrictedReferenceSender {
         return !text.startsWith("FLOOD_WAIT") && text !in DESTINATION_ERRORS
     }
 
-    private fun send(account: Int, request: TLObject): Outcome {
+    private fun send(account: Int, request: TLMethod<*>): Outcome {
         val latch = CountDownLatch(1)
         var sent = false
         var errorText: String? = null

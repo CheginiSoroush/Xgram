@@ -200,7 +200,7 @@ index 0000000..0000000 100644
 +    private void xg_checkEditedReactionsRead(long dialogId, ArrayList<MessageObject> edited) {
 +        StringBuilder ids = null;
 +        for (int i = 0; i < edited.size(); i++) {
-+            TLGen_Message message = edited.get(i).messageOwner;
++            TLRPC.Message message = edited.get(i).messageOwner;
 +            if (message.reactions != null && message.reactions.min || MessageObject.hasUnreadReactions(message)) {
 +                continue;
 +            }
@@ -278,7 +278,7 @@ index 0000000..0000000 100644
 +
 +    public static class xg_SentReactions {
 +        final String key;
-+        final ArrayList<TLGen_ReactionCount> chosen = new ArrayList<>();
++        final ArrayList<TLRPC.ReactionCount> chosen = new ArrayList<>();
 +        final ArrayList<TLGen_MessagePeerReaction> own = new ArrayList<>();
 +        volatile long until = SystemClock.elapsedRealtime() + 15000;
 +
@@ -294,7 +294,7 @@ index 0000000..0000000 100644
 +        if (local != null) {
 +            final long selfId = getUserConfig().getClientUserId();
 +            for (int i = 0; i < local.results.size(); i++) {
-+                TLGen_ReactionCount result = local.results.get(i);
++                TLRPC.ReactionCount result = local.results.get(i);
 +                if (result.chosen) {
 +                    TLRPC.TL_reactionCount copy = new TLRPC.TL_reactionCount();
 +                    copy.flags = 1;
@@ -330,7 +330,7 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    private static TLGen_ReactionCount xg_findReactionCount(ArrayList<TLGen_ReactionCount> results, TLGen_Reaction reaction) {
++    private static TLRPC.ReactionCount xg_findReactionCount(ArrayList<TLRPC.ReactionCount> results, TLRPC.Reaction reaction) {
 +        for (int i = 0; i < results.size(); i++) {
 +            if (ReactionsLayoutInBubble.equalsTLReaction(results.get(i).reaction, reaction)) {
 +                return results.get(i);
@@ -353,7 +353,7 @@ index 0000000..0000000 100644
 +        final String before = debug ? com.xgram.helpers.chat.ReactionDebugHelper.describe(reactions) : null;
 +        boolean changed = false;
 +        for (int i = reactions.results.size() - 1; i >= 0; i--) {
-+            TLGen_ReactionCount result = reactions.results.get(i);
++            TLRPC.ReactionCount result = reactions.results.get(i);
 +            if (result.chosen && xg_findReactionCount(sent.chosen, result.reaction) == null) {
 +                result.chosen = false;
 +                result.flags &= ~1;
@@ -365,8 +365,8 @@ index 0000000..0000000 100644
 +            }
 +        }
 +        for (int i = 0; i < sent.chosen.size(); i++) {
-+            TLGen_ReactionCount expected = sent.chosen.get(i);
-+            TLGen_ReactionCount result = xg_findReactionCount(reactions.results, expected.reaction);
++            TLRPC.ReactionCount expected = sent.chosen.get(i);
++            TLRPC.ReactionCount result = xg_findReactionCount(reactions.results, expected.reaction);
 +            if (result == null) {
 +                TLRPC.TL_reactionCount copy = new TLRPC.TL_reactionCount();
 +                copy.flags = 1;
@@ -446,7 +446,7 @@ index 0000000..0000000 100644
 +        return reactions != null ? MessageObject.hasUnreadReactions(reactions) : MessageObject.hasUnreadReactions(messageObject.messageOwner);
 +    }
 +
-+    private void xg_keepRecentReactionsOnEdit(TLGen_Message message) {
++    private void xg_keepRecentReactionsOnEdit(TLRPC.Message message) {
 +        final TLGen_MessageReactions_messageReactions reactions = xg_getRecentReactionsUpdate(message.dialog_id, message.id);
 +        if (reactions == null) {
 +            return;
@@ -471,7 +471,7 @@ index 0000000..0000000 100644
 +            return;
 +        }
 +        xg_keepReadReactions(dialogId, messageId, reactions);
-+        TLGen_Message stored = getMessagesStorage().getMessage(dialogId, messageId);
++        TLRPC.Message stored = getMessagesStorage().getMessage(dialogId, messageId);
 +        if (stored != null) {
 +            if (willCheck && !MessageObject.hasUnreadReactions(stored) && MessageObject.hasUnreadReactions(reactions)) {
 +                xg_newUnreadReactions.add(dialogId + "_" + messageId);
@@ -589,7 +589,7 @@ index 0000000..0000000 100644
      }
  
 +    private boolean xg_needReactionsReloadForUnknownRow(long dialogId, long topicId, int messageId, boolean hasUnreadReaction, boolean newUnread) {
-+        TLGen_Message stored = getMessagesStorage().xg_getStoredMessageSync(dialogId, topicId, messageId);
++        TLRPC.Message stored = getMessagesStorage().xg_getStoredMessageSync(dialogId, topicId, messageId);
 +        final boolean needReload;
 +        int count = -1;
 +        if (hasUnreadReaction) {
@@ -788,7 +788,7 @@ index 0000000..0000000 100644
 +        }
 +    }
 +
-+    public TLGen_Message xg_getStoredMessageSync(long dialogId, long topicId, int messageId) {
++    public TLRPC.Message xg_getStoredMessageSync(long dialogId, long topicId, int messageId) {
 +        SQLiteCursor cursor = null;
 +        try {
 +            if (topicId == 0) {
@@ -803,7 +803,7 @@ index 0000000..0000000 100644
 +            if (data == null) {
 +                return null;
 +            }
-+            TLGen_Message message = TLGen_Message.TLdeserialize(data, data.readInt32(false), false);
++            TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
 +            data.reuse();
 +            return message;
 +        } catch (Exception e) {

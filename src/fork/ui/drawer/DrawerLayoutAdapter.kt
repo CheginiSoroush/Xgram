@@ -226,7 +226,7 @@ class DrawerLayoutAdapter(
                     items.add(Item(16, LocaleController.getString(R.string.MyProfile), R.drawable.left_status_profile))
                 DrawerMenuConfig.Item.BOTS -> {
                     val menuBots = MediaDataController.getInstance(UserConfig.selectedAccount).getAttachMenuBots()
-                    menuBots?.bots?.forEach { bot -> if (bot.show_in_side_menu) items.add(Item(bot)) }
+                    menuBots?.bots?.forEach { bot -> (bot as? TLGen_AttachMenuBot_attachMenuBot)?.takeIf { it.show_in_side_menu }?.let { items.add(Item(it)) } }
                 }
                 DrawerMenuConfig.Item.DIVIDER_1,
                 DrawerMenuConfig.Item.DIVIDER_2,

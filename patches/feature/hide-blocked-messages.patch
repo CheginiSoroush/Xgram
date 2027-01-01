@@ -162,7 +162,7 @@ index 0000000..0000000 100644
 -        for (int i = 0; i < messageObject.messageOwner.entities.size(); i++) {
 -            if (messageObject.messageOwner.entities.get(i) instanceof TLRPC.TL_messageEntitySpoiler) {
 -                TLRPC.TL_messageEntitySpoiler spoiler = (TLRPC.TL_messageEntitySpoiler) messageObject.messageOwner.entities.get(i);
-+        ArrayList<TLGen_MessageEntity> entities = com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(messageObject);
++        ArrayList<TLRPC.MessageEntity> entities = com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(messageObject);
 +        for (int i = 0; i < entities.size(); i++) {
 +            if (entities.get(i) instanceof TLRPC.TL_messageEntitySpoiler) {
 +                TLRPC.TL_messageEntitySpoiler spoiler = (TLRPC.TL_messageEntitySpoiler) entities.get(i);

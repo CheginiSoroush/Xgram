@@ -16,6 +16,7 @@ import org.telegram.messenger.MediaController
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.R
 import org.telegram.tlgen.*
+import org.telegram.ui.Cells.Messages.ChatItemType
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.ActionBarMenu
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem
@@ -128,7 +129,7 @@ object AdminLogHelper {
         val label = MessageObject(accountNum, labelMsg, false, false)
         label.messageText = LocaleController.getString(R.string.XgEventLogMediaBeforeEdit)
         label.messageOwner.message = label.messageText.toString()
-        label.contentType = 1
+        label.contentType = ChatItemType.ACTION
         label.currentEvent = event
 
         val mediaMsg = TLRPC.TL_message().apply {
@@ -146,7 +147,7 @@ object AdminLogHelper {
         }
         val mo = MessageObject(accountNum, mediaMsg, null, null, true, true, event.id)
         mo.currentEvent = event
-        if (mo.contentType < 0) return
+        if (mo.contentType == ChatItemType.HIDDEN) return
 
         val player = MediaController.getInstance()
         if (player.isPlayingMessage(mo)) {

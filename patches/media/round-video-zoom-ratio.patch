@@ -163,7 +163,7 @@ index 0000000..0000000 100644
          /** Returns whether the configured camera supports zoom. */
          public boolean isZoomSupported() { return maximumZoomRatio > 1f; }
      }
-@@ -978,6 +985,47 @@ public final class RoundVideoSession {
+@@ -978,6 +985,60 @@ public final class RoundVideoSession {
          cameraController.setStandbyTorchEnabled(on && target == CameraFacing.BACK && target != activeFacing);
      }
  
@@ -198,6 +198,19 @@ index 0000000..0000000 100644
 +        return cameraController.isFrontFacing();
 +    }
 +
++    /** Applies a zoom ratio directly: below 1 means ultrawide on supported cameras. */
++    @MainThread
++    public boolean setZoomRatio(float ratio) {
++        requireMainThread();
++        if (state != State.RECORDING || cameraSwitching) return false;
++        return cameraController.setZoomRatio(ratio);
++    }
++
++    /** Returns the zoom ratio currently requested from the camera. */
++    public float getZoomRatio() {
++        return cameraController.getZoomRatio();
++    }
++
 +    /** Returns the device compensation range, or null when the camera has no exposure control. */
 +    public @Nullable Range<Integer> getExposureCompensationRange() {
 +        return cameraController.getExposureCompensationRange();
@@ -211,7 +224,7 @@ index 0000000..0000000 100644
      /** Finalizes the selected recording and optionally removes its audio track. */
      @MainThread
      public boolean finish(boolean includeAudio) {
-@@ -1737,7 +1785,8 @@ public final class RoundVideoSession {
+@@ -1737,7 +1798,8 @@ public final class RoundVideoSession {
                  requestedFrameRate,
                  activeFrameRate,
                  flashType,

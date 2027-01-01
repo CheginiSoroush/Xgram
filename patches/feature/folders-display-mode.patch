@@ -351,7 +351,7 @@ index 0000000..0000000 100644
 +        xg_addTab(id, stableId, text, entities, noanimate, isDefault, isLocked, null);
 +    }
 +
-+    public void xg_addTab(int id, int stableId, String text, ArrayList<TLGen_MessageEntity> entities, boolean noanimate, boolean isDefault, boolean isLocked, String emoticon) {
++    public void xg_addTab(int id, int stableId, String text, ArrayList<TLRPC.MessageEntity> entities, boolean noanimate, boolean isDefault, boolean isLocked, String emoticon) {
          int position = tabs.size();
          if (position == 0 && selectedTabId == -1) {
              selectedTabId = id;

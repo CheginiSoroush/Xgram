@@ -46,10 +46,10 @@ index 0000000..0000000 100644
          });
      }
  
-+    private void xg_applyOverwrittenMentionReads(ArrayList<TLGen_Message> messages) throws Exception {
++    private void xg_applyOverwrittenMentionReads(ArrayList<TLRPC.Message> messages) throws Exception {
 +        LongSparseArray<ArrayList<Integer>> readMentions = new LongSparseArray<>();
 +        for (int a = 0; a < messages.size(); a++) {
-+            TLGen_Message message = messages.get(a);
++            TLRPC.Message message = messages.get(a);
 +            if (message == null || !message.mentioned || message.media_unread || MessageObject.isOut(message)) {
 +                continue;
 +            }

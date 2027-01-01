@@ -29,6 +29,7 @@ import org.telegram.messenger.ImageReceiver
 import org.telegram.messenger.MediaDataController
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.Theme
+import org.telegram.ui.ActionBar.ServiceType
 import org.telegram.ui.Components.AnimatedEmojiDrawable
 import org.telegram.ui.Components.AnimatedFloat
 import org.telegram.ui.Components.CubicBezierInterpolator
@@ -56,6 +57,8 @@ class XgSwipeActionsHelper(
         strokeCap = Paint.Cap.ROUND
         strokeWidth = AndroidUtilities.dpf2(2f)
     }
+    private val darkenPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
     private val rect = RectF()
 
@@ -317,23 +320,16 @@ class XgSwipeActionsHelper(
             direction = chooseDirection(centerY)
         }
         val backgroundPaint = Theme.getThemePaint(Theme.key_paint_chatActionBackground, resourcesProvider)
-        val darkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint
+        val serviceBackground = resourcesProvider?.getServiceBackground() ?: Theme.getServiceBackground()
         if (outlinePaint.color != backgroundPaint.color) {
             outlinePaint.color = backgroundPaint.color
         }
-        if (outlineDarkenPaint.color != darkenPaint.color) {
-            outlineDarkenPaint.color = darkenPaint.color
-        }
-        if (outlinePaint.shader !== backgroundPaint.shader) {
-            outlinePaint.shader = backgroundPaint.shader
-        }
-        if (outlineDarkenPaint.shader !== darkenPaint.shader) {
-            outlineDarkenPaint.shader = darkenPaint.shader
-        }
 
         framePaint = backgroundPaint
-        frameGradient = resourcesProvider != null && resourcesProvider.hasGradientService()
+        frameGradient = resourcesProvider != null && serviceBackground.hasGradient()
         frameDark = ColorUtils.calculateLuminance(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)) <= .5f
+        darkenPaint.color = if (frameDark) 0x66FFFFFF else 0x40000000
+        outlineDarkenPaint.color = darkenPaint.color
 
         val wasDarkenColor = outlineDarkenPaint.color
         val fillProgress = fill.value / SPRING
@@ -412,7 +408,6 @@ class XgSwipeActionsHelper(
         }
 
         val backgroundPaint = framePaint!!
-        val darkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint
         val gradient = frameGradient
         val dark = frameDark
         val radius = AndroidUtilities.dp(BUBBLE).toFloat()
@@ -420,37 +415,32 @@ class XgSwipeActionsHelper(
         if (current && progress > 0 && fill.value == 0f) {
             val inset = outlinePaint.strokeWidth / 2f
             setRect(x, y, radius * bubbleScale - inset)
-            applyServiceShaderMatrix()
+            applyServiceShaderMatrix(outlinePaint)
             var wasAlpha = outlinePaint.alpha
             outlinePaint.alpha = (wasAlpha * bubbleIconProgress).toInt()
             canvas.drawArc(rect, -90f, 360 * progress, false, outlinePaint)
             outlinePaint.alpha = wasAlpha
             if (gradient) {
                 wasAlpha = outlineDarkenPaint.alpha
-                if (dark) {
-                    outlineDarkenPaint.color = Color.WHITE
-                }
                 outlineDarkenPaint.alpha = (wasAlpha * bubbleIconProgress).toInt()
                 canvas.drawArc(rect, -90f, 360 * progress, false, outlineDarkenPaint)
+                outlineDarkenPaint.alpha = wasAlpha
             }
         }
 
         setRect(x, y, radius * bubbleScale)
-        applyServiceShaderMatrix()
+        applyServiceShaderMatrix(fillPaint)
         path.rewind()
         path.addRoundRect(rect, radius * bubbleScale, radius * bubbleScale, Path.Direction.CW)
 
         var wasAlpha = backgroundPaint.alpha
-        backgroundPaint.alpha = (bubbleIconProgress * .6f * progress * wasAlpha).toInt()
-        canvas.drawPath(path, backgroundPaint)
-        backgroundPaint.alpha = wasAlpha
+        fillPaint.alpha = (bubbleIconProgress * .6f * progress * wasAlpha).toInt()
+        canvas.drawPath(path, fillPaint)
+        fillPaint.alpha = wasAlpha
 
         if (gradient) {
             wasAlpha = darkenPaint.alpha
-            if (dark) {
-                darkenPaint.color = Color.WHITE
-            }
-            darkenPaint.alpha = (bubbleIconProgress * .6f * progress * wasAlpha).toInt()
+            darkenPaint.alpha = (bubbleIconProgress * .6f * progress * 42 * wasAlpha).toInt()
             canvas.drawPath(path, darkenPaint)
             darkenPaint.alpha = wasAlpha
         }
@@ -464,21 +454,18 @@ class XgSwipeActionsHelper(
         }
 
         setRect(x, y, radius * bubbleScale)
-        applyServiceShaderMatrix()
+        applyServiceShaderMatrix(fillPaint)
         path.rewind()
         path.addRoundRect(rect, radius * bubbleScale, radius * bubbleScale, Path.Direction.CW)
 
         wasAlpha = backgroundPaint.alpha
-        backgroundPaint.alpha = (bubbleIconProgress * .4f * wasAlpha).toInt()
-        canvas.drawPath(path, backgroundPaint)
-        backgroundPaint.alpha = wasAlpha
+        fillPaint.alpha = (bubbleIconProgress * .4f * wasAlpha).toInt()
+        canvas.drawPath(path, fillPaint)
+        fillPaint.alpha = wasAlpha
 
         if (gradient) {
             wasAlpha = darkenPaint.alpha
-            if (dark) {
-                darkenPaint.color = Color.WHITE
-            }
-            darkenPaint.alpha = (bubbleIconProgress * .4f * wasAlpha).toInt()
+            darkenPaint.alpha = (bubbleIconProgress * .4f * 42 * wasAlpha).toInt()
             canvas.drawPath(path, darkenPaint)
             darkenPaint.alpha = wasAlpha
         }
@@ -494,7 +481,7 @@ class XgSwipeActionsHelper(
             val strokeWidth = (1f - ringProgress) * wasWidth
             if (strokeWidth != 0f) {
                 setRect(x, y, radius * outScale - strokeWidth)
-                applyServiceShaderMatrix()
+                applyServiceShaderMatrix(outlinePaint)
                 wasAlpha = outlinePaint.alpha
                 outlinePaint.alpha = (wasAlpha * bubbleIconProgress).toInt()
                 outlinePaint.strokeWidth = strokeWidth
@@ -503,12 +490,10 @@ class XgSwipeActionsHelper(
                 outlinePaint.alpha = wasAlpha
                 if (gradient) {
                     wasAlpha = outlineDarkenPaint.alpha
-                    if (dark) {
-                        outlineDarkenPaint.color = Color.WHITE
-                    }
                     outlineDarkenPaint.alpha = (wasAlpha * bubbleIconProgress).toInt()
                     outlineDarkenPaint.strokeWidth = strokeWidth
                     canvas.drawRoundRect(rect, radius * outScale, radius * outScale, outlineDarkenPaint)
+                    outlineDarkenPaint.alpha = wasAlpha
                 }
             }
         }
@@ -554,11 +539,11 @@ class XgSwipeActionsHelper(
         rect.set(x - radius, y - radius, x + radius, y + radius)
     }
 
-    private fun applyServiceShaderMatrix() {
+    private fun applyServiceShaderMatrix(paint: Paint) {
         val width = parent.measuredWidth
         val top = parent.y + rect.top
-        resourcesProvider?.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0f, top)
-            ?: Theme.applyServiceShaderMatrix(width, AndroidUtilities.displaySize.y, 0f, top)
+        val sb = resourcesProvider?.getServiceBackground() ?: Theme.getServiceBackground()
+        sb.apply(ServiceType.ACTION, paint, width.toFloat(), AndroidUtilities.displaySize.y.toFloat(), 0f, top, 1f)
     }
 
     private fun getIconFilter(): ColorFilter {

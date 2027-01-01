@@ -18,6 +18,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
+import org.telegram.tgnet.TLMethod
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.Vector
@@ -634,7 +635,7 @@ object AccountTakeoutHelper {
         req.hash = 0L
         send(session, req) { response ->
             if (session.aborted || session.finished) return@send
-            if (response !is TLGen_users_SavedMusic) {
+            if (response !is TLGen_users_SavedMusic_savedMusic) {
                 done()
                 return@send
             }
@@ -668,7 +669,7 @@ object AccountTakeoutHelper {
             session.counts[TYPE_MUSIC] = collected
             session.musicOffset += documents.size
             updateProgress(session)
-            val totalCount = (response as? TLGen_users_SavedMusic_savedMusic)?.count ?: 0
+            val totalCount = response.count
             if (documents.size >= SLICE_LIMIT && (totalCount <= 0 || session.musicOffset < totalCount)) {
                 AndroidUtilities.runOnUIThread({ fetchMusicSlice(session, done) }, SLICE_DELAY_MS)
             } else {

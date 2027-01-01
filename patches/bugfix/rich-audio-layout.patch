@@ -60,8 +60,8 @@ index 0000000..0000000 100644
 -            radialProgress.setProgressRect(buttonX - dp(2), buttonY - dp(2), buttonX + size + dp(2), buttonY + size + dp(2));
 +            radialProgress.setProgressRect(buttonX, buttonY, buttonX + size, buttonY + size);
 +            if (currentDocument != null && MessageObject.isDocumentHasThumb(currentDocument)) {
-+                final TLGen_PhotoSize thumb = FileLoader.getClosestPhotoSizeWithSize(currentDocument.thumbs, dp(22), true, null, false);
-+                final TLGen_PhotoSize image = FileLoader.getClosestPhotoSizeWithSize(currentDocument.thumbs, dp(44), true, thumb, true);
++                final TLRPC.PhotoSize thumb = FileLoader.getClosestPhotoSizeWithSize(currentDocument.thumbs, dp(22), true, null, false);
++                final TLRPC.PhotoSize image = FileLoader.getClosestPhotoSizeWithSize(currentDocument.thumbs, dp(44), true, thumb, true);
 +                radialProgress.setImageOverlay(image, thumb, currentDocument, root.messageObject);
 +            } else if (currentMessageObject != null) {
 +                final String artworkUrl = currentMessageObject.getArtworkUrl(true);

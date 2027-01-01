@@ -15,6 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.tlgen.*
+import org.telegram.ui.Cells.Messages.ChatItemType
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ChatActivity
 
@@ -384,13 +385,13 @@ object BlockedMessagesHelper {
             val msg = messages[i] ?: continue
             if (hidden[i] || hiddenGroups != null && msg.groupId != 0L && hiddenGroups!!.contains(msg.groupId)) {
                 hiddenSet.add(msg)
-            } else if (!msg.isDateObject && msg.contentType != 2) {
+            } else if (!msg.isDateObject && msg.contentType != ChatItemType.UNREAD) {
                 visibleDays.add(msg.dateKeyInt)
             }
         }
         for (i in 0 until messages.size) {
             val msg = messages[i] ?: continue
-            if (msg.isDateObject || msg.contentType == 2 || msg in hiddenSet) continue
+            if (msg.isDateObject || msg.contentType == ChatItemType.UNREAD || msg in hiddenSet) continue
             synchronized(lastVisible) { lastVisible[manualKey(msg)] = msg }
             break
         }
@@ -399,7 +400,7 @@ object BlockedMessagesHelper {
             if (msg in hiddenSet) continue
             if (msg.isDateObject) {
                 if (msg.dateKeyInt !in visibleDays) hiddenSet.add(msg)
-            } else if (msg.contentType == 2) {
+            } else if (msg.contentType == ChatItemType.UNREAD) {
                 if (!hasVisibleBelow) hiddenSet.add(msg)
             } else {
                 hasVisibleBelow = true
@@ -419,7 +420,7 @@ object BlockedMessagesHelper {
         if (hiddenSet.isEmpty()) return maxPositive
         var tailMax = Integer.MIN_VALUE
         for (msg in messages) {
-            if (msg.isDateObject || msg.contentType == 2) continue
+            if (msg.isDateObject || msg.contentType == ChatItemType.UNREAD) continue
             if (msg in hiddenSet) {
                 if (msg.id > 0 && !msg.isOut && msg.isUnread) tailMax = maxOf(tailMax, msg.id)
                 continue

@@ -41,7 +41,7 @@ index 0000000..0000000 100644
 +        current.revealed = true;
 +    }
 +
-+    private static boolean xg_isSameMedia(TLGen_PageBlock current, TLGen_PageBlock previous) {
++    private static boolean xg_isSameMedia(TL_iv.PageBlock current, TL_iv.PageBlock previous) {
 +        if (current == null || previous == null || current.getClass() != previous.getClass()) return false;
 +        if (current instanceof TL_iv.pageBlockPhoto) {
 +            return ((TL_iv.pageBlockPhoto) current).photo_id == ((TL_iv.pageBlockPhoto) previous).photo_id;

@@ -32,7 +32,7 @@ index 0000000..0000000 100644
              }
 -            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(bitmap, Bitmap.CompressFormat.PNG, AndroidUtilities.getPhotoSize(), AndroidUtilities.getPhotoSize(), 87, false, 101, 101);
 +            final int paintSize = AndroidUtilities.getPhotoSize(!isCurrentVideo || entry.isLivePhoto());
-+            TLGen_PhotoSize size = ImageLoader.scaleAndSaveImage(bitmap, Bitmap.CompressFormat.PNG, paintSize, paintSize, 87, false, 101, 101);
++            TLRPC.PhotoSize size = ImageLoader.scaleAndSaveImage(bitmap, Bitmap.CompressFormat.PNG, paintSize, paintSize, 87, false, 101, 101);
  
              entry.stickers = stickers != null ? new ArrayList<>(stickers) : null;
              entry.paintPath = editState.paintPath = FileLoader.getInstance(currentAccount).getPathToAttach(size, true).toString();

@@ -83,7 +83,7 @@ index 0000000..0000000 100644
 +            return false;
 +        }
 +        messageObject.pollLastCheckTime = time;
-+        var chosenAnswer = new ArrayList<TLGen_PollAnswer>();
++        var chosenAnswer = new ArrayList<TLRPC.PollAnswer>();
 +        chosenAnswer.add(mediaPoll.poll.answers.get(0));
 +
 +        var sendHelper = SendMessagesHelper.getInstance(currentAccount);
@@ -126,7 +126,7 @@ index 0000000..0000000 100644
 +        return sendVote(messageObject, answers, finishRunnable, true);
 +    }
 +
-+    public int sendVote(final MessageObject messageObject, final ArrayList<TLGen_PollAnswer> answers, final Runnable finishRunnable, boolean processUpdates) {
++    public int sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable, boolean processUpdates) {
          if (messageObject == null) {
              return 0;
          }

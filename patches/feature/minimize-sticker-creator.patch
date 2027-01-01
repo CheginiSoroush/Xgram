@@ -16,7 +16,7 @@ index 0000000..0000000 100644
 @@ -917,7 +917,7 @@ public class MediaDataController extends BaseController {
          }
          int limit = com.xgram.XgConfig.SHOW_ALL_RECENT_STICKERS.getValue() ? arrayList.size() : 20;
-         ArrayList<TLGen_Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), limit)));
+         ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), limit)));
 -        if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR) {
 +        if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR && !XgConfig.MINIMIZE_STICKERS_CREATOR.getValue()) {
              result.add(0, new TLRPC.TL_documentEmpty());

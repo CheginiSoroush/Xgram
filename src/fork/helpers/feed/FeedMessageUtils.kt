@@ -9,6 +9,7 @@ import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
+import org.telegram.ui.Cells.Messages.ChatItemType
 import org.telegram.ui.ChatActivity
 import org.telegram.ui.Components.BulletinFactory
 import java.util.Calendar
@@ -17,8 +18,8 @@ object FeedMessageUtils {
 
     const val SEARCH_TYPE_FEED = 4
 
-    private const val CONTENT_TYPE_ACTION = 1
-    private const val CONTENT_TYPE_UNREAD_DIVIDER = 2
+    private val CONTENT_TYPE_ACTION = ChatItemType.ACTION
+    private val CONTENT_TYPE_UNREAD_DIVIDER = ChatItemType.UNREAD
 
     private const val PRIVATE_CHANNEL_LINK_MARKER = "/c/"
 

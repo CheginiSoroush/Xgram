@@ -2864,7 +2864,6 @@ object ChatHelper {
     private fun getServicePaints(fragment: ChatActivity): Array<Paint> = arrayOf(
         fragment.getThemedPaint(Theme.key_paint_chatActionBackground),
         fragment.getThemedPaint(Theme.key_paint_chatActionBackgroundSelected),
-        fragment.getThemedPaint(Theme.key_paint_chatActionBackgroundDarken),
     )
 
     private fun getFirstNameOrDefault(user: TLGen_User?): String {

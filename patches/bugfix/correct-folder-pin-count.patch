@@ -48,7 +48,7 @@ index 0000000..0000000 100644
 +            return false;
 +        }
 +        if (DialogObject.isEncryptedDialog(dialogId)) {
-+            TLGen_EncryptedChat encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
++            TLRPC.EncryptedChat encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
 +            return encryptedChat != null && filter.alwaysShow.contains(encryptedChat.user_id);
 +        }
 +        return filter.alwaysShow.contains(dialogId);

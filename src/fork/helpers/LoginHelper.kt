@@ -314,7 +314,7 @@ object LoginHelper {
             sendRequest(req)
         }
 
-        private fun sendRequest(req: TLObject) {
+        private fun sendRequest(req: TLMethod<*>) {
             pendingRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(
                 req,
                 { response, error -> AndroidUtilities.runOnUIThread { onResponse(response, error) } },
