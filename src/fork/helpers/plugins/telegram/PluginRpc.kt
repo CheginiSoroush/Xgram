@@ -41,6 +41,8 @@ import org.telegram.tgnet.QuickAckDelegate
 import org.telegram.tgnet.RequestDelegate
 import org.telegram.tgnet.RequestDelegateTimestamp
 import org.telegram.tgnet.SerializedData
+import org.telegram.tgnet.TLMethod
+import org.telegram.tgnet.TLEnumObject
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
@@ -1583,6 +1585,7 @@ object PluginRpc : SessionResource {
 
                 RpcListener.OP_TAKEOUT_INVOKE -> {
                     val query = session.tl.objectFromWire(arg)
+                    if (query !is TLMethod<*>) PluginWire.refuse("invalid-argument", "takeout invoke expects a request")
                     val queryName = TlNames.classNameToTlName(query.javaClass)
                     invokeRefusal(session, queryName)?.let { return it }
                     request = TakeoutWrapper(parseTakeoutId(takeoutId), query)

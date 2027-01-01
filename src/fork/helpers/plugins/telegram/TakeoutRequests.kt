@@ -3,6 +3,7 @@ package com.xgram.helpers.plugins.telegram
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
 import org.telegram.tgnet.TLMethod
+import org.telegram.tgnet.TLEnumObject
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
 import org.telegram.tlgen.*
