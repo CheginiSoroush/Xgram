@@ -115,7 +115,7 @@ object PluginWrites {
      * bypass lease, or a rewriting plugin and a sending plugin loop. The delegate runs on
      * [Utilities.stageQueue], the only queue `processUpdates` may run on.
      */
-    internal fun send(call: AccountCall, request: TLObject, produce: (TLObject?) -> String): String? {
+    internal fun send(call: AccountCall, request: TLMethod<*>, produce: (TLObject?) -> String): String? {
         // stock call sites set optional flag bits by hand; `serializeToStream` recomputes only the boolean ones
         TlReflect.syncFlagsDeep(request)
         val flags = ConnectionsManager.RequestFlagFailOnServerErrors
@@ -200,7 +200,7 @@ object PluginWrites {
         if (ids.isEmpty()) refuse("invalid-argument", "deleteMessages: no message ids")
         // the peer resolves either way so a secret-chat write is refused before the shape is chosen
         val peer = call.peer()
-        val request: TLObject = if (isChannelPeer(peer)) {
+        val request: TLMethod<*> = if (isChannelPeer(peer)) {
             TLMethod_channels_deleteMessages().apply {
                 channel = call.peer(kind = PeerSpecs.KIND_CHANNEL) as TLGen_InputChannel
                 id.addAll(ids)
@@ -252,7 +252,7 @@ object PluginWrites {
         val maxId = call.int("maxId")
         val topicId = call.int("topicId")
         // the rpc the app sends when a forum topic scrolls to the bottom
-        val request: TLObject = when {
+        val request: TLMethod<*> = when {
             topicId > 0 -> TLMethod_messages_readDiscussion().apply {
                 this.peer = peer
                 msg_id = topicId

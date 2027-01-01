@@ -943,7 +943,7 @@ object PluginCompose {
         val peer = MessagesController.getInstance(account).getInputPeer(target.dialogId)
         val replyTo = createReplyTo(account, target)
         val single = medias.singleOrNull()
-        val request: TLObject = if (single != null) {
+        val request: TLMethod<*> = if (single != null) {
             TLRPC.TL_messages_sendMedia().apply {
                 this.peer = peer
                 media = single
@@ -981,7 +981,7 @@ object PluginCompose {
         finishSendTransition(account, target.dialogId)
     }
 
-    private fun sendPlain(account: Int, request: TLObject, done: () -> Unit = {}) {
+    private fun sendPlain(account: Int, request: TLMethod<*>, done: () -> Unit = {}) {
         val flags = ConnectionsManager.RequestFlagCanCompress or ConnectionsManager.RequestFlagInvokeAfter
         PluginRpc.sendWithoutInterceptors(account, request, flags) { response, error ->
             if (response is TLGen_Updates) MessagesController.getInstance(account).processUpdates(response, false)

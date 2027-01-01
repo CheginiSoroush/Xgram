@@ -142,7 +142,7 @@ object PluginRpc : SessionResource {
      * [leased] survives retries: CONNECTION_NOT_INITED resends the same object with a new token and no
      * delegate call. Released only on response or native cancellation.
      */
-    private class SentRequest(val request: TLObject) {
+    private class SentRequest(val request: TLMethod<*>) {
         var leased = true
 
         @Volatile var cancelled = false
@@ -790,6 +790,7 @@ object PluginRpc : SessionResource {
     }
 
     private fun markBypassed(request: TLObject) {
+        if (request !is TLMethod<*>) return
         synchronized(bypassed) {
             bypassed[request] = (bypassed[request] ?: 0) + 1
             hasBypass = true
@@ -1430,6 +1431,7 @@ object PluginRpc : SessionResource {
         } catch (e: Exception) {
             return decodeFailureWire("invokeRpc", e)
         }
+        if (request !is TLMethod<*>) PluginWire.refuse("invalid-argument", "invokeRpc expects a request")
         val tlName = TlNames.classNameToTlName(request.javaClass)
         invokeRefusal(session, tlName)?.let { return it }
         // last, so a takeover stays refused whatever the slot; a plugin can call `invokeRpc` through any object carrying an `id`
@@ -1451,7 +1453,7 @@ object PluginRpc : SessionResource {
     private fun sendInvoke(
         session: PluginSession,
         account: Int,
-        request: TLObject,
+        request: TLMethod<*>,
         processUpdates: Boolean = false,
         settle: (TLObject?, TLRPC.TL_error?) -> Unit,
     ) {
@@ -1569,7 +1571,7 @@ object PluginRpc : SessionResource {
         arg: String,
     ): String? {
         if (!session.permissions.has(TAKEOUT_GRANT)) return PluginWire.encodeNotGranted(TAKEOUT_GRANT)
-        val request: TLObject
+        val request: TLMethod<*>
         val account: Int
         val encode: (TLObject?, TLRPC.TL_error?) -> String
         try {
