@@ -29,6 +29,7 @@ import org.telegram.messenger.MessagesStorage
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC
@@ -557,7 +558,7 @@ object PluginReads {
         if (dialogId >= 0) throw PluginRefusal(PeerSpecs.wrongKind(spec, PeerSpecs.KIND_CHANNEL))
         val chat = call.controller.getChat(-dialogId) ?: notCached(spec)
         // a basic group has no `InputChannel`
-        val request: TLObject = if (ChatObject.isChannel(chat)) {
+        val request: TLMethod<*> = if (ChatObject.isChannel(chat)) {
             TLMethod_channels_getFullChannel().apply {
                 channel = call.peer(kind = PeerSpecs.KIND_CHANNEL) as TLGen_InputChannel
             }
@@ -601,7 +602,7 @@ object PluginReads {
             if (dialogId != null) return loadHistoryThroughApp(call, dialogId, pageLimit, offsetId, topicId)
         }
         // the same rpc the app sends when a forum topic is opened
-        val request: TLObject = if (topicId > 0) {
+        val request: TLMethod<*> = if (topicId > 0) {
             TLMethod_messages_getReplies().apply {
                 this.peer = peer
                 msg_id = topicId
@@ -749,7 +750,7 @@ object PluginReads {
         missing: List<Int>,
     ) {
         val chat = dialogId?.takeIf { it < 0 }?.let { call.controller.getChat(-it) }
-        val request: TLObject = if (chat != null && ChatObject.isChannel(chat)) {
+        val request: TLMethod<*> = if (chat != null && ChatObject.isChannel(chat)) {
             TLMethod_channels_getMessages().apply {
                 channel = call.peer(kind = PeerSpecs.KIND_CHANNEL) as TLGen_InputChannel
                 id.addAll(missing.map { MessagesController.getInputMessage(it) })

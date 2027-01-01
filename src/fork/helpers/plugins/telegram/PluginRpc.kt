@@ -400,7 +400,7 @@ object PluginRpc : SessionResource {
 
     private fun intercept(
         connectionsManager: ConnectionsManager,
-        request: TLObject,
+        request: TLMethod<*>,
         onComplete: RequestDelegate?,
         onCompleteTimestamp: RequestDelegateTimestamp?,
         onQuickAck: QuickAckDelegate?,
