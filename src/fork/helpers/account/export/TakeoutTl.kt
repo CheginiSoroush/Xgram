@@ -3,6 +3,7 @@ package com.xgram.helpers.account.export
 import org.telegram.tgnet.InputSerializedData
 import org.telegram.tgnet.OutputSerializedData
 import org.telegram.tgnet.TLMethod
+import org.telegram.tgnet.TLEnumObject
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.Vector
@@ -77,7 +78,7 @@ class TakeoutSessionFinish(private val success: Boolean) : TLMethod<TLObject>() 
     }
 
     override fun deserializeResponseT(stream: InputSerializedData, constructor: Int, exception: Boolean): TLObject? =
-        TLGen_Bool.TLdeserialize(stream, constructor, exception)
+        TLEnumObject.TLdeserialize(stream, constructor, exception, TLGen_Bool::TLdeserialize)
 
     override fun getName(): String = "account.finishTakeoutSession"
 

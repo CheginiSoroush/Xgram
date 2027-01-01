@@ -4,17 +4,25 @@ Date: Thu, 31 Dec 2026 15:40:14 +0000
 Subject: feature/send-server-error-bulletin.patch
 
 ---
- TMessagesProj/jni/TgNetWrapper.cpp                     | 10 ++++++++++
+ TMessagesProj/jni/TgNetWrapper.cpp                     | 11 +++++++++++
  TMessagesProj/jni/tgnet/ConnectionsManager.cpp         |  4 ++++
  TMessagesProj/jni/tgnet/Defines.h                      |  1 +
  .../java/org/telegram/tgnet/ConnectionsManager.java    |  5 +++++
- 4 files changed, 20 insertions(+)
+ 4 files changed, 21 insertions(+)
 
 diff --git a/TMessagesProj/jni/TgNetWrapper.cpp b/TMessagesProj/jni/TgNetWrapper.cpp
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/TgNetWrapper.cpp
 +++ b/TMessagesProj/jni/TgNetWrapper.cpp
-@@ -393,6 +393,12 @@ class Delegate : public ConnectiosManagerDelegate {
+@@ -35,6 +35,7 @@
+ jmethodID jclass_ConnectionsManager_onRequestNewServerIpAndPort;
+ jmethodID jclass_ConnectionsManager_getInitFlags;
+ jmethodID jclass_ConnectionsManager_onPremiumFloodWait;
+ jmethodID jclass_ConnectionsManager_onIntegrityCheckClassic;
+ jmethodID jclass_ConnectionsManager_onCaptchaCheck;
++jmethodID jclass_ConnectionsManager_xg_onSendServerError;
+ jmethodID jclass_ConnectionsManager_onRequestServerError;
+@@ -393,6 +394,12 @@ class Delegate : public ConnectiosManagerDelegate {
          jniEnv[instanceNum]->CallStaticVoidMethod(jclass_ConnectionsManager, jclass_ConnectionsManager_onPremiumFloodWait, instanceNum, requestToken, isUpload);
      }
  
@@ -27,7 +35,7 @@ index 0000000..0000000 100644
      void onIntegrityCheckClassic(int32_t instanceNum, int32_t requestToken, std::string project, std::string nonce) {
          jstring projectStr = jniEnv[instanceNum]->NewStringUTF(project.c_str());
          jstring nonceStr = jniEnv[instanceNum]->NewStringUTF(nonce.c_str());
-@@ -651,6 +657,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
+@@ -651,6 +658,10 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
      if (jclass_ConnectionsManager_onPremiumFloodWait == 0) {
          return JNI_FALSE;
      }

@@ -168,7 +168,7 @@ internal object RestrictedReferenceSender {
         val helper = SendMessagesHelper.getInstance(account)
         val invert = unit[0].messageOwner?.invert_media == true
         val reply = replyTo(account, threadMsg, mono)
-        val request: TLObject = if (unit.size == 1) {
+        val request: TLMethod<*> = if (unit.size == 1) {
             TLRPC.TL_messages_sendMedia().also {
                 it.peer = peer
                 it.media = inputs[0]
