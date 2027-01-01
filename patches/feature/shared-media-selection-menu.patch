@@ -20,7 +20,7 @@ index 0000000..0000000 100644
 +        xg_saveMessageToGallery(currentAccount, this, getParentActivity(), messageObject);
 +    }
 +
-+    public static void xg_saveMessageToGallery(int currentAccount, ChatActivity fragment, Activity parentActivity, MessageObject messageObject) {
++    public static void xg_saveMessageToGallery(int currentAccount, BaseFragment fragment, Activity parentActivity, MessageObject messageObject) {
          String path = messageObject.messageOwner.attachPath;
          if (!TextUtils.isEmpty(path)) {
              File temp = new File(path);
@@ -43,7 +43,7 @@ index 0000000..0000000 100644
 -            });
 +            MediaController.saveRoundVideo(parentActivity, messageObject, path, uri -> {
 +                if (parentActivity != null && fragment.fragmentView != null) {
-+                    BulletinFactory.of(fragment).createDownloadBulletin(BulletinFactory.FileType.VIDEO, fragment.themeDelegate).show();
++                    BulletinFactory.of(fragment).createDownloadBulletin(BulletinFactory.FileType.VIDEO, fragment.getResourceProvider()).show();
 +                }
 +            });
              return;
