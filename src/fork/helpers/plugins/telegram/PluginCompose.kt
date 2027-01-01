@@ -31,6 +31,7 @@ import org.telegram.messenger.SendMessagesHelper.SendMessageParams
 import org.telegram.messenger.SendMessagesHelper.SendingMediaInfo
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tgnet.TLMethod
 import org.telegram.tgnet.TLObject
 import org.telegram.tlgen.*
 import org.telegram.tgnet.TLRPC

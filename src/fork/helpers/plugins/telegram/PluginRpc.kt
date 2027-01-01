@@ -89,7 +89,7 @@ object PluginRpc : SessionResource {
         val session: PluginSession,
         val operation: RpcChain,
         val index: Int,
-        val request: TLObject,
+        val request: TLMethod<*>,
         val finalize: (TLObject?, TLRPC.TL_error?, Long) -> Unit,
     ) {
         var responseTime = 0L
@@ -108,7 +108,7 @@ object PluginRpc : SessionResource {
         /** the uploaded stage of `interceptSendMessage` may swap the request, see [applyUploaded] */
         var chain: List<Interceptor>,
         var method: String,
-        var request: TLObject,
+        var request: TLMethod<*>,
         val optimisticMessages: OptimisticMessages?,
         val params: OriginalParams,
         val account: Int,
@@ -378,7 +378,7 @@ object PluginRpc : SessionResource {
     @JvmStatic
     fun maybeIntercept(
         connectionsManager: ConnectionsManager,
-        request: TLObject,
+        request: TLMethod<*>,
         onComplete: RequestDelegate?,
         onCompleteTimestamp: RequestDelegateTimestamp?,
         onQuickAck: QuickAckDelegate?,
@@ -616,7 +616,7 @@ object PluginRpc : SessionResource {
      * [request] itself when its class already fits [singles]. Stock sets fields such as `send_as` on every
      * send and leaves them unflagged, so only flags are read off it, never the fields' presence
      */
-    private fun createMediaRequest(request: TLObject, singles: List<TLGen_InputSingleMedia>): TLObject {
+    private fun createMediaRequest(request: TLObject, singles: List<TLGen_InputSingleMedia>): TLMethod<*> {
         val single = singles.singleOrNull()
         if (single != null) {
             val media = request as? TLRPC.TL_messages_sendMedia ?: TLRPC.TL_messages_sendMedia().apply {
@@ -852,7 +852,7 @@ object PluginRpc : SessionResource {
     private fun dispatchChain(
         operation: RpcChain,
         index: Int,
-        request: TLObject,
+        request: TLMethod<*>,
         finalize: (TLObject?, TLRPC.TL_error?, Long) -> Unit,
     ) {
         if (index >= operation.chain.size) {
@@ -972,6 +972,7 @@ object PluginRpc : SessionResource {
         } catch (e: Exception) {
             return decodeFailureWire("next()", e)
         }
+        if (nextRequest !is TLMethod<*>) return PluginWire.encodePluginError("invalid-argument", "next(): expected a request")
         // never the method: the app awaits that method's response type, and a swap would make any interceptRpc grant an unscoped send
         val nextMethod = TlNames.classNameToTlName(nextRequest.javaClass)
         if (nextMethod != pending.operation.method) {
