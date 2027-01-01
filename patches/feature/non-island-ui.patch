@@ -3421,7 +3421,7 @@ index 0000000..0000000 100644
          final float rectT = this.rectT.set(1f);
          rect.set(getPaddingLeft(), 0, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
          rect.inset(dp(7), dp(7));
-@@ -657,15 +676,31 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
+@@ -657,15 +676,32 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
              TextView tab = (TextView) tabsContainer.getChildAt(a);
              tab.setTextColor(processColor(Theme.getColor(currentPosition == a ? activeTextColorKey : unactiveTextColorKey, resourcesProvider)));
  //            tab.setBackground(Theme.createSelectorDrawable(Theme.multAlpha(processColor(Theme.getColor(activeTextColorKey, resourcesProvider)), .15f), 3));
@@ -3443,6 +3443,7 @@ index 0000000..0000000 100644
 +                        dp(4), dp(4), dp(4), dp(4)
 +                    )
 +                );
++            }
              if (compactPills) {
                  tab.setPadding(dp(16), 0, dp(16), 0);
              }
