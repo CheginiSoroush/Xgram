@@ -1285,7 +1285,7 @@ index 0000000..0000000 100644
 -            req.peer = reqPeer;
 -            req.id.add(reqMessageId);
 -            req.to_lang = normalizeLanguage(lang);
-+            final TLObject req;
++            final org.telegram.tgnet.TLMethod<?> req;
 +            if (com.xgram.helpers.translate.TranslationProviderHelper.isActive(xg_provider)) {
 +                req = com.xgram.helpers.translate.TranslationProviderHelper.createRichRequest(reqRichMessage, fromLanguage, normalizeLanguage(lang));
 +            } else {

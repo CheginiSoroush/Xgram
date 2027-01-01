@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 1 Jan 2027 16:40:00 +0000
+Subject: xgram/tlgen-auth-public-flags.patch
+
+---
+ TMessagesProj/src/main/tlgen/methods.tlgen | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+
+diff --git a/TMessagesProj/src/main/tlgen/methods.tlgen b/TMessagesProj/src/main/tlgen/methods.tlgen
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/tlgen/methods.tlgen
++++ b/TMessagesProj/src/main/tlgen/methods.tlgen
+@@ -200,3 +200,5 @@ method auth.sendCode#a677244f
+ method auth.sendCode#a677244f
+-method auth.signIn#8d52a951
++method auth.signIn#8d52a951 {
++    public flags
++}
+ method auth.signUp#aac7b717

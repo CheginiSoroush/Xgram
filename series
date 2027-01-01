@@ -2,6 +2,7 @@ xgram/xg-build-support.patch
 bugfix/photo-viewer-crop.patch
 xgram/branding.patch
 misc/remove-play.patch
+xgram/tlgen-auth-public-flags.patch
 misc/settings-ui.patch
 debloat/hide-trending-stickers.patch
 feature/show-seconds.patch
@@ -139,6 +140,7 @@ bugfix/chat-preview-reactions-read.patch
 feature/better-spoilers.patch
 feature/old-layout-nav.patch
 feature/round-recorder.patch
+misc/experimental-settings-in-release.patch
 bugfix/cross-peer-reply-stale-quote.patch
 bugfix/phantom-photo-seekbar.patch
 bugfix/phantom-peek-dialogs.patch

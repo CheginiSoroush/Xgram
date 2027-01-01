@@ -581,7 +581,7 @@ index 0000000..0000000 100644
      @Override
      public void onDrawOver(@NonNull Canvas canvas, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
 -        if (recyclerView != parent || radius <= 0.0f) return;
-+        if (recyclerView != parent || radius <= 0.0f || ownCorners || com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) return;
++        if (recyclerView != parent || radius <= 0.0f || com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) return;
          updateBackgroundColor();
          ensureBitmaps();
          final int saveCount = clipOutContentAboveTops(canvas);

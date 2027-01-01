@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CheginiSoroush <178885960+CheginiSoroush@users.noreply.github.com>
+Date: Thu, 1 Jan 2027 16:40:00 +0000
+Subject: misc/experimental-settings-in-release.patch
+
+---
+ TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java | 4 +++
+ 1 file changed, 3 insertions(+)
+
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java b/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
++++ b/TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+@@ -9,6 +9,9 @@ public final class SharedSettings {
+     public static final EnumSetting<AudioRecordingSession.NoiseSuppression> audioRecorderNoiseSuppression =
+         EnumSetting.of("audio_recorder_noise_suppression", AudioRecordingSession.NoiseSuppression.DISABLED);
+ 
+     public static final BooleanSetting roundVideoCamera2Enabled =
+         BooleanSetting.of("round_video_camera2_enabled", true);
++
++    public static final BooleanSetting experimentalSettingsAllowed =
++        BooleanSetting.of("experimental_settings_allowed", true);
+ 
+     public static final EnumSetting<RoundVideoSession.OutputResolution> roundVideoOutputResolution =

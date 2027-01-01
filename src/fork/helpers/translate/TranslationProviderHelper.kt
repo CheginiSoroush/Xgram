@@ -67,11 +67,11 @@ object TranslationProviderHelper {
     }
 
     @JvmStatic
-    fun createRichRequest(message: TLGen_RichMessage, language: String?, toLanguage: String): TLObject =
+    fun createRichRequest(message: TLGen_RichMessage, language: String?, toLanguage: String): TLMethod<*> =
         RichTranslationRequest(listOf(message), listOf(language), toLanguage)
 
     @JvmStatic
-    fun createRichRequest(messages: List<MessageObject>, toLanguage: String): TLObject =
+    fun createRichRequest(messages: List<MessageObject>, toLanguage: String): TLMethod<*> =
         RichTranslationRequest(
             messages.map { it.messageOwner.rich_message },
             messages.map { it.messageOwner.originalLanguage },

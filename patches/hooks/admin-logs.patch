@@ -69,11 +69,11 @@ index 0000000..0000000 100644
 +        mid[0] = 2;
 +        for (TLGen_ChannelAdminLogEvent event : events.values()) {
 +            MessageObject mo = new MessageObject(currentAccount, event, messages, messagesByDays, currentChat, mid, false);
-+            if (mo.contentType < 0) continue;
++            if (mo.contentType == ChatItemType.HIDDEN) continue;
 +            messagesDict.put(event.id, mo);
 +        }
 +        for (MessageObject mo : messages) {
-+            if (mo.contentType != 0 && mo.getRealId() >= 0) {
++            if (mo.contentType != ChatItemType.MESSAGE && mo.getRealId() >= 0) {
 +                realMessagesDict.put(mo.getRealId(), mo);
 +            }
 +        }
