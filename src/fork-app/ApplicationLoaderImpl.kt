@@ -15,6 +15,7 @@ import org.telegram.messenger.IMapsProvider
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate
 import org.telegram.ui.Components.AlertsCreator
 import org.telegram.ui.IUpdateLayout
 import com.xgram.helpers.maps.MapsHelper
@@ -53,7 +54,7 @@ class ApplicationLoaderImpl : BaseApplicationLoaderImpl() {
         return true
     }
 
-    override fun showUpdateAppPopup(context: Context, update: TLRPC.TL_help_appUpdate, account: Int): Boolean {
+    override fun showUpdateAppPopup(context: Context, update: TLGen_help_AppUpdate_appUpdate, account: Int): Boolean {
         if (popup?.isShowing == true) return true
         try {
             // xgram: ApplicationLoaderImpl lives as long as the process — a dismissed dialog kept
