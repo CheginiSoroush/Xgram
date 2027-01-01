@@ -5,9 +5,7 @@ Subject: bugfix/video-auto-quality-label.patch
 
 ---
  .../telegram/ui/Components/VideoPlayer.java   | 24 ++++++++------
- .../ui/Components/VideoPlayer.java.rej        | 31 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 10 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
 index 0000000..0000000 100644
@@ -65,40 +63,3 @@ index 0000000..0000000 100644
      @Override
      public void onTracksChanged(Tracks tracks) {
          Player.Listener.super.onTracksChanged(tracks);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
-@@ -0,0 +1,31 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
-+@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
-+
-+     public int getCurrentQualityIndex() {
-+         if (selectedQualityIndex == QUALITY_AUTO) {
-+             try {
-+-                if (autoIsOriginal) {
-+-                    for (int j = 0; j < getQualitiesCount(); ++j) {
-+-                        final Quality q = getQuality(j);
-+-                        if (q.original) {
-+-                            return j;
-+-                        }
-+-                    }
-++                if (!currentStreamIsHls && videoQualityToSelect != null && videoQualities != null) {
-++                    return videoQualities.indexOf(videoQualityToSelect);
-+                 }
-+ 
-+                 if (player == null) return -1;
-+                 final Format format = player.getVideoFormat();
-+                 if (format == null) return -1;
-+                 for (int j = 0; j < getQualitiesCount(); ++j) {
-+-                    final Quality q = getQuality(j);
-+-                    if (!q.original && format.width == q.width && format.height == q.height && format.bitrate == (int) Math.floor(q.uris.get(0).bitrate * 8)) {
-+-                        return j;
-++                    for (VideoUri uri : getQuality(j).uris) {
-++                        if (uri.docId == format.documentId) {
-++                            return j;
-++                        }
-+                     }
-+                 }
-+ 

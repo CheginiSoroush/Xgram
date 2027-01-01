@@ -11,10 +11,8 @@ Subject: misc/debug-stale-reactions.patch
  .../messenger/SendMessagesHelper.java         |  7 ++++
  .../telegram/ui/Cells/ChatMessageCell.java    |  2 +
  .../java/org/telegram/ui/ChatActivity.java    | 28 +++++++++++++
- .../org/telegram/ui/ChatActivity.java.rej     | 12 ++++++
  .../Reactions/ReactionsLayoutInBubble.java    | 18 ++++++++-
- 9 files changed, 149 insertions(+), 1 deletion(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 8 files changed, 137 insertions(+), 1 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java
 index 0000000..0000000 100644
@@ -410,24 +408,6 @@ index 0000000..0000000 100644
                  if (messageId == 0) {
                      reactionsMentionCount = 0;
                      updateReactionsMentionButton(true);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-@@ -0,0 +1,12 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-+@@ -24789,6 +24798,9 @@ public class ChatActivity extends BaseFragment implements
-+
-+                     }
-+                 }
-+                 MessageObject messageObject = messagesDict[did == dialog_id ? 0 : 1].get(msgId);
-++                if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
-++                    FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions_messageReactions) args[2]));
-++                }
-+                 if (messageObject != null) {
-+                     MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions_messageReactions) args[2]);
-+                     messageObject.forceUpdate = true;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsLayoutInBubble.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsLayoutInBubble.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsLayoutInBubble.java

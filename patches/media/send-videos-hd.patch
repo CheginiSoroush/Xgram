@@ -6,10 +6,8 @@ Subject: media/send-videos-hd.patch
 ---
  .../java/org/telegram/messenger/MediaController.java   |  4 ++--
  .../org/telegram/messenger/SendMessagesHelper.java     |  4 ++--
- .../messenger/video/MediaCodecVideoConvertor.java.rej  | 10 ----------
  .../src/main/java/org/telegram/ui/PhotoViewer.java     |  3 +++
- 4 files changed, 7 insertions(+), 14 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
+ 3 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
@@ -55,22 +53,6 @@ index 0000000..0000000 100644
              selectedCompression = compressionsCount;
          }
          boolean needCompress = false;
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
--@@ -3,6 +3,7 @@ package org.telegram.messenger.video;
--
-- import android.annotation.TargetApi;
-- import android.media.MediaCodec;
-- import android.media.MediaCodecInfo;
--+import android.media.MediaCodecList;
-- import android.media.MediaExtractor;
-- import android.media.MediaFormat;
-- import android.media.MediaMuxer;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java

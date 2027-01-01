@@ -6,12 +6,8 @@ Subject: feature/login-options.patch
 ---
  TMessagesProj/src/main/AndroidManifest.xml    |  4 ++++
  .../messenger/MessagesController.java         |  1 +
- .../messenger/MessagesController.java.rej     | 10 +++++++++
  .../messenger/PasskeysController.java         | 22 +++++++++++++++----
- .../org/telegram/ui/LoginActivity.java.rej    | 11 ----------
- 5 files changed, 33 insertions(+), 15 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
+ 3 files changed, 23 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
 index 0000000..0000000 100644
@@ -47,22 +43,6 @@ index 0000000..0000000 100644
              if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
                  TLRPC.Message message;
                  if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-+@@ -16694,6 +16694,7 @@ public class MessagesController extends BaseController implements NotificationCe
-+
-+             if (BuildVars.LOGS_ENABLED && baseUpdate != null) {
-+                 FileLog.d("process update " + baseUpdate.getClass().getSimpleName());
-+             }
-++            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
-+             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
-+                 TLRPC.Message message;
-+                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java b/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
@@ -148,20 +128,3 @@ index 0000000..0000000 100644
  
                              passkeyResponse.authenticator_data = Base64.decode(response.getString("authenticatorData"), Base64.URL_SAFE);
                              passkeyResponse.signature = Base64.decode(response.getString("signature"), Base64.URL_SAFE);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
--@@ -235,7 +236,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
--
--             MODE_CHANGE_PHONE_NUMBER = 2,
--             MODE_CHANGE_LOGIN_EMAIL = 3;
-- 
---    private final static int VIEW_PHONE_INPUT = 0,
--+    public final static int VIEW_PHONE_INPUT = 0,
--             VIEW_CODE_MESSAGE = 1,
--             VIEW_CODE_SMS = 2,
--             VIEW_CODE_FLASH_CALL = 3,

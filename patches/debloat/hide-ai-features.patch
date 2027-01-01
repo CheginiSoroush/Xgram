@@ -8,12 +8,8 @@ Subject: debloat/hide-ai-features.patch
  .../java/org/telegram/ui/Cells/ChatMessageCell.java   |  2 +-
  .../telegram/ui/Components/CaptionPhotoViewer.java    |  2 +-
  .../telegram/ui/Components/ChatActivityEnterView.java |  2 +-
- .../ui/Components/ChatActivityEnterView.java.rej      | 11 +++++++++++
  .../org/telegram/ui/Components/ChatAttachAlert.java   |  2 +-
- .../java/org/telegram/ui/MainTabsActivity.java.rej    |  1 +
- .../java/org/telegram/ui/SettingsActivity.java.rej    |  2 ++
- 8 files changed, 19 insertions(+), 4 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+ 5 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 index 0000000..0000000 100644
@@ -66,23 +62,6 @@ index 0000000..0000000 100644
              && !isAgentModelBarShown(); // [AGENT-MODEL] the text goes over the whole field
  
          if (shownAiButton == show) return;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-+@@ -8791,7 +8791,7 @@ public class ChatActivityEnterView extends FrameLayout implements
-+
-+ 
-+     private boolean shownAiButton;
-+     private void showAiButton(boolean show_) {
-+-        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
-++        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) && !com.xgram.XgConfig.HIDE_AI_EDITOR.getValue(); // [DICTATION] the styles island replaces it
-+ 
-+         if (shownAiButton == show) return;
-+         if (show) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
@@ -96,35 +75,3 @@ index 0000000..0000000 100644
  
          if (shownAiButton == show) return;
          if (show) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
-@@ -1,6 +1,7 @@
- diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
- @@ -1326,7 +1384,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
- 
-+
-      private boolean accountSwitchHintShown;
-  
-      private void showAccountChangeHint() {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-@@ -3,6 +3,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
- 
- 
- 
-+
-  import org.telegram.messenger.SharedPrefsHelper;
-  import org.telegram.utils.glass.BaseFragmentSimpleGlass;
-  import org.telegram.ui.Cells.TextCell;
-@@ -14,6 +15,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
- 
- 
- 
-+
-              items.add(UItem.asShadow(null));
-          }
-  

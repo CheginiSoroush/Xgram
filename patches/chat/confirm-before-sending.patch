@@ -5,11 +5,9 @@ Subject: chat/confirm-before-sending.patch
 
 ---
  .../ui/Components/ChatActivityEnterView.java  | 34 ++++++------
- .../Components/ChatActivityEnterView.java.rej | 13 +++++
  .../org/telegram/ui/Components/EmojiView.java |  2 +
  .../org/telegram/ui/ContentPreviewViewer.java | 54 ++++++++++++++++---
- 4 files changed, 79 insertions(+), 24 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+ 3 files changed, 66 insertions(+), 24 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 index 0000000..0000000 100644
@@ -113,25 +111,6 @@ index 0000000..0000000 100644
                  }
              });
          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-@@ -0,0 +1,13 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-+@@ -4543,9 +4541,7 @@ public class ChatActivityEnterView extends FrameLayout implements
-+
-+                                             slideText.setEnabled(false);
-+                                         }
-+                                     }
-+-                                    AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
-+-                                        sendMessageInternal(true, 0, 0, payStars, false);
-+-                                    });
-++                                    com.xgram.helpers.chat.ConfirmSendHelper.confirmRecorded(getContext(), resourcesProvider, currentAccount, dialog_id, payStars -> sendMessageInternal(true, 0, 0, payStars, false));
-+                                     return true;
-+                                 }
-+                                 MediaController.getInstance().stopRecording(isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java

@@ -10,17 +10,9 @@ Subject: feature/hide-blocked-messages.patch
  .../messenger/MessagesController.java         |  3 ++
  .../messenger/NotificationsController.java    | 27 +++++++++++-----
  .../telegram/ui/Cells/ChatMessageCell.java    |  6 ++--
- .../ui/Cells/ChatMessageCell.java.rej         | 11 +++++++
  .../org/telegram/ui/Cells/DialogCell.java     |  4 +--
- .../org/telegram/ui/Cells/DialogCell.java.rej | 11 +++++++
- .../ui/Cells/ProfileChannelCell.java.rej      | 32 -------------------
  .../java/org/telegram/ui/ChatActivity.java    | 32 +++++++++++++++----
- .../org/telegram/ui/ChatActivity.java.rej     | 21 ++++++++++++
- 12 files changed, 101 insertions(+), 57 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 8 files changed, 58 insertions(+), 25 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/androidx/recyclerview/widget/LinearLayoutManager.java b/TMessagesProj/src/main/java/androidx/recyclerview/widget/LinearLayoutManager.java
 index 0000000..0000000 100644
@@ -212,23 +204,6 @@ index 0000000..0000000 100644
                              }
                              stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
                          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-+@@ -16761,7 +16761,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+
-+                         }
-+                         stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
-+                         if (stringFinalText instanceof Spannable && messageObject.replyMessageObject.messageOwner != null) {
-+-                            MediaDataController.addTextStyleRuns(messageObject.replyMessageObject.messageOwner.entities, messageObject.replyMessageObject.caption, (Spannable) stringFinalText);
-++                            MediaDataController.addTextStyleRuns(com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(messageObject.replyMessageObject), messageObject.replyMessageObject.caption, (Spannable) stringFinalText);
-+                             stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
-+                         }
-+                     } else if (messageObject.replyMessageObject != null && messageObject.replyMessageObject.messageText != null && messageObject.replyMessageObject.messageText.length() > 0) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
@@ -251,61 +226,6 @@ index 0000000..0000000 100644
                  if (message != null && message.messageOwner != null) {
                      MediaDataController.addAnimatedEmojiSpans(message.messageOwner.entities, msgBuilder, currentMessagePaint == null ? null : currentMessagePaint.getFontMetricsInt());
                  }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-+@@ -1967,7 +1967,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
-+
-+                                             if (message != null) {
-+                                                 message.spoilLoginCode();
-+                                             }
-+-                                            MediaDataController.addTextStyleRuns(message.messageOwner.entities, message.caption, msgBuilder, TextStyleSpan.FLAG_STYLE_SPOILER | TextStyleSpan.FLAG_STYLE_STRIKE);
-++                                            MediaDataController.addTextStyleRuns(com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(message), message.caption, msgBuilder, TextStyleSpan.FLAG_STYLE_SPOILER | TextStyleSpan.FLAG_STYLE_STRIKE);
-+                                             MediaDataController.addAnimatedEmojiSpans(message.messageOwner.entities, msgBuilder, currentMessagePaint == null ? null : currentMessagePaint.getFontMetricsInt());
-+                                         }
-+                                         messageString = new SpannableStringBuilder(emoji).append(msgBuilder);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
-+++ /dev/null
-@@ -1,32 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java
--@@ -345,12 +345,23 @@ public class ProfileChannelCell extends FrameLayout implements Theme.Colorable {
--
--                         }
--                     }
-- 
---                    final TLMethod_channels_getMessages req = new TLMethod_channels_getMessages();
---                    req.channel = MessagesController.getInstance(currentAccount).getInputChannel(channel_id);
---                    for (int i = 10; i >= 0; --i) {
---                        final int id = message_id - i;
---                        if (id >= 0)
---                            req.id.add(id);
--+                    final org.telegram.tgnet.TLObject req;
--+                    if (message_id <= 0) {
--+                        // xg: caller wants latest message; channels.getMessages can't pick "latest"
--+                        final TLMethod_messages_getHistory historyReq = new TLMethod_messages_getHistory();
--+                        historyReq.peer = MessagesController.getInstance(currentAccount).getInputPeer(-channel_id);
--+                        historyReq.limit = 10;
--+                        req = historyReq;
--+                    } else {
--+                        // stock
--+                        final TLMethod_channels_getMessages getMessagesReq = new TLMethod_channels_getMessages();
--+                        getMessagesReq.channel = MessagesController.getInstance(currentAccount).getInputChannel(channel_id);
--+                        for (int i = 10; i >= 0; --i) {
--+                            final int id = message_id - i;
--+                            if (id >= 0)
--+                                getMessagesReq.id.add(id);
--+                        }
--+                        req = getMessagesReq;
--                     }
--                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, err) -> AndroidUtilities.runOnUIThread(() -> {
--                         if (response instanceof TLGen_messages_Messages) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
@@ -447,30 +367,3 @@ index 0000000..0000000 100644
              } else if (position == botInfoRow) {
                  return ChatItemType.BOT_INFO.viewType();
              } else if (position == userInfoRow) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-@@ -0,0 +1,21 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-+@@ -1853,7 +1853,7 @@ public class ChatActivity extends BaseFragment implements
-+
-+                 int i = position - chatAdapter.messagesStartRow;
-+                 if (i >= 0 && i < messages.size()) {
-+                     MessageObject messageObject = messages.get(i);
-+-                    if (messageObject.contentType == 0) {
-++                    if (messageObject.contentType == 0 && !com.xgram.helpers.chat.BlockedMessagesHelper.shouldHide(messageObject)) {
-+                         if (!unselect && alreadySelectedMessagesIds.get(messageObject.getId(), null) == null) {
-+                             return true;
-+                         }
-+@@ -40147,7 +40165,7 @@ public class ChatActivity extends BaseFragment implements
-+
-+                 } else {
-+                     messages = ChatActivity.this.messages;
-+                 }
-+-                return messages.get(position - messagesStartRow).contentType;
-++                return com.xgram.helpers.chat.BlockedMessagesHelper.getViewType(this, messages.get(position - messagesStartRow));
-+             } else if (position == botInfoRow) {
-+                 return 3;
-+             } else if (position == userInfoRow) {

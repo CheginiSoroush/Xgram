@@ -5,9 +5,7 @@ Subject: media/unlimited-fav-stickers.patch
 
 ---
  .../org/telegram/messenger/MediaDataController.java | 13 ++++++++-----
- .../org/telegram/ui/Cells/ChatMessageCell.java.rej  | 11 -----------
- 2 files changed, 8 insertions(+), 16 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 index 0000000..0000000 100644
@@ -65,20 +63,3 @@ index 0000000..0000000 100644
                          } else {
                              maxCount = getMessagesController().maxRecentStickersCount;
                          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -11265,6 +11265,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--             (
--                 UserConfig.getInstance(currentAccount).isPremium()
--                 ||
--+                com.xgram.XgConfig.AI_TRANSCRIBE_ENABLED.getValue()
--+                ||
--                 TranscribeButton.isFreeTranscribeInChat(currentMessageObject)
--                 ||
--                 TranscribeButton.useLocal(currentMessageObject) // [DICTATION]

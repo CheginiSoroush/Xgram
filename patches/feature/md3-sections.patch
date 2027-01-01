@@ -11,18 +11,15 @@ Subject: feature/md3-sections.patch
  .../org/telegram/ui/Cells/HeaderCell.java     |  7 +++
  .../ui/Cells/NotificationsCheckCell.java      |  4 +-
  .../java/org/telegram/ui/Cells/TextCell.java  | 35 +++++++++--
- .../org/telegram/ui/Cells/TextCell.java.rej   | 15 +++++
  .../org/telegram/ui/Cells/TextCheckCell.java  |  6 +-
  .../ui/Cells/TextDetailSettingsCell.java      |  8 ++-
  .../telegram/ui/Cells/TextSettingsCell.java   | 13 ++--
  .../org/telegram/ui/ChannelBoostLayout.java   |  5 ++
- .../org/telegram/ui/ChatActivity.java.rej     | 15 -----
  .../org/telegram/ui/ChatLinkActivity.java     |  1 +
  .../ui/ChatReactionsEditActivity.java         |  8 ++-
  .../telegram/ui/ChatRightsEditActivity.java   |  3 +
  .../org/telegram/ui/ChatUsersActivity.java    |  6 ++
  .../BitmapSectionsItemDecoration.java         | 13 +++-
- .../BitmapSectionsItemDecoration.java.rej     | 11 ++++
  .../telegram/ui/Components/ItemOptions.java   |  8 +++
  .../ui/Components/JoinToSendSettingsView.java | 22 ++++++-
  .../ui/Components/RecyclerListView.java       | 62 +++++++++++++++----
@@ -38,12 +35,7 @@ Subject: feature/md3-sections.patch
  .../org/telegram/ui/SettingsActivity.java     | 18 ++++++
  .../org/telegram/ui/StatisticActivity.java    |  1 +
  .../telegram/ui/bots/BotBiometrySettings.java |  5 +-
- .../ui/bots/BotBiometrySettings.java.rej      | 13 ++++
- 35 files changed, 321 insertions(+), 67 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
+ 31 files changed, 282 insertions(+), 52 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java b/TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
 index 0000000..0000000 100644
@@ -271,27 +263,6 @@ index 0000000..0000000 100644
          if (compactLayout) {
              return colourful ? 52 : 58;
          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-@@ -0,0 +1,15 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
-+@@ -62,9 +62,10 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
-+
-+     private ImageView valueImageView;
-+     public int leftPadding;
-+     private boolean needDivider;
-+-    public int offsetFromImage = 71;
-+-    public int heightDp = 50;
-++    public int offsetFromImage = com.xgram.helpers.theme.M3SectionsHelper.isEnabled() ? 60 : 71;
-++    public int heightDp = com.xgram.helpers.theme.M3SectionsHelper.isEnabled() ? 56 : 50;
-+     public int imageLeft = 21;
-++    public int xg_m3IconSize = 22;
-+     private boolean inDialogs;
-+     private boolean prioritizeTitleOverValue;
-+     private Theme.ResourcesProvider resourcesProvider;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell.java
@@ -437,27 +408,6 @@ index 0000000..0000000 100644
              } else if (holder.getItemViewType() == DIVIDER_TEXT_VIEW_TYPE) {
                  TextInfoPrivacyCell privacyCell = (TextInfoPrivacyCell) holder.itemView;
                  privacyCell.setText(items.get(position).title);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
--@@ -1835,11 +1835,7 @@ public class ChatActivity extends BaseFragment implements
--
--                         return;
--                     }
--                     if (messageObject.contentType == 0) {
---                        if (selected && selectedMessagesIds[0].size() + selectedMessagesIds[1].size() >= 100) {
---                            limitReached = true;
---                        } else {
---                            limitReached = false;
---                        }
--+                        limitReached = false;
--                         RecyclerView.ViewHolder holder = chatListView.findViewHolderForAdapterPosition(position);
--                         if (holder != null && holder.itemView instanceof ChatMessageCell) {
--                             processRowSelect(holder.itemView, false, x, y);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatLinkActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatLinkActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatLinkActivity.java
@@ -585,23 +535,6 @@ index 0000000..0000000 100644
          updateBackgroundColor();
          ensureBitmaps();
          final int saveCount = clipOutContentAboveTops(canvas);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
-+@@ -687,7 +696,7 @@ public class BitmapSectionsItemDecoration extends RecyclerView.ItemDecoration im
-+
-+ 
-+     @Override
-+     public void onDrawOver(@NonNull Canvas canvas, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
-+-        if (recyclerView != parent || radius <= 0.0f || ownCorners) return;
-++        if (recyclerView != parent || radius <= 0.0f || ownCorners || com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) return;
-+         updateBackgroundColor();
-+         ensureBitmaps();
-+         final int saveCount = clipOutContentAboveTops(canvas);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
@@ -1201,22 +1134,3 @@ index 0000000..0000000 100644
          contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
  
          BotBiometry.getBots(getContext(), currentAccount, bots -> {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
-@@ -0,0 +1,13 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java
-+@@ -52,6 +52,10 @@ public class BotBiometrySettings extends BaseFragment {
-+
-+         ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundGray, resourceProvider);
-+ 
-+         listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
-++        if (com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) {
-++            listView.setSections();
-++            actionBar.setAdaptiveBackground(listView);
-++        }
-+         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
-+ 
-+         BotBiometry.getBots(getContext(), currentAccount, bots -> {

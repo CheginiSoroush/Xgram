@@ -6,13 +6,11 @@ Subject: dialogs/local-folders.patch
 ---
  .../messenger/MessagesController.java         |  2 +-
  .../telegram/messenger/MessagesStorage.java   |  6 ++
- .../Components/ChatActivityEnterView.java.rej | 13 -----
  .../ui/Components/FilterTabsView.java         |  3 +
  .../ui/Components/ViewPagerFixed.java         |  4 +-
  .../org/telegram/ui/FilterCreateActivity.java | 58 ++++++++++++++++---
  .../org/telegram/ui/FiltersSetupActivity.java |  5 ++
- 7 files changed, 68 insertions(+), 23 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+ 6 files changed, 68 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
@@ -51,25 +49,6 @@ index 0000000..0000000 100644
              int order = filtersOrder.indexOf(filter.id);
              if (filter.order != order) {
                  filter.order = order;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
--@@ -4543,9 +4541,7 @@ public class ChatActivityEnterView extends FrameLayout implements
--
--                                             slideText.setEnabled(false);
--                                         }
--                                     }
---                                    AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
---                                        sendMessageInternal(true, 0, 0, payStars, false);
---                                    });
--+                                    com.xgram.helpers.chat.ConfirmSendHelper.confirmRecorded(getContext(), resourcesProvider, currentAccount, dialog_id, payStars -> sendMessageInternal(true, 0, 0, payStars, false));
--                                     return true;
--                                 }
--                                 MediaController.getInstance().stopRecording(isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java

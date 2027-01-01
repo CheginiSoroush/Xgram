@@ -4,35 +4,15 @@ Date: Thu, 31 Dec 2026 13:36:28 +0000
 Subject: debloat/profile-photo-blur.patch
 
 ---
- .../messenger/MessagesController.java.rej     | 10 ---------
  .../ui/Components/ProfileActionsView.java     |  5 ++++-
  .../ui/Components/ProfileBalanceView.java     |  2 +-
  .../ui/Components/ProfileButtonsGlass.java    | 11 ++++++++--
- .../Components/ProfileButtonsGlass.java.rej   | 21 +++++++++++++++++++
  .../ui/Components/ProfileGalleryBlurView.java |  8 +++++--
  .../ui/Components/ProfileGalleryView.java     |  7 ++++---
  .../ui/Components/ProfileMusicView.java       |  2 +-
  .../java/org/telegram/ui/ProfileActivity.java | 20 +++++++++++-------
- 9 files changed, 59 insertions(+), 27 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
+ 7 files changed, 38 insertions(+), 17 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
--@@ -16694,6 +16694,7 @@ public class MessagesController extends BaseController implements NotificationCe
--
--             if (BuildVars.LOGS_ENABLED && baseUpdate != null) {
--                 FileLog.d("process update " + baseUpdate.getClass().getSimpleName());
--             }
--+            com.xgram.XgHooks.onUpdate(baseUpdate, currentAccount);
--             if (baseUpdate instanceof TLGen_Update_updateNewMessage || baseUpdate instanceof TLGen_Update_updateNewChannelMessage || baseUpdate instanceof TLGen_Update_updateNewScheduledMessage) {
--                 TLRPC.Message message;
--                 if (baseUpdate instanceof TLGen_Update_updateNewMessage) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
@@ -109,33 +89,6 @@ index 0000000..0000000 100644
                  }
                  canvas.save();
                  canvas.translate((left + right) / 2f, (top + bottom) / 2f);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
-@@ -0,0 +1,21 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
-+@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
-+
-+                     canvas.restore();
-+                 }
-+             } else if (hasColorById) {
-++            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
-++            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
-++            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
-+                 final float width = right - left;
-+                 final float radius = Math.max(1f, width * 0.65f);
-+-                if (gradient == null || gradientColor != buttonColor || gradientRadius != radius) {
-++                if (gradient == null || gradientColor != buttonColor || xg_gradientCenterColor != centerColor || gradientRadius != radius) {
-+                     gradientColor = buttonColor;
-++                    xg_gradientCenterColor = centerColor;
-+                     gradientRadius = radius;
-+-                    gradient = new RadialGradient(0, 0, radius, Theme.multAlpha(buttonColor, 0.8f), buttonColor, Shader.TileMode.CLAMP);
-++                    gradient = new RadialGradient(0, 0, radius, centerColor, buttonColor, Shader.TileMode.CLAMP);
-+                 }
-+                 canvas.save();
-+                 canvas.translate((left + right) / 2f, (top + bottom) / 2f);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java

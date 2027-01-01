@@ -5,14 +5,8 @@ Subject: translation/free-transcription.patch
 
 ---
  .../telegram/ui/Cells/ChatMessageCell.java    |  2 ++
- .../ui/Cells/ChatMessageCell.java.rej         | 11 +++++++
- .../org/telegram/ui/Cells/TextCell.java.rej   | 10 ------
- .../ui/Components/ItemOptions.java.rej        | 11 -------
  .../ui/Components/TranscribeButton.java       | 33 +++++++++++++++----
- 5 files changed, 40 insertions(+), 27 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java.rej
+ 2 files changed, 29 insertions(+), 6 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 index 0000000..0000000 100644
@@ -27,56 +21,6 @@ index 0000000..0000000 100644
                  TranscribeButton.isFreeTranscribeInChat(currentMessageObject)
                  ||
                  TranscribeButton.useLocal(currentMessageObject) // [DICTATION]
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-+@@ -11265,6 +11265,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+
-+             (
-+                 UserConfig.getInstance(currentAccount).isPremium()
-+                 ||
-++                com.xgram.XgConfig.AI_TRANSCRIBE_ENABLED.getValue()
-++                ||
-+                 TranscribeButton.isFreeTranscribeInChat(currentMessageObject)
-+                 ||
-+                 TranscribeButton.useLocal(currentMessageObject) // [DICTATION]
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
--@@ -66,6 +66,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
--
--     public int heightDp = com.xgram.helpers.theme.M3SectionsHelper.isEnabled() ? 56 : 50;
--     public int imageLeft = 21;
--     public int xg_m3IconSize = 22;
--+    private boolean forceStockColorfulIcon;
--     private boolean inDialogs;
--     private boolean prioritizeTitleOverValue;
--     private Theme.ResourcesProvider resourcesProvider;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
--@@ -321,7 +321,7 @@ public class ItemOptions {
--
--         this.resourcesProvider = Theme.getWindowsProvider(resourcesProvider);
--         this.context = container.getContext();
--         this.scrimView = scrimView;
---        this.dimAlpha = AndroidUtilities.computePerceivedBrightness(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)) > .705 ? 0x66 : 0x33;
--+        this.dimAlpha = AndroidUtilities.computePerceivedBrightness(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)) > .705 ? 0x26 : 0x33;
--         this.swipeback = swipeback;
--         this.shownFromBottom = shownFromBottom;
--         this.useScrollView = useScrollView;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranscribeButton.java

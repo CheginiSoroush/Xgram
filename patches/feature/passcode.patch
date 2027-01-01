@@ -6,19 +6,15 @@ Subject: feature/passcode.patch
 ---
  .../messenger/MessagesController.java         |  5 +-
  .../telegram/ui/Components/AlertsCreator.java |  2 +-
- .../ui/Components/InstantCameraView2.java.rej | 62 -------------------
  .../telegram/ui/Components/PasscodeView.java  |  4 +-
  .../java/org/telegram/ui/DialogsActivity.java | 12 +++-
  .../java/org/telegram/ui/LaunchActivity.java  |  5 +-
  .../java/org/telegram/ui/LoginActivity.java   |  1 +
- .../org/telegram/ui/LoginActivity.java.rej    | 10 +++
  .../org/telegram/ui/MainTabsActivity.java     |  2 +-
  .../org/telegram/ui/PasscodeActivity.java     |  6 +-
  .../org/telegram/ui/SettingsActivity.java     |  2 +-
  .../org/telegram/ui/UserInfoActivity.java     |  2 +-
- 12 files changed, 41 insertions(+), 72 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
+ 10 files changed, 31 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
@@ -53,74 +49,6 @@ index 0000000..0000000 100644
                  AccountSelectCell cell = new AccountSelectCell(parentActivity, false);
                  cell.setAccount(a, false);
                  cell.setPadding(dp(14), 0, dp(14), 0);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
-+++ /dev/null
-@@ -1,62 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
--@@ -31,6 +31,8 @@ import android.widget.LinearLayout;
--
-- 
-- import androidx.annotation.NonNull;
-- 
--+import com.xgram.helpers.chat.RoundRecorderHelper;
--+import com.xgram.helpers.chat.VoiceRecorderHelper;
-- import org.telegram.messenger.AndroidUtilities;
-- import org.telegram.messenger.ApplicationLoader;
-- import org.telegram.messenger.FileLog;
--@@ -245,6 +249,8 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
--
--                 0
--         ));
-- 
--+        xg_zoomSlider = RoundRecorderHelper.attachZoomSlider(this, t -> xg_setZoomT(t));
--+
--         switchCameraButton = new FlashViews.ImageViewInvertable(context);
--         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
--         switchCameraButton.setContentDescription(
--@@ -392,7 +398,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
--
--         activeOutputResolution = SharedSettings.roundVideoOutputResolution.get();
--         session = new RoundVideoSession.Builder(getContext(), textureView)
--                 .setOutputDirectory(new File(ApplicationLoader.getFilesDirFixed(), "cache"))
---                .setInitialFacing(SharedSettings.roundVideoLastCamera.get())
--+                .setInitialFacing(VoiceRecorderHelper.nextCameraFront ? RoundVideoSession.CameraFacing.FRONT : RoundVideoSession.CameraFacing.BACK)
--                 .setOutputResolution(activeOutputResolution)
--                 .setVideoBitrate(SharedSettings.roundVideoVideoBitrate.get())
--                 .setCameraResolution(SharedSettings.roundVideoCameraResolution.get())
--@@ -774,6 +783,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
--
--                 SharedSettings.roundVideoLastCamera.set(cameraCapabilities.getActiveFacing());
--             }
--             updateButtons();
--+            xg_syncZoomSlider();
--         }
-- 
--         @Override
--@@ -1089,19 +1099,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
--
--                 return true;
--             }
--             float scale = pointerDistance(event, index1, index2) / pinchStartDistance;
---            float maximumZoomRatio = capabilities == null
---                    ? 1f
---                    : capabilities.getMaximumZoomRatio();
---            float requestedZoomRatio = 1f
---                    + Math.max(0f, scale - 1f) / ZOOM_GESTURE_EFFORT;
---            zoomProgress = maximumZoomRatio <= 1f
---                    ? 0f
---                    : clamp(
---                            (requestedZoomRatio - 1f) / (maximumZoomRatio - 1f),
---                            0f,
---                            1f
---                    );
---            session.setZoom(zoomProgress);
--+            xg_setZoomT(xg_pinchStartT + RoundRecorderHelper.pinchDeltaT(scale));
--             return true;
--         }
--         if (event.getActionMasked() == MotionEvent.ACTION_POINTER_UP && pinchZoomActive) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
@@ -215,22 +143,6 @@ index 0000000..0000000 100644
          MessagesController.getInstance(currentAccount).cleanup();
          ConnectionsManager.getInstance(currentAccount).setUserId(res.user.id);
          UserConfig.getInstance(currentAccount).clearConfig();
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-+@@ -1675,6 +1675,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
-+
-+     private boolean pendingSwitchingAccount;
-+ 
-+     private void onAuthSuccess(TLGen_auth_Authorization_authorization res, boolean afterSignup) {
-++        com.xgram.XgHooks.onAuthSuccess(currentAccount);
-+         MessagesController.getInstance(currentAccount).cleanup();
-+         ConnectionsManager.getInstance(currentAccount).setUserId(res.user.id);
-+         UserConfig.getInstance(currentAccount).clearConfig();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java

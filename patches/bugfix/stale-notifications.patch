@@ -5,17 +5,11 @@ Subject: bugfix/stale-notifications.patch
 
 ---
  .../messenger/MessagesController.java         |  2 +
- .../messenger/MessagesController.java.rej     | 10 ++
  .../telegram/messenger/MessagesStorage.java   | 10 ++
  .../messenger/NotificationsController.java    | 92 +++++++++++++++++--
  .../messenger/PushListenerController.java     |  1 +
- .../ui/Cells/ChatMessageCell.java.rej         | 11 ---
- .../org/telegram/ui/Cells/DialogCell.java.rej | 17 ----
  .../ui/Stories/StoriesController.java         |  1 +
- 8 files changed, 110 insertions(+), 34 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
+ 5 files changed, 100 insertions(+), 6 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
@@ -37,22 +31,6 @@ index 0000000..0000000 100644
          checkUnreadReactionsInternal(dialogId, topicId, unreadReactions, true);
      }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-+@@ -18964,6 +18964,7 @@ public class MessagesController extends BaseController implements NotificationCe
-+
-+                     } else if (baseUpdate instanceof TLGen_Update_updateReadChannelDiscussionInbox) {
-+                         TLGen_Update_updateReadChannelDiscussionInbox update = (TLGen_Update_updateReadChannelDiscussionInbox) baseUpdate;
-+                         getNotificationCenter().postNotificationName(NotificationCenter.threadMessagesRead, -update.channel_id, update.top_msg_id, update.read_max_id, 0);
-++                        getNotificationsController().xg_processReadTopic(-update.channel_id, update.top_msg_id, update.read_max_id);
-+                         if ((update.flags & 1) != 0) {
-+                             getMessagesStorage().updateRepliesMaxReadId(update.broadcast_id, update.broadcast_post, update.read_max_id, 0,true);
-+                             getNotificationCenter().postNotificationName(NotificationCenter.commentsRead, update.broadcast_id, update.broadcast_post, update.read_max_id);
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
@@ -273,46 +251,6 @@ index 0000000..0000000 100644
                              MessagesController.getInstance(accountFinal).processUpdateArray(updates, null, null, false, 0);
                          } else if ("READ_STORIES".equals(loc_key)) {
                              int maxId = custom.getInt("max_id");
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -8246,7 +8251,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--                             } else if (documentAttachType == DOCUMENT_ATTACH_TYPE_VIDEO) {
--                                 photoImage.setNeedsQualityThumb(true);
--                                 photoImage.setShouldGenerateQualityThumb(true);
---                                if (!isSmallImage && !currentMessageObject.isHiddenSensitive() && (documentCover == null || currentMessageObject.isLivePhoto()) && SharedConfig.isAutoplayVideo() && !currentMessageObject.isRepostPreview && (!currentMessageObject.hasMediaSpoilers() || currentMessageObject.isMediaSpoilersRevealed || currentMessageObject.revealingMediaSpoilers) && (
--+                                if (!isSmallImage && !currentMessageObject.isHiddenSensitive() && (documentCover == null || currentMessageObject.isLivePhoto()) && SharedConfig.isAutoplayVideo() && !currentMessageObject.isRepostPreview && (!currentMessageObject.hasMediaSpoilers() || currentMessageObject.isMediaSpoilersRevealed || currentMessageObject.revealingMediaSpoilers) && !com.xgram.helpers.chat.LinkPreviewSpoilerHelper.isMediaCovered(currentMessageObject) && (
--                                     (currentMessageObject.mediaExists || currentMessageObject.attachPathExists) ||
--                                     messageObject.canStreamVideo() && DownloadController.getInstance(currentAccount).canDownloadMedia(currentMessageObject)
--                                 )) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
--@@ -5867,10 +5867,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
--
--             hasVideoThumb = hasVideoThumb || (message.isVideo() || message.isRoundVideo());
--             if (thumbsCount < 3) {
--                 thumbsCount++;
---                drawPlay[index] = (message.isVideo() || message.isRoundVideo()) && !message.hasMediaSpoilers();
---                drawSpoiler[index] = message.hasMediaSpoilers();
--+                boolean xg_spoiler = com.xgram.helpers.chat.LinkPreviewSpoilerHelper.hasMediaOrLinkPreviewSpoiler(message);
--+                drawPlay[index] = (message.isVideo() || message.isRoundVideo()) && !xg_spoiler;
--+                drawSpoiler[index] = xg_spoiler;
--                 int size = message.type == MessageObject.TYPE_PHOTO && selectedThumb != null ? selectedThumb.size : 0;
---                String filter = message.hasMediaSpoilers() ? "5_5_b" : "20_20";
--+                String filter = xg_spoiler ? "5_5_b" : "20_20";
--                 thumbImage[index].setImage(ImageLocation.getForObject(selectedThumb, photoThumbsObject), filter, ImageLocation.getForObject(smallThumb, photoThumbsObject), filter, size, null, message, 0);
--                 thumbImage[index].setRoundRadius(message.isRoundVideo() ? dp(18) : dp(2));
--                 needEmoji = false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesController.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesController.java

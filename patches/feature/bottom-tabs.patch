@@ -10,14 +10,11 @@ Subject: feature/bottom-tabs.patch
  .../org/telegram/ui/ContactsActivity.java     |    5 +-
  .../java/org/telegram/ui/DialogsActivity.java |   19 +-
  .../org/telegram/ui/MainTabsActivity.java     |  100 +-
- .../org/telegram/ui/MainTabsActivity.java.rej |   11 +
  .../java/org/telegram/ui/ProfileActivity.java |    5 +-
  .../org/telegram/ui/SettingsActivity.java     |    4 +-
- .../org/telegram/ui/SettingsActivity.java.rej |    2 +
  .../java/org/telegram/ui/TopicsFragment.java  |    9 +-
  .../org/telegram/ui/ViewPagerActivity.java    |    2 +-
- 12 files changed, 1915 insertions(+), 1787 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
+ 10 files changed, 1902 insertions(+), 1787 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 index 0000000..0000000 100644
@@ -4008,23 +4005,6 @@ index 0000000..0000000 100644
  
          for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
              final BaseFragment fragment = fragmentsArr.valueAt(a).fragment;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-+@@ -1326,7 +1384,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
-+
-+     private boolean accountSwitchHintShown;
-+ 
-+     private void showAccountChangeHint() {
-+-        if (accountSwitchHintShown) return;
-++        if (accountSwitchHintShown || MainTabsHelper.isHidden()) return;
-+ 
-+         if (accountSwitchHint == null && HintsController.Hint.AccountSwitchHint.show()) {
-+             AndroidUtilities.runOnUIThread(() -> {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
@@ -4070,26 +4050,6 @@ index 0000000..0000000 100644
          return super.onFragmentCreate();
      }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-@@ -2,6 +2,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
- @@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
- 
- 
-+
-  import org.telegram.messenger.SharedPrefsHelper;
-  import org.telegram.utils.glass.BaseFragmentSimpleGlass;
-  import org.telegram.ui.Cells.TextCell;
-@@ -12,6 +13,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
- @@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
- 
- 
-+
-              items.add(UItem.asShadow(null));
-          }
-  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java

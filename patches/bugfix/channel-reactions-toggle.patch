@@ -4,29 +4,9 @@ Date: Thu, 31 Dec 2026 14:42:16 +0000
 Subject: bugfix/channel-reactions-toggle.patch
 
 ---
- .../org/telegram/ui/ChatActivity.java.rej     | 12 ---------
  .../ChatCustomReactionsEditActivity.java      | 25 ++++++++++++++++---
- 2 files changed, 22 insertions(+), 15 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
--@@ -31636,6 +31651,9 @@ public class ChatActivity extends BaseFragment implements
--
--                 }
--                 if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
--                     if (!message.isVoice() && !message.isRoundVideo()) {
--+                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
--+                            FileLog.d("XgMn[" + classGuid + "] preview read mid=" + message.getId() + " count=" + newMentionsCount + " view=[" + view.getTop() + "," + view.getBottom() + "] list=" + chatListView.getHeight() + " visible=[" + chatLayoutManager.findFirstVisibleItemPosition() + "," + chatLayoutManager.findLastVisibleItemPosition() + "] manualScroll=" + wasManualScroll + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
--+                        }
--                         newMentionsCount--;
--                         if (newMentionsCount <= 0) {
--                             newMentionsCount = 0;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java

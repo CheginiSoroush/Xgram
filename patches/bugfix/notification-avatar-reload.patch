@@ -5,9 +5,7 @@ Subject: bugfix/notification-avatar-reload.patch
 
 ---
  .../messenger/NotificationsController.java    | 35 +++++++++++++++----
- .../NotificationsController.java.rej          | 10 ++++++
- 2 files changed, 38 insertions(+), 7 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
 index 0000000..0000000 100644
@@ -131,19 +129,3 @@ index 0000000..0000000 100644
      public static Person.Builder loadRoundAvatar(long dialogId, File avatar, Person.Builder personBuilder) {
          if (dialogId == UserObject.OAUTH) {
              personBuilder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.ic_launcher_dr));
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
-+@@ -71,6 +71,7 @@ import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
-+
-+ import org.telegram.messenger.utils.tlutils.TlUtils;
-+ import org.telegram.messenger.voip.VoIPGroupNotification;
-+ import org.telegram.tgnet.ConnectionsManager;
-++import org.telegram.tgnet.TLObject;
-+ import org.telegram.tgnet.TLRPC;
-+ import org.telegram.tgnet.tl.TL_account;
-+ import org.telegram.tgnet.tl.TL_keyboard;

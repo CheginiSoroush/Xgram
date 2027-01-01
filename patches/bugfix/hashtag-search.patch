@@ -5,10 +5,8 @@ Subject: bugfix/hashtag-search.patch
 
 ---
  .../main/java/org/telegram/ui/Cells/DialogCell.java | 13 +++++--------
- .../java/org/telegram/ui/Cells/DialogCell.java.rej  | 11 +++++++++++
  .../src/main/java/org/telegram/ui/ChatActivity.java |  6 +++---
- 3 files changed, 19 insertions(+), 11 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
@@ -52,23 +50,6 @@ index 0000000..0000000 100644
              }
          } else if (captionMessage != null && (captionMessage.caption != null || captionMessage.hasSavedTranscription())) {
              MessageObject message = captionMessage;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
-+@@ -6103,7 +6100,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
-+
-+                 stringBuilder = SpannableStringBuilder.valueOf(mess);
-+             }
-+             if (applyThumbs) {
-+-                applyThumbs(stringBuilder);
-++                stringBuilder = applyThumbs(stringBuilder);
-+             }
-+         } else if (captionMessage != null && captionMessage.caption != null) {
-+             MessageObject message = captionMessage;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java

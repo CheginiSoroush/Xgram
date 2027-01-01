@@ -7,14 +7,11 @@ Subject: bugfix/missing-replace-emoji.patch
  .../ui/ActionBar/ActionBarMenuItem.java       | 16 ++++++++++-
  .../telegram/ui/Cells/AudioPlayerCell.java    |  5 +++-
  .../org/telegram/ui/Cells/ChatActionCell.java |  9 ++++++
- .../telegram/ui/Cells/ChatActionCell.java.rej | 11 ++++++++
  .../org/telegram/ui/Cells/DialogCell.java     |  1 +
  .../ui/Cells/GroupCallInvitedCell.java        |  5 +++-
- .../ui/Cells/GroupCallInvitedCell.java.rej    | 13 +++++++++
  .../telegram/ui/Cells/GroupCallUserCell.java  |  5 +++-
  .../telegram/ui/Cells/ManageChatUserCell.java |  3 +-
  .../telegram/ui/Cells/MemberRequestCell.java  |  9 ++++--
- .../ui/Cells/MemberRequestCell.java.rej       | 12 ++++++++
  .../org/telegram/ui/Cells/MentionCell.java    |  2 ++
  .../org/telegram/ui/Cells/SharedLinkCell.java |  6 +++-
  .../ui/Cells/SharingLiveLocationCell.java     |  2 +-
@@ -33,10 +30,7 @@ Subject: bugfix/missing-replace-emoji.patch
  .../org/telegram/ui/SettingsActivity.java     |  6 ++--
  .../recorder/CaptionContainerView.java        | 13 +++++++++
  .../java/org/telegram/ui/iv/RichEditText.java |  5 +++-
- 29 files changed, 167 insertions(+), 40 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
+ 26 files changed, 133 insertions(+), 40 deletions(-)
 
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
@@ -157,24 +151,6 @@ index 0000000..0000000 100644
          // getTextTopOffset may depend on what createTextLayout laid out
          final StaticLayout layout = createTextLayout(text, paint, maxWidth);
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
-+@@ -1900,6 +1900,8 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
-+
-+ 
-+             text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null,
-+                 DynamicDrawableSpan.ALIGN_BOTTOM, 0.85f, 0);
-++        } else {
-++            text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null);
-+         }
-+ 
-+         textLayout = new StaticLayout(text, paint, maxWidth,
-
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
@@ -218,26 +194,6 @@ index 0000000..0000000 100644
          avatarImageView.getImageReceiver().setCurrentAccount(account);
          avatarImageView.setForUserOrChat(currentUser, avatarDrawable);
  
-
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
-@@ -0,0 +1,13 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
-+@@ -11,8 +11,10 @@ import android.widget.FrameLayout;
-+
-+ import android.widget.ImageView;
-+ 
-+ import org.telegram.messenger.AndroidUtilities;
-++import org.telegram.messenger.Emoji;
-+ import org.telegram.messenger.LocaleController;
-+ import org.telegram.messenger.MessagesController;
-++import org.telegram.messenger.NotificationCenter;
-+ import org.telegram.messenger.R;
-+ import org.telegram.messenger.UserObject;
-+ import org.telegram.tgnet.TLRPC;
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java
 index 0000000..0000000 100644
@@ -337,25 +293,6 @@ index 0000000..0000000 100644
              } else {
                  statusTextView.setText("");
              }
-
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
-@@ -0,0 +1,12 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
-+@@ -12,7 +12,9 @@ import android.widget.TextView;
-+
-+ import androidx.annotation.NonNull;
-+ 
-+ import org.telegram.messenger.AndroidUtilities;
-++import org.telegram.messenger.Emoji;
-+ import org.telegram.messenger.LocaleController;
-++import org.telegram.messenger.NotificationCenter;
-+ import org.telegram.messenger.R;
-+ import org.telegram.messenger.UserObject;
-+ import org.telegram.tgnet.TLRPC;
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
 index 0000000..0000000 100644

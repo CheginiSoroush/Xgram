@@ -7,8 +7,7 @@ Subject: misc/debug-mentions.patch
  .../messenger/MessagesController.java         | 21 ++++++++
  .../telegram/messenger/MessagesStorage.java   | 52 +++++++++++++++++++
  .../java/org/telegram/ui/ChatActivity.java    | 27 ++++++++++
- .../org/telegram/ui/ChatActivity.java.rej     | 18 +++----
- 4 files changed, 109 insertions(+), 9 deletions(-)
+ 3 files changed, 100 insertions(+), 0 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
@@ -318,29 +317,3 @@ index 0000000..0000000 100644
                  if (error != null || res.messages.isEmpty()) {
                      if (res != null) {
                          newMentionsCount = res.count;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-@@ -1,12 +1,12 @@
- diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
--@@ -24789,6 +24798,9 @@ public class ChatActivity extends BaseFragment implements
-+@@ -31636,6 +31651,9 @@ public class ChatActivity extends BaseFragment implements
- 
--                     }
-                  }
--                 MessageObject messageObject = messagesDict[did == dialog_id ? 0 : 1].get(msgId);
--+                if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
--+                    FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions_messageReactions) args[2]));
--+                }
--                 if (messageObject != null) {
--                     MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions_messageReactions) args[2]);
--                     messageObject.forceUpdate = true;
-+                 if (message != null && message.messageOwner != null && message.messageOwner.media_unread && message.messageOwner.mentioned) {
-+                     if (!message.isVoice() && !message.isRoundVideo()) {
-++                        if (com.xgram.helpers.DebugLogUtils.isEnabled()) {
-++                            FileLog.d("XgMn[" + classGuid + "] preview read mid=" + message.getId() + " count=" + newMentionsCount + " view=[" + view.getTop() + "," + view.getBottom() + "] list=" + chatListView.getHeight() + " visible=[" + chatLayoutManager.findFirstVisibleItemPosition() + "," + chatLayoutManager.findLastVisibleItemPosition() + "] manualScroll=" + wasManualScroll + " from " + com.xgram.helpers.DebugLogUtils.getCaller());
-++                        }
-+                         newMentionsCount--;
-+                         if (newMentionsCount <= 0) {
-+                             newMentionsCount = 0;

@@ -5,11 +5,9 @@ Subject: respect lite mode blur setting in glass panels
 
 ---
  .../ui/Components/ProfileButtonsGlass.java    |  7 +++--
- .../ui/Components/VideoPlayer.java.rej        | 31 -------------------
  .../java/org/telegram/ui/ProfileActivity.java |  4 +--
  .../glass/source/GlassSourceRenderNode.java   | 13 ++++++++
- 4 files changed, 19 insertions(+), 36 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
+ 3 files changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
 index 0000000..0000000 100644
@@ -38,43 +36,6 @@ index 0000000..0000000 100644
                  && (simpleSource == null || simple != null && simple.isDownsampledSourceSupported());
          }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java.rej
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
--@@ -641,22 +642,18 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
--
--     public int getCurrentQualityIndex() {
--         if (selectedQualityIndex == QUALITY_AUTO) {
--             try {
---                if (autoIsOriginal) {
---                    for (int j = 0; j < getQualitiesCount(); ++j) {
---                        final Quality q = getQuality(j);
---                        if (q.original) {
---                            return j;
---                        }
---                    }
--+                if (!currentStreamIsHls && videoQualityToSelect != null && videoQualities != null) {
--+                    return videoQualities.indexOf(videoQualityToSelect);
--                 }
-- 
--                 if (player == null) return -1;
--                 final Format format = player.getVideoFormat();
--                 if (format == null) return -1;
--                 for (int j = 0; j < getQualitiesCount(); ++j) {
---                    final Quality q = getQuality(j);
---                    if (!q.original && format.width == q.width && format.height == q.height && format.bitrate == (int) Math.floor(q.uris.get(0).bitrate * 8)) {
---                        return j;
--+                    for (VideoUri uri : getQuality(j).uris) {
--+                        if (uri.docId == format.documentId) {
--+                            return j;
--+                        }
--                     }
--                 }
-- 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java

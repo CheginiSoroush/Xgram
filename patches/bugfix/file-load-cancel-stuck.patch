@@ -5,11 +5,7 @@ Subject: bugfix/file-load-cancel-stuck.patch
 
 ---
  .../java/org/telegram/messenger/FileLoadOperation.java |  5 +++++
- .../org/telegram/messenger/FileLoadOperation.java.rej  | 10 ++++++++++
- .../org/telegram/messenger/MessagesController.java.rej | 10 ----------
- 3 files changed, 15 insertions(+), 10 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
+ 1 file changed, 5 insertions(+), 0 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 index 0000000..0000000 100644
@@ -41,35 +37,3 @@ index 0000000..0000000 100644
      }
  
      private void cleanup() {
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-+@@ -1463,6 +1463,7 @@ public class FileLoadOperation {
-+
-+ 
-+     private void cancelRequests(Runnable fullyCancelled) {
-+         FileLog.d("cancelRequests" + (fullyCancelled != null ? " with callback" : ""));
-++        boolean xg_waitingForCancelled = false;
-+         if (requestInfos != null) {
-+             int[] waitingForCancelledCount = new int[1];
-+             int[] waitingDownloadSize = new int[ConnectionsManager.DownloadConnectionsCount];
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
--@@ -18964,6 +18964,7 @@ public class MessagesController extends BaseController implements NotificationCe
--
--                     } else if (baseUpdate instanceof TLGen_Update_updateReadChannelDiscussionInbox) {
--                         TLGen_Update_updateReadChannelDiscussionInbox update = (TLGen_Update_updateReadChannelDiscussionInbox) baseUpdate;
--                         getNotificationCenter().postNotificationName(NotificationCenter.threadMessagesRead, -update.channel_id, update.top_msg_id, update.read_max_id, 0);
--+                        getNotificationsController().xg_processReadTopic(-update.channel_id, update.top_msg_id, update.read_max_id);
--                         if ((update.flags & 1) != 0) {
--                             getMessagesStorage().updateRepliesMaxReadId(update.broadcast_id, update.broadcast_post, update.read_max_id, 0,true);
--                             getNotificationCenter().postNotificationName(NotificationCenter.commentsRead, update.broadcast_id, update.broadcast_post, update.read_max_id);

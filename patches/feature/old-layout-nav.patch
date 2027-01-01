@@ -5,11 +5,9 @@ Subject: feature/old-layout-nav.patch
 
 ---
  .../ui/ActionBar/DrawerLayoutContainer.java   | 38 +++++++++++++++++--
- .../ui/Cells/ChatMessageCell.java.rej         | 10 -----
  .../ui/Components/ProfileActionsView.java     | 10 ++++-
  .../java/org/telegram/ui/DialogsActivity.java | 32 ++++++++++++----
  .../java/org/telegram/ui/LaunchActivity.java  | 17 ++++++---
- .../org/telegram/ui/LaunchActivity.java.rej   | 10 +++++
  .../java/org/telegram/ui/LoginActivity.java   |  1 +
  .../org/telegram/ui/MainTabsActivity.java     |  2 +-
  .../java/org/telegram/ui/ProfileActivity.java | 12 +++++-
@@ -17,9 +15,7 @@ Subject: feature/old-layout-nav.patch
  .../ui/TwoStepVerificationActivity.java       |  1 +
  .../ui/TwoStepVerificationSetupActivity.java  |  2 +
  .../org/telegram/ui/ViewPagerActivity.java    |  2 +-
- 13 files changed, 107 insertions(+), 32 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
+ 11 files changed, 97 insertions(+), 22 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/DrawerLayoutContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/DrawerLayoutContainer.java
 index 0000000..0000000 100644
@@ -104,22 +100,6 @@ index 0000000..0000000 100644
      @Override
      protected void dispatchDraw(@NonNull Canvas canvas) {
          if (actionBarLayout != null && actionBarLayout.getParent() == this) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -16899,6 +16902,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--                             final int richWidth = messageObject.richLayout.getMaxWidth() + getExtraTextX() * 2;
--                             maxWidth = Math.max(dp(40), Math.min(maxWidth, richWidth - replyTextWidth - dp(18)));
--                         }
--+                        boolean xg_isCustomSpoiler = XgConfig.TEXT_SPOILER_MODE.getValue() != XgConfig.TextSpoilerModeItem.DEFAULT;
--                         if (changed || !isReplyQuote) {
--                             stringFinalText = TextUtils.ellipsize(sb, textPaint, maxWidth, TextUtils.TruncateAt.END);
--                         } else {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
@@ -359,22 +339,6 @@ index 0000000..0000000 100644
          }
          return true;
      }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-+@@ -1302,6 +1301,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
-+
-+             showTosActivity(account, UserConfig.getInstance(account).unacceptedTermsOfService);
-+         }
-+         updateCurrentConnectionState(currentAccount);
-++        com.xgram.helpers.dialogs.DrawerHelper.notifyDataChanged();
-+ 
-+         switchingAccount = false;
-+     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java

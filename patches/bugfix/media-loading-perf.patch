@@ -7,13 +7,7 @@ Subject: bugfix/media-loading-perf.patch
  .../org/telegram/DispatchQueuePriority.java   |  2 +-
  .../telegram/messenger/FileLoadOperation.java | 18 ++++++++++--
  .../org/telegram/messenger/ImageLoader.java   | 29 ++++++++++++++-----
- .../telegram/ui/Cells/ChatActionCell.java.rej | 11 -------
- .../ui/Cells/GroupCallInvitedCell.java.rej    | 13 ---------
- .../ui/Cells/MemberRequestCell.java.rej       | 12 --------
- 6 files changed, 37 insertions(+), 48 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
+ 3 files changed, 37 insertions(+), 12 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/DispatchQueuePriority.java b/TMessagesProj/src/main/java/org/telegram/DispatchQueuePriority.java
 index 0000000..0000000 100644
@@ -167,57 +161,3 @@ index 0000000..0000000 100644
  
          memCache = new LruCache<BitmapDrawable>(commonCacheSize) {
              @Override
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
--@@ -1900,6 +1900,8 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
--
-- 
--             text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null,
--                 DynamicDrawableSpan.ALIGN_BOTTOM, 0.85f, 0);
--+        } else {
--+            text = Emoji.replaceEmoji(text, paint.getFontMetricsInt(), false, null);
--         }
-- 
--         textLayout = new StaticLayout(text, paint, maxWidth,
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
--@@ -11,8 +11,10 @@ import android.widget.FrameLayout;
--
-- import android.widget.ImageView;
-- 
-- import org.telegram.messenger.AndroidUtilities;
--+import org.telegram.messenger.Emoji;
-- import org.telegram.messenger.LocaleController;
-- import org.telegram.messenger.MessagesController;
--+import org.telegram.messenger.NotificationCenter;
-- import org.telegram.messenger.R;
-- import org.telegram.messenger.UserObject;
-- import org.telegram.tgnet.TLRPC;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
--@@ -12,7 +12,9 @@ import android.widget.TextView;
--
-- import androidx.annotation.NonNull;
-- 
-- import org.telegram.messenger.AndroidUtilities;
--+import org.telegram.messenger.Emoji;
-- import org.telegram.messenger.LocaleController;
--+import org.telegram.messenger.NotificationCenter;
-- import org.telegram.messenger.R;
-- import org.telegram.messenger.UserObject;
-- import org.telegram.tgnet.TLRPC;

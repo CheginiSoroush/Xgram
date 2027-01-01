@@ -64,3 +64,15 @@ home all along; content and series position are unchanged.)
 
 When adding a patch, pick the directory by these rules; section comments in
 `series` are cosmetic and never affect application order.
+
+## Parked .rej cleanup (2027-01-02)
+
+During the 13.5.0 port (rounds 47-49), hunks that could not be applied were
+temporarily parked as literal `.rej` files in the source tree (patches created
+them, later fix-round patches deleted them once the content was restored).
+The port is complete and green since v13.5.0-release.1, so all 195 parked
+`.rej` sections (46 distinct paths, 88 patches) were removed in commit
+`rej-sweep` — the applied tree is proven byte-identical (770/770 series, all
+567 non-`.rej` paths match the pre-sweep baseline). The parked content stays
+recoverable from git history (any commit between v13.5.0-release.1 and this
+sweep).

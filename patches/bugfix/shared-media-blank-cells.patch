@@ -5,10 +5,8 @@ Subject: bugfix/shared-media-blank-cells.patch
 
 ---
  .../ui/Cells/SharedPhotoVideoCell2.java       |  8 ++++
- .../ui/Cells/SharedPhotoVideoCell2.java.rej   | 16 ++++++++
  .../java/org/telegram/ui/PhotoViewer.java     | 37 ++++++++++++++++++-
- 3 files changed, 59 insertions(+), 2 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
+ 2 files changed, 43 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
 index 0000000..0000000 100644
@@ -36,28 +34,6 @@ index 0000000..0000000 100644
          isStory = currentMessageObject != null && currentMessageObject.isStory();
          isStoryUploading = currentMessageObject != null && currentMessageObject.uploadingStory != null;
          updateSpoilers2();
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java.rej
-@@ -0,0 +1,16 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell2.java
-+@@ -283,6 +284,13 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
-+
-+             return;
-+         }
-+         currentMessageObject = messageObject;
-++        // PhotoViewer hides the source cell's receiver during its transition and restores it by
-++        // re-resolving the cell later. if this cell got recycled onto another message in between,
-++        // that restore lands elsewhere and this receiver would stay invisible forever - the flag
-++        // belongs to the (cell, message) pair, so drop it whenever the message changes.
-++        if (messageObject == null || xg_prevMsgId != messageObject.getId()) {
-++            this.imageReceiver.setVisible(true, false);
-++        }
-+         isStory = currentMessageObject != null && currentMessageObject.isStory();
-+         isStoryUploading = currentMessageObject != null && currentMessageObject.uploadingStory != null;
-+         updateSpoilers2();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java

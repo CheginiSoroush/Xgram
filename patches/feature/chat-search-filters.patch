@@ -8,9 +8,7 @@ Subject: feature/chat-search-filters.patch
  .../telegram/messenger/MessagesStorage.java   |   2 +-
  .../ui/Adapters/MessagesSearchAdapter.java    |   6 +
  .../java/org/telegram/ui/ChatActivity.java    | 112 +++++++++++++++---
- .../org/telegram/ui/ChatActivity.java.rej     |  21 ++++
- 5 files changed, 186 insertions(+), 24 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 4 files changed, 165 insertions(+), 24 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 index 0000000..0000000 100644
@@ -534,30 +532,3 @@ index 0000000..0000000 100644
  
          public ChatListRecyclerView(Context context, ThemeDelegate themeDelegate) {
              super(context, themeDelegate);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-@@ -0,0 +1,21 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-+@@ -9801,7 +9808,7 @@ public class ChatActivity extends BaseFragment implements
-+
-+         hint3MessageObject.contentType = 1;
-+     }
-+ 
-+-    private void updateFilteredMessages(boolean notify) {
-++    public void updateFilteredMessages(boolean notify) {
-+         ArrayList<MessageObject> results = new ArrayList<>(MediaDataController.getInstance(currentAccount).getFoundMessageObjects());
-+         if (filteredMessagesDict == null) {
-+             filteredMessagesDict = new LongSparseArray<>();
-+@@ -46323,7 +46399,7 @@ public class ChatActivity extends BaseFragment implements
-+
-+         int lastBottom;
-+     }
-+ 
-+-    private class RecyclerListViewInternal extends RecyclerListView implements StoriesListPlaceProvider.ClippedView {
-++    public class RecyclerListViewInternal extends RecyclerListView implements StoriesListPlaceProvider.ClippedView {
-+         public RecyclerListViewInternal(Context context, ThemeDelegate themeDelegate) {
-+             super(context, themeDelegate);
-+         }

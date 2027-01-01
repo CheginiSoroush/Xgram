@@ -10,10 +10,8 @@ Subject: feature/profile-reduce-motion.patch
  .../java/org/telegram/ui/ProfileActivity.java | 28 +++++++++++++------
  .../org/telegram/ui/SettingsActivity.java     |  9 +++---
  .../telegram/ui/Stars/ProfileGiftsView.java   |  8 ++++--
- .../ui/Stars/ProfileGiftsView.java.rej        | 11 ++++++++
  .../ui/Stories/ProfileStoriesView.java        |  5 ++--
- 8 files changed, 54 insertions(+), 18 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
+ 7 files changed, 43 insertions(+), 18 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 index 0000000..0000000 100644
@@ -247,23 +245,6 @@ index 0000000..0000000 100644
                  collapseProgressWithEnter = collapseProgress;
              } else {
                  collapseProgressWithEnter = Math.min(enter, collapseProgress);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
-+@@ -24,6 +24,8 @@ import android.view.animation.LinearInterpolator;
-+
-+ 
-+ import androidx.annotation.NonNull;
-+ 
-++import com.xgram.helpers.profile.ProfileHelper;
-++
-+ import org.telegram.messenger.AndroidUtilities;
-+ import org.telegram.messenger.LiteMode;
-+ import org.telegram.messenger.MessagesController;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java

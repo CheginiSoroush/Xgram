@@ -5,8 +5,7 @@ Subject: feature/all-recent-stickers.patch
 
 ---
  .../main/java/org/telegram/messenger/MediaDataController.java  | 3 ++-
- .../src/main/java/org/telegram/ui/SettingsActivity.java.rej    | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ 1 file changed, 2 insertions(+), 1 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 index 0000000..0000000 100644
@@ -22,23 +21,3 @@ index 0000000..0000000 100644
          if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR) {
              result.add(0, new TLRPC.TL_documentEmpty());
          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-@@ -1,6 +1,7 @@
- diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
- @@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
- 
-+
-  import org.telegram.messenger.SharedPrefsHelper;
-  import org.telegram.utils.glass.BaseFragmentSimpleGlass;
-  import org.telegram.ui.Cells.TextCell;
-@@ -10,6 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b
-  import org.telegram.messenger.UserConfig;
- @@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
- 
-+
-              items.add(UItem.asShadow(null));
-          }
-  

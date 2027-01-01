@@ -9,9 +9,7 @@ Subject: bugfix/reaction-sending-race.patch
  .../messenger/MessagesController.java         | 28 +++++++++++++++++++
  .../messenger/SendMessagesHelper.java         |  1 +
  .../java/org/telegram/ui/ChatActivity.java    |  1 +
- .../Components/ProfileButtonsGlass.java.rej   | 21 --------------
- 6 files changed, 56 insertions(+), 21 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
+ 5 files changed, 56 insertions(+), 0 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/ChatMessagesMetadataController.java
 index 0000000..0000000 100644
@@ -143,30 +141,3 @@ index 0000000..0000000 100644
          final int currentChosenReactions = primaryMessage.getChoosenReactions().size();
          final boolean added = primaryMessage.selectReaction(visibleReaction, bigEmoji, fromDoubleTap);
          int messageIdForCell = primaryMessage.getId();
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java.rej
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileButtonsGlass.java
--@@ -427,12 +430,16 @@ public final class ProfileButtonsGlass {
--
--                     canvas.restore();
--                 }
--             } else if (hasColorById) {
--+            final boolean xg_fadeActions = this == actionsSource && com.xgram.helpers.profile.ProfileHelper.useProfilePhotoGradientFade();
--+            final int buttonColor = xg_fadeActions ? com.xgram.helpers.profile.ProfileHelper.adjustChipColor(ProfileButtonsGlass.this.buttonColor, Theme.getColor(Theme.key_windowBackgroundWhite), photoProgress) : ProfileButtonsGlass.this.buttonColor;
--+            final int centerColor = xg_fadeActions ? androidx.core.graphics.ColorUtils.blendARGB(Theme.multAlpha(buttonColor, 0.8f), buttonColor, photoProgress) : Theme.multAlpha(buttonColor, 0.8f);
--                 final float width = right - left;
--                 final float radius = Math.max(1f, width * 0.65f);
---                if (gradient == null || gradientColor != buttonColor || gradientRadius != radius) {
--+                if (gradient == null || gradientColor != buttonColor || xg_gradientCenterColor != centerColor || gradientRadius != radius) {
--                     gradientColor = buttonColor;
--+                    xg_gradientCenterColor = centerColor;
--                     gradientRadius = radius;
---                    gradient = new RadialGradient(0, 0, radius, Theme.multAlpha(buttonColor, 0.8f), buttonColor, Shader.TileMode.CLAMP);
--+                    gradient = new RadialGradient(0, 0, radius, centerColor, buttonColor, Shader.TileMode.CLAMP);
--                 }
--                 canvas.save();
--                 canvas.translate((left + right) / 2f, (top + bottom) / 2f);

@@ -5,9 +5,7 @@ Subject: bugfix/caption-clip-reactions-appear.patch
 
 ---
  .../java/org/telegram/ui/Cells/ChatMessageCell.java   |  5 ++---
- .../java/org/telegram/ui/Cells/DialogCell.java.rej    | 11 -----------
- 2 files changed, 2 insertions(+), 14 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 index 0000000..0000000 100644
@@ -31,20 +29,3 @@ index 0000000..0000000 100644
                          getBackgroundDrawableLeft() + transitionParams.deltaLeft + dp(4), getBackgroundDrawableTop() + transitionParams.deltaTop + dp(4),
                          getBackgroundDrawableRight() + transitionParams.deltaRight - dp(10), getBackgroundDrawableBottom() + transitionParams.deltaBottom - dp(4) - bottomoffset
                  );
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
--@@ -6103,7 +6100,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
--
--                 stringBuilder = SpannableStringBuilder.valueOf(mess);
--             }
--             if (applyThumbs) {
---                applyThumbs(stringBuilder);
--+                stringBuilder = applyThumbs(stringBuilder);
--             }
--         } else if (captionMessage != null && captionMessage.caption != null) {
--             MessageObject message = captionMessage;

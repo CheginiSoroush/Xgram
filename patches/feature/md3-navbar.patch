@@ -5,11 +5,9 @@ Subject: feature/md3-navbar.patch
 
 ---
  .../ui/Components/glass/GlassTabView.java     | 35 +++++++++++++++----
- .../ui/Components/glass/GlassTabView.java.rej | 10 ++++++
  .../org/telegram/ui/MainTabsActivity.java     | 24 ++++++++-----
  .../java/org/telegram/ui/MainTabsLayout.java  | 15 +++++++-
- 4 files changed, 68 insertions(+), 16 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
+ 3 files changed, 58 insertions(+), 16 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
 index 0000000..0000000 100644
@@ -114,22 +112,6 @@ index 0000000..0000000 100644
          } else {
              imageView.setLayoutParams(compact ?
                  LayoutHelper.createFrame(24, 24, Gravity.CENTER) :
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-+@@ -72,6 +74,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
-+
-+     private int colorDefault;
-+     private boolean usePremiumCounter;
-+     public float xg_radiusOverride = -1;
-++    public boolean xg_materialTabs;
-+ 
-+     private TabAnimation tabAnimation;
-+     private TLGen_AttachMenuBot_attachMenuBot tabAnimationBot;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java

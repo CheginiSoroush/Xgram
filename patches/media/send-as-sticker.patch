@@ -6,11 +6,9 @@ Subject: media/send-as-sticker.patch
 ---
  .../messenger/SendMessagesHelper.java         | 21 +++++++++++++------
  .../ui/Components/ChatActivityEnterView.java  | 19 ++++++++++-------
- .../Components/ChatActivityEnterView.java.rej | 10 ---------
  .../ui/Components/ChatAttachAlert.java        | 12 +++++++++++
  .../java/org/telegram/ui/PhotoViewer.java     |  4 ++++
- 5 files changed, 42 insertions(+), 24 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
+ 4 files changed, 42 insertions(+), 14 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 index 0000000..0000000 100644
@@ -129,22 +127,6 @@ index 0000000..0000000 100644
                      }
                      return true;
                  };
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
--@@ -13524,6 +13524,7 @@ public class ChatActivityEnterView extends FrameLayout implements
--
--     protected void updateRecordInterface(int recordState, boolean animated) {
--         sendAppearSuppressUntil = SystemClock.uptimeMillis() + 1500; // [DICTATION]
--         voiceLiveOnRecordState(recordState); // [VOICE-LIVE]
--+        com.xgram.helpers.chat.VoiceRecorderHelper.onRecordState(this, recordState);
--         if (moveToSendStateRunnable != null) {
--             AndroidUtilities.cancelRunOnUIThread(moveToSendStateRunnable);
--             moveToSendStateRunnable = null;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java

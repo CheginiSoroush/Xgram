@@ -5,11 +5,7 @@ Subject: hooks/loginactivity.patch
 
 ---
  .../java/org/telegram/ui/LoginActivity.java    | 18 +++++++++++-------
- .../org/telegram/ui/LoginActivity.java.rej     | 11 +++++++++++
- .../org/telegram/ui/ProfileActivity.java.rej   | 13 -------------
- 3 files changed, 22 insertions(+), 20 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 index 0000000..0000000 100644
@@ -89,39 +85,3 @@ index 0000000..0000000 100644
              }, SHOW_DELAY);
          }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
-+@@ -235,7 +236,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
-+
-+             MODE_CHANGE_PHONE_NUMBER = 2,
-+             MODE_CHANGE_LOGIN_EMAIL = 3;
-+ 
-+-    private final static int VIEW_PHONE_INPUT = 0,
-++    public final static int VIEW_PHONE_INPUT = 0,
-+             VIEW_CODE_MESSAGE = 1,
-+             VIEW_CODE_SMS = 2,
-+             VIEW_CODE_FLASH_CALL = 3,
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
--@@ -1680,6 +1680,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
--
--                 color1Animated.set(color1, true);
--                 color2Animated.set(color2, true);
--             }
--+            backgroundGradientY = (actionBar.getOccupyStatusBar() ? AndroidUtilities.statusBarHeight : 0)
--+                    + ActionBar.getCurrentActionBarHeight()
--+                    - 21 * AndroidUtilities.density
--+                    + actionBar.getTranslationY();
--             invalidate();
--             updateContentLight(animated);
--         }

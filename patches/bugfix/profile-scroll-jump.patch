@@ -5,12 +5,8 @@ Subject: bugfix/profile-scroll-jump.patch
 
 ---
  .../ui/Components/ProfileGalleryBlurView.java |  1 +
- .../ui/GroupCreateFinalActivity.java.rej      | 47 -------------
  .../java/org/telegram/ui/ProfileActivity.java | 70 ++++++++++++++++---
- .../org/telegram/ui/ProfileActivity.java.rej  | 13 ++++
- 4 files changed, 74 insertions(+), 57 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
+ 2 files changed, 61 insertions(+), 10 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
 index 0000000..0000000 100644
@@ -24,59 +20,6 @@ index 0000000..0000000 100644
          }
          this.actionSize = size;
          this.size = (int) (dp(64) * 1.5f);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java.rej
-+++ /dev/null
-@@ -1,47 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java
--@@ -626,6 +627,14 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
--
--                 });
--                 presentFragment(fragment);
--             }
--+            if (view instanceof TextCell) {
--+                int pos = listView.getChildAdapterPosition(view);
--+                if (pos >= 0 && adapter.getItemViewType(pos) == GroupCreateAdapter.XG_VIEW_TYPE_MEGAGROUP_TOGGLE) {
--+                    xg_asMegagroup = !xg_asMegagroup;
--+                    ((TextCell) view).setChecked(xg_asMegagroup);
--+                    return;
--+                }
--+            }
--             if (view instanceof TextCell && chatType != ChatObject.CHAT_TYPE_FORUM) {
--                 if (popupWindow != null && popupWindow.isShowing()) {
--                     return;
--@@ -684,7 +693,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
--
--                 createAfterUpload = true;
--             } else {
--                 showEditDoneProgress(true);
---                reqId = getMessagesController().createChat(editText.getText().toString(), selectedContacts, null, chatType, forImport, currentGroupCreateLocation, currentGroupCreateAddress, ttlPeriod, GroupCreateFinalActivity.this);
--+                reqId = getMessagesController().createChat(editText.getText().toString(), selectedContacts, null, xg_asMegagroup ? ChatObject.CHAT_TYPE_MEGAGROUP : chatType, forImport, currentGroupCreateLocation, currentGroupCreateAddress, ttlPeriod, GroupCreateFinalActivity.this);
--             }
--         });
-- 
--@@ -904,6 +913,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
--
--         private final static int VIEW_TYPE_TEXT_INFO_CELL = 5;
--         private final static int VIEW_TYPE_TOPICS = 6;
--         private final static int VIEW_TYPE_LAST_EMPTY_VIEW = 7;
--+        private final static int XG_VIEW_TYPE_MEGAGROUP_TOGGLE = 100;
-- 
--         ArrayList<InnerItem> items = new ArrayList<>();
-- 
--@@ -982,6 +996,9 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
--
--                     view = new View(context);
--                     view.setTag(RecyclerListView.TAG_NOT_SECTION);
--                     break;
--+                case XG_VIEW_TYPE_MEGAGROUP_TOGGLE:
--+                    view = new TextCell(context, 23, false, true, getResourceProvider());
--+                    break;
--             }
--             return new RecyclerListView.Holder(view);
--         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
@@ -222,22 +165,3 @@ index 0000000..0000000 100644
              }
          }
      }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
-@@ -0,0 +1,13 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-+@@ -1680,6 +1680,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
-+
-+                 color1Animated.set(color1, true);
-+                 color2Animated.set(color2, true);
-+             }
-++            backgroundGradientY = (actionBar.getOccupyStatusBar() ? AndroidUtilities.statusBarHeight : 0)
-++                    + ActionBar.getCurrentActionBarHeight()
-++                    - 21 * AndroidUtilities.density
-++                    + actionBar.getTranslationY();
-+             invalidate();
-+             updateContentLight(animated);
-+         }

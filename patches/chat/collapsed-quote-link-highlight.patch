@@ -5,9 +5,7 @@ Subject: chat/collapsed-quote-link-highlight.patch
 
 ---
  .../telegram/ui/Cells/ChatMessageCell.java    | 16 +++++++++++++++
- .../ui/Cells/ChatMessageCell.java.rej         | 20 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+ 1 file changed, 16 insertions(+), 0 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 index 0000000..0000000 100644
@@ -49,29 +47,3 @@ index 0000000..0000000 100644
              drawProgressLoadingLink(canvas, linkBlockNum);
              canvas.restore();
          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-@@ -0,0 +1,20 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-+@@ -14193,9 +14193,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+
-+                 final float blockRtl = (block.isRtl() ? rtlOffset - (block.quote ? dp(10) : 0) : 0);
-+                 canvas.translate(textX - blockRtl, textY + block.textYOffset(textLayoutBlocks, transitionParams) + transitionYOffsetForDrawables + block.padTop);
-+                 if (a == linkBlockNum && !explanation || a == linkExplanationBlockNum && explanation) {
-++                    final boolean xg_clipLinks = block.quote && block.quoteCollapse && block.height > block.collapsedHeight;
-++                    if (xg_clipLinks) {
-++                        canvas.save();
-++                        canvas.clipRect(-dp(16), -block.padTop, getMeasuredWidth(), block.height(transitionParams));
-++                    }
-+                     if (!drawOnlyText && links.draw(canvas)) {
-+                         invalidate();
-+                     }
-++                    if (xg_clipLinks) {
-++                        canvas.restore();
-++                    }
-+                     drawProgressLoadingLink(canvas, a);
-+                 }
-+                 float collapsed = 1f;

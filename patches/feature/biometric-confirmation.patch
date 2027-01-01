@@ -12,12 +12,10 @@ Subject: feature/biometric-confirmation.patch
  .../org/telegram/ui/Components/TopicsTabsView.java |  4 ++--
  .../main/java/org/telegram/ui/DialogsActivity.java | 12 ++++++------
  .../main/java/org/telegram/ui/LogoutActivity.java  |  2 +-
- .../java/org/telegram/ui/LogoutActivity.java.rej   | 11 +++++++++++
  .../main/java/org/telegram/ui/ProfileActivity.java |  8 ++++----
  .../main/java/org/telegram/ui/TopicsFragment.java  |  4 ++--
  .../ui/community/CommunityEditActivity.java        |  4 ++--
- 12 files changed, 46 insertions(+), 29 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
+ 11 files changed, 35 insertions(+), 29 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java
 index 0000000..0000000 100644
@@ -270,23 +268,6 @@ index 0000000..0000000 100644
              })
              .setNegativeButton(getString(R.string.Cancel), null)
              .makeRed(DialogInterface.BUTTON_POSITIVE)
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
-+@@ -223,7 +223,7 @@ public class LogoutActivity extends BaseFragment {
-+
-+             .setTitle(getString(R.string.LogOut))
-+             .setMessage(AndroidUtilities.replaceTags(grams > 0 ? formatString(R.string.AreYouSureLogoutGrams, GramWallet.formatGramsWithUnit(grams)) : getString(R.string.AreYouSureLogout)))
-+             .setPositiveButton(getString(R.string.LogOut), (dialogInterface, i) -> {
-+-                MessagesController.getInstance(currentAccount).performLogout(1);
-++                com.xgram.helpers.security.BiometricHelper.gate(getContext(), com.xgram.XgConfig.BIOMETRIC_CONFIRM_LOGOUT.getValue(), () -> MessagesController.getInstance(currentAccount).performLogout(1));
-+             })
-+             .setNegativeButton(getString(R.string.Cancel), null)
-+             .makeRed(DialogInterface.BUTTON_POSITIVE)
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java

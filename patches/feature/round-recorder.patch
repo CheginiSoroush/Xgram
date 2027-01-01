@@ -6,16 +6,12 @@ Subject: feature/round-recorder.patch
 ---
  .../messenger/camera/CameraSession.java       |  2 +-
  .../ui/Components/InstantCameraView2.java     | 47 +++++++++-----
- .../ui/Components/InstantCameraView2.java.rej | 62 +++++++++++++++++++
- .../org/telegram/ui/LaunchActivity.java.rej   | 10 ---
  .../ui/RoundVideoSettingsActivity.java        | 12 ++--
  .../round/RoundVideoCameraController.java     |  4 ++
  .../round/RoundVideoOverlayRenderer.java      |  5 +-
  .../recorder/round/RoundVideoSession.java     |  1 +
  .../utils/settings/SharedSettings.java        |  3 +
- 9 files changed, 112 insertions(+), 34 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
+ 7 files changed, 50 insertions(+), 24 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraSession.java b/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraSession.java
 index 0000000..0000000 100644
@@ -154,90 +150,6 @@ index 0000000..0000000 100644
          });
          zoomResetAnimator.start();
      }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java.rej
-@@ -0,0 +1,62 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-+@@ -31,6 +31,8 @@ import android.widget.LinearLayout;
-+
-+ 
-+ import androidx.annotation.NonNull;
-+ 
-++import com.xgram.helpers.chat.RoundRecorderHelper;
-++import com.xgram.helpers.chat.VoiceRecorderHelper;
-+ import org.telegram.messenger.AndroidUtilities;
-+ import org.telegram.messenger.ApplicationLoader;
-+ import org.telegram.messenger.FileLog;
-+@@ -245,6 +249,8 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-+
-+                 0
-+         ));
-+ 
-++        xg_zoomSlider = RoundRecorderHelper.attachZoomSlider(this, t -> xg_setZoomT(t));
-++
-+         switchCameraButton = new FlashViews.ImageViewInvertable(context);
-+         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
-+         switchCameraButton.setContentDescription(
-+@@ -392,7 +398,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-+
-+         activeOutputResolution = SharedSettings.roundVideoOutputResolution.get();
-+         session = new RoundVideoSession.Builder(getContext(), textureView)
-+                 .setOutputDirectory(new File(ApplicationLoader.getFilesDirFixed(), "cache"))
-+-                .setInitialFacing(SharedSettings.roundVideoLastCamera.get())
-++                .setInitialFacing(VoiceRecorderHelper.nextCameraFront ? RoundVideoSession.CameraFacing.FRONT : RoundVideoSession.CameraFacing.BACK)
-+                 .setOutputResolution(activeOutputResolution)
-+                 .setVideoBitrate(SharedSettings.roundVideoVideoBitrate.get())
-+                 .setCameraResolution(SharedSettings.roundVideoCameraResolution.get())
-+@@ -774,6 +783,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-+
-+                 SharedSettings.roundVideoLastCamera.set(cameraCapabilities.getActiveFacing());
-+             }
-+             updateButtons();
-++            xg_syncZoomSlider();
-+         }
-+ 
-+         @Override
-+@@ -1089,19 +1099,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
-+
-+                 return true;
-+             }
-+             float scale = pointerDistance(event, index1, index2) / pinchStartDistance;
-+-            float maximumZoomRatio = capabilities == null
-+-                    ? 1f
-+-                    : capabilities.getMaximumZoomRatio();
-+-            float requestedZoomRatio = 1f
-+-                    + Math.max(0f, scale - 1f) / ZOOM_GESTURE_EFFORT;
-+-            zoomProgress = maximumZoomRatio <= 1f
-+-                    ? 0f
-+-                    : clamp(
-+-                            (requestedZoomRatio - 1f) / (maximumZoomRatio - 1f),
-+-                            0f,
-+-                            1f
-+-                    );
-+-            session.setZoom(zoomProgress);
-++            xg_setZoomT(xg_pinchStartT + RoundRecorderHelper.pinchDeltaT(scale));
-+             return true;
-+         }
-+         if (event.getActionMasked() == MotionEvent.ACTION_POINTER_UP && pinchZoomActive) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
--@@ -1302,6 +1301,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
--
--             showTosActivity(account, UserConfig.getInstance(account).unacceptedTermsOfService);
--         }
--         updateCurrentConnectionState(currentAccount);
--+        com.xgram.helpers.dialogs.DrawerHelper.notifyDataChanged();
-- 
--         switchingAccount = false;
--     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java

@@ -5,11 +5,7 @@ Subject: bugfix/save-uncached-documents-to-downloads.patch
 
 ---
  .../telegram/messenger/MediaController.java   | 16 ++++++++++++-
- .../telegram/ui/Cells/ChatActionCell.java.rej | 24 -------------------
- .../org/telegram/ui/ChatActivity.java.rej     | 21 ----------------
- 3 files changed, 15 insertions(+), 46 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 1 file changed, 15 insertions(+), 1 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
@@ -86,60 +82,3 @@ index 0000000..0000000 100644
                      waitingForFile.countDown();
                  }
              } else if (id == NotificationCenter.fileLoadProgressChanged) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
--@@ -3908,18 +3908,11 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
--
-- 
--         int oldAlpha = -1;
--         int oldAlpha2 = -1;
---        // compact mode has a solid background, keep the floating date opaque too
---        final float floatingAlpha = isFloating() && !Theme.isCompactMode(themeDelegate) ? .75f : 1f;
---        if (fromParent && (getAlpha() != 1f || isFloating())) {
--+        if (fromParent && getAlpha() != 1f) {
--             oldAlpha = backgroundPaint.getAlpha();
--             oldAlpha2 = darkenBackgroundPaint.getAlpha();
---            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha() * floatingAlpha));
---            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha() * floatingAlpha));
---        } else if (isFloating()) {
---            oldAlpha = backgroundPaint.getAlpha();
---            oldAlpha2 = darkenBackgroundPaint.getAlpha();
---            backgroundPaint.setAlpha((int) (oldAlpha * floatingAlpha));
---            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * floatingAlpha));
--+            backgroundPaint.setAlpha((int) (oldAlpha * getAlpha()));
--+            darkenBackgroundPaint.setAlpha((int) (oldAlpha2 * getAlpha()));
--         }
--         if (currentMessageObject == null || !currentMessageObject.isRepostPreview) {
--             canvas.drawPath(backgroundPath, backgroundPaint);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
--@@ -12790,7 +12789,7 @@ public class ChatActivity extends BaseFragment implements
--
--         }
-- 
--         if (floatingDateView != null) {
---            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
--+            floatingDateView.setTranslationY(chatListView.getTranslationY() - searchExpandOffset + chatListViewPaddingTop + floatingDateViewOffset);
--         }
--         updateFloatingTopicView();
-- 
--@@ -17661,7 +17660,7 @@ public class ChatActivity extends BaseFragment implements
--
--         }
--         if (floatingDateView != null) {
--             floatingDateView.setTranslationX(getSideMenuWidth() / 2f);
---            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset - dp(4));
--+            floatingDateView.setTranslationY(chatListView.getTranslationY() + chatListViewPaddingTop + floatingDateViewOffset);
--         }
--         updateFloatingTopicView();
--         invalidateChatListViewTopPadding();

@@ -5,9 +5,7 @@ Subject: misc/redundant-lang-code-native-calls.patch
 
 ---
  .../org/telegram/messenger/LocaleController.java    |  4 +---
- .../telegram/messenger/LocaleController.java.rej    | 13 +++++++++++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
+ 1 file changed, 1 insertions(+), 3 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
 index 0000000..0000000 100644
@@ -24,22 +22,3 @@ index 0000000..0000000 100644
                      FileLog.d("applyRemoteLanguage getLangPack");
                      TLMethod_langpack_getLangPack req = new TLMethod_langpack_getLangPack();
                      req.lang_pack = "android";
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java.rej
-@@ -0,0 +1,13 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
-+@@ -3616,9 +3616,7 @@ public class LocaleController {
-+
-+                     }), ConnectionsManager.RequestFlagWithoutLogin);
-+                     request.token = requestId;
-+                 } else {
-+-                    for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-+-                        ConnectionsManager.setLangCode(localeInfo.getLangCode());
-+-                    }
-++                    ConnectionsManager.setLangCode(localeInfo.getLangCode());
-+                     FileLog.d("applyRemoteLanguage getLangPack");
-+                     TLRPC.TL_langpack_getLangPack req = new TLRPC.TL_langpack_getLangPack();
-+                     req.lang_code = localeInfo.getLangCode();

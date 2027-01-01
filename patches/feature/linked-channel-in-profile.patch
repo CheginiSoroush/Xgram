@@ -5,16 +5,8 @@ Subject: feature/linked-channel-in-profile.patch
 
 ---
  .../telegram/ui/Cells/ProfileChannelCell.java | 25 +++++++---
- .../ui/Cells/ProfileChannelCell.java.rej      | 32 ++++++++++++
- .../org/telegram/ui/Cells/TextCell.java.rej   | 15 ------
- .../BitmapSectionsItemDecoration.java.rej     | 11 -----
  .../java/org/telegram/ui/ProfileActivity.java | 49 +++++++++++++++++--
- .../ui/bots/BotBiometrySettings.java.rej      | 13 -----
- 6 files changed, 95 insertions(+), 50 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
+ 2 files changed, 63 insertions(+), 11 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java
 index 0000000..0000000 100644
@@ -59,82 +51,6 @@ index 0000000..0000000 100644
                      }
                      ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, err) -> AndroidUtilities.runOnUIThread(() -> {
                          if (response instanceof TLGen_messages_Messages) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java.rej
-@@ -0,0 +1,32 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileChannelCell.java
-+@@ -345,12 +345,23 @@ public class ProfileChannelCell extends FrameLayout implements Theme.Colorable {
-+
-+                         }
-+                     }
-+ 
-+-                    final TLMethod_channels_getMessages req = new TLMethod_channels_getMessages();
-+-                    req.channel = MessagesController.getInstance(currentAccount).getInputChannel(channel_id);
-+-                    for (int i = 10; i >= 0; --i) {
-+-                        final int id = message_id - i;
-+-                        if (id >= 0)
-+-                            req.id.add(id);
-++                    final org.telegram.tgnet.TLObject req;
-++                    if (message_id <= 0) {
-++                        // xg: caller wants latest message; channels.getMessages can't pick "latest"
-++                        final TLMethod_messages_getHistory historyReq = new TLMethod_messages_getHistory();
-++                        historyReq.peer = MessagesController.getInstance(currentAccount).getInputPeer(-channel_id);
-++                        historyReq.limit = 10;
-++                        req = historyReq;
-++                    } else {
-++                        // stock
-++                        final TLMethod_channels_getMessages getMessagesReq = new TLMethod_channels_getMessages();
-++                        getMessagesReq.channel = MessagesController.getInstance(currentAccount).getInputChannel(channel_id);
-++                        for (int i = 10; i >= 0; --i) {
-++                            final int id = message_id - i;
-++                            if (id >= 0)
-++                                getMessagesReq.id.add(id);
-++                        }
-++                        req = getMessagesReq;
-+                     }
-+                     ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, err) -> AndroidUtilities.runOnUIThread(() -> {
-+                         if (response instanceof TLGen_messages_Messages) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java.rej
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
--@@ -62,9 +62,10 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
--
--     private ImageView valueImageView;
--     public int leftPadding;
--     private boolean needDivider;
---    public int offsetFromImage = 71;
---    public int heightDp = 50;
--+    public int offsetFromImage = com.xgram.helpers.theme.M3SectionsHelper.isEnabled() ? 60 : 71;
--+    public int heightDp = com.xgram.helpers.theme.M3SectionsHelper.isEnabled() ? 56 : 50;
--     public int imageLeft = 21;
--+    public int xg_m3IconSize = 22;
--     private boolean inDialogs;
--     private boolean prioritizeTitleOverValue;
--     private Theme.ResourcesProvider resourcesProvider;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
--@@ -687,7 +696,7 @@ public class BitmapSectionsItemDecoration extends RecyclerView.ItemDecoration im
--
-- 
--     @Override
--     public void onDrawOver(@NonNull Canvas canvas, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
---        if (recyclerView != parent || radius <= 0.0f || ownCorners) return;
--+        if (recyclerView != parent || radius <= 0.0f || ownCorners || com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) return;
--         updateBackgroundColor();
--         ensureBitmaps();
--         final int saveCount = clipOutContentAboveTops(canvas);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
@@ -231,22 +147,3 @@ index 0000000..0000000 100644
                          profileChannelMessageFetcher != null ? profileChannelMessageFetcher.messageObjects : null
                      );
                      break;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java.rej
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotBiometrySettings.java
--@@ -52,6 +52,10 @@ public class BotBiometrySettings extends BaseFragment {
--
--         ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundGray, resourceProvider);
-- 
--         listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
--+        if (com.xgram.helpers.theme.M3SectionsHelper.isEnabled()) {
--+            listView.setSections();
--+            actionBar.setAdaptiveBackground(listView);
--+        }
--         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
-- 
--         BotBiometry.getBots(getContext(), currentAccount, bots -> {

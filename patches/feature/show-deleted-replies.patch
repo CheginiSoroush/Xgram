@@ -7,13 +7,8 @@ Subject: feature/show-deleted-replies.patch
  .../org/telegram/messenger/MessageObject.java | 10 +++++
  .../ChatMessageAccessibilityNodeProvider.java |  2 +-
  .../telegram/ui/Cells/ChatMessageCell.java    | 23 ++++++++---
- .../ui/Cells/ChatMessageCell.java.rej         | 41 +++++++++++++++----
- .../org/telegram/ui/Cells/DialogCell.java.rej | 11 -----
  .../java/org/telegram/ui/ChatActivity.java    |  4 ++
- .../org/telegram/ui/ChatActivity.java.rej     | 21 ----------
- 7 files changed, 66 insertions(+), 46 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
+ 4 files changed, 32 insertions(+), 7 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 index 0000000..0000000 100644
@@ -125,73 +120,6 @@ index 0000000..0000000 100644
                      }
                  } else {
                      replyImageReceiver.setImageBitmap((Drawable) null);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-@@ -1,11 +1,38 @@
- diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -16761,7 +16761,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+@@ -10883,7 +10883,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
- 
--                         }
--                         stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
--                         if (stringFinalText instanceof Spannable && messageObject.replyMessageObject.messageOwner != null) {
---                            MediaDataController.addTextStyleRuns(messageObject.replyMessageObject.messageOwner.entities, messageObject.replyMessageObject.caption, (Spannable) stringFinalText);
--+                            MediaDataController.addTextStyleRuns(com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(messageObject.replyMessageObject), messageObject.replyMessageObject.caption, (Spannable) stringFinalText);
-+                 replyBounce.setPressed(false);
-+             }
-+             playSoundEffect(SoundEffectConstants.CLICK);
-+-            if (delegate != null && (currentMessageObject.hasValidReplyMessageObject() || currentMessageObject.isReplyToStory() || hasReplyQuote || currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.reply_to != null && currentMessageObject.messageOwner.reply_to.reply_from != null)) {
-++            if (delegate != null && (currentMessageObject.hasValidReplyMessageObject() || currentMessageObject.isReplyToStory() || hasReplyQuote || currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.reply_to != null && currentMessageObject.messageOwner.reply_to.reply_from != null || currentMessageObject.xg_isReplyToDeletedMessage())) {
-+                 delegate.didPressReplyMessage(this, currentMessageObject.getReplyMsgId(), replyBounceX, replyBounceY, true);
-+             }
-+             return true;
-+@@ -16495,7 +16495,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+
-+                 CharSequence stringFinalText = null;
-+ 
-+                 CharSequence name = null;
-+-                hasReplyQuote = messageObject.messageOwner.reply_to != null && (messageObject.messageOwner.reply_to.flags & 64) != 0 && messageObject.messageOwner.reply_to.quote_text != null;
-++                hasReplyQuote = messageObject.messageOwner.reply_to != null && (messageObject.messageOwner.reply_to.flags & 64) != 0 && messageObject.messageOwner.reply_to.quote_text != null && !messageObject.xg_isReplyToDeletedMessage();
-+                 isReplyQuote = hasReplyQuote && messageObject.messageOwner.reply_to.quote;
-+                 final boolean showQuote = isReplyQuote && messageObject.messageOwner.reply_to.quote;
-+                 if (isReplyQuote && showQuote && replyQuoteDrawable == null) {
-+@@ -16784,6 +16786,15 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
-+
-+                             MediaDataController.addTextStyleRuns(messageObject.replyMessageObject, (Spannable) stringFinalText);
-                              stringFinalText = TextUtils.ellipsize(stringFinalText, textPaint, maxWidth, TextUtils.TruncateAt.END);
-                          }
--                     } else if (messageObject.replyMessageObject != null && messageObject.replyMessageObject.messageText != null && messageObject.replyMessageObject.messageText.length() > 0) {
-++                    } else if (messageObject.xg_isReplyToDeletedMessage()) {
-++                        SpannableStringBuilder sb = new SpannableStringBuilder(LocaleController.formatString(R.string.XgDeletedMessageIdFormat, messageObject.messageOwner.reply_to.reply_to_msg_id));
-++                        sb.setSpan(new CharacterStyle() {
-++                            @Override
-++                            public void updateDrawState(TextPaint tp) {
-++                                tp.setAlpha((int) (tp.getAlpha() * 0.6f));
-++                            }
-++                        }, 0, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-++                        stringFinalText = sb;
-+                     }
-+                 } else {
-+                     replyImageReceiver.setImageBitmap((Drawable) null);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
--@@ -1967,7 +1967,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
--
--                                             if (message != null) {
--                                                 message.spoilLoginCode();
--                                             }
---                                            MediaDataController.addTextStyleRuns(message.messageOwner.entities, message.caption, msgBuilder, TextStyleSpan.FLAG_STYLE_SPOILER | TextStyleSpan.FLAG_STYLE_STRIKE);
--+                                            MediaDataController.addTextStyleRuns(com.xgram.helpers.chat.BlockedMessagesHelper.checkBlockedEntities(message), message.caption, msgBuilder, TextStyleSpan.FLAG_STYLE_SPOILER | TextStyleSpan.FLAG_STYLE_STRIKE);
--                                             MediaDataController.addAnimatedEmojiSpans(message.messageOwner.entities, msgBuilder, currentMessagePaint == null ? null : currentMessagePaint.getFontMetricsInt());
--                                         }
--                                         messageString = new SpannableStringBuilder(emoji).append(msgBuilder);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
@@ -214,30 +142,3 @@ index 0000000..0000000 100644
                  }
              }
          }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
--@@ -1853,7 +1853,7 @@ public class ChatActivity extends BaseFragment implements
--
--                 int i = position - chatAdapter.messagesStartRow;
--                 if (i >= 0 && i < messages.size()) {
--                     MessageObject messageObject = messages.get(i);
---                    if (messageObject.contentType == 0) {
--+                    if (messageObject.contentType == 0 && !com.xgram.helpers.chat.BlockedMessagesHelper.shouldHide(messageObject)) {
--                         if (!unselect && alreadySelectedMessagesIds.get(messageObject.getId(), null) == null) {
--                             return true;
--                         }
--@@ -40147,7 +40165,7 @@ public class ChatActivity extends BaseFragment implements
--
--                 } else {
--                     messages = ChatActivity.this.messages;
--                 }
---                return messages.get(position - messagesStartRow).contentType;
--+                return com.xgram.helpers.chat.BlockedMessagesHelper.getViewType(this, messages.get(position - messagesStartRow));
--             } else if (position == botInfoRow) {
--                 return 3;
--             } else if (position == userInfoRow) {

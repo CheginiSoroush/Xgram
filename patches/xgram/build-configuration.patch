@@ -10,15 +10,13 @@ Subject: xgram/build-configuration.patch
  TMessagesProj/jni/exports.map                 |   1 +
  TMessagesProj/proguard-rules.pro              |  13 ++-
  TMessagesProj/src/main/AndroidManifest.xml    |   6 -
- .../tgnet/ConnectionsManager.java.rej         |  10 --
  .../java/org/telegram/ui/LaunchActivity.java  |  21 ----
  .../org/telegram/ui/PaymentFormActivity.java  |  28 ++---
  TMessagesProj_App/build.gradle                | 104 ++++++++++--------
  build.gradle                                  |  55 ++++++++-
  gradle.properties                             |   2 +-
  settings.gradle                               |   3 +-
- 13 files changed, 187 insertions(+), 120 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
+ 12 files changed, 187 insertions(+), 110 deletions(-)
 
 diff --git a/.gitignore b/.gitignore
 index 0000000..0000000 100644
@@ -274,22 +272,6 @@ index 0000000..0000000 100644
          <receiver android:name=".WearReplyReceiver" android:enabled="true"/>
  
          <service
-diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
--@@ -515,6 +518,7 @@ public class ConnectionsManager extends BaseController {
--
--                     final TLObject finalResponse = resp;
--                     final TLRPC.TL_error finalError = error;
--                     Utilities.stageQueue.postRunnable(() -> {
--+                        com.xgram.helpers.security.GhostHelper.onResponse(object, currentAccount, finalError);
--                         if (onComplete != null) {
--                             onComplete.run(finalResponse, finalError);
--                         } else if (onCompleteTimestamp != null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java

@@ -6,9 +6,7 @@ Subject: misc/settings-ui.patch
 ---
  .../java/org/telegram/ui/ProfileActivity.java |  4 +--
  .../org/telegram/ui/SettingsActivity.java     | 32 ++++++++++++++++++-
- .../org/telegram/ui/SettingsActivity.java.rej | 23 +++++++++++++
- 3 files changed, 56 insertions(+), 3 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
+ 2 files changed, 33 insertions(+), 3 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
@@ -96,32 +94,3 @@ index 0000000..0000000 100644
          }
      }
  
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java.rej
-@@ -0,0 +1,23 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-+@@ -83,6 +83,7 @@ import org.telegram.messenger.SharedConfig;
-+
-+ import org.telegram.messenger.SharedPrefsHelper;
-+ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
-+ import org.telegram.ui.Cells.TextCell;
-++import org.telegram.utils.settings.SharedSettings;
-+ import org.telegram.ui.Wallet.GramWallet;
-+ import org.telegram.ui.Wallet.WalletActivity;
-+ import org.telegram.messenger.UserConfig;
-+@@ -787,6 +788,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
-+
-+             items.add(UItem.asShadow(null));
-+         }
-+ 
-++        if (!com.xgram.helpers.security.ParanoiaHelper.shouldHideSettings()) {
-++            items.add(SettingCell.Factory.of(99, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.icon_settings_xg, getString(R.string.XgSettings), getString(R.string.XgSettingsInfo)));
-++            items.add(UItem.asShadow(null));
-++        }
-++
-+         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
-+         if (walletAbove && getMessagesController().config.walletAvailable.get()) {
-+             final GramWallet wallet = GramWallet.getInstance(currentAccount);

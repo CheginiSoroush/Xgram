@@ -5,9 +5,7 @@ Subject: debloat/hide-rich-editor-button.patch
 
 ---
  .../telegram/ui/Components/ChatActivityEnterView.java  |  2 +-
- .../telegram/ui/Components/glass/GlassTabView.java.rej | 10 ----------
- 2 files changed, 1 insertion(+), 11 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
+ 1 file changed, 1 insertions(+), 1 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 index 0000000..0000000 100644
@@ -22,19 +20,3 @@ index 0000000..0000000 100644
              && !isAgentModelBarShown(); // [AGENT-MODEL]
  
          if (shownRichButton == show) return;
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
--@@ -72,6 +74,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
--
--     private int colorDefault;
--     private boolean usePremiumCounter;
--     public float xg_radiusOverride = -1;
--+    public boolean xg_materialTabs;
-- 
--     private TabAnimation tabAnimation;
--     private TLGen_AttachMenuBot_attachMenuBot tabAnimationBot;

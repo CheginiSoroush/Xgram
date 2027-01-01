@@ -4,40 +4,9 @@ Date: Thu, 31 Dec 2026 14:11:02 +0000
 Subject: bugfix/catch-shared-media-swipe.patch
 
 ---
- .../ui/Cells/ChatMessageCell.java.rej         | 21 ------
  .../ui/Components/SharedMediaLayout.java      | 70 +++++++++++++++++--
- .../ui/Components/SharedMediaLayout.java.rej  | 61 ++++++++++++++++
- 3 files changed, 127 insertions(+), 25 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+ 1 file changed, 66 insertions(+), 4 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -4611,7 +4611,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--             final float y = getEventY(event);
--             if (event.getAction() == MotionEvent.ACTION_DOWN) {
--                 if (delegate == null || delegate.canPerformActions()) {
---                    if (isAvatarVisible && avatarImage.isInsideImage(x, y + getTop())) {
--+                    if (isAvatarVisible && avatarImage.isInsideImage(x, event.getY() + getTop())) {
--                         avatarPressed = true;
--                         result = true;
--                     } else if (psaButtonVisible && hasPsaHint && x >= psaHelpX && x <= psaHelpX + dp(40) && y >= psaHelpY && y <= psaHelpY + dp(40)) {
--@@ -4708,7 +4708,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--                     } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
--                         avatarPressed = false;
--                     } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
---                        if (isAvatarVisible && !avatarImage.isInsideImage(x, y + getTop())) {
--+                        if (isAvatarVisible && !avatarImage.isInsideImage(x, event.getY() + getTop())) {
--                             avatarPressed = false;
--                         }
--                     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
@@ -164,70 +133,3 @@ index 0000000..0000000 100644
              float dx;
              ValueAnimator invalidate = ValueAnimator.ofFloat(0, 1);
              invalidate.addUpdateListener(anm -> onTabProgress(getTabProgress()));
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
-@@ -0,0 +1,61 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-+@@ -5696,11 +5697,57 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
-+
-+ 
-+     private boolean disableScrolling;
-+ 
-+-    @Override
-++    private void xg_swapMediaPages() {
-++        MediaPage tempPage = mediaPages[0];
-++        mediaPages[0] = mediaPages[1];
-++        mediaPages[1] = tempPage;
-++        selectTabWithId(mediaPages[0].selectedType, 1.0f);
-++    }
-++
-+     public boolean onTouchEvent(MotionEvent ev) {
-+         if (disableScrolling) {
-+             return false;
-+         }
-++        if (ev != null && ev.getAction() == MotionEvent.ACTION_DOWN && tabsAnimationInProgress
-++                && !isInPinchToZoomTouchMode
-++                && (profileActivity.getParentLayout() == null || !profileActivity.getParentLayout().checkTransitionAnimation())
-++                && ev.getY() >= pagesTabsTop + dp(48 + 42)) {
-++            if (velocityTracker == null) {
-++                velocityTracker = VelocityTracker.obtain();
-++            } else {
-++                velocityTracker.clear();
-++            }
-++            velocityTracker.addMovement(ev);
-++            startedTracking = true;
-++            startedTrackingPointerId = ev.getPointerId(0);
-++            startedTrackingX = (int) ev.getX();
-++            startedTrackingY = (int) ev.getY();
-++            if (animatingForward) {
-++                if (startedTrackingX < mediaPages[0].getMeasuredWidth() + mediaPages[0].getTranslationX()) {
-++                    xg_additionalOffset = mediaPages[0].getTranslationX();
-++                } else {
-++                    xg_swapMediaPages();
-++                    animatingForward = false;
-++                    xg_additionalOffset = mediaPages[0].getTranslationX();
-++                }
-++            } else {
-++                if (startedTrackingX < mediaPages[1].getMeasuredWidth() + mediaPages[1].getTranslationX()) {
-++                    xg_swapMediaPages();
-++                    animatingForward = true;
-++                    xg_additionalOffset = mediaPages[0].getTranslationX();
-++                } else {
-++                    xg_additionalOffset = mediaPages[0].getTranslationX();
-++                }
-++            }
-++            if (tabsAnimation != null) {
-++                tabsAnimation.removeAllListeners();
-++                tabsAnimation.cancel();
-++                tabsAnimation = null;
-++            }
-++            tabsAnimationInProgress = false;
-++            getParent().requestDisallowInterceptTouchEvent(true);
-++            return true;
-++        }
-+         if (profileActivity.getParentLayout() != null && !profileActivity.getParentLayout().checkTransitionAnimation() && !checkTabsAnimationInProgress() && !isInPinchToZoomTouchMode) {
-+             if (ev != null) {
-+                 if (velocityTracker == null) {

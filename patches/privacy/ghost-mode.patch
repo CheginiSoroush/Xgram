@@ -7,19 +7,15 @@ Subject: privacy/ghost-mode.patch
  .../messenger/ContactsController.java         |  1 +
  .../telegram/messenger/LocaleController.java  |  6 ++++++
  .../messenger/MessagesController.java         | 20 ++++++++++++++-----
- .../NotificationsController.java.rej          | 10 ----------
  .../telegram/messenger/TopicsController.java  |  5 ++++-
  .../telegram/tgnet/ConnectionsManager.java    |  4 ++++
- .../tgnet/ConnectionsManager.java.rej         | 10 ++++++++++
  .../org/telegram/ui/Cells/DialogCell.java     |  9 +++++----
  .../java/org/telegram/ui/ChatActivity.java    |  6 ++++++
  .../ui/Components/ChatAvatarContainer.java    |  7 ++++++-
  .../ui/Components/TopicsTabsView.java         |  2 +-
  .../java/org/telegram/ui/DialogsActivity.java |  3 +++
  .../java/org/telegram/ui/ProfileActivity.java |  6 +++++-
- 13 files changed, 66 insertions(+), 23 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
- create mode 100644 TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
+ 11 files changed, 56 insertions(+), 13 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java
 index 0000000..0000000 100644
@@ -155,22 +151,6 @@ index 0000000..0000000 100644
                      if (DialogObject.isChannel(d)) {
                          TLGen_Chat chat = chatsDict.get(-d.id);
                          if (chat != null && chat.left) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java.rej
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
--@@ -71,6 +71,7 @@ import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
--
-- import org.telegram.messenger.utils.tlutils.TlUtils;
-- import org.telegram.messenger.voip.VoIPGroupNotification;
-- import org.telegram.tgnet.ConnectionsManager;
--+import org.telegram.tgnet.TLObject;
-- import org.telegram.tgnet.TLRPC;
-- import org.telegram.tgnet.tl.TL_account;
-- import org.telegram.tgnet.tl.TL_keyboard;
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/TopicsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/TopicsController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/TopicsController.java
@@ -230,22 +210,6 @@ index 0000000..0000000 100644
                          if (onComplete != null) {
                              onComplete.run(finalResponse, finalError);
                          } else if (onCompleteTimestamp != null) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java.rej
-@@ -0,0 +1,10 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-+@@ -515,6 +518,7 @@ public class ConnectionsManager extends BaseController {
-+
-+                     final TLObject finalResponse = resp;
-+                     final TLRPC.TL_error finalError = error;
-+                     Utilities.stageQueue.postRunnable(() -> {
-++                        com.xgram.helpers.security.GhostHelper.onResponse(object, currentAccount, finalError);
-+                         if (onComplete != null) {
-+                             onComplete.run(finalResponse, finalError);
-+                         } else if (onCompleteTimestamp != null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java

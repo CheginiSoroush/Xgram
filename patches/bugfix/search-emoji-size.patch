@@ -7,9 +7,7 @@ Subject: bugfix/search-emoji-size.patch
  .../messenger/HashtagSearchController.java         |  2 +-
  .../telegram/messenger/MediaDataController.java    |  2 +-
  .../org/telegram/messenger/MessagesStorage.java    |  4 ++--
- .../ui/Components/SharedMediaLayout.java.rej       | 14 --------------
- 4 files changed, 4 insertions(+), 18 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/HashtagSearchController.java b/TMessagesProj/src/main/java/org/telegram/messenger/HashtagSearchController.java
 index 0000000..0000000 100644
@@ -59,23 +57,3 @@ index 0000000..0000000 100644
                              messageObjects.add(messageObject);
                          }
                      }
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
--@@ -1700,9 +1704,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
--
--             this.initialTab = TAB_AUDIO;
--         } else if (main_tab instanceof TLGen_ProfileTab && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
--             this.initialTab = TAB_VOICE;
---        } else if (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView()) {
--+        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
--             this.initialTab = getInitialTab();
---        } else if (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0) {
--+        } else if (!xgPreferMediaTab && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0)) {
--             this.initialTab = TAB_GIFTS;
--         } else if (initialTab != -1 && topicId == 0) {
--             this.initialTab = initialTab;

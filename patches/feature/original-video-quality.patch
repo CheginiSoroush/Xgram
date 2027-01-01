@@ -8,11 +8,9 @@ Subject: feature/original-video-quality.patch
  .../messenger/SendMessagesHelper.java         |  6 ++
  .../telegram/messenger/VideoEditedInfo.java   | 16 ++++-
  .../video/MediaCodecVideoConvertor.java       | 24 ++++---
- .../video/MediaCodecVideoConvertor.java.rej   | 21 +++++++
  .../ui/Components/VideoCompressButton.java    |  8 +++
  .../java/org/telegram/ui/PhotoViewer.java     | 62 +++++++++++++++----
- 7 files changed, 117 insertions(+), 22 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
+ 6 files changed, 96 insertions(+), 22 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index 0000000..0000000 100644
@@ -195,33 +193,6 @@ index 0000000..0000000 100644
              params.hdrInfo = info.hdrInfo;
              params.isDark = info.isDark;
              params.wallpaperPeerId = info.wallpaperPeerId;
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-@@ -0,0 +1,21 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
-+@@ -52,6 +52,7 @@ public class MediaCodecVideoConvertor {
-+
-+     private String outputMimeType;
-+     // Set after a failed conversion to retry without the codec speedups, which some devices reject.
-+     private boolean legacyCodecSetup;
-++    private boolean xg_preferHevc;
-+ 
-+     public boolean convertVideo(ConvertVideoParams convertVideoParams) {
-+         if (convertVideoParams.isSticker) {
-+@@ -110,7 +111,8 @@ public class MediaCodecVideoConvertor {
-+
-+         String selectedEncoderName = null;
-+ 
-+         final boolean isWebm = convertVideoParams.isSticker;
-+-        boolean shouldUseHevc = isStory;
-++        xg_preferHevc = convertVideoParams.xg_preferHevc;
-++        boolean shouldUseHevc = isStory || xg_preferHevc;
-+         outputMimeType = isWebm ? "video/x-vnd.on2.vp9" : shouldUseHevc ? "video/hevc" : "video/avc";
-+ 
-+         boolean canBeBrokenEncoder = false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoCompressButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoCompressButton.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/VideoCompressButton.java

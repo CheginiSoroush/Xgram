@@ -5,9 +5,7 @@ Subject: archive/restore-archived-media.patch
 
 ---
  .../main/java/org/telegram/messenger/FileLoader.java  |  2 ++
- .../telegram/messenger/SendMessagesHelper.java.rej    | 11 -----------
- 2 files changed, 2 insertions(+), 11 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
+ 1 file changed, 2 insertions(+), 0 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 index 0000000..0000000 100644
@@ -29,20 +27,3 @@ index 0000000..0000000 100644
                          return res;
                      }
                  }
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
-+++ /dev/null
-@@ -1,11 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
--@@ -3570,7 +3570,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
--
--                         request.flags |= 2048;
--                         request.no_webpage = !messageObject.editingMessageSearchWebPage;
--                         if (messageObject.editingMessageEntities != null) {
---                            request.entities = messageObject.editingMessageEntities;
--+                            request.entities = com.xgram.helpers.chat.LocalCustomEmojiHelper.replaceCustomEmojis(currentAccount, messageObject.getDialogId(), messageObject.editingMessageEntities);
--                             request.flags |= 8;
--                         } else {
--                             CharSequence[] message = new CharSequence[]{messageObject.editingMessage};

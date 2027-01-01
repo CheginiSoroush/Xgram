@@ -5,12 +5,8 @@ Subject: bugfix/media-cancel-race.patch
 
 ---
  .../messenger/SendMessagesHelper.java         | 20 +++++++++----
- .../messenger/SendMessagesHelper.java.rej     | 29 +++++++++++++++++++
- .../video/MediaCodecVideoConvertor.java.rej   | 21 --------------
  .../java/org/telegram/ui/ChatActivity.java    |  4 +--
- 4 files changed, 45 insertions(+), 29 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
+ 2 files changed, 16 insertions(+), 8 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 index 0000000..0000000 100644
@@ -90,68 +86,6 @@ index 0000000..0000000 100644
      }
  
      private void performSendMessageRequest(final TLMethod<?> req, final MessageObject msgObj, final String originalPath, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java.rej
-@@ -0,0 +1,29 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java b/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
-+@@ -7275,12 +7275,14 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
-+
-+         if (inputMedia != null) {
-+             TLRPC.TL_messages_uploadMedia req = new TLRPC.TL_messages_uploadMedia();
-+             req.media = inputMedia;
-++            TLRPC.Message sendingMessage = null;
-+             if (message.sendRequest instanceof TLMethod_messages_sendMultiMedia) {
-+                 TLMethod_messages_sendMultiMedia multiMedia = (TLMethod_messages_sendMultiMedia) message.sendRequest;
-+                 req.peer = multiMedia.peer;
-+                 for (int a = 0; a < multiMedia.multi_media.size(); a++) {
-+                     if (multiMedia.multi_media.get(a).media == inputMedia) {
-+-                        putToSendingMessages(message.messages.get(a), message.scheduled);
-++                        sendingMessage = message.messages.get(a);
-++                        putToSendingMessages(sendingMessage, message.scheduled);
-+                         getNotificationCenter().postNotificationName(NotificationCenter.fileUploadProgressChanged, key, -1L, -1L, false);
-+                         break;
-+                     }
-+@@ -8050,6 +8057,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
-+
-+                 }
-+             });
-+         }, null, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter);
-++        for (int a = 0, size = msgObjs.size(); a < size; a++) {
-++            msgObjs.get(a).messageOwner.reqId = reqId;
-++        }
-+     }
-+ 
-+     private void performSendMessageRequest(final TLObject req, final MessageObject msgObj, final String originalPath, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled) {
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java.rej
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java b/TMessagesProj/src/main/java/org/telegram/messenger/video/MediaCodecVideoConvertor.java
--@@ -52,6 +52,7 @@ public class MediaCodecVideoConvertor {
--
--     private String outputMimeType;
--     // Set after a failed conversion to retry without the codec speedups, which some devices reject.
--     private boolean legacyCodecSetup;
--+    private boolean xg_preferHevc;
-- 
--     public boolean convertVideo(ConvertVideoParams convertVideoParams) {
--         if (convertVideoParams.isSticker) {
--@@ -110,7 +111,8 @@ public class MediaCodecVideoConvertor {
--
--         String selectedEncoderName = null;
-- 
--         final boolean isWebm = convertVideoParams.isSticker;
---        boolean shouldUseHevc = isStory;
--+        xg_preferHevc = convertVideoParams.xg_preferHevc;
--+        boolean shouldUseHevc = isStory || xg_preferHevc;
--         outputMimeType = isWebm ? "video/x-vnd.on2.vp9" : shouldUseHevc ? "video/hevc" : "video/avc";
-- 
--         boolean canBeBrokenEncoder = false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java

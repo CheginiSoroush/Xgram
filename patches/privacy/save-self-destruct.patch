@@ -7,12 +7,10 @@ Subject: privacy/save-self-destruct.patch
  .../org/telegram/messenger/FileLoader.java    | 24 ++++++++++-
  .../telegram/messenger/MediaController.java   |  9 +++-
  .../org/telegram/messenger/MessageObject.java |  2 +
- .../telegram/messenger/MessageObject.java.rej | 11 +++++
  .../messenger/MessagesController.java         |  4 +-
  .../telegram/messenger/MessagesStorage.java   |  2 +
  .../java/org/telegram/ui/ChatActivity.java    | 41 ++++++++++++++++---
- 7 files changed, 84 insertions(+), 9 deletions(-)
- create mode 100644 TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
+ 6 files changed, 73 insertions(+), 9 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
 index 0000000..0000000 100644
@@ -94,23 +92,6 @@ index 0000000..0000000 100644
          if (isQuickReply()) return false;
          if (type == TYPE_GIFT_STARS || type == TYPE_GIFT_THEME_UPDATE || type == TYPE_SUGGEST_BIRTHDAY || type == TYPE_GIFT_OFFER || type == TYPE_SHARING_OFFER || type == TYPE_COMMUNITY_CHANGED) return false;
          return !(messageOwner instanceof TLRPC.TL_message_secret) && !needDrawBluredPreview() && !isLiveLocation() && type != MessageObject.TYPE_PHONE_CALL && !isSponsored() && (!messageOwner.noforwards || com.xgram.XgConfig.ALLOW_FORWARD_RESTRICTED.getValue());
-diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
-new file mode 100644
-index 0000000..0000000
---- /dev/null
-+++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java.rej
-@@ -0,0 +1,11 @@
-+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
-+@@ -6980,7 +6980,7 @@ public class MessageObject {
-+
-+                 }
-+             } else if (hasExtendedMediaPreview()) {
-+                 type = TYPE_EXTENDED_MEDIA_PREVIEW;
-+-            } else if (getMedia(messageOwner).ttl_seconds != 0 && (getMedia(messageOwner).photo instanceof TLRPC.TL_photoEmpty || getDocumentFast() instanceof TLRPC.TL_documentEmpty || getMedia(messageOwner) instanceof TLRPC.TL_messageMediaDocument && getDocumentFast() == null || forceExpired)) {
-++            } else if (getMedia(messageOwner).ttl_seconds != 0 && !com.xgram.helpers.security.SelfDestructHelper.shouldPreserveMedia(getDialogId()) && (getMedia(messageOwner).photo instanceof TLRPC.TL_photoEmpty || getDocumentFast() instanceof TLRPC.TL_documentEmpty || getMedia(messageOwner) instanceof TLRPC.TL_messageMediaDocument && getDocumentFast() == null || forceExpired)) {
-+                 contentType = 1;
-+                 type = TYPE_DATE;
-+             } else if (getMedia(messageOwner) instanceof TLRPC.TL_messageMediaGiveaway) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java

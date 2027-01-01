@@ -6,10 +6,8 @@ Subject: profile/local-names.patch
 ---
  .../org/telegram/messenger/ImageLocation.java |  6 ++++++
  .../messenger/MessagesController.java         |  7 +++++++
- .../ui/Cells/ChatMessageCell.java.rej         | 20 ------------------
  .../ui/Components/ProfileGalleryView.java     | 21 +++++++++++++++----
- 4 files changed, 30 insertions(+), 24 deletions(-)
- delete mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
+ 3 files changed, 30 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLocation.java
 index 0000000..0000000 100644
@@ -95,32 +93,6 @@ index 0000000..0000000 100644
                  if (fullUsers.get(user.id) == null) {
                      fullUsers.put(user.id, info);
                      getTranslateController().updateDialogFull(user.id);
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-deleted file mode 100644
-index 0000000..0000000
---- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java.rej
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
--@@ -14193,9 +14193,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
--
--                 final float blockRtl = (block.isRtl() ? rtlOffset - (block.quote ? dp(10) : 0) : 0);
--                 canvas.translate(textX - blockRtl, textY + block.textYOffset(textLayoutBlocks, transitionParams) + transitionYOffsetForDrawables + block.padTop);
--                 if (a == linkBlockNum && !explanation || a == linkExplanationBlockNum && explanation) {
--+                    final boolean xg_clipLinks = block.quote && block.quoteCollapse && block.height > block.collapsedHeight;
--+                    if (xg_clipLinks) {
--+                        canvas.save();
--+                        canvas.clipRect(-dp(16), -block.padTop, getMeasuredWidth(), block.height(transitionParams));
--+                    }
--                     if (!drawOnlyText && links.draw(canvas)) {
--                         invalidate();
--                     }
--+                    if (xg_clipLinks) {
--+                        canvas.restore();
--+                    }
--                     drawProgressLoadingLink(canvas, a);
--                 }
--                 float collapsed = 1f;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
