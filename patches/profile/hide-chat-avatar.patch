@@ -8,6 +8,7 @@ Subject: profile/hide-chat-avatar.patch
  .../src/main/java/org/telegram/ui/ProfileActivity.java        | 4 +---
  2 files changed, 2 insertions(+), 4 deletions(-)
 
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
@@ -21,11 +22,17 @@ index 0000000..0000000 100644
                  parentFragment.isThreadChat() && !parentFragment.isReplyChatComment() ||
                  parentFragment.getChatMode() == ChatActivity.MODE_PINNED ||
                  parentFragment.getChatMode() == ChatActivity.MODE_QUICK_REPLIES ||
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -6856,7 +6856,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10847,4 +10847,1 @@
+-                if (avatarContainer != null) {
+-                    prevAvatarTranslation = computePreviousAvatarX(avatarContainer);
+-                }
+                 if (avatarContainer != null && avatarContainer.getSubtitleTextView() instanceof SimpleTextView && ((SimpleTextView) avatarContainer.getSubtitleTextView()).getLeftDrawable() != null || avatarContainer.statusMadeShorter[0] || isPreviousTopicsSubtitleDifferent(avatarContainer) || isPreviousSubtitleCut(avatarContainer)) {
+@@ -6856,7 +6853,7 @@
          if (listView == null) return;
          final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) avatarContainer.getLayoutParams();
          avatarX = listView.getMeasuredWidth() / 2f - (params.width * avatarScale * 0.5f);
@@ -34,7 +41,7 @@ index 0000000..0000000 100644
              avatarX = lerp(prevAvatarTranslation, avatarX, avatarAnimationProgress);
          }
          avatarContainer.setTranslationX(avatarX);
-@@ -10943,7 +10943,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10943,7 +10940,6 @@
              if (previousFragment instanceof ChatActivity) {
                  ChatAvatarContainer avatarContainer = ((ChatActivity) previousFragment).getAvatarContainer();
                  AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
@@ -42,7 +49,7 @@ index 0000000..0000000 100644
                      fixAvatarImageInCenter();
                  });
                  View subtitleTextView = avatarContainer.getSubtitleTextView();
-@@ -10958,7 +10957,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10958,7 +10954,6 @@
                  // topics, also in the side panel of the chat list: the avatar goes back to where the header shows it
                  final ChatAvatarContainer avatarContainer = previousTransitionFragment.getAvatarContainer();
                  AndroidUtilities.doOnPreDraw(avatarContainer, () -> {

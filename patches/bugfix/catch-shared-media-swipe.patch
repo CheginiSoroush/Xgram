@@ -76,7 +76,7 @@ index 0000000..0000000 100644
              return false;
          }
 +        if (ev != null && ev.getAction() == MotionEvent.ACTION_DOWN && tabsAnimationInProgress
-+                && !isInPinchToZoomTouchMode
++                && !isGridZooming()
 +                && (profileActivity.getParentLayout() == null || !profileActivity.getParentLayout().checkTransitionAnimation())
 +                && ev.getY() >= pagesTabsTop + dp(48 + 42)) {
 +            if (velocityTracker == null) {

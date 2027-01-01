@@ -149,7 +149,7 @@ index 0000000..0000000 100644
 +        if (debug) {
 +            FileLog.d("XgRx report read did=" + dialogId + " topic=" + topicId + " mid=" + messageId + " from " + com.xgram.helpers.chat.ReactionDebugHelper.caller());
 +        }
-+        final TLObject request;
++        final TLMethod<?> request;
 +        TLGen_Chat chat = DialogObject.isChatDialog(dialogId) ? getChat(-dialogId) : null;
 +        if (ChatObject.isChannel(chat)) {
 +            TLMethod_channels_readMessageContents req = new TLMethod_channels_readMessageContents();
@@ -339,7 +339,7 @@ index 0000000..0000000 100644
 +        return null;
 +    }
 +
-+    public void xg_keepSentReactions(long dialogId, int messageId, TLGen_MessageReactions_messageReactions reactions) {
++    public void xg_keepSentReactions(long dialogId, int messageId, TLGen_MessageReactions reactions) {
 +        final String key = dialogId + "_" + messageId;
 +        xg_SentReactions sent = xg_sentReactions.get(key);
 +        if (sent == null || reactions == null || reactions.min) {
@@ -417,7 +417,7 @@ index 0000000..0000000 100644
 +
 +    private final ConcurrentHashMap<String, byte[]> xg_recentReactionUpdates = new ConcurrentHashMap<>();
 +
-+    private void xg_rememberReactionsUpdate(long dialogId, int messageId, TLGen_MessageReactions_messageReactions reactions) {
++    private void xg_rememberReactionsUpdate(long dialogId, int messageId, TLGen_MessageReactions reactions) {
 +        if (reactions == null) {
 +            return;
 +        }
@@ -430,24 +430,24 @@ index 0000000..0000000 100644
 +        Utilities.stageQueue.postRunnable(() -> xg_recentReactionUpdates.remove(key, bytes), 15000);
 +    }
 +
-+    private TLGen_MessageReactions_messageReactions xg_getRecentReactionsUpdate(long dialogId, int messageId) {
++    private TLGen_MessageReactions xg_getRecentReactionsUpdate(long dialogId, int messageId) {
 +        final byte[] bytes = xg_recentReactionUpdates.get(dialogId + "_" + messageId);
 +        if (bytes == null) {
 +            return null;
 +        }
 +        final SerializedData data = new SerializedData(bytes);
-+        final TLGen_MessageReactions_messageReactions reactions = TLGen_MessageReactions.TLdeserialize(data, data.readInt32(false), false);
++        final TLGen_MessageReactions reactions = TLGen_MessageReactions.TLdeserialize(data, data.readInt32(false), false);
 +        data.cleanup();
 +        return reactions;
 +    }
 +
 +    private boolean xg_hasUnreadReactionsAfterEdit(MessageObject messageObject) {
-+        final TLGen_MessageReactions_messageReactions reactions = xg_getRecentReactionsUpdate(messageObject.getDialogId(), messageObject.getId());
++        final TLGen_MessageReactions reactions = xg_getRecentReactionsUpdate(messageObject.getDialogId(), messageObject.getId());
 +        return reactions != null ? MessageObject.hasUnreadReactions(reactions) : MessageObject.hasUnreadReactions(messageObject.messageOwner);
 +    }
 +
 +    private void xg_keepRecentReactionsOnEdit(TLRPC.Message message) {
-+        final TLGen_MessageReactions_messageReactions reactions = xg_getRecentReactionsUpdate(message.dialog_id, message.id);
++        final TLGen_MessageReactions reactions = xg_getRecentReactionsUpdate(message.dialog_id, message.id);
 +        if (reactions == null) {
 +            return;
 +        }
@@ -457,7 +457,7 @@ index 0000000..0000000 100644
 +        MessageObject.updateReactions(message, reactions);
 +    }
 +
-+    public void xg_ignoreStaleUnreadReactions(long dialogId, int messageId, TLGen_MessageReactions_messageReactions reactions, boolean willCheck) {
++    public void xg_ignoreStaleUnreadReactions(long dialogId, int messageId, TLGen_MessageReactions reactions, boolean willCheck) {
 +        if (!MessageObject.hasUnreadReactions(reactions)) {
 +            return;
 +        }
@@ -995,7 +995,7 @@ index 0000000..0000000 100644
              long did = (Long) args[0];
              doOnIdle(() -> {
                  int msgId = (Integer) args[1];
-+                getMessagesController().xg_keepReadReactions(did, msgId, (TLGen_MessageReactions_messageReactions) args[2]);
++                getMessagesController().xg_keepReadReactions(did, msgId, (TLGen_MessageReactions) args[2]);
                  if (filteredMessagesDict != null) {
                      MessageObject messageObject = filteredMessagesDict.get(msgId);
                      if (messageObject != null) {

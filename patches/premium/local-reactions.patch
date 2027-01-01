@@ -8,8 +8,8 @@ Subject: Keep reactions beyond the server limit on this device and merge them ba
  .../java/org/telegram/messenger/MessagesController.java     | 4 ++--
  .../main/java/org/telegram/messenger/MessagesStorage.java   | 2 +-
  .../java/org/telegram/messenger/SendMessagesHelper.java     | 1 +
- .../src/main/java/org/telegram/ui/ChatActivity.java         | 2 +-
- 5 files changed, 11 insertions(+), 4 deletions(-)
+ .../src/main/java/org/telegram/ui/ChatActivity.java         | 4 +++-
+ 5 files changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 index 0000000..0000000 100644
@@ -27,7 +27,7 @@ index 0000000..0000000 100644
          message.flags |= 1048576;
      }
  
-+    public static void updateReactions(int account, TLRPC.Message message, TLRPC.TL_messageReactions reactions) {
++    public static void updateReactions(int account, TLRPC.Message message, TLGen_MessageReactions reactions) {
 +        updateReactions(message, reactions);
 +        com.xgram.helpers.chat.LocalReactionsHelper.apply(account, message);
 +    }
@@ -56,7 +56,7 @@ index 0000000..0000000 100644
 +        MessageObject.updateReactions(currentAccount, message, reactions);
      }
  
-     public void xg_ignoreStaleUnreadReactions(long dialogId, int messageId, TLGen_MessageReactions_messageReactions reactions, boolean willCheck) {
+     public void xg_ignoreStaleUnreadReactions(long dialogId, int messageId, TLGen_MessageReactions reactions, boolean willCheck) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
@@ -86,6 +86,23 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -26017,14 +26017,14 @@ public class ChatActivity extends BaseFragment implements
+                     MessageObject messageObject = filteredMessagesDict.get(msgId);
+                     if (messageObject != null) {
+-                        MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions) args[2]);
++                        MessageObject.updateReactions(currentAccount, messageObject.messageOwner, (TLGen_MessageReactions) args[2]);
+                         messageObject.forceUpdate = true;
+                         messageObject.reactionsChanged = true;
+                     }
+                 }
+                 MessageObject messageObject = getMessageObjectForUpdate(did, msgId);
+                 if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
+                     FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions) args[2]));
+                 }
+                 if (messageObject != null) {
+-                    MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions) args[2]);
++                    MessageObject.updateReactions(currentAccount, messageObject.messageOwner, (TLGen_MessageReactions) args[2]);
+                     updateChangedMessageObject(messageObject, true);
 @@ -35966,7 +35966,7 @@ public class ChatActivity extends BaseFragment implements
      Runnable updateReactionRunnable;
  

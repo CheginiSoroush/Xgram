@@ -75,7 +75,7 @@ index 0000000..0000000 100644
 +                    message.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat)
 +                            && !(message.messageOwner != null && message.messageOwner.action instanceof TLGen_MessageAction_messageActionTopicCreate);
 +                case TRANSLATE ->
-+                    !message.isEphemeral() && message.contentType == 0
++                    !message.isEphemeral() && message.contentType == ChatItemType.MESSAGE
 +                            && !TextUtils.isEmpty(message.getMessageTextToTranslate(getValidGroupedMessage(message), null))
 +                            && !message.isAnimatedEmoji() && !message.isDice()
 +                            && getMessagesController().getTranslateController().isContextTranslateEnabled();

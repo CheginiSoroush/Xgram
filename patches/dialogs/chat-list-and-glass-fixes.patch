@@ -115,7 +115,7 @@ index 0000000..0000000 100644
 +        if (!walletAvailable) {
 +            TLGen_AttachMenuBots_attachMenuBots menuBots = MediaDataController.getInstance(currentAccount).getAttachMenuBots();
 +            if (menuBots != null && menuBots.bots != null) {
-+                for (TLGen_AttachMenuBot_attachMenuBot bot : menuBots.bots) {
++                for (TLGen_AttachMenuBot bot : menuBots.bots) {
 +                    if (bot.show_in_side_menu) return true;
 +                }
 +            }

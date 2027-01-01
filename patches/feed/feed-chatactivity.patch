@@ -629,7 +629,7 @@ index 0000000..0000000 100644
 @@ -25581,7 +25700,7 @@ public class ChatActivity extends BaseFragment implements
              doOnIdle(() -> {
                  int msgId = (Integer) args[1];
-                 getMessagesController().xg_keepReadReactions(did, msgId, (TLGen_MessageReactions_messageReactions) args[2]);
+                 getMessagesController().xg_keepReadReactions(did, msgId, (TLGen_MessageReactions) args[2]);
 -                if (filteredMessagesDict != null) {
 +                if (!isFeedSearch() && filteredMessagesDict != null) {
                      MessageObject messageObject = filteredMessagesDict.get(msgId);
@@ -642,7 +642,7 @@ index 0000000..0000000 100644
 -                MessageObject messageObject = messagesDict[did == dialog_id ? 0 : 1].get(msgId);
 +                MessageObject messageObject = getMessageObjectForUpdate(did, msgId);
                  if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
-                     FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions_messageReactions) args[2]));
+                     FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions) args[2]));
                  }
                  if (messageObject != null) {
                      MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions) args[2]);

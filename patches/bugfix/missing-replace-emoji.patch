@@ -38,6 +38,7 @@ Subject: bugfix/missing-replace-emoji.patch
  create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
  create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
 
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
@@ -90,6 +91,7 @@ index 0000000..0000000 100644
                  }
              });
  
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/AudioPlayerCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/AudioPlayerCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/AudioPlayerCell.java
@@ -126,15 +128,23 @@ index 0000000..0000000 100644
              descriptionLayoutEmojis = AnimatedEmojiSpan.update(AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, descriptionLayoutEmojis, descriptionLayout);
          } catch (Exception e) {
              FileLog.e(e);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
-@@ -902,6 +902,15 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
+@@ -34,2 +34,3 @@
+ import android.text.style.ClickableSpan;
++import android.text.style.DynamicDrawableSpan;
+ import android.text.style.URLSpan;
+@@ -57,1 +58,2 @@
++import org.telegram.messenger.Emoji;
+ import org.telegram.messenger.utils.tlutils.TlUtils;
+@@ -902,6 +904,15 @@
          }
          final TextPaint paint = getTextLayoutPaint();
          paint.linkColor = paint.getColor();
-+        if (isMessageActionSuggestedPostApproval() && text instanceof Spannable) {
++        if (currentMessageObject != null && currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.action instanceof TLGen_MessageAction_messageActionSuggestedPostApproval && text instanceof Spannable) {
 +            Spannable spannable = (Spannable) text;
 +            Emoji.EmojiSpan[] spans = spannable.getSpans(0, spannable.length(), Emoji.EmojiSpan.class);
 +            for (Object span : spans) {
@@ -146,6 +156,7 @@ index 0000000..0000000 100644
          final boolean measure = currentMessageObject == null || !currentMessageObject.isRepostPreview;
          // getTextTopOffset may depend on what createTextLayout laid out
          final StaticLayout layout = createTextLayout(text, paint, maxWidth);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -163,6 +174,7 @@ index 0000000..0000000
 +         }
 + 
 +         textLayout = new StaticLayout(text, paint, maxWidth,
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
@@ -175,6 +187,7 @@ index 0000000..0000000 100644
                  if (message != null && message.hasHighlightedWords()) {
                      CharSequence s = AndroidUtilities.highlightText(messageNameString, message.highlightedWords, resourcesProvider);
                      if (s != null) {
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java
@@ -205,6 +218,7 @@ index 0000000..0000000 100644
          avatarImageView.getImageReceiver().setCurrentAccount(account);
          avatarImageView.setForUserOrChat(currentUser, avatarDrawable);
  
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallInvitedCell.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -224,6 +238,7 @@ index 0000000..0000000
 + import org.telegram.messenger.R;
 + import org.telegram.messenger.UserObject;
 + import org.telegram.tgnet.TLRPC;
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java
@@ -258,6 +273,7 @@ index 0000000..0000000 100644
              botVerificationIcon = DialogObject.getBotVerificationIcon(currentUser);
              if (currentUser != null && currentUser.verified) {
                  rightDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new VerifiedDrawable(getContext()) : verifiedDrawable), animated);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
@@ -279,6 +295,7 @@ index 0000000..0000000 100644
          currentName = name;
          currentObject = object;
          if (optionsButton != null) {
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
@@ -320,6 +337,7 @@ index 0000000..0000000 100644
              } else {
                  statusTextView.setText("");
              }
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -338,6 +356,7 @@ index 0000000..0000000
 + import org.telegram.messenger.R;
 + import org.telegram.messenger.UserObject;
 + import org.telegram.tgnet.TLRPC;
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
@@ -358,6 +377,7 @@ index 0000000..0000000 100644
          ThemeBind.textColor(nameTextView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
          nameTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
          nameTextView.setSingleLine(true);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedLinkCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedLinkCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedLinkCell.java
@@ -403,6 +423,7 @@ index 0000000..0000000 100644
                  descriptionLayout2 = ChatMessageCell.generateStaticLayout(description2, descriptionTextPaint, maxWidth, maxWidth, 0, desctiptionLines);
                  if (descriptionLayout != null) {
                      description2Y += dp(10);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
@@ -416,6 +437,7 @@ index 0000000..0000000 100644
  
          location.setLatitude(messageObject.messageOwner.media.geo.lat);
          location.setLongitude(messageObject.messageOwner.media.geo._long);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
@@ -437,6 +459,7 @@ index 0000000..0000000 100644
          MessageObject lastMessage = messages.size() <= 0 ? null : messages.get(messages.size() - 1);
          if (lastMessage != null) {
              if (!stableIdByEventExpand.containsKey(lastMessage.eventId))
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
@@ -529,6 +552,7 @@ index 0000000..0000000 100644
                  }
                  userButton.addView(titleText, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL | Gravity.TOP, 59, 6, 16, 0));
  
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
@@ -557,6 +581,7 @@ index 0000000..0000000 100644
              final CharSequence currentText = textViews[activeIndex].getText();
  
              if (TextUtils.isEmpty(currentText) || !animated) {
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java
@@ -570,6 +595,7 @@ index 0000000..0000000 100644
      private boolean allowAnimatedEmoji;
      public boolean includeNavigationBar;
  
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
@@ -620,6 +646,7 @@ index 0000000..0000000 100644
          }
          userButton.addView(titleText, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL | Gravity.TOP, 59, 6, 16, 0));
  
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
@@ -649,6 +676,7 @@ index 0000000..0000000 100644
          }
  
          @Override
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectPopup.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectPopup.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectPopup.java
@@ -709,6 +737,7 @@ index 0000000..0000000 100644
              ThemeBind.textColor(title, Theme.key_actionBarDefaultSubmenuItem, resourcesProvider);
              title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
              title.setTag(this.title);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java
@@ -738,6 +767,7 @@ index 0000000..0000000 100644
              } else {
                  hintView.setText(getString(R.string.ProximityTooltioGroup));
              }
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
@@ -754,6 +784,7 @@ index 0000000..0000000 100644
          btn.addView(textView, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 13, 0, 14, 0));
  
          return btn;
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MessageAuthorView.java b/TMessagesProj/src/main/java/org/telegram/ui/MessageAuthorView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MessageAuthorView.java
@@ -783,6 +814,7 @@ index 0000000..0000000 100644
          }
          titleView.animate().alpha(1f).setDuration(220).start();
          flickerLoadingView.animate().alpha(0f).setDuration(220).setListener(new HideViewAfterAnimation(flickerLoadingView)).start();
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java b/TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java
@@ -829,6 +861,7 @@ index 0000000..0000000 100644
              }
  
              if (date <= 0) {
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
@@ -841,6 +874,7 @@ index 0000000..0000000 100644
              if (animated) {
                  if (wasIndex == index) {
                      actionBarContainer.setTitleAnimated(title, true, true);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
@@ -879,6 +913,7 @@ index 0000000..0000000 100644
  
              botDrawable.setCurrentAccount(account);
              emojiStatusDrawable.setCurrentAccount(account);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionContainerView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionContainerView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionContainerView.java
@@ -920,6 +955,7 @@ index 0000000..0000000 100644
                  codePointCount = Character.codePointCount(s, 0, s.length());
                  String limitText = null;
                  final int limit = getCaptionLimit();
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditText.java b/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditText.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditText.java

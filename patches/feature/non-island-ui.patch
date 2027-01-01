@@ -86,6 +86,8 @@ Subject: feature/non-island-ui.patch
  create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java.rej
  create mode 100644 TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
 
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
@@ -221,6 +223,8 @@ index 0000000..0000000 100644
              glassDrawableMenu.setBounds(getWidth() - Math.max(s, menuWidth) - p * 2, t, getWidth(), b);
              glassDrawableMenu.setAlpha(hasForcedMenuWidth ? 255 : (int) (255 * animatorHasMenuItems.getFloatValue()));
              glassDrawableMenu.draw(canvas);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
@@ -234,6 +238,8 @@ index 0000000..0000000 100644
                              final float rBottom = dp(12);
                              final float[] radii = new float[] {
                                  rTop, rTop, rTop, rTop,
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
@@ -257,6 +263,8 @@ index 0000000..0000000 100644
                  FrameLayout.LayoutParams lp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM);
                  lp.height = mSystemInsets.bottom;
                  ((FrameLayout) view).addView(navigationBarFadeView, lp);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java
@@ -471,6 +479,8 @@ index 0000000..0000000 100644
                      view.layout(l, textTop, l + view.getMeasuredWidth(), textTop + view.getTextHeight());
                  }
              }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBar.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -529,6 +539,8 @@ index 0000000..0000000
 +                     view.layout(l, textTop, l + view.getMeasuredWidth(), textTop + view.getTextHeight());
 +                 }
 +             }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenu.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenu.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleActionBarMenu.java
@@ -561,6 +573,8 @@ index 0000000..0000000 100644
          }
          addView(item, index, lp);
          item.setOnClickListener(v -> {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
@@ -636,6 +650,8 @@ index 0000000..0000000 100644
              return;
          }
          final float actionBarFactor = actionBarShownAnimator == null ? 0 : actionBarShownAnimator.getFloatValue();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CachedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/CachedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CachedMediaLayout.java
@@ -649,6 +665,8 @@ index 0000000..0000000 100644
  
      BaseFragment parentFragment;
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java
@@ -702,6 +720,8 @@ index 0000000..0000000 100644
      @Nullable
      @Override
      protected RecyclerListView getListViewForSimpleGlass() {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
@@ -1574,6 +1594,8 @@ index 0000000..0000000 100644
          ArrayList<ThemeDescription> themeDescriptions = new ArrayList<>();
  
          ThemeDescription.ThemeDescriptionDelegate cellDelegate = this::cellDelegateThemeColors;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
@@ -1635,6 +1657,8 @@ index 0000000..0000000 100644
          bottomOverlayChat2.makeViewWrapContent(bottomOverlayChatText);
          bottomOverlayChat2.updateWrappingVisible(false);
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
@@ -2340,6 +2364,8 @@ index 0000000..0000000 100644
                  final int color = getThemedColor(Theme.key_featuredStickers_addButton);
                  if (color != bottomOverlayStartButtonColor || bottomOverlayStartButtonDark != Theme.isCurrentThemeDark()) {
                      bottomOverlayStartButtonColor = color;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -2357,6 +2383,8 @@ index 0000000..0000000
 +                         chatInputViewsContainer.getInputBubbleHeight() + getTopicTabsSideSize(TopicsTabsView.Position.BOTTOM)));
 +                     pullingDownDrawable.draw(c, chatListView, progress, 1f - pullingDownAnimateProgress);
 + 
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/BitmapSectionsItemDecoration.java
@@ -2378,6 +2406,8 @@ index 0000000..0000000 100644
          if (saveCount >= 0) canvas.restoreToCount(saveCount);
      }
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
@@ -2655,6 +2685,8 @@ index 0000000..0000000 100644
              topView.setVisibility(visibility > 0 ? VISIBLE : GONE);
          }
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -2682,6 +2714,8 @@ index 0000000..0000000
 +         richDraftPreview.setOnClickListener(v -> openRichEditor());
 +         messageEditTextContainer.addView(richDraftPreview, 2, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM, 52 - 8, 0, (isChat ? 50 : 2) - 8, 1.5f));
 +         messageEditText.setOnKeyListener(new OnKeyListener() {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java
@@ -2733,6 +2767,8 @@ index 0000000..0000000 100644
                  drawable.setCustomEndFrame(60);
                  drawable.setProgress(0.5f, false);
              } else {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityTopPanelLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityTopPanelLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityTopPanelLayout.java
@@ -2808,6 +2844,8 @@ index 0000000..0000000 100644
          canvas.restore();
      }
  }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
@@ -2908,6 +2946,8 @@ index 0000000..0000000 100644
      private void invalidateBlurCaptures(int flags) {
          if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || glassCaptureSourceCanvas == null || !GlassEngine.getCurrentGlassSettings().isBlurEnabled) {
              return;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
@@ -2920,6 +2960,8 @@ index 0000000..0000000 100644
          if (titleTextView != null) {
              titleTextView.setTextSizePx(dp(17.5f));
          }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatSearchTabs.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatSearchTabs.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatSearchTabs.java
@@ -2933,6 +2975,8 @@ index 0000000..0000000 100644
              tabs.setPivotX(tabs.getWidth() / 2f);
              tabs.setPivotY(0);
              tabs.setScaleX(lerp(0.8f, 1, shownT));
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsActivityTopPanelLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsActivityTopPanelLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/DialogsActivityTopPanelLayout.java
@@ -2992,6 +3036,8 @@ index 0000000..0000000 100644
                      final CapsuleBlobDrawable capsuleBlobDrawable = callFragmentContextView.getCapsuleBlobDrawable();
                      final int p = capsuleBlobDrawable.getRequiredInset();
                      final int h = dp(36) + p * 2;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
@@ -3044,6 +3090,8 @@ index 0000000..0000000 100644
          canvas.save();
          canvas.clipPath(clipPath);
          super.dispatchDraw(canvas);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
@@ -3088,6 +3136,8 @@ index 0000000..0000000 100644
              }
              invalidate();
          }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextViewWavesDrawable.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextViewWavesDrawable.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextViewWavesDrawable.java
@@ -3147,6 +3197,8 @@ index 0000000..0000000 100644
      float pressedProgress;
      float pressedRemoveProgress;
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
@@ -3185,6 +3237,8 @@ index 0000000..0000000 100644
          blurredBackgroundDrawable = drawable;
      }
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java
@@ -3258,6 +3312,8 @@ index 0000000..0000000 100644
              @Override
              protected void onSelectedTabChanged() {
                  super.onSelectedTabChanged();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/MentionsContainerView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/MentionsContainerView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/MentionsContainerView.java
@@ -3321,6 +3377,8 @@ index 0000000..0000000 100644
              listView.setPadding(0, 0, 0, 0);
          } else {
              listView.setPadding(dp(isGif ? 7 : 5), isGif ? dp(2) : 0, dp(isGif ? 7 : 5), isGif ? dp(2) : 0);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
@@ -3384,11 +3442,20 @@ index 0000000..0000000 100644
              if (selfTransformationsMatrix == null) {
                  selfTransformationsMatrix = new Matrix();
              }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
-@@ -452,6 +452,24 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
+@@ -24,5 +24,6 @@
+ import android.graphics.drawable.Drawable;
+ import android.graphics.drawable.DrawableWrapper;
+ import android.graphics.drawable.GradientDrawable;
++import android.graphics.drawable.InsetDrawable;
+ import android.os.SystemClock;
+ import android.text.Layout;
+@@ -452,6 +453,24 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
          backgroundDrawable.setCallback(this);
      }
  
@@ -3565,6 +3632,8 @@ index 0000000..0000000 100644
  //        if (layout != null) {
  //            return (int) Math.ceil(layout.getLineWidth(0)) + dp(2);
  //        } else {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -3632,6 +3701,8 @@ index 0000000..0000000
 +             selectorDrawable.draw(canvas);
 +             selectorDrawable.setAlpha(wasAlpha);
 + 
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SearchTagsList.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SearchTagsList.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SearchTagsList.java
@@ -3646,6 +3717,8 @@ index 0000000..0000000 100644
                  canvas.drawPath(clipPath, strokePaint);
                  canvas.restore();
              }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
@@ -3752,11 +3825,13 @@ index 0000000..0000000 100644
  
          animatorSet.playTogether(animators);
          animatorSet.setInterpolator(new DecelerateInterpolator());
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -77,6 +77,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
+@@ -77,6 +77,7 @@
  import androidx.recyclerview.widget.ItemTouchHelper;
  import androidx.recyclerview.widget.LinearLayoutManager;
  import androidx.recyclerview.widget.RecyclerView;
@@ -3764,7 +3839,7 @@ index 0000000..0000000 100644
  
  import org.telegram.messenger.AndroidUtilities;
  import org.telegram.messenger.AnimationNotificationsLocker;
-@@ -297,9 +298,24 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -297,9 +298,24 @@
              for (int i = 0; i < mediaPages.length; i++) {
                  updateFastScrollVisibility(mediaPages[i], true);
              }
@@ -3789,16 +3864,28 @@ index 0000000..0000000 100644
      @Override
      public void onButtonClicked(DialogCell dialogCell) {
  
-@@ -391,7 +407,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -351,5 +367,6 @@
+         private RecyclerAnimationScrollHelper scrollHelper;
+         public int selectedType;
++        public boolean xg_flatTabBar; // xg: set by the outer layout; the flat tab bar removes the first row's top rounding
+ 
+         public SharedMediaFastScrollTooltip fastScrollHintView;
+         public Runnable fastScrollHideHintRunnable;
+@@ -391,7 +408,7 @@
                  return;
              }
              final int position = listView.getChildAdapterPosition(cell), spanCount = layoutManager.getSpanCount();
 -            cell.isTop = position >= 0 && position < spanCount;
-+            cell.isTop = position >= 0 && position < spanCount && !xg_flatTabBar();
++            cell.isTop = position >= 0 && position < spanCount && !xg_flatTabBar;
              cell.isFirst = position % spanCount == 0;
              cell.isLast = position % spanCount == spanCount - 1;
          }
-@@ -1500,10 +1516,17 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -2673,3 +2690,4 @@
+                     } else if (view instanceof SharedPhotoVideoCell2) {
+                         final SharedPhotoVideoCell2 cell = (SharedPhotoVideoCell2) view;
++                        mediaPage.xg_flatTabBar = xg_flatTabBar();
+                         mediaPage.updateCellCorners(cell);
+@@ -1500,10 +1518,17 @@
      private final NotificationCenter.ObserversGroup observersGroup;
  
      public SharedMediaLayout(Context context, long did, SharedMediaPreloader preloader, int commonGroupsCount, ArrayList<Integer> sortedUsers, TLGen_ChatFull chatInfo, TLGen_UserFull userInfo, int initialTab, int initialStoryAlbumId, BaseFragment parent, Delegate delegate, int viewType, Theme.ResourcesProvider resourcesProvider, BlurredBackgroundDrawableViewFactory iBlur3FactoryLiquidGlass) {
@@ -3816,7 +3903,7 @@ index 0000000..0000000 100644
  
          if (iBlur3FactoryLiquidGlass == null) {
              iBlur3FactoryLiquidGlass = new BlurredBackgroundDrawableViewFactory(iBlur3SourceColor);
-@@ -1922,7 +1945,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -1922,7 +1947,7 @@
              savedMessagesContainer.chatActivity.setSavedDialog(dialog_id);
              savedMessagesContainer.chatActivity.reversed = true;
              savedMessagesContainer.setClipToOutline(true);
@@ -3825,7 +3912,7 @@ index 0000000..0000000 100644
                  @Override
                  public void getOutline(View view, Outline outline) {
                      outline.setRoundRect(0, 0, view.getWidth(), view.getHeight() + dp(24), dp(24));
-@@ -3257,7 +3280,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -3257,7 +3282,7 @@
              topPanelLayout.setViewVisible(fragmentContextViewWrapper, true, false);
              topPanelLayout.setOnAnimatedHeightChangedListener(() -> {
                  // the player is above the tabs: the tabs and everything under them go down by its glass and the gap
@@ -3834,7 +3921,7 @@ index 0000000..0000000 100644
                  applyTopPanelOffset();
  
                  if (giftsContainer != null) {
-@@ -3295,10 +3318,14 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -3295,10 +3320,14 @@
                  }
              };
              fragmentContextViewWrapper.addView(fragmentContextView);
@@ -3850,7 +3937,7 @@ index 0000000..0000000 100644
  
              fragmentContextView.setDelegate((start, show) -> {
                  if (!start) {
-@@ -3317,6 +3344,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -3317,6 +3346,12 @@
              scrollSlidingTextTabStrip.setOpen(false);
              // the glass of the tabs (inset by its padding) 6dp from the sides of the screen
              addView(scrollSlidingTextTabStrip, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 50, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 6 - TABS_GLASS_INSET_DP, 0, 6 - TABS_GLASS_INSET_DP, 0));
@@ -3863,7 +3950,7 @@ index 0000000..0000000 100644
              searchTagsList = new SearchTagsList(getContext(), profileActivity, profileActivity.getCurrentAccount(), includeSavedDialogs() ? 0 : dialog_id, resourcesProvider) {
                  @Override
                  protected boolean setFilter(ReactionsLayoutInBubble.VisibleReaction reaction) {
-@@ -5092,6 +5125,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -5092,6 +5127,7 @@
          if (heightSize == 0) {
              heightSize = MeasureSpec.getSize(heightMeasureSpec);
          }
@@ -3871,7 +3958,7 @@ index 0000000..0000000 100644
  
          setMeasuredDimension(widthSize, heightSize);
  
-@@ -11876,7 +11910,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -11876,7 +11912,7 @@
              } else {
                  page.setWallpaper(null);
                  page.setBackground(wallpaper);
@@ -3880,7 +3967,7 @@ index 0000000..0000000 100644
                      @Override
                      public void getOutline(View view, Outline outline) {
                          outline.setRoundRect(0, dp(50), view.getWidth(), view.getHeight() + dp(24), dp(24));
-@@ -11893,7 +11927,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -11893,7 +11929,7 @@
  
      private void updateGiftsPaddingTop() {
          if (giftsContainer != null) {
@@ -3889,7 +3976,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -11943,12 +11977,17 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -11943,12 +11979,17 @@
      /** The player at the top under the header, the tabs and what is under them below it. */
      private void applyTopPanelOffset() {
          final int tabsTop = pagesTabsTop, shift = topLayoutPadding;
@@ -3911,6 +3998,8 @@ index 0000000..0000000 100644
          setTopMargin(storiesContainer, tabsTop + dp(48) + shift);
          if (appliedTopPanelShift != shift) {
              appliedTopPanelShift = shift;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -3938,6 +4027,8 @@ index 0000000..0000000
 +                         cell.isFirst = position % spanCount == 0;
 +                         cell.isLast = position % spanCount == spanCount - 1;
 +                         outRect.left = 0;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsSidePanel.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsSidePanel.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsSidePanel.java
@@ -3962,6 +4053,8 @@ index 0000000..0000000 100644
              }
          });
          panel.setClipToOutline(true);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java
@@ -4142,6 +4235,8 @@ index 0000000..0000000 100644
 -}
 \ No newline at end of file
 +}
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
@@ -4157,6 +4252,8 @@ index 0000000..0000000 100644
          menuView.setBackground(Theme.createCircleSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 0, 0));
          menuView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_chat_topPanelClose, resourcesProvider), PorterDuff.Mode.MULTIPLY));
          translateDrawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_chat_addContact, resourcesProvider), PorterDuff.Mode.MULTIPLY));
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
@@ -4213,6 +4310,8 @@ index 0000000..0000000 100644
                      additionalTabWidth = 0;
                  } else {
                      additionalTabWidth = allTabsWidth < width ? (width - allTabsWidth) / tabs.size() : 0;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -4230,6 +4329,8 @@ index 0000000..0000000
 +                     additionalTabWidth = 0;
 +                 } else {
 +                     additionalTabWidth = allTabsWidth < width ? (width - allTabsWidth) / tabs.size() : 0;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/GlassRimRenderer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/GlassRimRenderer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/GlassRimRenderer.java
@@ -4252,6 +4353,8 @@ index 0000000..0000000 100644
              return;
          }
          if (rim.hasRing()) {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java
@@ -4293,6 +4396,8 @@ index 0000000..0000000 100644
      }
  
      // with the design's outline there is no white highlight on the glass
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/color/impl/BlurredBackgroundProviderImpl.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -4321,6 +4426,8 @@ index 0000000..0000000
 +     }
 + 
 +     // with the design's outline there is no white highlight on the glass
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatInputViewsContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatInputViewsContainer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/ChatInputViewsContainer.java
@@ -4410,6 +4517,8 @@ index 0000000..0000000 100644
              underKeyboardBackgroundDrawable.draw(canvas);
          }
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/buttons/ChatActivityBlurredRoundButton.java
@@ -4440,6 +4549,8 @@ index 0000000..0000000 100644
      }
  
      public void showLoading(boolean loading, boolean animated) {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java
@@ -4498,6 +4609,8 @@ index 0000000..0000000 100644
          final float offsetY = -dp(54) * (1f - visibility);
          float offsetX = getMeasuredWidth() / 2f * (1f - AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(visibility));
          if (holder == replyButton) {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityChannelButtonsLayout.java
@@ -4578,6 +4691,8 @@ index 0000000..0000000 100644
  
              tmpRect.round(AndroidUtilities.rectTmp2);
              containerDrawable.setBounds(AndroidUtilities.rectTmp2);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
@@ -4615,6 +4730,8 @@ index 0000000..0000000 100644
          return tab;
      }
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -4631,6 +4748,8 @@ index 0000000..0000000
 + 
 +     private TabAnimation tabAnimation;
 +     private TLGen_AttachMenuBot_attachMenuBot tabAnimationBot;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DataUsage2Activity.java b/TMessagesProj/src/main/java/org/telegram/ui/DataUsage2Activity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DataUsage2Activity.java
@@ -4708,6 +4827,8 @@ index 0000000..0000000 100644
  
          for (ListView listView : listViews) {
              listView.checkInsets();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
@@ -5289,6 +5410,8 @@ index 0000000..0000000 100644
  
          final float actionModeVisible = Math.max(progressToActionMode, animatorActionModeVisible.getFloatValue());
          final float searchFieldVisible = animatorSearchVisible.getFloatValue();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java
@@ -5303,6 +5426,8 @@ index 0000000..0000000 100644
          simpleActionBar.setBackground(null);
  
          header = new GiftMarketHeader(this, glass, resourceProvider, headerDelegate);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ResaleGiftsFragment.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -5321,11 +5446,24 @@ index 0000000..0000000
 +         simpleActionBar.setBackground(null);
 + 
 +         final BalancePill balanceView = new BalancePill(context, currentAccount, resourceProvider);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-@@ -1879,7 +1879,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -297,2 +297,4 @@
+ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
++import org.telegram.utils.glass.fade.GlassFadeBlurredDrawable;
++import org.telegram.utils.glass.source.GlassSourceColor;
+ import org.telegram.ui.Components.blur3.capture.IBlur3Capture;
+@@ -6189,2 +6191,5 @@
+     private View headerBlurView;
++    private GlassSourceColor headerFadeColor = new GlassSourceColor();
++    private GlassFadeBlurredDrawable headerFadeDrawable;
++    private GlassFadeBlurredDrawable headerBlurDrawable;
+ 
+@@ -1879,7 +1884,7 @@
                  if (target == listView && sharedMediaLayoutAttached) {
                      RecyclerListView innerListView = sharedMediaLayout.getCurrentListView();
                      int top = sharedMediaLayout.getTop();
@@ -5334,7 +5472,7 @@ index 0000000..0000000 100644
                          consumed[1] = dyUnconsumed;
                          innerListView.scrollBy(0, dyUnconsumed);
                      }
-@@ -1916,7 +1916,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -1916,7 +1921,7 @@
                  int t = sharedMediaLayout.getTop();
                  if (dy < 0) {
                      boolean scrolledInner = false;
@@ -5343,7 +5481,7 @@ index 0000000..0000000 100644
                          RecyclerListView innerListView = sharedMediaLayout.getCurrentListView();
                          if (innerListView != null) {
                              LinearLayoutManager linearLayoutManager = (LinearLayoutManager) innerListView.getLayoutManager();
-@@ -5696,7 +5696,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -5696,7 +5701,7 @@
          };
          nameTextView.setTextColor(getThemedColor(Theme.key_profile_title));
          nameTextView.setPadding(0, AndroidUtilities.dp(6), 0, AndroidUtilities.dp(4));
@@ -5352,7 +5490,7 @@ index 0000000..0000000 100644
          nameTextView.setGravity(Gravity.LEFT);
          nameTextView.setTypeface(AndroidUtilities.bold());
          nameTextView.setLeftDrawableTopPadding(-AndroidUtilities.dp(1.3f));
-@@ -5745,7 +5745,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -5745,7 +5750,7 @@
          };
          onlineTextView.setEllipsizeByGradient(true);
          onlineTextView.setTextColor(applyPeerColor(getThemedColor(Theme.key_actionBarDefaultSubtitle), true, null));
@@ -5361,7 +5499,7 @@ index 0000000..0000000 100644
          onlineTextView.setGravity(Gravity.LEFT);
          onlineTextView.setPivotX(dp(8));
          onlineTextView.setPivotY(dp(8));
-@@ -5909,7 +5909,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -5909,7 +5914,7 @@
                  if (participantsMap != null && !usersEndReached && layoutManager.findLastVisibleItemPosition() > membersEndRow - 8) {
                      getChannelParticipants(false);
                  }
@@ -5370,7 +5508,7 @@ index 0000000..0000000 100644
                  updateBottomButtonY();
              }
          });
-@@ -6090,6 +6090,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6090,6 +6095,10 @@
              // over the media only they are under the glass: the rows above them would show through the pages' overscan
              final float mediaProgress = sharedMediaLayout != null && sharedMediaLayout.getParent() == listView ? mediaHeaderAnimationProgress : 0f;
              if (mediaProgress < 1f) {
@@ -5381,7 +5519,7 @@ index 0000000..0000000 100644
                  if (isUnderGlass(topView, p, root)) {
                      Blur3Utils.captureRelativeParent((canvas, position) -> topView.drawForCapture(canvas), c, p, topView, root);
                  }
-@@ -6316,10 +6320,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6316,10 +6325,12 @@
              return;
          }
          final boolean media = sharedMediaLayout != null && sharedMediaLayout.getParent() == listView && sharedMediaLayout.isAttachedToWindow();
@@ -5395,7 +5533,7 @@ index 0000000..0000000 100644
          if (media) {
              // at the top of the screen wherever the media are
              headerFadeView.setTranslationY(-(listView.getY() + sharedMediaLayout.getY()));
-@@ -8256,6 +8262,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8256,6 +8267,14 @@
                  return false;
              });
          }
@@ -5410,7 +5548,7 @@ index 0000000..0000000 100644
      }
  
      /**
-@@ -8345,6 +8359,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8345,6 +8364,10 @@
          simpleActionBar.setButtonsGlass(buttonsGlass.headerFactory);
          simpleActionBar.setMenuGlassStroke(false);
          glass.setViews(contentView, simpleActionBar, resourcesProvider);
@@ -5421,7 +5559,7 @@ index 0000000..0000000 100644
          simpleActionBar.setMenuGlass(buttonsGlass.menuFactory, buttonsGlass.menuSource);
          simpleActionBar.setBackground(null);
          headerMenuGlassColors = BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider);
-@@ -8361,10 +8379,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8361,10 +8384,23 @@
              return true;
          });
          sharedMediaLayout.addPagesOverlay(headerFadeView, 0);
@@ -5447,7 +5585,7 @@ index 0000000..0000000 100644
          contentView.addView(headerBlurView, contentView.indexOfChild(avatarContainer2), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.TOP));
          glassEngine.addScrolledView(listView);
          sharedMediaLayout.setPagesGlassEngine(glassEngine);
-@@ -8384,7 +8415,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8384,7 +8420,9 @@
          final int statusBar = actionBar.getOccupyStatusBar() ? AndroidUtilities.statusBarHeight : 0;
          final int headerHeight = statusBar + ActionBar.getCurrentActionBarHeight();
          // the list starts under the header: the tabs go up into the glass header's extra height, 7dp under its buttons
@@ -5458,7 +5596,7 @@ index 0000000..0000000 100644
          pagesOverscanTop = headerHeight + tabsTop + BaseFragmentSimpleGlass.getOverscan(statusBar);
          sharedMediaLayout.setPagesInsets(tabsTop,
              pagesOverscanTop,
-@@ -8415,8 +8448,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8415,8 +8453,9 @@
              extra = sharedMediaLayout.getParent() == listView ? Math.max(0, full - Math.max(0, (int) sharedMediaLayout.getY())) : full;
          }
          final int height = headerBlurBaseHeight + extra;
@@ -5470,7 +5608,7 @@ index 0000000..0000000 100644
      }
  
      private static void setHeaderBlurHeight(View view, int height) {
-@@ -8426,6 +8460,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8426,6 +8465,8 @@
          view.getLayoutParams().height = height;
          if (view.isLaidOut()) {
              // follows the scroll on each frame: the bounds without a layout pass, the params for the next one
@@ -5479,7 +5617,7 @@ index 0000000..0000000 100644
              view.setBottom(view.getTop() + height);
          } else {
              view.requestLayout();
-@@ -8607,7 +8643,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8607,7 +8648,7 @@
          boolean searchVisible = imageUpdater == null && actionBar.isSearchFieldVisible();
          if (sharedMediaRow != -1 && !searchVisible) {
              holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(sharedMediaRow);
@@ -5488,7 +5626,7 @@ index 0000000..0000000 100644
          } else {
              mediaHeaderVisible = searchVisible;
          }
-@@ -8840,7 +8876,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -8840,7 +8881,7 @@
          nameY = AndroidUtilities.lerp(minNameY, backwardInitialValues[8], backwardDiff);
          onlineY = AndroidUtilities.lerp(minOnlineY, backwardInitialValues[9], backwardDiff);
  
@@ -5497,7 +5635,7 @@ index 0000000..0000000 100644
          final float nameX = lerp(getPreviousHeaderTranslationX(nameTextView, PREVIOUS_HEADER_TITLE, minimizedX), backwardInitialValues[12], backwardDiff);
          final float onlineX = lerp(getPreviousHeaderTranslationX(onlineTextView, PREVIOUS_HEADER_SUBTITLE, minimizedX + customPhotoOffset) - customPhotoOffset, backwardInitialValues[13], backwardDiff);
          nameTextView.setTranslationX(nameX);
-@@ -9305,7 +9341,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9305,7 +9346,7 @@
                  final float avatarBottom = (float) Math.floor(endNameY) + (avatarContainer.getHeight() * avatarContainer.getScaleY() + dpf2(8)) * (openAnimationInProgress ? avatarAnimationProgress : diff);
                  nameY = avatarBottom + dp(1.3f) + dp(7) * diff + titleAnimationsYDiff * (1f - avatarAnimationProgress);
                  onlineY = avatarBottom + dp(24) + (float) Math.floor(11 * AndroidUtilities.density) * diff;
@@ -5506,7 +5644,7 @@ index 0000000..0000000 100644
  
                  if (showStatusButton != null) {
                      showStatusButton.setAlpha((int) (0xFF * diff));
-@@ -10357,6 +10393,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10357,6 +10398,7 @@
      public void onTransitionAnimationEnd(boolean isOpen, boolean backward) {
          if (isOpen && simpleActionBar != null) {
              simpleActionBar.setAlpha(1f);
@@ -5514,7 +5652,7 @@ index 0000000..0000000 100644
          }
          if (isOpen) {
              if (!backward) {
-@@ -10410,6 +10447,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10410,6 +10452,7 @@
          checkPhotoDescriptionAlpha();
          if (simpleActionBar != null) {
              simpleActionBar.setAlpha(progress);
@@ -5522,7 +5660,7 @@ index 0000000..0000000 100644
          }
          if (actionBar != null) {
              // the back button comes from where the previous header has it
-@@ -16159,10 +16197,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -16159,10 +16202,10 @@
              if (animated) {
                  LinearSmoothScrollerCustom linearSmoothScroller = new LinearSmoothScrollerCustom(getContext(), LinearSmoothScrollerCustom.POSITION_TOP, .6f);
                  linearSmoothScroller.setTargetPosition(sharedMediaRow);
@@ -5535,6 +5673,8 @@ index 0000000..0000000 100644
              }
          }
      }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java.rej
 new file mode 100644
 index 0000000..0000000
@@ -5603,6 +5743,8 @@ index 0000000..0000000
 +         pagesOverscanTop = headerHeight + tabsTop + BaseFragmentSimpleGlass.getOverscan(statusBar);
 +         if (newDesign) {
 +             sharedMediaLayout.setPagesBackground(new SharedMediaLayout.PagesBackground() {
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java b/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java
@@ -5631,6 +5773,8 @@ index 0000000..0000000 100644
          if (!QrRender.hasNodes()) return false;
          if (alpha <= 0.004f) return true;
          ensureRims();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java b/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
@@ -5643,6 +5787,8 @@ index 0000000..0000000 100644
          if (shape == null && QrGlass.drawRim(c, r, radius, rimGroup(), alpha)) return; // baked (see QrGlass)
          ensureRims();
          final int grp = rimGroup();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/RimPainter.java b/TMessagesProj/src/main/java/org/telegram/ui/QrShare/RimPainter.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/QrShare/RimPainter.java
@@ -5655,6 +5801,8 @@ index 0000000..0000000 100644
          if (QrGlass.drawRim(c, rect, radius, grp, alpha)) return; // baked: the same outline as the QR screen's
          ensure();
          final float[] gk = RimTune.g[grp];
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SearchTabsAndFiltersLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/SearchTabsAndFiltersLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SearchTabsAndFiltersLayout.java
@@ -5680,6 +5828,8 @@ index 0000000..0000000 100644
          canvas.save();
          canvas.clipPath(clipPath);
          super.dispatchDraw(canvas);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
@@ -5695,6 +5845,8 @@ index 0000000..0000000 100644
          contentView.addView(actionBarFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.TOP));
          contentView.addView(simpleActionBar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL | Gravity.TOP));
  
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/BotStarsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/BotStarsActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/BotStarsActivity.java
@@ -5799,6 +5951,8 @@ index 0000000..0000000 100644
      }
  
      @Override
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsIntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsIntroActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsIntroActivity.java
@@ -5905,6 +6059,8 @@ index 0000000..0000000 100644
          private final FrameLayout tabsContainer;
          private final SiblingRecyclerPagerLayout scrollCoordinator;
          private final long bot_id;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java
@@ -5941,6 +6097,8 @@ index 0000000..0000000 100644
      private void updateHeaderOverlayHeight() {
          if (listTopOverlay == null) return;
          int height = mSystemInsets.top + ActionBar.getCurrentActionBarHeight() + dp(44);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/TON/TONIntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/TON/TONIntroActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/TON/TONIntroActivity.java
@@ -6047,6 +6205,8 @@ index 0000000..0000000 100644
              return;
          }
          float actionBarFactor = actionBarShownAnimator == null ? 0f : actionBarShownAnimator.getFloatValue();
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotAdView.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotAdView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotAdView.java
@@ -6060,6 +6220,8 @@ index 0000000..0000000 100644
          addView(layout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
  
          ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.multAlpha(Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider), .1f), 0, 0), null, ThemeBind.multAlpha(Theme.key_featuredStickers_addButton, .1f), resourcesProvider);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java
@@ -6075,6 +6237,8 @@ index 0000000..0000000 100644
  
          listView.setOutlineProvider(backgroundDrawable.getViewOutlineProvider());
      }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/ChatAttachAlertBotWebViewLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/ChatAttachAlertBotWebViewLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/bots/ChatAttachAlertBotWebViewLayout.java
@@ -6105,6 +6269,8 @@ index 0000000..0000000 100644
  
          webViewContainer.setWebViewProgressListener(progress -> {
              progressView.setLoadProgressAnimated(progress);
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java b/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
@@ -6127,6 +6293,8 @@ index 0000000..0000000 100644
                      lerp(animateFromRect, rect, animateOpenProgress, rect);
  
                      tempRect.set(animateInputBackground.getBounds());
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/glass/BaseFragmentSimpleGlass.java
@@ -6149,6 +6317,8 @@ index 0000000..0000000 100644
              actionBar.setCenterTitleAndGlass(true);
              actionBar.setExtraHeight(dp(6));
              actionBar.doNotDrawCenterGlass = true;
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/glass/GlassCaptureSourceCanvas.java b/TMessagesProj/src/main/java/org/telegram/utils/glass/GlassCaptureSourceCanvas.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/glass/GlassCaptureSourceCanvas.java

@@ -8,22 +8,23 @@ Subject: feature/shared-media-selection-menu.patch
  .../java/org/telegram/ui/Components/SharedMediaLayout.java | 7 ++++++-
  2 files changed, 11 insertions(+), 2 deletions(-)
 
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -35734,6 +35734,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -35734,6 +35734,10 @@
      }
  
      public void saveMessageToGallery(MessageObject messageObject) {
-+        xg_saveMessageToGallery(currentAccount, getParentActivity(), messageObject);
++        xg_saveMessageToGallery(currentAccount, this, getParentActivity(), messageObject);
 +    }
 +
-+    public static void xg_saveMessageToGallery(int currentAccount, Activity parentActivity, MessageObject messageObject) {
++    public static void xg_saveMessageToGallery(int currentAccount, ChatActivity fragment, Activity parentActivity, MessageObject messageObject) {
          String path = messageObject.messageOwner.attachPath;
          if (!TextUtils.isEmpty(path)) {
              File temp = new File(path);
-@@ -35777,7 +35781,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35777,7 +35781,7 @@
                  }
              }
              if (!TextUtils.isEmpty(videoPath)) {
@@ -32,6 +33,27 @@ index 0000000..0000000 100644
                  return;
              }
          }
+@@ -35781,9 +35785,9 @@
+         if (messageObject.isRoundVideo()) {
+             // The round may have to be composed first, which takes a while: the bulletin waits for the file.
+-            MediaController.saveRoundVideo(getParentActivity(), messageObject, path, uri -> {
+-                if (getParentActivity() != null && fragmentView != null) {
+-                    BulletinFactory.of(this).createDownloadBulletin(BulletinFactory.FileType.VIDEO, themeDelegate).show();
+-                }
+-            });
++            MediaController.saveRoundVideo(parentActivity, messageObject, path, uri -> {
++                if (parentActivity != null && fragment.fragmentView != null) {
++                    BulletinFactory.of(fragment).createDownloadBulletin(BulletinFactory.FileType.VIDEO, fragment.themeDelegate).show();
++                }
++            });
+             return;
+         }
+@@ -35790,2 +35794,2 @@
+-        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, null, null);
++        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, null, null);
+     }
+
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java

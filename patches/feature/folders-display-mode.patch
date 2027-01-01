@@ -5,7 +5,7 @@ Subject: feature/folders-display-mode.patch
 
 ---
  .../messenger/MessagesController.java         |   1 +
- .../telegram/messenger/MessagesStorage.java   |  34 ++++++
+ .../telegram/messenger/MessagesStorage.java   |  45 ++++++++++
  .../ui/Components/FilterTabsView.java         | 111 ++++++++++++------
  .../java/org/telegram/ui/DialogsActivity.java |  17 ++-
  .../org/telegram/ui/FilterCreateActivity.java |   4 +
@@ -27,7 +27,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
-@@ -74,6 +74,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
+@@ -74,6 +74,7 @@
  import java.util.concurrent.atomic.AtomicLong;
  import java.util.concurrent.atomic.AtomicReference;
  import java.util.function.Consumer;
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
  
  import me.vkryl.core.BitwiseUtils;
  
-@@ -3573,6 +3574,8 @@ public class MessagesStorage extends BaseController {
+@@ -3573,6 +3574,8 @@
                      return 0;
                  });
  
@@ -44,7 +44,7 @@ index 0000000..0000000 100644
                  if (updateCounters) {
                      calcUnreadCounters(true);
                  }
-@@ -3667,6 +3670,9 @@ public class MessagesStorage extends BaseController {
+@@ -3667,6 +3670,9 @@
              while (cursor.next()) {
                  int folderId = cursor.intValue(1);
                  long did = cursor.longValue(0);
@@ -54,7 +54,7 @@ index 0000000..0000000 100644
                  int unread;
                  int mentions = 0;
                  if (isForum(did, FORUM_TYPE_CHAT | FORUM_TYPE_BOT | FORUM_TYPE_DIRECT)) {
-@@ -3713,6 +3719,11 @@ public class MessagesStorage extends BaseController {
+@@ -3713,6 +3719,11 @@
                  getUsersInternal(usersToLoad, users, true);
                  for (int a = 0, N = users.size(); a < N; a++) {
                      TLGen_User user = users.get(a);
@@ -66,26 +66,38 @@ index 0000000..0000000 100644
                      boolean muted = getMessagesController().isDialogMuted(user.id, 0);
                      int idx1 = dialogsByFolders.get(user.id);
                      int idx2 = muted ? 1 : 0;
-@@ -4224,6 +4235,10 @@ public class MessagesStorage extends BaseController {
+@@ -4224,6 +4241,16 @@
                              changed = true;
                              filter.title_noanimate= newFilter.title_noanimate;
                          }
-+                        if (!TextUtils.equals(filter.xg_emoticon, newFilter.emoticon)) {
++                        String xg_incomingEmoticon = null;
++                        if (newFilter instanceof TLGen_DialogFilter_dialogFilter) {
++                            xg_incomingEmoticon = ((TLGen_DialogFilter_dialogFilter) newFilter).emoticon;
++                        } else if (newFilter instanceof TLGen_DialogFilter_dialogFilterChatlist) {
++                            xg_incomingEmoticon = ((TLGen_DialogFilter_dialogFilterChatlist) newFilter).emoticon;
++                        }
++                        if (!TextUtils.equals(filter.xg_emoticon, xg_incomingEmoticon)) {
 +                            changed = true;
-+                            filter.xg_emoticon = newFilter.emoticon;
++                            filter.xg_emoticon = xg_incomingEmoticon;
 +                        }
                          final int color = (newFilter.flags & 134217728) != 0 ? newFilter.color : -1;
                          if (filter.color != color) {
                              filter.color = color;
-@@ -4365,6 +4380,7 @@ public class MessagesStorage extends BaseController {
+@@ -4365,6 +4391,13 @@
                          filter.name = newFilter.title.text;
                          filter.entities = newFilter.title.entities;
                          filter.title_noanimate = newFilter.title_noanimate;
-+                        filter.xg_emoticon = newFilter.emoticon;
++                        String xg_newEmoticon = null;
++                        if (newFilter instanceof TLGen_DialogFilter_dialogFilter) {
++                            xg_newEmoticon = ((TLGen_DialogFilter_dialogFilter) newFilter).emoticon;
++                        } else if (newFilter instanceof TLGen_DialogFilter_dialogFilterChatlist) {
++                            xg_newEmoticon = ((TLGen_DialogFilter_dialogFilterChatlist) newFilter).emoticon;
++                        }
++                        filter.xg_emoticon = xg_newEmoticon;
                          filter.color = (newFilter.flags & 134217728) != 0 ? newFilter.color : -1;
                          filter.pendingUnreadCount = -1;
                          for (int c = 0; c < 2; c++) {
-@@ -4484,6 +4500,7 @@ public class MessagesStorage extends BaseController {
+@@ -4484,6 +4511,7 @@
              saveDialogFilterInternal(filtersToSave.get(a), false, true);
              anythingChanged = true;
          }
@@ -93,7 +105,7 @@ index 0000000..0000000 100644
          boolean orderChanged = false;
          for (int a = 0, N = dialogFilters.size(); a < N; a++) {
              MessagesController.DialogFilter filter = dialogFilters.get(a);
-@@ -7142,6 +7159,17 @@ public class MessagesStorage extends BaseController {
+@@ -7142,6 +7170,17 @@
                      continue;
                  }
                  long did = array.keyAt(a);
@@ -111,7 +123,7 @@ index 0000000..0000000 100644
                  if (read) {
                      if (b == 0) {
                          dialogsWithUnread.remove(did);
-@@ -7205,6 +7233,11 @@ public class MessagesStorage extends BaseController {
+@@ -7205,6 +7244,11 @@
              getUsersInternal(usersToLoad, users);
              for (int a = 0, N = users.size(); a < N; a++) {
                  TLGen_User user = users.get(a);
@@ -123,7 +135,7 @@ index 0000000..0000000 100644
                  boolean muted = getMessagesController().isDialogMuted(user.id, 0);
                  Integer folderId = dialogsByFolders.get(user.id);
                  int idx1 = folderId == null || folderId < 0 || folderId > 1 ? 0 : folderId;
-@@ -19402,6 +19435,7 @@ public class MessagesStorage extends BaseController {
+@@ -19402,6 +19446,7 @@
      }
  
      public void resetAllUnreadCounters(boolean muted) {
@@ -533,7 +545,7 @@ index 0000000..0000000 100644
          }
 +        if (filter.xg_emoticon != null && !filter.xg_emoticon.isEmpty()) {
 +            req.filter.flags |= 1 << 25;
-+            req.filter.emoticon = filter.xg_emoticon;
++            ((TLGen_DialogFilter_dialogFilter) req.filter).emoticon = filter.xg_emoticon;
 +        }
          MessagesController messagesController = fragment.getMessagesController();
          ArrayList<Long> pinArray = new ArrayList<>();

@@ -7,11 +7,16 @@ Subject: wire the inline math controller into the chat input
  .../ui/Components/ChatActivityEnterView.java  | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
 
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -9169,6 +9169,28 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -127,2 +127,3 @@
+ import org.telegram.messenger.AccountInstance;
++import com.xgram.helpers.inline.InlineMathController;
+ import org.telegram.messenger.AgentController;
+@@ -9169,6 +9170,28 @@
                  }
              }
          };

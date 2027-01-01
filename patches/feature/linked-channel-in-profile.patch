@@ -39,7 +39,7 @@ index 0000000..0000000 100644
 -                        final int id = message_id - i;
 -                        if (id >= 0)
 -                            req.id.add(MessagesController.getInputMessage(id));
-+                    final org.telegram.tgnet.TLObject req;
++                    final TLMethod<?> req;
 +                    if (message_id <= 0) {
 +                        // xg: caller wants latest message; channels.getMessages can't pick "latest"
 +                        final TLMethod_messages_getHistory historyReq = new TLMethod_messages_getHistory();

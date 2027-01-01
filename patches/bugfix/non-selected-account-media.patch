@@ -101,16 +101,13 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.ja
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
-@@ -527,6 +527,12 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
+@@ -527,6 +527,9 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
  
      public void setMessageObject(MessageObject messageObject, boolean force) {
          if (messageObject == null) return;
 +        if (messageObject != null && currentAccount != messageObject.currentAccount) {
-+            DownloadController.getInstance(currentAccount).removeLoadingFileObserver(this);
 +            currentAccount = messageObject.currentAccount;
-+            TAG = DownloadController.getInstance(currentAccount).generateObserverTag();
 +        }
-+        imageReceiver.setCurrentAccount(currentAccount);
          if (currentMessageObject == messageObject && (serviceText.getLayout() == null || TextUtils.equals(serviceText.getLayout().getText(), messageObject.messageText)) && (hasReplyMessage || messageObject.replyMessageObject == null) && !force && !messageObject.forceUpdate) {
              return;
          }

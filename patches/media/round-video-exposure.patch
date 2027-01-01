@@ -11,6 +11,7 @@ Subject: media/round-video-exposure.patch
  4 files changed, 38 insertions(+), 12 deletions(-)
  delete mode 100644 TMessagesProj/jni/prebuild/build_rust_bundle.sh.rej
 
+
 diff --git a/TMessagesProj/jni/prebuild/build_rust_bundle.sh.rej b/TMessagesProj/jni/prebuild/build_rust_bundle.sh.rej
 deleted file mode 100644
 index 0000000..0000000
@@ -29,6 +30,7 @@ index 0000000..0000000
 -+"$SCRIPT_DIR/build_wallet_engine.sh"
 -+
 - echo "All Rust bundle Android archives are ready."
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
@@ -87,11 +89,12 @@ index 0000000..0000000 100644
          }
  
          @Override
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -22,6 +22,7 @@ import android.os.Handler;
+@@ -22,6 +22,7 @@
  import android.os.HandlerThread;
  import android.os.SystemClock;
  import android.util.Range;
@@ -99,7 +102,62 @@ index 0000000..0000000 100644
  import android.util.Size;
  import android.view.Display;
  import android.view.Surface;
-@@ -1923,6 +1924,7 @@ final class RoundVideoCameraController {
+@@ -33,3 +34,5 @@
+ import androidx.core.content.ContextCompat;
+ 
++import com.xgram.core.camera.ExposureEv;
++
+ import org.telegram.messenger.AndroidUtilities;
+@@ -199,2 +202,4 @@
+     private boolean torchVerificationPending;
++    private volatile float requestedExposureEv;
++    private volatile boolean aeLocked = com.xgram.XgConfig.ROUND_RECORDER_LOCK_EXPOSURE.getValue();
+     private int torchVerificationFrames;
+@@ -568,2 +573,43 @@
+ 
++    boolean setExposureEv(float ev) {
++        requestedExposureEv = ev;
++        Handler handler = cameraHandler;
++        if (!active || handler == null) return false;
++        handler.post(this::applyRepeatingRequest);
++        return true;
++    }
++
++    float getExposureEv() {
++        return requestedExposureEv;
++    }
++
++    boolean setAeLocked(boolean locked) {
++        if (aeLocked == locked) return true;
++        aeLocked = locked;
++        Handler handler = cameraHandler;
++        if (!active || handler == null) return false;
++        handler.post(this::applyRepeatingRequest);
++        return true;
++    }
++
++    boolean isAeLocked() {
++        return aeLocked;
++    }
++
++    boolean isFrontFacing() {
++        return activeFacing == RoundVideoSession.CameraFacing.FRONT;
++    }
++
++    Range<Integer> getExposureCompensationRange() {
++        return characteristics == null
++                ? null
++                : characteristics.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE);
++    }
++
++    Rational getExposureCompensationStep() {
++        return characteristics == null
++                ? null
++                : characteristics.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP);
++    }
++
+     boolean stopSegment() {
+@@ -1923,6 +1969,7 @@
          if (activeControls) {
              applyZoom(builder);
              applyTorch(builder);
@@ -107,7 +165,7 @@ index 0000000..0000000 100644
          } else {
              int[] aeModes = selection.characteristics.get(
                      CameraCharacteristics.CONTROL_AE_AVAILABLE_MODES
-@@ -2174,6 +2176,21 @@ final class RoundVideoCameraController {
+@@ -2174,6 +2221,21 @@
          }
      }
  
@@ -129,6 +187,7 @@ index 0000000..0000000 100644
      private void selectCameraAndSizes(@NonNull RoundVideoSession.CameraFacing facing)
              throws CameraAccessException {
          CameraSelection cached = selectionForFacing(facing);
+
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java

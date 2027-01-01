@@ -352,7 +352,7 @@ index 0000000..0000000 100644
                  }
                  MessageObject messageObject = messagesDict[did == dialog_id ? 0 : 1].get(msgId);
 +                if (com.xgram.helpers.chat.ReactionDebugHelper.isEnabled()) {
-+                    FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions_messageReactions) args[2]));
++                    FileLog.d("XgRx[" + classGuid + "] apply reactions did=" + did + " mid=" + msgId + " found=" + (messageObject != null) + " old=" + (messageObject == null ? null : com.xgram.helpers.chat.ReactionDebugHelper.describe(messageObject.messageOwner.reactions)) + " new=" + com.xgram.helpers.chat.ReactionDebugHelper.describe((TLGen_MessageReactions) args[2]));
 +                }
                  if (messageObject != null) {
                      MessageObject.updateReactions(messageObject.messageOwner, (TLGen_MessageReactions) args[2]);

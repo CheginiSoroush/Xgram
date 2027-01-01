@@ -1265,7 +1265,7 @@ object ChatActionsHelper {
                 msg.isVideo -> videos++
                 else -> continue
             }
-            ChatActivity.xg_saveMessageToGallery(fragment.currentAccount, parent, msg)
+            ChatActivity.xg_saveMessageToGallery(fragment.currentAccount, fragment, parent, msg)
         }
         val count = photos + videos
         if (count > 0) {

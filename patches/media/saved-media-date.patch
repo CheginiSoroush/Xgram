@@ -16,8 +16,8 @@ index 0000000..0000000 100644
              });
              return;
          }
--        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, null, null);
-+        MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, com.xgram.helpers.media.SavedMediaNameHelper.name(messageObject, path, null, messageObject.isVideo()), null);
+-        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, null, null);
++        MediaController.saveFile(path, parentActivity, messageObject.isVideo() ? 1 : 0, com.xgram.helpers.media.SavedMediaNameHelper.name(messageObject, path, null, messageObject.isVideo()), null);
      }
  
      public void processSelectedOption(int option) {

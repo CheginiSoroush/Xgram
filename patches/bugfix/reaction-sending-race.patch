@@ -39,7 +39,7 @@ index 0000000..0000000 100644
          return null;
      }
  
-+    private static boolean xg_reactionsEqual(TLGen_MessageReactions_messageReactions a, TLGen_MessageReactions_messageReactions b) {
++    private static boolean xg_reactionsEqual(TLGen_MessageReactions a, TLGen_MessageReactions b) {
 +        if (a == null || b == null) {
 +            return a == b;
 +        }
